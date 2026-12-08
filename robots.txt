@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# 관리용·중복 페이지
+Disallow: /404.html
+
+# 애드센스 크롤러 허용
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://btc-cycle-dashboard.vercel.app/sitemap.xml

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>비트코인 사이클 가이드 — MDD·피보나치·온체인 지표 해설 | 비트사이클</title>
+<meta name="description" content="비트코인 약세장 낙폭(MDD), 피보나치 되돌림, 퓨엘 멀티플, 파이 사이클 바텀, 반감기 사이클과 ETF 시대를 다룬 해설 모음입니다. 각 글에 계산 예시와 주의점을 함께 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://btc-cycle-dashboard.vercel.app/guides/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="비트사이클">
+<meta property="og:title" content="비트코인 사이클 가이드 모음 | 비트사이클">
+<meta property="og:description" content="MDD·피보나치·퓨엘 멀티플·파이 사이클·반감기 사이클 해설.">
+<meta property="og:url" content="https://btc-cycle-dashboard.vercel.app/guides/">
+<meta property="og:image" content="https://btc-cycle-dashboard.vercel.app/assets/img/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "비트코인 사이클 가이드",
+  "url": "https://btc-cycle-dashboard.vercel.app/guides/",
+  "inLanguage": "ko-KR",
+  "hasPart": [
+    { "@type": "Article", "name": "비트코인 MDD로 보는 역대 약세장 바닥 패턴", "url": "https://btc-cycle-dashboard.vercel.app/guides/bitcoin-mdd-bear-market.html" },
+    { "@type": "Article", "name": "피보나치 되돌림 0.382·0.618로 반등 목표가 계산하는 법", "url": "https://btc-cycle-dashboard.vercel.app/guides/fibonacci-retracement.html" },
+    { "@type": "Article", "name": "퓨엘 멀티플과 채굴자 항복 구간 이해하기", "url": "https://btc-cycle-dashboard.vercel.app/guides/puell-multiple.html" },
+    { "@type": "Article", "name": "파이 사이클 바텀 지표의 원리와 한계", "url": "https://btc-cycle-dashboard.vercel.app/guides/pi-cycle-bottom.html" },
+    { "@type": "Article", "name": "4년 반감기 사이클과 현물 ETF 시대의 변화", "url": "https://btc-cycle-dashboard.vercel.app/guides/halving-cycle-etf.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">₿</span>비트사이클 <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../index.html">대시보드</a>
+      <a href="index.html">가이드</a>
+      <a href="../about.html">소개</a>
+      <a href="../contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Guides</span>
+      <h1>비트코인 사이클 <span class="hl">가이드</span></h1>
+      <p class="hero-lead">
+        대시보드의 숫자를 제대로 읽기 위한 해설 모음입니다. 각 글은 계산식, 실제 데이터 예시, 그리고
+        지표가 틀릴 수 있는 지점까지 함께 다룹니다.
+      </p>
+    </section>
+
+    <div class="grid grid-2">
+      <a class="guide-card" href="bitcoin-mdd-bear-market.html">
+        <span class="num">GUIDE 01 · 사이클 분석</span>
+        <h3>비트코인 MDD로 보는 역대 약세장 바닥 패턴</h3>
+        <p>2011년부터 2026년까지 약세장의 고점·저점·낙폭·기간을 같은 기준으로 비교하고, 낙폭이 점점 얕아지는 이유와 이번 사이클의 특징을 정리했습니다.</p>
+        <span class="meta">약 9분 · 2026.12.08</span>
+      </a>
+      <a class="guide-card" href="fibonacci-retracement.html">
+        <span class="num">GUIDE 02 · 기술적 분석</span>
+        <h3>피보나치 되돌림 0.382·0.618로 반등 목표가 계산하는 법</h3>
+        <p>계산식 두 줄과 실제 비트코인 숫자로 하는 예시, 0.618이 황금률로 불리는 이유, 실전에서 쓰는 순서와 한계까지.</p>
+        <span class="meta">약 8분 · 2026.12.08</span>
+      </a>
+      <a class="guide-card" href="puell-multiple.html">
+        <span class="num">GUIDE 03 · 온체인 지표</span>
+        <h3>퓨엘 멀티플(Puell Multiple)과 채굴자 항복 구간 이해하기</h3>
+        <p>채굴자 매출로 사이클을 읽는 원리, 0.5 이하 항복 구간의 의미, 반감기와 ETF가 지표를 왜곡하는 방식.</p>
+        <span class="meta">약 8분 · 2026.12.08</span>
+      </a>
+      <a class="guide-card" href="pi-cycle-bottom.html">
+        <span class="num">GUIDE 04 · 사이클 지표</span>
+        <h3>파이 사이클 바텀(Pi Cycle Bottom) 지표의 원리와 한계</h3>
+        <p>150일 EMA와 471일 SMA×0.745의 교차가 의미하는 것, 과거 세 번의 신호, 과최적화와 후행성 문제.</p>
+        <span class="meta">약 7분 · 2026.12.08</span>
+      </a>
+      <a class="guide-card" href="halving-cycle-etf.html">
+        <span class="num">GUIDE 05 · 사이클 이론</span>
+        <h3>4년 반감기 사이클과 현물 ETF 시대의 변화</h3>
+        <p>역대 반감기 타임라인, S2F 모델이 조용해진 이유, ETF 이후 달라진 수급과 "사이클은 끝났다"는 논쟁.</p>
+        <span class="meta">약 10분 · 2026.12.08</span>
+      </a>
+      <div class="guide-card" style="justify-content:center">
+        <span class="num">NEXT</span>
+        <h3>곧 추가될 글</h3>
+        <p>
+          MVRV Z-Score 읽는 법 · 200주 이동평균과 장기 매수 구간 · 공포탐욕지수 활용법 ·
+          비트코인 현물 ETF 자금 흐름 추적법 · 달러 인덱스와 비트코인의 관계 ·
+          사이클별 최대 상승 배수 정리
+        </p>
+        <span class="meta">주제는 계속 추가됩니다</span>
+      </div>
+    </div>
+
+    <div class="ad-slot" aria-hidden="true">
+      <span class="ad-label">ADVERTISEMENT</span>
+      애드센스 승인 후 이 자리에 광고가 표시됩니다
+    </div>
+
+    <div class="disclaimer-box">
+      <strong>투자 유의</strong> — 모든 글은 정보 제공 목적이며 특정 자산의 매수·매도 권유가 아닙니다.
+      언급된 수치는 공개 자료를 정리한 참고값으로 실시간 시세와 다를 수 있습니다.
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 비트사이클 · 정보 제공 목적, 투자 권유 아님</span>
+      <span><a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../contact.html">문의</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/common.js" defer></script>
+</body>
+</html>

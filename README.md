@@ -1,0 +1,112 @@
+# ₿ 비트사이클 (BTCYCLE) — 비트코인 저점·사이클 대시보드
+
+비트코인의 **현재가·MDD(최대 낙폭)·역대 약세장 비교·피보나치 목표가·저점 체크리스트**를
+한 화면에서 제공하는 무료 정적 웹사이트입니다. 서버·DB·빌드 도구가 필요 없습니다.
+
+- 기술 구성: HTML5 + 순수 CSS + Vanilla JS (프레임워크·번들러 없음)
+- 시세: CoinGecko 공개 API (브라우저에서 직접 호출, 실패 시 캐시 → 내장 기준값 순으로 대체)
+- 언어: 한국어 (USD/원화 병기)
+- 배포: Vercel 또는 Cloudflare Pages에 폴더째 올리면 끝
+
+---
+
+## 1. 폴더 구조
+
+```
+btc-cycle-dashboard/
+├── index.html                      메인 대시보드 (시세·MDD·피보나치·체크리스트)
+├── about.html                      소개·데이터 출처·면책 고지
+├── privacy.html                    개인정보처리방침 (AdSense 쿠키 안내 포함)
+├── contact.html                    문의 안내
+├── 404.html                        오류 페이지
+├── guides/
+│   ├── index.html                  가이드 목록
+│   ├── bitcoin-mdd-bear-market.html    역대 약세장 MDD 분석
+│   ├── fibonacci-retracement.html      피보나치 되돌림 계산법
+│   ├── puell-multiple.html             퓨엘 멀티플·채굴자 항복
+│   ├── pi-cycle-bottom.html            파이 사이클 바텀 원리와 한계
+│   └── halving-cycle-etf.html          반감기 사이클과 ETF 시대
+├── assets/
+│   ├── css/style.css               전체 스타일 (다크 테마, 반응형)
+│   ├── js/btc-data.js              시세 로더 + 포맷터 (fallback/cache 처리)
+│   ├── js/dashboard.js             계산기·체크리스트 로직
+│   ├── js/common.js                공통 UI (모바일 메뉴 등)
+│   └── img/ favicon.svg, og-cover.png
+├── sitemap.xml / robots.txt / ads.txt
+└── README.md
+```
+
+## 2. 로컬에서 보기
+
+```bash
+cd btc-cycle-dashboard
+python3 -m http.server 8080
+# 브라우저에서 http://localhost:8080 접속
+```
+
+`index.html`을 파일로 바로 열어도 대부분 동작하지만, 시세 API 호출과 상대 경로 확인을 위해
+로컬 서버 사용을 권합니다.
+
+## 3. 배포 (Vercel 기준, 무료)
+
+1. https://vercel.com → **Add New → Project → Import Git Repository**
+2. `btc-cycle-dashboard` 저장소 선택
+3. 설정 그대로 두기 (Framework Preset: **Other**, Build Command: 비움, Output Directory: `.`)
+4. **Deploy** → `https://<프로젝트명>.vercel.app` 주소 발급
+
+Cloudflare Pages도 동일합니다. (Build command 없음, 출력 디렉터리 `/`)
+
+### 배포 직후 해야 할 일 — 도메인 주소 일괄 교체
+
+이 저장소는 임시 주소 `https://btc-cycle-dashboard.vercel.app` 기준으로 작성되어 있습니다.
+실제 주소가 정해지면 아래 한 줄로 전부 바꿀 수 있습니다.
+
+```bash
+grep -rl "btc-cycle-dashboard.vercel.app" . \
+  | xargs sed -i 's|https://btc-cycle-dashboard\.vercel\.app|https://내도메인.com|g'
+```
+
+바꿔야 하는 곳: 모든 페이지의 `canonical`, `og:url`, `og:image`, JSON-LD, `sitemap.xml`, `robots.txt`.
+
+## 4. 애드센스 적용 순서
+
+1. 사이트 배포 및 도메인 연결 (HTTPS 필수)
+2. 애드센스 가입 → 사이트 추가 → 소유권 확인
+3. **`ads.txt`의 `pub-0000000000000000`을 실제 게시자 ID로 교체**
+   ```
+   google.com, pub-실제ID, DIRECT, f08c47fec0942fa0
+   ```
+4. 각 페이지 `<head>`에 애드센스 스크립트 삽입
+   ```html
+   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-실제ID" crossorigin="anonymous"></script>
+   ```
+5. `index.html`, `guides/*.html`의 `.ad-slot` 자리(주석에 예시 있음)를 실제 광고 단위로 교체
+6. 심사 신청 → 승인 후 광고 게재
+
+> 광고는 콘텐츠를 가리지 않는 위치(본문 위 1개, 하단 1개, 사이드 1개)에만 배치했습니다.
+> 승인 전에는 점선 자리표시자가 보이므로, 심사 제출 전 `<div class="ad-slot">` 블록을 지우거나
+> `display:none` 처리해도 됩니다.
+
+## 5. 데이터 갱신 지점
+
+| 파일 | 상수 | 설명 |
+|---|---|---|
+| `assets/js/btc-data.js` | `FALLBACK` | API 연결 실패 시 보여 줄 기준값. 주기적으로 갱신 권장 |
+| `assets/js/dashboard.js` | `CYCLE` | 현재 사이클 저점(`lowUsd`, `lowDate`). 더 낮은 저점이 나오면 갱신 |
+| `index.html` | 역대 사이클 표 | 과거 사이클 수치는 정적 데이터. 필요 시 수정 |
+| `sitemap.xml` | `lastmod` | 글 수정 시 날짜 갱신 |
+
+## 6. 새 글 추가하는 법
+
+1. `guides/` 폴더에 기존 글을 복사해 파일명 변경
+2. `<title>`, `meta description`, `canonical`, JSON-LD `Article`, 본문 교체
+3. `guides/index.html` 카드와 `index.html`의 가이드 카드에 링크 추가
+4. `sitemap.xml`에 URL 추가
+5. 본문 맨 아래 면책 문구(`.disclaimer-box`)는 삭제하지 말 것
+
+## 7. 라이선스·고지
+
+- 사이트 코드: 자유롭게 수정·배포 가능 (개인 프로젝트)
+- 시세 데이터: [CoinGecko](https://www.coingecko.com/) 공개 API 이용 약관을 따릅니다.
+- 과거 사이클 수치: 공개 보도를 정리한 참고값이며, 거래소·데이터 제공처에 따라 다를 수 있습니다.
+- 본 사이트의 모든 콘텐츠는 정보 제공 목적이며 투자 권유가 아닙니다.

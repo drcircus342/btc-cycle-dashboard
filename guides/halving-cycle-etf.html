@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>비트코인 4년 반감기 사이클과 현물 ETF 시대의 변화 | 비트사이클</title>
+<meta name="description" content="2012·2016·2020·2024년 반감기 이후 고점과 저점까지 걸린 기간을 표로 정리하고, 현물 ETF 도입 이후 공급 충격이 약해진 시장에서 4년 사이클이 여전히 유효한지 양쪽 근거를 살펴봅니다.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://btc-cycle-dashboard.vercel.app/guides/halving-cycle-etf.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비트사이클">
+<meta property="og:title" content="비트코인 4년 반감기 사이클과 현물 ETF 시대의 변화">
+<meta property="og:description" content="반감기 사이클의 타임라인과 ETF 이후 달라진 공급·수요 구조.">
+<meta property="og:url" content="https://btc-cycle-dashboard.vercel.app/guides/halving-cycle-etf.html">
+<meta property="og:image" content="https://btc-cycle-dashboard.vercel.app/assets/img/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "비트코인 4년 반감기 사이클과 현물 ETF 시대의 변화",
+  "description": "반감기 사이클 타임라인, S2F 모델의 한계, 현물 ETF 도입 이후의 구조 변화",
+  "inLanguage": "ko-KR",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "author": { "@type": "Organization", "name": "비트사이클 편집팀" },
+  "publisher": { "@type": "Organization", "name": "비트사이클" },
+  "mainEntityOfPage": "https://btc-cycle-dashboard.vercel.app/guides/halving-cycle-etf.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">₿</span>비트사이클 <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../index.html">대시보드</a>
+      <a href="index.html">가이드</a>
+      <a href="../about.html">소개</a>
+      <a href="../contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">사이클 이론</span>
+          <h1>비트코인 4년 반감기 사이클과 현물 ETF 시대의 변화</h1>
+          <div class="article-meta">
+            <span>비트사이클 편집팀</span><span>·</span>
+            <time datetime="2026-12-08">2026년 12월 8일</time><span>·</span>
+            <span>읽는 시간 약 10분</span>
+          </div>
+        </header>
+
+        <div class="article-body">
+          <p>
+            비트코인 투자자라면 "반감기 1년 뒤에 고점, 그다음 해에 바닥"이라는 말을 들어 봤을 겁니다.
+            실제로 2013년, 2017년, 2021년, 2025년의 고점은 모두 반감기 이후 1년~1년 반 사이에 나타났습니다.
+            그런데 2024년 현물 ETF가 등장하고, 2025년 고점 이후의 하락은 <strong>역대 최장 기간</strong>으로 늘어났습니다.
+            4년 사이클은 여전히 유효할까요? 이 글은 데이터를 나란히 놓고 양쪽 주장을 정리합니다.
+          </p>
+
+          <h2 id="halving">1. 반감기란 무엇이고 왜 사이클을 만드나</h2>
+          <p>
+            비트코인은 약 10분마다 블록이 생성되고, 그 대가로 채굴자에게 새 비트코인이 지급됩니다.
+            이 보상은 <strong>21만 블록(약 4년)마다 절반으로 줄어듭니다.</strong> 이것이 반감기입니다.
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="visually-hidden">역대 반감기 일정과 블록 보상</caption>
+              <thead>
+                <tr><th scope="col">반감기</th><th scope="col">시점</th><th scope="col">블록 보상</th><th scope="col">하루 신규 발행량(대략)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1차</td><td>2012년 11월 28일</td><td>50 → 25 BTC</td><td>7,200 → 3,600개</td></tr>
+                <tr><td>2차</td><td>2016년 7월 9일</td><td>25 → 12.5 BTC</td><td>3,600 → 1,800개</td></tr>
+                <tr><td>3차</td><td>2020년 5월 11일</td><td>12.5 → 6.25 BTC</td><td>1,800 → 900개</td></tr>
+                <tr><td>4차</td><td>2024년 4월 20일</td><td>6.25 → 3.125 BTC</td><td>900 → 450개</td></tr>
+                <tr><td>5차(예정)</td><td>2028년 전후</td><td>3.125 → 1.5625 BTC</td><td>450 → 225개</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">하루 발행량은 10분 블록 기준 추정치이며, 해시레이트와 난이도 조정에 따라 달라집니다.</div>
+          </div>
+          <p>
+            신규 공급이 갑자기 절반으로 줄면, 수요가 그대로여도 가격에 상승 압력이 생깁니다.
+            반감기 직후 몇 달간은 이 공급 충격이 서서히 반영되고, 이후 사이클 고점이 형성된다는 것이 전통적인 해석입니다.
+            다만 <strong>하루 450개(약 2,000만 달러 규모)는 전체 일일 거래대금의 1%도 되지 않습니다.</strong>
+            공급 충격만으로 가격이 10배 오르는 구조가 아니라는 점을 먼저 기억해야 합니다.
+          </p>
+
+          <h2 id="timeline">2. 역대 사이클 타임라인</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="visually-hidden">반감기 이후 고점과 저점까지 걸린 기간</caption>
+              <thead>
+                <tr><th scope="col">반감기</th><th scope="col">고점</th><th scope="col">반감기→고점</th><th scope="col">저점</th><th scope="col">고점→저점</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2012.11</td><td>2013.12.04 ($1,163)</td><td>약 371일</td><td>2015.01.14 ($152)</td><td>406일</td></tr>
+                <tr><td>2016.07</td><td>2017.12.17 ($19,783)</td><td>약 526일</td><td>2018.12.15 ($3,122)</td><td>363일</td></tr>
+                <tr><td>2020.05</td><td>2021.11.10 ($69,000)</td><td>약 548일</td><td>2022.11.21 ($15,476)</td><td>376일</td></tr>
+                <tr><td>2024.04</td><td>2025.10.06 ($126,080)</td><td>약 534일</td><td>진행 중</td><td>428일 이상</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">장중 고점·저점 기준 대표값. 거래소에 따라 수백 달러 차이가 날 수 있습니다.</div>
+          </div>
+          <p>표에서 읽을 수 있는 규칙성은 세 가지입니다.</p>
+          <ol>
+            <li><strong>고점은 반감기 후 1년~1년 반</strong>에 나타났습니다(371~548일). 2025년 고점도 534일로 이 범위에 들어갑니다.</li>
+            <li><strong>하락 기간은 360~410일</strong>로 비슷했습니다. 이번 하락은 411일을 넘겨 역대 최장이 됐습니다.</li>
+            <li><strong>고점 배수는 줄었습니다.</strong> 2013년 고점은 반감기 전 저점 대비 90배, 2017년 30배, 2021년 7배, 2025년 4배 수준입니다. 시가총액이 커질수록 배수는 낮아지는 것이 자연스럽습니다.</li>
+          </ol>
+
+          <h2 id="s2f">3. S2F 모델은 왜 조용해졌나</h2>
+          <p>
+            2020년 전후 '스톡투플로우(S2F, Stock-to-Flow)' 모델이 유행했습니다.
+            기존 재고량을 신규 공급량으로 나눈 비율로 가격을 설명하는 모델로, 2021년까지 10만~28만 달러를 예측했습니다.
+            그러나 2022년 하락장에서 가격은 1만 5천 달러대까지 밀렸고, 모델이 제시한 경로와 크게 벗어났습니다.
+          </p>
+          <p>
+            실패 원인은 분명합니다. <strong>S2F는 수요를 고려하지 않습니다.</strong>
+            공급이 줄면 가격이 오른다는 가정은, 수요가 일정할 때만 성립합니다.
+            금리 인상, 유동성 축소, 대형 거래소 파산 같은 요인이 겹치면 공급 모델만으로는 가격을 설명할 수 없습니다.
+            지금은 S2F를 참고 지표로만 다루고, 의사결정 근거로 삼지 않는 분위기입니다.
+          </p>
+
+          <h2 id="etf">4. 현물 ETF가 바꾼 것</h2>
+          <p>
+            2024년 1월 미국에서 현물 비트코인 ETF가 승인된 뒤, 시장의 수급 구조는 이전과 달라졌습니다.
+          </p>
+          <h3>① 수요의 주체가 바뀌었다</h3>
+          <p>
+            과거에는 개인 투자자의 신규 유입이 사이클을 만들었습니다. 지금은 ETF를 통한 기관·자문 자금이
+            한 축을 담당합니다. 이 자금은 감정보다 <strong>포트폴리오 비중과 리밸런싱 규칙</strong>에 따라 움직입니다.
+          </p>
+          <h3>② 하락이 완만해지고, 반등도 완만해졌다</h3>
+          <p>
+            기관 자금은 공포에 전량 매도하지 않습니다. 대신 비중을 줄이고 기다립니다.
+            그래서 급락의 깊이는 얕아지지만, 저점에서의 반등 탄력도 약해집니다.
+            2026년 11월 하루 -1만 달러 가까운 급락이 나왔지만, 한 달간의 흐름은 완만한 하락이었습니다.
+          </p>
+          <h3>③ ETF 자금 흐름이 새로운 선행 지표가 됐다</h3>
+          <p>
+            2026년 11월 미국 현물 ETF에서는 약 58억 달러가 순유출됐습니다. 이는 같은 기간 채굴자 매도 물량을
+            크게 웃도는 규모입니다. 이제 <a href="puell-multiple.html">채굴자 항복</a>보다
+            <strong>ETF 순유입 전환</strong>이 더 강한 바닥 신호가 될 수 있다는 분석이 나옵니다.
+          </p>
+
+          <h2 id="debate">5. "4년 사이클은 끝났다" vs "여전히 유효하다"</h2>
+          <div class="grid grid-2">
+            <div class="card card-quiet">
+              <h3>끝났다는 쪽</h3>
+              <ul class="small">
+                <li>신규 발행량이 전체 공급에서 차지하는 비중이 미미해졌다</li>
+                <li>ETF·기관 자금이 금리와 유동성에 더 민감하게 반응한다</li>
+                <li>나스닥과의 상관관계가 높아져 거시 사이클이 지배한다</li>
+                <li>이번 하락은 기간이 역대 최장으로, 과거 패턴에서 벗어났다</li>
+              </ul>
+            </div>
+            <div class="card card-quiet">
+              <h3>유효하다는 쪽</h3>
+              <ul class="small">
+                <li>고점이 반감기 후 1년~1년 반에 나타난 규칙성은 4회 모두 지켜졌다</li>
+                <li>하락 기간 360~410일 패턴도 대체로 유지됐다</li>
+                <li>채굴자 경제(원가·해시레이트)는 여전히 사이클과 함께 움직인다</li>
+                <li>공급 충격은 작아졌지만 '심리적 촉매'로서는 여전히 작동한다</li>
+              </ul>
+            </div>
+          </div>
+          <p class="mt-2">
+            현재로선 어느 쪽도 확정할 수 없습니다. 다만 <strong>양쪽 모두 "고점 후 1년 넘게 하락"이라는 사실은 인정</strong>합니다.
+            사이클이 사라졌다면 앞으로는 거시 경제와 자금 흐름이, 유지된다면 시간 축이 더 중요해집니다.
+            어느 쪽이든 <strong>단일 이론에 전 재산을 걸지 않는 것</strong>이 유일한 공통 결론입니다.
+          </p>
+
+          <h2 id="practical">6. 그래서 투자자는 무엇을 볼까</h2>
+          <ul>
+            <li><strong>시간 축</strong> — 고점 후 경과일. 현재 428일로 과거 저점 형성 구간(360~410일)을 넘어섰습니다.</li>
+            <li><strong>낙폭</strong> — 고점 대비 -62%대. 과거 -78~-87%보다 얕습니다. <a href="bitcoin-mdd-bear-market.html">MDD 해설</a> 참고.</li>
+            <li><strong>자금 흐름</strong> — ETF 순유입/유출 추이, 스테이블코인 공급량.</li>
+            <li><strong>거시</strong> — 기준금리 방향, 유동성 지표, 나스닥 상관계수.</li>
+            <li><strong>규칙</strong> — 위 항목이 아니라 <em>내 분할 매수·현금 비중 규칙</em>을 먼저 정해 두는 것.</li>
+          </ul>
+          <p>
+            이 사이트의 <a href="../index.html">대시보드</a>는 시간 축과 낙폭을 실시간으로 계산해 주고,
+            <a href="../index.html#checklist-section">저점 체크리스트</a>로 다섯 개 지표를 함께 관리할 수 있게 만들었습니다.
+            사이클 이론은 방향을 잡는 지도이고, 실제 결정은 규칙이 합니다.
+          </p>
+
+          <div class="disclaimer-box">
+            <strong>투자 유의</strong> — 이 글은 정보 제공 목적이며 투자 권유가 아닙니다.
+            과거 사이클의 패턴은 미래에 반복된다는 보장이 없으며, 언급된 수치는 공개 자료를 정리한 참고값입니다.
+            가상자산 투자는 원금 전액 손실이 가능하며, 모든 판단과 책임은 투자자 본인에게 있습니다.
+          </div>
+        </div>
+
+        <div class="related">
+          <h2>함께 읽으면 좋은 글</h2>
+          <div class="related-list">
+            <a class="related-item" href="bitcoin-mdd-bear-market.html"><span>GUIDE 01</span><strong>비트코인 MDD로 보는 역대 약세장 바닥 패턴</strong></a>
+            <a class="related-item" href="puell-multiple.html"><span>GUIDE 03</span><strong>퓨엘 멀티플과 채굴자 항복 구간 이해하기</strong></a>
+            <a class="related-item" href="../index.html#cycles"><span>TOOL</span><strong>역대 약세장 비교표 실시간으로 보기</strong></a>
+          </div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="목차">
+          <h4>목차</h4>
+          <ul>
+            <li><a href="#halving">1. 반감기란</a></li>
+            <li><a href="#timeline">2. 역대 타임라인</a></li>
+            <li><a href="#s2f">3. S2F의 실패</a></li>
+            <li><a href="#etf">4. ETF가 바꾼 것</a></li>
+            <li><a href="#debate">5. 사이클 논쟁</a></li>
+            <li><a href="#practical">6. 무엇을 볼까</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>지금 사이클 위치 확인</strong>
+          <p class="small muted mt-1 mb-0">고점 이후 경과일과 낙폭을 실시간으로 보여 줍니다.</p>
+          <p class="mt-1 mb-0"><a href="../index.html#cycles">사이클 표 보기 →</a></p>
+        </div>
+        <div class="ad-slot" aria-hidden="true"><span class="ad-label">ADVERTISEMENT</span>광고 영역</div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 비트사이클 · 정보 제공 목적, 투자 권유 아님</span>
+      <span><a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../contact.html">문의</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/common.js" defer></script>
+</body>
+</html>

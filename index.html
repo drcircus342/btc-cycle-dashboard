@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>비트코인 저점 대시보드 — MDD·피보나치·사이클 지표 계산기 | 비트사이클</title>
+<meta name="description" content="비트코인 현재가와 사상 최고가 대비 낙폭(MDD), 역대 약세장 비교, 피보나치 되돌림 목표가, 저점 체크리스트를 한 화면에서 확인하세요. 무료로 바로 계산되는 비트코인 사이클 대시보드입니다.">
+<meta name="keywords" content="비트코인 저점, 비트코인 MDD, 최대 낙폭, 비트코인 사이클, 피보나치 되돌림, 퓨엘 멀티플, 파이 사이클, 약세장">
+<meta name="author" content="비트사이클 편집팀">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://btc-cycle-dashboard.vercel.app/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="비트사이클">
+<meta property="og:title" content="비트코인 저점 대시보드 — MDD·피보나치·사이클 계산기">
+<meta property="og:description" content="현재가·MDD·역대 약세장 비교·피보나치 목표가·저점 체크리스트를 한 화면에서. 설치 없이 무료.">
+<meta property="og:url" content="https://btc-cycle-dashboard.vercel.app/">
+<meta property="og:image" content="https://btc-cycle-dashboard.vercel.app/assets/img/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="비트코인 저점 대시보드 | 비트사이클">
+<meta name="twitter:description" content="MDD·피보나치·저점 체크리스트를 한 화면에서. 무료 계산 도구.">
+<meta name="twitter:image" content="https://btc-cycle-dashboard.vercel.app/assets/img/og-cover.png">
+
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/favicon.svg">
+<link rel="preconnect" href="https://api.coingecko.com" crossorigin>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="stylesheet" href="assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://btc-cycle-dashboard.vercel.app/#website",
+      "url": "https://btc-cycle-dashboard.vercel.app/",
+      "name": "비트사이클",
+      "inLanguage": "ko-KR",
+      "description": "비트코인 사이클 지표와 계산기를 제공하는 무료 대시보드"
+    },
+    {
+      "@type": "WebApplication",
+      "name": "비트코인 저점 대시보드",
+      "url": "https://btc-cycle-dashboard.vercel.app/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "웹 브라우저",
+      "inLanguage": "ko-KR",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "비트코인 현재가, 사상 최고가 대비 낙폭(MDD), 역대 약세장 비교표, 피보나치 되돌림 계산기, 저점 체크리스트를 제공하는 웹 도구."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "비트코인 MDD(최대 낙폭)란 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "MDD는 Maximum Drawdown의 약자로, 직전 최고가에서 이후 최저가까지 얼마나 하락했는지를 비율로 나타낸 값입니다. 예를 들어 10만 달러에서 3만 달러로 내렸다면 MDD는 -70%입니다. 하루 등락률과 달리, 하락이 얼마나 깊었는지를 보여 주는 지표입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "역대 비트코인 약세장은 얼마나 하락했나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "대표적으로 2013~2015년 약 -87%, 2017~2018년 약 -84%, 2021~2022년 약 -78%의 낙폭을 기록했습니다. 2025년 10월 고점 이후 진행된 하락은 2026년 12월 현재 -60%대 중반으로, 과거보다 얕지만 하락 기간은 역대 최장 수준입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "피보나치 되돌림 0.618은 어떻게 쓰나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "저점에서 반등할 때 전체 하락 폭의 61.8%를 되돌린 가격, 즉 0.618 지점을 1차 목표가로 참고하는 방식입니다. 계산식은 '저점 + (고점 - 저점) × 0.618'이며, 이 페이지의 계산기에 두 값을 넣으면 원화까지 바로 환산됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "저점 체크리스트의 지표만 보면 바닥을 알 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "알 수 없습니다. MDD, 퓨엘 멀티플, 파이 사이클, MVRV 같은 지표는 과거 바닥에서 자주 관측된 조건일 뿐 미래를 보장하지 않습니다. 여러 지표가 동시에 켜지는지 참고하고, 투자 판단과 책임은 본인에게 있습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">₿</span>
+      비트사이클 <span class="brand-sub">BTCYCLE</span>
+    </a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="index.html">대시보드</a>
+      <a href="guides/index.html">가이드</a>
+      <a href="about.html">소개</a>
+      <a href="contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============================ 히어로 + 시세 ============================ -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Bitcoin Cycle Dashboard</span>
+      <h1>비트코인 <span class="hl">저점</span>을 숫자로 읽는 대시보드</h1>
+      <p class="hero-lead">
+        현재가와 사상 최고가 대비 낙폭(MDD), 역대 약세장 비교, 피보나치 목표가, 저점 체크리스트를
+        한 화면에 모았습니다. 회원가입도, 앱 설치도 필요 없습니다.
+      </p>
+
+      <div class="price-panel">
+        <div class="card price-main">
+          <div class="price-label">비트코인(BTC) 현재가</div>
+          <div class="price-value" id="btcUsd">$47,184</div>
+          <div class="price-krw" id="btcKrw">₩62,230,676</div>
+          <div class="price-meta">
+            <span class="badge badge-down" id="btcChange">-0.60% (24시간)</span>
+            <button class="btn btn-sm btn-ghost" id="refreshBtn" type="button">↻ 새로고침</button>
+          </div>
+          <div class="data-status">
+            <span class="dot" id="dataStatus"></span>
+            <span id="dataStatusText">시세 불러오는 중…</span>
+          </div>
+          <div class="notice" id="staleNotice" hidden>
+            실시간 시세를 불러오지 못했습니다. 화면의 가격은 마지막으로 확인된 기준값이며,
+            계산기는 그 값으로 계속 동작합니다. <strong>↻ 새로고침</strong>을 눌러 다시 시도해 보세요.
+          </div>
+        </div>
+
+        <div class="card stat">
+          <div class="stat-label">사상 최고가(ATH) 대비</div>
+          <div class="stat-value down" id="athMdd">-62.58%</div>
+          <div class="kv"><span>최고가</span><span id="athUsd">$126,080</span></div>
+          <div class="kv"><span>고점 시점</span><span id="athDate">2025.10.06 고점</span></div>
+          <div class="kv"><span>경과</span><span id="athDays">428일 경과</span></div>
+        </div>
+
+        <div class="card stat">
+          <div class="stat-label">시장 규모</div>
+          <div class="stat-value" id="marketCap">$949.3B</div>
+          <div class="kv"><span>24시간 고가</span><span id="high24h">$48,702</span></div>
+          <div class="kv"><span>24시간 저가</span><span id="low24h">$46,159</span></div>
+          <div class="kv"><span>24시간 거래대금</span><span id="volume24h">$45.4B</span></div>
+        </div>
+      </div>
+
+      <!-- 애드센스 슬롯 1: 대시보드 상단 (승인 후 활성화) -->
+      <!--
+        광고를 켜려면 ① <head>에 애드센스 스크립트를 넣고
+        ② 아래 div 대신 <ins class="adsbygoogle" style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXX"
+             data-ad-slot="0000000000" data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+            ③ <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> 를 붙입니다.
+      -->
+      <div class="ad-slot" aria-hidden="true">
+        <span class="ad-label">ADVERTISEMENT</span>
+        애드센스 승인 후 이 자리에 광고가 표시됩니다
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ MDD 계산기 ============================ -->
+  <section class="section" id="mdd">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 · Drawdown</span>
+          <h2>MDD(최대 낙폭) 계산기</h2>
+          <p>고점과 현재가(또는 저점)를 넣으면 낙폭과 회복에 필요한 상승률을 계산합니다.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="field-row">
+            <div class="field">
+              <label for="mddPeak">고점 가격 (USD)</label>
+              <input class="input" id="mddPeak" type="number" inputmode="decimal" min="1" step="1" value="126080">
+            </div>
+            <div class="field">
+              <label for="mddTrough">현재가 또는 저점 (USD)</label>
+              <input class="input" id="mddTrough" type="number" inputmode="decimal" min="1" step="1" value="47184">
+            </div>
+          </div>
+          <div class="field">
+            <label for="mddCycle">지난 사이클 값 불러오기</label>
+            <select class="select" id="mddCycle">
+              <option value="">직접 입력</option>
+              <option value="2013">2013~2015년 ($1,163 → $152)</option>
+              <option value="2017">2017~2018년 ($19,783 → $3,122)</option>
+              <option value="2021">2021~2022년 ($69,000 → $15,476)</option>
+              <option value="now">2025~현재 ($126,080 → $46,159)</option>
+            </select>
+            <p class="help">값을 고르면 위 입력칸이 그 사이클 값으로 바뀝니다.</p>
+          </div>
+          <button class="btn btn-primary" id="mddUseLive" type="button">현재 시세로 계산하기</button>
+        </div>
+
+        <div class="card">
+          <div class="result-label">고점 대비 낙폭</div>
+          <div class="result-big is-down" id="mddResult">-62.6%</div>
+          <div class="kv"><span>하락한 금액</span><span id="mddAbs">$78,896</span></div>
+          <div class="kv"><span>고점 회복에 필요한 상승률</span><span id="mddRecover">+167.2%</span></div>
+          <div class="kv"><span>현재가 / 고점</span><span id="mddRatio">0.374배</span></div>
+
+          <div class="gauge" aria-hidden="true">
+            <div class="gauge-track"><div class="gauge-fill" id="mddGaugeFill" style="width:62.6%"></div></div>
+            <div class="gauge-marks">
+              <span class="gauge-mark" style="left:0%">0%</span>
+              <span class="gauge-mark" style="left:50%">-50%</span>
+              <span class="gauge-mark" style="left:70%">-70%</span>
+              <span class="gauge-mark" style="left:85%">-85%</span>
+            </div>
+          </div>
+          <p class="small muted mt-2 mb-0">역대 약세장 저점은 대부분 -75~-87% 구간에서 형성됐습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 역대 약세장 표 ============================ -->
+  <section class="section" id="cycles">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02 · History</span>
+          <h2>역대 비트코인 약세장 비교</h2>
+          <p>장중 고점·저점 기준 대표값입니다. 거래소와 데이터 제공처에 따라 수치가 조금씩 다릅니다.</p>
+        </div>
+        <a class="btn btn-sm" href="guides/bitcoin-mdd-bear-market.html">해설 읽기 →</a>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data">
+          <caption class="visually-hidden">2011년부터 현재까지 비트코인 약세장의 고점·저점·최대 낙폭·하락 기간 비교</caption>
+          <thead>
+            <tr>
+              <th scope="col">사이클</th>
+              <th scope="col">고점</th>
+              <th scope="col">저점</th>
+              <th scope="col">최대 낙폭</th>
+              <th scope="col">고점→저점</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2011년</td>
+              <td>$32 <span class="tiny muted">2011.06</span></td>
+              <td>$2.05 <span class="tiny muted">2011.11</span></td>
+              <td><span class="mdd-bar" style="width:93px"></span>-93.6%</td>
+              <td>약 160일</td>
+            </tr>
+            <tr>
+              <td>2013~2015년</td>
+              <td>$1,163 <span class="tiny muted">2013.12.04</span></td>
+              <td>$152 <span class="tiny muted">2015.01.14</span></td>
+              <td><span class="mdd-bar" style="width:87px"></span>-86.9%</td>
+              <td>406일</td>
+            </tr>
+            <tr>
+              <td>2017~2018년</td>
+              <td>$19,783 <span class="tiny muted">2017.12.17</span></td>
+              <td>$3,122 <span class="tiny muted">2018.12.15</span></td>
+              <td><span class="mdd-bar" style="width:84px"></span>-84.2%</td>
+              <td>363일</td>
+            </tr>
+            <tr>
+              <td>2021~2022년</td>
+              <td>$69,000 <span class="tiny muted">2021.11.10</span></td>
+              <td>$15,476 <span class="tiny muted">2022.11.21</span></td>
+              <td><span class="mdd-bar" style="width:78px"></span>-77.6%</td>
+              <td>376일</td>
+            </tr>
+            <tr class="is-current">
+              <td><strong>2025~현재</strong> <span class="badge badge-btc">진행 중</span></td>
+              <td>$126,080 <span class="tiny muted">2025.10.06</span></td>
+              <td id="cycleLow">$46,159</td>
+              <td><span class="mdd-bar" style="width:63px"></span><span class="down" id="cycleMdd">-62.6%</span></td>
+              <td id="cycleDays">428일 (진행 중)</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="table-note">
+          현재 사이클 행은 화면을 열 때마다 실시간 가격으로 다시 계산됩니다. 저점이 더 낮아지면 낙폭도 함께 커집니다.
+        </div>
+      </div>
+      <p class="small muted mt-2">
+        참고: 일봉 종가 기준으로 계산하면 낙폭이 조금 작아집니다(예: 2017~2018년 -83.8%, 2021~2022년 -76.7%).
+        계산 기준을 섞어 비교하지 않도록 주의하세요. 출처는 <a href="about.html#sources">데이터 출처</a>에 정리했습니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================ 피보나치 ============================ -->
+  <section class="section" id="fibonacci">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">03 · Fibonacci</span>
+          <h2>피보나치 되돌림 계산기</h2>
+          <p>고점과 저점을 넣으면 0.236 / 0.382 / 0.5 / 0.618 / 0.786 가격대를 즉시 계산합니다.</p>
+        </div>
+        <a class="btn btn-sm" href="guides/fibonacci-retracement.html">원리 읽기 →</a>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="field-row">
+            <div class="field">
+              <label for="fibHigh">고점 (USD)</label>
+              <input class="input" id="fibHigh" type="number" inputmode="decimal" min="1" step="1" value="126080">
+            </div>
+            <div class="field">
+              <label for="fibLow">저점 (USD)</label>
+              <input class="input" id="fibLow" type="number" inputmode="decimal" min="1" step="1" value="46159">
+            </div>
+          </div>
+          <div class="field">
+            <label for="fibMode">계산 방향</label>
+            <select class="select" id="fibMode">
+              <option value="rebound">저점에서 반등 목표가</option>
+              <option value="support">고점에서 하락 지지선</option>
+            </select>
+          </div>
+          <button class="btn btn-sm" id="fibSwap" type="button">방향 바꾸기 ⇄</button>
+          <p class="note small muted mt-2 mb-0">
+            원화는 실시간 환율(1달러 = <span id="fxHint">1,319</span>원)로 환산한 참고값입니다.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="fib-ladder" id="fibRows">
+            <p class="small muted">고점과 저점을 입력하면 가격대가 계산됩니다. (고점 &gt; 저점)</p>
+          </div>
+          <p class="small muted mt-2 mb-0" id="fibNote"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 체크리스트 ============================ -->
+  <section class="section" id="checklist-section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">04 · Checklist</span>
+          <h2>저점 체크리스트 <span class="badge">브라우저에 자동 저장</span></h2>
+          <p>지표를 확인하며 직접 체크하고 메모하세요. 입력한 내용은 이 브라우저 밖으로 나가지 않습니다.</p>
+        </div>
+        <button class="btn btn-sm btn-ghost" id="checkReset" type="button">전체 초기화</button>
+      </div>
+
+      <div class="grid grid-2">
+        <div>
+          <div class="check-progress">
+            <div class="progress-ring" id="checkRing" style="--p:0"><span id="checkScore">0 / 7</span></div>
+            <div>
+              <strong>바닥 신호 충족 항목</strong>
+              <p class="small muted mb-0">많이 켜질수록 과거 바닥과 비슷한 조건이지만, 미래를 보장하지는 않습니다.</p>
+            </div>
+          </div>
+          <div class="check-verdict" id="checkVerdict">아직 체크한 항목이 없습니다.</div>
+          <div id="checklist"></div>
+        </div>
+
+        <div>
+          <div class="card card-quiet">
+            <h3>지표를 어디서 확인하나요?</h3>
+            <ul class="small">
+              <li><strong>MDD</strong> — 이 페이지의 MDD 계산기 (즉시)</li>
+              <li><strong>공포·탐욕지수</strong> — alternative.me의 Crypto Fear &amp; Greed Index</li>
+              <li><strong>Puell Multiple</strong> — Glassnode, Newhedge, Bitcoin Magazine Pro 등 무료 지표 페이지</li>
+              <li><strong>Pi Cycle Bottom</strong> — pi-cycle-top-bottom 공개 차트, TradingView 커뮤니티 지표</li>
+              <li><strong>200주 이동평균</strong> — TradingView의 주봉 200 이동평균선</li>
+              <li><strong>MVRV Z-Score</strong> — Glassnode·Bitcoin Magazine Pro</li>
+            </ul>
+            <p class="small muted mb-0">
+              지표마다 제공처가 다르고, 무료 공개 지표는 갱신이 늦거나 중단될 수 있습니다.
+              같은 날 여러 출처의 값을 비교해 보세요.
+            </p>
+          </div>
+
+          <div class="card mt-2">
+            <h3>이럴 때 다시 보세요</h3>
+            <p class="small muted mb-0">
+              급락이 나온 날, 월말, 그리고 고점 이후 12개월이 지난 시점입니다.
+              체크리스트는 브라우저 저장소에 남기 때문에 다음 방문에도 그대로 이어집니다.
+              다른 기기나 시크릿 모드에서는 보이지 않습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 가이드 ============================ -->
+  <section class="section" id="guides">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">05 · Guides</span>
+          <h2>대시보드와 함께 읽는 가이드</h2>
+          <p>숫자 뒤에 있는 원리와 한계를 정리했습니다.</p>
+        </div>
+        <a class="btn btn-sm" href="guides/index.html">전체 보기 →</a>
+      </div>
+
+      <div class="grid grid-2">
+        <a class="guide-card" href="guides/bitcoin-mdd-bear-market.html">
+          <span class="num">GUIDE 01</span>
+          <h3>비트코인 MDD로 보는 역대 약세장 바닥 패턴</h3>
+          <p>2011년부터 2026년까지, 고점 대비 낙폭이 어디서 멈췄는지 표로 비교합니다.</p>
+          <span class="meta">약 9분 · 2026.12.08</span>
+        </a>
+        <a class="guide-card" href="guides/fibonacci-retracement.html">
+          <span class="num">GUIDE 02</span>
+          <h3>피보나치 되돌림 0.382·0.618로 반등 목표가 계산하기</h3>
+          <p>왜 0.618이 '황금률'로 불리는지, 실제 계산 예시와 주의점까지.</p>
+          <span class="meta">약 8분 · 2026.12.08</span>
+        </a>
+        <a class="guide-card" href="guides/puell-multiple.html">
+          <span class="num">GUIDE 03</span>
+          <h3>퓨엘 멀티플과 채굴자 항복 구간 이해하기</h3>
+          <p>채굴자의 수익이 바닥을 찍을 때 시장은 어떻게 움직였나.</p>
+          <span class="meta">약 8분 · 2026.12.08</span>
+        </a>
+        <a class="guide-card" href="guides/pi-cycle-bottom.html">
+          <span class="num">GUIDE 04</span>
+          <h3>파이 사이클 바텀(Pi Cycle Bottom) 지표의 원리와 한계</h3>
+          <p>단 두 개의 이동평균으로 바닥을 잡는다는 주장, 어디까지 믿을 수 있을까.</p>
+          <span class="meta">약 7분 · 2026.12.08</span>
+        </a>
+        <a class="guide-card" href="guides/halving-cycle-etf.html">
+          <span class="num">GUIDE 05</span>
+          <h3>4년 반감기 사이클과 현물 ETF 시대의 변화</h3>
+          <p>공급 충격이 약해진 뒤에도 사이클은 반복될까.</p>
+          <span class="meta">약 10분 · 2026.12.08</span>
+        </a>
+        <a class="guide-card" href="guides/index.html">
+          <span class="num">MORE</span>
+          <h3>가이드 전체 목록 보기</h3>
+          <p>MDD·피보나치·온체인 지표·사이클 이론을 주제별로 모았습니다.</p>
+          <span class="meta">목록 · 계속 추가됩니다</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FAQ ============================ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">FAQ</span>
+          <h2>자주 묻는 질문</h2>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>MDD(최대 낙폭)란 무엇인가요?</h3>
+          <p class="small muted mb-0">
+            직전 최고가에서 이후 최저가까지 얼마나 하락했는지를 비율로 나타낸 값입니다.
+            10만 달러에서 3만 달러로 내렸다면 MDD는 -70%입니다. 하루 등락률과 달리 하락의 깊이를 보여 줍니다.
+          </p>
+        </div>
+        <div class="card">
+          <h3>역대 약세장은 얼마나 하락했나요?</h3>
+          <p class="small muted mb-0">
+            2013~2015년 약 -87%, 2017~2018년 약 -84%, 2021~2022년 약 -78%였습니다.
+            2025년 10월 고점 이후 하락은 2026년 12월 현재 -60%대 중반으로, 낙폭은 얕지만 기간은 역대 최장입니다.
+          </p>
+        </div>
+        <div class="card">
+          <h3>피보나치 0.618은 어떻게 쓰나요?</h3>
+          <p class="small muted mb-0">
+            저점에서 반등할 때 전체 하락 폭의 61.8%를 되돌린 가격을 1차 목표가로 참고합니다.
+            계산식은 <span class="mono">저점 + (고점 − 저점) × 0.618</span>이고, 위 계산기에서 원화까지 환산됩니다.
+          </p>
+        </div>
+        <div class="card">
+          <h3>지표만 보면 바닥을 알 수 있나요?</h3>
+          <p class="small muted mb-0">
+            알 수 없습니다. 지표는 과거 바닥에서 자주 관측된 조건일 뿐 미래를 보장하지 않습니다.
+            여러 신호가 동시에 켜지는지 참고하되, 투자 판단과 책임은 본인에게 있습니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-hidden="true">
+      <span class="ad-label">ADVERTISEMENT</span>
+      애드센스 승인 후 이 자리에 광고가 표시됩니다
+    </div>
+
+    <div class="disclaimer-box">
+      <strong>투자 유의</strong> — 이 사이트의 모든 수치와 글은 정보 제공 목적이며, 특정 자산의 매수·매도 권유가 아닙니다.
+      가격 데이터는 CoinGecko 공개 API를 사용하고 실시간 연결이 실패하면 마지막 확인값으로 표시됩니다.
+      가상자산은 원금 전액 손실이 가능한 고위험 자산이며, 투자 판단과 그 결과에 대한 책임은 투자자 본인에게 있습니다.
+      <a href="about.html#disclaimer">전체 면책 고지</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">₿</span>
+          비트사이클 <span class="brand-sub">BTCYCLE</span>
+        </a>
+        <p>비트코인 사이클을 숫자로 읽는 무료 도구와 가이드. 매수 추천이 아니라, 스스로 판단할 수 있는 계산기를 만듭니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4>도구</h4>
+        <ul>
+          <li><a href="index.html#mdd">MDD 계산기</a></li>
+          <li><a href="index.html#fibonacci">피보나치 계산기</a></li>
+          <li><a href="index.html#checklist-section">저점 체크리스트</a></li>
+          <li><a href="index.html#cycles">역대 약세장 비교</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>사이트</h4>
+        <ul>
+          <li><a href="guides/index.html">가이드</a></li>
+          <li><a href="about.html">소개·데이터 출처</a></li>
+          <li><a href="contact.html">문의하기</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">
+      본 사이트는 정보 제공을 목적으로 하며 투자 자문·권유가 아닙니다. 표시되는 가격은 지연되거나 부정확할 수 있습니다.
+      © <span data-year>2026</span> 비트사이클. All rights reserved.
+    </p>
+    <div class="footer-bottom">
+      <span>데이터: CoinGecko 공개 API · 역대 약세장 수치는 공개 보도를 정리한 참고값</span>
+      <span><a href="privacy.html">개인정보처리방침</a> · <a href="about.html">운영자 정보</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/common.js" defer></script>
+<script src="assets/js/btc-data.js" defer></script>
+<script src="assets/js/dashboard.js" defer></script>
+</body>
+</html>

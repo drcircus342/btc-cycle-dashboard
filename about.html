@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소개 및 데이터 출처 | 비트사이클</title>
+<meta name="description" content="비트사이클은 비트코인 사이클 지표를 누구나 계산해 볼 수 있게 만든 무료 정보 사이트입니다. 운영 방침, 데이터 출처, 편집 원칙과 투자 유의 사항을 안내합니다.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://btc-cycle-dashboard.vercel.app/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="비트사이클">
+<meta property="og:title" content="소개 및 데이터 출처 | 비트사이클">
+<meta property="og:description" content="운영 방침, 데이터 출처, 편집 원칙, 투자 유의 사항.">
+<meta property="og:url" content="https://btc-cycle-dashboard.vercel.app/about.html">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">₿</span>비트사이클 <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="index.html">대시보드</a>
+      <a href="guides/index.html">가이드</a>
+      <a href="about.html">소개</a>
+      <a href="contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <span class="eyebrow">About</span>
+      <h1>비트사이클 소개</h1>
+      <p class="hero-lead">
+        비트코인 사이클을 숫자로 읽는 무료 도구와 해설을 만듭니다.
+        감으로 "바닥이다"라고 말하는 대신, 직접 계산해 볼 수 있는 화면을 제공하는 것이 목표입니다.
+      </p>
+    </section>
+
+    <div class="prose-page">
+      <h2>무엇을 하는 사이트인가요</h2>
+      <p>
+        비트사이클은 비트코인의 현재가, 사상 최고가 대비 낙폭(MDD), 역대 약세장 비교,
+        피보나치 되돌림 목표가, 저점 체크리스트를 한 화면에서 제공하는 <strong>무료 웹 도구</strong>입니다.
+        회원가입, 앱 설치, 결제가 필요 없으며 모든 계산은 방문자의 브라우저에서 이루어집니다.
+      </p>
+      <p>
+        함께 제공하는 가이드 글은 각 지표의 계산 원리와 함께 <strong>어디서 틀릴 수 있는지</strong>를 명시합니다.
+        특정 가격대를 목표로 제시하거나 매수 시점을 알려 주는 사이트가 아닙니다.
+      </p>
+
+      <h2>운영자</h2>
+      <p>
+        비트사이클은 비트코인 사이클과 온체인 지표를 공부하는 개인 운영자가 만들고 관리합니다.
+        본업과 무관하게, 투자 공부 과정에서 정리한 계산 도구와 해설을 공개하는 목적으로 운영됩니다.
+        별도의 투자 자문업·금융업 등록은 하지 않았으며, 그런 서비스를 제공하지 않습니다.
+      </p>
+      <p class="small muted">
+        운영자 정보 및 사업자 관련 표기는 도메인·광고 운영 형태가 확정된 뒤 이 페이지에 보완됩니다.
+      </p>
+
+      <h2>편집 원칙</h2>
+      <ul>
+        <li><strong>계산은 투명하게.</strong> 모든 계산식은 가이드 글에 공개하고, 화면에서 직접 값을 바꿔 확인할 수 있게 합니다.</li>
+        <li><strong>수치는 출처와 함께.</strong> 과거 가격·낙폭 데이터는 공개 자료를 정리해 쓰고, 기준(장중/종가)이 다르면 따로 표시합니다.</li>
+        <li><strong>한계를 같이 씁니다.</strong> 지표가 맞았던 사례만이 아니라, 틀렸던 사례와 후행성도 함께 적습니다.</li>
+        <li><strong>광고는 콘텐츠를 방해하지 않는 선에서.</strong> 본문을 가리거나 오해를 유도하는 광고 배치는 하지 않습니다.</li>
+        <li><strong>오류는 고칩니다.</strong> 잘못된 수치를 발견하면 <a href="contact.html">문의</a>로 알려 주세요. 확인 후 수정하고 수정일을 남깁니다.</li>
+      </ul>
+
+      <h2 id="sources">데이터 출처</h2>
+      <ul>
+        <li>
+          <strong>실시간 시세</strong> — <a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko</a> 공개 API
+          (<span class="mono">/coins/markets</span>, <span class="mono">/simple/price</span>). 무료 공개 API이므로 지연·제한이 있을 수 있습니다.
+        </li>
+        <li>
+          <strong>역대 약세장 수치</strong> — 각 사이클의 장중 고점·저점을 공개 보도와 시장 데이터로 정리한 참고값입니다.
+          거래소·데이터 제공처에 따라 수백 달러 차이가 날 수 있습니다.
+        </li>
+        <li>
+          <strong>이번 사이클 관련 보도</strong> —
+          <a href="https://www.tokenpost.kr/news/cryptocurrency/442131" target="_blank" rel="noopener">토큰포스트(2026.11.21, 낙폭 56.3%)</a>,
+          <a href="https://www.tokenpost.kr/news/cryptocurrency/446966" target="_blank" rel="noopener">토큰포스트(2026.12.01, 11월 -23.12%)</a>,
+          <a href="https://finzoom.kr/" target="_blank" rel="noopener">핀줌(2026.11.24, 사이클 비교표)</a>,
+          <a href="https://www.blockmedia.co.kr/archives/1169650" target="_blank" rel="noopener">블록미디어(2026.11.23, 411일 최장 하락)</a>
+        </li>
+        <li>
+          <strong>파이 사이클 바텀</strong> — Trader Dončić의 공개 지표 설명과
+          <a href="https://charts.bitbo.io/pi-cycle-bottom/" target="_blank" rel="noopener">Bitbo 해설</a>,
+          <a href="https://cryptokeyhole.com/learn/pi-cycle-bottom/" target="_blank" rel="noopener">CryptoKeyhole 해설</a>을 참고했습니다.
+        </li>
+        <li><strong>퓨엘 멀티플·MVRV 등 온체인 지표</strong> — Glassnode, Bitcoin Magazine Pro 등 공개 지표 페이지에서 확인할 수 있습니다.</li>
+      </ul>
+      <p class="small muted">
+        시세 API 연결에 실패하면 마지막으로 확인된 기준값을 화면에 표시하고, 그 사실을 화면에 명시합니다.
+        표시된 값이 항상 최신이라고 가정하지 마세요.
+      </p>
+
+      <h2 id="disclaimer">투자 유의 및 면책 고지</h2>
+      <div class="disclaimer-box">
+        <p>
+          <strong>본 사이트가 제공하는 모든 정보는 일반적인 정보 제공 목적이며, 금융투자상품의 매매·투자 자문·권유에 해당하지 않습니다.</strong>
+        </p>
+        <ul>
+          <li>표시되는 가격·낙폭·지표는 지연되거나 부정확할 수 있으며, 제공처의 사정에 따라 중단될 수 있습니다.</li>
+          <li>과거의 사이클 패턴과 지표 값은 미래의 가격을 예측하지 않습니다.</li>
+          <li>가상자산은 원금 전액 손실이 가능한 고위험 자산입니다. 투자 판단과 그 결과에 대한 책임은 투자자 본인에게 있습니다.</li>
+          <li>본 사이트의 내용을 근거로 한 투자 손실에 대해 운영자는 책임을 지지 않습니다.</li>
+          <li>세금·수수료·환율은 계산에 포함되지 않았으며, 실제 수익과 다를 수 있습니다.</li>
+        </ul>
+        <p class="mb-0">
+          시세 데이터의 저작권은 제공처에 있으며, 본 사이트는 공개 API 이용 약관의 범위 안에서 데이터를 표시합니다.
+        </p>
+      </div>
+
+      <h2>문의</h2>
+      <p>
+        데이터 오류 제보, 내용 정정 요청, 제휴 문의는 <a href="contact.html">문의 페이지</a>를 이용해 주세요.
+        투자 종목 추천이나 매매 시점 문의에는 답변드리지 않습니다.
+      </p>
+      <p class="small muted">최종 수정일: 2026년 12월 8일</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 비트사이클 · 정보 제공 목적, 투자 권유 아님</span>
+      <span><a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/common.js" defer></script>
+</body>
+</html>
