@@ -40,12 +40,15 @@ btc-cycle-dashboard/
 │   └── cycle-return-multiple.html      사이클별 상승 배수
 ├── assets/
 │   ├── css/style.css               전체 스타일 (다크 테마, 반응형)
+│   ├── data/btc-history.json       백테스트용 비트코인 주봉 종가 + 파생 지표 (2015.01~)
 │   ├── js/btc-data.js              시세 로더 + 포맷터 (fallback/cache 처리)
 │   ├── js/dashboard.js             계산기·체크리스트 로직
 │   ├── js/cashflow.js              현금흐름 계산기 로직 (역산·시뮬레이션·SVG 차트)
 │   ├── js/peak.js                  고점 예측 로직 (과열 점수·자동 조회·배수·피보나치·분할 익절)
+│   ├── js/backtest.js              전략 백테스팅 시뮬레이터 (주봉 규칙·TWR 수익률·SVG 차트)
 │   ├── js/common.js                공통 UI (모바일 메뉴 등)
 │   └── img/ favicon.svg, og-cover.png
+├── tools/build-btc-history.py      btc-history.json 재생성 스크립트 (Bitstamp·ECB 환율)
 ├── sitemap.xml / robots.txt / ads.txt
 └── README.md
 ```
@@ -110,6 +113,21 @@ grep -rl "bitcyclelab.com" . \
 | `assets/js/dashboard.js` | `CYCLE` | 현재 사이클 저점(`lowUsd`, `lowDate`). 더 낮은 저점이 나오면 갱신 |
 | `index.html` | 역대 사이클 표 | 과거 사이클 수치는 정적 데이터. 필요 시 수정 |
 | `sitemap.xml` | `lastmod` | 글 수정 시 날짜 갱신 |
+| `assets/data/btc-history.json` | 전체 | 백테스트용 주봉 데이터. 아래 명령으로 재생성 |
+
+### 백테스트 데이터 재생성
+
+`strategies.html`의 백테스트 시뮬레이터는 `assets/data/btc-history.json`만 읽습니다.
+가격이 더 쌓이면 아래처럼 파일을 다시 만들고 커밋하세요 (외부 라이브러리 불필요, 파이썬 3 표준 라이브러리만 사용).
+
+```bash
+python3 tools/build-btc-history.py assets/data/btc-history.json
+```
+
+- 가격: Bitstamp BTC/USD 일봉 공개 API → 주봉(월~일, UTC) 종가
+- 환율: ECB 기준환율 USD/KRW (Frankfurter API)를 주 단위로 적용
+- 함께 계산해 저장하는 값: 전고점, 전고점 대비 낙폭(%), 50주선, 200주선, 사이클 저점
+- 마지막 주는 진행 중인 주이므로 종가가 계속 바뀝니다.
 
 ### CoinGecko 호출 제한(선택 사항)
 

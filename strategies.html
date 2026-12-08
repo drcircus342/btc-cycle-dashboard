@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-5269886012356494">
 <title>비트코인 투자 전략 비교 — 세일러·헤이즈·코웬·우드 등 8인 전략 나란히 보기 | 비트사이클</title>
-<meta name="description" content="마이클 세일러, 아서 헤이즈, 벤자민 코웬, 윌리 우, 캐시 우드, 피터 브란트, 라울 팔, 플랜B의 공개된 비트코인 투자 전략을 매수 기준·매도 규칙·지표·약점까지 나란히 비교합니다. 최대 3개까지 골라 대조하고, 내 전략을 추가해 링크로 공유할 수 있습니다.">
+<meta name="description" content="마이클 세일러, 아서 헤이즈, 벤자민 코웬, 윌리 우, 캐시 우드, 피터 브란트, 라울 팔, 플랜B의 공개된 비트코인 투자 전략을 매수 기준·매도 규칙·지표·약점까지 나란히 비교합니다. 2015년부터 실제 비트코인 주봉 가격으로 전략별 수익률·CAGR·최대 낙폭을 돌려 보는 백테스트 시뮬레이터와 내 전략 추가·링크 공유를 지원합니다.">
 <meta name="keywords" content="비트코인 투자 전략, 마이클 세일러, 아서 헤이즈, 벤자민 코웬, 윌리 우, 캐시 우드, 피터 브란트, 라울 팔, 플랜B, 리스크 메트릭, 주식대비흐름, 온체인 지표, 투자 전략 비교">
 <meta name="author" content="비트사이클 편집팀">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -109,6 +109,14 @@
             "@type": "Answer",
             "text": "섞을 수는 있지만 신호는 하나로 정해야 합니다. 서로 다른 지표가 동시에 매수·매도 신호를 내면 결국 감정으로 결정하게 됩니다. 실전에서는 분할 매수, 미리 정한 매도 규칙, 손절선처럼 여덟 전략에 공통된 원칙만 가져오고, 진입·이탈 신호는 한 전략에서만 쓰는 편이 안전합니다."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "백테스트 수익률을 그대로 믿어도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "과거 가격에 규칙을 적용한 결과일 뿐 미래 수익률이 아닙니다. 2015년부터 실제 Bitstamp 주봉 종가를 쓰지만 수수료·세금·슬리피지를 0으로 두었고, 전문가 전략은 공개된 철학을 200주선·낙폭·50주선 같은 규칙으로 근사한 것이라 실제 펀드 수익률과 다릅니다. 같은 규칙도 시작 시점과 매매 주기에 따라 결과가 크게 달라지므로 전략끼리 상대 비교하는 용도로 보세요."
+          }
         }
       ]
     },
@@ -161,6 +169,7 @@
         <span class="cf-fact">유형 필터 <strong>4가지</strong></span>
         <span class="cf-fact">나란히 비교 <strong>최대 3개</strong></span>
         <span class="cf-fact">내 전략 <strong>추가·링크 공유</strong></span>
+        <span class="cf-fact">과거 백테스트 <strong>2015~2026 실데이터</strong></span>
         <span class="cf-fact">공개 자료 기준 <strong>2026년 12월</strong></span>
       </div>
     </div>
@@ -604,12 +613,187 @@
     </div>
   </section>
 
-  <!-- ============================ 03 · 한눈에 비교표 ============================ -->
+  <!-- ============================ 03 · 백테스트 시뮬레이터 ============================ -->
+  <section class="section" id="backtest">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">03 · Backtest Simulator</span>
+          <h2>과거 실제 가격으로 돌려 보는 백테스팅</h2>
+          <p>2015년 1월부터 이번 주까지 실제 비트코인 주봉 종가로 여섯 전략과 내 전략을 <strong>같은 기간·같은 금액</strong>으로 굴려 봅니다. 결과는 과거 사실이고, 미래 수익률이 아닙니다.</p>
+        </div>
+        <span class="badge badge-btc" id="btDataBadge">가격 데이터 불러오는 중</span>
+      </div>
+
+      <!-- 조건 설정 -->
+      <div class="card bt-setup">
+        <div class="bt-setup-grid">
+          <div class="field">
+            <label for="btPreset">시뮬레이션 기간</label>
+            <select class="select" id="btPreset">
+              <option value="all">전체 기간 (2015.01~)</option>
+              <option value="y1">최근 1년</option>
+              <option value="bear2022">2022 약세장 바닥부터 (2022.11~)</option>
+              <option value="cycle2020">2020 반감기 사이클부터 (2020.05~)</option>
+              <option value="peak2017">2017 고점부터 (2017.12~)</option>
+              <option value="custom">직접 선택</option>
+            </select>
+          </div>
+          <div class="field bt-range" id="btRangeFields" hidden>
+            <label for="btStart">직접 선택 (연월)</label>
+            <div class="bt-range-row">
+              <input class="input" id="btStart" type="month" aria-label="시작 연월">
+              <span class="bt-range-tilde" aria-hidden="true">~</span>
+              <input class="input" id="btEnd" type="month" aria-label="종료 연월">
+            </div>
+          </div>
+          <div class="field">
+            <label id="btCurLabel">통화</label>
+            <div class="seg" role="radiogroup" aria-labelledby="btCurLabel">
+              <label><input type="radio" name="btCur" value="krw" checked><span>원화 ₩</span></label>
+              <label><input type="radio" name="btCur" value="usd"><span>달러 $</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="btInitial">초기 거치식</label>
+            <input class="input" id="btInitial" type="text" inputmode="numeric" value="10,000,000">
+          </div>
+          <div class="field">
+            <label for="btMonthly">월 추가 적립</label>
+            <input class="input" id="btMonthly" type="text" inputmode="numeric" value="500,000">
+          </div>
+        </div>
+        <p class="help" id="btMoneyHelp">첫 달에 초기 거치식만 넣고, 다음 달부터 매월 적립합니다. 받은 돈은 조건이 맞을 때까지 현금으로 두며 이자는 붙이지 않습니다. 원화 모드는 그 주의 원/달러 환율로 환산합니다.</p>
+
+        <!-- 내 전략 파라미터 -->
+        <div class="bt-custom" id="btCustomBox">
+          <div class="bt-custom-head">
+            <label class="bt-check"><input type="checkbox" id="btCustomInclude" checked><span>내 전략도 함께 시뮬레이션</span></label>
+            <span class="badge" id="btCustomName">내 전략</span>
+          </div>
+          <div class="bt-custom-grid">
+            <div class="field">
+              <label for="btBuyMode">매수 조건</label>
+              <select class="select" id="btBuyMode">
+                <option value="always">항상 적립 (매월 전액 매수)</option>
+                <option value="dd" selected>전고점 대비 -X% 이하일 때만</option>
+                <option value="ma">200주선 X배 이하일 때만</option>
+              </select>
+            </div>
+            <div class="field bt-val" id="btBuyValField">
+              <label for="btBuyVal">매수 기준</label>
+              <div class="slider-row">
+                <input type="range" id="btBuyRange" min="5" max="90" step="5" value="30" aria-label="매수 기준 슬라이더">
+                <input class="input" id="btBuyVal" type="number" min="5" max="90" step="5" value="30">
+              </div>
+              <p class="help" id="btBuyHelp">전고점 대비 -30% 이하일 때만 현금 전액을 매수합니다.</p>
+            </div>
+            <div class="field">
+              <label for="btSellMode">매도·리스크 조건</label>
+              <select class="select" id="btSellMode">
+                <option value="none">매도 안 함 (HODL)</option>
+                <option value="target">목표 수익률 +X%에서 20%씩 분할 익절</option>
+                <option value="ma">200주선 X배 이상에서 25%씩 분할 익절</option>
+                <option value="trail" selected>고점 대비 -X% 트레일링 손절</option>
+              </select>
+            </div>
+            <div class="field bt-val" id="btSellValField">
+              <label for="btSellVal">매도 기준</label>
+              <div class="slider-row">
+                <input type="range" id="btSellRange" min="5" max="90" step="5" value="20" aria-label="매도 기준 슬라이더">
+                <input class="input" id="btSellVal" type="number" min="5" max="90" step="5" value="20">
+              </div>
+              <p class="help" id="btSellHelp">보유 중 최고가에서 -20% 내려오면 전량 매도하고, 매수 조건이 다시 맞을 때 재진입합니다.</p>
+            </div>
+          </div>
+          <p class="help" id="btCustomNote" hidden></p>
+        </div>
+      </div>
+
+      <!-- 차트 -->
+      <div class="card bt-chart-card">
+        <div class="bt-chart-head">
+          <div>
+            <h3>누적 수익률 추이</h3>
+            <p class="small muted" id="btRangeSummary">기간을 계산하는 중입니다.</p>
+          </div>
+          <div class="bt-chart-tools">
+            <div class="seg bt-scale" role="radiogroup" aria-label="차트 세로축 눈금">
+              <label><input type="radio" name="btScale" value="linear" checked><span>선형</span></label>
+              <label><input type="radio" name="btScale" value="log"><span>로그</span></label>
+            </div>
+            <div class="bt-legend" id="btLegend" aria-label="차트에 표시할 전략"><!-- backtest.js --></div>
+          </div>
+        </div>
+        <div class="bt-chart-wrap" id="btChartWrap">
+          <div class="chart-box bt-chart" id="btChartBox"><!-- SVG --></div>
+          <div class="bt-tip" id="btTip" hidden role="status" aria-live="polite"></div>
+        </div>
+        <p class="help">위 체크박스로 차트에 표시할 전략을 고를 수 있습니다. 수익률 차이가 크면 <strong>로그</strong> 눈금이 읽기 쉽습니다. 그래프 위에 마우스를 올리면 그 달의 전략별 수익률이 나옵니다.</p>
+      </div>
+
+      <!-- 성과 비교표 -->
+      <div class="table-wrap bt-table-wrap">
+        <table class="data bt-table">
+          <caption class="visually-hidden">전략별 총 투자원금, 최종 평가금액, 수익금, 총 수익률, CAGR, 전략 최대 낙폭, 현금 비중, 매매 횟수 비교</caption>
+          <thead>
+            <tr>
+              <th scope="col">전략 · 근사 규칙</th>
+              <th scope="col">총 투자원금</th>
+              <th scope="col">최종 평가금액</th>
+              <th scope="col">수익금</th>
+              <th scope="col">총 수익률</th>
+              <th scope="col">CAGR</th>
+              <th scope="col">전략 MDD</th>
+              <th scope="col">현금 비중</th>
+              <th scope="col">매매(매수/매도)</th>
+            </tr>
+          </thead>
+          <tbody id="btRows"><tr><td colspan="9" class="bt-error">계산 중입니다…</td></tr></tbody>
+        </table>
+        <div class="table-note" id="btTableNote">가격 데이터를 불러오는 중입니다.</div>
+      </div>
+      <p class="table-hint">좌우로 넘기면 모든 항목을 볼 수 있습니다 →</p>
+
+      <div class="grid grid-2 mt-2">
+        <div class="card card-quiet">
+          <h3>시뮬레이션 단순화 가정</h3>
+          <ul class="bt-assume">
+            <li><strong>가격</strong> — Bitstamp BTC/USD 일봉을 주봉(월~일, UTC) 종가로 묶어 씁니다. <span id="btLastDate">—</span>까지의 실제 조회값입니다.</li>
+            <li><strong>환율</strong> — 원화 모드는 ECB 기준환율(USD/KRW)을 그 주 값으로 적용합니다. 원화 수익률에는 환차가 포함됩니다.</li>
+            <li><strong>매매 시점</strong> — 판단과 주문은 그 달 첫 주 종가에 한 번만 합니다. 일중 매매·부분 체결은 다루지 않습니다.</li>
+            <li><strong>비용</strong> — 거래소 수수료, 슬리피지, 세금(국내 양도세 등)을 0으로 둡니다. 실제 수익률은 이보다 낮습니다.</li>
+            <li><strong>현금</strong> — 대기 현금에 이자를 붙이지 않습니다. 예금 이자만큼 전략이 불리하게 계산됩니다.</li>
+            <li><strong>CAGR</strong> — 기간이 1개월이라도 연 복리로 환산한 값이라 짧은 기간에서는 크게 흔들립니다.</li>
+          </ul>
+        </div>
+        <div class="card card-quiet">
+          <h3>전문가 전략은 이렇게 근사했습니다</h3>
+          <ul class="bt-assume">
+            <li><strong>세일러형</strong> — 발행·조달 구조는 개인이 재현할 수 없으므로 “하락에 가중 적립, 매도 없음”만 가져왔습니다.</li>
+            <li><strong>코웬형</strong> — 공개되지 않은 리스크 메트릭 대신 200주선과 전고점 낙폭으로 밴드를 근사했습니다.</li>
+            <li><strong>플랜B형</strong> — S2F 목표가 대신 200주선과 반감기 경과 기간을 신호로 썼습니다.</li>
+            <li><strong>브란트형</strong> — 패턴 판독은 자의적이라 50주선 돌파와 -20% 트레일링 손절로 단순화했습니다.</li>
+            <li><strong>헤이즈·팔형</strong> — 유동성·ISM 데이터 없이 50주선 위험 선호/회피만 남겼습니다.</li>
+          </ul>
+          <p class="small muted mt-2 mb-0">이 숫자는 <strong>공개된 철학을 가격·이동평균·낙폭 규칙으로 근사한 참고 시뮬레이션</strong>이며, 실제 펀드·개인의 수익률과 다릅니다.</p>
+        </div>
+      </div>
+
+      <p class="bt-src">
+        데이터: <a href="https://www.bitstamp.net/api/v2/ohlc/btcusd/" target="_blank" rel="noopener noreferrer">Bitstamp BTC/USD 일봉</a> ·
+        <a href="https://www.frankfurter.app/" target="_blank" rel="noopener noreferrer">ECB 기준환율(USD/KRW)</a> ·
+        기준일 <strong id="btLastDate2">—</strong> · 200주선은 최근 200개 주봉 종가의 단순평균입니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================ 04 · 한눈에 비교표 ============================ -->
   <section class="section" id="summary">
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">03 · At a Glance</span>
+          <span class="eyebrow">04 · At a Glance</span>
           <h2>한눈에 보는 비교표</h2>
           <p>매매 빈도, 하락장 대응, 초보자 적합도를 같은 기준으로 정리했습니다.</p>
         </div>
@@ -709,7 +893,7 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">04 · My Strategy</span>
+          <span class="eyebrow">05 · My Strategy</span>
           <h2>내 전략 추가 · 링크로 공유하기</h2>
           <p>내 규칙을 카드로 만들면 보드에 바로 붙고, 링크로 보내면 상대 화면에도 그대로 나타납니다.</p>
         </div>
@@ -749,6 +933,25 @@
                 <label for="stLine">한 줄 소개 <strong class="muted">(선택)</strong></label>
                 <input class="input" id="stLine" name="line" type="text" maxlength="120" placeholder="예: 바닥은 모르니 구간으로 산다">
               </div>
+              <div class="field is-wide">
+                <label>백테스트 규칙 <strong class="muted">(선택 · 시뮬레이터 연결)</strong></label>
+                <div class="st-bt-grid">
+                  <select class="select" id="stBtBuy" aria-label="백테스트 매수 조건">
+                    <option value="always">매수 · 항상 적립</option>
+                    <option value="dd" selected>매수 · 전고점 대비 -X% 이하</option>
+                    <option value="ma">매수 · 200주선 X배 이하</option>
+                  </select>
+                  <input class="input" id="stBtBuyVal" type="number" min="0.1" max="900" step="1" value="30" aria-label="매수 기준 값">
+                  <select class="select" id="stBtSell" aria-label="백테스트 매도 조건">
+                    <option value="none">매도 · 안 함 (HODL)</option>
+                    <option value="target">매도 · 목표 수익 +X%에서 분할</option>
+                    <option value="ma">매도 · 200주선 X배 이상에서 분할</option>
+                    <option value="trail" selected>매도 · 고점 대비 -X% 손절</option>
+                  </select>
+                  <input class="input" id="stBtSellVal" type="number" min="0.1" max="900" step="1" value="20" aria-label="매도 기준 값">
+                </div>
+                <p class="help">이 규칙으로 과거 가격을 돌린 결과를 카드의 <strong>시뮬레이터에서 보기</strong>로 바로 열 수 있습니다. 낙폭·수익률은 %, 200주선 기준은 배 단위입니다.</p>
+              </div>
             </div>
 
             <div class="st-form-foot">
@@ -763,7 +966,7 @@
             <input class="input" id="stShareUrl" type="text" readonly aria-label="공유 링크">
             <button class="btn btn-sm" id="stCopy" type="button">복사</button>
           </div>
-          <p class="help">공유 링크에는 이 전략 한 건만 담깁니다. 이름·연락처 같은 개인정보는 넣지 마세요.</p>
+          <p class="help">공유 링크에는 이 전략 한 건과 백테스트 규칙만 담깁니다. 이름·연락처 같은 개인정보는 넣지 마세요.</p>
         </div>
 
         <div class="card">
@@ -788,7 +991,7 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">05 · Choose Yours</span>
+          <span class="eyebrow">06 · Choose Yours</span>
           <h2>투자 성향별 선택 가이드</h2>
           <p>전략은 좋고 나쁨보다, 내가 감당할 수 있는 시간·지식·자금과 맞는지가 먼저입니다.</p>
         </div>
@@ -857,7 +1060,7 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">06 · Sources</span>
+          <span class="eyebrow">07 · Sources</span>
           <h2>확인한 공개 자료</h2>
           <p>카드의 내용은 아래 자료에서 확인한 공개 발언과 문서를 요약한 것입니다. 직접 읽어 보시길 권합니다.</p>
         </div>
@@ -922,6 +1125,10 @@
           <h3>여러 전략을 섞어서 써도 되나요?</h3>
           <p class="small muted mb-0">섞을 수는 있지만 신호는 하나로 정해야 합니다. 서로 다른 지표가 동시에 매수·매도 신호를 내면 결국 감정으로 결정하게 됩니다. 분할 매수, 미리 정한 매도 규칙, 손절선처럼 공통 원칙만 가져오고 진입·이탈 신호는 한 전략에서만 쓰는 편이 안전합니다.</p>
         </div>
+        <div class="card">
+          <h3>백테스트 수익률을 그대로 믿어도 되나요?</h3>
+          <p class="small muted mb-0">과거 가격에 규칙을 적용한 결과일 뿐 미래 수익률이 아닙니다. 수수료·세금·슬리피지를 0으로 두었고, 전문가 전략은 공개된 철학을 200주선·낙폭·50주선 같은 규칙으로 근사한 것이라 실제 펀드 수익률과 다릅니다. 같은 규칙도 시작 시점과 매매 주기에 따라 결과가 크게 달라지므로, 전략끼리 <strong>상대 비교</strong>하는 용도로 보세요.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -959,6 +1166,7 @@
           <li><a href="index.html">저점 대시보드</a></li>
           <li><a href="cashflow.html">현금흐름 계산기</a></li>
           <li><a href="strategies.html">전략 비교</a></li>
+          <li><a href="strategies.html#backtest">전략 백테스트</a></li>
           <li><a href="index.html#mdd">MDD 계산기</a></li>
           <li><a href="index.html#fibonacci">피보나치 계산기</a></li>
         </ul>
@@ -985,6 +1193,7 @@
 </footer>
 
 <script src="assets/js/common.js" defer></script>
+<script src="assets/js/backtest.js" defer></script>
 <script src="assets/js/strategies.js" defer></script>
 </body>
 </html>

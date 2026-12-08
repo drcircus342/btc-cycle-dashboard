@@ -1723,3 +1723,200 @@ table.data.st-summary th:nth-child(4),
 table.data.st-summary td:nth-child(4),
 table.data.st-summary th:nth-child(6),
 table.data.st-summary td:nth-child(6) { white-space: normal; }
+
+/* ==========================================================================
+   전략 백테스트 시뮬레이터 (strategies.html #backtest)
+   ========================================================================== */
+.bt-setup { padding: 20px; }
+.bt-setup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  gap: 12px 14px;
+  align-items: end;
+}
+.bt-setup-grid .field { margin-bottom: 0; }
+.bt-range-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+}
+.bt-range-row .input { padding: 9px 8px; font-size: 0.86rem; }
+.bt-range-tilde { color: var(--muted-2); font-weight: 700; }
+.bt-setup .help { margin-top: 10px; }
+
+.bt-custom {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+}
+.bt-custom-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.bt-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+}
+.bt-check input { width: 16px; height: 16px; accent-color: var(--btc); cursor: pointer; }
+.bt-custom-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(228px, 1fr));
+  gap: 12px 14px;
+}
+.bt-custom-grid .field { margin-bottom: 0; }
+.bt-custom-grid .help { margin: 6px 0 0; }
+.bt-custom-grid .slider-row { grid-template-columns: minmax(0, 1fr) 84px; }
+#btCustomNote {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(247, 147, 26, 0.35);
+  border-radius: 9px;
+  background: var(--btc-soft);
+  color: #f3d7ae;
+  font-size: 0.8rem;
+}
+
+/* 차트 카드 */
+.bt-chart-card { margin-top: 16px; padding-bottom: 16px; }
+.bt-chart-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.bt-chart-head h3 { margin: 0 0 2px; font-size: 1.05rem; }
+.bt-chart-head p { margin: 0; }
+.bt-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.bt-lg {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.bt-lg input { width: 14px; height: 14px; accent-color: var(--btc); cursor: pointer; }
+.bt-lg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+.bt-lg input:not(:checked) + i { opacity: 0.3; }
+.bt-lg input:not(:checked) ~ span { opacity: 0.5; }
+.bt-chart-wrap { position: relative; }
+.bt-chart-empty { padding: 40px 0; text-align: center; color: var(--muted-2); font-size: 0.86rem; }
+.bt-tip {
+  position: absolute;
+  z-index: 5;
+  min-width: 168px;
+  max-width: 240px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(9, 14, 23, 0.96);
+  box-shadow: var(--shadow);
+  font-size: 0.74rem;
+  line-height: 1.5;
+  pointer-events: none;
+}
+.bt-tip strong { display: block; font-size: 0.76rem; color: var(--text); margin-bottom: 4px; }
+.bt-tip-row { display: flex; align-items: center; gap: 6px; }
+.bt-tip-row i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+.bt-tip-row em { font-style: normal; color: var(--muted); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bt-tip-row b { font-variant-numeric: tabular-nums; color: var(--text); }
+
+/* 성과표 */
+.bt-table-wrap { margin-top: 16px; }
+table.data.bt-table { min-width: 940px; }
+table.data.bt-table td:first-child { min-width: 190px; }
+.bt-table td .bt-rule {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--muted-2);
+  font-weight: 400;
+  white-space: normal;
+}
+.bt-table td .bt-best { margin-left: 6px; vertical-align: 1px; }
+.bt-table .bt-up { color: var(--up); font-weight: 700; }
+.bt-table .bt-down { color: var(--down); font-weight: 700; }
+.bt-table tr.is-best td { background: rgba(34, 197, 94, 0.05); }
+.bt-table tr.bt-row-custom td { background: rgba(236, 72, 153, 0.06); }
+.bt-table tr.bt-row-custom.is-best td { background: rgba(34, 197, 94, 0.06); }
+.bt-error { text-align: center !important; color: var(--muted); padding: 26px 14px !important; white-space: normal !important; }
+
+.bt-assume { margin: 0; padding-left: 1.1em; font-size: 0.84rem; color: var(--muted); }
+.bt-assume li { margin-bottom: 6px; line-height: 1.6; }
+.bt-assume li strong { color: var(--text); }
+.bt-src { margin: 14px 0 0; font-size: 0.76rem; color: var(--muted-2); }
+.bt-src strong { color: var(--muted); }
+
+@media (max-width: 760px) {
+  .bt-setup { padding: 16px; }
+  .bt-setup-grid { grid-template-columns: 1fr 1fr; }
+  .bt-setup-grid .field:first-child,
+  .bt-setup-grid .bt-range { grid-column: 1 / -1; }
+  .bt-custom-grid { grid-template-columns: 1fr; }
+  .bt-chart-head { flex-direction: column; gap: 8px; }
+  .bt-legend { font-size: 0.72rem; }
+  .bt-chart-head h3 { font-size: 1rem; }
+}
+@media (max-width: 420px) {
+  .bt-setup-grid { grid-template-columns: 1fr; }
+  .bt-setup-grid .field:first-child,
+  .bt-setup-grid .bt-range { grid-column: auto; }
+}
+
+/* 내 전략 폼 — 백테스트 규칙 입력 */
+.st-bt-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) 78px;
+  gap: 8px;
+}
+.st-bt-grid .input { padding: 9px 10px; font-size: 0.88rem; }
+@media (max-width: 420px) {
+  .st-bt-grid { grid-template-columns: minmax(0, 1fr) 70px; }
+}
+
+/* 카드의 백테스트 규칙 줄 */
+.st-bt-line {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  background: #0b1220;
+}
+.st-bt-line strong { color: var(--text); }
+
+/* 차트 도구 모음(눈금 토글 + 범례) */
+.bt-chart-tools {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.bt-scale { flex: none; }
+.bt-scale span { padding: 6px 10px; font-size: 0.76rem; }
+@media (max-width: 760px) {
+  .bt-chart-tools { justify-content: flex-start; }
+}
+
+@media (max-width: 760px) {
+  table.data.bt-table { min-width: 860px; font-size: 0.82rem; }
+  table.data.bt-table td:first-child { min-width: 138px; }
+  table.data.bt-table td .bt-rule { font-size: 0.68rem; }
+  table.data.bt-table .bt-best { display: inline-block; margin: 4px 0 0; }
+}

@@ -98,6 +98,55 @@
     writeJSON(LS_MINE, list.slice(0, MAX_MINE));
   }
 
+  /* ---------- 백테스트 규칙(내 전략 ↔ 시뮬레이터 연결) ---------- */
+  var BT_BUY = { always: "항상 적립", dd: "전고점 대비 -{v}% 이하 매수", ma: "200주선 {v}배 이하 매수" };
+  var BT_SELL = { none: "매도 없음", target: "수익 +{v}%에서 20%씩 익절", ma: "200주선 {v}배 이상 25%씩 익절", trail: "보유 최고가 -{v}% 손절" };
+
+  function btLabel(bt) {
+    if (!bt) return "";
+    var buy = (BT_BUY[bt.buyMode] || BT_BUY.dd).replace("{v}", String(bt.buyVal));
+    var sell = (BT_SELL[bt.sellMode] || BT_SELL.none).replace("{v}", String(bt.sellVal));
+    return buy + " · " + sell;
+  }
+
+  function readBtFromForm() {
+    var buyMode = document.getElementById("stBtBuy").value;
+    var sellMode = document.getElementById("stBtSell").value;
+    var buyVal = parseFloat(document.getElementById("stBtBuyVal").value);
+    var sellVal = parseFloat(document.getElementById("stBtSellVal").value);
+    if (isNaN(buyVal)) buyVal = buyMode === "ma" ? 1 : 30;
+    if (isNaN(sellVal)) sellVal = sellMode === "ma" ? 2.5 : (sellMode === "target" ? 100 : 20);
+    if (!BT_BUY[buyMode]) buyMode = "dd";
+    if (!BT_SELL[sellMode]) sellMode = "none";
+    return {
+      buyMode: buyMode, buyVal: clampBt(buyVal, 0.1, 900),
+      sellMode: sellMode, sellVal: clampBt(sellVal, 0.1, 900)
+    };
+  }
+
+  function clampBt(v, a, b) {
+    if (!isFinite(v)) return a;
+    return Math.round(Math.min(b, Math.max(a, v)) * 100) / 100;
+  }
+
+  function normalizeBt(bt) {
+    if (!bt || typeof bt !== "object") return null;
+    if (!BT_BUY[bt.buyMode] || !BT_SELL[bt.sellMode]) return null;
+    return {
+      buyMode: bt.buyMode, buyVal: clampBt(parseFloat(bt.buyVal), 0.1, 900),
+      sellMode: bt.sellMode, sellVal: clampBt(parseFloat(bt.sellVal), 0.1, 900)
+    };
+  }
+
+  function openInSimulator(bt, name) {
+    if (!bt || !window.BTCBacktest || !window.BTCBacktest.applyParams) {
+      msg("시뮬레이터를 아직 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.", true);
+      return;
+    }
+    window.BTCBacktest.applyParams(bt, name, { scroll: true });
+    msg("백테스트 시뮬레이터에서 ‘" + (name || "내 전략") + "’ 규칙을 적용했습니다.");
+  }
+
   /* ---------- 카드 만들기 (내 전략·공유 전략) ---------- */
   function buildCard(s) {
     var card = el("article", "st-card");
@@ -128,6 +177,13 @@
 
     if (s.line) card.appendChild(el("p", "st-line", s.line));
 
+    if (s.bt) {
+      var btLine = el("p", "st-bt-line");
+      btLine.appendChild(el("strong", null, "백테스트 규칙 · "));
+      btLine.appendChild(document.createTextNode(btLabel(s.bt)));
+      card.appendChild(btLine);
+    }
+
     card.appendChild(makeBlock("buy", "핵심 매수 기준", s.buy));
     card.appendChild(makeBlock("sell", "매도·리스크 관리", s.sell));
     if (s.ind) card.appendChild(makeBlock("ind", "참고 지표", s.ind));
@@ -143,6 +199,12 @@
     foot.appendChild(label);
 
     var actions = el("div", "pk-inline-btns");
+    if (s.bt) {
+      var simBtn = el("button", "btn btn-sm", "시뮬레이터에서 보기");
+      simBtn.type = "button";
+      simBtn.addEventListener("click", function () { openInSimulator(s.bt, s.name); });
+      actions.appendChild(simBtn);
+    }
     if (s.origin === "shared") {
       var save = el("button", "btn btn-sm", "내 보드에 저장");
       save.type = "button";
@@ -150,7 +212,8 @@
         var list = loadMine();
         list.unshift({
           id: "mine-" + Date.now(),
-          name: s.name, type: s.type, buy: s.buy, sell: s.sell, ind: s.ind, line: s.line
+          name: s.name, type: s.type, buy: s.buy, sell: s.sell, ind: s.ind, line: s.line,
+          bt: s.bt || null
         });
         saveMine(list);
         card.parentNode.removeChild(card);
@@ -199,7 +262,7 @@
     list.forEach(function (s) {
       var card = buildCard({
         id: s.id, name: s.name, type: s.type, buy: s.buy, sell: s.sell,
-        ind: s.ind, line: s.line, origin: "mine"
+        ind: s.ind, line: s.line, bt: s.bt, origin: "mine"
       });
       board.appendChild(card);
       if (mineList) {
@@ -380,6 +443,7 @@
   /* ---------- 공유 링크 ---------- */
   function encodeStrategy(s) {
     var payload = { v: 1, n: s.name, t: s.type, b: s.buy, s: s.sell, i: s.ind || "", l: s.line || "" };
+    if (s.bt) payload.q = { b: s.bt.buyMode, bv: s.bt.buyVal, s: s.bt.sellMode, sv: s.bt.sellVal };
     var bytes = new TextEncoder().encode(JSON.stringify(payload));
     var bin = "";
     for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
@@ -402,7 +466,8 @@
       buy: String(obj.b || "").slice(0, 500) || "작성자가 매수 조건을 비워 두었습니다.",
       sell: String(obj.s || "").slice(0, 500) || "작성자가 매도 조건을 비워 두었습니다.",
       ind: String(obj.i || "").slice(0, 200),
-      line: String(obj.l || "").slice(0, 160)
+      line: String(obj.l || "").slice(0, 160),
+      bt: obj.q ? normalizeBt({ buyMode: obj.q.b, buyVal: obj.q.bv, sellMode: obj.q.s, sellVal: obj.q.sv }) : null
     };
   }
 
@@ -416,7 +481,7 @@
     if (!name) { msg("전략 이름을 입력해 주세요.", true); document.getElementById("stName").focus(); return null; }
     if (!buy) { msg("매수 조건을 입력해 주세요.", true); document.getElementById("stBuy").focus(); return null; }
     if (!sell) { msg("매도·손절 조건을 입력해 주세요.", true); document.getElementById("stSell").focus(); return null; }
-    return { name: name, type: type, buy: buy, sell: sell, ind: ind, line: line };
+    return { name: name, type: type, buy: buy, sell: sell, ind: ind, line: line, bt: readBtFromForm() };
   }
 
   function showShare(s) {
@@ -456,7 +521,12 @@
     }
     var card = buildCard(s);
     board.insertBefore(card, board.firstChild);
-    msg("공유받은 전략을 보드 맨 위에 표시했습니다.");
+    if (s.bt && window.BTCBacktest && window.BTCBacktest.applyParams) {
+      window.BTCBacktest.applyParams(s.bt, s.name);
+      msg("공유받은 전략을 보드 맨 위에 표시했습니다. 아래 백테스트 시뮬레이터에도 같은 규칙을 적용했습니다.");
+    } else {
+      msg("공유받은 전략을 보드 맨 위에 표시했습니다.");
+    }
   }
 
   /* ---------- 이벤트 ---------- */
@@ -496,7 +566,7 @@
       }
       var item = {
         id: "mine-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
-        name: s.name, type: s.type, buy: s.buy, sell: s.sell, ind: s.ind, line: s.line
+        name: s.name, type: s.type, buy: s.buy, sell: s.sell, ind: s.ind, line: s.line, bt: s.bt
       };
       list.unshift(item);
       saveMine(list);
