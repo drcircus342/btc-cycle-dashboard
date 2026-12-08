@@ -1,0 +1,565 @@
+/* ==========================================================================
+   strategies.js — 전략 비교 보드 (필터 · 나란히 비교 · 내 전략 · 공유 링크)
+   저장 위치: 이 브라우저의 localStorage. 서버로 보내지 않습니다.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var LS_MINE = "btc.st.mine.v1";
+  var LS_CMP = "btc.st.cmp.v1";
+  var MAX_CMP = 3;
+  var MAX_MINE = 12;
+
+  var TYPES = {
+    hodl: "장기 보유·성장",
+    macro: "매크로 유동성",
+    onchain: "온체인·사이클",
+    chart: "차트·리스크"
+  };
+  var SHORT = { hodl: "장기 보유", macro: "매크로 유동성", onchain: "온체인·사이클", chart: "차트·리스크" };
+
+  var board = document.getElementById("stBoard");
+  if (!board) return;
+
+  var filterBar = document.querySelector(".st-filters");
+  var filterNote = document.getElementById("stFilterNote");
+  var boardCount = document.getElementById("stBoardCount");
+  var cmpWrap = document.getElementById("stCmpWrap");
+  var cmpGrid = document.getElementById("stCmp");
+  var cmpEmpty = document.getElementById("stCmpEmpty");
+  var cmpCount = document.getElementById("stCmpCount");
+  var cmpHint = document.getElementById("stCmpHint");
+  var cmpClear = document.getElementById("stCmpClear");
+  var mineList = document.getElementById("stMineList");
+  var mineCount = document.getElementById("stMineCount");
+  var mineEmpty = document.getElementById("stMineEmpty");
+  var form = document.getElementById("stForm");
+  var formMsg = document.getElementById("stFormMsg");
+  var shareBox = document.getElementById("stShareBox");
+  var shareUrl = document.getElementById("stShareUrl");
+  var copyBtn = document.getElementById("stCopy");
+
+  var activeFilter = "all";
+  var compareIds = [];
+
+  /* ---------- 작은 도우미 ---------- */
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function initials(name) {
+    var s = String(name || "?").replace(/[\s·.()\-]/g, "");
+    return s.slice(0, 2);
+  }
+  function readJSON(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      var v = JSON.parse(raw);
+      return v === null || v === undefined ? fallback : v;
+    } catch (e) {
+      return fallback;
+    }
+  }
+  function writeJSON(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* 저장 불가 시 무시 */ }
+  }
+  function msg(text, isWarn) {
+    if (!formMsg) return;
+    formMsg.textContent = text || "";
+    formMsg.className = "st-msg" + (isWarn ? " is-warn" : "");
+  }
+  function allCards() {
+    return Array.prototype.slice.call(board.querySelectorAll(".st-card"));
+  }
+  function cardById(id) {
+    return board.querySelector('.st-card[data-id="' + String(id).replace(/"/g, "") + '"]');
+  }
+  function blockHTML(card, field) {
+    var block = card.querySelector('.st-block[data-field="' + field + '"]');
+    if (!block) return "—";
+    var clone = block.cloneNode(true);
+    var h = clone.querySelector("h4");
+    if (h) h.parentNode.removeChild(h);
+    var html = clone.innerHTML.trim();
+    return html || "—";
+  }
+
+  /* ---------- 내 전략 저장소 ---------- */
+  function loadMine() {
+    var list = readJSON(LS_MINE, []);
+    return Array.isArray(list) ? list.filter(function (s) {
+      return s && typeof s.id === "string" && typeof s.name === "string";
+    }) : [];
+  }
+  function saveMine(list) {
+    writeJSON(LS_MINE, list.slice(0, MAX_MINE));
+  }
+
+  /* ---------- 카드 만들기 (내 전략·공유 전략) ---------- */
+  function buildCard(s) {
+    var card = el("article", "st-card");
+    card.dataset.source = s.origin;
+    card.dataset.id = s.id;
+    card.dataset.type = TYPES[s.type] ? s.type : "onchain";
+    card.dataset.name = s.name;
+    card.dataset.typeLabel = SHORT[s.type] || SHORT.onchain;
+    if (s.origin === "shared") card.classList.add("is-shared");
+    if (s.origin === "mine") card.classList.add("is-mine");
+
+    var head = el("header", "st-head");
+    var av = el("span", "st-avatar", initials(s.name));
+    av.setAttribute("aria-hidden", "true");
+    var idBox = el("div", "st-id");
+    idBox.appendChild(el("h3", null, s.name));
+    idBox.appendChild(el("p", "st-org", s.origin === "shared" ? "공유 링크로 받은 전략" : "내가 추가한 전략"));
+    var badges = el("div", "st-badges");
+    if (s.origin === "shared") {
+      var bb = el("span", "badge badge-btc", "공유받음");
+      badges.appendChild(bb);
+    }
+    idBox.appendChild(badges);
+    head.appendChild(av);
+    head.appendChild(idBox);
+    head.appendChild(el("span", "st-type", SHORT[s.type] || SHORT.onchain));
+    card.appendChild(head);
+
+    if (s.line) card.appendChild(el("p", "st-line", s.line));
+
+    card.appendChild(makeBlock("buy", "핵심 매수 기준", s.buy));
+    card.appendChild(makeBlock("sell", "매도·리스크 관리", s.sell));
+    if (s.ind) card.appendChild(makeBlock("ind", "참고 지표", s.ind));
+
+    var foot = el("div", "st-foot");
+    var label = el("label", "st-pick");
+    var cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.setAttribute("data-compare", s.id);
+    cb.setAttribute("aria-label", s.name + " 전략을 비교에 담기");
+    label.appendChild(cb);
+    label.appendChild(el("span", null, "비교에 담기"));
+    foot.appendChild(label);
+
+    var actions = el("div", "pk-inline-btns");
+    if (s.origin === "shared") {
+      var save = el("button", "btn btn-sm", "내 보드에 저장");
+      save.type = "button";
+      save.addEventListener("click", function () {
+        var list = loadMine();
+        list.unshift({
+          id: "mine-" + Date.now(),
+          name: s.name, type: s.type, buy: s.buy, sell: s.sell, ind: s.ind, line: s.line
+        });
+        saveMine(list);
+        card.parentNode.removeChild(card);
+        renderMine();
+        applyFilter(activeFilter);
+        renderCompare();
+        msg("공유받은 전략을 내 보드에 저장했습니다.");
+      });
+      actions.appendChild(save);
+    }
+    if (s.origin === "mine") {
+      var del = el("button", "st-mine-del", "삭제");
+      del.type = "button";
+      del.style.cssText = "font-family:inherit;font-size:.74rem;font-weight:700;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:6px;padding:3px 9px;cursor:pointer;";
+      del.addEventListener("click", function () {
+        var list = loadMine().filter(function (x) { return x.id !== s.id; });
+        saveMine(list);
+        compareIds = compareIds.filter(function (x) { return x !== s.id; });
+        writeJSON(LS_CMP, compareIds);
+        renderMine();
+        applyFilter(activeFilter);
+        renderCompare();
+        msg("전략을 삭제했습니다.");
+      });
+      actions.appendChild(del);
+    }
+    foot.appendChild(actions);
+    card.appendChild(foot);
+
+    cb.addEventListener("change", function () { onPick(cb, s.id); });
+    return card;
+  }
+
+  function makeBlock(field, title, text) {
+    var b = el("div", "st-block");
+    b.setAttribute("data-field", field);
+    b.appendChild(el("h4", null, title));
+    b.appendChild(el("p", null, text));
+    return b;
+  }
+
+  /* ---------- 내 전략 목록 ---------- */
+  function renderMine() {
+    var list = loadMine();
+    if (mineList) mineList.innerHTML = "";
+    list.forEach(function (s) {
+      var card = buildCard({
+        id: s.id, name: s.name, type: s.type, buy: s.buy, sell: s.sell,
+        ind: s.ind, line: s.line, origin: "mine"
+      });
+      board.appendChild(card);
+      if (mineList) {
+        var row = el("div", "st-mine");
+        var left = el("div");
+        left.appendChild(el("span", "nm", s.name));
+        left.appendChild(el("span", "tg", SHORT[s.type] || ""));
+        row.appendChild(left);
+        var btn = el("button", null, "삭제");
+        btn.type = "button";
+        btn.addEventListener("click", function () {
+          var next = loadMine().filter(function (x) { return x.id !== s.id; });
+          saveMine(next);
+          compareIds = compareIds.filter(function (x) { return x !== s.id; });
+          writeJSON(LS_CMP, compareIds);
+          var c = cardById(s.id);
+          if (c && c.parentNode) c.parentNode.removeChild(c);
+          renderMine();
+          applyFilter(activeFilter);
+          renderCompare();
+          msg("전략을 삭제했습니다.");
+        });
+        row.appendChild(btn);
+        mineList.appendChild(row);
+      }
+    });
+    if (mineCount) mineCount.textContent = String(list.length);
+    if (mineEmpty) mineEmpty.hidden = list.length > 0;
+  }
+
+  /* ---------- 필터 ---------- */
+  function applyFilter(f) {
+    activeFilter = f;
+    var cards = allCards();
+    var shown = 0;
+    cards.forEach(function (c) {
+      var on = f === "all" || c.dataset.type === f;
+      c.hidden = !on;
+      if (on) shown += 1;
+    });
+    if (filterBar) {
+      Array.prototype.forEach.call(filterBar.querySelectorAll(".st-filter"), function (b) {
+        var on = b.dataset.filter === f;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    if (boardCount) boardCount.textContent = cards.length + "개 전략";
+    if (filterNote) {
+      var label = f === "all" ? "전체" : (TYPES[f] || "전체");
+      filterNote.innerHTML = "";
+      filterNote.appendChild(document.createTextNode(label + " "));
+      var strong = el("strong", null, String(shown));
+      filterNote.appendChild(strong);
+      filterNote.appendChild(document.createTextNode("개 전략 표시 중"));
+    }
+  }
+
+  function countByType(type) {
+    return allCards().filter(function (c) { return c.dataset.type === type; }).length;
+  }
+
+  function refreshFilterCounts() {
+    if (!filterBar) return;
+    Array.prototype.forEach.call(filterBar.querySelectorAll(".st-filter"), function (b) {
+      var f = b.dataset.filter;
+      var n = f === "all" ? allCards().length : countByType(f);
+      var badge = b.querySelector(".n");
+      if (badge) badge.textContent = String(n);
+    });
+  }
+
+  /* ---------- 비교 ---------- */
+  function onPick(cb, id) {
+    if (cb.checked) {
+      if (compareIds.length >= MAX_CMP) {
+        cb.checked = false;
+        msg("비교는 최대 " + MAX_CMP + "개까지 담을 수 있습니다.", true);
+        return;
+      }
+      if (compareIds.indexOf(id) === -1) compareIds.push(id);
+      msg("");
+    } else {
+      compareIds = compareIds.filter(function (x) { return x !== id; });
+    }
+    var card = cardById(id);
+    if (card) card.classList.toggle("is-picked", cb.checked);
+    writeJSON(LS_CMP, compareIds);
+    renderCompare();
+  }
+
+  function renderCompare() {
+    compareIds = compareIds.filter(function (id) { return !!cardById(id); });
+    if (!cmpGrid || !cmpWrap) return;
+
+    if (!compareIds.length) {
+      cmpWrap.hidden = true;
+      if (cmpEmpty) cmpEmpty.hidden = false;
+      if (cmpHint) cmpHint.hidden = true;
+      if (cmpCount) cmpCount.textContent = "0 / " + MAX_CMP;
+      cmpGrid.innerHTML = "";
+      cmpGrid.removeAttribute("style");
+      return;
+    }
+
+    cmpWrap.hidden = false;
+    if (cmpEmpty) cmpEmpty.hidden = true;
+    if (cmpHint) cmpHint.hidden = false;
+    if (cmpCount) cmpCount.textContent = compareIds.length + " / " + MAX_CMP;
+    cmpGrid.innerHTML = "";
+
+    var cards = compareIds.map(cardById).filter(Boolean);
+    var narrow = window.matchMedia("(max-width: 760px)").matches;
+    var rows = [
+      { k: "매수 기준", field: "buy" },
+      { k: "매도·리스크", field: "sell" },
+      { k: "참고 지표", field: "ind" },
+      { k: "강점", field: "pro" },
+      { k: "약점", field: "con" }
+    ];
+
+    if (narrow) {
+      cmpGrid.className = "st-cmp is-stacked";
+      cmpGrid.removeAttribute("style");
+      cards.forEach(function (c) {
+        var box = el("div", "st-cmp-block");
+        var bh = el("div", "st-cmp-bhead");
+        bh.appendChild(el("span", "nm", c.dataset.name || "이름 없음"));
+        bh.appendChild(el("span", "tg", c.dataset.typeLabel || ""));
+        box.appendChild(bh);
+        rows.forEach(function (r) {
+          var row = el("div", "st-cmp-brow");
+          row.appendChild(el("span", "k", r.k));
+          var v = el("div", "v");
+          v.innerHTML = blockHTML(c, r.field);
+          row.appendChild(v);
+          box.appendChild(row);
+        });
+        cmpGrid.appendChild(box);
+      });
+      if (cmpHint) cmpHint.textContent = "전략별로 위아래에 펼쳐집니다.";
+      return;
+    }
+
+    cmpGrid.className = "st-cmp";
+    cmpGrid.style.setProperty("--n", String(compareIds.length));
+
+    /* 머리글 */
+    cmpGrid.appendChild(el("div", "st-cmp-k", ""));
+    cards.forEach(function (c) {
+      var h = el("div", "st-cmp-h");
+      h.appendChild(el("span", "nm", c.dataset.name || "이름 없음"));
+      var tg = el("span", "tg", c.dataset.typeLabel || "");
+      h.appendChild(tg);
+      cmpGrid.appendChild(h);
+    });
+
+    rows.forEach(function (r) {
+      cmpGrid.appendChild(el("div", "st-cmp-k", r.k));
+      cards.forEach(function (c) {
+        var cell = el("div", "st-cmp-cell");
+        cell.innerHTML = blockHTML(c, r.field);
+        cmpGrid.appendChild(cell);
+      });
+    });
+    if (cmpHint) cmpHint.textContent = "좌우로 넘기면 " + compareIds.length + "개 전략을 함께 볼 수 있습니다 →";
+  }
+
+  function syncPickBoxes() {
+    Array.prototype.forEach.call(board.querySelectorAll("input[data-compare]"), function (cb) {
+      var on = compareIds.indexOf(cb.getAttribute("data-compare")) !== -1;
+      cb.checked = on;
+      var card = cb.closest ? cb.closest(".st-card") : null;
+      if (card) card.classList.toggle("is-picked", on);
+    });
+  }
+
+  /* ---------- 공유 링크 ---------- */
+  function encodeStrategy(s) {
+    var payload = { v: 1, n: s.name, t: s.type, b: s.buy, s: s.sell, i: s.ind || "", l: s.line || "" };
+    var bytes = new TextEncoder().encode(JSON.stringify(payload));
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function decodeStrategy(code) {
+    var s = String(code).replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    var obj = JSON.parse(new TextDecoder().decode(bytes));
+    if (!obj || typeof obj.n !== "string" || !obj.n.trim()) return null;
+    return {
+      id: "shared-1",
+      origin: "shared",
+      name: String(obj.n).slice(0, 60),
+      type: TYPES[obj.t] ? obj.t : "onchain",
+      buy: String(obj.b || "").slice(0, 500) || "작성자가 매수 조건을 비워 두었습니다.",
+      sell: String(obj.s || "").slice(0, 500) || "작성자가 매도 조건을 비워 두었습니다.",
+      ind: String(obj.i || "").slice(0, 200),
+      line: String(obj.l || "").slice(0, 160)
+    };
+  }
+
+  function currentStrategyFromForm() {
+    var name = (document.getElementById("stName").value || "").trim();
+    var buy = (document.getElementById("stBuy").value || "").trim();
+    var sell = (document.getElementById("stSell").value || "").trim();
+    var ind = (document.getElementById("stInd").value || "").trim();
+    var line = (document.getElementById("stLine").value || "").trim();
+    var type = document.getElementById("stType").value;
+    if (!name) { msg("전략 이름을 입력해 주세요.", true); document.getElementById("stName").focus(); return null; }
+    if (!buy) { msg("매수 조건을 입력해 주세요.", true); document.getElementById("stBuy").focus(); return null; }
+    if (!sell) { msg("매도·손절 조건을 입력해 주세요.", true); document.getElementById("stSell").focus(); return null; }
+    return { name: name, type: type, buy: buy, sell: sell, ind: ind, line: line };
+  }
+
+  function showShare(s) {
+    var base = location.href.split("#")[0].split("?")[0];
+    var url = base + "?shared=" + encodeStrategy(s);
+    if (shareBox) shareBox.hidden = false;
+    if (shareUrl) shareUrl.value = url;
+    return url;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        if (shareUrl) {
+          shareUrl.focus();
+          shareUrl.select();
+          document.execCommand("copy");
+          resolve();
+        } else {
+          reject(new Error("no input"));
+        }
+      } catch (e) { reject(e); }
+    });
+  }
+
+  function loadSharedFromUrl() {
+    var m = location.search.match(/[?&]shared=([^&]+)/);
+    if (!m) return;
+    var s = null;
+    try { s = decodeStrategy(decodeURIComponent(m[1])); } catch (e) { s = null; }
+    if (!s) {
+      msg("공유 링크를 읽지 못했습니다. 링크가 잘리지 않았는지 확인해 주세요.", true);
+      return;
+    }
+    var card = buildCard(s);
+    board.insertBefore(card, board.firstChild);
+    msg("공유받은 전략을 보드 맨 위에 표시했습니다.");
+  }
+
+  /* ---------- 이벤트 ---------- */
+  if (filterBar) {
+    filterBar.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest(".st-filter") : null;
+      if (!btn) return;
+      applyFilter(btn.dataset.filter || "all");
+    });
+  }
+
+  Array.prototype.forEach.call(board.querySelectorAll("input[data-compare]"), function (cb) {
+    cb.addEventListener("change", function () {
+      onPick(cb, cb.getAttribute("data-compare"));
+    });
+  });
+
+  if (cmpClear) {
+    cmpClear.addEventListener("click", function () {
+      compareIds = [];
+      writeJSON(LS_CMP, compareIds);
+      syncPickBoxes();
+      renderCompare();
+      msg("");
+    });
+  }
+
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var s = currentStrategyFromForm();
+      if (!s) return;
+      var list = loadMine();
+      if (list.length >= MAX_MINE) {
+        msg("전략은 최대 " + MAX_MINE + "개까지 저장할 수 있습니다. 하나를 지우고 다시 추가해 주세요.", true);
+        return;
+      }
+      var item = {
+        id: "mine-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+        name: s.name, type: s.type, buy: s.buy, sell: s.sell, ind: s.ind, line: s.line
+      };
+      list.unshift(item);
+      saveMine(list);
+      renderMine();
+      applyFilter(activeFilter);
+      refreshFilterCounts();
+      var card = cardById(item.id);
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      msg("보드에 추가했습니다. 이어서 '공유 링크 복사'를 누르면 방금 만든 전략 링크가 만들어집니다.");
+    });
+  }
+
+  var shareBtn = document.getElementById("stShare");
+  if (shareBtn) {
+    shareBtn.addEventListener("click", function () {
+      var s = currentStrategyFromForm();
+      if (!s) return;
+      var url = showShare(s);
+      copyText(url).then(function () {
+        msg("공유 링크를 복사했습니다. 아래 주소를 그대로 보내세요.");
+      }).catch(function () {
+        msg("링크를 만들었습니다. 아래 주소를 직접 복사해 주세요.", true);
+      });
+      if (shareUrl) shareUrl.focus();
+      if (shareUrl) shareUrl.select();
+    });
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      if (!shareUrl || !shareUrl.value) return;
+      copyText(shareUrl.value).then(function () {
+        msg("복사했습니다.");
+      }).catch(function () {
+        msg("복사가 막혔습니다. 주소를 길게 눌러 직접 복사해 주세요.", true);
+      });
+    });
+  }
+
+  var resetBtn = document.getElementById("stReset");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function () {
+      if (form) form.reset();
+      if (shareBox) shareBox.hidden = true;
+      if (shareUrl) shareUrl.value = "";
+      msg("");
+    });
+  }
+
+  /* ---------- 시작 ---------- */
+  compareIds = (readJSON(LS_CMP, []) || []).filter(function (x) { return typeof x === "string"; }).slice(0, MAX_CMP);
+  renderMine();
+  loadSharedFromUrl();
+  applyFilter("all");
+  refreshFilterCounts();
+  syncPickBoxes();
+  renderCompare();
+
+  /* 화면 폭이 바뀌면 비교 레이아웃을 다시 그립니다(데스크톱 표 ↔ 모바일 목록) */
+  var narrowMq = window.matchMedia("(max-width: 760px)");
+  var onMq = function () { renderCompare(); };
+  if (narrowMq.addEventListener) narrowMq.addEventListener("change", onMq);
+  else if (narrowMq.addListener) narrowMq.addListener(onMq);
+})();
