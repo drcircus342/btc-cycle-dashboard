@@ -92,6 +92,7 @@
       volRatio: FB.volRatio, dom: FB.dom
     },
     fngLabel: FB.fngLabel,
+    domSrc: "",
     live: { price: false, candles: false, fng: false, net: false, dom: false },
     at: { fng: 0, net: 0, dom: 0 },
     updatedAt: null,
@@ -212,7 +213,7 @@
 
   function writeStore() {
     try {
-      localStorage.setItem(STORE, JSON.stringify({ v: state.v, fngLabel: state.fngLabel, at: Date.now() }));
+      localStorage.setItem(STORE, JSON.stringify({ v: state.v, fngLabel: state.fngLabel, domSrc: state.domSrc, at: Date.now() }));
     } catch (e) { /* 저장 공간 부족·사생활 보호 모드: 무시 */ }
   }
 
@@ -223,6 +224,7 @@
       if (isNum(o.v[k])) state.v[k] = o.v[k];
     });
     if (typeof o.fngLabel === "string" && o.fngLabel) state.fngLabel = o.fngLabel;
+    if (typeof o.domSrc === "string") state.domSrc = o.domSrc;
     return true;
   }
 
@@ -305,11 +307,12 @@
         var v = m.get();
         var s = isNum(v) ? clamp(m.score(v), 0, 100) : 0;
         var txt = TX.ind[m.id];
+        var srcName = (m.id === "dom" && state.domSrc) ? state.domSrc : txt.src;
         var liveTag = state.live[m.src];
         html += '<div class="bs-ind' + (liveTag ? "" : " is-stale") + '">' +
           '<div class="bs-ind-top">' +
             '<span class="bs-ind-nm">' + txt.name +
-              '<em class="bs-src">' + txt.src + (liveTag ? "" : " · " + TX.ui.stale) + '</em>' +
+              '<em class="bs-src">' + srcName + (liveTag ? "" : " · " + TX.ui.stale) + '</em>' +
             '</span>' +
             '<span class="bs-ind-val">' + (isNum(v) ? m.fmt(v) : "—") + '</span>' +
           '</div>' +
@@ -394,6 +397,7 @@
     }).catch(function () { state.live.net = false; });
   }
 
+  /* 도미넌스: CoinGecko가 호출 제한에 걸리면 CoinPaprika로 한 번 더 시도한다. */
   function loadGlobal(force) {
     if (!force && state.live.dom && Date.now() - state.at.dom < 10 * 60000) return Promise.resolve();
     return fetchJson("https://api.coingecko.com/api/v3/global")
@@ -401,6 +405,17 @@
         var d = num(j && j.data && j.data.market_cap_percentage && j.data.market_cap_percentage.btc);
         if (d === null) throw new Error("dominance parse");
         state.v.dom = d;
+        state.domSrc = "CoinGecko";
+      })
+      .catch(function () {
+        return fetchJson("https://api.coinpaprika.com/v1/global").then(function (j) {
+          var d = num(j && j.bitcoin_dominance_percentage);
+          if (d === null) throw new Error("dominance parse");
+          state.v.dom = d;
+          state.domSrc = "CoinPaprika";
+        });
+      })
+      .then(function () {
         state.live.dom = true;
         state.at.dom = Date.now();
       })
@@ -500,6 +515,7 @@
 
   /* ---------- 시세(btc-data.js) ---------- */
   var lastPriceAt = 0;
+  var priceFailAt = 0;
 
   function applyPrice(st) {
     if (!st || !st.data) return;
@@ -510,6 +526,8 @@
     else if (state.v.ath) state.v.mdd = (state.v.price / state.v.ath - 1) * 100;
     state.live.price = st.status === "live";
     lastPriceAt = Date.now();
+    if (state.live.price) priceFailAt = 0;
+    else if (!priceFailAt) priceFailAt = Date.now();
     render();
   }
 
@@ -521,7 +539,11 @@
     if (btn) btn.disabled = true;
 
     var jobs = [];
-    if (Date.now() - lastPriceAt > 5000 && D && D.load) jobs.push(D.load());
+    /* 시세는 무료 API 호출 한도를 지키려고 2분에 한 번만 다시 받는다.
+       실패한 직후에는 3분간 기다렸다가 재시도한다. */
+    var priceDue = Date.now() - lastPriceAt > 110000 &&
+      (!priceFailAt || Date.now() - priceFailAt > 180000);
+    if (priceDue && D && D.load) jobs.push(D.load());
     jobs.push(loadFng(force));
     jobs.push(loadNetwork(force));
     jobs.push(loadGlobal(force));
