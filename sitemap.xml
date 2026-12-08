@@ -1,61 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://btc-cycle-dashboard.vercel.app/</loc>
+    <loc>https://bitcyclelab.com/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://btc-cycle-dashboard.vercel.app/guides/</loc>
+    <loc>https://bitcyclelab.com/guides/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://btc-cycle-dashboard.vercel.app/guides/bitcoin-mdd-bear-market.html</loc>
+    <loc>https://bitcyclelab.com/guides/bitcoin-mdd-bear-market.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://btc-cycle-dashboard.vercel.app/guides/fibonacci-retracement.html</loc>
+    <loc>https://bitcyclelab.com/guides/fibonacci-retracement.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://btc-cycle-dashboard.vercel.app/guides/puell-multiple.html</loc>
+    <loc>https://bitcyclelab.com/guides/puell-multiple.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://btc-cycle-dashboard.vercel.app/guides/pi-cycle-bottom.html</loc>
+    <loc>https://bitcyclelab.com/guides/pi-cycle-bottom.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://btc-cycle-dashboard.vercel.app/guides/halving-cycle-etf.html</loc>
+    <loc>https://bitcyclelab.com/guides/halving-cycle-etf.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://btc-cycle-dashboard.vercel.app/about.html</loc>
+    <loc>https://bitcyclelab.com/about.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://btc-cycle-dashboard.vercel.app/privacy.html</loc>
+    <loc>https://bitcyclelab.com/privacy.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://btc-cycle-dashboard.vercel.app/contact.html</loc>
+    <loc>https://bitcyclelab.com/contact.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>

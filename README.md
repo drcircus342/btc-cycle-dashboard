@@ -56,14 +56,14 @@ python3 -m http.server 8080
 
 Cloudflare Pages도 동일합니다. (Build command 없음, 출력 디렉터리 `/`)
 
-### 배포 직후 해야 할 일 — 도메인 주소 일괄 교체
+### 도메인 주소
 
-이 저장소는 임시 주소 `https://btc-cycle-dashboard.vercel.app` 기준으로 작성되어 있습니다.
-실제 주소가 정해지면 아래 한 줄로 전부 바꿀 수 있습니다.
+이 저장소는 운영 도메인 `https://bitcyclelab.com` 기준으로 작성되어 있습니다.
+도메인이 바뀌면 아래 한 줄로 전부 바꿀 수 있습니다.
 
 ```bash
-grep -rl "btc-cycle-dashboard.vercel.app" . \
-  | xargs sed -i 's|https://btc-cycle-dashboard\.vercel\.app|https://내도메인.com|g'
+grep -rl "bitcyclelab.com" . \
+  | xargs sed -i 's|https://bitcyclelab\.com|https://새도메인.com|g'
 ```
 
 바꿔야 하는 곳: 모든 페이지의 `canonical`, `og:url`, `og:image`, JSON-LD, `sitemap.xml`, `robots.txt`.
