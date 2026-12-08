@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<title>Monthly Dividend &amp; Cashflow Goal Calculator — How Much Capital Do You Need? | BT Cycle</title>
+<meta name="description" content="Work backwards from a target monthly cashflow to the principal you need at 3–6% yields, with a configurable tax rate (default 15%), a DRIP projection chart and a year-by-year table. USD, free, no sign-up.">
+<meta name="keywords" content="monthly dividend calculator, cashflow goal, dividend yield, DRIP, financial independence, target capital">
+<meta name="author" content="BT Cycle editorial">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://bitcyclelab.com/en/cashflow.html">
+<link rel="alternate" hreflang="ko" href="https://bitcyclelab.com/cashflow.html">
+<link rel="alternate" hreflang="en" href="https://bitcyclelab.com/en/cashflow.html">
+<link rel="alternate" hreflang="x-default" href="https://bitcyclelab.com/en/cashflow.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="Monthly Dividend &amp; Cashflow Goal Calculator">
+<meta property="og:description" content="Target monthly income → required capital at 3–6% yield, with configurable tax and DRIP projection.">
+<meta property="og:url" content="https://bitcyclelab.com/en/cashflow.html">
+<meta property="og:image" content="https://bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Monthly Cashflow Goal Calculator | BT Cycle">
+<meta name="twitter:description" content="How much capital do you need for $5,000 a month? Calculate it at any yield and tax rate.">
+<meta name="twitter:image" content="https://bitcyclelab.com/assets/img/og-cover.png">
+
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/favicon.svg">
+<link rel="stylesheet" href="../assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Monthly Dividend & Cashflow Goal Calculator",
+      "url": "https://bitcyclelab.com/en/cashflow.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any browser",
+      "inLanguage": "en",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Reverse-calculates the capital needed for a target monthly cashflow at different dividend yields, with configurable tax and DRIP projection."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much capital do I need for $5,000 a month in dividends?",
+          "acceptedAnswer": { "@type": "Answer", "text": "At a 4% yield and a 15% tax rate, after-tax $5,000 a month needs roughly $1.76 million. Before tax it is $1.5 million, and at a 5% yield it falls to about $1.41 million. The calculator recalculates as you change the inputs." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the tax rate adjustable?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Dividend tax depends on where you live and what account you use: withholding rates, local surtaxes and tax-advantaged accounts all change the effective rate. The default is 15%, close to the US qualified-dividend rate and Korea's 15.4%; set it to your own rate." }
+        },
+        {
+          "@type": "Question",
+          "name": "What does DRIP change?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Reinvesting after-tax dividends grows the principal, so next year's dividend is larger. Over ten years the gap is typically 20–30% of final portfolio value at these assumptions. Taking the cash stops that compounding." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a high yield always better?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. A high yield often reflects a falling price or a payout that may be cut. The calculator shows the capital required, not the risk taken to get the yield." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the projection include inflation?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. $5,000 in ten years buys less than $5,000 today. Treat the result as a planning reference, not a promise." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "BT Cycle", "item": "https://bitcyclelab.com/en/" },
+        { "@type": "ListItem", "position": 2, "name": "Cashflow calculator", "item": "https://bitcyclelab.com/en/cashflow.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">₿</span>
+      BT Cycle <span class="brand-sub">BTCYCLE</span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="Main menu">
+      <a href="index.html">Dashboard</a>
+      <a href="peak.html">Peak</a>
+      <a href="cashflow.html">Cashflow</a>
+      <a href="strategies.html">Strategies</a>
+      <a href="../guides/index.html">Guides (KR)</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="lang-switch" aria-label="Language">
+      <a href="../cashflow.html" hreflang="ko" lang="ko" aria-label="한국어 버전">KR</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Monthly Cash Flow</span>
+      <h1>Monthly dividend <span class="hl">cashflow</span> goal calculator</h1>
+      <p class="hero-lead">
+        Start with “$5,000 a month”. Work backwards to the capital you need at different yields,
+        then project when your current portfolio and monthly contributions get there.
+        USD by default, with a tax rate you control.
+      </p>
+      <div class="cf-hero-facts">
+        <span class="cf-fact">Default tax <strong>15%</strong>, editable</span>
+        <span class="cf-fact">Amounts in <strong>USD</strong></span>
+        <span class="cf-fact">Inputs <strong>saved locally</strong></span>
+        <span class="cf-fact">No sign-up <strong>required</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="goal">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 · Reverse</span>
+          <h2>Capital needed for your target cashflow</h2>
+          <p>Enter a monthly target and a yield to see the principal required after tax.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="field">
+            <label for="targetUsd">Target monthly cashflow (USD)</label>
+            <div class="slider-row">
+              <input class="input" id="targetUsd" type="number" inputmode="numeric" min="100" max="10000000" step="100" value="5000">
+              <span class="unit">/ month</span>
+            </div>
+            <p class="help">What you want to receive each month. $5,000 a month is $60,000 a year.</p>
+          </div>
+
+          <div class="field">
+            <label>Tax basis</label>
+            <div class="seg" role="radiogroup" aria-label="Tax basis">
+              <label><input type="radio" name="taxMode" id="taxNet" value="net" checked><span>After tax</span></label>
+              <label><input type="radio" name="taxMode" id="taxGross" value="gross"><span>Before tax</span></label>
+            </div>
+            <p class="help">After tax means the target is what actually lands in your account.</p>
+          </div>
+
+          <div class="field">
+            <label for="taxRate">Dividend tax rate (%)</label>
+            <input class="input" id="taxRate" type="number" inputmode="decimal" min="0" max="60" step="0.1" value="15">
+            <p class="help">Default 15%. Use your own effective rate: 15.4% in Korea, 15–23.8% for US qualified dividends depending on bracket, or 0% inside a tax-free account.</p>
+          </div>
+
+          <div class="field">
+            <label for="yieldNum">Expected annual yield (%)</label>
+            <div class="slider-row">
+              <input type="range" id="yieldRange" min="1" max="15" step="0.1" value="4" aria-label="Adjust expected yield">
+              <input class="input" id="yieldNum" type="number" inputmode="decimal" min="1" max="15" step="0.1" value="4">
+            </div>
+            <p class="help">Yield = annual dividend ÷ invested capital. Broad dividend ETFs are often 2–4%; high-yield strategies 5–7% with more risk.</p>
+          </div>
+
+          <button class="btn btn-sm btn-ghost" id="presetBtn" type="button">Reset to defaults</button>
+        </div>
+
+        <div class="card">
+          <div class="result-label">Capital required</div>
+          <div class="big-money" id="needPrincipal">—</div>
+          <div class="big-money-sub" id="needPrincipalSub">—</div>
+
+          <div class="mt-2">
+            <div class="kv"><span>Annual dividend before tax</span><span id="annualGross">—</span></div>
+            <div class="kv"><span>Tax withheld</span><span id="taxAmount">—</span></div>
+            <div class="kv"><span>Annual dividend after tax</span><span id="annualNet">—</span></div>
+            <div class="kv"><span>Monthly after tax</span><span id="monthlyNet">—</span></div>
+          </div>
+
+          <div class="cf-kpis">
+            <div class="cf-kpi">
+              <div class="k">Capital ÷ annual after-tax income</div>
+              <div class="v" id="multipleOut">—</div>
+            </div>
+            <div class="cf-kpi">
+              <div class="k">Per day</div>
+              <div class="v" id="dailyOut">—</div>
+            </div>
+          </div>
+
+          <p class="small muted mt-2 mb-0" id="reverseNote">
+            A higher yield lowers the capital required — and usually raises the risk. Compare the yields in the table below.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-2">
+        <div class="table-wrap">
+          <table class="data">
+            <caption class="visually-hidden">Capital required for the same target cashflow at 3%, 4%, 5% and 6% yields</caption>
+            <thead>
+              <tr>
+                <th scope="col">Yield</th>
+                <th scope="col">Capital needed</th>
+                <th scope="col">Annual dividend (gross)</th>
+                <th scope="col">Annual dividend (net)</th>
+                <th scope="col">vs 4% base</th>
+              </tr>
+            </thead>
+            <tbody id="compareBody">
+              <tr><td colspan="5">Calculating…</td></tr>
+            </tbody>
+          </table>
+          <div class="table-note" id="compareNote">
+            Net figures apply your tax rate. A higher yield reduces the capital needed, but also usually means a
+            falling price or a payout at risk of being cut.
+          </div>
+        </div>
+        <p class="table-hint">Swipe sideways to see the net dividend and the difference →</p>
+        <p class="small muted mt-2 mb-0">
+          Note: your yield on cost is fixed when you buy, while new buyers get the current yield. A yield that looks
+          high usually reflects a lower price or a dividend that may be reduced.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="simulator">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02 · Projection</span>
+          <h2>How long until the target?</h2>
+          <p>Project year by year with your current portfolio and monthly contributions.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="field-row">
+            <div class="field">
+              <label for="startUsd">Current portfolio (USD)</label>
+              <input class="input" id="startUsd" type="number" inputmode="numeric" min="0" max="1000000000" step="1000" value="50000">
+            </div>
+            <div class="field">
+              <label for="monthlyUsd">Monthly contribution (USD)</label>
+              <input class="input" id="monthlyUsd" type="number" inputmode="numeric" min="0" max="10000000" step="100" value="2000">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="simYieldNum">Annual yield (%)</label>
+              <div class="slider-row">
+                <input type="range" id="simYieldRange" min="1" max="15" step="0.1" value="4" aria-label="Adjust projection yield">
+                <input class="input" id="simYieldNum" type="number" inputmode="decimal" min="1" max="15" step="0.1" value="4">
+              </div>
+            </div>
+            <div class="field">
+              <label for="growthRate">Annual price / dividend growth (%)</label>
+              <div class="slider-row">
+                <input type="range" id="growthRange" min="0" max="15" step="0.1" value="5" aria-label="Adjust growth rate">
+                <input class="input" id="growthRate" type="number" inputmode="decimal" min="0" max="15" step="0.1" value="5">
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Dividend reinvestment (DRIP)</label>
+            <div class="seg" role="radiogroup" aria-label="Dividend reinvestment">
+              <label><input type="radio" name="drip" id="dripOn" value="on" checked><span>DRIP on</span></label>
+              <label><input type="radio" name="drip" id="dripOff" value="off"><span>DRIP off · take cash</span></label>
+            </div>
+            <p class="help">Reinvesting after-tax dividends grows the principal, so the next dividend is larger.</p>
+          </div>
+
+          <div class="field">
+            <label for="yearsNum">Period (years)</label>
+            <div class="slider-row">
+              <input type="range" id="yearsRange" min="1" max="30" step="1" value="10" aria-label="Adjust period">
+              <input class="input" id="yearsNum" type="number" inputmode="numeric" min="1" max="30" step="1" value="10">
+            </div>
+          </div>
+
+          <button class="btn btn-sm btn-ghost" id="cfReset" type="button">Clear saved inputs</button>
+          <span class="save-hint" id="saveHint">Saved automatically in this browser</span>
+        </div>
+
+        <div class="card">
+          <div class="result-label" id="endAssetLabel">Projected portfolio after 10 years</div>
+          <div class="big-money" id="endAsset">—</div>
+          <div class="big-money-sub" id="endAssetSub">—</div>
+
+          <div class="mt-2">
+            <div class="kv"><span>Dividend that year (gross)</span><span id="endDivGross">—</span></div>
+            <div class="kv"><span>Monthly cashflow after tax</span><span id="endMonthly">—</span></div>
+            <div class="kv"><span>Target monthly cashflow</span><span id="goalMonthlyOut">—</span></div>
+            <div class="kv"><span>DRIP effect</span><span id="dripEffect">—</span></div>
+          </div>
+
+          <div class="goal-banner" id="goalBanner">
+            <div>
+              <strong id="goalTitle">Calculating…</strong>
+              <span id="goalDesc">One moment.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card chart-card mt-2">
+        <div class="section-head">
+          <div>
+            <h3 class="mb-0">Portfolio value and monthly cashflow by year</h3>
+            <p>Bars are year-end portfolio value; the line is that year's after-tax monthly cashflow.</p>
+          </div>
+        </div>
+        <div class="chart-legend">
+          <span class="lg-asset"><i></i>Portfolio value (left axis)</span>
+          <span class="lg-div"><i></i>After-tax monthly cashflow (right axis)</span>
+          <span class="lg-goal"><i></i>Target cashflow</span>
+        </div>
+        <div id="cfChartBox" class="chart-box">
+          <p class="small muted mb-0">Drawing chart…</p>
+        </div>
+      </div>
+
+      <div class="mt-2">
+        <div class="table-wrap">
+          <table class="data">
+            <caption class="visually-hidden">Year by year: portfolio value, annual dividend, after-tax monthly cashflow and progress to target</caption>
+            <thead>
+              <tr>
+                <th scope="col">Year</th>
+                <th scope="col">Portfolio value</th>
+                <th scope="col">Annual dividend (gross)</th>
+                <th scope="col">Monthly after tax</th>
+                <th scope="col">Target</th>
+              </tr>
+            </thead>
+            <tbody id="simTableBody">
+              <tr><td colspan="5">Calculating…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-hint">Swipe sideways to see cashflow and target progress →</p>
+        <p class="small muted mt-2 mb-0">
+          Method: the monthly contribution is added each month and the asset compounds at the annual growth rate
+          divided by twelve. The year's dividend is the average asset × yield, taxed at your rate, then reinvested
+          or taken as cash. Fees, transaction taxes and FX are not included.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guide">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">03 · Practical notes</span>
+          <h2>Four things to know before you plan</h2>
+          <p>Tax, reinvestment, and what this model leaves out.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>1. Why the tax rate matters more than the yield</h3>
+          <p class="small muted">
+            A 15% withholding rate turns a $60,000 gross dividend into $51,000. In Korea the rate is 15.4% and a
+            separate comprehensive-income tax can apply above ₩20 million of interest and dividends. In the US,
+            qualified dividends are taxed at 0/15/20% plus the 3.8% net investment income tax for higher earners.
+            Change the field to your own rate rather than trusting the default.
+          </p>
+          <div class="kv"><span>$60,000 gross at 15%</span><span>$9,000 tax</span></div>
+          <div class="kv"><span>After tax</span><span>$51,000 / year</span></div>
+        </div>
+
+        <div class="card">
+          <h3>2. A high yield is not free money</h3>
+          <p class="small muted">
+            Yield is dividend ÷ price. It rises when the price falls or the payout increases. A 7% yield often means
+            the market expects a cut. The capital figure here assumes the yield holds forever — a strong assumption.
+          </p>
+          <div class="kv"><span>4% yield, $5,000/mo after 15% tax</span><span>≈ $1.76M</span></div>
+          <div class="kv"><span>6% yield, same target</span><span>≈ $1.18M</span></div>
+          <p class="small muted mt-2 mb-0">The lower capital requirement at 6% is paid for with higher risk, not a discount.</p>
+        </div>
+
+        <div class="card">
+          <h3>3. What DRIP does over ten years</h3>
+          <p class="small muted">
+            Reinvesting dividends grows the base, so each year's dividend is calculated on a larger portfolio.
+            The difference compounds. The card above compares DRIP on and off with your current inputs.
+          </p>
+          <div class="kv"><span>After the period · DRIP on</span><span id="dripOnOut">—</span></div>
+          <div class="kv"><span>After the period · DRIP off</span><span id="dripOffOut">—</span></div>
+          <div class="kv"><span>Difference</span><span id="dripGapOut">—</span></div>
+          <p class="small muted mt-2 mb-0">Taking cash today stops the compounding. Which is right depends on your living costs.</p>
+        </div>
+
+        <div class="card">
+          <h3>4. What this calculator leaves out</h3>
+          <ul class="small muted">
+            <li><strong>Dividends are not promises.</strong> Companies and funds can cut or suspend payouts.</li>
+            <li><strong>Yield ≠ total return.</strong> A 5% dividend with a 10% price fall is a -5% total return.</li>
+            <li><strong>Tax law changes.</strong> Rates, thresholds and account rules move with policy.</li>
+            <li><strong>FX and fees are excluded.</strong> For non-US assets the exchange rate changes what you receive.</li>
+            <li><strong>Inflation is excluded.</strong> $5,000 in ten years buys less than $5,000 today.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">FAQ</span>
+          <h2>Frequently asked</h2>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>How much capital do I need for $5,000 a month?</h3>
+          <p class="small muted mb-0">
+            After tax at a 4% yield and a 15% rate, about <strong>$1.76 million</strong>. Before tax it is $1.5 million;
+            at a 5% yield about $1.41 million. Change the inputs above and it recalculates.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Why is the tax rate adjustable?</h3>
+          <p class="small muted mb-0">
+            Dividend tax depends on residency and account type. 15% is a useful default (US qualified rate,
+            close to Korea's 15.4%), but your effective rate may be 0% in a tax-free account or above 20% with
+            surtaxes. Enter your own.
+          </p>
+        </div>
+        <div class="card">
+          <h3>What about the 4% rule?</h3>
+          <p class="small muted mb-0">
+            The 4% rule comes from withdrawing from a balanced portfolio, not from dividend yield alone.
+            It is a planning heuristic, not a guarantee. This calculator uses dividend yield, which is a
+            different mechanism.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Does DRIP change the result much?</h3>
+          <p class="small muted mb-0">
+            At the default inputs over ten years, reinvesting adds 20–30% to the final portfolio value.
+            The longer the period, the wider the gap. If you need the cash now, DRIP is not an option.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Should I trust the projection?</h3>
+          <p class="small muted mb-0">
+            No. It assumes a constant yield and constant growth, which never happens. Dividends get cut, prices
+            fall, taxes change. Use it to set a target, not to promise an outcome.
+          </p>
+        </div>
+        <div class="card">
+          <h3>How does this relate to the Bitcoin tools?</h3>
+          <p class="small muted mb-0">
+            They are separate tools from the same operator. This one projects dividend cashflow; the
+            <a href="index.html">Bitcoin dashboard</a> covers drawdown, Fibonacci and cycle indicators.
+            Do not mix the two sets of numbers.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-hidden="true">
+      <span class="ad-label">ADVERTISEMENT</span>
+      Ad slot — enabled after AdSense approval
+    </div>
+
+    <div class="disclaimer-box">
+      <strong>Not investment advice</strong> — This is a simple simulator for information only and not a recommendation
+      to buy or sell any product. Yields and growth rates do not guarantee future returns, and tax rates and rules
+      change. Inputs are stored only in your browser and are never sent to a server. All decisions and their
+      consequences are yours.
+      <a href="../about.html#disclaimer">Full disclaimer</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">₿</span>
+          BT Cycle <span class="brand-sub">BTCYCLE</span>
+        </a>
+        <p>Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="index.html">Bottom dashboard</a></li>
+          <li><a href="peak.html">Peak predictor</a></li>
+          <li><a href="strategies.html">Strategies &amp; backtest</a></li>
+          <li><a href="index.html#mdd">Drawdown calculator</a></li>
+          <li><a href="index.html#checklist-section">Bottom checklist</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <ul>
+          <li><a href="../guides/index.html">Guides (Korean)</a></li>
+          <li><a href="../about.html">About &amp; data sources</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li><a href="../privacy.html">Privacy policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">
+      For information only; not investment advice. Projections may be inaccurate.
+      © <span data-year>2026</span> BT Cycle. All rights reserved.
+    </p>
+    <div class="footer-bottom">
+      <span>Model: monthly contributions, constant yield and growth, configurable tax</span>
+      <span><a href="../privacy.html">Privacy</a> · <a href="../about.html">Operator</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/common.js" defer></script>
+<script src="assets/js/cashflow.js" defer></script>
+</body>
+</html>

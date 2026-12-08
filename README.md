@@ -5,7 +5,7 @@
 
 - 기술 구성: HTML5 + 순수 CSS + Vanilla JS (프레임워크·번들러 없음)
 - 시세: CoinGecko 공개 API (브라우저에서 직접 호출, 실패 시 캐시 → 내장 기준값 순으로 대체)
-- 언어: 한국어 (USD/원화 병기)
+- 언어: 한국어 + 영어(/en/, USD 기본). 영문 페이지는 `tools/build-en-js.py`가 한국어 스크립트에서 생성합니다.
 - 배포: Vercel 또는 Cloudflare Pages에 폴더째 올리면 끝
 
 ---
@@ -22,7 +22,7 @@ btc-cycle-dashboard/
 ├── cashflow.html                   월배당 현금흐름 목표 계산기 (역산·시뮬레이터)
 ├── peak.html                       고점 예측 대시보드 (과열 점수·배수·피보나치 확장·분할 익절)
 ├── guides/
-│   ├── index.html                  가이드 목록 (15편)
+│   ├── index.html                  가이드 목록 (20편)
 │   ├── bitcoin-mdd-bear-market.html    역대 약세장 MDD 분석
 │   ├── fibonacci-retracement.html      피보나치 되돌림 계산법
 │   ├── puell-multiple.html             퓨엘 멀티플·채굴자 항복
@@ -37,7 +37,18 @@ btc-cycle-dashboard/
 │   ├── btc-dominance.html              비트코인 도미넌스
 │   ├── exchange-reserve-lth.html       거래소 보유량·장기 보유자
 │   ├── dca-vs-lump-sum.html            분할 매수 vs 일시 매수
-│   └── cycle-return-multiple.html      사이클별 상승 배수
+│   ├── cycle-return-multiple.html      사이클별 상승 배수
+│   ├── btc-etf-vs-spot.html            현물 직접 보유 vs 미국 현물 ETF
+│   ├── dividend-tax-isa.html           배당소득세·종합과세·ISA 절세
+│   ├── halving-cycle-timing.html       반감기 12~18개월 사이클과 전환 신호
+│   ├── profit-taking-playbook.html     고점 분할 익절 3단계 매뉴얼
+│   └── dca-vs-dip-buying.html          적립식 vs 폭락장 거치식 (실데이터)
+├── en/                             영문 버전 (index·peak·cashflow·strategies)
+│   ├── index.html                  Bitcoin Cycle Bottom Dashboard
+│   ├── peak.html                   Peak Predictor (7지표 과열 점수)
+│   ├── cashflow.html               Cashflow Goal Calculator (USD, 세율 조정)
+│   ├── strategies.html             Strategies + 624주 백테스터 (USD)
+│   └── assets/js/                  영문 스크립트 (빌드 산출물)
 ├── assets/
 │   ├── css/style.css               전체 스타일 (다크 테마, 반응형)
 │   ├── data/btc-history.json       백테스트용 비트코인 주봉 종가 + 파생 지표 (2015.01~)
@@ -49,9 +60,15 @@ btc-cycle-dashboard/
 │   ├── js/common.js                공통 UI (모바일 메뉴 등)
 │   └── img/ favicon.svg, og-cover.png
 ├── tools/build-btc-history.py      btc-history.json 재생성 스크립트 (Bitstamp·ECB 환율)
+├── tools/build-en-js.py            영문 스크립트 생성 (한국어 원본 + 문자열 매핑)
+├── qa/check_pages.py               콘솔·가로 넘침·기능 점검 (헤드리스 Chromium)
+├── qa/check_nav_live.py            내비 768/900px·실시간 시세 경로 점검
 ├── sitemap.xml / robots.txt / ads.txt
 └── README.md
 ```
+
+영문 페이지를 수정할 때는 `assets/js/`의 한국어 원본을 고친 뒤 `python3 tools/build-en-js.py`로
+`en/assets/js/`를 다시 생성합니다. HTML 문구는 `en/*.html`에서 직접 관리합니다.
 
 ## 2. 로컬에서 보기
 

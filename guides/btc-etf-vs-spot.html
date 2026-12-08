@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<title>비트코인 현물 직접 보유 vs 미국 현물 ETF — 수수료·세금·보관 비교 | 비트사이클</title>
+<meta name="description" content="비트코인을 직접 보유할 때와 미국 상장 현물 ETF로 담을 때 무엇이 다른지 수수료, 세금, 보관 책임, 접근성, 거래 시간 기준으로 비교합니다. 2026년 12월 기준 제도와 실제 비용 예시까지 정리했습니다.">
+<meta name="keywords" content="비트코인 현물 ETF, IBIT, FBTC, 비트코인 직접 보유, 양도소득세, 가상자산 과세, ETF 운용보수">
+<meta name="author" content="비트사이클 편집팀">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://bitcyclelab.com/guides/btc-etf-vs-spot.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비트사이클">
+<meta property="og:title" content="비트코인 현물 직접 보유 vs 미국 현물 ETF — 수수료·세금·보관 비교">
+<meta property="og:description" content="보수 0.14~0.25%, 양도소득세 22%, 개인키 책임. 같은 비트코인인데 비용 구조가 다릅니다.">
+<meta property="og:url" content="https://bitcyclelab.com/guides/btc-etf-vs-spot.html">
+<meta property="og:image" content="https://bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "비트코인 현물 직접 보유 vs 미국 현물 ETF — 수수료·세금·보관 비교",
+  "description": "비트코인 직접 보유와 미국 상장 현물 ETF의 수수료·세금·보관·접근성 차이와 선택 기준",
+  "inLanguage": "ko-KR",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "author": { "@type": "Organization", "name": "비트사이클 편집팀" },
+  "publisher": { "@type": "Organization", "name": "비트사이클" },
+  "mainEntityOfPage": "https://bitcyclelab.com/guides/btc-etf-vs-spot.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">₿</span>비트사이클 <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../index.html">대시보드</a>
+      <a href="../peak.html">고점 예측</a>
+      <a href="../cashflow.html">현금흐름 계산기</a>
+      <a href="../strategies.html">전략 비교</a>
+      <a href="index.html">가이드</a>
+      <a href="../about.html">소개</a>
+      <a href="../contact.html">문의</a>
+    </nav>
+    <div class="lang-switch" aria-label="Language">
+      <a href="../en/index.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">투자 전략</span>
+          <h1>비트코인 현물 직접 보유 vs 미국 현물 ETF — 수수료·세금·보관 비교</h1>
+          <div class="article-meta">
+            <span>비트사이클 편집팀</span><span>·</span>
+            <time datetime="2026-12-08">2026년 12월 8일</time><span>·</span>
+            <span>읽는 시간 약 11분</span>
+          </div>
+        </header>
+
+        <div class="article-body">
+          <p>
+            같은 비트코인을 사도 두 가지 방법이 있습니다. 거래소에서 직접 사서 지갑에 넣는 방법과,
+            미국 증시에 상장된 현물 ETF를 증권 계좌로 사는 방법입니다. 가격은 같은 자산을 따라가지만
+            <strong>비용 구조, 세금, 보관 책임, 거래 가능 시간</strong>은 완전히 다릅니다.
+            이 글은 2026년 12월 기준으로 두 방법을 같은 기준에서 비교하고, 어떤 사람에게 어느 쪽이 맞는지 정리합니다.
+          </p>
+
+          <h2 id="definition">1. 비교 대상부터 정확히</h2>
+          <ul>
+            <li><strong>현물 직접 보유</strong> — 국내외 거래소에서 BTC를 매수해 거래소에 두거나, 개인 지갑으로 옮겨 개인키를 직접 관리하는 방식입니다. 24시간 거래되고 최소 단위가 작습니다.</li>
+            <li><strong>미국 현물 ETF</strong> — IBIT(블랙록), FBTC(피델리티), BITB(비트와이즈), ARKB(ARK·21Shares), GBTC(그레이스케일) 등 미국 증시에 상장된 펀드입니다. 펀드가 실제 비트코인을 수탁기관에 보관하고, 투자자는 주식을 삽니다.</li>
+            <li><strong>국내 상장 현물 ETF</strong> — 2026년 12월 현재 <strong>없습니다</strong>. 자본시장법상 기초자산에 가상자산이 포함되지 않아 상장이 불가능하고, 이를 허용하는 개정안이 국회에서 심사 중입니다. 시행 시점은 확정되지 않았습니다.</li>
+          </ul>
+          <p>
+            따라서 국내 거주자가 ETF로 비트코인을 담으려면 <strong>해외주식 계좌로 미국 상장 ETF를 매수</strong>하는 방법이 현재로선 유일합니다.
+            거래 시간은 한국 시간 밤 11시 30분(서머타임 적용 시 10시 30분)부터 새벽까지로 제한됩니다.
+          </p>
+
+          <h2 id="cost">2. 수수료: ETF는 매년, 현물은 거래할 때마다</h2>
+          <p>
+            ETF의 운용보수는 보유 기간 내내 자산에서 조금씩 빠져나갑니다. 2026년 11월 각 운용사 공시와
+            SEC 제출 자료 기준으로 미국 현물 ETF의 연 보수는 <strong>0.14%~1.50%</strong> 범위입니다.
+          </p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">주요 미국 비트코인 현물 ETF의 연 운용보수</caption>
+              <thead>
+                <tr><th scope="col">티커</th><th scope="col">운용사</th><th scope="col">연 보수</th><th scope="col">특징</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>MSBT</td><td>모건스탠리</td><td>0.14%</td><td>2026년 4월 상장, 최저 보수</td></tr>
+                <tr><td>BTC</td><td>그레이스케일 미니</td><td>0.15%</td><td>GBTC의 저보수 버전</td></tr>
+                <tr><td>EZBC</td><td>프랭클린</td><td>0.19%</td><td>—</td></tr>
+                <tr><td>BITB · HODL</td><td>비트와이즈 · 반에크</td><td>0.20%</td><td>—</td></tr>
+                <tr><td>ARKB</td><td>ARK · 21Shares</td><td>0.21%</td><td>—</td></tr>
+                <tr><td>IBIT · FBTC</td><td>블랙록 · 피델리티</td><td>0.25%</td><td>거래량·순자산 최대</td></tr>
+                <tr><td>GBTC</td><td>그레이스케일</td><td>1.50%</td><td>전환된 신탁, 보수 최고</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">2026년 11월 각 사 공시 기준. 보수는 고지로 바뀔 수 있고, 출시 초기 한시 면제는 대부분 종료됐습니다.</div>
+          </div>
+          <p>
+            숫자가 작아 보이지만 누적됩니다. 1만 달러를 10년 보유하면 0.25% 보수는 약 247달러,
+            0.14%는 약 139달러, 1.50%는 약 1,390달러를 가져갑니다. 가격이 오르면 보수도 그만큼 커집니다.
+            반면 현물 거래는 매수·매도할 때 거래소 수수료(국내 원화 거래소 기준 대개 0.04~0.25%)와
+            호가 스프레드가 발생하고, 보유 중에는 비용이 들지 않습니다.
+          </p>
+          <div class="callout">
+            <h3>비용만 보면</h3>
+            <p>
+              <strong>10년 이상 장기 보유</strong>라면 ETF 보수가, <strong>자주 사고팔거나 소액</strong>이라면 현물 수수료가 더 중요합니다.
+              다만 두 방법의 차이는 수수료보다 세금과 보관 책임에서 훨씬 크게 벌어집니다.
+            </p>
+          </div>
+
+          <h2 id="tax">3. 세금: 과세 방식이 다릅니다</h2>
+          <p>
+            국내 거주자 기준으로 두 방법은 서로 다른 세법 체계에 놓입니다. 2026년 12월 현재 내용은 다음과 같습니다.
+          </p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">비트코인 직접 보유와 미국 현물 ETF의 세금 비교</caption>
+              <thead>
+                <tr><th scope="col">구분</th><th scope="col">현물 직접 보유</th><th scope="col">미국 현물 ETF</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>매매차익</td><td>가상자산 소득 과세. <strong>2029년 1월 시행 예정</strong>으로 유예 의결(2026.12.02), 공포 전</td><td>해외주식 양도소득세 <strong>22%</strong>(지방세 포함)</td></tr>
+                <tr><td>기본공제</td><td>연 250만 원</td><td>연 250만 원 (해외주식·펀드 등과 합산)</td></tr>
+                <tr><td>손익통산</td><td>같은 연도 내 통산, 손실 3년 이월공제 도입 예정</td><td>같은 연도 해외자산 간 통산, 이월공제 없음</td></tr>
+                <tr><td>신고</td><td>다음 해 5월 자진신고</td><td>다음 해 5월 자진신고</td></tr>
+                <tr><td>분배금</td><td>없음</td><td>현물 ETF는 대개 무분배(배당 없음)</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">
+              가상자산 과세는 2026년 12월 2일 국회 본회의에서 2029년 시행으로 미루는 소득세법 개정안이 의결됐고, 공포 전입니다.
+              공포 전까지 현행 법문상 시행일은 2027년 1월 1일이므로, 매도 시점에 시행일을 다시 확인해야 합니다.
+            </div>
+          </div>
+          <p>
+            여기서 중요한 차이가 하나 있습니다. <strong>현물은 과세가 미뤄지고 있고, ETF는 이미 과세 중</strong>입니다.
+            지금 ETF를 팔아 수익이 나면 다음 해 5월에 22%를 신고·납부해야 합니다.
+            반대로 현물은 과세가 시작되기 전에 매도하면 과세 대상이 아닙니다.
+            다만 시행일은 2029년 1월로 미루는 개정안이 의결됐을 뿐 아직 공포 전이므로,
+            현행 법문의 2027년 1월 1일과 함께 확인해야 합니다.
+            시행 시 취득가액 기준일(2028년 12월 31일 시가 예정)이 적용되므로,
+            그 전에 산 코인의 평가 기준이 어떻게 잡히는지도 살펴야 합니다.
+          </p>
+
+          <h3>1,000만 원이 2,000만 원이 됐을 때</h3>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">5년 보유 후 두 배 상승을 가정한 비용 비교</caption>
+              <thead>
+                <tr><th scope="col">항목</th><th scope="col">현물 직접 보유</th><th scope="col">미국 ETF (보수 0.25%)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>평가액</td><td>2,000만 원</td><td>2,000만 원</td></tr>
+                <tr><td>운용·거래 비용</td><td>약 1.5만 원 (왕복 0.1% 가정)</td><td>약 12.5만 원 (5년 누적)</td></tr>
+                <tr><td>양도소득세</td><td>2029년 이후 매도 시 165만 원</td><td>165만 원</td></tr>
+                <tr><td>세후 실수령</td><td>약 1,833만 원</td><td>약 1,822만 원</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">기본공제 250만 원을 적용한 단순 계산. 환율 변동, 수수료 차이, 배당은 반영하지 않았습니다.</div>
+          </div>
+          <p>
+            세금이 같아지는 시점에서는 차이가 10만 원 수준입니다. 그러나 <strong>과세 시점이 다르기 때문에</strong>
+            올해 팔아야 하는지, 몇 년 더 들고 있을지에 따라 실제 부담은 크게 달라집니다.
+            세율만 보고 판단하지 말고 <strong>언제 팔 것인지</strong>를 먼저 정해야 합니다.
+          </p>
+
+          <h2 id="custody">4. 보관: 개인키를 누가 쥐고 있나</h2>
+          <p>
+            현물 직접 보유의 가장 큰 위험은 가격이 아니라 보관입니다. 거래소에 두면 거래소 파산·해킹·출금 중단 위험을 지고,
+            개인 지갑으로 옮기면 개인키 분실·피싱 위험을 집니다. 둘 다 피할 수는 없고, 어느 쪽 위험을 감당할지 고르는 문제입니다.
+          </p>
+          <p>
+            ETF는 개인키가 없습니다. 수탁기관(IBIT는 Coinbase Custody, FBTC는 Fidelity Digital Assets 등)이 보관하고,
+            운용사가 매일 보유량을 공시합니다. 대신 <strong>ETF를 발행한 운용사와 수탁기관의 신용 위험</strong>을 지게 됩니다.
+            제도권 금융상품이라 사고가 나면 규제 당국의 개입 경로가 있지만, 원금 보장은 아닙니다.
+          </p>
+          <ul>
+            <li><strong>거래소 보관</strong> — 편하지만 거래소 리스크에 노출. 국내 원화 거래소는 실명계좌·이용자보호법 적용 대상입니다.</li>
+            <li><strong>개인 지갑(콜드월렛)</strong> — 개인키를 직접 보관. 분실하면 복구가 사실상 불가능합니다. 시드 문구를 종이 두 곳에 나눠 보관하는 식의 절차가 필요합니다.</li>
+            <li><strong>ETF</strong> — 증권 계좌에 보관. 증권사 파산 시 다른 증권 계좌와 같은 보호 체계를 적용받지만, 펀드 자산 자체의 가격 변동은 그대로입니다.</li>
+          </ul>
+
+          <h2 id="access">5. 접근성과 편의성</h2>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">현물과 ETF의 거래 편의성 비교</caption>
+              <thead>
+                <tr><th scope="col">항목</th><th scope="col">현물 직접 보유</th><th scope="col">미국 현물 ETF</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>거래 시간</td><td>24시간 연중무휴</td><td>미국 장 시간(한국 밤~새벽)</td></tr>
+                <tr><td>최소 금액</td><td>수천 원 단위</td><td>1주 가격(수십만 원대) 단위</td></tr>
+                <tr><td>자동 적립</td><td>거래소 자동매수 지원</td><td>증권사 적립식 서비스(제한적)</td></tr>
+                <tr><td>연금·ISA 계좌</td><td>담을 수 없음</td><td>국내 상장 ETF가 없어 담을 수 없음</td></tr>
+                <tr><td>가격 추적</td><td>거래소마다 가격 차이(김치 프리미엄)</td><td>NAV와 시장가격 괴리(괴리율)</td></tr>
+                <tr><td>환전</td><td>원화로 직접 거래 가능</td><td>달러 환전 필요, 환율 변동 노출</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">국내 상장 비트코인 현물 ETF가 도입되면 연금·ISA 계좌 활용 가능성이 달라지지만, 2026년 12월 현재는 논의 단계입니다.</div>
+          </div>
+          <p>
+            ETF는 <strong>달러로 사고팔기 때문에 환율이 수익률에 더해집니다.</strong> 비트코인이 10% 올라도 원화가 5% 오르면
+            원화 기준 수익은 5% 안팎으로 줄어듭니다. 반대로 달러가 오르면 비트코인이 제자리여도 원화 평가액은 늘어납니다.
+            현물도 테더·달러를 거치면 같은 노출이 생기지만, 원화 거래를 쓰면 이 변수가 줄어듭니다.
+          </p>
+
+          <h2 id="choose">6. 어떤 사람에게 어느 쪽인가</h2>
+          <div class="grid grid-2">
+            <div class="card card-quiet">
+              <h3>ETF가 맞는 경우</h3>
+              <ul class="small">
+                <li>비트코인 비중을 <strong>전체 자산의 5~10%</strong>로 두고 리밸런싱하려는 사람</li>
+                <li>개인키 관리 실수(분실·피싱)가 더 걱정인 사람</li>
+                <li>매달 적립하되 <strong>거래 기록을 증권 계좌로 통일</strong>하고 싶은 사람</li>
+                <li>세금 신고를 매년 5월에 한 번에 정리하는 편이 편한 사람</li>
+              </ul>
+            </div>
+            <div class="card card-quiet">
+              <h3>현물이 맞는 경우</h3>
+              <ul class="small">
+                <li>24시간 언제든 사고팔아야 하는 사람</li>
+                <li>소액으로 자주 매수하거나 자동 적립을 쓰는 사람</li>
+                <li>과세 시행 전 비과세 구간을 활용하려는 사람(시행일 확인 필수)</li>
+                <li>거래소·지갑 보안 절차를 직접 관리할 수 있는 사람</li>
+              </ul>
+            </div>
+          </div>
+          <p>
+            가장 흔한 실수는 <strong>수수료만 보고 결정하는 것</strong>입니다. 0.1%포인트 차이는 10년을 봐도 1% 남짓입니다.
+            반면 세금 시점 차이, 환율, 보관 사고는 한 번에 몇 퍼센트에서 수십 퍼센트를 바꿉니다.
+            결정 전에 ① 보유 기간 ② 매도 시점의 세법 ③ 개인키 관리 능력 ④ 환율 노출 허용 여부,
+            이 네 가지를 먼저 적어 보세요.
+          </p>
+
+          <h2 id="limits">7. 이 비교의 한계</h2>
+          <ul>
+            <li><strong>세법은 바뀝니다.</strong> 가상자산 과세 시행일과 ETF 과세 방식은 국회·정부 결정에 따라 달라집니다. 이 글은 2026년 12월 8일 기준입니다.</li>
+            <li><strong>ETF 보수는 변합니다.</strong> 출시 초기 면제, 인하, 운용사 변경이 있습니다.</li>
+            <li><strong>수익률 예시는 단순화했습니다.</strong> 수수료·환율·슬리피지·배당을 모두 반영하지 않았습니다.</li>
+            <li><strong>국내 ETF 도입 여부는 확정되지 않았습니다.</strong> 도입되면 연금·ISA 활용 등 비교 조건이 달라집니다.</li>
+            <li><strong>이 글은 정보 제공이며 투자 권유가 아닙니다.</strong> 세무 처리는 세무사와 상담하세요.</li>
+          </ul>
+
+          <div class="disclaimer-box">
+            <strong>투자 유의</strong> — 이 글은 정보 제공 목적의 비교이며 특정 상품의 매수·매도 권유나 투자·세무 자문이 아닙니다.
+            제도와 수수료는 바뀔 수 있으므로 실제 거래 전 운용사 공시와 국세청 안내를 확인하세요.
+            가상자산 투자는 원금 전액 손실이 가능하며, 모든 판단과 책임은 투자자 본인에게 있습니다.
+          </div>
+        </div>
+
+        <div class="related">
+          <h2>함께 읽으면 좋은 글</h2>
+          <div class="related-list">
+            <a class="related-item" href="dividend-tax-isa.html"><span>GUIDE 17</span><strong>배당소득세 15.4%와 금융소득종합과세, ISA·연금저축 절세법</strong></a>
+            <a class="related-item" href="spot-etf-flows.html"><span>GUIDE 09</span><strong>비트코인 현물 ETF 자금 유출입 읽는 법</strong></a>
+            <a class="related-item" href="dca-vs-dip-buying.html"><span>GUIDE 20</span><strong>정액 적립식 vs 폭락장 거치식 — 실제 데이터 비교</strong></a>
+          </div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="목차">
+          <h4>목차</h4>
+          <ul>
+            <li><a href="#definition">1. 비교 대상</a></li>
+            <li><a href="#cost">2. 수수료</a></li>
+            <li><a href="#tax">3. 세금</a></li>
+            <li><a href="#custody">4. 보관</a></li>
+            <li><a href="#access">5. 접근성</a></li>
+            <li><a href="#choose">6. 선택 기준</a></li>
+            <li><a href="#limits">7. 한계</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>ETF 보수 누적 계산</strong>
+          <p class="small muted mt-1 mb-0">보유 금액과 기간을 넣으면 보수가 얼마나 빠지는지 확인할 수 있습니다.</p>
+          <p class="mt-1 mb-0"><a href="../cashflow.html">현금흐름 계산기 →</a></p>
+        </div>
+        <div class="ad-slot" aria-hidden="true">
+          <span class="ad-label">ADVERTISEMENT</span>
+          광고 영역
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 비트사이클 · 정보 제공 목적, 투자 권유 아님</span>
+      <span><a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../contact.html">문의</a> · <a href="../strategies.html">전략 비교</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/common.js" defer></script>
+</body>
+</html>

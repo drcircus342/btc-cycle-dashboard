@@ -1967,3 +1967,46 @@ table.data.bt-table td:first-child { min-width: 190px; }
   .bt-kpi .v { font-size: 0.82rem; }
   .bt-kpi:nth-child(4), .bt-kpi:nth-child(5) { display: none; }
 }
+
+/* ==========================================================================
+   언어 전환 (KR / EN) — 헤더 우측 컴팩트 토글
+   768~1440px 한 줄 내비게이션이 깨지지 않도록 폭을 최소화한다.
+   ========================================================================== */
+.header-inner { flex-wrap: nowrap; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  flex: 0 0 auto;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(17, 24, 40, 0.7);
+}
+.lang-switch a {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: var(--muted-2);
+}
+.lang-switch a:hover { color: var(--text); background: var(--card-2); text-decoration: none; }
+.lang-switch a[aria-current="true"] { color: var(--btc); background: var(--btc-soft); }
+
+@media (max-width: 1120px) {
+  .header-inner { gap: 10px; }
+  .site-nav { gap: 0; }
+  .site-nav a { padding: 7px 9px; font-size: 0.86rem; }
+}
+@media (max-width: 940px) {
+  .site-nav a { padding: 7px 7px; font-size: 0.82rem; }
+  .brand { font-size: 1.02rem; }
+  .lang-switch a { padding: 2px 6px; font-size: 0.66rem; }
+}
+@media (max-width: 760px) {
+  .lang-switch { margin-left: auto; }
+  .lang-switch a { padding: 3px 9px; font-size: 0.72rem; }
+}

@@ -9,3 +9,6 @@ Thumbs.db
 # 임시
 *.log
 node_modules/
+
+# QA screenshots (kept outside the repo at /workspace/qa/en-and-guides)
+qa/en-and-guides/

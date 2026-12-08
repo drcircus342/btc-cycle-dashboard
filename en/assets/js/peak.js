@@ -1,0 +1,961 @@
+/* ==========================================================================
+   peak.js — Bitcoin peak dashboard
+   1) weighted score from 7 indicators → 0–100 top-proximity score + zone
+      · Fear & Greed: fetched from the public alternative.me API
+      · 200-week MA multiple: computed from 1,400 Coinbase daily candles
+      · MVRV, Puell, Pi Cycle, NUPL, funding: no free API, so manual reference values
+   2) cycle multiple simulator
+   3) Fibonacci extension targets
+   4) overheating checklist (localStorage)
+   5) staged profit-taking simulator
+   No external libraries.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var D = window.BTCData;
+
+  var ATH = { usd: 126080, date: "2025-10-06" };
+  var CYCLE_LOW = 46159;
+  var FX_FALLBACK = 1319;
+  var MA_FALLBACK = 68300;          // 200-week MA from Coinbase daily candles as of 2026-12-08 (average of weekly closes)
+  var FNG_FALLBACK = 7;             // 2026-12-08 15:50 KST alternative.me
+
+  var STORE = "btcycle.peak.v1";
+  var STORE_CHECK = "btcycle.peakcheck.v1";
+  var STORE_MA = "btcycle.ma200w.v1";
+  var MA_TTL = 1000 * 60 * 60 * 24 * 3;
+
+  /* ---------- utilities ---------- */
+  function $(id) { return document.getElementById(id); }
+  function setText(id, text) { var el = $(id); if (el) el.textContent = text; }
+  function clamp(n, a, b) { return n < a ? a : n > b ? b : n; }
+  function isNum(v) { return typeof v === "number" && isFinite(v); }
+  function num(v, fb) {
+    var n = parseFloat(String(v === null || v === undefined ? "" : v).replace(/[,\s]/g, ""));
+    return isFinite(n) ? n : fb;
+  }
+  function round(n, d) {
+    var p = Math.pow(10, d || 0);
+    return Math.round(n * p) / p;
+  }
+  function usd(v) {
+    if (!isNum(v)) return "—";
+    return "$" + Math.round(v).toLocaleString("en-US");
+  }
+  function krw(v) {
+    if (!isNum(v)) return "—";
+    return "$" + Math.round(v).toLocaleString("en-US");
+  }
+  function krwShort(v) {
+    if (!isNum(v)) return "—";
+    var n = Math.abs(v);
+    if (n >= 1e9) return "$" + (v / 1e9).toFixed(1) + "B";
+    if (n >= 1e6) return "$" + (v / 1e6).toFixed(1) + "M";
+    if (n >= 1e3) return "$" + Math.round(v / 1e3) + "K";
+    return "$" + Math.round(v);
+  }
+  function pct(v, d) {
+    if (!isNum(v)) return "—";
+    var sign = v > 0 ? "+" : "";
+    return sign + Number(v).toFixed(d === undefined ? 1 : d) + "%";
+  }
+  function signClass(v) { return v < 0 ? "down" : v > 0 ? "up" : ""; }
+  function on(el, ev, fn) { if (el) el.addEventListener(ev, fn); }
+
+  /* ---------- indicator model ----------
+     score: map a value to a 0–100 overheating score (clamped)
+     w: weight (sums to 100)
+  ------------------------------------ */
+  var IND = [
+    {
+      id: "mvrv",
+      name: "MVRV Z-Score",
+      unit: "Z",
+      w: 20,
+      min: -1.5, max: 9, step: 0.1, dec: 1,
+      def: 0,
+      auto: false,
+      score: function (v) { return clamp((v + 1) / 8 * 100, 0, 100); },
+      guide: "Below 0 undervalued · 4+ overheated · 7+ extreme",
+      src: '<a href="guides/mvrv-z-score.html">How it works</a> · <a href="https://www.bitcoinmagazinepro.com/charts/mvrv-zscore/" target="_blank" rel="noopener noreferrer">Check value</a>',
+      peaks: [9.5, 7.4, 3.9]
+    },
+    {
+      id: "puell",
+      name: "Puell Multiple",
+      unit: "×",
+      w: 14,
+      min: 0.2, max: 6, step: 0.1, dec: 1,
+      def: 0.8,
+      auto: false,
+      score: function (v) { return clamp((v - 0.4) / 4.1 * 100, 0, 100); },
+      guide: "0.5 or below capitulation · 4+ overheated",
+      src: '<a href="guides/puell-multiple.html">How it works</a> · <a href="https://www.bitcoinmagazinepro.com/charts/puell-multiple/" target="_blank" rel="noopener noreferrer">Check value</a>',
+      peaks: [5.9, 4.3, 2.4]
+    },
+    {
+      id: "pi",
+      name: "Pi Cycle Top ratio",
+      unit: "",
+      w: 14,
+      min: 0.2, max: 1.2, step: 0.01, dec: 2,
+      def: 0.45,
+      auto: false,
+      score: function (v) { return clamp((v - 0.4) / 0.6 * 100, 0, 100); },
+      guide: "111-day ÷ (350-day × 2) · 1.0 or above = signal",
+      src: '<a href="guides/pi-cycle-bottom.html">How it works</a> · <a href="https://www.bitcoinmagazinepro.com/charts/pi-cycle-top-indicator/" target="_blank" rel="noopener noreferrer">Check value</a>',
+      peaks: [1.08, 1.05, 0.95]
+    },
+    {
+      id: "ma",
+      name: "Price vs 200-week MA",
+      unit: "×",
+      w: 14,
+      min: 0.3, max: 6, step: 0.05, dec: 2,
+      def: 0.7,
+      auto: true,
+      score: function (v) { return clamp((v - 0.5) / 4 * 100, 0, 100); },
+      guide: "Price ÷ 200-week moving average · 3× or more = overheated",
+      src: '<a href="guides/200-week-moving-average.html">How it works</a>',
+      peaks: [25, 3.8, 2.9]
+    },
+    {
+      id: "fng",
+      name: "Fear & Greed Index",
+      unit: "",
+      w: 12,
+      min: 0, max: 100, step: 1, dec: 0,
+      def: FNG_FALLBACK,
+      auto: true,
+      score: function (v) { return clamp((v - 10) / 80 * 100, 0, 100); },
+      guide: "0–100 · 80+ extreme greed",
+      src: '<a href="guides/fear-greed-index.html">How it works</a> · <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer">Check value</a>',
+      peaks: [95, 84, 74]
+    },
+    {
+      id: "nupl",
+      name: "NUPL (long-term holder profit)",
+      unit: "",
+      w: 14,
+      min: -0.5, max: 1, step: 0.01, dec: 2,
+      def: 0.05,
+      auto: false,
+      score: function (v) { return clamp((v + 0.2) / 1.1 * 100, 0, 100); },
+      guide: "0 or below capitulation · 0.75+ overheated (LTH-SOPR tends to agree)",
+      src: '<a href="https://www.bitcoinmagazinepro.com/charts/relative-unrealized-profit--loss/" target="_blank" rel="noopener noreferrer">Check value</a>',
+      peaks: [0.92, 0.83, 0.65]
+    },
+    {
+      id: "funding",
+      name: "Futures funding (8h)",
+      unit: "%",
+      w: 12,
+      min: -0.05, max: 0.2, step: 0.005, dec: 3,
+      def: 0.01,
+      auto: false,
+      score: function (v) { return clamp((v + 0.02) / 0.1 * 100, 0, 100); },
+      guide: "0.05%+ means long overheating · ~50% annualized",
+      src: '<a href="https://www.coinglass.com/FundingRate" target="_blank" rel="noopener noreferrer">Check value</a>',
+      peaks: [0.2, 0.05, 0.03]
+    }
+  ];
+
+  var REF = [
+    { label: "2017.12", values: { mvrv: 9.5, puell: 5.9, pi: 1.08, ma: 25, fng: 95, nupl: 0.92, funding: 0.2 } },
+    { label: "2021.11", values: { mvrv: 7.4, puell: 4.3, pi: 1.05, ma: 3.8, fng: 84, nupl: 0.83, funding: 0.05 } },
+    { label: "2025.10", values: { mvrv: 3.9, puell: 2.4, pi: 0.95, ma: 2.9, fng: 74, nupl: 0.65, funding: 0.03 } }
+  ];
+
+  var BANDS = [
+    { max: 25, cls: "is-1", name: "Bottom / accumulation", desc: "Almost no overheating signals. This looks closer to a bottom debate than a top." },
+    { max: 45, cls: "is-2", name: "Neutral / advancing", desc: "Some indicators are warming up. Too early to call it a top signal." },
+    { max: 65, cls: "is-3", name: "Overheating begins", desc: "An overheated combination is forming. Time to review your staged selling plan." },
+    { max: 101, cls: "is-4", name: "Top warning zone", desc: "Similar to the overheated combinations seen at past peaks — but not a confirmation of a top." }
+  ];
+
+  var state = {
+    usd: D && D.FALLBACK ? D.FALLBACK.usd : 47595,
+    krw: D && D.FALLBACK ? D.FALLBACK.krw : 62778805,
+    fx: FX_FALLBACK,
+    ma: null,          // 200-week MA (computed)
+    maStatus: "",
+    fng: null,         // { value, label, at }
+    autoValues: {},    // values received automatically (shown on the button)
+    manual: {},        // indicators edited by the user
+    values: {},        // current indicator values
+    score: 0
+  };
+
+  /* ---------- save / restore ---------- */
+  function loadStore() {
+    try {
+      var raw = localStorage.getItem(STORE);
+      var o = raw ? JSON.parse(raw) : null;
+      return o && typeof o === "object" ? o : null;
+    } catch (e) { return null; }
+  }
+  function saveStore() {
+    try {
+      localStorage.setItem(STORE, JSON.stringify({
+        v: 1,
+        low: num($("multLow").value, CYCLE_LOW),
+        mult: num($("multValue").value, 3),
+        fibPeak: num($("fibPeak").value, ATH.usd),
+        fibLow: num($("fibLow").value, CYCLE_LOW),
+        fibSet: (document.querySelector('input[name="fibSet"]:checked') || {}).value || "main",
+        qty: num($("exitQty").value, 1),
+        p1: num($("exitP1").value, 150000),
+        p2: num($("exitP2").value, 180000),
+        p3: num($("exitP3").value, 220000),
+        w1: num($("exitW1").value, 30),
+        w2: num($("exitW2").value, 30),
+        w3: num($("exitW3").value, 30),
+        ind: state.values,
+        manual: state.manual
+      }));
+    } catch (e) { /* storage unavailable: ignore */ }
+  }
+
+  function restoreStore() {
+    var s = loadStore();
+    if (!s) return;
+    if (isNum(s.low)) $("multLow").value = s.low;
+    if (isNum(s.mult)) $("multValue").value = s.mult;
+    if (isNum(s.fibPeak)) $("fibPeak").value = s.fibPeak;
+    if (isNum(s.fibLow)) $("fibLow").value = s.fibLow;
+    if (s.fibSet) {
+      var radio = document.querySelector('input[name="fibSet"][value="' + s.fibSet + '"]');
+      if (radio) radio.checked = true;
+    }
+    if (isNum(s.qty)) { $("exitQty").value = s.qty; if ($("exitQtyRange")) $("exitQtyRange").value = clamp(s.qty, 0.01, 10); }
+    if (isNum(s.p1)) $("exitP1").value = s.p1;
+    if (isNum(s.p2)) $("exitP2").value = s.p2;
+    if (isNum(s.p3)) $("exitP3").value = s.p3;
+    if (isNum(s.w1)) $("exitW1").value = s.w1;
+    if (isNum(s.w2)) $("exitW2").value = s.w2;
+    if (isNum(s.w3)) $("exitW3").value = s.w3;
+    state.manual = s.manual && typeof s.manual === "object" ? s.manual : {};
+    if (s.ind && typeof s.ind === "object") {
+      IND.forEach(function (ind) {
+        if (isNum(s.ind[ind.id])) state.values[ind.id] = s.ind[ind.id];
+      });
+    }
+  }
+
+  /* ---------- indicator UI ---------- */
+  function buildIndicators() {
+    var host = $("pkIndicators");
+    if (!host) return;
+    var html = "";
+    IND.forEach(function (ind) {
+      var v = isNum(state.values[ind.id]) ? state.values[ind.id] : ind.def;
+      state.values[ind.id] = v;
+      html +=
+        '<div class="pk-ind" data-ind="' + ind.id + '">' +
+          '<div class="pk-ind-head">' +
+            '<div class="pk-ind-name">' + ind.name +
+              '<span class="pk-tag' + (ind.auto ? " pk-tag-auto" : "") + '" data-tag="' + ind.id + '">' +
+                (ind.auto ? "Auto" : "Reference") + '</span>' +
+            '</div>' +
+            '<div class="pk-ind-val">' +
+              '<input class="input" id="ind-' + ind.id + '" type="number" inputmode="decimal" ' +
+                'min="' + ind.min + '" max="' + ind.max + '" step="' + ind.step + '" ' +
+                'value="' + v + '" aria-label="' + ind.name + ' value">' +
+              (ind.unit ? '<span class="unit">' + ind.unit + '</span>' : "") +
+            '</div>' +
+          '</div>' +
+          '<div class="pk-ind-range">' +
+            '<input type="range" id="rng-' + ind.id + '" min="' + ind.min + '" max="' + ind.max + '" step="' + ind.step + '" value="' + v + '" aria-label="' + ind.name + ' adjust">' +
+            '<span class="pk-ind-pts" id="pts-' + ind.id + '">0 / ' + ind.w + ' pts</span>' +
+          '</div>' +
+          '<div class="pk-ind-track-row">' +
+            '<span class="pk-ind-tr-label">Contribution</span>' +
+            '<div class="pk-ind-track"><i id="bar-' + ind.id + '" style="width:0%"></i></div>' +
+          '</div>' +
+          '<div class="pk-ind-foot">' +
+            '<span id="hint-' + ind.id + '">' + ind.guide + '</span>' +
+            '<span class="pk-ind-src">' + ind.src +
+              (ind.auto ? ' · <button class="pk-auto-btn" type="button" id="auto-' + ind.id + '">Use auto</button>' : "") +
+            '</span>' +
+          '</div>' +
+        '</div>';
+    });
+    host.innerHTML = html;
+
+    IND.forEach(function (ind) {
+      var inp = $("ind-" + ind.id), rng = $("rng-" + ind.id);
+      on(inp, "input", function () {
+        var v = num(inp.value, ind.def);
+        state.values[ind.id] = v;
+        state.manual[ind.id] = true;
+        rng.value = clamp(v, ind.min, ind.max);
+        recalcScore();
+        saveStore();
+      });
+      on(rng, "input", function () {
+        var v = parseFloat(rng.value);
+        inp.value = v;
+        state.values[ind.id] = v;
+        state.manual[ind.id] = true;
+        recalcScore();
+        saveStore();
+      });
+      var ab = $("auto-" + ind.id);
+      on(ab, "click", function () {
+        var v = state.autoValues[ind.id];
+        if (!isNum(v)) return;
+        inp.value = v;
+        rng.value = clamp(v, ind.min, ind.max);
+        state.values[ind.id] = v;
+        state.manual[ind.id] = false;
+        recalcScore();
+        saveStore();
+      });
+    });
+  }
+
+  function indScore(ind, v) {
+    var s = ind.score(v);
+    if (!isNum(s)) return 0;
+    return clamp(s, 0, 100);
+  }
+
+  function totalScore(values) {
+    var sum = 0;
+    IND.forEach(function (ind) {
+      sum += indScore(ind, isNum(values[ind.id]) ? values[ind.id] : ind.def) * ind.w / 100;
+    });
+    return round(sum, 1);
+  }
+
+  function recalcScore() {
+    var total = totalScore(state.values);
+    state.score = total;
+
+    setText("pkScore", total.toFixed(0));
+    var pin = $("pkMeterPin");
+    if (pin) pin.style.left = clamp(total, 0, 100) + "%";
+
+    var band = BANDS[BANDS.length - 1];
+    for (var i = 0; i < BANDS.length; i++) {
+      if (total < BANDS[i].max) { band = BANDS[i]; break; }
+    }
+    var verdict = $("pkVerdict");
+    if (verdict) {
+      verdict.textContent = band.name;
+      verdict.className = "pk-verdict " + band.cls;
+    }
+    setText("pkScoreDesc", band.desc);
+    setText("pkRefScoreNow", total.toFixed(0) + "%");
+
+    IND.forEach(function (ind) {
+      var v = isNum(state.values[ind.id]) ? state.values[ind.id] : ind.def;
+      var s = indScore(ind, v);
+      var pts = s * ind.w / 100;
+      setText("pts-" + ind.id, pts.toFixed(1) + " / " + ind.w + " pts");
+      var bar = $("bar-" + ind.id);
+      if (bar) bar.style.width = s.toFixed(1) + "%";
+    });
+  }
+
+  function renderRefTable() {
+    var body = $("pkRefBody");
+    if (!body) return;
+    var html = "";
+    IND.forEach(function (ind) {
+      var v = isNum(state.values[ind.id]) ? state.values[ind.id] : ind.def;
+      html += "<tr><td>" + ind.name + "</td>";
+      ind.peaks.forEach(function (p) {
+        html += '<td class="muted">' + formatInd(ind, p) + "</td>";
+      });
+      html += "<td><strong>" + formatInd(ind, v) + "</strong></td></tr>";
+    });
+    body.innerHTML = html;
+
+    REF.forEach(function (r) {
+      var s = totalScore(r.values);
+      var id = "pkRefScore" + r.label.slice(0, 4);
+      setText(id, s.toFixed(0) + "%");
+      setText("pkRef" + r.label.slice(0, 4), s.toFixed(0) + "%");
+    });
+  }
+
+  function formatInd(ind, v) {
+    if (!isNum(v)) return "—";
+    if (ind.id === "funding") return v.toFixed(2) + "%";
+    if (ind.id === "fng") return String(Math.round(v));
+    if (ind.id === "ma") return v.toFixed(v >= 10 ? 0 : 1) + "×";
+    return Number(v).toFixed(ind.dec) + (ind.unit === "%" ? "%" : "");
+  }
+
+  /* ---------- automatic fetching ---------- */
+  function koreanFng(cls) {
+    return cls || "";
+  }
+
+  function setTag(id, text, cls) {
+    var tag = document.querySelector('[data-tag="' + id + '"]');
+    if (!tag) return;
+    tag.textContent = text;
+    tag.className = "pk-tag" + (cls ? " " + cls : "");
+  }
+
+  function applyAuto(id, value, note) {
+    state.autoValues[id] = value;
+    var btn = $("auto-" + id);
+    if (btn) btn.textContent = "Auto " + formatInd(findInd(id), value);
+    if (!state.manual[id]) {
+      var inp = $("ind-" + id), rng = $("rng-" + id);
+      var ind = findInd(id);
+      if (inp) inp.value = value;
+      if (rng) rng.value = clamp(value, ind.min, ind.max);
+      state.values[id] = value;
+      recalcScore();
+    }
+    var hint = $("hint-" + id);
+    if (hint && note) hint.textContent = note;
+    setTag(id, "Auto", "pk-tag-auto");
+    renderRefTable();
+    updateBadge();
+  }
+
+  function findInd(id) {
+    for (var i = 0; i < IND.length; i++) if (IND[i].id === id) return IND[i];
+    return null;
+  }
+
+  function updateBadge() {
+    var autoOk = 0;
+    ["ma", "fng"].forEach(function (id) {
+      if (isNum(state.autoValues[id])) autoOk++;
+    });
+    setText("pkSourceBadge", "Auto " + autoOk + " · manual " + (IND.length - autoOk));
+  }
+
+  function loadFng() {
+    if (!window.fetch) return;
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 9000);
+    fetch("https://api.alternative.me/fng/?limit=1", { signal: ctrl.signal, cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (j) {
+        var d = j && j.data && j.data[0];
+        if (!d) throw new Error("no data");
+        var v = parseFloat(d.value);
+        if (!isFinite(v)) throw new Error("bad value");
+        var at = new Date(parseInt(d.timestamp, 10) * 1000);
+        state.fng = { value: v, label: d.value_classification, at: at };
+        applyAuto("fng", v, "Auto · " + v + " (" + koreanFng(d.value_classification) + ") · " +
+          (at.getMonth() + 1) + "/" + at.getDate());
+      })
+      .catch(function () {
+        state.autoValues.fng = FNG_FALLBACK;
+        state.values.fng = state.manual.fng ? state.values.fng : FNG_FALLBACK;
+        var inp = $("ind-fng");
+        if (inp && !state.manual.fng) { inp.value = FNG_FALLBACK; var r = $("rng-fng"); if (r) r.value = FNG_FALLBACK; }
+        var hint = $("hint-fng");
+        if (hint) hint.textContent = "Auto fetch failed · last confirmed 7 (2026.12.08)";
+        setTag("fng", "Last value", "");
+        recalcScore();
+        updateBadge();
+      })
+      .finally(function () { clearTimeout(timer); });
+  }
+
+  function readMaCache() {
+    try {
+      var raw = localStorage.getItem(STORE_MA);
+      var o = raw ? JSON.parse(raw) : null;
+      if (!o || !isNum(o.ma) || !o.at) return null;
+      if (Date.now() - o.at > MA_TTL) return null;
+      return o;
+    } catch (e) { return null; }
+  }
+  function writeMaCache(ma) {
+    try { localStorage.setItem(STORE_MA, JSON.stringify({ ma: ma, at: Date.now() })); } catch (e) {}
+  }
+
+  /* Fetch Coinbase daily candles (300 max) in five windows to build the 200-week MA.
+     One window at a time, 120ms apart, to stay light on the public API. */
+  function loadMa() {
+    if (!window.fetch) { applyMa(MA_FALLBACK, "last confirmed"); return; }
+    var cached = readMaCache();
+    if (cached) {
+      applyMa(cached.ma, "computed (cached)");
+      return;
+    }
+    var day = 86400000;
+    var now = Date.now();
+    var wins = [];
+    for (var i = 0; i < 5; i++) {
+      var end = now - i * 300 * day;
+      wins.push([end - 299 * day, end]);
+    }
+    var map = {};
+    var idx = 0;
+
+    function next() {
+      if (idx >= wins.length) return Promise.resolve();
+      var w = wins[idx++];
+      return fetchCandles(w[0], w[1])
+        .then(function (arr) {
+          if (arr && arr.length) {
+            arr.forEach(function (row) {
+              if (row && row.length >= 5 && isNum(row[4])) map[row[0]] = row[4];
+            });
+          }
+        })
+        .catch(function () { /* one failed window still leaves the rest to compute with */ })
+        .then(function () {
+          return new Promise(function (r) { setTimeout(r, 120); }).then(next);
+        });
+    }
+
+    next().then(function () {
+      try {
+        var keys = Object.keys(map).map(Number).sort(function (a, b) { return a - b; });
+        if (keys.length < 1300) throw new Error("not enough daily candles " + keys.length);
+        /* take every 7th close and average the last 200 = 200-week MA */
+        var closes = keys.map(function (k) { return map[k]; });
+        var weekly = [];
+        for (var j = closes.length - 1; j >= 0; j -= 7) weekly.push(closes[j]);
+        weekly.reverse();
+        var last200 = weekly.slice(-200);
+        if (last200.length < 200) throw new Error("not enough weekly candles " + last200.length);
+        var sum = 0;
+        last200.forEach(function (v) { sum += v; });
+        var ma = sum / last200.length;
+        writeMaCache(ma);
+        applyMa(ma, "computed from Coinbase daily candles");
+      } catch (e) {
+        applyMa(MA_FALLBACK, "computation failed · last confirmed");
+      }
+    });
+  }
+
+  function fetchCandles(start, end) {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 9000);
+    var url = "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400" +
+      "&start=" + encodeURIComponent(new Date(start).toISOString()) +
+      "&end=" + encodeURIComponent(new Date(end).toISOString());
+    return fetch(url, { signal: ctrl.signal, headers: { accept: "application/json" }, cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .finally(function () { clearTimeout(timer); });
+  }
+
+  function applyMa(ma, how) {
+    state.ma = ma;
+    state.maStatus = how;
+    var multiple = state.usd / ma;
+    var ind = findInd("ma");
+    state.autoValues.ma = round(multiple, 2);
+    if (!state.manual.ma) {
+      var inp = $("ind-ma"), rng = $("rng-ma");
+      var v = round(multiple, 2);
+      if (inp) inp.value = v;
+      if (rng) rng.value = clamp(v, ind.min, ind.max);
+      state.values.ma = v;
+      recalcScore();
+    }
+    var btn = $("auto-ma");
+    if (btn) btn.textContent = "Auto " + round(multiple, 2) + "×";
+    var hint = $("hint-ma");
+    if (hint) {
+      hint.textContent = "200-week MA " + usd(ma) + " · " + how + " · 3× or more = overheated";
+    }
+    setTag("ma", "Auto", "pk-tag-auto");
+    updateBadge();
+    renderRefTable();
+  }
+
+  /* ---------- price updates ---------- */
+  function updatePrice() {
+    var u = state.usd;
+    setText("pkPriceUsd", usd(u));
+    var dd = (D && D.state && D.state.data) || {};
+    setText("pkPriceKrw", "24h range " + usd(dd.low24h) + " – " + usd(dd.high24h));
+
+    var gap = (u / ATH.usd - 1) * 100;
+    var gapEl = $("pkAthGap");
+    if (gapEl) {
+      gapEl.textContent = gap.toFixed(1) + "%";
+      gapEl.className = "pk-now-value " + signClass(gap);
+    }
+    setText("pkRecover", pct((ATH.usd / u - 1) * 100, 1));
+
+    var days = Math.floor((Date.now() - new Date(ATH.date + "T00:00:00Z").getTime()) / 86400000);
+    setText("pkSinceAth", String(days));
+
+    if (state.ma) applyMa(state.ma, state.maStatus);
+    calcMultiple();
+    renderFib();
+    calcExit();
+  }
+
+  function onData(st) {
+    var d = st.data || {};
+    if (isNum(d.usd)) state.usd = d.usd;
+    if (isNum(d.krw)) state.krw = d.krw;
+    state.fx = isNum(d.usdKrw) && d.usdKrw > 0 ? d.usdKrw : (state.krw && state.usd ? state.krw / state.usd : FX_FALLBACK);
+
+    var dot = document.querySelector("#pkStatus .dot");
+    var txt = $("pkStatusText");
+    var label = st.status === "live" || st.status === "cached" ? "Live price" : "Last confirmed";
+    var when = D && D.timeAgo ? D.timeAgo(d.fetchedAt) : "";
+    if (dot) dot.className = "dot" + (st.status === "live" || st.status === "cached" ? "" : " stale");
+    if (txt) txt.textContent = label + (when ? " · " + when : "");
+
+    updatePrice();
+  }
+
+  /* ---------- 2. cycle multiple ---------- */
+  function calcMultiple() {
+    var low = num($("multLow").value, CYCLE_LOW);
+    var mult = num($("multValue").value, 3);
+    if (mult < 1) mult = 1;
+    var target = low * mult;
+    var upside = (target / state.usd - 1) * 100;
+    var progress = state.usd / target * 100;
+
+    setText("multTargetUsd", usd(target));
+    setText("multTargetKrw", mult.toFixed(1) + "× the cycle low");
+    setText("multOutValue", mult.toFixed(1) + "×");
+    setText("multUpside", pct(upside, 1));
+    setText("multGap", usd(Math.max(0, target - state.usd)));
+    setText("multProgress", progress.toFixed(1) + "%");
+    setText("multLowCell", usd(low));
+    setText("multUseCycleLow", "This cycle low (" + usd(CYCLE_LOW) + ")");
+
+    setText("pkProgress", progress.toFixed(1) + "%");
+    setText("pkTargetText", "Target " + usd(target) + " · upside " + pct(upside, 0));
+    var fill = $("pkProgressFill");
+    if (fill) fill.style.width = clamp(progress, 0, 100).toFixed(1) + "%";
+
+    var title, desc, cls;
+    if (mult < 2.5) {
+      title = "Conservative scenario";
+      desc = mult.toFixed(1) + "× the low — far below historical multiples (8× to 567×).";
+      cls = "";
+    } else if (mult <= 3.5) {
+      title = "Base scenario";
+      desc = mult.toFixed(1) + "× the low — half or less of the 8.1× multiple of the last cycle.";
+      cls = "";
+    } else {
+      title = "Bull scenario";
+      desc = mult.toFixed(1) + "× the low — an assumption that breaks the shrinking-multiple trend.";
+      cls = "is-no";
+    }
+    setText("multBannerTitle", title);
+    setText("multBannerDesc", desc);
+    var banner = $("multBanner");
+    if (banner) banner.className = "goal-banner mt-2 " + cls;
+
+    document.querySelectorAll(".pk-preset").forEach(function (b) {
+      var on_ = Math.abs(parseFloat(b.getAttribute("data-mult")) - mult) < 0.001;
+      b.classList.toggle("is-active", on_);
+      b.setAttribute("aria-pressed", on_ ? "true" : "false");
+    });
+  }
+
+  /* ---------- 3. Fibonacci extension ---------- */
+  function fibLevels() {
+    var wide = (document.querySelector('input[name="fibSet"]:checked') || {}).value === "wide";
+    return wide ? [1.272, 1.414, 1.618, 2, 2.618, 3, 4.236] : [1.272, 1.414, 1.618, 2, 2.618];
+  }
+
+  function renderFib() {
+    var host = $("fibRows");
+    if (!host) return;
+    var peak = num($("fibPeak").value, ATH.usd);
+    var low = num($("fibLow").value, CYCLE_LOW);
+    if (peak <= low) {
+      host.innerHTML = '<p class="small muted">The high must be greater than the low. Please check the values.</p>';
+      setText("fibNote", "");
+      return;
+    }
+    var range = peak - low;
+    var levels = fibLevels();
+    var maxLvl = levels[levels.length - 1];
+    var html = "";
+    levels.forEach(function (lvl) {
+      var price = low + range * lvl;
+      var up = (price / state.usd - 1) * 100;
+      var width = clamp(price / (low + range * maxLvl) * 100, 6, 100);
+      var golden = Math.abs(lvl - 1.618) < 0.001;
+      html +=
+        '<div class="fib-row' + (golden ? " is-golden" : "") + '">' +
+          '<span class="lvl' + (golden ? " is-golden" : "") + '">' + lvl + "×" +
+            "<small>" + pct(up, 1) + "</small></span>" +
+          '<span class="bar" style="width:' + width.toFixed(1) + '%"></span>' +
+          '<span class="price">' + usd(price) +
+            "<small>" + pct(up, 1) + "</small>" +
+          "</span>" +
+        "</div>";
+    });
+    host.innerHTML = html;
+    var goldenPrice = low + range * 1.618;
+    setText("fibNote", "The 1.618 (golden ratio) level is " + usd(goldenPrice) +
+      ". Extension targets are reference levels when a trend continues; they are not guaranteed to be reached.");
+  }
+
+  /* ---------- 4. overheating checklist ---------- */
+  var CHECK_ITEMS = [
+    { id: "pi", title: "Pi Cycle Top signal (111DMA > 350DMA×2)", desc: "The 111-day average crosses above 2× the 350-day average. It fired before the 2013, 2017 and 2021 tops — and never fired in 2025." },
+    { id: "mvrv", title: "MVRV Z-Score at 7 or above", desc: "Market cap far above realized cap. Roughly 9 in Dec 2017 and 7 in Nov 2021." },
+    { id: "puell", title: "Puell Multiple at 4 or above", desc: "Daily miner revenue above 4× its one-year average — a zone where miners tend to sell heavily." },
+    { id: "ma200w", title: "3× or more above the 200-week MA", desc: "Price stretched 3× from the long-term trend. About 3.8× at the 2021 peak and 2.9× at the 2025 peak." },
+    { id: "fng", title: "Fear & Greed Index at 80 or above", desc: "Extreme greed — new buyers pile in and communities get euphoric." },
+    { id: "funding", title: "Funding at 0.05% per 8h or above", desc: "Longs are crowded. Annualised 50%+ for several days raises the risk of a liquidation cascade." },
+    { id: "halving", title: "12–18 months after the halving", desc: "The Apr 2024 halving pointed to Apr–Oct 2025. The actual peak came on 6 Oct 2025, 17.6 months later." },
+    { id: "attention", title: "Mainstream attention spikes", desc: "Top finance app ranking, record search volume, a surge in new wallets — first-time buyers arriving at once." }
+  ];
+
+  var checkState = loadCheck();
+
+  function loadCheck() {
+    try {
+      var raw = localStorage.getItem(STORE_CHECK);
+      var o = raw ? JSON.parse(raw) : null;
+      return o && typeof o === "object" ? o : {};
+    } catch (e) { return {}; }
+  }
+  function saveCheck() {
+    try { localStorage.setItem(STORE_CHECK, JSON.stringify(checkState)); } catch (e) {}
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function buildChecklist() {
+    var host = $("pkChecklist");
+    if (!host) return;
+    var html = "";
+    CHECK_ITEMS.forEach(function (item) {
+      var st = checkState[item.id] || {};
+      html += '<div class="check-item' + (st.done ? " is-done" : "") + '" data-item="' + item.id + '">' +
+        '<label class="check-head">' +
+          '<input type="checkbox" data-check="' + item.id + '"' + (st.done ? " checked" : "") + ">" +
+          "<span><span class=\"check-title\">" + item.title + "</span>" +
+          '<span class="check-desc">' + item.desc + "</span></span>" +
+        "</label>" +
+        '<div class="check-body"><textarea class="input" data-memo="' + item.id + '" rows="2" ' +
+          'placeholder="Add the current reading, source and your call (saved in this browser only)">' +
+          escapeHtml(st.memo || "") + "</textarea></div>" +
+        "</div>";
+    });
+    host.innerHTML = html;
+
+    host.addEventListener("change", function (e) {
+      var id = e.target.getAttribute("data-check");
+      if (!id) return;
+      checkState[id] = checkState[id] || {};
+      checkState[id].done = e.target.checked;
+      var item = e.target.closest(".check-item");
+      if (item) item.classList.toggle("is-done", e.target.checked);
+      saveCheck();
+      updateCheckScore();
+    });
+    host.addEventListener("input", function (e) {
+      var id = e.target.getAttribute("data-memo");
+      if (!id) return;
+      checkState[id] = checkState[id] || {};
+      checkState[id].memo = e.target.value;
+      saveCheck();
+    });
+
+    updateCheckScore();
+  }
+
+  function updateCheckScore() {
+    var done = 0;
+    CHECK_ITEMS.forEach(function (i) { if (checkState[i.id] && checkState[i.id].done) done++; });
+    var total = CHECK_ITEMS.length;
+    var p = Math.round(done / total * 100);
+    setText("pkCheckScore", done + " / " + total);
+    var ring = $("pkRing");
+    if (ring) ring.style.setProperty("--p", p);
+    var msg;
+    if (done === 0) msg = "Nothing checked yet. Work through the indicators one at a time.";
+    else if (done <= 2) msg = "Few conditions met — closer to accumulation than overheating.";
+    else if (done <= 4) msg = "Some signals are on. Time to review your staged selling plan.";
+    else if (done <= 6) msg = "A combination often seen near past tops. Decide what to do with the rest of your position.";
+    else msg = "Very close to the combination seen at past peaks — though no indicator set guarantees the future.";
+    setText("pkCheckVerdict", msg);
+  }
+
+  /* ---------- 5. staged exits ---------- */
+  function calcExit() {
+    var qty = num($("exitQty").value, 1);
+    if (qty < 0) qty = 0;
+    var rows = [
+      { no: "T1", price: num($("exitP1").value, 0), w: num($("exitW1").value, 0) },
+      { no: "T2", price: num($("exitP2").value, 0), w: num($("exitW2").value, 0) },
+      { no: "T3", price: num($("exitP3").value, 0), w: num($("exitW3").value, 0) }
+    ];
+    var sumW = rows.reduce(function (a, r) { return a + Math.max(0, r.w); }, 0);
+    var remaining = qty;
+    var over = false;
+    var calc = [];
+
+    rows.forEach(function (r) {
+      var want = qty * Math.max(0, r.w) / 100;
+      var sold = Math.min(want, remaining);
+      if (want > remaining + 1e-9) over = true;
+      remaining = Math.max(0, remaining - sold);
+      calc.push({ no: r.no, price: r.price, sold: sold, got: sold * Math.max(0, r.price) });
+    });
+
+    var totalUsd = 0, soldQty = 0;
+    calc.forEach(function (c) { totalUsd += c.got; soldQty += c.sold; });
+
+    var body = "";
+    calc.forEach(function (c) {
+      var share = totalUsd > 0 ? c.got / totalUsd * 100 : 0;
+      body += "<tr>" +
+        "<td>" + c.no + "</td>" +
+        "<td>" + usd(c.price) + "</td>" +
+        "<td>" + c.sold.toFixed(4) + " BTC</td>" +
+        "<td>" + usd(c.got) + "</td>" +
+        "<td>" + (c.sold > 0 ? share.toFixed(1) + "%" : "—") + "</td>" +
+        "</tr>";
+    });
+
+    var host = $("exitRows");
+    if (host) host.innerHTML = body;
+
+    var avg = soldQty > 0 ? totalUsd / soldQty : 0;
+    var remainValue = remaining * state.usd;
+    var vsNow = totalUsd + remainValue - qty * state.usd;
+
+    setText("exitTotalUsd", usd(totalUsd));
+    setText("exitTotalKrw", soldQty > 0 ? "avg " + usd(avg) : "—");
+    setText("exitAvg", soldQty > 0 ? usd(avg) : "—");
+    setText("exitQtyOut", soldQty.toFixed(4) + " / " + remaining.toFixed(4) + " BTC");
+    setText("exitRemainValue", usd(remainValue));
+    setText("exitVsNow", (vsNow >= 0 ? "+" : "−") + usd(Math.abs(vsNow)));
+
+    var note = $("exitWeightNote");
+    if (note) {
+      note.innerHTML = "The three weights add up to <strong>" + sumW.toFixed(0) + "%</strong>. " +
+        (sumW < 100 ? "The remaining " + (100 - sumW).toFixed(0) + "% stays invested." :
+         sumW > 100 ? "Above 100% — this sells more than you hold." : "This sells the whole position.");
+    }
+
+    setText("exitBannerTitle", soldQty > 0
+      ? "Sell " + (soldQty / (qty || 1) * 100).toFixed(0) + "% at an average of " + usd(avg)
+      : "Enter targets and weights");
+    setText("exitBannerDesc", over || sumW > 100
+      ? "The weights exceed 100%; the excess was capped at your remaining quantity."
+      : "Assumes every target is hit. If they are not, actual proceeds will be lower.");
+    var banner = $("exitBanner");
+    if (banner) banner.className = "goal-banner mt-2 " + (over || sumW > 100 ? "is-no" : "");
+  }
+
+  /* ---------- wiring ---------- */
+  function wire() {
+    ["multLow", "multValue"].forEach(function (id) {
+      on($(id), "input", function () { calcMultiple(); saveStore(); });
+    });
+    document.querySelectorAll(".pk-preset").forEach(function (b) {
+      on(b, "click", function () {
+        $("multValue").value = b.getAttribute("data-mult");
+        calcMultiple();
+        saveStore();
+      });
+    });
+    on($("multUseCycleLow"), "click", function () {
+      $("multLow").value = CYCLE_LOW;
+      calcMultiple();
+      saveStore();
+    });
+    on($("multUseNow"), "click", function () {
+      $("multLow").value = Math.round(state.usd);
+      calcMultiple();
+      saveStore();
+    });
+
+    ["fibPeak", "fibLow"].forEach(function (id) {
+      on($(id), "input", function () { renderFib(); saveStore(); });
+    });
+    document.querySelectorAll('input[name="fibSet"]').forEach(function (r) {
+      on(r, "change", function () { renderFib(); saveStore(); });
+    });
+    on($("fibUseCycle"), "click", function () {
+      $("fibPeak").value = ATH.usd;
+      $("fibLow").value = CYCLE_LOW;
+      renderFib();
+      saveStore();
+    });
+    on($("fibReset"), "click", function () {
+      $("fibPeak").value = ATH.usd;
+      $("fibLow").value = CYCLE_LOW;
+      document.querySelector('input[name="fibSet"][value="main"]').checked = true;
+      renderFib();
+      saveStore();
+    });
+
+    var qty = $("exitQty"), qtyRange = $("exitQtyRange");
+    on(qty, "input", function () {
+      if (qtyRange) qtyRange.value = clamp(num(qty.value, 1), 0.01, 10);
+      calcExit();
+      saveStore();
+    });
+    on(qtyRange, "input", function () {
+      qty.value = qtyRange.value;
+      calcExit();
+      saveStore();
+    });
+    ["exitP1", "exitP2", "exitP3", "exitW1", "exitW2", "exitW3"].forEach(function (id) {
+      on($(id), "input", function () { calcExit(); saveStore(); });
+    });
+    on($("exitFillFib"), "click", function () {
+      var peak = num($("fibPeak").value, ATH.usd);
+      var low = num($("fibLow").value, CYCLE_LOW);
+      if (peak <= low) return;
+      var range = peak - low;
+      $("exitP1").value = Math.round(low + range * 1.618);
+      $("exitP2").value = Math.round(low + range * 2);
+      $("exitP3").value = Math.round(low + range * 2.618);
+      calcExit();
+      saveStore();
+    });
+    on($("exitReset"), "click", function () {
+      $("exitQty").value = 1;
+      if ($("exitQtyRange")) $("exitQtyRange").value = 1;
+      $("exitP1").value = 150000;
+      $("exitP2").value = 180000;
+      $("exitP3").value = 220000;
+      $("exitW1").value = 30;
+      $("exitW2").value = 30;
+      $("exitW3").value = 30;
+      calcExit();
+      saveStore();
+    });
+
+    on($("pkCheckReset"), "click", function () {
+      if (!window.confirm("Clear all checkmarks and notes? (Stored only in this browser.)")) return;
+      checkState = {};
+      saveCheck();
+      buildChecklist();
+    });
+  }
+
+  /* ---------- start ---------- */
+  IND.forEach(function (ind) { state.values[ind.id] = ind.def; });
+  restoreStore();
+  buildIndicators();
+  renderRefTable();
+  recalcScore();
+  buildChecklist();
+  wire();
+  updatePrice();
+
+  if (D && D.on) D.on(onData);
+  if (D && D.load) D.load();
+  loadFng();
+  loadMa();
+})();
