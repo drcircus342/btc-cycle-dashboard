@@ -838,3 +838,168 @@ input[type="range"] { width: 100%; accent-color: var(--btc); }
   .card, .table-wrap { border-color: #ccc; background: #fff; }
   table.data th, table.data td { color: #000; }
 }
+
+/* ==========================================================================
+   현금흐름 계산기 (cashflow.html)
+   ========================================================================== */
+.cf-hero-facts { display: flex; gap: 8px; flex-wrap: wrap; margin: 2px 0 0; }
+.cf-fact {
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.cf-fact strong { color: var(--text); font-weight: 700; }
+
+/* 세그먼트 토글 */
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  background: #0b1220;
+  border-radius: 10px;
+  max-width: 100%;
+}
+.seg label { position: relative; display: block; margin: 0; }
+.seg input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.seg span {
+  display: block;
+  padding: 8px 13px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.seg span:hover { color: var(--text); }
+.seg input:checked + span {
+  background: var(--btc-soft);
+  color: var(--btc);
+  box-shadow: inset 0 0 0 1px rgba(247, 147, 26, 0.35);
+}
+.seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 슬라이더 + 숫자 입력 */
+.slider-row { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 10px; align-items: center; }
+.slider-row .input { padding: 8px 10px; text-align: right; }
+.unit { font-size: 0.8rem; color: var(--muted-2); white-space: nowrap; }
+
+/* 결과 강조 */
+.big-money {
+  font-size: clamp(1.45rem, 4.2vw, 2.05rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: #ffd479;
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+.big-money-sub {
+  margin-top: 3px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.cf-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.cf-kpi { border: 1px solid var(--line); border-radius: 10px; background: #0b1220; padding: 10px 12px; }
+.cf-kpi .k { font-size: 0.72rem; color: var(--muted-2); font-weight: 700; line-height: 1.4; }
+.cf-kpi .v { font-size: 0.98rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+.goal-banner {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-2);
+  font-size: 0.86rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.goal-banner strong { display: block; font-size: 1rem; color: var(--text); margin-bottom: 2px; }
+.goal-banner.is-ok { border-color: rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.08); }
+.goal-banner.is-ok strong { color: #6ee7a0; }
+.goal-banner.is-no { border-color: rgba(251, 191, 36, 0.4); background: rgba(251, 191, 36, 0.07); }
+.goal-banner.is-no strong { color: #fde68a; }
+
+.save-hint { margin-left: 10px; font-size: 0.76rem; color: var(--muted-2); }
+.save-hint.is-saved { color: var(--up); }
+
+/* 차트 */
+.chart-card { padding-bottom: 14px; }
+.chart-card .section-head { margin-bottom: 6px; }
+.chart-card .section-head h3 { margin: 0; font-size: 1.05rem; }
+.chart-card .section-head p { margin: 3px 0 0; }
+.chart-legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin: 8px 0 10px;
+}
+.chart-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+.chart-legend .lg-asset i { background: linear-gradient(180deg, #f7931a, #a85805); }
+.chart-legend .lg-div i { background: var(--accent); border-radius: 50%; }
+.chart-legend .lg-goal i {
+  width: 16px; height: 0; border-radius: 0;
+  border-top: 2px dashed var(--muted-2);
+  vertical-align: 2px;
+}
+.chart-box { width: 100%; overflow: hidden; }
+.chart-box svg { display: block; width: 100%; height: auto; }
+.chart-box svg text { font-family: var(--font); fill: var(--muted-2); font-variant-numeric: tabular-nums; }
+
+table.data td.diff-cell.up { color: var(--up); font-weight: 700; }
+table.data td.diff-cell.down { color: var(--down); font-weight: 700; }
+
+@media (max-width: 760px) {
+  .cf-hero-facts { gap: 6px; }
+  .cf-fact { font-size: 0.74rem; padding: 4px 10px; }
+  .seg span { padding: 7px 11px; font-size: 0.8rem; }
+  .slider-row { grid-template-columns: minmax(0, 1fr) 82px; }
+  .cf-kpis { grid-template-columns: 1fr 1fr; }
+  .chart-legend { font-size: 0.7rem; gap: 10px; }
+}
+@media (max-width: 400px) {
+  .slider-row { grid-template-columns: minmax(0, 1fr) 74px; }
+  .cf-kpi .v { font-size: 0.9rem; }
+}
+
+/* 대시보드 내 현금흐름 계산기 안내 카드 */
+.cf-promo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  background:
+    radial-gradient(420px 200px at 0% 0%, rgba(247, 147, 26, 0.12), transparent 70%),
+    linear-gradient(180deg, var(--card), #0e1523);
+  border-color: rgba(247, 147, 26, 0.28);
+}
+.cf-promo > div { min-width: 0; }
+.cf-promo h2 { margin: 0 0 4px; font-size: clamp(1.12rem, 2vw, 1.32rem); }
+.cf-promo p { max-width: 660px; }
+.cf-promo .eyebrow { margin-bottom: 6px; }
+.cf-promo .btn { flex: none; white-space: nowrap; }
+@media (max-width: 600px) {
+  .cf-promo { flex-direction: column; align-items: flex-start; }
+  .cf-promo .btn { width: 100%; }
+}
