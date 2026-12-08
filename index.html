@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-5269886012356494">
 <title>비트코인 저점 대시보드 — MDD·피보나치·사이클 지표 계산기 | 비트사이클</title>
-<meta name="description" content="비트코인 현재가와 사상 최고가 대비 낙폭(MDD), 역대 약세장 비교, 피보나치 되돌림 목표가, 저점 체크리스트를 한 화면에서 확인하세요. 무료로 바로 계산되는 비트코인 사이클 대시보드입니다.">
-<meta name="keywords" content="비트코인 저점, 비트코인 MDD, 최대 낙폭, 비트코인 사이클, 피보나치 되돌림, 퓨엘 멀티플, 파이 사이클, 약세장">
+<meta name="description" content="비트코인 저점 확률 0~100점 점수판과 현재가·사상 최고가 대비 낙폭(MDD), 역대 약세장 비교, 피보나치 되돌림 목표가를 한 화면에서 확인하세요. 온체인 지표 8종을 60초마다 자동으로 다시 계산하는 무료 비트코인 사이클 대시보드입니다.">
+<meta name="keywords" content="비트코인 저점, 저점 확률 점수, 비트코인 MDD, 최대 낙폭, 비트코인 사이클, 피보나치 되돌림, 퓨엘 멀티플, 파이 사이클, 약세장, 온체인 지표">
 <meta name="author" content="비트사이클 편집팀">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://bitcyclelab.com/">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="비트사이클">
 <meta property="og:title" content="비트코인 저점 대시보드 — MDD·피보나치·사이클 계산기">
-<meta property="og:description" content="현재가·MDD·역대 약세장 비교·피보나치 목표가·저점 체크리스트를 한 화면에서. 설치 없이 무료.">
+<meta property="og:description" content="저점 확률 0~100점 점수판·MDD·역대 약세장 비교·피보나치 목표가를 한 화면에. 온체인 지표 8종 60초 자동 갱신.">
 <meta property="og:url" content="https://bitcyclelab.com/">
 <meta property="og:image" content="https://bitcyclelab.com/assets/img/og-cover.png">
 <meta property="og:locale" content="ko_KR">
@@ -53,7 +53,7 @@
       "operatingSystem": "웹 브라우저",
       "inLanguage": "ko-KR",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-      "description": "비트코인 현재가, 사상 최고가 대비 낙폭(MDD), 역대 약세장 비교표, 피보나치 되돌림 계산기, 저점 체크리스트를 제공하는 웹 도구."
+      "description": "비트코인 저점 확률 0~100점 점수판, 현재가, 사상 최고가 대비 낙폭(MDD), 역대 약세장 비교표, 피보나치 되돌림 계산기, 저점 체크리스트를 제공하는 웹 도구."
     },
     {
       "@type": "FAQPage",
@@ -116,8 +116,8 @@
       <span class="eyebrow">Bitcoin Cycle Dashboard</span>
       <h1>비트코인 <span class="hl">저점</span>을 숫자로 읽는 대시보드</h1>
       <p class="hero-lead">
-        현재가와 사상 최고가 대비 낙폭(MDD), 역대 약세장 비교, 피보나치 목표가, 저점 체크리스트를
-        한 화면에 모았습니다. 회원가입도, 앱 설치도 필요 없습니다.
+        온체인 지표 8종으로 계산한 <strong>저점 확률 0~100점 점수판</strong>, 현재가, 사상 최고가 대비 낙폭(MDD),
+        역대 약세장 비교, 피보나치 목표가를 한 화면에 모았습니다. 회원가입도, 앱 설치도 필요 없습니다.
       </p>
 
       <div class="price-panel">
@@ -172,12 +172,77 @@
     </div>
   </section>
 
+  <!-- ============================ 저점 확률 점수판 ============================ -->
+  <section class="section" id="bottom-score">
+    <div class="wrap">
+      <div class="section-head bs-head">
+        <div>
+          <span class="eyebrow">01 · Bottom Score</span>
+          <h2>저점 확률 점수판 <span class="badge">0=녹색 · 100=빨강</span></h2>
+          <p>온체인·시장 지표 8종을 0~100점으로 환산해 가중 합산합니다. 점수가 높고 색이 붉을수록 과거 바닥에서 관측된 조합에 가깝습니다.</p>
+        </div>
+        <div class="bs-clock">
+          <span>마지막 갱신 <strong id="bsUpdated">—</strong></span>
+          <span class="bs-cd">다음 갱신 <strong id="bsCountdown">60</strong>초</span>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card bs-score-card">
+          <div class="result-label">저점 확률 점수 · 0점(녹색) ~ 100점(빨강)</div>
+          <div class="bs-score-line">
+            <span class="bs-score-num" id="bsScore">—</span>
+            <span class="bs-score-max">/ 100</span>
+          </div>
+          <div class="bs-verdict" id="bsVerdict">계산 중…</div>
+
+          <div class="bs-meter" id="bsMeter" role="img" aria-label="저점 확률 점수 게이지 · 0점 녹색에서 100점 빨강">
+            <div class="bs-meter-pin" id="bsPin" style="left:0%"></div>
+          </div>
+          <div class="bs-scale">
+            <span><i class="bs-dot-g"></i>0 · 과열·고점권</span>
+            <span><i class="bs-dot-y"></i>50 · 중립</span>
+            <span><i class="bs-dot-r"></i>100 · 강한 매집</span>
+          </div>
+
+          <p class="bs-desc" id="bsDesc">지표를 불러오는 중입니다.</p>
+
+          <div class="bs-bands" id="bsBands"><!-- bottom-score.js가 렌더 --></div>
+
+          <div class="bs-actions">
+            <button class="btn btn-sm btn-ghost" id="bsRefresh" type="button">↻ 지금 새로고침</button>
+            <span class="bs-status" id="bsStatus">지표 불러오는 중…</span>
+          </div>
+        </div>
+
+        <div class="card bs-ind-card">
+          <div class="bs-ind-head">
+            <h3>지표 8종 · 가중 합산</h3>
+            <span class="badge" id="bsSourceBadge">실시간 0/5 소스</span>
+          </div>
+          <div id="bsIndicators"><!-- bottom-score.js가 렌더 --></div>
+          <p class="bs-model-note">
+            <strong>가중치</strong> — MDD 20 · 200주선 16 · 공포·탐욕 14 · Mayer Multiple 12 · 해시레이트 12 ·
+            투매 거래량 12 · 도미넌스 8 · 난이도 6 = 100. 각 지표를 자기 범위에 맞춰 0~100점으로 환산한 뒤 가중합합니다.
+            통계적으로 보정된 확률이 아니라 서로 비교하기 위한 점수입니다.
+          </p>
+        </div>
+      </div>
+
+      <p class="small muted mt-2 mb-0">
+        시세·사상 최고가·도미넌스는 CoinGecko, 공포·탐욕지수는 alternative.me, 해시레이트·난이도는 mempool.space,
+        200주선·200일선·거래량은 Coinbase 일봉 1,500일에서 계산합니다. 페이지를 열면 바로 조회하고 60초마다 자동으로 갱신하며,
+        연결이 실패한 지표는 마지막으로 확인된 값을 <span class="bs-stale-tag">최근값</span>으로 표시합니다.
+      </p>
+    </div>
+  </section>
+
   <!-- ============================ MDD 계산기 ============================ -->
   <section class="section" id="mdd">
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">01 · Drawdown</span>
+          <span class="eyebrow">02 · Drawdown</span>
           <h2>MDD(최대 낙폭) 계산기</h2>
           <p>고점과 현재가(또는 저점)를 넣으면 낙폭과 회복에 필요한 상승률을 계산합니다.</p>
         </div>
@@ -236,7 +301,7 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">02 · History</span>
+          <span class="eyebrow">03 · History</span>
           <h2>역대 비트코인 약세장 비교</h2>
           <p>장중 고점·저점 기준 대표값입니다. 거래소와 데이터 제공처에 따라 수치가 조금씩 다릅니다.</p>
         </div>
@@ -311,7 +376,7 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">03 · Fibonacci</span>
+          <span class="eyebrow">04 · Fibonacci</span>
           <h2>피보나치 되돌림 계산기</h2>
           <p>고점과 저점을 넣으면 0.236 / 0.382 / 0.5 / 0.618 / 0.786 가격대를 즉시 계산합니다.</p>
         </div>
@@ -358,9 +423,9 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">04 · Checklist</span>
+          <span class="eyebrow">05 · Checklist</span>
           <h2>저점 체크리스트 <span class="badge">브라우저에 자동 저장</span></h2>
-          <p>지표를 확인하며 직접 체크하고 메모하세요. 입력한 내용은 이 브라우저 밖으로 나가지 않습니다.</p>
+          <p>위 점수판은 자동 계산이고, 이 목록은 직접 확인한 값을 메모하며 판단하는 보조 도구입니다. 입력한 내용은 이 브라우저 밖으로 나가지 않습니다.</p>
         </div>
         <button class="btn btn-sm btn-ghost" id="checkReset" type="button">전체 초기화</button>
       </div>
@@ -450,7 +515,7 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">05 · Guides</span>
+          <span class="eyebrow">06 · Guides</span>
           <h2>대시보드와 함께 읽는 가이드</h2>
           <p>숫자 뒤에 있는 원리와 한계를 정리했습니다.</p>
         </div>
@@ -613,5 +678,6 @@
 <script src="assets/js/common.js" defer></script>
 <script src="assets/js/btc-data.js" defer></script>
 <script src="assets/js/dashboard.js" defer></script>
+<script src="assets/js/bottom-score.js" defer></script>
 </body>
 </html>

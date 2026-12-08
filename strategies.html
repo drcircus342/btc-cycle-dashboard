@@ -188,7 +188,7 @@
         <div>
           <span class="eyebrow">01 · Strategy Board</span>
           <h2>전문가·인플루언서 전략 보드</h2>
-          <p>카드마다 매수 기준, 매도·리스크 관리, 참고 지표, 강점과 약점을 같은 순서로 담았습니다. 확인된 공개 자료만 썼습니다.</p>
+          <p>카드마다 매수 기준, 매도·리스크 관리, 참고 지표, 강점과 약점을 같은 순서로 담았습니다. 카드나 <strong>자세히 보기</strong>를 누르면 펼쳐집니다.</p>
         </div>
         <span class="badge" id="stBoardCount">8개 전략</span>
       </div>
@@ -201,7 +201,13 @@
           <button class="st-filter" type="button" data-filter="onchain" aria-pressed="false">온체인·사이클 <span class="n">3</span></button>
           <button class="st-filter" type="button" data-filter="chart" aria-pressed="false">차트·리스크 <span class="n">1</span></button>
         </div>
-        <span class="st-toolbar-note" id="stFilterNote">전체 <strong>8</strong>개 전략 표시 중</span>
+        <div class="st-toolbar-right">
+          <span class="st-toolbar-note" id="stFilterNote">전체 <strong>8</strong>개 전략 표시 중</span>
+          <div class="st-acc-btns">
+            <button class="st-acc-btn" id="stExpandAll" type="button">모두 펼치기</button>
+            <button class="st-acc-btn" id="stCollapseAll" type="button">모두 접기</button>
+          </div>
+        </div>
       </div>
 
       <div class="st-grid" id="stBoard">

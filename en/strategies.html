@@ -108,7 +108,7 @@
         <div>
           <span class="eyebrow">01 · The Board</span>
           <h2>Strategy board</h2>
-          <p>Filter by type, pick up to three to compare, or turn any card into a backtest rule.</p>
+          <p>Filter by type, pick up to three to compare, or tap a card to read the full rules. Each card follows the same order — buy rule, sell and risk rule, indicators, strengths and weaknesses.</p>
         </div>
         <span class="badge" id="stBoardCount">8 strategies</span>
       </div>
@@ -121,7 +121,13 @@
           <button class="st-filter" type="button" data-filter="onchain" aria-pressed="false">On-chain cycle <span class="n">3</span></button>
           <button class="st-filter" type="button" data-filter="chart" aria-pressed="false">Chart &amp; risk <span class="n">1</span></button>
         </div>
-        <span class="st-toolbar-note" id="stFilterNote">Showing all <strong>8</strong> strategies</span>
+        <div class="st-toolbar-right">
+          <span class="st-toolbar-note" id="stFilterNote">Showing all <strong>8</strong> strategies</span>
+          <div class="st-acc-btns">
+            <button class="st-acc-btn" id="stExpandAll" type="button">Expand all</button>
+            <button class="st-acc-btn" id="stCollapseAll" type="button">Collapse all</button>
+          </div>
+        </div>
       </div>
 
       <div class="st-grid" id="stBoard">

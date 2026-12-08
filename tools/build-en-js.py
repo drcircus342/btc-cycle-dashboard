@@ -529,6 +529,21 @@ STRATEGIES = [
     ('"차트·리스크"', '"Chart & risk"'),
     ('"백테스트 규칙 · "', '"Backtest rules · "'),
     ('"약점"', '"Weaknesses"'),
+    ('''  var ACC = {
+    open: "자세히 보기 ▾",
+    close: "접기 ▴",
+    expandAll: "모두 펼치기",
+    collapseAll: "모두 접기",
+    ariaOpen: "상세 내용 펼치기",
+    ariaClose: "상세 내용 접기"
+  };''', '''  var ACC = {
+    open: "View details ▾",
+    close: "Collapse ▴",
+    expandAll: "Expand all",
+    collapseAll: "Collapse all",
+    ariaOpen: "Show the full strategy",
+    ariaClose: "Hide the full strategy"
+  };'''),
 ]
 
 
@@ -538,6 +553,112 @@ def build_strategies():
 
 
 
+
+
+# ---------------------------------------------------------------- bottom-score.js
+# All on-screen copy lives in one TX block, so the English build swaps that block.
+BOTTOM_TX = '''  var TX = {
+    ind: {
+      mdd:    { name: "Drawdown from ATH (MDD)", desc: "How far price sits below the peak. Past bottoms: -75% to -87%", src: "CoinGecko" },
+      ma200w: { name: "200-week moving average multiple", desc: "Price ÷ 200W MA. Below 1× has historically been an accumulation zone", src: "Coinbase daily" },
+      mayer:  { name: "Mayer Multiple (200-day MA)", desc: "Price ÷ 200D MA. Above 2.4× overheated, below 0.8× undervalued", src: "Coinbase daily" },
+      fng:    { name: "Fear & Greed Index", desc: "Crowd sentiment. Full score at extreme fear of 10 or below", src: "alternative.me" },
+      hash:   { name: "Mining hashrate (vs 1-year high)", desc: "A shrinking network is a miner-capitulation signal", src: "mempool.space" },
+      diff:   { name: "Difficulty adjustment (estimated)", desc: "Negative means miners are leaving", src: "mempool.space" },
+      volume: { name: "Capitulation volume (30d ÷ 1-year average)", desc: "A surge above average marks forced selling", src: "Coinbase daily" },
+      dom:    { name: "BTC dominance", desc: "Bitcoin's share of total market cap (reference weight)", src: "CoinGecko" }
+    },
+    bands: [
+      { max: 20, cls: "b1", name: "Overheated · near a top", desc: "Low bottom odds. Indicators still sit near peak readings." },
+      { max: 40, cls: "b2", name: "Early correction", desc: "The decline has started, but bottom signals are still rare." },
+      { max: 60, cls: "b3", name: "Neutral · watching", desc: "Only some indicators are in bottom territory. Worth watching a little longer." },
+      { max: 80, cls: "b4", name: "Approaching a bottom", desc: "Several indicators are close to the readings seen at past lows." },
+      { max: 101, cls: "b5", name: "Strong accumulation zone", desc: "Deep drawdown, extreme fear and a break below the moving averages overlap — though no signal set confirms a bottom." }
+    ],
+    fng: { "Extreme Fear": "Extreme fear", "Fear": "Fear", "Neutral": "Neutral", "Greed": "Greed", "Extreme Greed": "Extreme greed" },
+    ui: {
+      loading: "Loading indicators…",
+      live: "{n} of 5 sources live · refreshes every 60s",
+      partial: "{n} of 5 sources live · the rest are last confirmed values",
+      offline: "Live feed unavailable · showing last confirmed values",
+      countdown: "{s}s",
+      updatedLabel: "—",
+      stale: "last value",
+      pts: "{p} / {w} pts",
+      badge: "{n}/5 sources live",
+      mult: "×",
+      hash: "{a} EH/s · {p}% of the 1-year high",
+      diff: "{v}% (est.)",
+      fngSep: " · ",
+      justNow: "just now",
+      minAgo: "{n} min ago",
+      hourAgo: "{n} h ago",
+      dayAgo: "{n} d ago",
+      scoreTitle: "Bottom probability score"
+    }
+  };
+'''
+
+BOTTOM = [
+    ("/* ---------- 문구 ----------", "/* ---------- copy ----------"),
+    ("/* ---------- 실패 시 기준값 (2026-12-08 KST 실측) ---------- */",
+     "/* ---------- fallback values (measured 2026-12-08 KST) ---------- */"),
+    ("/* ---------- 지표 모델 (가중치 합계 100) ---------- */",
+     "/* ---------- indicator model (weights sum to 100) ---------- */"),
+    ("/* ---------- 색 (0=녹색 #22c55e → 50=노랑 → 100=빨강 #ef4444) ---------- */",
+     "/* ---------- colors (0 = green #22c55e → 50 = yellow → 100 = red #ef4444) ---------- */"),
+    ("/* ---------- 총점 ---------- */", "/* ---------- total score ---------- */"),
+    ("/* ---------- 저장/복원 ---------- */", "/* ---------- save / restore ---------- */"),
+    ("/* 저장 공간 부족·사생활 보호 모드: 무시 */", "/* storage full or private mode: ignore */"),
+    ("/* ---------- 시각 표시 ---------- */", "/* ---------- time labels ---------- */"),
+    ("/* ---------- 화면 ---------- */", "/* ---------- render ---------- */"),
+    ("/* ---------- 네트워크 ---------- */", "/* ---------- network ---------- */"),
+    ("/* Coinbase 일봉 캐시 (200주선·200일선·거래량을 한 번에 계산) */",
+     "/* Coinbase daily-candle cache (200W MA, 200D MA and volume in one pass) */"),
+    ("/* peak.js가 같은 200주선을 다시 받지 않도록 캐시를 함께 남긴다 */",
+     "/* leave the cache where peak.js can reuse the same 200-week MA */"),
+    ("/* 한 구간이 실패해도 나머지로 계산한다 */", "/* one failed window still leaves the rest to compute with */"),
+    ('throw new Error("일봉 부족 " + keys.length);', 'throw new Error("not enough daily candles " + keys.length);'),
+    ('throw new Error("이동평균 부족");', 'throw new Error("not enough data for moving averages");'),
+    ("/* ---------- 시세(btc-data.js) ---------- */", "/* ---------- price (btc-data.js) ---------- */"),
+    ("/* ---------- 갱신 ---------- */", "/* ---------- refresh ---------- */"),
+    ("/* 개별 로더가 자체 처리 */", "/* each loader handles its own failure */"),
+    ("/* ---------- 카운트다운 ---------- */", "/* ---------- countdown ---------- */"),
+    ("/* ---------- 시작 ---------- */", "/* ---------- start ---------- */"),
+    ("/* dashboard.js가 먼저 시세를 부르므로, 시세 요청이 겹치지 않도록 조금 기다렸다 시작한다. */",
+     "/* dashboard.js already requests the price, so wait briefly to avoid a duplicate call */"),
+    ("/* QA·디버깅용 */", "/* for QA and debugging */"),
+    ("/* peak.js와 200주선 캐시를 공유 */", "/* share the 200-week MA cache with peak.js */"),
+    ("bottom-score.js — 저점 확률 0~100점 점수판 (실시간 온체인·시장 지표)",
+     "bottom-score.js — 0–100 bottom-probability scoreboard (live on-chain and market data)"),
+    ("1) 지표 8종을 0~100점으로 환산해 가중 합산 → 저점 확률 점수(0=녹색 ~ 100=빨강)",
+     "1) eight indicators mapped to 0–100 and weighted → bottom score (0 = green, 100 = red)"),
+    ("2) 데이터 출처 (브라우저에서 직접 호출, CORS 허용 확인)",
+     "2) data sources (called straight from the browser, CORS verified)"),
+    ("3) 60초 자동 갱신 + '지금 새로고침' 버튼, 마지막 갱신 시각 표시",
+     "3) refreshes every 60 seconds, plus a refresh button and the last update time"),
+    ("4) 실패한 지표는 마지막 확인값(캐시)으로 대체하고 화면에 표시",
+     "4) a failed indicator falls back to its last confirmed value and says so on screen"),
+    ("외부 라이브러리 없이 동작합니다.", "No external libraries."),
+    ("· CoinGecko  — 시세·사상 최고가·도미넌스", "· CoinGecko  — price, all-time high, dominance"),
+    ("· alternative.me — 공포·탐욕지수", "· alternative.me — Fear & Greed Index"),
+    ("· mempool.space — 해시레이트(1년)·채굴 난이도 조정", "· mempool.space — hashrate (1 year) and difficulty adjustment"),
+    ("· Coinbase   — 일봉 1,500일 (200주선·200일선·거래량)", "· Coinbase   — 1,500 daily candles (200W MA, 200D MA, volume)"),
+    ("영문 페이지(en/)는 tools/build-en-js.py가 이 TX 블록을 영어판으로 바꾼다. */",
+     "The English build (en/) swaps this TX block for the English copy. */"),
+    ("} catch (e) { /* 무시 */ }", "} catch (e) { /* ignore */ }"),
+]
+
+
+def build_bottom():
+    with open(os.path.join(SRC, "bottom-score.js"), encoding="utf-8") as fh:
+        src = fh.read()
+    m = re.search(r"  var TX = \{.*?\n  \};\n", src, re.S)
+    if not m:
+        print("  ! [bottom-score] TX block not found")
+        return
+    out = src[:m.start()] + BOTTOM_TX + src[m.end():]
+    write("bottom-score.js", apply(out, BOTTOM, "bottom-score"))
 
 
 # ---------------------------------------------------------------- comments
@@ -657,6 +778,10 @@ COMMENTS = [
     ("var raw = String(el.value || \"\").replace(/[,\\s$₩원]/g, \"\");", "var raw = String(el.value || \"\").replace(/[,\\s$]/g, \"\");"),
     ("시작", "start"),
     ("이벤트", "events"),
+    ("/* ---------- 카드 접기/펼치기 (아코디언) ---------- */", "/* ---------- collapse / expand cards (accordion) ---------- */"),
+    ("/* 내 전략·공유받은 전략은 바로 보고 싶은 카드이므로 펼친 채로 둔다. */", "/* the visitor's own and shared strategies open straight away */"),
+    ("/* 카드 머리글이나 '자세히 보기' 버튼을 누르면 상세 내용을 접고 편다. */", "/* clicking the card header or the toggle opens and closes the details */"),
+    ("/* 다시 그리기 전에 보드에 올라간 내 전략 카드를 먼저 지운다(중복 방지) */", "/* drop the mine cards already on the board before redrawing (no duplicates) */"),
 ]
 
 
@@ -679,4 +804,5 @@ if __name__ == "__main__":
     build_peak()
     build_backtest()
     build_strategies()
+    build_bottom()
     translate_comments_all()

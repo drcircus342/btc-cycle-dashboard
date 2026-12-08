@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-5269886012356494">
 <title>Bitcoin Cycle Bottom Dashboard — Drawdown, Fibonacci &amp; Cycle Calculator | BT Cycle</title>
-<meta name="description" content="Live Bitcoin price, drawdown from the all-time high, every past bear market side by side, a Fibonacci retracement calculator and a 7-point bottom checklist. Free, no sign-up, USD by default.">
+<meta name="description" content="A 0–100 Bitcoin bottom probability score refreshed every 60 seconds from eight on-chain indicators, plus live price, drawdown from the all-time high, every past bear market side by side and a Fibonacci retracement calculator. Free, no sign-up.">
 <meta name="keywords" content="bitcoin bottom, bitcoin drawdown, MDD, bitcoin cycle, fibonacci retracement, puell multiple, pi cycle, bear market">
 <meta name="author" content="BT Cycle editorial">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -115,8 +115,9 @@
       <span class="eyebrow">Bitcoin Cycle Dashboard</span>
       <h1>Read the Bitcoin <span class="hl">bottom</span> in numbers</h1>
       <p class="hero-lead">
-        Live price, drawdown from the all-time high, every past bear market side by side,
-        Fibonacci targets and a bottom checklist — on one screen. No sign-up, no app.
+        A <strong>0–100 bottom probability score</strong> built from eight on-chain indicators, plus the live price,
+        drawdown from the all-time high, every past bear market side by side and Fibonacci targets — on one screen.
+        No sign-up, no app.
       </p>
 
       <div class="price-panel">
@@ -162,11 +163,77 @@
     </div>
   </section>
 
+  <!-- ============================ Bottom probability score ============================ -->
+  <section class="section" id="bottom-score">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 · Bottom Score</span>
+          <h2>Bottom probability score <span class="badge">0 = green · 100 = red</span></h2>
+          <p>Eight on-chain and market indicators, each mapped to 0–100 and weighted into one score. The higher and redder the score, the closer conditions sit to the combination seen at past bottoms.</p>
+        </div>
+        <div class="bs-clock">
+          <span>Last update <strong id="bsUpdated">—</strong></span>
+          <span class="bs-cd">Next in <strong id="bsCountdown">60</strong>s</span>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card bs-score-card">
+          <div class="result-label">Bottom probability · 0 (green) to 100 (red)</div>
+          <div class="bs-score-line">
+            <span class="bs-score-num" id="bsScore">—</span>
+            <span class="bs-score-max">/ 100</span>
+          </div>
+          <div class="bs-verdict" id="bsVerdict">Calculating…</div>
+
+          <div class="bs-meter" id="bsMeter" role="img" aria-label="Bottom probability gauge, green at 0 through red at 100">
+            <div class="bs-meter-pin" id="bsPin" style="left:0%"></div>
+          </div>
+          <div class="bs-scale">
+            <span><i class="bs-dot-g"></i>0 · overheated</span>
+            <span><i class="bs-dot-y"></i>50 · neutral</span>
+            <span><i class="bs-dot-r"></i>100 · accumulation</span>
+          </div>
+
+          <p class="bs-desc" id="bsDesc">Loading indicators.</p>
+
+          <div class="bs-bands" id="bsBands"><!-- rendered by bottom-score.js --></div>
+
+          <div class="bs-actions">
+            <button class="btn btn-sm btn-ghost" id="bsRefresh" type="button">↻ Refresh now</button>
+            <span class="bs-status" id="bsStatus">Loading indicators…</span>
+          </div>
+        </div>
+
+        <div class="card bs-ind-card">
+          <div class="bs-ind-head">
+            <h3>8 indicators · weighted</h3>
+            <span class="badge" id="bsSourceBadge">0/5 sources live</span>
+          </div>
+          <div id="bsIndicators"><!-- rendered by bottom-score.js --></div>
+          <p class="bs-model-note">
+            <strong>Weights</strong> — MDD 20 · 200W MA 16 · Fear &amp; Greed 14 · Mayer Multiple 12 · hashrate 12 ·
+            capitulation volume 12 · dominance 8 · difficulty 6 = 100. Each indicator is mapped to 0–100 across its own range
+            and then weighted. This is a comparison score, not a statistically calibrated probability.
+          </p>
+        </div>
+      </div>
+
+      <p class="small muted mt-2 mb-0">
+        Price, all-time high and dominance come from CoinGecko; the Fear &amp; Greed Index from alternative.me; hashrate and difficulty
+        from mempool.space; the 200-week MA, 200-day MA and volume are computed from 1,500 Coinbase daily candles. Everything loads as the page
+        opens and refreshes every 60 seconds, and an indicator that cannot reach its feed is shown with its last confirmed value marked
+        <span class="bs-stale-tag">last value</span>.
+      </p>
+    </div>
+  </section>
+
   <section class="section" id="mdd">
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">01 · Drawdown</span>
+          <span class="eyebrow">02 · Drawdown</span>
           <h2>Maximum drawdown calculator</h2>
           <p>Enter a peak and the current price (or a low) to get the drawdown and the gain needed to recover.</p>
         </div>
@@ -224,7 +291,7 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">02 · History</span>
+          <span class="eyebrow">03 · History</span>
           <h2>Every Bitcoin bear market compared</h2>
           <p>Intraday high and low. Exchanges and data providers differ by a few dollars.</p>
         </div>
@@ -297,7 +364,7 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">03 · Fibonacci</span>
+          <span class="eyebrow">04 · Fibonacci</span>
           <h2>Fibonacci retracement calculator</h2>
           <p>Enter a high and a low to get the 0.236 / 0.382 / 0.5 / 0.618 / 0.786 levels instantly.</p>
         </div>
@@ -341,9 +408,9 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">04 · Checklist</span>
+          <span class="eyebrow">05 · Checklist</span>
           <h2>Bottom checklist <span class="badge">saved in your browser</span></h2>
-          <p>Check the indicators you verify and keep a note. Nothing leaves this browser.</p>
+          <p>The score above is calculated automatically; this list is a manual aid for noting what you verify. Nothing leaves this browser.</p>
         </div>
         <button class="btn btn-sm btn-ghost" id="checkReset" type="button">Reset all</button>
       </div>
@@ -426,7 +493,7 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">05 · Guides</span>
+          <span class="eyebrow">06 · Guides</span>
           <h2>Deep dives behind the numbers</h2>
           <p>Our long-form guides are written in Korean for now. The tools above are fully in English.</p>
         </div>
@@ -564,5 +631,6 @@
 <script src="assets/js/common.js" defer></script>
 <script src="assets/js/btc-data.js" defer></script>
 <script src="assets/js/dashboard.js" defer></script>
+<script src="assets/js/bottom-score.js" defer></script>
 </body>
 </html>

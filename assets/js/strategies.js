@@ -87,6 +87,71 @@
     return html || "—";
   }
 
+  /* ---------- 카드 접기/펼치기 (아코디언) ---------- */
+  var ACC = {
+    open: "자세히 보기 ▾",
+    close: "접기 ▴",
+    expandAll: "모두 펼치기",
+    collapseAll: "모두 접기",
+    ariaOpen: "상세 내용 펼치기",
+    ariaClose: "상세 내용 접기"
+  };
+
+  function wrapCard(card) {
+    if (card.querySelector(".st-body")) return;
+    var body = el("div", "st-body");
+    var inner = el("div", "st-body-inner");
+    body.appendChild(inner);
+    Array.prototype.slice.call(card.children).forEach(function (child) {
+      if (child.classList && (child.classList.contains("st-block") || child.classList.contains("st-bt-line"))) {
+        inner.appendChild(child);
+      }
+    });
+    var foot = card.querySelector(".st-foot");
+    if (foot) card.insertBefore(body, foot);
+    else card.appendChild(body);
+  }
+
+  function ensureToggle(card) {
+    var foot = card.querySelector(".st-foot");
+    if (!foot || foot.querySelector(".st-toggle")) return;
+    var btn = el("button", "st-toggle");
+    btn.type = "button";
+    btn.textContent = ACC.open;
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", ACC.ariaOpen);
+    foot.appendChild(btn);
+  }
+
+  function setOpen(card, open) {
+    if (!card) return;
+    card.classList.toggle("is-open", !!open);
+    var btn = card.querySelector(".st-toggle");
+    if (btn) {
+      btn.textContent = open ? ACC.close : ACC.open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? ACC.ariaClose : ACC.ariaOpen);
+    }
+  }
+
+  /* 내 전략·공유받은 전략은 바로 보고 싶은 카드이므로 펼친 채로 둔다. */
+  function initCard(card, open) {
+    wrapCard(card);
+    ensureToggle(card);
+    setOpen(card, open === undefined ? false : open);
+  }
+
+  function initAccordion() {
+    allCards().forEach(function (card) {
+      initCard(card, card.dataset.source === "mine" || card.dataset.source === "shared");
+    });
+  }
+
+  function toggleCard(card) {
+    if (!card) return;
+    setOpen(card, !card.classList.contains("is-open"));
+  }
+
   /* ---------- 내 전략 저장소 ---------- */
   function loadMine() {
     var list = readJSON(LS_MINE, []);
@@ -244,6 +309,7 @@
     card.appendChild(foot);
 
     cb.addEventListener("change", function () { onPick(cb, s.id); });
+    initCard(card, true);
     return card;
   }
 
@@ -258,6 +324,10 @@
   /* ---------- 내 전략 목록 ---------- */
   function renderMine() {
     var list = loadMine();
+    /* 다시 그리기 전에 보드에 올라간 내 전략 카드를 먼저 지운다(중복 방지) */
+    Array.prototype.slice.call(board.querySelectorAll('.st-card[data-source="mine"]')).forEach(function (c) {
+      if (c.parentNode) c.parentNode.removeChild(c);
+    });
     if (mineList) mineList.innerHTML = "";
     list.forEach(function (s) {
       var card = buildCard({
@@ -291,6 +361,7 @@
     });
     if (mineCount) mineCount.textContent = String(list.length);
     if (mineEmpty) mineEmpty.hidden = list.length > 0;
+    syncPickBoxes();
   }
 
   /* ---------- 필터 ---------- */
@@ -544,6 +615,30 @@
     });
   });
 
+  /* 카드 머리글이나 '자세히 보기' 버튼을 누르면 상세 내용을 접고 편다. */
+  board.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest(".st-toggle")) {
+      toggleCard(t.closest(".st-card"));
+      return;
+    }
+    if (t.closest(".st-head")) toggleCard(t.closest(".st-card"));
+  });
+
+  var expandAllBtn = document.getElementById("stExpandAll");
+  var collapseAllBtn = document.getElementById("stCollapseAll");
+  if (expandAllBtn) {
+    expandAllBtn.addEventListener("click", function () {
+      allCards().forEach(function (c) { setOpen(c, true); });
+    });
+  }
+  if (collapseAllBtn) {
+    collapseAllBtn.addEventListener("click", function () {
+      allCards().forEach(function (c) { setOpen(c, false); });
+    });
+  }
+
   if (cmpClear) {
     cmpClear.addEventListener("click", function () {
       compareIds = [];
@@ -620,6 +715,7 @@
 
   /* ---------- 시작 ---------- */
   compareIds = (readJSON(LS_CMP, []) || []).filter(function (x) { return typeof x === "string"; }).slice(0, MAX_CMP);
+  initAccordion();
   renderMine();
   loadSharedFromUrl();
   applyFilter("all");

@@ -87,6 +87,71 @@
     return html || "—";
   }
 
+  /* ---------- collapse / expand cards (accordion) ---------- */
+  var ACC = {
+    open: "View details ▾",
+    close: "Collapse ▴",
+    expandAll: "Expand all",
+    collapseAll: "Collapse all",
+    ariaOpen: "Show the full strategy",
+    ariaClose: "Hide the full strategy"
+  };
+
+  function wrapCard(card) {
+    if (card.querySelector(".st-body")) return;
+    var body = el("div", "st-body");
+    var inner = el("div", "st-body-inner");
+    body.appendChild(inner);
+    Array.prototype.slice.call(card.children).forEach(function (child) {
+      if (child.classList && (child.classList.contains("st-block") || child.classList.contains("st-bt-line"))) {
+        inner.appendChild(child);
+      }
+    });
+    var foot = card.querySelector(".st-foot");
+    if (foot) card.insertBefore(body, foot);
+    else card.appendChild(body);
+  }
+
+  function ensureToggle(card) {
+    var foot = card.querySelector(".st-foot");
+    if (!foot || foot.querySelector(".st-toggle")) return;
+    var btn = el("button", "st-toggle");
+    btn.type = "button";
+    btn.textContent = ACC.open;
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", ACC.ariaOpen);
+    foot.appendChild(btn);
+  }
+
+  function setOpen(card, open) {
+    if (!card) return;
+    card.classList.toggle("is-open", !!open);
+    var btn = card.querySelector(".st-toggle");
+    if (btn) {
+      btn.textContent = open ? ACC.close : ACC.open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? ACC.ariaClose : ACC.ariaOpen);
+    }
+  }
+
+  /* the visitor's own and shared strategies open straight away */
+  function initCard(card, open) {
+    wrapCard(card);
+    ensureToggle(card);
+    setOpen(card, open === undefined ? false : open);
+  }
+
+  function initAccordion() {
+    allCards().forEach(function (card) {
+      initCard(card, card.dataset.source === "mine" || card.dataset.source === "shared");
+    });
+  }
+
+  function toggleCard(card) {
+    if (!card) return;
+    setOpen(card, !card.classList.contains("is-open"));
+  }
+
   /* ---------- my strategies store ---------- */
   function loadMine() {
     var list = readJSON(LS_MINE, []);
@@ -244,6 +309,7 @@
     card.appendChild(foot);
 
     cb.addEventListener("change", function () { onPick(cb, s.id); });
+    initCard(card, true);
     return card;
   }
 
@@ -258,6 +324,10 @@
   /* ---------- my strategy list ---------- */
   function renderMine() {
     var list = loadMine();
+    /* drop the mine cards already on the board before redrawing (no duplicates) */
+    Array.prototype.slice.call(board.querySelectorAll('.st-card[data-source="mine"]')).forEach(function (c) {
+      if (c.parentNode) c.parentNode.removeChild(c);
+    });
     if (mineList) mineList.innerHTML = "";
     list.forEach(function (s) {
       var card = buildCard({
@@ -291,6 +361,7 @@
     });
     if (mineCount) mineCount.textContent = String(list.length);
     if (mineEmpty) mineEmpty.hidden = list.length > 0;
+    syncPickBoxes();
   }
 
   /* ---------- filters ---------- */
@@ -544,6 +615,30 @@
     });
   });
 
+  /* clicking the card header or the toggle opens and closes the details */
+  board.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest(".st-toggle")) {
+      toggleCard(t.closest(".st-card"));
+      return;
+    }
+    if (t.closest(".st-head")) toggleCard(t.closest(".st-card"));
+  });
+
+  var expandAllBtn = document.getElementById("stExpandAll");
+  var collapseAllBtn = document.getElementById("stCollapseAll");
+  if (expandAllBtn) {
+    expandAllBtn.addEventListener("click", function () {
+      allCards().forEach(function (c) { setOpen(c, true); });
+    });
+  }
+  if (collapseAllBtn) {
+    collapseAllBtn.addEventListener("click", function () {
+      allCards().forEach(function (c) { setOpen(c, false); });
+    });
+  }
+
   if (cmpClear) {
     cmpClear.addEventListener("click", function () {
       compareIds = [];
@@ -620,6 +715,7 @@
 
   /* ---------- start ---------- */
   compareIds = (readJSON(LS_CMP, []) || []).filter(function (x) { return typeof x === "string"; }).slice(0, MAX_CMP);
+  initAccordion();
   renderMine();
   loadSharedFromUrl();
   applyFilter("all");
