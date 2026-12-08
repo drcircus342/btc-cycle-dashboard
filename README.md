@@ -20,6 +20,7 @@ btc-cycle-dashboard/
 ├── contact.html                    문의 안내
 ├── 404.html                        오류 페이지
 ├── cashflow.html                   월배당 현금흐름 목표 계산기 (역산·시뮬레이터)
+├── peak.html                       고점 예측 대시보드 (과열 점수·배수·피보나치 확장·분할 익절)
 ├── guides/
 │   ├── index.html                  가이드 목록 (15편)
 │   ├── bitcoin-mdd-bear-market.html    역대 약세장 MDD 분석
@@ -42,6 +43,7 @@ btc-cycle-dashboard/
 │   ├── js/btc-data.js              시세 로더 + 포맷터 (fallback/cache 처리)
 │   ├── js/dashboard.js             계산기·체크리스트 로직
 │   ├── js/cashflow.js              현금흐름 계산기 로직 (역산·시뮬레이션·SVG 차트)
+│   ├── js/peak.js                  고점 예측 로직 (과열 점수·자동 조회·배수·피보나치·분할 익절)
 │   ├── js/common.js                공통 UI (모바일 메뉴 등)
 │   └── img/ favicon.svg, og-cover.png
 ├── sitemap.xml / robots.txt / ads.txt
