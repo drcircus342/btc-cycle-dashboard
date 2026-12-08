@@ -499,7 +499,7 @@ STRATEGIES = [
     ('el("button", null, "삭제")', 'el("button", null, "Delete")'),
     ('boardCount.textContent = cards.length + "개 전략";', 'boardCount.textContent = cards.length + " strategies";'),
     ('var label = f === "all" ? "전체" : (TYPES[f] || "전체");', 'var label = f === "all" ? "All" : (TYPES[f] || "All");'),
-    ('filterNote.appendChild(document.createTextNode("\\u00A0개 전략 표시 중"));', 'filterNote.appendChild(document.createTextNode("\\u00A0strategies shown"));'),
+    ('filterNote.appendChild(document.createTextNode("개 전략 표시 중"));', 'filterNote.appendChild(document.createTextNode("\\u00A0strategies shown"));'),
     ('msg("비교는 최대 " + MAX_CMP + "개까지 담을 수 있습니다.", true);', 'msg("You can compare up to " + MAX_CMP + " strategies.", true);'),
     ('{ k: "매수 기준", field: "buy" },', '{ k: "Buy rule", field: "buy" },'),
     ('{ k: "매도·리스크", field: "sell" },', '{ k: "Sell & risk", field: "sell" },'),

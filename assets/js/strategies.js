@@ -389,7 +389,7 @@
       filterNote.appendChild(document.createTextNode(label + "\u00A0"));
       var strong = el("strong", null, String(shown));
       filterNote.appendChild(strong);
-      filterNote.appendChild(document.createTextNode("\u00A0개 전략 표시 중"));
+      filterNote.appendChild(document.createTextNode("개 전략 표시 중"));
     }
   }
 
