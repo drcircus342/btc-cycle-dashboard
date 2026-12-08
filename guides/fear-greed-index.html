@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공포·탐욕 지수 역발상 활용법 — 0과 100 사이의 함정 | 비트사이클</title>
+<meta name="description" content="비트코인 공포·탐욕 지수의 구성 요소와 0~100 구간, 2018년 이후 극단값 기록을 정리하고, 고점에서 이 지수가 '극단 탐욕'을 보이지 않았다는 사실과 실전 활용법을 설명합니다.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://bitcyclelab.com/guides/fear-greed-index.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비트사이클">
+<meta property="og:title" content="공포·탐욕 지수 역발상 활용법">
+<meta property="og:description" content="연도별 최저·최고 기록과 고점에서의 값, 극단값이 오래 지속되는 이유, 실전 규칙까지.">
+<meta property="og:url" content="https://bitcyclelab.com/guides/fear-greed-index.html">
+<meta property="og:image" content="https://bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "공포·탐욕 지수 역발상 활용법 — 0과 100 사이의 함정",
+  "description": "공포·탐욕 지수의 구성과 구간, 2018년 이후 극단값 기록, 고점에서의 값과 한계",
+  "inLanguage": "ko-KR",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "author": { "@type": "Organization", "name": "비트사이클 편집팀" },
+  "publisher": { "@type": "Organization", "name": "비트사이클" },
+  "mainEntityOfPage": "https://bitcyclelab.com/guides/fear-greed-index.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">₿</span>비트사이클 <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../index.html">대시보드</a>
+      <a href="index.html">가이드</a>
+      <a href="../about.html">소개</a>
+      <a href="../contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">심리 지표</span>
+          <h1>공포·탐욕 지수 역발상 활용법 — 0과 100 사이의 함정</h1>
+          <div class="article-meta">
+            <span>비트사이클 편집팀</span><span>·</span>
+            <time datetime="2026-12-08">2026년 12월 8일</time><span>·</span>
+            <span>읽는 시간 약 8분</span>
+          </div>
+        </header>
+
+        <div class="article-body">
+          <p>
+            공포·탐욕 지수(Crypto Fear &amp; Greed Index)는 하루에 한 번, 0에서 100 사이의 숫자 하나로 시장 분위기를
+            요약합니다. 0에 가까우면 극단적 공포, 100에 가까우면 극단적 탐욕입니다. 이 지수가 인기를 얻은 이유는
+            역발상 전략과 잘 맞기 때문입니다. 남들이 겁낼 때 사고, 남들이 흥분할 때 파는 것입니다.
+            그런데 실제 기록을 보면 이 지수는 역발상 신호로 쓰기에 <strong>한쪽 방향에서만</strong> 쓸 만합니다.
+            이 글에서는 그 이유를 숫자로 확인합니다.
+          </p>
+
+          <h2 id="what">1. 무엇을 재는 지수인가</h2>
+          <p>
+            이 지수는 비트코인의 가격 움직임 자체가 아니라 <em>가격에 대한 반응</em>을 측정합니다.
+            변동성(최근 가격이 얼마나 크게 흔들렸는지), 시장 모멘텀과 거래량(평균 대비 얼마나 강하게 움직였는지),
+            소셜미디어 언급량, 비트코인 도미넌스, 검색량 같은 요소를 묶어 하나의 숫자로 만듭니다.
+            즉 온체인 데이터나 거래소 자금 흐름처럼 '실제로 오간 돈'을 보는 지표가 아니라,
+            <strong>시장 참여자가 지금 어떤 기분인지</strong>를 보는 지표입니다.
+          </p>
+          <p>
+            기록은 2018년 2월 1일부터 이어져 왔습니다. 2018년 이전 사이클은 이 지수로 볼 수 없습니다.
+            이 점은 생각보다 중요합니다. 2013년과 2017년의 광기는 이 지수에 담겨 있지 않습니다.
+          </p>
+
+          <h2 id="bands">2. 구간을 읽는 법</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="visually-hidden">공포·탐욕 지수의 구간 구분</caption>
+              <thead>
+                <tr><th scope="col">구간</th><th scope="col">의미</th><th scope="col">흔한 오해</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>0~25</td><td>극단적 공포</td><td>"바닥"이 아니라 "공포가 극심한 상태"</td></tr>
+                <tr><td>26~46</td><td>공포</td><td>하락 추세에서는 오래 머문다</td></tr>
+                <tr><td>47~53</td><td>중립</td><td>정보량이 가장 적은 구간</td></tr>
+                <tr><td>54~74</td><td>탐욕</td><td>상승장의 기본값에 가깝다</td></tr>
+                <tr><td>75~100</td><td>극단적 탐욕</td><td>고점 신호로만 쓰면 놓치는 경우가 많다</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">구간 경계는 제공처(alternative.me)의 표기를 따릅니다. 다른 사이트는 경계를 조금 다르게 표시하기도 합니다.</div>
+          </div>
+          <p>
+            하루치 숫자는 노이즈가 큽니다. 지수는 몇 주 안에 공포에서 탐욕으로, 다시 공포로 넘어갈 수 있습니다.
+            그래서 실무에서는 하루 값보다 <strong>며칠 연속 같은 구간에 있는지</strong>를 봅니다.
+          </p>
+
+          <h2 id="history">3. 2018년 이후 극단값 기록</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="visually-hidden">연도별 공포·탐욕 지수 최저·최고 기록</caption>
+              <thead>
+                <tr><th scope="col">연도</th><th scope="col">최저</th><th scope="col">최고</th><th scope="col">연간 평균 성격</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2018</td><td>8 (2월 6일)</td><td>74 (2월 17일)</td><td>공포 우위</td></tr>
+                <tr><td>2019</td><td>5 (8월 22일)</td><td>95 (6월 26일)</td><td>중립</td></tr>
+                <tr><td>2020</td><td>8 (3월 14일)</td><td>95 (12월 1일)</td><td>중립</td></tr>
+                <tr><td>2021</td><td>10 (5월 24일)</td><td>95 (1월 6일)</td><td>중립</td></tr>
+                <tr><td>2022</td><td>6 (6월 18일)</td><td>60 (3월 28일)</td><td>공포 우위</td></tr>
+                <tr><td>2023</td><td>25 (1월 7일)</td><td>75 (12월 5일)</td><td>중립</td></tr>
+                <tr><td>2024</td><td>17 (8월 6일)</td><td>94 (11월 22일)</td><td>탐욕 우위</td></tr>
+                <tr><td>2025</td><td>10 (2월 27일)</td><td>84 (1월 22일)</td><td>중립</td></tr>
+                <tr><td>2026</td><td>5 (2월 12일)</td><td>78 (9월 22일)</td><td>공포 우위</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">alternative.me 공개 기록을 정리한 값입니다. 2026년 수치는 연중 기록이며 이후 달라질 수 있습니다.</div>
+          </div>
+          <p>
+            눈에 띄는 점은 <strong>극단적 공포가 훨씬 자주, 훨씬 깊게 나타난다</strong>는 것입니다.
+            지수 역사에서 한 자릿수(5~8)가 여러 번 나왔지만, 95 이상은 2019년과 2020~2021년에 몰려 있습니다.
+            2026년에는 2월 12일의 5를 포함해 한 자릿수 공포가 다시 나왔고, 12월 7일 현재도 6으로 극단적 공포 구간에 있습니다.
+          </p>
+
+          <h2 id="tops">4. 고점에서는 '극단 탐욕'이 나오지 않았다</h2>
+          <div class="callout callout-accent">
+            <h3>두 번의 고점, 두 번의 평범한 숫자</h3>
+            <p>
+              2021년 11월 8일 비트코인이 사상 최고가를 기록했을 때 이 지수는 <strong>75</strong>였습니다.
+              2025년 10월 6일 고점에서는 <strong>71</strong>이었습니다. 둘 다 탐욕 구간이지만 극단은 아니었습니다.
+              "90 이상이면 팔아라"는 규칙을 따랐다면 두 번 모두 팔지 못했을 것입니다.
+            </p>
+          </div>
+          <p>
+            왜 이런 일이 생길까요. 고점 부근에서는 가격이 이미 오래 올라와 있기 때문에 변동성이 오히려 잦아듭니다.
+            지수 구성 요소 가운데 변동성과 모멘텀이 중립으로 돌아서면서, 가격은 최고점인데 지수는 70대에 머무는
+            상태가 만들어집니다. 지수가 재는 것이 '가격의 높이'가 아니라 '움직임의 격함'이기 때문입니다.
+          </p>
+          <p>
+            반대로 바닥 부근에서는 급락과 급등이 반복되어 변동성이 커지고, 소셜미디어와 검색량에 공포가 몰리면서
+            지수가 한 자릿수까지 내려갑니다. <strong>비대칭이 생기는 구조적 이유</strong>입니다.
+          </p>
+
+          <h2 id="how-to-use">5. 실전 규칙 네 가지</h2>
+          <h3>① 공포는 매수 구간 표시로만 쓴다</h3>
+          <p>
+            극단적 공포가 나왔다고 바로 사는 것이 아니라, 분할 매수 계획을 실행할 구간으로 표시합니다.
+            2026년처럼 한 자릿수 공포가 몇 달 이어지는 해도 있습니다.
+          </p>
+          <h3>② 탐욕은 '팔기'보다 '확인'에 쓴다</h3>
+          <p>
+            75 이상이 나오면 <a href="mvrv-z-score.html">MVRV Z-Score</a>와
+            <a href="btc-dominance.html">도미넌스</a>가 함께 과열을 가리키는지 확인합니다.
+            지수 단독으로는 고점을 잡지 못한 사례가 위에 나온 것처럼 분명합니다.
+          </p>
+          <h3>③ 연속 일수를 센다</h3>
+          <p>
+            하루 6과 30일 연속 20 이하는 심리적으로도 통계적으로도 다른 사건입니다.
+            연속 구간이 길어질수록 '이미 반영된 공포'일 가능성이 커집니다.
+          </p>
+          <h3>④ 가격 조건을 반드시 붙인다</h3>
+          <p>
+            "지수가 10 이하이고, 고점 대비 낙폭이 50%를 넘고, 200주선 아래에 있을 때"처럼 가격·낙폭 조건을
+            함께 요구하면 신호 수가 줄어드는 대신 질이 올라갑니다.
+          </p>
+
+          <h2 id="limits">6. 이 지수를 믿을 때의 한계</h2>
+          <ul>
+            <li><strong>무엇을 재는지가 공개되지 않은 부분이 있습니다.</strong> 구성 요소와 가중치는 제공처가 정하며, 예고 없이 바뀔 수 있습니다.</li>
+            <li><strong>2018년 이전 데이터가 없습니다.</strong> 2013년·2017년 고점에서 이 지수가 어땠는지는 알 수 없습니다.</li>
+            <li><strong>분위기는 오래 지속됩니다.</strong> 극단 구간이 몇 달 이어질 수 있어, 시점 신호로 쓰면 손실이 커집니다.</li>
+            <li><strong>거래량·검색량은 조작과 왜곡이 가능합니다.</strong> 소셜 데이터는 봇과 여론 조작에 노출되어 있습니다.</li>
+            <li><strong>미래를 포함하지 않습니다.</strong> 공포가 극심하다는 사실은 가격이 더 떨어지지 않는다는 뜻이 아닙니다.</li>
+          </ul>
+
+          <h2 id="checklist">7. 지금 확인할 것</h2>
+          <p>
+            2025년 10월 고점 이후 428일이 지난 지금, 이 지수는 극단적 공포 구간에 머물러 있습니다.
+            이 상태에서 확인할 것은 ① 며칠째 같은 구간인지, ② 고점 대비 낙폭이 얼마인지
+            (<a href="../index.html#mdd">MDD 계산기</a>에서 바로 계산됩니다), ③ 온체인 지표가 동시에 저점권인지입니다.
+            세 가지가 함께 성립할 때만 분할 매수를 검토하고, 그 전에는 계획만 세워 두는 편이 안전합니다.
+          </p>
+
+          <div class="disclaimer-box">
+            <strong>투자 유의</strong> — 이 글은 정보 제공 목적의 분석이며 특정 자산의 매수·매도 권유가 아닙니다.
+            공포·탐욕 지수의 값은 매일 바뀌며, 본문의 수치는 공개 기록을 정리한 참고값입니다.
+            가상자산 투자는 원금 전액 손실이 가능하며, 모든 판단과 책임은 투자자 본인에게 있습니다.
+          </div>
+        </div>
+
+        <div class="related">
+          <h2>함께 읽으면 좋은 글</h2>
+          <div class="related-list">
+            <a class="related-item" href="mvrv-z-score.html"><span>GUIDE 06</span><strong>MVRV Z-Score로 과열과 저점 읽는 법</strong></a>
+            <a class="related-item" href="btc-dominance.html"><span>GUIDE 12</span><strong>비트코인 도미넌스로 자금 순환 읽기</strong></a>
+            <a class="related-item" href="../index.html#checklist-section"><span>TOOL</span><strong>저점 체크리스트에서 함께 확인하기</strong></a>
+          </div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="목차">
+          <h4>목차</h4>
+          <ul>
+            <li><a href="#what">1. 무엇을 재나</a></li>
+            <li><a href="#bands">2. 구간 읽는 법</a></li>
+            <li><a href="#history">3. 연도별 극단값</a></li>
+            <li><a href="#tops">4. 고점에서의 숫자</a></li>
+            <li><a href="#how-to-use">5. 실전 규칙</a></li>
+            <li><a href="#limits">6. 한계</a></li>
+            <li><a href="#checklist">7. 지금 확인할 것</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>저점 체크리스트</strong>
+          <p class="small muted mt-1 mb-0">심리 지표를 포함해 지금 켜진 신호를 한 화면에서 확인하세요.</p>
+          <p class="mt-1 mb-0"><a href="../index.html#checklist-section">체크리스트 열기 →</a></p>
+        </div>
+        <div class="ad-slot" aria-hidden="true">
+          <span class="ad-label">ADVERTISEMENT</span>
+          광고 영역
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 비트사이클 · 정보 제공 목적, 투자 권유 아님</span>
+      <span><a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../contact.html">문의</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/common.js" defer></script>
+</body>
+</html>

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>비트코인 사이클 가이드 — MDD·피보나치·온체인 지표 해설 | 비트사이클</title>
-<meta name="description" content="비트코인 약세장 낙폭(MDD), 피보나치 되돌림, 퓨엘 멀티플, 파이 사이클 바텀, 반감기 사이클과 ETF 시대를 다룬 해설 모음입니다. 각 글에 계산 예시와 주의점을 함께 정리했습니다.">
+<title>비트코인 사이클 가이드 15편 — MDD·온체인·매크로 지표 해설 | 비트사이클</title>
+<meta name="description" content="비트코인 MDD, 피보나치 되돌림, 퓨엘 멀티플, 파이 사이클, 반감기, MVRV Z-Score, 200주 이동평균, 공포·탐욕 지수, ETF 자금 흐름, 달러 인덱스, 도미넌스, 거래소 보유량, 분할 매수까지 15편의 해설을 모았습니다.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://bitcyclelab.com/guides/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="비트사이클">
-<meta property="og:title" content="비트코인 사이클 가이드 모음 | 비트사이클">
-<meta property="og:description" content="MDD·피보나치·퓨엘 멀티플·파이 사이클·반감기 사이클 해설.">
+<meta property="og:title" content="비트코인 사이클 가이드 15편 | 비트사이클">
+<meta property="og:description" content="MDD·피보나치·온체인·매크로·수급 지표 해설 15편.">
 <meta property="og:url" content="https://bitcyclelab.com/guides/">
 <meta property="og:image" content="https://bitcyclelab.com/assets/img/og-cover.png">
 <meta property="og:locale" content="ko_KR">
@@ -29,7 +29,17 @@
     { "@type": "Article", "name": "피보나치 되돌림 0.382·0.618로 반등 목표가 계산하는 법", "url": "https://bitcyclelab.com/guides/fibonacci-retracement.html" },
     { "@type": "Article", "name": "퓨엘 멀티플과 채굴자 항복 구간 이해하기", "url": "https://bitcyclelab.com/guides/puell-multiple.html" },
     { "@type": "Article", "name": "파이 사이클 바텀 지표의 원리와 한계", "url": "https://bitcyclelab.com/guides/pi-cycle-bottom.html" },
-    { "@type": "Article", "name": "4년 반감기 사이클과 현물 ETF 시대의 변화", "url": "https://bitcyclelab.com/guides/halving-cycle-etf.html" }
+    { "@type": "Article", "name": "4년 반감기 사이클과 현물 ETF 시대의 변화", "url": "https://bitcyclelab.com/guides/halving-cycle-etf.html" },
+    { "@type": "Article", "name": "MVRV Z-Score로 과열과 저점 읽는 법", "url": "https://bitcyclelab.com/guides/mvrv-z-score.html" },
+    { "@type": "Article", "name": "200주 이동평균선은 정말 바닥의 기준선일까", "url": "https://bitcyclelab.com/guides/200-week-moving-average.html" },
+    { "@type": "Article", "name": "공포·탐욕 지수 역발상 활용법", "url": "https://bitcyclelab.com/guides/fear-greed-index.html" },
+    { "@type": "Article", "name": "비트코인 현물 ETF 자금 유출입 읽는 법", "url": "https://bitcyclelab.com/guides/spot-etf-flows.html" },
+    { "@type": "Article", "name": "달러 인덱스(DXY)와 비트코인의 역상관", "url": "https://bitcyclelab.com/guides/dxy-bitcoin.html" },
+    { "@type": "Article", "name": "FOMC·CPI 발표가 코인 시장에 주는 충격", "url": "https://bitcyclelab.com/guides/fomc-cpi-bitcoin.html" },
+    { "@type": "Article", "name": "비트코인 도미넌스(BTC.D)로 자금 순환 읽기", "url": "https://bitcyclelab.com/guides/btc-dominance.html" },
+    { "@type": "Article", "name": "거래소 보유량과 장기 보유자 공급량 읽는 법", "url": "https://bitcyclelab.com/guides/exchange-reserve-lth.html" },
+    { "@type": "Article", "name": "약세장 분할 매수(DCA) vs 일시 매수", "url": "https://bitcyclelab.com/guides/dca-vs-lump-sum.html" },
+    { "@type": "Article", "name": "사이클별 상승 배수와 수익률 체감 법칙", "url": "https://bitcyclelab.com/guides/cycle-return-multiple.html" }
   ]
 }
 </script>
@@ -52,14 +62,15 @@
 <main id="main">
   <div class="wrap">
     <section class="hero">
-      <span class="eyebrow">Guides</span>
+      <span class="eyebrow">Guides · 15편</span>
       <h1>비트코인 사이클 <span class="hl">가이드</span></h1>
       <p class="hero-lead">
         대시보드의 숫자를 제대로 읽기 위한 해설 모음입니다. 각 글은 계산식, 실제 데이터 예시, 그리고
-        지표가 틀릴 수 있는 지점까지 함께 다룹니다.
+        지표가 틀릴 수 있는 지점까지 함께 다룹니다. 아래는 사이클 분석·기술적 분석·온체인·수급·매크로 순으로 정리한 15편입니다.
       </p>
     </section>
 
+    <h2 class="mt-2">사이클 분석과 투자 전략</h2>
     <div class="grid grid-2">
       <a class="guide-card" href="bitcoin-mdd-bear-market.html">
         <span class="num">GUIDE 01 · 사이클 분석</span>
@@ -67,12 +78,50 @@
         <p>2011년부터 2026년까지 약세장의 고점·저점·낙폭·기간을 같은 기준으로 비교하고, 낙폭이 점점 얕아지는 이유와 이번 사이클의 특징을 정리했습니다.</p>
         <span class="meta">약 9분 · 2026.12.08</span>
       </a>
+      <a class="guide-card" href="halving-cycle-etf.html">
+        <span class="num">GUIDE 05 · 사이클 이론</span>
+        <h3>4년 반감기 사이클과 현물 ETF 시대의 변화</h3>
+        <p>역대 반감기 타임라인, S2F 모델이 조용해진 이유, ETF 이후 달라진 수급과 "사이클은 끝났다"는 논쟁.</p>
+        <span class="meta">약 10분 · 2026.12.08</span>
+      </a>
+      <a class="guide-card" href="dca-vs-lump-sum.html">
+        <span class="num">GUIDE 14 · 투자 전략</span>
+        <h3>약세장 분할 매수(DCA) vs 일시 매수 — 숫자로 비교</h3>
+        <p>일시 매수가 3분의 2에서 이긴다는 연구, 세 가지 가상 가격 경로 계산, 비트코인에서 조건이 달라지는 이유.</p>
+        <span class="meta">약 9분 · 2026.12.08</span>
+      </a>
+      <a class="guide-card" href="cycle-return-multiple.html">
+        <span class="num">GUIDE 15 · 사이클 이론</span>
+        <h3>사이클별 상승 배수와 수익률 체감 법칙</h3>
+        <p>저점 대비 567배·130배·22배·8배, 고점 대비 36배·17배·3.5배·1.8배. 배수가 줄어드는 구조와 퍼센트가 주는 착각.</p>
+        <span class="meta">약 8분 · 2026.12.08</span>
+      </a>
+    </div>
+
+    <h2 class="mt-2">기술적 분석과 심리</h2>
+    <div class="grid grid-2">
       <a class="guide-card" href="fibonacci-retracement.html">
         <span class="num">GUIDE 02 · 기술적 분석</span>
         <h3>피보나치 되돌림 0.382·0.618로 반등 목표가 계산하는 법</h3>
         <p>계산식 두 줄과 실제 비트코인 숫자로 하는 예시, 0.618이 황금률로 불리는 이유, 실전에서 쓰는 순서와 한계까지.</p>
         <span class="meta">약 8분 · 2026.12.08</span>
       </a>
+      <a class="guide-card" href="200-week-moving-average.html">
+        <span class="num">GUIDE 07 · 기술적 분석</span>
+        <h3>200주 이동평균선은 정말 바닥의 기준선일까</h3>
+        <p>2015년·2018년·2020년·2022년에 이 선이 어떻게 작동했는지, 2022년에 30주 동안 30% 넘게 밑돌았던 사례, 선이 계속 올라가는 구조가 만드는 함정.</p>
+        <span class="meta">약 8분 · 2026.12.08</span>
+      </a>
+      <a class="guide-card" href="fear-greed-index.html">
+        <span class="num">GUIDE 08 · 심리 지표</span>
+        <h3>공포·탐욕 지수 역발상 활용법</h3>
+        <p>2018년 이후 연도별 최저·최고 기록, 2021년과 2025년 고점에서 75와 71이었던 이유, 극단값이 오래 가는 구조.</p>
+        <span class="meta">약 8분 · 2026.12.08</span>
+      </a>
+    </div>
+
+    <h2 class="mt-2">온체인 지표</h2>
+    <div class="grid grid-2">
       <a class="guide-card" href="puell-multiple.html">
         <span class="num">GUIDE 03 · 온체인 지표</span>
         <h3>퓨엘 멀티플(Puell Multiple)과 채굴자 항복 구간 이해하기</h3>
@@ -85,22 +134,46 @@
         <p>150일 EMA와 471일 SMA×0.745의 교차가 의미하는 것, 과거 세 번의 신호, 과최적화와 후행성 문제.</p>
         <span class="meta">약 7분 · 2026.12.08</span>
       </a>
-      <a class="guide-card" href="halving-cycle-etf.html">
-        <span class="num">GUIDE 05 · 사이클 이론</span>
-        <h3>4년 반감기 사이클과 현물 ETF 시대의 변화</h3>
-        <p>역대 반감기 타임라인, S2F 모델이 조용해진 이유, ETF 이후 달라진 수급과 "사이클은 끝났다"는 논쟁.</p>
-        <span class="meta">약 10분 · 2026.12.08</span>
+      <a class="guide-card" href="mvrv-z-score.html">
+        <span class="num">GUIDE 06 · 온체인 지표</span>
+        <h3>MVRV Z-Score로 과열과 저점 읽는 법</h3>
+        <p>실현시가총액의 개념, 0과 7이 의미해 온 것, 10.7 → 3.4로 낮아진 고점과 이번 사이클에 0이 나오지 않은 이유.</p>
+        <span class="meta">약 9분 · 2026.12.08</span>
       </a>
-      <div class="guide-card" style="justify-content:center">
-        <span class="num">NEXT</span>
-        <h3>곧 추가될 글</h3>
-        <p>
-          MVRV Z-Score 읽는 법 · 200주 이동평균과 장기 매수 구간 · 공포탐욕지수 활용법 ·
-          비트코인 현물 ETF 자금 흐름 추적법 · 달러 인덱스와 비트코인의 관계 ·
-          사이클별 최대 상승 배수 정리
-        </p>
-        <span class="meta">주제는 계속 추가됩니다</span>
-      </div>
+      <a class="guide-card" href="exchange-reserve-lth.html">
+        <span class="num">GUIDE 13 · 온체인 수급</span>
+        <h3>거래소 보유량과 장기 보유자 공급량 읽는 법</h3>
+        <p>2020년 350만 개에서 240만 개로 줄어든 이유, ETF 커스터디로 옮겨진 코인, '공급 쇼크' 서사의 허점과 장기 보유자 공급의 반전.</p>
+        <span class="meta">약 9분 · 2026.12.08</span>
+      </a>
+    </div>
+
+    <h2 class="mt-2">수급과 매크로</h2>
+    <div class="grid grid-2">
+      <a class="guide-card" href="spot-etf-flows.html">
+        <span class="num">GUIDE 09 · 수급 분석</span>
+        <h3>비트코인 현물 ETF 자금 유출입 읽는 법</h3>
+        <p>설정과 환매의 구조, 누적 495억 달러 순유입과 2026년 11월 −62억 달러, 흐름과 가격 가운데 무엇이 원인인가.</p>
+        <span class="meta">약 9분 · 2026.12.08</span>
+      </a>
+      <a class="guide-card" href="dxy-bitcoin.html">
+        <span class="num">GUIDE 10 · 매크로</span>
+        <h3>달러 인덱스(DXY)와 비트코인의 역상관, 어디까지 믿을까</h3>
+        <p>DXY 구성 통화와 가중치, 연도별 주간 상관계수 −0.23~0.00, 2024년에 관계가 깨진 이유, 원화 투자자가 따로 볼 것.</p>
+        <span class="meta">약 8분 · 2026.12.08</span>
+      </a>
+      <a class="guide-card" href="fomc-cpi-bitcoin.html">
+        <span class="num">GUIDE 11 · 매크로 이벤트</span>
+        <h3>FOMC·CPI 발표가 코인 시장에 주는 충격</h3>
+        <p>한국 시간 환산표와 2026년 FOMC 8회 일정, 발표 직후 유동성 공백에서 나오는 급등락, 실전 대응 규칙 네 가지.</p>
+        <span class="meta">약 9분 · 2026.12.08</span>
+      </a>
+      <a class="guide-card" href="btc-dominance.html">
+        <span class="num">GUIDE 12 · 수급 분석</span>
+        <h3>비트코인 도미넌스(BTC.D)로 자금 순환 읽기</h3>
+        <p>2013년 93%에서 2018년 31%까지, 연도별 기록과 스테이블코인이 만드는 착시, 도미넌스 상승이 호재가 아닌 경우.</p>
+        <span class="meta">약 8분 · 2026.12.08</span>
+      </a>
     </div>
 
     <div class="ad-slot" aria-hidden="true">
@@ -111,6 +184,7 @@
     <div class="disclaimer-box">
       <strong>투자 유의</strong> — 모든 글은 정보 제공 목적이며 특정 자산의 매수·매도 권유가 아닙니다.
       언급된 수치는 공개 자료를 정리한 참고값으로 실시간 시세와 다를 수 있습니다.
+      가상자산 투자는 원금 전액 손실이 가능하며, 모든 판단과 책임은 투자자 본인에게 있습니다.
     </div>
   </div>
 </main>

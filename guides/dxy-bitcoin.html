@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>달러 인덱스(DXY)와 비트코인의 역상관, 어디까지 믿을까 | 비트사이클</title>
+<meta name="description" content="달러 인덱스의 구성 통화와 가중치, 비트코인과의 연도별 주간 상관계수, 2022년 급락과 2024년 예외 사례를 통해 역상관 관계의 실제 크기와 한계를 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://bitcyclelab.com/guides/dxy-bitcoin.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비트사이클">
+<meta property="og:title" content="달러 인덱스(DXY)와 비트코인의 역상관, 어디까지 믿을까">
+<meta property="og:description" content="DXY 구성과 상관계수, 역상관이 깨진 해들, 원화 투자자가 따로 봐야 할 것까지.">
+<meta property="og:url" content="https://bitcyclelab.com/guides/dxy-bitcoin.html">
+<meta property="og:image" content="https://bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "달러 인덱스(DXY)와 비트코인의 역상관, 어디까지 믿을까",
+  "description": "달러 인덱스의 구성과 비트코인과의 연도별 상관계수, 역상관이 깨진 사례, 실전 활용과 한계",
+  "inLanguage": "ko-KR",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "author": { "@type": "Organization", "name": "비트사이클 편집팀" },
+  "publisher": { "@type": "Organization", "name": "비트사이클" },
+  "mainEntityOfPage": "https://bitcyclelab.com/guides/dxy-bitcoin.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">₿</span>비트사이클 <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../index.html">대시보드</a>
+      <a href="index.html">가이드</a>
+      <a href="../about.html">소개</a>
+      <a href="../contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">매크로</span>
+          <h1>달러 인덱스(DXY)와 비트코인의 역상관, 어디까지 믿을까</h1>
+          <div class="article-meta">
+            <span>비트사이클 편집팀</span><span>·</span>
+            <time datetime="2026-12-08">2026년 12월 8일</time><span>·</span>
+            <span>읽는 시간 약 8분</span>
+          </div>
+        </header>
+
+        <div class="article-body">
+          <p>
+            "달러가 강해지면 비트코인은 약해진다." 코인 시장에서 자주 인용되는 이 문장은 방향은 대체로 맞지만,
+            강도는 크게 과장되어 있습니다. 달러 인덱스(DXY)와 비트코인의 주간 수익률 상관계수는 장기 기준으로
+            -0.1 수준입니다. 이는 달러의 움직임이 비트코인 주간 변동의 <strong>2% 남짓</strong>만 설명한다는 뜻입니다.
+            그런데도 이 지표가 유용한 순간이 있습니다. 달러가 크게 움직이는 국면입니다. 이 글에서는 그 경계를 숫자로 확인합니다.
+          </p>
+
+          <h2 id="what">1. 달러 인덱스는 무엇을 재나</h2>
+          <p>
+            달러 인덱스는 미국 달러가 주요 6개 통화 대비 얼마나 강한지를 나타내는 지수입니다.
+            유로화 비중이 절반을 넘기 때문에, 사실상 <strong>유로 대비 달러의 가치</strong>를 재는 지표에 가깝습니다.
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="visually-hidden">달러 인덱스 구성 통화와 가중치</caption>
+              <thead>
+                <tr><th scope="col">통화</th><th scope="col">가중치</th><th scope="col">비고</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>유로 (EUR)</td><td>57.6%</td><td>단일 통화로 과반</td></tr>
+                <tr><td>엔 (JPY)</td><td>13.6%</td><td>엔 캐리 자금과 연결</td></tr>
+                <tr><td>파운드 (GBP)</td><td>11.9%</td><td></td></tr>
+                <tr><td>캐나다달러 (CAD)</td><td>9.1%</td><td>원자재 가격과 연동</td></tr>
+                <tr><td>스웨덴크로나 (SEK)</td><td>4.2%</td><td></td></tr>
+                <tr><td>스위스프랑 (CHF)</td><td>3.6%</td><td>안전자산 성격</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">가중치는 1999년 유로 도입 당시 고정된 값입니다. 위안화나 호주달러는 포함되지 않습니다.</div>
+          </div>
+          <p>
+            중요한 점은 DXY에 <strong>원화가 포함되지 않는다</strong>는 것입니다. 한국 투자자가 보는 원/달러 환율과
+            DXY는 서로 다른 지표입니다. DXY가 내려가도 원/달러가 오르는 경우가 흔히 있습니다.
+          </p>
+
+          <h2 id="why">2. 왜 역상관이 나타나는가</h2>
+          <p>
+            세 가지 경로가 있습니다.
+          </p>
+          <ul>
+            <li><strong>유동성 경로</strong> — 달러가 강해지는 국면은 대개 글로벌 유동성이 줄어드는 국면입니다. 위험자산에 쓰이던 자금이 달러로 돌아옵니다.</li>
+            <li><strong>할인율 경로</strong> — 달러 강세는 미국 금리 상승과 함께 오는 경우가 많습니다. 금리가 오르면 미래 현금흐름의 현재 가치가 낮아지고, 현금흐름이 없는 자산인 비트코인에 불리합니다.</li>
+            <li><strong>위험선호 경로</strong> — 시장이 불안할 때 투자자는 달러와 단기 국채로 이동합니다. 이때 비트코인은 주식과 함께 팔립니다.</li>
+          </ul>
+          <p>
+            이 세 경로가 동시에 작동하는 국면, 예컨대 2022년 상반기에는 관계가 매우 뚜렷했습니다.
+            2022년 1월부터 9월까지 달러 인덱스는 17% 올랐고 비트코인은 53% 하락했습니다.
+          </p>
+
+          <h2 id="data">3. 실제 상관계수는 얼마인가</h2>
+          <p>
+            주간 수익률 기준 상관계수를 연도별로 계산하면 아래와 같습니다. -1에 가까울수록 반대로 움직였다는 뜻이고,
+            0은 관계가 없다는 뜻입니다.
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="visually-hidden">비트코인과 달러 인덱스의 연도별 주간 수익률 상관계수</caption>
+              <thead>
+                <tr><th scope="col">연도</th><th scope="col">상관계수</th><th scope="col">달러 방향</th><th scope="col">비트코인</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2018</td><td>-0.23</td><td>강세</td><td>하락</td></tr>
+                <tr><td>2019</td><td>-0.23</td><td>약보합</td><td>상승</td></tr>
+                <tr><td>2020</td><td>-0.27</td><td>약세</td><td>급등</td></tr>
+                <tr><td>2021</td><td>-0.07</td><td>강세</td><td>상승</td></tr>
+                <tr><td>2022</td><td>-0.15</td><td>강세</td><td>급락</td></tr>
+                <tr><td>2023</td><td>-0.20</td><td>약세</td><td>상승</td></tr>
+                <tr><td>2024</td><td>0.00</td><td>강세</td><td>상승</td></tr>
+                <tr><td>2025</td><td>-0.26</td><td>약세</td><td>하락</td></tr>
+                <tr><td>2026 (10월까지)</td><td>-0.22</td><td>강세</td><td>하락</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">주간 종가 기준 수익률의 상관계수. 계산 기간과 데이터 제공처에 따라 소수점 둘째 자리가 달라집니다.</div>
+          </div>
+          <p>
+            부호는 9개 연도 중 8개에서 음수였습니다. 방향만 보면 규칙처럼 보입니다. 그러나 <strong>크기</strong>를 보면
+            이야기가 달라집니다. -0.2 전후의 상관계수는 두 변수가 함께 움직이는 경향이 약하다는 뜻이고,
+            전체 기간 기준으로는 -0.14 수준까지 낮아집니다. 상관계수의 제곱이 설명력이므로,
+            달러는 비트코인 주간 변동의 2% 안팎을 설명하는 데 그칩니다.
+          </p>
+
+          <h2 id="exceptions">4. 역상관이 깨진 해들</h2>
+          <div class="callout callout-accent">
+            <h3>같은 방향으로 간 두 번의 해</h3>
+            <p>
+              <strong>2024년</strong>은 상관계수가 0.00이었습니다. 달러가 5% 넘게 올랐는데 비트코인도 100% 넘게 올랐습니다.
+              현물 ETF로 들어온 자금과 미국 대선 이후의 위험선호가 달러 강세를 압도한 해였습니다.<br>
+              <strong>2025년</strong>은 반대였습니다. 달러 인덱스가 10% 떨어져 데이터상 가장 약한 해였는데,
+              비트코인도 하락했습니다. 달러 약세가 곧 비트코인 강세라는 공식이 성립하지 않은 것입니다.
+            </p>
+          </div>
+          <p>
+            이 두 해가 보여 주는 것은 명확합니다. 역상관은 <strong>거시 충격이 시장을 지배하는 국면의 현상</strong>이지,
+            항상 작동하는 법칙이 아닙니다. ETF 자금처럼 비트코인 고유의 수급이 커진 국면에서는 달러의 힘이 상대적으로 약해집니다.
+          </p>
+
+          <h2 id="size">5. 큰 움직임에서만 정보가 있다</h2>
+          <p>
+            흥미로운 것은 평범한 주에는 달러가 거의 아무 정보도 주지 않지만, 큰 움직임이 나온 주에는
+            관계가 뚜렷해진다는 점입니다. 달러 인덱스가 한 주에 1% 넘게 오른 주들을 모아 보면
+            비트코인이 하락한 경우가 60%를 넘었고, 반대로 1% 넘게 떨어진 주에는 상승한 경우가 절반을 조금 넘었습니다.
+            확률은 크지 않지만, 방향과 중앙값은 의미가 있습니다.
+          </p>
+          <p>
+            실전에서는 이렇게 씁니다.
+          </p>
+          <ul>
+            <li>DXY의 주간 변동이 <strong>1%를 넘을 때만</strong> 참고합니다. 그 아래는 노이즈로 봅니다.</li>
+            <li>달러 강세가 <strong>금리 상승</strong>과 함께 오는지 확인합니다. 달러만 오르고 금리가 안정적이면 영향이 약합니다.</li>
+            <li>비트코인 고유 수급(ETF 흐름, 온체인)이 강하게 반대 방향을 가리키면 달러 신호를 접습니다.</li>
+          </ul>
+
+          <h2 id="krw">6. 원화 투자자가 따로 볼 것</h2>
+          <p>
+            한국에서 비트코인을 원화로 사는 경우, 수익률은 두 개의 환율에 영향을 받습니다.
+            비트코인의 달러 가격과 원/달러 환율입니다. 달러 인덱스가 오르면서 원/달러도 오르면,
+            달러 기준으로는 하락해도 원화 기준 손실이 줄어들 수 있습니다. 반대로 달러 약세와 원화 강세가
+            겹치면 달러 기준 상승이 원화 수익률에서 깎입니다.
+          </p>
+          <p>
+            그러므로 "달러가 강해지면 비트코인을 팔아야 한다"는 규칙은 원화 투자자에게 그대로 적용되지 않습니다.
+            <a href="../index.html#mdd">MDD 계산기</a>의 원화 환산값과 함께 보면 이 차이가 눈에 보입니다.
+          </p>
+
+          <h2 id="limits">7. 한계와 주의사항</h2>
+          <ul>
+            <li><strong>상관은 인과가 아닙니다.</strong> 달러와 비트코인이 함께 움직이는 것은 같은 원인(금리, 유동성)에 반응하기 때문인 경우가 많습니다.</li>
+            <li><strong>상관은 국면에 따라 바뀝니다.</strong> 2024년 0.00, 2025년 -0.26처럼 해마다 흔들립니다. 과거 계수로 미래를 정할 수 없습니다.</li>
+            <li><strong>DXY는 유로 비중이 57.6%입니다.</strong> 유로 지역 사정만으로도 크게 움직이며, 세계 달러 유동성 전체를 대표하지 않습니다.</li>
+            <li><strong>원화 환율은 별개입니다.</strong> 원/달러는 DXY에 없는 통화쌍이고, 국내 요인에 더 크게 반응합니다.</li>
+            <li><strong>설명력이 작습니다.</strong> 상관계수만 보고 매매 규칙을 만들면 대부분의 변동을 놓칩니다.</li>
+          </ul>
+
+          <h2 id="checklist">8. 지금 확인할 것</h2>
+          <p>
+            이번 하락장에서 달러는 강세였고 비트코인은 고점 대비 60% 넘게 하락했습니다. 방향은 전형적인 역상관 국면입니다.
+            지금 확인할 것은 ① DXY가 주간 기준으로 방향을 바꾸는지, ② 그 변화가 금리 인하 기대와 함께 오는지,
+            ③ ETF 자금 흐름이 유출에서 멈추는지(<a href="spot-etf-flows.html">ETF 흐름 읽는 법</a>)입니다.
+            세 가지가 함께 돌아설 때 거시 환경이 우호적으로 바뀌었다고 볼 수 있습니다.
+          </p>
+
+          <div class="disclaimer-box">
+            <strong>투자 유의</strong> — 이 글은 정보 제공 목적의 분석이며 특정 자산의 매수·매도 권유가 아닙니다.
+            상관계수는 과거 데이터로 계산한 값이며 미래의 관계를 보장하지 않습니다. 본문의 수치는 공개 자료를 정리한 참고값입니다.
+            가상자산 투자는 원금 전액 손실이 가능하며, 모든 판단과 책임은 투자자 본인에게 있습니다.
+          </div>
+        </div>
+
+        <div class="related">
+          <h2>함께 읽으면 좋은 글</h2>
+          <div class="related-list">
+            <a class="related-item" href="fomc-cpi-bitcoin.html"><span>GUIDE 11</span><strong>FOMC·CPI 발표가 코인 시장에 주는 충격</strong></a>
+            <a class="related-item" href="spot-etf-flows.html"><span>GUIDE 09</span><strong>비트코인 현물 ETF 자금 유출입 읽는 법</strong></a>
+            <a class="related-item" href="btc-dominance.html"><span>GUIDE 12</span><strong>비트코인 도미넌스로 자금 순환 읽기</strong></a>
+          </div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="목차">
+          <h4>목차</h4>
+          <ul>
+            <li><a href="#what">1. DXY는 무엇을 재나</a></li>
+            <li><a href="#why">2. 역상관이 생기는 이유</a></li>
+            <li><a href="#data">3. 연도별 상관계수</a></li>
+            <li><a href="#exceptions">4. 깨진 해들</a></li>
+            <li><a href="#size">5. 큰 움직임에서만</a></li>
+            <li><a href="#krw">6. 원화 투자자</a></li>
+            <li><a href="#limits">7. 한계</a></li>
+            <li><a href="#checklist">8. 지금 확인할 것</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>원화로 보기</strong>
+          <p class="small muted mt-1 mb-0">달러 기준 낙폭과 원화 기준 낙폭은 다를 수 있습니다. 계산기에서 함께 확인하세요.</p>
+          <p class="mt-1 mb-0"><a href="../index.html#mdd">MDD 계산기 →</a></p>
+        </div>
+        <div class="ad-slot" aria-hidden="true">
+          <span class="ad-label">ADVERTISEMENT</span>
+          광고 영역
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 비트사이클 · 정보 제공 목적, 투자 권유 아님</span>
+      <span><a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../contact.html">문의</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/common.js" defer></script>
+</body>
+</html>

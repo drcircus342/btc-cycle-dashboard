@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MVRV Z-Score로 과열과 저점 읽는 법 | 비트사이클</title>
+<meta name="description" content="시가총액과 실현시가총액의 차이를 표준편차로 나눈 MVRV Z-Score의 계산 원리, 역대 사이클에서 0과 7이 의미한 것, 이번 사이클에 상단 신호가 약해진 이유와 한계를 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://bitcyclelab.com/guides/mvrv-z-score.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비트사이클">
+<meta property="og:title" content="MVRV Z-Score로 과열과 저점 읽는 법">
+<meta property="og:description" content="실현시가총액의 개념부터 0과 7의 의미, 사이클마다 낮아진 고점, 산출 방식에 따른 차이까지.">
+<meta property="og:url" content="https://bitcyclelab.com/guides/mvrv-z-score.html">
+<meta property="og:image" content="https://bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "MVRV Z-Score로 과열과 저점 읽는 법",
+  "description": "MVRV Z-Score의 계산 원리와 역대 사이클의 값, 상단 신호가 약해진 이유, 실전 활용법과 한계",
+  "inLanguage": "ko-KR",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "author": { "@type": "Organization", "name": "비트사이클 편집팀" },
+  "publisher": { "@type": "Organization", "name": "비트사이클" },
+  "mainEntityOfPage": "https://bitcyclelab.com/guides/mvrv-z-score.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">₿</span>비트사이클 <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../index.html">대시보드</a>
+      <a href="index.html">가이드</a>
+      <a href="../about.html">소개</a>
+      <a href="../contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">온체인 지표</span>
+          <h1>MVRV Z-Score로 과열과 저점 읽는 법</h1>
+          <div class="article-meta">
+            <span>비트사이클 편집팀</span><span>·</span>
+            <time datetime="2026-12-08">2026년 12월 8일</time><span>·</span>
+            <span>읽는 시간 약 9분</span>
+          </div>
+        </header>
+
+        <div class="article-body">
+          <p>
+            MVRV Z-Score는 비트코인 온체인 지표 가운데 계산식이 가장 단순한 축에 드는 지표입니다.
+            그런데 단순한 만큼 해석에서 실수가 잦습니다. 가장 흔한 실수는 "0 아래로 내려가면 바닥"이라는
+            규칙을 현재 사이클에 그대로 적용하는 것입니다. 이 글에서는 지표가 무엇을 재는지부터 시작해,
+            역대 사이클에서 확인된 값, 상단 신호가 약해진 이유, 그리고 지금 이 지표로 할 수 있는 판단과
+            할 수 없는 판단을 구분해 정리합니다.
+          </p>
+
+          <h2 id="what">1. 지표가 재는 것: 두 개의 가격</h2>
+          <p>
+            모든 비트코인은 마지막으로 온체인에서 이동한 날이 있습니다. 그날의 가격을 코인마다 적용해
+            전부 더한 값을 <strong>실현시가총액(Realized Cap)</strong>이라고 부릅니다. 평소 뉴스에 나오는
+            <strong>시가총액(Market Cap)</strong>은 모든 코인에 오늘 가격을 적용한 값입니다. 두 값의 차이는
+            시장 참여자가 지금 평균적으로 얼마의 평가이익 또는 평가손실을 안고 있는지를 뜻합니다.
+          </p>
+          <p>
+            시가총액이 실현시가총액보다 크면 평균 보유자는 이익 구간에 있고, 작으면 손실 구간에 있습니다.
+            이 차이를 실현시가총액으로 나눈 것이 MVRV 비율이고, 그 차이를 시가총액의 표준편차로 나눈 것이
+            MVRV Z-Score입니다. 표준편차로 나누는 이유는 시장 규모가 커져도 값을 비교할 수 있게 만들기 위해서입니다.
+            2013년의 5억 달러 차이와 2026년의 5억 달러 차이는 전혀 다른 사건이지만, 표준편차로 나누면
+            같은 잣대 위에 놓입니다.
+          </p>
+
+          <h2 id="formula">2. 계산식과 숫자의 의미</h2>
+          <blockquote>
+            <p>MVRV Z-Score = (시가총액 − 실현시가총액) ÷ 시가총액의 표준편차</p>
+          </blockquote>
+          <p>
+            값이 크다는 것은 시장 전체가 누리는 평가이익이 평소 변동 폭에 비해 이례적으로 크다는 뜻입니다.
+            반대로 값이 작다는 것은 평가손실이 이례적인 수준이라는 뜻입니다. 실무에서는 두 개의 경계선이
+            오래 쓰였습니다.
+          </p>
+          <div class="callout callout-accent">
+            <h3>전통적으로 쓰인 두 경계</h3>
+            <p>
+              <strong>7 이상</strong> — 과열 구간. 2013년과 2017년 고점에서 이 구간에 들어섰습니다.<br>
+              <strong>0 이하</strong> — 시가총액이 실현시가총액보다 낮아진 상태. 평균 보유자가 손실인 구간으로,
+              2015년·2018년·2020년 3월·2022년 저점에서 관측됐습니다.
+            </p>
+          </div>
+          <p>
+            여기서 중요한 것은 7과 0이 시장이 정한 공식이 아니라 <em>과거 관측의 요약</em>이라는 점입니다.
+            데이터 제공처마다 실현시가총액을 계산하는 방식이 조금씩 다르고, 표준편차를 어느 기간으로 잡는지도
+            달라서 같은 날 값이 다르게 표시됩니다. 그래서 이 사이트에서도 특정 값을 정답처럼 제시하지 않고,
+            대시보드의 다른 지표와 함께 방향을 확인하는 용도로 안내합니다.
+          </p>
+
+          <h2 id="history">3. 역대 사이클에서 나온 값</h2>
+          <p>
+            공개된 온체인 데이터를 정리하면 아래와 같은 흐름이 보입니다. 수치는 산출 방식에 따라 달라지므로
+            대표값과 범위로 적었습니다.
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="visually-hidden">역대 비트코인 사이클의 MVRV Z-Score 고점과 저점</caption>
+              <thead>
+                <tr><th scope="col">사이클</th><th scope="col">상승장 최고값</th><th scope="col">약세장 최저값</th><th scope="col">특징</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2011~2012</td><td>7~8</td><td>-0.6 안팎</td><td>거래소가 적어 데이터가 거칠다</td></tr>
+                <tr><td>2012~2016</td><td>10 안팎 (2013)</td><td>-0.6</td><td>"7 이상 = 고점"이 자리 잡은 시기</td></tr>
+                <tr><td>2016~2020</td><td>10 안팎 (2017)</td><td>-0.5</td><td>고점과 값의 정점이 거의 일치</td></tr>
+                <tr><td>2020~2024</td><td>7 안팎 (2021년 2월)</td><td>-0.35</td><td>값의 정점이 가격 고점보다 9개월 빨랐다</td></tr>
+                <tr><td>2024~현재</td><td>3.4 안팎 (2024년 12월)</td><td>0 아래로 내려가지 않음</td><td>가격 고점 당시 값은 2~3 수준</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">데이터 제공처와 표준편차 산정 기간에 따라 값이 달라집니다. 한 자리 소수점 차이는 정상 범위입니다.</div>
+          </div>
+          <p>이 표에서 읽어야 할 것은 두 가지입니다.</p>
+          <ul>
+            <li><strong>저점 신호는 반복해서 작동했습니다.</strong> 2015년부터 2022년까지 네 번의 큰 저점 모두에서 값이 0 아래로 내려갔고, 시점도 가격 저점과 며칠 차이 안쪽이었습니다.</li>
+            <li><strong>고점 신호는 매번 약해졌습니다.</strong> 10.7(2013) → 10.1(2017) → 7.2(2021년 2월) → 3.4(2024년 12월) 순으로 낮아졌습니다.</li>
+          </ul>
+
+          <h2 id="this-cycle">4. 이번 사이클에 달라진 것</h2>
+          <p>
+            2021년 사이클은 이미 경고를 준 사례입니다. 값의 정점은 2021년 2월에 나왔는데 가격 고점은 그해 11월이었습니다.
+            "7을 넘으면 팔라"는 규칙을 따랐다면 2월에 팔았을 것이고, 그 뒤 9개월의 상승을 놓쳤을 것입니다.
+            2024~2026년 사이클에서는 이 경향이 더 뚜렷해졌습니다. 2024년 12월의 3.4가 이번 사이클 최고값이었고,
+            2025년 10월 가격 고점 당시의 값은 그보다 낮았습니다.
+          </p>
+          <p>
+            이유는 실현시가총액의 성격이 바뀌었기 때문입니다. 현물 ETF와 기관 커스터디로 들어온 물량은
+            오래 움직이지 않습니다. 실현시가총액은 그 물량을 <em>들어온 가격</em>에 고정해 두는데, 가격이 오르면
+            시가총액만 커지고 실현시가총액은 천천히 따라옵니다. 그런데 이번 사이클은 그 천천히 따라오는 값 자체가
+            이미 매우 큰 규모였습니다. 결과적으로 같은 가격 상승에도 두 값의 차이는 표준편차 대비 작아졌습니다.
+            <strong>지표가 이상해진 것이 아니라, 지표가 재는 대상의 구조가 달라진 것</strong>입니다.
+          </p>
+          <div class="callout">
+            <h3>이번 하락의 특이점</h3>
+            <p>
+              2025년 10월 고점 이후의 하락에서 Z-Score는 0 아래로 내려가지 않았습니다. 2026년 중반 저점 부근에서도
+              0에 가까운 양수에 머물렀다는 분석이 다수입니다. 과거 네 번의 저점에서는 모두 0을 밑돌았다는 점을
+              생각하면, <strong>"0 이하를 기다리는 전략"은 이번 사이클에서 매수 시점을 끝내 잡지 못할 수 있습니다.</strong>
+              이 사실 하나가 지표를 절대 기준이 아니라 상대 기준으로 읽어야 하는 이유입니다.
+            </p>
+          </div>
+
+          <h2 id="how-to-use">5. 실전에서 쓰는 네 가지 방법</h2>
+          <h3>① 구간이 아니라 방향을 본다</h3>
+          <p>
+            값이 0에 가까운지, 3인지, 5인지보다 지난 몇 달 동안 올라오고 있는지 내려가고 있는지가 더 유용합니다.
+            고점권에서 값이 낮아지는데 가격은 오르는 조합은 과거에 여러 번 나왔고, 이는 상승 여력이 줄고 있다는 신호로 읽힙니다.
+          </p>
+          <h3>② 실현가격선과 함께 본다</h3>
+          <p>
+            실현시가총액을 유통량으로 나눈 값이 <strong>실현가격</strong>입니다. 시장 전체의 평균 취득 단가에 해당하며,
+            가격이 이 선 아래로 내려가는지가 Z-Score보다 직관적인 경우가 많습니다. 평균 보유자가 손실로 돌아서는
+            지점이기 때문입니다.
+          </p>
+          <h3>③ 시간 축을 붙인다</h3>
+          <p>
+            0 아래에 머문 기간은 짧게는 일주일, 길게는 몇 달이었습니다. 하루 이틀 값으로 결론을 내지 말고
+            연속 며칠, 몇 주 유지되는지를 함께 봐야 합니다.
+          </p>
+          <h3>④ 다른 지표와 교차 확인한다</h3>
+          <p>
+            <a href="puell-multiple.html">퓨엘 멀티플</a>, <a href="pi-cycle-bottom.html">파이 사이클 바텀</a>,
+            <a href="200-week-moving-average.html">200주 이동평균선</a>처럼 계산 원리가 전혀 다른 지표가 같은 방향을
+            가리키는지 확인합니다. 원리가 다른 지표가 동시에 켜질 때만 확률이 올라갑니다.
+          </p>
+
+          <h2 id="limits">6. 반드시 알아야 할 한계</h2>
+          <ul>
+            <li><strong>제공처마다 값이 다릅니다.</strong> 실현시가총액은 UTXO 기준으로 계산되며, 잃어버린 코인이나 오래된 코인의 처리 방식에 따라 결과가 달라집니다.</li>
+            <li><strong>표본이 적습니다.</strong> "0 이하에서 바닥"은 서로 독립된 사건 네다섯 번의 관측입니다. 확률이 아니라 경향입니다.</li>
+            <li><strong>거래소 내부 이동은 반영되지 않습니다.</strong> 온체인 이동이 없는 거래는 실현가격을 바꾸지 않습니다. 파생상품 포지션도 지표 밖에 있습니다.</li>
+            <li><strong>미래를 담지 않습니다.</strong> 값이 낮다는 이유로 더 낮아지지 않는다는 보장은 어디에도 없습니다.</li>
+            <li><strong>후행성</strong>이 있습니다. 저점 신호는 대체로 저점과 거의 동시에 나오지만, 확인되는 시점은 이미 반등이 시작된 뒤인 경우가 많습니다.</li>
+          </ul>
+
+          <h2 id="checklist">7. 지금 확인할 순서</h2>
+          <p>
+            값 하나를 보고 결론을 내리지 않습니다. ① 현재 Z-Score가 어느 구간에 있는지, ② 지난 3개월간 방향이 어느 쪽인지,
+            ③ 가격이 실현가격선 위인지 아래인지, ④ 퓨엘·200주선·MDD가 같은 이야기를 하는지를 순서대로 확인하고,
+            마지막에 <a href="../index.html#checklist-section">저점 체크리스트</a>로 정리하는 방식이 실수를 줄입니다.
+          </p>
+          <p>
+            이 지표의 진짜 쓸모는 바닥을 맞히는 것이 아니라, <strong>지금 시장이 어떤 상태인지 과장 없이 서술하는 것</strong>입니다.
+            그 서술을 근거로 내가 감당할 수 있는 금액과 비중을 먼저 정하는 것이 순서입니다.
+          </p>
+
+          <div class="disclaimer-box">
+            <strong>투자 유의</strong> — 이 글은 정보 제공 목적의 분석이며 특정 자산의 매수·매도 권유가 아닙니다.
+            MVRV Z-Score는 데이터 제공처와 산정 방식에 따라 값이 달라지며, 본문의 수치는 공개 자료를 정리한 참고값입니다.
+            가상자산 투자는 원금 전액 손실이 가능하며, 모든 판단과 책임은 투자자 본인에게 있습니다.
+          </div>
+        </div>
+
+        <div class="related">
+          <h2>함께 읽으면 좋은 글</h2>
+          <div class="related-list">
+            <a class="related-item" href="puell-multiple.html"><span>GUIDE 03</span><strong>퓨엘 멀티플과 채굴자 항복 구간 이해하기</strong></a>
+            <a class="related-item" href="200-week-moving-average.html"><span>GUIDE 07</span><strong>200주 이동평균선은 정말 바닥의 기준선일까</strong></a>
+            <a class="related-item" href="exchange-reserve-lth.html"><span>GUIDE 13</span><strong>거래소 보유량과 장기 보유자 공급량 읽는 법</strong></a>
+          </div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="목차">
+          <h4>목차</h4>
+          <ul>
+            <li><a href="#what">1. 지표가 재는 것</a></li>
+            <li><a href="#formula">2. 계산식과 0·7의 의미</a></li>
+            <li><a href="#history">3. 역대 사이클의 값</a></li>
+            <li><a href="#this-cycle">4. 이번 사이클에 달라진 것</a></li>
+            <li><a href="#how-to-use">5. 실전 활용 네 가지</a></li>
+            <li><a href="#limits">6. 한계</a></li>
+            <li><a href="#checklist">7. 확인 순서</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>낙폭과 함께 보기</strong>
+          <p class="small muted mt-1 mb-0">온체인 지표는 가격 낙폭과 함께 볼 때 의미가 분명해집니다.</p>
+          <p class="mt-1 mb-0"><a href="../index.html#mdd">MDD 계산기 열기 →</a></p>
+        </div>
+        <div class="ad-slot" aria-hidden="true">
+          <span class="ad-label">ADVERTISEMENT</span>
+          광고 영역
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 비트사이클 · 정보 제공 목적, 투자 권유 아님</span>
+      <span><a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../contact.html">문의</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/common.js" defer></script>
+</body>
+</html>

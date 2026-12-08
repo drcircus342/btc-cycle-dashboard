@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>200주 이동평균선은 정말 바닥의 기준선일까 | 비트사이클</title>
+<meta name="description" content="비트코인 200주 이동평균선의 계산 원리와 역대 이탈 사례를 정리했습니다. 2015년·2020년·2022년에 선이 어떻게 작동했고, 왜 '바닥 보장'이 아닌지 숫자로 설명합니다.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://bitcyclelab.com/guides/200-week-moving-average.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비트사이클">
+<meta property="og:title" content="200주 이동평균선은 정말 바닥의 기준선일까">
+<meta property="og:description" content="역대 이탈 사례와 이탈 폭, 그리고 선이 계속 올라가는 구조가 만드는 함정까지.">
+<meta property="og:url" content="https://bitcyclelab.com/guides/200-week-moving-average.html">
+<meta property="og:image" content="https://bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "200주 이동평균선은 정말 바닥의 기준선일까",
+  "description": "비트코인 200주 이동평균선의 계산 원리, 역대 이탈 사례와 이탈 폭, 실전 사용법과 한계",
+  "inLanguage": "ko-KR",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "author": { "@type": "Organization", "name": "비트사이클 편집팀" },
+  "publisher": { "@type": "Organization", "name": "비트사이클" },
+  "mainEntityOfPage": "https://bitcyclelab.com/guides/200-week-moving-average.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">₿</span>비트사이클 <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../index.html">대시보드</a>
+      <a href="index.html">가이드</a>
+      <a href="../about.html">소개</a>
+      <a href="../contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">기술적 분석</span>
+          <h1>200주 이동평균선은 정말 바닥의 기준선일까</h1>
+          <div class="article-meta">
+            <span>비트사이클 편집팀</span><span>·</span>
+            <time datetime="2026-12-08">2026년 12월 8일</time><span>·</span>
+            <span>읽는 시간 약 8분</span>
+          </div>
+        </header>
+
+        <div class="article-body">
+          <p>
+            비트코인 커뮤니티에서 "200주선"은 거의 관용구처럼 쓰입니다. 가격이 200주 이동평균선에 닿으면
+            "역대급 매수 구간"이라는 말이 따라붙고, 반대로 선을 깨면 "역사가 깨졌다"는 말이 나옵니다.
+            하지만 실제 데이터를 놓고 보면 이 선은 지지선이라기보다 <strong>아주 느린 평균값</strong>이고,
+            가격은 그 평균을 여러 번, 때로는 오래, 때로는 깊게 밑돌았습니다. 이 글에서는 계산 방식과
+            실제 이탈 사례를 통해 이 선으로 할 수 있는 판단과 할 수 없는 판단을 구분합니다.
+          </p>
+
+          <h2 id="what">1. 200주선은 무엇을 평균하는가</h2>
+          <p>
+            200주 이동평균은 최근 200개의 주간 종가를 단순 평균한 값입니다. 200주는 1,400일, 약 3년 10개월입니다.
+            거의 반감기 한 주기와 비슷한 길이여서, 단기 변동을 지우고 사이클 전체의 중심 가격을 보여 주는 역할을 합니다.
+            2026년 12월 현재 이 선은 7만 달러에 못 미치는 수준에서 완만하게 올라오고 있습니다.
+          </p>
+          <p>
+            계산식은 단순합니다.
+          </p>
+          <blockquote>
+            <p>200주선 = 최근 200개 주간 종가의 합 ÷ 200</p>
+          </blockquote>
+          <p>
+            중요한 성질이 하나 있습니다. 이 평균에는 <strong>200주 전의 종가가 매주 빠지고 이번 주 종가가 들어옵니다.</strong>
+            지금 빠져나가는 값은 2023년 초의 2만 달러대 초중반 가격입니다. 이번 주 종가가 그보다 높으면
+            평균은 자동으로 올라갑니다. 비트코인의 최근 몇 년 가격이 그보다 훨씬 높았기 때문에, 이 선은
+            2020년 이후 사실상 한 주도 내려가지 않고 상승해 왔습니다.
+          </p>
+          <div class="callout">
+            <h3>그래서 생기는 함정</h3>
+            <p>
+              선이 계속 올라가므로 <strong>가격이 횡보해도 선 아래로 내려갈 수 있습니다.</strong>
+              "가격이 선에 닿으면 산다"는 규칙은 가격이 멈춰 있는 동안에도 조건이 성립합니다.
+              선이 지지선처럼 보이는 이유의 절반은 이 기계적인 상승 때문입니다.
+            </p>
+          </div>
+
+          <h2 id="history">2. 역대 이탈 사례</h2>
+          <p>
+            주간 종가 기준으로 200주선을 밑돈 주는 전체의 9% 안팎이었고, 그 주들은 몇 개의 짧은 구간으로 묶입니다.
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="visually-hidden">비트코인이 200주 이동평균선을 밑돈 역대 구간</caption>
+              <thead>
+                <tr><th scope="col">시기</th><th scope="col">기간</th><th scope="col">가장 깊은 이탈</th><th scope="col">결과</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2015년</td><td>2~3주씩 두 차례</td><td>-2% 이내</td><td>약세장 마지막 구간, 이후 상승</td></tr>
+                <tr><td>2018년 12월</td><td>사실상 터치</td><td>선과 거의 같음</td><td>저점 통과, 이탈 없이 반등</td></tr>
+                <tr><td>2020년 3월</td><td>1주</td><td>-3% 안팎</td><td>코로나 급락, 몇 주 만에 회복</td></tr>
+                <tr><td>2022년 6~7월</td><td>약 6주</td><td>-20%대</td><td>추가 하락의 전초</td></tr>
+                <tr><td>2022년 8월~2023년 3월</td><td>약 30주</td><td>-30%를 넘음</td><td>역대 최장·최심 이탈</td></tr>
+                <tr><td>2023년 하반기</td><td>2~6주씩 세 차례</td><td>-7% 이내</td><td>짧은 이탈 반복</td></tr>
+                <tr><td>2026년</td><td>여러 차례</td><td>11월 저점에서 두 자릿수 %</td><td>진행 중</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">주간 종가 기준, 거래소별 데이터에 따라 선의 위치와 이탈 폭이 조금씩 다릅니다.</div>
+          </div>
+          <p>이 표가 말해 주는 것은 세 가지입니다.</p>
+          <ul>
+            <li><strong>선은 바닥을 보장하지 않습니다.</strong> 2022년 8월부터 2023년 3월까지 30주 동안 선 아래에 있었고, 최대 이탈 폭은 30%를 넘었습니다. 그 구간에 "선이니까" 매수한 사람은 이후 몇 달을 더 버텨야 했습니다.</li>
+            <li><strong>짧은 이탈은 흔합니다.</strong> 2015년, 2020년, 2023년의 이탈은 대부분 몇 주 안에 끝났습니다. 문제는 이 둘을 미리 구별할 방법이 없다는 점입니다.</li>
+            <li><strong>2018년 저점은 '지지'의 대표 사례로 인용되지만, 실제로는 선에 닿은 뒤 반등한 근소한 사례</strong>입니다. 이런 한 번의 사례가 규칙처럼 퍼지면서 "200주선은 절대 깨지지 않는다"는 인식이 만들어졌습니다.</li>
+          </ul>
+
+          <h2 id="why">3. 왜 이 선이 유명해졌나</h2>
+          <p>
+            이유는 단순합니다. <strong>사후적으로 잘 맞았기 때문</strong>입니다. 선 아래에서 매수한 뒤 1년을 기다렸을 때
+            가격이 더 높았던 경우가 대부분이었고, 중앙값 기준으로 두 배 가까운 상승이 뒤따랐다는 분석도 있습니다.
+            다만 이 통계는 서로 독립된 사건이 아니라 며칠씩 겹치는 주간 종가를 세어 만든 값입니다.
+            실제로 검증된 것은 서로 다른 세 시기의 이탈 구간 몇 개뿐입니다.
+          </p>
+          <p>
+            또 하나, 이 선은 <em>로그 스케일</em>에서 봐야 의미가 있습니다. 비트코인 가격은 15년 동안 백 배 넘게
+            올랐기 때문에 선형 차트에서는 최근 구간이 납작하게 눌려 선과 가격의 거리가 왜곡됩니다.
+            로그 차트에서 보면 선과 가격의 간격이 사이클마다 비슷한 비율로 유지되는 모습이 보입니다.
+            이 비율을 <strong>200주선 배수</strong>라고 부르며, 사이클 고점에서 이 배수가 몇 배까지 올라갔는지를 비교하기도 합니다.
+          </p>
+
+          <h2 id="how-to-use">4. 실전에서 쓰는 방법</h2>
+          <h3>① 매수 신호가 아니라 '구간 표시'로 쓴다</h3>
+          <p>
+            선 아래에 있다는 사실은 "싸다"는 뜻이 아니라 "역사적으로 드문 구간에 있다"는 뜻입니다.
+            그 구간이 30주 이어질 수도 있다는 것을 전제로 분할 계획을 세워야 합니다.
+          </p>
+          <h3>② 이탈 폭과 기간을 함께 기록한다</h3>
+          <p>
+            선 대비 -5%인지 -30%인지, 2주째인지 30주째인지는 완전히 다른 상황입니다.
+            <a href="bitcoin-mdd-bear-market.html">MDD</a>가 하락의 깊이를 재는 자라면, 200주선 이탈 폭은 그 하락이
+            평균 대비 얼마나 이례적인지를 알려 줍니다.
+          </p>
+          <h3>③ 현물과 레버리지를 구분한다</h3>
+          <p>
+            이 선을 근거로 레버리지를 쓰는 것은 위험합니다. 2022년처럼 선 아래에서 30% 더 밀리는 구간에서는
+            청산이 먼저 오고, 회복은 그 뒤에 옵니다. 현물 분할 매수와 레버리지 진입은 같은 신호를 써도 결과가 정반대일 수 있습니다.
+          </p>
+
+          <h2 id="limits">5. 한계와 주의사항</h2>
+          <ul>
+            <li><strong>표본이 다섯 번 안팎입니다.</strong> 비트코인이 15년밖에 되지 않아, 이 선이 검증된 약세장은 세 번 남짓입니다.</li>
+            <li><strong>계산 기준이 조금씩 다릅니다.</strong> 어느 거래소의 종가를 쓰는지, 주간 마감을 언제로 잡는지에 따라 선의 위치가 몇 % 차이 납니다.</li>
+            <li><strong>선은 후행 지표입니다.</strong> 약 4년의 평균이므로 방향 전환을 알려 주지 않고, 이미 일어난 일을 반영합니다.</li>
+            <li><strong>선이 오르는 것 자체가 조건을 만듭니다.</strong> 횡보만으로도 이탈이 발생할 수 있어, "가격이 빠져서 이탈했다"는 해석이 틀릴 수 있습니다.</li>
+            <li><strong>다른 자산에 그대로 옮길 수 없습니다.</strong> 성장 자산의 초기 가격 구조에서 나온 통계입니다.</li>
+          </ul>
+
+          <h2 id="checklist">6. 이번 사이클에서 확인할 것</h2>
+          <p>
+            2025년 10월 고점($126,080) 이후 하락에서 가격은 200주선을 여러 차례 밑돌았고,
+            2026년 11월 저점($55,149)은 선을 두 자릿수 %로 밑도는 수준이었습니다. 즉 이번에도 선은 지지선으로
+            작동하지 않았습니다. 지금 확인할 것은 네 가지입니다. ① 현재 가격과 선의 간격(%), ② 선 아래에 머문 주 수,
+            ③ 선 자체가 계속 오르고 있는지, ④ <a href="mvrv-z-score.html">MVRV Z-Score</a>나
+            <a href="puell-multiple.html">퓨엘 멀티플</a>이 같은 방향을 가리키는지입니다.
+          </p>
+          <p>
+            결론은 단순합니다. 200주선은 <strong>시장이 평균에서 얼마나 멀어졌는지 알려 주는 자</strong>이고,
+            바닥을 알려 주는 자가 아닙니다. 이 구분을 유지하는 것만으로도 이 지표를 훨씬 안전하게 쓸 수 있습니다.
+          </p>
+
+          <div class="disclaimer-box">
+            <strong>투자 유의</strong> — 이 글은 정보 제공 목적의 분석이며 특정 자산의 매수·매도 권유가 아닙니다.
+            이동평균과 이탈 폭은 거래소·데이터 제공처에 따라 달라질 수 있으며, 본문의 수치는 공개 자료를 정리한 참고값입니다.
+            가상자산 투자는 원금 전액 손실이 가능하며, 모든 판단과 책임은 투자자 본인에게 있습니다.
+          </div>
+        </div>
+
+        <div class="related">
+          <h2>함께 읽으면 좋은 글</h2>
+          <div class="related-list">
+            <a class="related-item" href="bitcoin-mdd-bear-market.html"><span>GUIDE 01</span><strong>비트코인 MDD로 보는 역대 약세장 바닥 패턴</strong></a>
+            <a class="related-item" href="fibonacci-retracement.html"><span>GUIDE 02</span><strong>피보나치 되돌림 0.382·0.618로 반등 목표가 계산하기</strong></a>
+            <a class="related-item" href="../index.html#mdd"><span>TOOL</span><strong>MDD 계산기로 내 시나리오 직접 계산하기</strong></a>
+          </div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="목차">
+          <h4>목차</h4>
+          <ul>
+            <li><a href="#what">1. 무엇을 평균하나</a></li>
+            <li><a href="#history">2. 역대 이탈 사례</a></li>
+            <li><a href="#why">3. 유명해진 이유</a></li>
+            <li><a href="#how-to-use">4. 실전 사용법</a></li>
+            <li><a href="#limits">5. 한계와 주의사항</a></li>
+            <li><a href="#checklist">6. 지금 확인할 것</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>낙폭과 함께 보기</strong>
+          <p class="small muted mt-1 mb-0">고점 대비 낙폭과 이동평균 이탈 폭은 서로 다른 것을 알려 줍니다.</p>
+          <p class="mt-1 mb-0"><a href="../index.html#cycles">역대 약세장 비교표 보기 →</a></p>
+        </div>
+        <div class="ad-slot" aria-hidden="true">
+          <span class="ad-label">ADVERTISEMENT</span>
+          광고 영역
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 비트사이클 · 정보 제공 목적, 투자 권유 아님</span>
+      <span><a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../contact.html">문의</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/common.js" defer></script>
+</body>
+</html>

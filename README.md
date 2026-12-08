@@ -20,12 +20,22 @@ btc-cycle-dashboard/
 ├── contact.html                    문의 안내
 ├── 404.html                        오류 페이지
 ├── guides/
-│   ├── index.html                  가이드 목록
+│   ├── index.html                  가이드 목록 (15편)
 │   ├── bitcoin-mdd-bear-market.html    역대 약세장 MDD 분석
 │   ├── fibonacci-retracement.html      피보나치 되돌림 계산법
 │   ├── puell-multiple.html             퓨엘 멀티플·채굴자 항복
 │   ├── pi-cycle-bottom.html            파이 사이클 바텀 원리와 한계
-│   └── halving-cycle-etf.html          반감기 사이클과 ETF 시대
+│   ├── halving-cycle-etf.html          반감기 사이클과 ETF 시대
+│   ├── mvrv-z-score.html               MVRV Z-Score 읽는 법
+│   ├── 200-week-moving-average.html    200주 이동평균선
+│   ├── fear-greed-index.html           공포·탐욕 지수 활용법
+│   ├── spot-etf-flows.html             현물 ETF 자금 흐름
+│   ├── dxy-bitcoin.html                달러 인덱스와 비트코인
+│   ├── fomc-cpi-bitcoin.html           FOMC·CPI 발표와 시장 반응
+│   ├── btc-dominance.html              비트코인 도미넌스
+│   ├── exchange-reserve-lth.html       거래소 보유량·장기 보유자
+│   ├── dca-vs-lump-sum.html            분할 매수 vs 일시 매수
+│   └── cycle-return-multiple.html      사이클별 상승 배수
 ├── assets/
 │   ├── css/style.css               전체 스타일 (다크 테마, 반응형)
 │   ├── js/btc-data.js              시세 로더 + 포맷터 (fallback/cache 처리)
