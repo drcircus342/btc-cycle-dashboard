@@ -401,6 +401,9 @@ table.data td {
 }
 table.data th:first-child,
 table.data td:first-child { text-align: left; white-space: normal; }
+/* 설명형 표: 글자 열은 왼쪽 정렬, 줄바꿈 허용 */
+table.data.prose th,
+table.data.prose td { text-align: left; white-space: normal; }
 table.data thead th {
   background: #0f1727;
   color: var(--muted);
