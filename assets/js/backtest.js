@@ -907,6 +907,7 @@
 
   /* ---------------------------------------------------------------- 이벤트 */
   function bind() {
+    var moneyTimer = null;
     if (els.preset) {
       els.preset.addEventListener("change", function () {
         state.preset = els.preset.value;
@@ -961,6 +962,8 @@
       input.addEventListener("input", function () {
         var v = parseInt(String(input.value).replace(/[^\d]/g, ""), 10);
         state[key] = isNaN(v) ? 0 : v;
+        clearTimeout(moneyTimer);
+        moneyTimer = setTimeout(function () { if (WEEKS.length) renderAll(); }, 350);
       });
       input.addEventListener("blur", function () {
         input.value = fmtInt(state[key]);
