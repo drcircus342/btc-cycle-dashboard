@@ -665,6 +665,200 @@ def build_bottom():
     write("bottom-score.js", apply(out, BOTTOM, "bottom-score"))
 
 
+# ---------------------------------------------------------------- halving.js
+HALVING = [
+    # header + constants
+    ("halving.js — 반감기 · 4년 사이클 투자 (halving.html)",
+     "halving.js — halving and 4-year cycle (halving.html)"),
+    ("   · 실시간 반감기 카운트다운 (mempool.space 블록 높이)",
+     "   · live halving countdown (mempool.space block height)"),
+    ("   · 4년 사이클 시계 · 역대 반감기 정규화 차트 · 사이클 전략 시뮬레이터",
+     "   · 4-year cycle clock · normalized halving chart · cycle strategy simulator"),
+    ("   · 데이터: assets/data/btc-history.json (Bitstamp BTC/USD 주봉 종가 · ECB USD/KRW)",
+     "   · data: assets/data/btc-history.json (Bitstamp BTC/USD weekly closes · ECB USD/KRW)"),
+    ("   · 모든 계산은 브라우저에서만 수행합니다. 서버로 아무것도 보내지 않습니다.",
+     "   · everything is computed in the browser. Nothing is sent to a server."),
+    ('var DATA_URL = "assets/data/btc-history.json";', 'var DATA_URL = "../assets/data/btc-history.json";'),
+    ('var STORE = "btc.hv.settings.v1";', 'var STORE = "btc.hv.settings.v1.en";'),
+    ("/* ---------------------------------------------------------------- 상수 */",
+     "/* ---------------------------------------------------------------- constants */"),
+    ("/* 4차 반감기 블록 */", "/* 4th halving block */"),
+    ("/* 5차 반감기 블록 */", "/* 5th halving block */"),
+    ("/* 5차 반감기 블록 보상 (BTC) */", "/* 5th halving block reward (BTC) */"),
+    ("/* 10분 */", "/* ten minutes */"),
+    ("""  /* 반감기 이력: 가격은 반감기 직전 주봉 종가(Bitstamp), 1차는 공식 역사 수치.
+     고점·저점·MDD는 index.html·peak.html과 같은 장중 기준 값입니다. */""",
+     """  /* Halving history: price is the weekly close just before the halving (Bitstamp); the first is the official
+     historical figure. Peak, low and MDD use the same intraday values as index.html and peak.html. */"""),
+    ('priceNote: "역사 수치"', 'priceNote: "historical"'),
+    ('priceNote: "2016-07-03 주봉"', 'priceNote: "2016-07-03 weekly"'),
+    ('priceNote: "2020-05-10 주봉"', 'priceNote: "2020-05-10 weekly"'),
+    ('priceNote: "2024-04-14 주봉"', 'priceNote: "2024-04-14 weekly"'),
+    ("/* 4년 사이클 4단계 (개월) */", "/* four phases of the 4-year cycle (months) */"),
+    ('name: "① 축적 · 상승"', 'name: "Accrual & advance"'),
+    ('desc: "반감기 직후. 공급 감소가 가격에 반영되기 시작하고, 신고가를 향해 완만하게 오르는 구간입니다."',
+     'desc: "Right after the halving. The supply cut starts to show up in price and the market climbs slowly toward new highs."'),
+    ('name: "② 고점 과열 · 분할 익절"', 'name: "Overheating · staged selling"'),
+    ('desc: "역대 고점이 나온 구간(12.2~18.0개월). 과열 지표가 켜지고, 분할 매도 계획을 실행하는 시기입니다."',
+     'desc: "Every past peak landed here (12.2–18.0 months). Heat indicators turn on and staged selling plans get executed."'),
+    ('name: "③ 약세장 · 저점 형성"', 'name: "Bear market · bottom forming"'),
+    ('desc: "고점에서 1년 남짓 하락해 저점을 만드는 구간. 역대 저점은 고점 후 363~406일에 나왔습니다."',
+     'desc: "About a year of decline after the peak while the low forms. Past lows came 363–406 days after the high."'),
+    ('name: "④ 회복 · 다음 반감기"', 'name: "Recovery · next halving"'),
+    ('desc: "저점에서 반등해 다음 반감기를 준비하는 구간. 다음 반감기 6개월 전부터 새 사이클이 시작됩니다."',
+     'desc: "Price recovers and the next halving comes into view. The new cycle starts about six months before it."'),
+    ("/* ---------------------------------------------------------------- 상태 */",
+     "/* ---------------------------------------------------------------- state */"),
+    ("""  var opts = {
+    preset: "switch",
+    currency: "krw",
+    initial: 10000000,
+    monthly: 500000,""",
+     """  var opts = {
+    preset: "switch",
+    currency: "usd",
+    initial: 10000,
+    monthly: 500,"""),
+    ("/* ---------------------------------------------------------------- 도우미 */",
+     "/* ---------------------------------------------------------------- helpers */"),
+    # KRW formatting for English readers (compact ₩)
+    ('''  function fmtKrwShort(v) {
+    if (!isNum(v)) return "—";
+    var abs = Math.abs(v);
+    var sign = v < 0 ? "-" : "";
+    if (abs >= 100000000) {
+      var eok = Math.floor(abs / 100000000);
+      var man = Math.round((abs % 100000000) / 10000);
+      return sign + "₩" + eok.toLocaleString("ko-KR") + "억" + (man ? " " + man.toLocaleString("ko-KR") + "만" : "") + "원";
+    }
+    var m = Math.round(abs / 10000);
+    return sign + "₩" + m.toLocaleString("ko-KR") + "만원";
+  }''',
+     '''  function fmtKrwShort(v) {
+    if (!isNum(v)) return "—";
+    var abs = Math.abs(v);
+    var sign = v < 0 ? "-" : "";
+    if (abs >= 1e12) return sign + "₩" + (abs / 1e12).toFixed(1) + "T";
+    if (abs >= 1e9) return sign + "₩" + (abs / 1e9).toFixed(1) + "B";
+    if (abs >= 1e6) return sign + "₩" + (abs / 1e6).toFixed(1) + "M";
+    if (abs >= 1e3) return sign + "₩" + Math.round(abs / 1e3).toLocaleString("en-US") + "K";
+    return sign + "₩" + Math.round(abs).toLocaleString("en-US");
+  }'''),
+    ('return "₩" + Math.round(v).toLocaleString("ko-KR");', 'return "₩" + Math.round(v).toLocaleString("en-US");'),
+    ('n.toLocaleString("ko-KR", { minimumFractionDigits: d, maximumFractionDigits: d })',
+     'n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d })'),
+    ("/* 반감기 날짜 → 대상 날짜의 경과 개월(달력 기준) */",
+     "/* calendar months between the halving date and a target date */"),
+    ("/* ---------------------------------------------------------------- 실시간 카운트다운 */",
+     "/* ---------------------------------------------------------------- live countdown */"),
+    ("/* 날짜는 한국 시간(KST) 기준으로 센다 */", "/* count days in KST */"),
+    ('setText("hvDays", fmtInt(estDays) + "일");', 'setText("hvDays", fmtInt(estDays) + " days");'),
+    ('setText("hvSinceDays", fmtInt(daysSince) + "일");', 'setText("hvSinceDays", fmtInt(daysSince) + " days");'),
+    ('setText("hvSinceMonths", monthsSince.toFixed(1) + "개월차");', 'setText("hvSinceMonths", monthsSince.toFixed(1) + " months");'),
+    ('setText("hvAvgBlock", (live ? avgMin.toFixed(2) : "10.00") + "분");', 'setText("hvAvgBlock", (live ? avgMin.toFixed(2) : "10.00") + " min");'),
+    ('setText("hvNowMonth", monthsSince.toFixed(1) + "개월");', 'setText("hvNowMonth", monthsSince.toFixed(1) + " months");'),
+    ('setText("hvPhaseRange", "+" + ph.from + "~" + ph.to + "개월 구간");', 'setText("hvPhaseRange", "months " + ph.from + "–" + ph.to);'),
+    ("/* 사이클 시계 */", "/* cycle clock */"),
+    ('setText("cycNow", monthsSince.toFixed(1) + "개월차");', 'setText("cycNow", monthsSince.toFixed(1) + " months after the halving");'),
+    ('? "mempool.space 실시간 블록 높이 · " + timeLabel(now)', '? "mempool.space live block height · " + timeLabel(now)'),
+    (': "실시간 연결 실패 · 날짜 기준 추정값(10분 블록) · " + timeLabel(now));',
+     ': "Live feed unavailable · estimate from the clock (10-minute blocks) · " + timeLabel(now));'),
+    ('textContent = monthsSince.toFixed(1) + "개월차";', 'textContent = monthsSince.toFixed(1) + " months";'),
+    ("/* ---------------------------------------------------------------- 정규화 사이클 차트 */",
+     "/* ---------------------------------------------------------------- normalized cycle chart */"),
+    ("/* 표의 기준가와 동일하게 맞춘다 */", "/* match the price shown in the table */"),
+    ('label: h.n + "차 (" + fmtDateKo(h.date) + ")",',
+     'label: (["", "", "2nd", "3rd", "4th"][h.n] || h.n + "th") + " (" + fmtDateKo(h.date) + ")",'),
+    ('short: h.n + "차",', 'short: (["", "", "2nd", "3rd", "4th"][h.n] || h.n + "th"),'),
+    ('host.innerHTML = \'<p class="small muted">가격 데이터를 불러오지 못했습니다.</p>\';',
+     'host.innerHTML = \'<p class="small muted">Could not load the price data.</p>\';'),
+    ('aria-label="역대 반감기 이후 가격 흐름을 반감기 당일 1.0배로 맞춘 비교 차트"',
+     'aria-label="Price paths after the last three halvings, each normalized to 1.0× at the halving"'),
+    ("/* y 눈금 */", "/* y ticks */"),
+    ("/* x 눈금 */", "/* x ticks */"),
+    ('if (t === 36) lab = "+36개월";', 'if (t === 36) lab = "+36 mo";'),
+    ("/* 반감기 기준선 */", "/* halving baseline */"),
+    ('fill="#f7931a">반감기</text>', 'fill="#f7931a">Halving</text>'),
+    ("/* 선 */", "/* lines */"),
+    ("/* 마지막 값 라벨 */", "/* last-value label */"),
+    ("' → 주봉 최고 '", "' → weekly max '"),
+    ('''      note.textContent = (log ? "세로축은 로그 눈금입니다. " : "세로축은 선형 눈금입니다. ") +
+        "모든 선은 반감기 직전 주봉 종가를 1.0×로 맞췄고, ○ 표시는 그 사이클의 주봉 최고 배수입니다. 4차는 진행 중이라 현재(2026-12-08)까지만 그려집니다.";''',
+     '''      note.textContent = (log ? "The vertical axis is logarithmic. " : "The vertical axis is linear. ") +
+        "Every line starts at 1.0× on the weekly close before its halving; the circle marks that cycle's highest weekly multiple. The 4th cycle is still running, so it stops today (2026-12-08).";'''),
+    ("/* 0부터 시작하는 눈금: 위쪽 끝을 깔끔한 값으로 맞춘다 */",
+     "/* ticks starting at zero: round the top of the axis to a clean value */"),
+    ("/* ---------------------------------------------------------------- 시뮬레이터 */",
+     "/* ---------------------------------------------------------------- simulator */"),
+    ('id: "switch", name: "사이클 스위칭", tag: "저점 매수 · 고점 매도",',
+     'id: "switch", name: "Cycle switch", tag: "buy lows · sell highs",'),
+    ('rule: "반감기 +24~36개월(저점 구간)과 다음 반감기 6개월 전(+42~47개월)에 적립금을 매수하고, 반감기 +15~18개월에 4개월로 나눠 전량 매도한 뒤 현금으로 대기합니다.",',
+     'rule: "Buys with contributions during months 24–36 after the halving (the low window) and during the six months before the next halving (months 42–47), then sells everything in four tranches across months 15–18 and waits in cash.",'),
+    ('id: "bear", name: "약세장 집중 매집", tag: "매도 없음",',
+     'id: "bear", name: "Bear accumulation", tag: "never sells",'),
+    ('rule: "반감기 +18~36개월 구간에만 매수하고 팔지 않습니다. 나머지 기간에 들어온 적립금은 현금으로 쌓입니다.",',
+     'rule: "Buys only during months 18–36 after the halving and never sells. Contributions that arrive outside that window pile up as cash.",'),
+    ('id: "dca", name: "단순 적립식 (DCA)", tag: "벤치마크",',
+     'id: "dca", name: "Plain DCA", tag: "benchmark",'),
+    ('rule: "매달 들어온 적립금을 그 달 마지막 주봉 종가에 전액 매수하고 팔지 않습니다.",',
+     'rule: "Buys the whole monthly contribution at that month\'s last weekly close and never sells.",'),
+    ('id: "custom", name: "직접 설정", tag: "슬라이더",',
+     'id: "custom", name: "Custom", tag: "sliders",'),
+    ('''      ? "반감기 +" + S + "개월에 전량 매도"
+      : "다음 반감기 +" + S + "개월에 전량 매도";''',
+     '''      ? "sell everything at month " + S + " after the halving"
+      : "sell everything at month " + S + " of the next halving cycle";'''),
+    ('var t = "반감기 +" + B + "개월부터 매수해 " + when + ". 매도 뒤에는 다시 +" + B + "개월을 기다립니다.";',
+     'var t = "Start buying at month " + B + " after the halving and " + when + ". After selling, wait for month " + B + " again.";'),
+    ('t += " 지금 사이클 기준으로는 " + fmtDateKo(buyFrom) + "부터 매수, " + fmtDateKo(sellAt) + "에 매도입니다.";',
+     't += " In the current cycle that means buying from " + fmtDateKo(buyFrom) + " and selling on " + fmtDateKo(sellAt) + ".";'),
+    ('name: strat.id === "custom" ? "직접 설정" : strat.name,', 'name: strat.id === "custom" ? "Custom" : strat.name,'),
+    ('tag: strat.id === "custom" ? (opts.B + "→" + opts.S + "개월") : strat.tag,',
+     'tag: strat.id === "custom" ? (opts.B + "→" + opts.S + " mo") : strat.tag,'),
+    ('setText("hvSimTrades", r.buys + "회 매수 · " + r.sells + "회 매도");',
+     'setText("hvSimTrades", r.buys + " buys · " + r.sells + " sells");'),
+    ('setText("hvSimYears", SIM.years.toFixed(1) + "년 (" + fmtDateKo(SIM.firstDate) + "~" + fmtDateKo(SIM.lastDate) + ")");',
+     'setText("hvSimYears", SIM.years.toFixed(1) + " years (" + fmtDateKo(SIM.firstDate) + " – " + fmtDateKo(SIM.lastDate) + ")");'),
+    ("/* 표 */", "/* table */"),
+    ('(x.id === "custom" ? "매수 +" + opts.B + "개월 · 매도 +" + opts.S + "개월" : x.tag)',
+     '(x.id === "custom" ? "buy +" + opts.B + " mo · sell +" + opts.S + " mo" : x.tag)'),
+    ('aria-label="전략별 투입 원금 대비 평가금액 배수 비교 차트"',
+     'aria-label="Portfolio value multiple of each strategy compared with the money invested"'),
+    ("/* 연도 눈금 */", "/* year ticks */"),
+    ("/* 1.0× 기준선 */", "/* 1.0× baseline */"),
+    ('text-anchor="end">투입 원금 대비 배수</text>', 'text-anchor="end">Value ÷ money invested</text>'),
+    ('''    note.textContent = "세로축은 그 시점까지 투입한 원금 대비 평가금액 배수입니다. " +
+        "네 전략 모두 같은 초기 원금과 월 적립액을 받으며, 다른 점은 그 돈을 언제 사고팔았는지뿐입니다.";''',
+     '''    note.textContent = "The vertical axis is portfolio value divided by the money invested up to that point. " +
+        "All four strategies receive the same initial capital and monthly contribution; only the timing of buys and sells differs.";'''),
+    ("/* ---------------------------------------------------------------- 설정 */",
+     "/* ---------------------------------------------------------------- settings */"),
+    ("/* 저장 불가 시 무시 */", "/* ignore when storage is unavailable */"),
+    ('} catch (e) { /* 무시 */ }', '} catch (e) { /* ignore */ }'),
+    ('unitLabels[u].textContent = opts.currency === "usd" ? "달러" : "원";',
+     'unitLabels[u].textContent = opts.currency === "usd" ? "USD" : "KRW";'),
+    ('unitLabels[u].textContent = cur === "usd" ? "달러" : "원";',
+     'unitLabels[u].textContent = cur === "usd" ? "USD" : "KRW";'),
+    ("/* ---------------------------------------------------------------- 시작 */",
+     "/* ---------------------------------------------------------------- boot */"),
+    ('setText("hvSimRule", "이 브라우저에서는 시뮬레이터를 쓸 수 없습니다.");',
+     'setText("hvSimRule", "This browser cannot run the simulator.");'),
+    ('throw new Error("데이터 형식 오류")', 'throw new Error("unexpected data format")'),
+    ('throw new Error("사용 가능한 주봉이 없습니다")', 'throw new Error("no usable weekly candles")'),
+    ("/* 구형 브라우저 */", "/* old browsers */"),
+    ('setText("hvSimRule", "과거 가격 데이터를 불러오지 못했습니다. 새로고침하거나 잠시 뒤 다시 시도해 주세요.");',
+     'setText("hvSimRule", "Could not load the historical price data. Reload or try again in a moment.");'),
+    ("host.innerHTML = '<p class=\"small muted\">과거 가격 데이터를 불러오지 못했습니다.</p>';",
+     "host.innerHTML = '<p class=\"small muted\">Could not load the historical price data.</p>';"),
+    ("/* QA·디버깅용 */", "/* for QA and debugging */"),
+]
+
+
+def build_halving():
+    with open(os.path.join(SRC, "halving.js"), encoding="utf-8") as fh:
+        write("halving.js", apply(fh.read(), HALVING, "halving"))
+
+
 # ---------------------------------------------------------------- comments
 # The English bundles keep the same structure as the Korean sources; these
 # replacements translate the comments so the source stays readable in English.
@@ -810,4 +1004,5 @@ if __name__ == "__main__":
     build_backtest()
     build_strategies()
     build_bottom()
+    build_halving()
     translate_comments_all()

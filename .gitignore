@@ -12,3 +12,7 @@ node_modules/
 
 # QA screenshots (kept outside the repo at /workspace/qa/en-and-guides)
 qa/en-and-guides/
+
+# QA 산출물
+qa/hv/
+__pycache__/

@@ -2242,3 +2242,201 @@ table.data.bt-table td:first-child { min-width: 190px; }
   .st-toggle { font-size: 0.78rem; }
   .st-toolbar-right { justify-content: flex-start; }
 }
+
+/* ==========================================================================
+   반감기 · 4년 사이클 투자 (halving.html · en/halving.html)
+   ========================================================================== */
+.hv-facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.hv-fact {
+  border: 1px solid var(--line);
+  background: #0b1220;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.hv-fact strong { color: var(--text); }
+
+.hv-panel {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+.hv-panel > * { min-width: 0; }
+.hv-count { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 4px 0 2px; }
+.hv-count .num {
+  font-size: clamp(1.95rem, 5vw, 2.9rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--btc);
+  font-variant-numeric: tabular-nums;
+}
+.hv-count .unit { font-size: 0.95rem; font-weight: 700; color: var(--muted); }
+.hv-bar { height: 8px; border-radius: 4px; background: #151d2c; overflow: hidden; margin: 12px 0 8px; }
+.hv-bar > i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #f7931a, #fbbf24); transition: width 0.4s ease; }
+.hv-meta { display: flex; justify-content: space-between; gap: 10px; font-size: 0.78rem; color: var(--muted-2); flex-wrap: wrap; }
+.hv-status { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 0.78rem; color: var(--muted-2); }
+.hv-status .dot { background: var(--muted-2); }
+.hv-status.is-live .dot { background: var(--up); }
+.hv-status.is-stale .dot { background: var(--warn); }
+.hv-big { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.hv-big small { font-size: 0.78rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+
+/* 사이클 시계 */
+.cyc { margin-top: 6px; }
+.cyc-track {
+  position: relative;
+  display: flex;
+  height: 44px;
+  border-radius: 12px;
+  overflow: visible;
+  border: 1px solid var(--line);
+}
+.cyc-seg {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #0a0f18;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 0 6px;
+}
+.cyc-seg:first-child { border-radius: 11px 0 0 11px; }
+.cyc-seg:last-child { border-radius: 0 11px 11px 0; }
+.cyc-seg.p1 { background: linear-gradient(180deg, #34d47b, #16803c); }
+.cyc-seg.p2 { background: linear-gradient(180deg, #fbbf24, #d97706); }
+.cyc-seg.p3 { background: linear-gradient(180deg, #61ccf8, #0e7490); }
+.cyc-seg.p4 { background: linear-gradient(180deg, #b7a3fb, #6d28d9); }
+.cyc-seg.is-now { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55); }
+.cyc-marker {
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  width: 2px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 0 10px rgba(255, 255, 255, 0.45);
+  transform: translateX(-1px);
+  pointer-events: none;
+}
+.cyc-marker::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+}
+.cyc-axis {
+  position: relative;
+  height: 17px;
+  margin-top: 9px;
+  font-size: 0.72rem;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+}
+.cyc-axis span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.cyc-axis span:first-child { transform: none; }
+.cyc-axis span:last-child { transform: translateX(-100%); }
+.cyc-now {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 13px;
+}
+.cyc-now b { color: var(--accent); }
+
+.hv-phase-grid { margin-top: 24px; }
+.hv-phase {
+  border-top: 3px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hv-phase.ph1 { border-top-color: #34d47b; }
+.hv-phase.ph2 { border-top-color: #fbbf24; }
+.hv-phase.ph3 { border-top-color: #61ccf8; }
+.hv-phase.ph4 { border-top-color: #b7a3fb; }
+.hv-phase.is-now { background: linear-gradient(180deg, rgba(56, 189, 248, 0.09), var(--card)); border-color: rgba(56, 189, 248, 0.35); }
+.hv-phase .rng { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.04em; color: var(--muted-2); }
+.hv-phase h3 { margin: 0; font-size: 1rem; }
+.hv-phase p { margin: 0; font-size: 0.84rem; color: var(--muted); line-height: 1.6; }
+
+/* 시뮬레이터 */
+.hv-sim { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: 16px; }
+.hv-sim > * { min-width: 0; }
+.hv-custom {
+  margin-top: 4px;
+  padding: 14px;
+  border: 1px solid rgba(247, 147, 26, 0.3);
+  border-radius: 12px;
+  background: rgba(247, 147, 26, 0.05);
+}
+.hv-custom-note {
+  margin: 10px 0 0;
+  font-size: 0.79rem;
+  color: #f3d7ae;
+  line-height: 1.6;
+}
+.hv-rule {
+  margin: 10px 0 0;
+  padding: 11px 13px;
+  border-radius: 9px;
+  background: #0b1220;
+  border: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.hv-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.hv-chart-card { margin-top: 16px; }
+.hv-chart-card .chart-box { min-height: 220px; }
+
+/* 표 */
+table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.hv-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted-2);
+  vertical-align: 1px;
+}
+.hv-tag.now { color: var(--accent); border-color: rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.1); }
+
+@media (max-width: 960px) {
+  .hv-panel { grid-template-columns: 1fr 1fr; }
+  .hv-panel > .card:first-child { grid-column: 1 / -1; }
+  .hv-sim { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .hv-panel { grid-template-columns: 1fr; }
+  .cyc-seg { font-size: 0.62rem; padding: 0 3px; }
+  .cyc-track { height: 38px; }
+  .cyc-axis { font-size: 0.64rem; }
+  .hv-kpis { grid-template-columns: 1fr 1fr; }
+}
