@@ -118,7 +118,7 @@
       score: function (v) { return clamp((v - 0.5) / 4 * 100, 0, 100); },
       guide: "가격 ÷ 200주 이동평균 · 3배 이상 과열",
       src: '<a href="guides/200-week-moving-average.html">원리</a>',
-      peaks: [25, 3.8, 2.9]
+      peaks: [15.2, 3.8, 2.31]
     },
     {
       id: "fng",
@@ -131,7 +131,7 @@
       score: function (v) { return clamp((v - 10) / 80 * 100, 0, 100); },
       guide: "0~100 · 80 이상 극단적 탐욕",
       src: '<a href="guides/fear-greed-index.html">원리</a> · <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer">값 확인</a>',
-      peaks: [95, 84, 74]
+      peaks: [null, 84, 74]
     },
     {
       id: "nupl",
@@ -161,10 +161,16 @@
     }
   ];
 
+  /* 200주선 배수는 Bitstamp 주봉 종가와 200주 평균으로 직접 계산했습니다.
+     · 2017.12: 18,953 ÷ 1,244.8 = 15.2배
+     · 2021.11: 65,510 ÷ 17,359 = 3.8배
+     · 2025.10: 123,519 ÷ 53,475 = 2.31배
+     공포·탐욕지수는 alternative.me 기록이 2018년 2월부터라 2017년 값은 없습니다(null).
+     2021·2025년 값은 고점 하루 전의 최고 일간값이고, 고점 당일은 75·71이었습니다. */
   var REF = [
-    { label: "2017.12", values: { mvrv: 9.5, puell: 5.9, pi: 1.08, ma: 25, fng: 95, nupl: 0.92, funding: 0.2 } },
+    { label: "2017.12", values: { mvrv: 9.5, puell: 5.9, pi: 1.08, ma: 15.2, fng: null, nupl: 0.92, funding: 0.2 } },
     { label: "2021.11", values: { mvrv: 7.4, puell: 4.3, pi: 1.05, ma: 3.8, fng: 84, nupl: 0.83, funding: 0.05 } },
-    { label: "2025.10", values: { mvrv: 3.9, puell: 2.4, pi: 0.95, ma: 2.9, fng: 74, nupl: 0.65, funding: 0.03 } }
+    { label: "2025.10", values: { mvrv: 3.9, puell: 2.4, pi: 0.95, ma: 2.31, fng: 74, nupl: 0.65, funding: 0.03 } }
   ];
 
   var BANDS = [
@@ -321,11 +327,17 @@
     return clamp(s, 0, 100);
   }
 
-  function totalScore(values) {
+  function totalScore(values, skipMissing) {
     var sum = 0;
+    var weight = 0;
     IND.forEach(function (ind) {
-      sum += indScore(ind, isNum(values[ind.id]) ? values[ind.id] : ind.def) * ind.w / 100;
+      var raw = values[ind.id];
+      if (skipMissing && !isNum(raw)) return;
+      sum += indScore(ind, isNum(raw) ? raw : ind.def) * ind.w / 100;
+      weight += ind.w;
     });
+    /* 값이 없는 지표는 빼고 남은 가중치로 다시 100점 만점으로 환산한다(역대 고점 표). */
+    if (skipMissing && weight > 0) return round(sum * 100 / weight, 1);
     return round(sum, 1);
   }
 
@@ -374,7 +386,7 @@
     body.innerHTML = html;
 
     REF.forEach(function (r) {
-      var s = totalScore(r.values);
+      var s = totalScore(r.values, true);
       var id = "pkRefScore" + r.label.slice(0, 4);
       setText(id, s.toFixed(0) + "%");
       setText("pkRef" + r.label.slice(0, 4), s.toFixed(0) + "%");
@@ -385,7 +397,7 @@
     if (!isNum(v)) return "—";
     if (ind.id === "funding") return v.toFixed(2) + "%";
     if (ind.id === "fng") return String(Math.round(v));
-    if (ind.id === "ma") return v.toFixed(v >= 10 ? 0 : 1) + "배";
+    if (ind.id === "ma") return v.toFixed(1) + "배";
     return Number(v).toFixed(ind.dec) + (ind.unit === "%" ? "%" : "");
   }
 
@@ -712,10 +724,10 @@
     { id: "pi", title: "Pi Cycle Top 신호 (111DMA > 350DMA×2)", desc: "111일 이동평균이 350일 이동평균의 2배를 넘는 순간. 2013·2017·2021 고점 직전에 발생했고, 2025년 고점에서는 끝내 발생하지 않았습니다." },
     { id: "mvrv", title: "MVRV Z-Score 7 이상", desc: "시가총액이 실현시가총액을 크게 웃도는 과열 구간. 2017년 12월 9대, 2021년 11월 7대였습니다(근사)." },
     { id: "puell", title: "Puell Multiple 4 이상", desc: "채굴자의 일일 수익이 1년 평균의 4배를 넘는 상태. 채굴자 대량 매도가 나오는 구간입니다." },
-    { id: "ma200w", title: "200주선 대비 3배 이상", desc: "장기 추세선에서 3배 이상 벌어진 상태. 2021년 고점 약 3.8배, 2025년 고점 약 2.9배였습니다(근사)." },
+    { id: "ma200w", title: "200주선 대비 3배 이상", desc: "장기 추세선에서 3배 이상 벌어진 상태. 2017년 고점 약 15배, 2021년 약 3.8배, 2025년 약 2.3배였습니다(주봉 종가 기준)." },
     { id: "fng", title: "공포·탐욕지수 80 이상", desc: "극단적 탐욕. 신규 참여자가 몰리고 커뮤니티가 들뜨는 구간입니다." },
     { id: "funding", title: "펀딩비 0.05%/8시간 이상", desc: "롱 포지션 과열. 연환산 50%를 넘는 수준이 며칠 이어지면 청산 연쇄 위험이 커집니다." },
-    { id: "halving", title: "반감기 후 12~18개월 경과", desc: "2024.04.19 반감기 기준 2025.04~2025.10. 실제 고점은 2025.10.06으로 17.6개월이었습니다." },
+    { id: "halving", title: "반감기 후 12~18개월 경과", desc: "2024.04.20 반감기 기준 2025.04~2025.10. 실제 고점은 2025.10.06으로 17.6개월이었습니다." },
     { id: "attention", title: "대중 관심·앱 순위 급등", desc: "앱스토어 금융 카테고리 1위, 검색량 최고치, 신규 지갑 급증처럼 처음 사는 사람이 몰리는 신호입니다." }
   ];
 

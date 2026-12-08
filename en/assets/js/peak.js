@@ -118,7 +118,7 @@
       score: function (v) { return clamp((v - 0.5) / 4 * 100, 0, 100); },
       guide: "Price ÷ 200-week moving average · 3× or more = overheated",
       src: '<a href="guides/200-week-moving-average.html">How it works</a>',
-      peaks: [25, 3.8, 2.9]
+      peaks: [15.2, 3.8, 2.31]
     },
     {
       id: "fng",
@@ -131,7 +131,7 @@
       score: function (v) { return clamp((v - 10) / 80 * 100, 0, 100); },
       guide: "0–100 · 80+ extreme greed",
       src: '<a href="guides/fear-greed-index.html">How it works</a> · <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer">Check value</a>',
-      peaks: [95, 84, 74]
+      peaks: [null, 84, 74]
     },
     {
       id: "nupl",
@@ -161,10 +161,16 @@
     }
   ];
 
+  /* 200주선 배수는 Bitstamp 주봉 종가와 200주 평균으로 직접 계산했습니다.
+     · 2017.12: 18,953 ÷ 1,244.8 = 15.2배
+     · 2021.11: 65,510 ÷ 17,359 = 3.8배
+     · 2025.10: 123,519 ÷ 53,475 = 2.31배
+     공포·탐욕지수는 alternative.me 기록이 2018년 2월부터라 2017년 값은 없습니다(null).
+     2021·2025년 값은 고점 하루 전의 최고 일간값이고, 고점 당일은 75·71이었습니다. */
   var REF = [
-    { label: "2017.12", values: { mvrv: 9.5, puell: 5.9, pi: 1.08, ma: 25, fng: 95, nupl: 0.92, funding: 0.2 } },
+    { label: "2017.12", values: { mvrv: 9.5, puell: 5.9, pi: 1.08, ma: 15.2, fng: null, nupl: 0.92, funding: 0.2 } },
     { label: "2021.11", values: { mvrv: 7.4, puell: 4.3, pi: 1.05, ma: 3.8, fng: 84, nupl: 0.83, funding: 0.05 } },
-    { label: "2025.10", values: { mvrv: 3.9, puell: 2.4, pi: 0.95, ma: 2.9, fng: 74, nupl: 0.65, funding: 0.03 } }
+    { label: "2025.10", values: { mvrv: 3.9, puell: 2.4, pi: 0.95, ma: 2.31, fng: 74, nupl: 0.65, funding: 0.03 } }
   ];
 
   var BANDS = [
@@ -321,11 +327,17 @@
     return clamp(s, 0, 100);
   }
 
-  function totalScore(values) {
+  function totalScore(values, skipMissing) {
     var sum = 0;
+    var weight = 0;
     IND.forEach(function (ind) {
-      sum += indScore(ind, isNum(values[ind.id]) ? values[ind.id] : ind.def) * ind.w / 100;
+      var raw = values[ind.id];
+      if (skipMissing && !isNum(raw)) return;
+      sum += indScore(ind, isNum(raw) ? raw : ind.def) * ind.w / 100;
+      weight += ind.w;
     });
+    /* 값이 없는 지표는 빼고 남은 가중치로 다시 100점 만점으로 환산한다(역대 고점 표). */
+    if (skipMissing && weight > 0) return round(sum * 100 / weight, 1);
     return round(sum, 1);
   }
 
@@ -374,7 +386,7 @@
     body.innerHTML = html;
 
     REF.forEach(function (r) {
-      var s = totalScore(r.values);
+      var s = totalScore(r.values, true);
       var id = "pkRefScore" + r.label.slice(0, 4);
       setText(id, s.toFixed(0) + "%");
       setText("pkRef" + r.label.slice(0, 4), s.toFixed(0) + "%");
@@ -385,7 +397,7 @@
     if (!isNum(v)) return "—";
     if (ind.id === "funding") return v.toFixed(2) + "%";
     if (ind.id === "fng") return String(Math.round(v));
-    if (ind.id === "ma") return v.toFixed(v >= 10 ? 0 : 1) + "×";
+    if (ind.id === "ma") return v.toFixed(1) + "×";
     return Number(v).toFixed(ind.dec) + (ind.unit === "%" ? "%" : "");
   }
 
@@ -705,7 +717,7 @@
     { id: "pi", title: "Pi Cycle Top signal (111DMA > 350DMA×2)", desc: "The 111-day average crosses above 2× the 350-day average. It fired before the 2013, 2017 and 2021 tops — and never fired in 2025." },
     { id: "mvrv", title: "MVRV Z-Score at 7 or above", desc: "Market cap far above realized cap. Roughly 9 in Dec 2017 and 7 in Nov 2021." },
     { id: "puell", title: "Puell Multiple at 4 or above", desc: "Daily miner revenue above 4× its one-year average — a zone where miners tend to sell heavily." },
-    { id: "ma200w", title: "3× or more above the 200-week MA", desc: "Price stretched 3× from the long-term trend. About 3.8× at the 2021 peak and 2.9× at the 2025 peak." },
+    { id: "ma200w", title: "3× or more above the 200-week MA", desc: "Price stretched 3× from the long-term trend. About 15× at the 2017 peak, 3.8× at the 2021 peak and 2.3× at the 2025 peak (weekly closes)." },
     { id: "fng", title: "Fear & Greed Index at 80 or above", desc: "Extreme greed — new buyers pile in and communities get euphoric." },
     { id: "funding", title: "Funding at 0.05% per 8h or above", desc: "Longs are crowded. Annualised 50%+ for several days raises the risk of a liquidation cascade." },
     { id: "halving", title: "12–18 months after the halving", desc: "The Apr 2024 halving pointed to Apr–Oct 2025. The actual peak came on 6 Oct 2025, 17.6 months later." },
