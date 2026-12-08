@@ -499,7 +499,7 @@ STRATEGIES = [
     ('el("button", null, "삭제")', 'el("button", null, "Delete")'),
     ('boardCount.textContent = cards.length + "개 전략";', 'boardCount.textContent = cards.length + " strategies";'),
     ('var label = f === "all" ? "전체" : (TYPES[f] || "전체");', 'var label = f === "all" ? "All" : (TYPES[f] || "All");'),
-    ('filterNote.appendChild(document.createTextNode("개 전략 표시 중"));', 'filterNote.appendChild(document.createTextNode(" strategies shown"));'),
+    ('filterNote.appendChild(document.createTextNode("\\u00A0개 전략 표시 중"));', 'filterNote.appendChild(document.createTextNode("\\u00A0strategies shown"));'),
     ('msg("비교는 최대 " + MAX_CMP + "개까지 담을 수 있습니다.", true);', 'msg("You can compare up to " + MAX_CMP + " strategies.", true);'),
     ('{ k: "매수 기준", field: "buy" },', '{ k: "Buy rule", field: "buy" },'),
     ('{ k: "매도·리스크", field: "sell" },', '{ k: "Sell & risk", field: "sell" },'),
@@ -782,6 +782,7 @@ COMMENTS = [
     ("/* 내 전략·공유받은 전략은 바로 보고 싶은 카드이므로 펼친 채로 둔다. */", "/* the visitor's own and shared strategies open straight away */"),
     ("/* 카드 머리글이나 '자세히 보기' 버튼을 누르면 상세 내용을 접고 편다. */", "/* clicking the card header or the toggle opens and closes the details */"),
     ("/* 다시 그리기 전에 보드에 올라간 내 전략 카드를 먼저 지운다(중복 방지) */", "/* drop the mine cards already on the board before redrawing (no duplicates) */"),
+    ("/* 일반 공백은 인라인 요소 앞에서 사라져 보이므로 줄바꿈 없는 공백을 쓴다 */", "/* a plain space disappears before an inline element, so use a no-break space */"),
 ]
 
 

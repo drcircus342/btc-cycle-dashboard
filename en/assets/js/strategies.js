@@ -385,10 +385,11 @@
     if (filterNote) {
       var label = f === "all" ? "All" : (TYPES[f] || "All");
       filterNote.innerHTML = "";
-      filterNote.appendChild(document.createTextNode(label + " "));
+      /* a plain space disappears before an inline element, so use a no-break space */
+      filterNote.appendChild(document.createTextNode(label + "\u00A0"));
       var strong = el("strong", null, String(shown));
       filterNote.appendChild(strong);
-      filterNote.appendChild(document.createTextNode(" strategies shown"));
+      filterNote.appendChild(document.createTextNode("\u00A0strategies shown"));
     }
   }
 

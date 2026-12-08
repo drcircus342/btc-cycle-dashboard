@@ -385,10 +385,11 @@
     if (filterNote) {
       var label = f === "all" ? "전체" : (TYPES[f] || "전체");
       filterNote.innerHTML = "";
-      filterNote.appendChild(document.createTextNode(label + " "));
+      /* 일반 공백은 인라인 요소 앞에서 사라져 보이므로 줄바꿈 없는 공백을 쓴다 */
+      filterNote.appendChild(document.createTextNode(label + "\u00A0"));
       var strong = el("strong", null, String(shown));
       filterNote.appendChild(strong);
-      filterNote.appendChild(document.createTextNode("개 전략 표시 중"));
+      filterNote.appendChild(document.createTextNode("\u00A0개 전략 표시 중"));
     }
   }
 
