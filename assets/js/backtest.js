@@ -780,6 +780,40 @@
     });
   }
 
+  function renderKpis() {
+    var box = els.kpis;
+    if (!box || !WEEKS.length) return;
+    box.innerHTML = "";
+    var w = WEEKS[WEEKS.length - 1];
+    var cur = state.currency;
+    var price = priceOf(w, cur);
+    var maPrice = w.m200 ? (cur === "krw" ? w.m200 * w.x : w.m200) : null;
+    var items = [
+      { k: "기준일 종가", v: fmtMoneyFull(price, cur) },
+      { k: "전고점 대비", v: fmtPct(w.d, 1), cls: w.d < 0 ? "bt-down" : "bt-up" },
+      { k: "200주선", v: maPrice ? fmtMoneyFull(maPrice, cur) : "—" },
+      { k: "200주선 배수", v: w.m200 ? (w.c / w.m200).toFixed(2) + "배" : "—" },
+      { k: "사이클 저점 대비", v: w.l ? (w.c / w.l).toFixed(2) + "배" : "—" }
+    ];
+    items.forEach(function (it) {
+      var d = document.createElement("div");
+      d.className = "bt-kpi";
+      var k = document.createElement("span");
+      k.className = "k";
+      k.textContent = it.k;
+      var v = document.createElement("span");
+      v.className = "v" + (it.cls ? " " + it.cls : "");
+      v.textContent = it.v;
+      d.appendChild(k);
+      d.appendChild(v);
+      box.appendChild(d);
+    });
+    var note = document.createElement("p");
+    note.className = "bt-kpi-note";
+    note.textContent = WEEKS[WEEKS.length - 1].w.replace(/-/g, ".") + " 주봉 종가 기준 · 전고점은 이 기간의 최고 주봉 종가, 사이클 저점은 전고점 이후 최저 주봉 종가";
+    box.appendChild(note);
+  }
+
   /* ---------------------------------------------------------------- 전체 렌더 */
   function renderAll() {
     if (!WEEKS.length) return;
@@ -793,6 +827,7 @@
     renderLegend();
     renderChart();
     renderTable(ctx);
+    renderKpis();
 
     if (els.status) {
       els.status.textContent = "실데이터 " + META.firstDate.slice(0, 4) + "~" + META.lastDate.replace(/-/g, ".") + " · " + META.rows + "주";
@@ -1052,6 +1087,7 @@
       sellHelp: $("btSellHelp"),
       customNote: $("btCustomNote"),
       legend: $("btLegend"),
+      kpis: $("btKpis"),
       chart: $("btChartBox"),
       chartWrap: $("btChartWrap"),
       tip: $("btTip"),

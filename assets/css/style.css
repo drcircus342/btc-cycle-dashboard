@@ -1920,3 +1920,50 @@ table.data.bt-table td:first-child { min-width: 190px; }
   table.data.bt-table td .bt-rule { font-size: 0.68rem; }
   table.data.bt-table .bt-best { display: inline-block; margin: 4px 0 0; }
 }
+
+/* 기준일 지표 스트립 */
+.bt-kpis {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.bt-kpi {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #0b1220;
+  padding: 9px 11px;
+  min-width: 0;
+}
+.bt-kpi .k {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--muted-2);
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bt-kpi .v {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  white-space: nowrap;
+}
+.bt-kpi .v.bt-up { color: var(--up); }
+.bt-kpi .v.bt-down { color: var(--down); }
+.bt-kpi-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--muted-2);
+}
+@media (max-width: 760px) {
+  .bt-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bt-kpi .v { font-size: 0.82rem; }
+  .bt-kpi:nth-child(4), .bt-kpi:nth-child(5) { display: none; }
+}
