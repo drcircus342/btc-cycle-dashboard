@@ -29,7 +29,17 @@
 
   var CACHE_KEY = "btccycle.data.v1";
   var CACHE_MAX_AGE_MS = 1000 * 60 * 60 * 24 * 3; // 3일 지난 캐시는 쓰지 않음
+  var CACHE_FRESH_MS = 1000 * 60; // 1분 이내 값은 네트워크 호출 없이 재사용
   var TIMEOUT_MS = 9000;
+
+  /* CoinGecko 무료(Demo) API 키. 비워 두면 키 없이 호출한다(호출 제한이 더 빡빡함).
+     키를 넣는 방법은 README 5장 참고. */
+  var CG_DEMO_KEY = "";
+
+  function withKey(url) {
+    if (!CG_DEMO_KEY) return url;
+    return url + (url.indexOf("?") > -1 ? "&" : "?") + "x_cg_demo_api_key=" + encodeURIComponent(CG_DEMO_KEY);
+  }
 
   var state = {
     data: Object.assign({}, FALLBACK),
@@ -123,13 +133,32 @@
     state.status = "loading";
     notify();
 
+    /* 1분 이내에 받아 둔 값이 있으면 그대로 쓴다(무료 API 호출 제한 보호) */
+    var fresh = readCache();
+    if (fresh && Date.now() - fresh.savedAt < CACHE_FRESH_MS) {
+      state.data = Object.assign({}, FALLBACK, fresh.data, { source: "cached" });
+      state.status = "live";
+      state.error = null;
+      notify();
+      return Promise.resolve(state.data);
+    }
+
     var marketsUrl =
       "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin" +
       "&price_change_percentage=24h,7d,30d&order=market_cap_desc&per_page=1&page=1&sparkline=false";
     var simpleUrl =
       "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=krw&include_24hr_change=true";
 
+    marketsUrl = withKey(marketsUrl);
+    simpleUrl = withKey(simpleUrl);
+
     return Promise.all([fetchJson(marketsUrl), fetchJson(simpleUrl)])
+      .catch(function () {
+        /* 무료 API의 순간적인 429·타임아웃은 한 번만 더 시도한다 */
+        return new Promise(function (r) { setTimeout(r, 1200); }).then(function () {
+          return Promise.all([fetchJson(marketsUrl), fetchJson(simpleUrl)]);
+        });
+      })
       .then(function (out) {
         var merged = merge(out[0], out[1]);
         state.data = merged;

@@ -92,9 +92,18 @@ grep -rl "btc-cycle-dashboard.vercel.app" . \
 | 파일 | 상수 | 설명 |
 |---|---|---|
 | `assets/js/btc-data.js` | `FALLBACK` | API 연결 실패 시 보여 줄 기준값. 주기적으로 갱신 권장 |
+| `assets/js/btc-data.js` | `CG_DEMO_KEY` | (선택) CoinGecko Demo API 키. 넣으면 호출 제한이 완화됩니다 |
 | `assets/js/dashboard.js` | `CYCLE` | 현재 사이클 저점(`lowUsd`, `lowDate`). 더 낮은 저점이 나오면 갱신 |
 | `index.html` | 역대 사이클 표 | 과거 사이클 수치는 정적 데이터. 필요 시 수정 |
 | `sitemap.xml` | `lastmod` | 글 수정 시 날짜 갱신 |
+
+### CoinGecko 호출 제한(선택 사항)
+
+무료 공개 API는 IP당 호출 수가 제한되어 있어, 방문이 몰리면 일시적으로 시세를 못 받아올 수 있습니다.
+이때 사이트는 **마지막으로 받은 값을 표시하고 그 사실을 화면에 명시**하며, 1분 뒤 자동으로 재시도합니다.
+
+제한을 완화하려면 [CoinGecko Demo 플랜](https://www.coingecko.com/en/api/pricing)에서 무료 키를 발급받아
+`assets/js/btc-data.js`의 `var CG_DEMO_KEY = "";` 안에 붙여넣으세요. (브라우저에 노출되는 공개 키입니다.)
 
 ## 6. 새 글 추가하는 법
 

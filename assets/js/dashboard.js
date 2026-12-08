@@ -52,7 +52,7 @@
     if (ui.athDate) ui.athDate.textContent = D.fmtDate(d.athDate) + " 고점";
     if (ui.athDays) {
       var days = D.daysBetween(d.athDate);
-      ui.athDays.textContent = days !== null ? days + "일 경과" : "";
+      ui.athDays.textContent = days !== null ? days + "일" : "—";
     }
     if (ui.marketCap) ui.marketCap.textContent = "$" + (d.marketCapUsd / 1e9).toFixed(1) + "B";
     if (ui.volume24h) ui.volume24h.textContent = "$" + (d.volume24hUsd / 1e9).toFixed(1) + "B";
@@ -68,7 +68,7 @@
       var label = {
         loading: "시세 불러오는 중…",
         live: "CoinGecko 실시간 · " + D.fmtDate(d.fetchedAt, true) + " 기준",
-        cached: "실시간 연결 실패 · 마지막 저장값 " + D.fmtDate(d.fetchedAt, true),
+        cached: "최근 확인값 · " + D.timeAgo(d.fetchedAt) + " (" + D.fmtDate(d.fetchedAt, true) + ")",
         fallback: "실시간 연결 실패 · " + D.fmtDate(d.fetchedAt, true) + " 기준값으로 표시 중"
       }[state.status] || "";
       ui.statusText.textContent = label;
@@ -84,11 +84,10 @@
   }
 
   function weAreStale(state) {
-    if (state.status === "live") {
-      var age = Date.now() - new Date(state.data.fetchedAt).getTime();
-      return age > 1000 * 60 * 30;
-    }
-    return true;
+    /* 데이터가 아예 없거나(fallback), 마지막 확인값이 30분을 넘긴 경우만 경고를 띄운다. */
+    var t = new Date(state.data.fetchedAt).getTime();
+    var ageMin = isNaN(t) ? Infinity : (Date.now() - t) / 60000;
+    return state.status === "fallback" || ageMin > 30;
   }
 
   if (ui.refresh) {
@@ -341,5 +340,16 @@
   calcMdd();
   renderFib();
   D.on(renderPrice);
+
+  /* 시세를 받아오지 못했을 때 1분 뒤 자동으로 한 번 더 시도한다. */
+  var retryTimer = null;
+  D.on(function (state) {
+    if (state.status === "live" || retryTimer) return;
+    retryTimer = setTimeout(function () {
+      retryTimer = null;
+      D.load();
+    }, 60000);
+  });
+
   D.load();
 })();
