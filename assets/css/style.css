@@ -708,8 +708,11 @@ input[type="range"] { width: 100%; accent-color: var(--btc); }
 .related-item span { display: block; font-size: 0.76rem; color: var(--btc); font-weight: 700; margin-bottom: 3px; }
 .related-item strong { font-size: 0.96rem; font-weight: 700; }
 
-/* ---------- 광고 자리 ---------- */
+/* ---------- 광고 자리 ----------
+   애드센스 승인 전에는 빈 자리 표시가 화면에 보이지 않도록 감춥니다.
+   승인 뒤 실제 광고 코드를 넣으면 .ad-slot.is-live 규칙으로 다시 표시됩니다. */
 .ad-slot {
+  display: none;
   border: 1px dashed #2a3446;
   border-radius: var(--radius-sm);
   background: #0a101b;
@@ -720,7 +723,7 @@ input[type="range"] { width: 100%; accent-color: var(--btc); }
   margin: 26px 0;
   letter-spacing: 0.04em;
 }
-.ad-slot.is-live { border: none; background: transparent; padding: 0; }
+.ad-slot.is-live { display: block; border: none; background: transparent; padding: 0; }
 .ad-slot .ad-label {
   display: block;
   font-size: 0.66rem;

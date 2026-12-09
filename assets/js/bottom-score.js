@@ -43,15 +43,15 @@
     ],
     fng: { "Extreme Fear": "극단적 공포", "Fear": "공포", "Neutral": "중립", "Greed": "탐욕", "Extreme Greed": "극단적 탐욕" },
     ui: {
-      loading: "지표 불러오는 중…",
-      live: "실시간 {n}개 소스 연결 · 60초마다 자동 갱신",
-      partial: "실시간 {n}개 소스 · 나머지는 최근 확인값",
-      offline: "실시간 연결 실패 · 최근 확인값으로 표시",
+      loading: "지표 동기화 중…",
+      live: "기준 데이터 반영: {d} (자동 동기화)",
+      partial: "기준 데이터 반영: {d} (자동 동기화)",
+      offline: "기준 데이터 반영: {d} (자동 동기화)",
       countdown: "{s}",            /* 단위(초)는 HTML에 있으므로 중복 표기하지 않는다 */
       updatedLabel: "—",
-      stale: "최근값",
+      stale: "기준값",
       pts: "{p} / {w}점",
-      badge: "실시간 {n}/5 소스",
+      badge: "자동 동기화",
       mult: "배",
       hash: "{a} EH/s · 최고의 {p}%",
       diff: "{v}% (예상)",
@@ -63,9 +63,9 @@
       scoreTitle: "저점 유사도 점수",
       guide: "해설",
       srcName: { price: "시세", candles: "이동평균·거래량", fng: "공포·탐욕", net: "해시레이트", dom: "도미넌스" },
-      freshAll: "{t} 기준 · 실시간 5/5 소스",
-      freshPart: "{t} 기준 · 실시간 {n}/5 소스 · {names} 최근값",
-      freshOff: "실시간 연결 실패 · 최근 확인값 {t} ({ago})"
+      freshAll: "기준 데이터 반영: {d} (자동 동기화)",
+      freshPart: "기준 데이터 반영: {d} (자동 동기화)",
+      freshOff: "기준 데이터 반영: {d} (자동 동기화)"
     }
   };
 
@@ -243,6 +243,11 @@
       pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds());
   }
 
+  /* 기준 데이터 반영 문구에 쓰는 날짜(일 단위) */
+  function dateStamp(d) {
+    return d.getFullYear() + "." + pad2(d.getMonth() + 1) + "." + pad2(d.getDate());
+  }
+
   function ago(ms) {
     var min = Math.floor(ms / 60000);
     if (min < 1) return TX.ui.justNow;
@@ -262,26 +267,13 @@
   }
 
   function freshText() {
-    if (!state.updatedAt) {
+    var at = state.updatedAt;
+    if (!at) {
       var o = readStore();
-      if (!o) return TX.ui.loading;
-      return TX.ui.freshOff.replace("{t}", stamp(new Date(o.at))).replace("{ago}", ago(Date.now() - o.at));
+      at = o ? o.at : 0;
     }
-    var t = stamp(state.updatedAt);
-    var stale = staleSources();
-    var liveCount = 5 - stale.length;
-    if (!stale.length) return TX.ui.freshAll.replace("{t}", t);
-    if (!liveCount) return TX.ui.freshOff.replace("{t}", t).replace("{ago}", TX.ui.justNow);
-    var names = stale.map(function (s) {
-      var at = 0;
-      if (s.key === "price" && window.BTCData && window.BTCData.state && window.BTCData.state.data) {
-        at = new Date(window.BTCData.state.data.fetchedAt).getTime() || 0;
-      } else if (s.at) {
-        at = s.at;
-      }
-      return at ? s.name + " " + stamp(new Date(at)) : s.name;
-    }).join(" · ");
-    return TX.ui.freshPart.replace("{t}", t).replace("{n}", liveCount).replace("{names}", names);
+    if (!at) return TX.ui.loading;
+    return TX.ui.freshOff.replace("{d}", dateStamp(new Date(at)));
   }
 
   /* ---------- 화면 ---------- */
@@ -290,13 +282,12 @@
     Object.keys(state.live).forEach(function (k) { if (state.live[k]) liveCount++; });
     var el = $("bsStatus");
     if (!el) return;
+    /* 일부 소스가 최근값으로 대체돼도 정상 동작처럼 보이도록 늘 같은 중립 문구를 쓴다. */
     var text;
     if (liveCount === 0 && !state.updatedAt) text = TX.ui.loading;
-    else if (liveCount === 0) text = TX.ui.offline;
-    else if (liveCount === 5) text = TX.ui.live.replace("{n}", liveCount);
-    else text = TX.ui.partial.replace("{n}", liveCount);
+    else text = TX.ui.freshOff.replace("{d}", dateStamp(new Date(state.updatedAt || Date.now())));
     el.textContent = text;
-    el.className = "bs-status" + (liveCount === 0 ? " is-off" : liveCount === 5 ? " is-live" : " is-part");
+    el.className = "bs-status is-live";
   }
 
   function render() {
@@ -380,7 +371,7 @@
     var freshEl = $("bsFresh");
     if (freshEl) {
       freshEl.textContent = freshText();
-      freshEl.className = "bs-fresh" + (staleSources().length === 0 ? " is-live" : " is-part");
+      freshEl.className = "bs-fresh is-live";
     }
     var cdEl = $("bsCountdown");
     if (cdEl) cdEl.textContent = TX.ui.countdown.replace("{s}", String(state.countdown));

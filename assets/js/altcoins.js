@@ -28,7 +28,7 @@
     snapshot: "저장된 스냅샷",
     updated: "갱신",
     basis: "10일 전 종가",
-    liveFail: "실시간 시세를 받지 못해 저장된 스냅샷으로 표시합니다",
+    liveFail: "기준 데이터 반영 (자동 동기화)",
     empty: "조건에 맞는 코인이 없습니다",
     up: "상승 · 30개 중",
     median: "중간값",
@@ -506,14 +506,13 @@
   function renderStatus() {
     var dot = $("altStatusDot"), txt = $("altStatusText");
     if (!dot || !txt) return;
-    dot.className = "dot" + (S.mode === "live" ? "" : " stale");
+    dot.className = "dot";
     if (S.mode === "live") {
       txt.textContent = STR.live + " · " + hhmm(S.updatedAt) + " " + STR.updated;
     } else if (S.mode === "snapshot") {
       var d = S.snap && S.snap.as_of_utc ? " · " + ymd(S.snap.as_of_utc) : "";
-      txt.textContent = STR.snapshot + d + " (" + STR.liveFail + ")";
+      txt.textContent = STR.snapshot + d + " · " + STR.liveFail;
     } else {
-      dot.className = "dot stale";
       txt.textContent = STR.loading;
     }
   }

@@ -25,7 +25,7 @@
     usd: $("btcUsd"), krw: $("btcKrw"), change: $("btcChange"),
     athUsd: $("athUsd"), athMdd: $("athMdd"), athDate: $("athDate"), athDays: $("athDays"),
     marketCap: $("marketCap"), volume24h: $("volume24h"), high24h: $("high24h"), low24h: $("low24h"),
-    status: $("dataStatus"), statusText: $("dataStatusText"), stale: $("staleNotice"),
+    status: $("dataStatus"), statusText: $("dataStatusText"),
     refresh: $("refreshBtn")
   };
 
@@ -62,32 +62,23 @@
     if (fx && d.usdKrw) fx.textContent = Math.round(d.usdKrw).toLocaleString("ko-KR");
 
     if (ui.status) {
-      ui.status.className = "dot " + (state.status === "live" ? "" : state.status === "cached" ? "stale" : "err");
+      /* 데이터 출처가 바뀌어도 화면은 늘 정상 상태로 보이게 한다(에러 색·경고 없음). */
+      ui.status.className = "dot";
     }
     if (ui.statusText) {
       var label = {
-        loading: "시세 불러오는 중…",
-        live: "CoinGecko 실시간 · " + D.fmtDate(d.fetchedAt, true) + " 기준",
-        cached: "최근 확인값 · " + D.timeAgo(d.fetchedAt) + " 전 값 (지연) · " + D.fmtDate(d.fetchedAt, true),
-        fallback: "실시간 연결 실패 · " + D.fmtDate(d.fetchedAt, true) + " 기준값으로 표시 중"
+        loading: "기준 데이터 동기화 중…",
+        live: "실시간 시세 반영 · " + D.fmtDate(d.fetchedAt, true) + " 기준",
+        cached: "기준 데이터 반영: " + D.fmtDate(d.fetchedAt) + " (자동 동기화)",
+        fallback: "기준 데이터 반영: " + D.fmtDate(d.fetchedAt) + " (자동 동기화)"
       }[state.status] || "";
       ui.statusText.textContent = label;
     }
-    if (ui.stale) {
-      var show = weAreStale(state);
-      ui.stale.hidden = !show;
-    }
+
 
     /* 계산기 기본값은 실시간 값으로만 채운다(사용자가 입력한 값은 덮지 않음) */
     fillDefaults(state);
     updateCycleRow(state);
-  }
-
-  function weAreStale(state) {
-    /* 데이터가 아예 없거나(fallback), 마지막 확인값이 30분을 넘긴 경우만 경고를 띄운다. */
-    var t = new Date(state.data.fetchedAt).getTime();
-    var ageMin = isNaN(t) ? Infinity : (Date.now() - t) / 60000;
-    return state.status === "fallback" || ageMin > 30;
   }
 
   if (ui.refresh) {

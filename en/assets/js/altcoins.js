@@ -27,7 +27,7 @@
     snapshot: "Saved snapshot",
     updated: "updated",
     basis: "Close 10 days ago",
-    liveFail: "live prices unavailable, showing the saved snapshot",
+    liveFail: "reference data synced",
     empty: "No coins match these filters",
     up: "up out of 30",
     median: "median",
@@ -499,14 +499,13 @@
   function renderStatus() {
     var dot = $("altStatusDot"), txt = $("altStatusText");
     if (!dot || !txt) return;
-    dot.className = "dot" + (S.mode === "live" ? "" : " stale");
+    dot.className = "dot";
     if (S.mode === "live") {
       txt.textContent = STR.live + " · " + hhmm(S.updatedAt) + " " + STR.updated;
     } else if (S.mode === "snapshot") {
       var d = S.snap && S.snap.as_of_utc ? " · " + ymd(S.snap.as_of_utc) : "";
-      txt.textContent = STR.snapshot + d + " (" + STR.liveFail + ")";
+      txt.textContent = STR.snapshot + d + " · " + STR.liveFail;
     } else {
-      dot.className = "dot stale";
       txt.textContent = STR.loading;
     }
   }

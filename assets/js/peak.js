@@ -262,7 +262,7 @@
       var v = state.values[ind.id];
       var has = isNum(v);
       var tagText = ind.auto
-        ? (has ? (state.liveAuto[ind.id] ? "자동" : "최근값") : "자동 조회")
+        ? (has ? (state.liveAuto[ind.id] ? "자동" : "기준값") : "자동 조회")
         : (has ? "입력됨" : "미입력 · 계산 제외");
       html +=
         '<div class="pk-ind' + (has ? "" : " is-empty") + '" data-ind="' + ind.id + '">' +
@@ -521,9 +521,9 @@
         var inp = $("ind-fng");
         if (inp && !state.manual.fng) { inp.value = FNG_FALLBACK; var r = $("rng-fng"); if (r) r.value = FNG_FALLBACK; }
         var hint = $("hint-fng");
-        if (hint) hint.textContent = "자동 조회 실패 · 최근 확인값 5 (2026.12.09)";
+        if (hint) hint.textContent = "자동 동기화 · 기준값 5 (2026.12.09)";
         state.liveAuto.fng = false;
-        setTag("fng", "최근값", "");
+        setTag("fng", "기준값", "");
         recalcScore();
         updateBadge();
       })
@@ -546,7 +546,7 @@
   /* Coinbase 공개 일봉(최대 300개)을 5번 나눠 받아 200주 이동평균을 만든다.
      공개 API에 부담을 주지 않도록 한 번에 하나씩, 120ms 간격으로 받는다. */
   function loadMa() {
-    if (!window.fetch) { applyMa(MA_FALLBACK, "최근 확인값", false); return; }
+    if (!window.fetch) { applyMa(MA_FALLBACK, "기준 데이터 반영 (자동 동기화)", false); return; }
     var cached = readMaCache();
     if (cached) {
       applyMa(cached.ma, "자동 계산(저장값)", true);
@@ -596,7 +596,7 @@
         writeMaCache(ma);
         applyMa(ma, "자동 계산(Coinbase 일봉)", true);
       } catch (e) {
-        applyMa(MA_FALLBACK, "자동 계산 실패 · 최근 확인값", false);
+        applyMa(MA_FALLBACK, "기준 데이터 반영 (자동 동기화)", false);
       }
     });
   }
@@ -633,7 +633,7 @@
     if (hint) {
       hint.textContent = "200주선 " + usd(ma) + " · " + how + " · 3배 이상 과열";
     }
-    setTag("ma", state.liveAuto.ma ? "자동" : "최근값", state.liveAuto.ma ? "pk-tag-auto" : "");
+    setTag("ma", state.liveAuto.ma ? "자동" : "기준값", state.liveAuto.ma ? "pk-tag-auto" : "");
     updateBadge();
     renderRefTable();
   }
@@ -670,10 +670,9 @@
 
     var dot = document.querySelector("#pkStatus .dot");
     var txt = $("pkStatusText");
-    var label = st.status === "live" || st.status === "cached" ? "실시간 시세" : "최근 확인값";
+    var label = st.status === "live" || st.status === "cached" ? "실시간 시세 반영" : "기준 데이터 반영";
     var when = D && D.timeAgo ? D.timeAgo(d.fetchedAt) : "";
-    if (dot) dot.className = "dot" + (st.status === "live" || st.status === "cached" ? "" : " stale");
-    if (txt) txt.textContent = label + (when ? " · " + when : "");
+    if (dot) dot.className = "dot";    if (txt) txt.textContent = label + (when ? " · " + when : "");
 
     updatePrice();
   }

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-583KMQKX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>Bitcoin MDD Calculator: Drawdown From the High and Recovery | BT Cycle</title>
+<meta name="description" content="How Bitcoin's maximum drawdown is calculated, the recovery formula, and every bear market since 2011 compared on one basis — including why this cycle is the longest but not the deepest.">
+<meta name="author" content="BT Cycle editorial">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/en/guides/bitcoin-mdd-bear-market.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/bitcoin-mdd-bear-market.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/bitcoin-mdd-bear-market.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/bitcoin-mdd-bear-market.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="Bitcoin MDD — drawdown from the high and what recovery takes">
+<meta property="og:description" content="How Bitcoin's maximum drawdown is calculated, the recovery formula, and every bear market since 2011 compared on one basis — including why this cycle is the longest but not the deepest.">
+<meta property="og:url" content="https://www.bitcyclelab.com/en/guides/bitcoin-mdd-bear-market.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bitcoin MDD — drawdown from the high and what recovery takes">
+<meta name="twitter:description" content="How Bitcoin's maximum drawdown is calculated, the recovery formula, and every bear market since 2011 compared on one basis — including why this cycle is the longest but not the deepest.">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Bitcoin MDD — drawdown from the high and what recovery takes",
+  "description": "How Bitcoin's maximum drawdown is calculated, the recovery formula, and every bear market since 2011 compared on one basis — including why this cycle is the longest but not the deepest.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "author": { "@type": "Organization", "name": "BT Cycle editorial" },
+  "publisher": { "@type": "Organization", "name": "BT Cycle" },
+  "mainEntityOfPage": "https://www.bitcyclelab.com/en/guides/bitcoin-mdd-bear-market.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/en/"><span class="brand-mark" aria-hidden="true">₿</span>BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="Main menu">
+      <a href="/en/">Dashboard</a>
+      <a href="/en/halving.html">Halving</a>
+      <a href="/en/altcoins.html">Altcoins</a>
+      <a href="/en/peak.html">Peak</a>
+      <a href="/en/cashflow.html">Cashflow</a>
+      <a href="/en/strategies.html">Strategies</a>
+      <a href="/en/guides/" aria-current="page">Guides</a>
+      <a href="/en/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+    <div class="lang-switch" aria-label="Language">
+      <a href="/guides/bitcoin-mdd-bear-market.html" hreflang="ko" lang="ko" aria-label="한국어 버전">KR</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">Cycle analysis</span>
+          <h1>Bitcoin MDD — drawdown from the high, and what recovery takes</h1>
+          <div class="article-meta">
+            <span>BT Cycle editorial</span><span>·</span>
+            <time datetime="2026-12-09">9 December 2026</time><span>·</span>
+            <span>About 9 minutes</span>
+          </div>
+        </header>
+
+        <div class="article-body">
+          <p>
+            Bitcoin's MDD (maximum drawdown) is <strong>how far price fell from the previous high to the lowest
+            point afterwards</strong>, expressed as a percentage. A fall from $100,000 to $30,000 is a -70% drawdown,
+            and getting back to the old high from there takes a +233% move. This guide sets out the drawdown formula
+            and the recovery maths first, then lines up every past bear market on the same basis so you can see what
+            this cycle shares with history and where it differs.
+          </p>
+
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="/en/#mdd">Open the MDD calculator →</a>
+            <a class="btn btn-sm btn-ghost" href="/en/#cycles">See the bear-market table →</a>
+          </div>
+
+          <h2 id="definition">1. How MDD is calculated</h2>
+          <p>
+            MDD is the <strong>decline from the previous high to the lowest price after it</strong>. The formula is short.
+          </p>
+          <blockquote>
+            <p>MDD (%) = (low ÷ high − 1) × 100</p>
+          </blockquote>
+          <p>
+            With a high of $100,000 and a low of $30,000, (30,000 ÷ 100,000 − 1) × 100 = <strong>-70%</strong>.
+            A day that falls 5% and a -70% MDD are different things entirely: the first is one day's move,
+            the second is <em>the worst loss suffered by anyone who bought the top</em>.
+          </p>
+          <p>
+            One caveat matters. An MDD is only final <strong>once the low is confirmed</strong>. The -62% you can
+            calculate today is the drawdown so far; a lower price next week turns it into -68% or -75%.
+            That is why the dashboard on this site recalculates the current-cycle row live instead of printing a
+            fixed number.
+          </p>
+
+          <h2 id="history">2. Every Bitcoin bear market, on one basis</h2>
+          <p>
+            The major declines, measured from intraday high to intraday low, look like this. Figures differ slightly
+            between exchanges and data providers; the widely quoted representative values are used here.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="visually-hidden">High, low, maximum drawdown and duration of past Bitcoin bear markets</caption>
+              <thead>
+                <tr><th scope="col">Cycle</th><th scope="col">High</th><th scope="col">Low</th><th scope="col">MDD</th><th scope="col">High → low</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2011</td><td>$32</td><td>$2.05</td><td>-93.6%</td><td>About 160 days</td></tr>
+                <tr><td>2013–2015</td><td>$1,163</td><td>$152</td><td>-86.9%</td><td>406 days</td></tr>
+                <tr><td>2017–2018</td><td>$19,783</td><td>$3,122</td><td>-84.2%</td><td>363 days</td></tr>
+                <tr><td>2021–2022</td><td>$69,000</td><td>$15,476</td><td>-77.6%</td><td>376 days</td></tr>
+                <tr><td>2025–now</td><td>$126,080</td><td>$46,159 (so far)</td><td>-63.4% (so far)</td><td>428 days (so far)</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">Intraday high and low. On daily closes the drawdown is 1–3 percentage points smaller.</div>
+          </div>
+
+          <p>Three patterns stand out.</p>
+          <ul>
+            <li><strong>Each drawdown was shallower than the last.</strong> -94% → -87% → -84% → -78%. As market cap grew and the holder base widened, the share of the market that can collapse at once fell.</li>
+            <li><strong>The duration barely changed.</strong> All three major declines since 2013 bottomed 360–410 days after the high.</li>
+            <li><strong>Recovery took longer.</strong> Getting back to the old high took about 1,177 days after the 2015 low, 1,080 days after 2018 and 847 days after 2022. Bottoming and recovering are separate problems.</li>
+          </ul>
+
+          <h2 id="why-shallow">3. Why the drawdowns keep getting shallower</h2>
+          <p>
+            The first reason is <strong>market size</strong>. Bitcoin's market cap was a few billion dollars in 2014;
+            today it trades near a trillion. The same percentage of money leaving moves price far less.
+          </p>
+          <p>
+            The second is <strong>who holds it</strong>. Until the 2017 cycle the market was mostly retail. Now
+            exchange-traded funds, institutions and pension money make up part of the base, and they trim position
+            sizes rather than dumping everything in a panic. That smooths the decline — and also dampens the rebound.
+          </p>
+          <p>
+            The third is <strong>leverage</strong>. As futures and options grew, crashes became shorter and deeper but
+            also liquidated and reversed faster. The 21 November 2026 sell-off pushed price down nearly $10,000
+            within a day, then closed far above the low.
+          </p>
+
+          <div class="callout callout-accent">
+            <h3>The story of this cycle: shallower, but longer</h3>
+            <p>
+              From the 6 October 2025 high ($126,080) to the 21 November 2026 low ($55,149) took <strong>411 days</strong>
+              — longer than the 406 days of 2013–2015, and the <strong>longest decline on record</strong>.
+              The drawdown at that point was -56.3%, shallower than the -87%, -84% and -78% of the three earlier cycles.
+              This has been less a fast collapse than a long, grinding decline. Through December price fell further into
+              the $46,000s, extending the drawdown to about -63%.
+            </p>
+          </div>
+
+          <h2 id="how-to-use">4. Three ways to use MDD when judging a bottom</h2>
+          <h3>① Look at the absolute drawdown</h3>
+          <p>
+            Past lows mostly formed between -75% and -87%. On that yardstick, -60% is "a long way down but not yet
+            in the historical bottom zone". If drawdowns themselves are structurally getting shallower, this benchmark
+            grows more conservative every cycle.
+          </p>
+          <h3>② Compare with the previous cycle</h3>
+          <p>
+            Ask what share of the last bear market's decline has been delivered. This cycle's -63.4% is about 82% of
+            the 2021–2022 drawdown (-77.6%) and about 75% of 2017–2018 (-84.2%). Some investors treat the 80–90% mark
+            as a reference signal.
+          </p>
+          <h3>③ Add the time axis</h3>
+          <p>
+            Depth alone says "not deep enough yet". Depth plus time says something different: past 400 days from the
+            high is the far edge of the window in which past lows formed. <strong>Shallow in price but long in
+            time</strong> is a combination no earlier cycle produced clearly, which makes "this time is the same as
+            last time" the most dangerous assumption available.
+          </p>
+
+          <h2 id="limits">5. What MDD cannot do</h2>
+          <ul>
+            <li><strong>It keeps changing until the low is in.</strong> Do not treat today's number as a verdict on the bottom.</li>
+            <li><strong>The reference high changes the answer.</strong> Intraday versus close, and one exchange versus another, move MDD by several percentage points.</li>
+            <li><strong>It contains no future.</strong> MDD measures the depth of the past; it says nothing about where the next low will be.</li>
+            <li><strong>It does not transfer.</strong> Applying Bitcoin's cycle pattern to altcoins or single stocks produces errors.</li>
+          </ul>
+
+          <h2 id="checklist">6. So what do you check now</h2>
+          <p>
+            MDD is one lens. It is far safer to look at what the <a href="/en/guides/200-week-moving-average.html">200-week
+            moving average</a>, MVRV Z-Score, the Fear &amp; Greed Index and the mining indicators say at the same
+            moment. The dashboard's <a href="/en/#bottom-score">bottom similarity score</a> puts those indicators on
+            one screen with the current reading and a place to note your own.
+          </p>
+          <p>
+            Finally, please do not use the table above as a bottom forecast. Past drawdowns give a <strong>reference
+            range</strong>, not a stopping point. Decide your staged buying, cash weight and loss tolerance first, then
+            use indicators as a supporting check.
+          </p>
+
+          <div class="disclaimer-box">
+            <strong>Important</strong> — This article is analysis for information only, not a recommendation to buy or
+            sell any asset. Figures are drawn from public sources and may differ from live prices. Crypto assets can
+            lose their entire value; every decision and its consequences are yours.
+          </div>
+        </div>
+
+        <div class="related">
+          <h2>Read next</h2>
+          <div class="related-list">
+            <a class="related-item" href="/en/guides/fibonacci-retracement.html"><span>GUIDE 03</span><strong>Fibonacci retracement: sizing a rebound with 0.382 and 0.618</strong></a>
+            <a class="related-item" href="/en/guides/halving-cycle-timing.html"><span>GUIDE 04</span><strong>How many months from a halving to the cycle peak?</strong></a>
+            <a class="related-item" href="/en/#mdd"><span>TOOL</span><strong>Run your own scenario in the MDD calculator</strong></a>
+          </div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="Contents">
+          <h4>Contents</h4>
+          <ul>
+            <li><a href="#definition">1. How MDD is calculated</a></li>
+            <li><a href="#history">2. Past bear markets</a></li>
+            <li><a href="#why-shallow">3. Why drawdowns shrink</a></li>
+            <li><a href="#how-to-use">4. Using MDD</a></li>
+            <li><a href="#limits">5. Limits</a></li>
+            <li><a href="#checklist">6. What to check now</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>Run it with your own numbers</strong>
+          <p class="small muted mt-1 mb-0">Enter a high and the current price to get the drawdown and the gain needed to recover.</p>
+          <p class="mt-1 mb-0"><a href="/en/#mdd">Open the MDD calculator →</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/en/">
+          <span class="brand-mark" aria-hidden="true">₿</span>
+          BT Cycle <span class="brand-sub">BTCYCLE</span>
+        </a>
+        <p>Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/en/peak.html">Peak dashboard</a></li>
+          <li><a href="/en/cashflow.html">Cashflow calculator</a></li>
+          <li><a href="/en/strategies.html">Strategies &amp; backtest</a></li>
+          <li><a href="/en/halving.html">Halving &amp; cycle</a></li>
+          <li><a href="/en/altcoins.html">Altcoin top 30</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="/en/guides/">All guides</a></li>
+          <li><a href="/en/guides/bitcoin-mdd-bear-market.html">Drawdown &amp; bear markets</a></li>
+          <li><a href="/en/guides/200-week-moving-average.html">200-week moving average</a></li>
+          <li><a href="/en/guides/fibonacci-retracement.html">Fibonacci retracement</a></li>
+          <li><a href="/en/guides/halving-cycle-timing.html">Halving cycle timing</a></li>
+          <li><a href="/en/guides/profit-taking-playbook.html">Staged profit taking</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">
+      For information only; not investment advice. Prices may be delayed or inaccurate.
+      © <span data-year>2026</span> BT Cycle. All rights reserved.
+    </p>
+    <div class="footer-bottom">
+      <span>Operator: Kim Chiyong · Data: CoinGecko, alternative.me, mempool.space, Coinbase</span>
+      <span><a href="/en/privacy.html">Privacy</a> · <a href="/en/privacy.html#terms">Terms</a> · <a href="/en/about.html">About</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/common.js" defer></script>
+</body>
+</html>

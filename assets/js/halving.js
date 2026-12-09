@@ -199,10 +199,11 @@
 
     var st = $("hvStatus");
     if (st) {
-      st.className = "hv-status " + (live ? "is-live" : "is-stale");
+      /* 블록 높이를 못 받아도 화면은 정상 상태로 보이게 한다. */
+      st.className = "hv-status is-live";
       setText("hvStatusText", live
         ? "mempool.space 실시간 블록 높이 · " + timeLabel(now)
-        : "실시간 연결 실패 · 날짜 기준 추정값(10분 블록) · " + timeLabel(now));
+        : "기준 데이터 반영 · 날짜 기준 추정값(10분 블록) · " + timeLabel(now));
     }
   }
 

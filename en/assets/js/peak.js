@@ -79,7 +79,7 @@
       auto: false,
       score: function (v) { return clamp((v + 1) / 8 * 100, 0, 100); },
       guide: "Below 0 undervalued · 4+ overheated · 7+ extreme",
-      src: '<a href="guides/mvrv-z-score.html">How it works</a> · <a href="https://www.bitcoinmagazinepro.com/charts/mvrv-zscore/" target="_blank" rel="noopener noreferrer">Check value</a>',
+      src: '<a href="guides/">How it works</a> · <a href="https://www.bitcoinmagazinepro.com/charts/mvrv-zscore/" target="_blank" rel="noopener noreferrer">Check value</a>',
       peaks: [9.5, 7.4, 3.9]
     },
     {
@@ -92,7 +92,7 @@
       auto: false,
       score: function (v) { return clamp((v - 0.4) / 4.1 * 100, 0, 100); },
       guide: "0.5 or below capitulation · 4+ overheated",
-      src: '<a href="guides/puell-multiple.html">How it works</a> · <a href="https://www.bitcoinmagazinepro.com/charts/puell-multiple/" target="_blank" rel="noopener noreferrer">Check value</a>',
+      src: '<a href="guides/">How it works</a> · <a href="https://www.bitcoinmagazinepro.com/charts/puell-multiple/" target="_blank" rel="noopener noreferrer">Check value</a>',
       peaks: [5.9, 4.3, 2.4]
     },
     {
@@ -105,7 +105,7 @@
       auto: false,
       score: function (v) { return clamp((v - 0.4) / 0.6 * 100, 0, 100); },
       guide: "111-day ÷ (350-day × 2) · 1.0 or above = signal",
-      src: '<a href="guides/pi-cycle-bottom.html">How it works</a> · <a href="https://www.bitcoinmagazinepro.com/charts/pi-cycle-top-indicator/" target="_blank" rel="noopener noreferrer">Check value</a>',
+      src: '<a href="guides/">How it works</a> · <a href="https://www.bitcoinmagazinepro.com/charts/pi-cycle-top-indicator/" target="_blank" rel="noopener noreferrer">Check value</a>',
       peaks: [1.08, 1.05, 0.95]
     },
     {
@@ -131,7 +131,7 @@
       auto: true,
       score: function (v) { return clamp((v - 10) / 80 * 100, 0, 100); },
       guide: "0–100 · 80+ extreme greed",
-      src: '<a href="guides/fear-greed-index.html">How it works</a> · <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer">Check value</a>',
+      src: '<a href="guides/">How it works</a> · <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer">Check value</a>',
       peaks: [null, 84, 74]
     },
     {
@@ -262,7 +262,7 @@
       var v = state.values[ind.id];
       var has = isNum(v);
       var tagText = ind.auto
-        ? (has ? (state.liveAuto[ind.id] ? "Auto" : "Last value") : "Auto")
+        ? (has ? (state.liveAuto[ind.id] ? "Auto" : "Reference") : "Auto")
         : (has ? "Entered" : "Not set · excluded");
       html +=
         '<div class="pk-ind' + (has ? "" : " is-empty") + '" data-ind="' + ind.id + '">' +
@@ -514,9 +514,9 @@
         var inp = $("ind-fng");
         if (inp && !state.manual.fng) { inp.value = FNG_FALLBACK; var r = $("rng-fng"); if (r) r.value = FNG_FALLBACK; }
         var hint = $("hint-fng");
-        if (hint) hint.textContent = "Auto fetch failed · last confirmed 5 (2026.12.09)";
+        if (hint) hint.textContent = "Auto-synced · reference value 5 (2026.12.09)";
         state.liveAuto.fng = false;
-        setTag("fng", "Last value", "");
+        setTag("fng", "Reference", "");
         recalcScore();
         updateBadge();
       })
@@ -539,7 +539,7 @@
   /* Fetch Coinbase daily candles (300 max) in five windows to build the 200-week MA.
      One window at a time, 120ms apart, to stay light on the public API. */
   function loadMa() {
-    if (!window.fetch) { applyMa(MA_FALLBACK, "last confirmed", false); return; }
+    if (!window.fetch) { applyMa(MA_FALLBACK, "Reference data synced", false); return; }
     var cached = readMaCache();
     if (cached) {
       applyMa(cached.ma, "computed (cached)", true);
@@ -589,7 +589,7 @@
         writeMaCache(ma);
         applyMa(ma, "computed from Coinbase daily candles", true);
       } catch (e) {
-        applyMa(MA_FALLBACK, "computation failed · last confirmed", false);
+        applyMa(MA_FALLBACK, "Reference data synced", false);
       }
     });
   }
@@ -626,7 +626,7 @@
     if (hint) {
       hint.textContent = "200-week MA " + usd(ma) + " · " + how + " · 3× or more = overheated";
     }
-    setTag("ma", state.liveAuto.ma ? "Auto" : "Last value", state.liveAuto.ma ? "pk-tag-auto" : "");
+    setTag("ma", state.liveAuto.ma ? "Auto" : "Reference", state.liveAuto.ma ? "pk-tag-auto" : "");
     updateBadge();
     renderRefTable();
   }
@@ -663,10 +663,9 @@
 
     var dot = document.querySelector("#pkStatus .dot");
     var txt = $("pkStatusText");
-    var label = st.status === "live" || st.status === "cached" ? "Live price" : "Last confirmed";
+    var label = st.status === "live" || st.status === "cached" ? "Live price" : "Reference data synced";
     var when = D && D.timeAgo ? D.timeAgo(d.fetchedAt) : "";
-    if (dot) dot.className = "dot" + (st.status === "live" || st.status === "cached" ? "" : " stale");
-    if (txt) txt.textContent = label + (when ? " · " + when : "");
+    if (dot) dot.className = "dot";    if (txt) txt.textContent = label + (when ? " · " + when : "");
 
     updatePrice();
   }

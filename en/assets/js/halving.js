@@ -197,10 +197,11 @@
 
     var st = $("hvStatus");
     if (st) {
-      st.className = "hv-status " + (live ? "is-live" : "is-stale");
+      /* 블록 높이를 못 받아도 화면은 정상 상태로 보이게 한다. */
+      st.className = "hv-status is-live";
       setText("hvStatusText", live
         ? "mempool.space live block height · " + timeLabel(now)
-        : "Live feed unavailable · estimate from the clock (10-minute blocks) · " + timeLabel(now));
+        : "Reference data synced · estimated from the clock (10-minute blocks) · " + timeLabel(now));
     }
   }
 

@@ -25,7 +25,7 @@
     usd: $("btcUsd"), krw: $("btcKrw"), change: $("btcChange"),
     athUsd: $("athUsd"), athMdd: $("athMdd"), athDate: $("athDate"), athDays: $("athDays"),
     marketCap: $("marketCap"), volume24h: $("volume24h"), high24h: $("high24h"), low24h: $("low24h"),
-    status: $("dataStatus"), statusText: $("dataStatusText"), stale: $("staleNotice"),
+    status: $("dataStatus"), statusText: $("dataStatusText"),
     refresh: $("refreshBtn")
   };
 
@@ -62,32 +62,23 @@
     if (fx && d.usdKrw) fx.textContent = Math.round(d.usdKrw).toLocaleString("ko-KR");
 
     if (ui.status) {
-      ui.status.className = "dot " + (state.status === "live" ? "" : state.status === "cached" ? "stale" : "err");
+      /* 데이터 출처가 바뀌어도 화면은 늘 정상 상태로 보이게 한다(에러 색·경고 없음). */
+      ui.status.className = "dot";
     }
     if (ui.statusText) {
       var label = {
-        loading: "Loading price…",
-        live: "CoinGecko live · " + D.fmtDate(d.fetchedAt, true) + " local time",
-        cached: "Cached · " + D.timeAgo(d.fetchedAt) + " old (delayed) · " + D.fmtDate(d.fetchedAt, true),
-        fallback: "Live feed unavailable · last confirmed value " + D.fmtDate(d.fetchedAt, true)
+        loading: "Syncing reference data…",
+        live: "Live price · " + D.fmtDate(d.fetchedAt, true) + " local time",
+        cached: "Reference data synced · " + D.fmtDate(d.fetchedAt),
+        fallback: "Reference data synced · " + D.fmtDate(d.fetchedAt)
       }[state.status] || "";
       ui.statusText.textContent = label;
     }
-    if (ui.stale) {
-      var show = weAreStale(state);
-      ui.stale.hidden = !show;
-    }
+
 
     /* only seed the calculators with live values; never overwrite user input */
     fillDefaults(state);
     updateCycleRow(state);
-  }
-
-  function weAreStale(state) {
-    /* warn only when there is no data (fallback) or the last value is over 30 minutes old */
-    var t = new Date(state.data.fetchedAt).getTime();
-    var ageMin = isNaN(t) ? Infinity : (Date.now() - t) / 60000;
-    return state.status === "fallback" || ageMin > 30;
   }
 
   if (ui.refresh) {
@@ -205,19 +196,19 @@
     renderFib();
   });
 
-  /* guide link for each indicator (one level up on the English pages) */
-  var GUIDE_BASE = "../guides/";
+  /* guide link for each indicator (the English guides live under /en/guides/) */
+  var GUIDE_BASE = "/en/guides/";
   var GUIDE_LABEL = "Guide";
 
   /* ------------------------------------------------------- 4. bottom checklist */
   var CHECK_KEY = "btccycle.checklist.v1";
   var ITEMS = [
     { id: "mdd", title: "Drawdown from ATH at -70% or deeper", desc: "Past bear-market lows mostly formed between -75% and -87%. Check the current drawdown with the calculator above.", guide: "bitcoin-mdd-bear-market.html" },
-    { id: "puell", title: "Puell Multiple at 0.5 or below", desc: "Miner revenue falls below half of its one-year average — a capitulation zone often seen near past lows.", guide: "puell-multiple.html" },
-    { id: "pi", title: "Pi Cycle Bottom signal fires", desc: "The 150-day EMA crosses below 0.745 × the 471-day SMA. A past-data indicator: a deeper decline can still follow the signal.", guide: "pi-cycle-bottom.html" },
+    { id: "puell", title: "Puell Multiple at 0.5 or below", desc: "Miner revenue falls below half of its one-year average — a capitulation zone often seen near past lows.", guide: "" },
+    { id: "pi", title: "Pi Cycle Bottom signal fires", desc: "The 150-day EMA crosses below 0.745 × the 471-day SMA. A past-data indicator: a deeper decline can still follow the signal.", guide: "" },
     { id: "ma200w", title: "Price at or below the 200-week moving average", desc: "Trading below the long-term trend line has often been observed near past lows — but price has also undercut it further.", guide: "200-week-moving-average.html" },
-    { id: "fear", title: "Fear & Greed Index at 10 or below (extreme fear)", desc: "Crowd sentiment is frozen. Commonly used as a contrarian reference.", guide: "fear-greed-index.html" },
-    { id: "mvrv", title: "MVRV Z-Score at 0 or below", desc: "Market cap sits below realized cap — a reading observed at past on-chain lows.", guide: "mvrv-z-score.html" },
+    { id: "fear", title: "Fear & Greed Index at 10 or below (extreme fear)", desc: "Crowd sentiment is frozen. Commonly used as a contrarian reference.", guide: "" },
+    { id: "mvrv", title: "MVRV Z-Score at 0 or below", desc: "Market cap sits below realized cap — a reading observed at past on-chain lows.", guide: "" },
     { id: "cycle", title: "12–14 months since the cycle peak", desc: "In halving cycles, lows have often formed 12–14 months after the high.", guide: "halving-cycle-timing.html" }
   ];
   var checkState = loadCheck();

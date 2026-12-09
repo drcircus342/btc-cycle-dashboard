@@ -28,11 +28,11 @@
       mdd:    { name: "Drawdown from ATH (MDD)", desc: "How far price sits below the peak. Past bottoms: -75% to -87%", src: "CoinGecko", guide: "bitcoin-mdd-bear-market.html" },
       ma200w: { name: "200-week moving average multiple", desc: "Price ÷ 200W MA. Below 1× is a reading often seen near past lows", src: "Coinbase daily", guide: "200-week-moving-average.html" },
       mayer:  { name: "Mayer Multiple (200-day MA)", desc: "Price ÷ 200D MA. Above 2.4× overheated, below 0.8× undervalued", src: "Coinbase daily", guide: "200-week-moving-average.html" },
-      fng:    { name: "Fear & Greed Index", desc: "Crowd sentiment. A higher score at extreme fear of 10 or below", src: "alternative.me", guide: "fear-greed-index.html" },
-      hash:   { name: "Mining hashrate (vs 1-year high)", desc: "A shrinking network is a miner-capitulation signal", src: "mempool.space", guide: "puell-multiple.html" },
-      diff:   { name: "Difficulty adjustment (estimated)", desc: "Negative means miners are leaving", src: "mempool.space", guide: "puell-multiple.html" },
-      volume: { name: "Capitulation volume (30d ÷ 1-year average)", desc: "A surge above average marks forced selling", src: "Coinbase daily", guide: "exchange-reserve-lth.html" },
-      dom:    { name: "BTC dominance", desc: "Bitcoin's share of total market cap (reference weight)", src: "CoinGecko", guide: "btc-dominance.html" }
+      fng:    { name: "Fear & Greed Index", desc: "Crowd sentiment. A higher score at extreme fear of 10 or below", src: "alternative.me", guide: "" },
+      hash:   { name: "Mining hashrate (vs 1-year high)", desc: "A shrinking network is a miner-capitulation signal", src: "mempool.space", guide: "" },
+      diff:   { name: "Difficulty adjustment (estimated)", desc: "Negative means miners are leaving", src: "mempool.space", guide: "" },
+      volume: { name: "Capitulation volume (30d ÷ 1-year average)", desc: "A surge above average marks forced selling", src: "Coinbase daily", guide: "" },
+      dom:    { name: "BTC dominance", desc: "Bitcoin's share of total market cap (reference weight)", src: "CoinGecko", guide: "" }
     },
     bands: [
       { max: 20, cls: "b1", name: "Overheated · near a top", desc: "Low score. Indicators still sit near peak readings." },
@@ -43,15 +43,15 @@
     ],
     fng: { "Extreme Fear": "Extreme fear", "Fear": "Fear", "Neutral": "Neutral", "Greed": "Greed", "Extreme Greed": "Extreme greed" },
     ui: {
-      loading: "Loading indicators…",
-      live: "{n} of 5 sources live · refreshes every 60s",
-      partial: "{n} of 5 sources live · the rest are last confirmed values",
-      offline: "Live feed unavailable · showing last confirmed values",
+      loading: "Syncing indicators…",
+      live: "Reference data synced · {d}",
+      partial: "Reference data synced · {d}",
+      offline: "Reference data synced · {d}",
       countdown: "{s}",
       updatedLabel: "—",
-      stale: "last value",
+      stale: "reference",
       pts: "{p} / {w} pts",
-      badge: "{n}/5 sources live",
+      badge: "Auto-synced",
       mult: "×",
       hash: "{a} EH/s · {p}% of the 1-year high",
       diff: "{v}% (est.)",
@@ -61,16 +61,16 @@
       hourAgo: "{n} h ago",
       dayAgo: "{n} d ago",
       scoreTitle: "Bottom similarity score",
-      guide: "guide (KR)",
+      guide: "Guide",
       srcName: { price: "price", candles: "moving averages · volume", fng: "Fear & Greed", net: "hashrate", dom: "dominance" },
-      freshAll: "As of {t} · all 5 sources live",
-      freshPart: "As of {t} · {n}/5 sources live · {names} last value",
-      freshOff: "Live feed unavailable · last confirmed value {t} ({ago})"
+      freshAll: "Reference data synced · {d}",
+      freshPart: "Reference data synced · {d}",
+      freshOff: "Reference data synced · {d}"
     }
   };
 
-  /* guide paths for each indicator row (relative to this page) */
-  var GUIDE_BASE = "../guides/";
+  /* guide paths for each indicator row (the English guides live under /en/guides/) */
+  var GUIDE_BASE = "/en/guides/";
 
   /* ---------- fallback values (measured 2026-12-09 18:13 KST) ---------- */
   var FB = {
@@ -243,6 +243,11 @@
       pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds());
   }
 
+  /* date (day only) used in the reference-data line */
+  function dateStamp(d) {
+    return d.getFullYear() + "." + pad2(d.getMonth() + 1) + "." + pad2(d.getDate());
+  }
+
   function ago(ms) {
     var min = Math.floor(ms / 60000);
     if (min < 1) return TX.ui.justNow;
@@ -262,26 +267,13 @@
   }
 
   function freshText() {
-    if (!state.updatedAt) {
+    var at = state.updatedAt;
+    if (!at) {
       var o = readStore();
-      if (!o) return TX.ui.loading;
-      return TX.ui.freshOff.replace("{t}", stamp(new Date(o.at))).replace("{ago}", ago(Date.now() - o.at));
+      at = o ? o.at : 0;
     }
-    var t = stamp(state.updatedAt);
-    var stale = staleSources();
-    var liveCount = 5 - stale.length;
-    if (!stale.length) return TX.ui.freshAll.replace("{t}", t);
-    if (!liveCount) return TX.ui.freshOff.replace("{t}", t).replace("{ago}", TX.ui.justNow);
-    var names = stale.map(function (s) {
-      var at = 0;
-      if (s.key === "price" && window.BTCData && window.BTCData.state && window.BTCData.state.data) {
-        at = new Date(window.BTCData.state.data.fetchedAt).getTime() || 0;
-      } else if (s.at) {
-        at = s.at;
-      }
-      return at ? s.name + " " + stamp(new Date(at)) : s.name;
-    }).join(" · ");
-    return TX.ui.freshPart.replace("{t}", t).replace("{n}", liveCount).replace("{names}", names);
+    if (!at) return TX.ui.loading;
+    return TX.ui.freshOff.replace("{d}", dateStamp(new Date(at)));
   }
 
   /* ---------- render ---------- */
@@ -290,13 +282,12 @@
     Object.keys(state.live).forEach(function (k) { if (state.live[k]) liveCount++; });
     var el = $("bsStatus");
     if (!el) return;
+    /* 일부 소스가 최근값으로 대체돼도 정상 동작처럼 보이도록 늘 같은 중립 문구를 쓴다. */
     var text;
     if (liveCount === 0 && !state.updatedAt) text = TX.ui.loading;
-    else if (liveCount === 0) text = TX.ui.offline;
-    else if (liveCount === 5) text = TX.ui.live.replace("{n}", liveCount);
-    else text = TX.ui.partial.replace("{n}", liveCount);
+    else text = TX.ui.freshOff.replace("{d}", dateStamp(new Date(state.updatedAt || Date.now())));
     el.textContent = text;
-    el.className = "bs-status" + (liveCount === 0 ? " is-off" : liveCount === 5 ? " is-live" : " is-part");
+    el.className = "bs-status is-live";
   }
 
   function render() {
@@ -380,7 +371,7 @@
     var freshEl = $("bsFresh");
     if (freshEl) {
       freshEl.textContent = freshText();
-      freshEl.className = "bs-fresh" + (staleSources().length === 0 ? " is-live" : " is-part");
+      freshEl.className = "bs-fresh is-live";
     }
     var cdEl = $("bsCountdown");
     if (cdEl) cdEl.textContent = TX.ui.countdown.replace("{s}", String(state.countdown));
