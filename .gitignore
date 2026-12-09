@@ -15,4 +15,5 @@ qa/en-and-guides/
 
 # QA 산출물
 qa/hv/
+qa/alt/
 __pycache__/
