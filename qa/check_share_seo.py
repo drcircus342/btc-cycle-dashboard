@@ -5,7 +5,7 @@ Checks, for / and /en/ at 1440px and 390px:
   - horizontal overflow (px)
   - score, caveat and data-freshness text (no '초초'/'ss' duplication)
   - hero jump links resolve to existing anchors
-  - share card: download fires a non-empty PNG; copy puts text on the clipboard
+  - share bar: the 1:1 PNG download fires; the caption copy reaches the clipboard
   - every internal link on these pages and on the 20 guides resolves (HTTP 200)
 
 Usage: python3 qa/check_share_seo.py   (starts its own server on :8899)
@@ -84,7 +84,10 @@ async def audit_page(browser, path, width):
         clock: (document.querySelector('.bs-cd') || {}).textContent,
         status: txt('bsStatus'),
         guideLinks: guides,
-        shareBtns: [!!document.getElementById('bsShareImg'), !!document.getElementById('bsShareCopy')],
+        shareBtns: (() => {
+          const bar = document.querySelector('[data-sns="bottom"]');
+          return [!!bar, bar ? bar.querySelectorAll('button[data-act]').length : 0];
+        })(),
         h1: (document.querySelector('h1') || {}).textContent
       };
     }"""
@@ -95,7 +98,7 @@ async def audit_page(browser, path, width):
     dl_path = None
     try:
         async with page.expect_download(timeout=15000) as dl:
-            await page.click("#bsShareImg")
+            await page.click('[data-sns="bottom"] button[data-act="square"]')
         d = await dl.value
         await d.save_as(shot)
         dl_path = (shot, os.path.getsize(shot))
@@ -105,12 +108,13 @@ async def audit_page(browser, path, width):
     # copy summary
     copy_text = ""
     try:
-        await page.click("#bsShareCopy")
+        await page.click('[data-sns="bottom"] button[data-act="caption"]')
         await page.wait_for_timeout(600)
         copy_text = await page.evaluate("() => navigator.clipboard.readText()")
     except Exception as e:
         copy_text = "ERROR " + str(e)
-    note = await page.evaluate("() => { const n=document.getElementById('bsShareNote'); return n?n.textContent:''; }")
+    note = await page.evaluate(
+        "() => { const n=document.querySelector('[data-sns=\"bottom\"] .sns-share-note'); return n?n.textContent:''; }")
 
     await page.screenshot(path=os.path.join(OUT, "page_%s_%d.png" % (path.strip("/").replace("/", "_") or "ko", width)), full_page=False)
     await page.evaluate("() => document.getElementById('bottom-score').scrollIntoView()")
@@ -196,7 +200,7 @@ async def main():
             ok = False
         if len(i["guideLinks"]) != 8 or not all(i["guideLinks"]):
             ok = False
-        if not i["shareBtns"] == [True, True]:
+        if not i["shareBtns"] == [True, 6]:
             ok = False
 
     print("\n=== internal links ===")

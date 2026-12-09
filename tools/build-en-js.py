@@ -971,65 +971,176 @@ def build_altcoins():
     write("altcoins.js", apply(src, ALT_EXTRA, "altcoins"))
 
 
-# ---------------------------------------------------------------- sharecard.js
-# All on-screen copy sits in one TX block between markers, so the English build swaps it.
-SHARECARD_TX = '''  /* @@SHARECARD-TX@@ */
+# ---------------------------------------------------------------- sns-share.js
+# All on-screen copy, captions and hashtags sit in one TX block between markers,
+# so the English build swaps the whole block.
+SNS_TX = '''  /* @@SNS-TX@@ */
   var TX = {
-    title: "Bitcoin Bottom Similarity Score",
     brand: "BT Cycle",
     brandSub: "BTCYCLE",
     site: "bitcyclelab.com",
-    outOf: "/ 100",
-    caveat: "Not a statistical probability or buy signal",
-    priceLabel: "BTC price",
-    mddLabel: "From ATH (MDD)",
-    athLabel: "All-time high",
-    footBasis: "As of",
-    footCta: "bitcyclelab.com — live",
-    saveOk: "Score card saved.",
-    saveFail: "Could not build the image. Please try again in a moment.",
-    copyOk: "Key figures and the link were copied.",
-    copyFail: "Copy was blocked. Select the score on screen and copy it manually.",
-    notReady: "Wait for the indicators to load, then try again.",
-    koTime: "local time",
-    summaryHead: "[BT Cycle] Bitcoin bottom similarity score",
-    summaryScore: "{s}/100 ({band})",
-    summaryPrice: "BTC {p} · {mdd} from ATH · ATH {ath} ({date})",
-    summaryFoot: "As of {t} · not a statistical probability or buy signal",
-    summaryUrl: "https://bitcyclelab.com/en/"
+    barTitle: "Share this result as an image",
+    barHint: "Post it straight to Instagram, Threads or Facebook",
+    sizeBadge: "1080×1080 · 1200×630",
+    actShare: "Share image",
+    actSquare: "Save 1:1 for Instagram",
+    actWide: "Save wide",
+    actThreads: "Post to Threads",
+    actFacebook: "Share on Facebook",
+    actCaption: "Copy caption",
+    noteReady: "Wait for the numbers to load, then try again.",
+    noteFail: "Could not build the image. Please try again in a moment.",
+    noteShareOk: "Share sheet opened — pick Instagram, Threads or Facebook.",
+    noteShareFallback: "Image saved and caption copied. Paste both into Instagram or Threads.",
+    noteSquare: "Saved the 1:1 image (1080×1080).",
+    noteWide: "Saved the wide image (1200×630).",
+    noteThreads: "1:1 image saved. Attach it to the Threads post that just opened.",
+    noteThreadsBlocked: "The new window was blocked. The caption is copied — paste it in the Threads app.",
+    noteFacebook: "Facebook share window opened.",
+    noteFbBlocked: "The new window was blocked. The link is copied — paste it into Facebook.",
+    noteCopy: "Caption and hashtags copied.",
+    noteCopyFail: "Copy was blocked. Select the numbers on screen and copy them manually.",
+    asOf: "As of",
+    tz: "local time",
+    rowsTitle: "Key figures",
+    bestPrefix: "Top: ",
+    bestSuffix: "",
+    lblPrice: "BTC price",
+    lblMdd: "From ATH (MDD)",
+    lblAth: "All-time high",
+    lblMa: "200W MA multiple",
+    lblTarget: "Projected peak",
+    lblVsAth: "From ATH",
+    lblProgress: "Halving progress",
+    lblEst: "Est. date",
+    lblSince: "4th halving",
+    lblBlock: "Block height",
+    lblGoal: "Target/month",
+    lblAsset: "Portfolio in 10y",
+    lblMonthly: "Monthly that year",
+    lblDominance: "BTC dominance",
+    kinds: {
+      bottom: {
+        label: "Bitcoin bottom similarity score",
+        rowsTitle: "Now",
+        caveat: "Not a statistical probability or buy signal",
+        hash: "#Bitcoin #BTC #Crypto #BottomSignal",
+        head: "[BT Cycle] Bottom similarity {main}/100 · {band}",
+        detail: "BTC {price} · {mdd} from ATH · ATH {ath}"
+      },
+      peak: {
+        label: "Bitcoin top proximity",
+        rowsTitle: "Now",
+        caveat: "Overheating score, not a probability",
+        hash: "#Bitcoin #BTC #Crypto #BitcoinTop",
+        head: "[BT Cycle] Overheating score {main}/100 · {band}",
+        detail: "200W MA {ma} · projected peak {target} · now {price}"
+      },
+      halving: {
+        label: "Blocks to the 5th halving",
+        rowsTitle: "Cycle metrics",
+        caveat: "Estimated from block height · dates assume 10-minute blocks",
+        hash: "#Bitcoin #Halving #BTC #Crypto",
+        head: "[BT Cycle] {main} blocks to the 5th halving · {progress}",
+        detail: "Est. {est} · 4th halving {since} · {phase}"
+      },
+      strategies: {
+        label: "Best backtest return",
+        rowsTitle: "Return by strategy",
+        caveat: "Simplified historical simulation · no fees or tax",
+        hash: "#Bitcoin #Backtest #BTC #Crypto",
+        head: "[BT Cycle] Best backtest {main}% · {band}",
+        detail: "{period}"
+      },
+      cashflow: {
+        label: "Principal needed for the cashflow goal",
+        rowsTitle: "Simulation result",
+        caveat: "Illustration only, not investment advice",
+        hash: "#Bitcoin #Cashflow #Dividend #Crypto",
+        head: "[BT Cycle] {goal} a month · principal {main}",
+        detail: "{label} {asset} · {monthly} a month"
+      },
+      altcoins: {
+        label: "Bitcoin dominance and 10-day leaders",
+        rowsTitle: "Top 10-day returns",
+        caveat: "High risk · extreme volatility · not investment advice",
+        band: "10-day gainers {up}",
+        hash: "#Altcoins #BitcoinDominance #Crypto",
+        head: "[BT Cycle] BTC dominance {main} · top 10d {top}",
+        detail: "10d median {median} · 10d best {best}"
+      }
+    }
   };
-  /* @@SHARECARD-TX-END@@ */
+  /* @@SNS-TX-END@@ */
 '''
 
-SHARECARD = [
-    ("sharecard.js — 저점 유사도 점수 요약 카드 (index.html · en/index.html)",
-     "sharecard.js — bottom similarity summary card (index.html · en/index.html)"),
-    ("   1) '점수 카드 이미지 저장' — 현재 점수·BTC 가격·고점 대비 낙폭·기준 시각·출처를\n      1200×630 다크 테마 PNG로 그려 브라우저에서 바로 내려받습니다(HTML5 Canvas).",
-     "   1) 'Save score card' — draws the score, BTC price, drawdown from the all-time high, the\n      timestamp and the source into a 1200×630 dark PNG in the browser (HTML5 Canvas)."),
-    ("   2) '요약 복사' — 핵심 수치와 주소를 클립보드에 복사합니다.",
-     "   2) 'Copy summary' — copies the key figures and the address to the clipboard."),
-    ("   의존: bottom-score.js가 노출하는 window.BTCBottom (없으면 버튼을 숨깁니다).",
-     "   Depends on window.BTCBottom from bottom-score.js; without it the buttons do nothing."),
-    ("   서버로 보내는 데이터는 없습니다.", "   Nothing is sent to a server."),
-    ("  /* 현재 화면에 계산된 값 묶음 */", "  /* current values shown on the page */"),
-    ("    /* 배경 */", "    /* background */"),
+SNS = [
+    ("sns-share.js — 결과값을 인스타그램 · 스레드 · 페이스북 이미지로 공유",
+     "sns-share.js — share a result as an Instagram · Threads · Facebook image"),
+    ("   1) HTML5 Canvas로 두 규격의 PNG를 그립니다.",
+     "   1) Draws PNGs in two formats with HTML5 Canvas."),
+    ("      · 1080×1080 정사각형 — 인스타그램 피드 · 스레드용(큰 글씨)",
+     "      · 1080×1080 square — Instagram feed and Threads (large type)"),
+    ("      · 1200×630 가로형 — 페이스북 링크 · 일반 공유용",
+     "      · 1200×630 wide — Facebook link shares and general sharing"),
+    ("   2) '이미지 공유' — Web Share API가 파일 공유를 지원하면(iPhone·Android 등) OS 공유 시트를",
+     "   2) 'Share image' — where the Web Share API accepts files (iPhone, Android), opens the OS"),
+    ("      열어 인스타·스레드·페북 앱으로 바로 보내고, 지원하지 않는 PC 브라우저에서는",
+     "      share sheet so the image goes straight to the Instagram, Threads or Facebook app; on a"),
+    ("      1:1 PNG 저장 + 캡션 복사로 대체한 뒤 안내 문구를 띄웁니다.",
+     "      desktop browser it saves the 1:1 PNG, copies the caption and says so."),
+    ("   3) '스레드 올리기'는 1:1 PNG를 저장한 뒤 threads.net 글쓰기 창을 열고,",
+     "   3) 'Post to Threads' saves the 1:1 PNG and opens the threads.net composer;"),
+    ("      '페이스북 공유'는 sharer.php, '캡션 복사'는 클립보드에 넣습니다.",
+     "      'Share on Facebook' opens sharer.php and 'Copy caption' writes the clipboard."),
+    ("   페이지별 수치는 각 도구가 이미 화면에 그린 값에서 읽으며, 서버로 보내는 데이터는 없습니다.",
+     "   Figures are read from what each tool already rendered on screen; nothing is sent to a server."),
+    ("  /* 점수(0~100)를 색으로: 낮을수록 초록, 높을수록 빨강 */",
+     "  /* map a score (0-100) to a colour: low is green, high is red */"),
+    ("  /* ---------------------------------------------------------------- 페이지별 데이터 */",
+     "  /* ---------------------------------------------------------------- per-page data */"),
+    ("  /* ---------------------------------------------------------------- 캡션 */",
+     "  /* ---------------------------------------------------------------- caption */"),
+    ("  /* ---------------------------------------------------------------- 캔버스 그리기 */",
+     "  /* ---------------------------------------------------------------- canvas drawing */"),
+    ("  /* ---------------------------------------------------------------- 저장 · 공유 */",
+     "  /* ---------------------------------------------------------------- saving and sharing */"),
+    ("  /* ---------------------------------------------------------------- 공유 바 */",
+     "  /* ---------------------------------------------------------------- the share bar */"),
+    ("  /* QA·디버깅용 (헤드리스 브라우저에서 캔버스 결과를 확인할 때) */",
+     "  /* for QA and debugging (checking the canvas from a headless browser) */"),
+    ("  /* 파일 객체를 동기로 만들어 사용자 제스처 안에서 곧바로 navigator.share를 부를 수 있게 한다. */",
+     "  /* build the File synchronously so navigator.share can run inside the user gesture. */"),
     ("    /* 머리글 */", "    /* header */"),
     ("    /* 제목 */", "    /* title */"),
-    ("    /* 점수 */", "    /* score */"),
-    ("    /* 구간 이름 + 주의 문구 */", "    /* zone name and caveat */"),
-    ("    /* 오른쪽 수치 상자 */", "    /* figures panel */"),
-    ("    /* 점수 게이지 */", "    /* score gauge */"),
-    ("    /* 바닥 */", "    /* footer */"),
-    ("  /* QA·디버깅용 */", "  /* for QA and debugging */"),
+    ("    /* 큰 수치 */", "    /* the big figure */"),
+    ("    /* 수치가 한 줄에 들어가도록 위로 조금 올린다 */", "    /* nudge up so the figure stays on one line */"),
+    ("    /* 구간 배지 */", "    /* zone badge */"),
+    ("    /* 게이지 — 수치 줄이 4개면 눈금 없이 얇게 그려 아래 표에 자리를 준다 */",
+     "    /* gauge — with four rows, draw it thin and without ticks to leave room for the table */"),
+    ("    /* 게이지 */", "    /* gauge */"),
+    ("    /* 수치 상자 */", "    /* figures panel */"),
+    ("    /* 주의 문구 */", "    /* caveat */"),
+    ('      unit: "블록",', '      unit: "blocks",'),
+    ("    } catch (e) { /* 아래 대체 경로 */ }", "    } catch (e) { /* fall through to the fallback below */ }"),
+    ("  /* 클립보드 복사: 최신 API를 먼저 쓰고, 막히면 예전 방식(textarea + execCommand)으로 내려간다. */",
+     "  /* copy: try the modern async API first, then fall back to a hidden textarea + execCommand. */"),
+    ("      } catch (e) { /* 아래 대체 경로 */ }", "      } catch (e) { /* fall through */ }"),
+    ("""  /* 새 창으로 연다. window.open에 noopener를 넘기면 창 핸들이 null로 돌아와
+     팝업 차단과 구분할 수 없으므로, 연 뒤에 opener를 끊는다. */""",
+     """  /* Open a new tab. Passing noopener to window.open returns a null handle, which cannot be
+     told apart from a blocked popup, so the opener is cut after opening instead. */"""),
+    ("    try { w.opener = null; } catch (e) { /* 크로스 오리진: 무시 */ }",
+     "    try { w.opener = null; } catch (e) { /* cross-origin: ignore */ }"),
 ]
 
 
-def build_sharecard():
-    with open(os.path.join(SRC, "sharecard.js"), encoding="utf-8") as fh:
+def build_sns():
+    with open(os.path.join(SRC, "sns-share.js"), encoding="utf-8") as fh:
         src = fh.read()
-    src = re.sub(r"/\* @@SHARECARD-TX@@ \*/.*?/\* @@SHARECARD-TX-END@@ \*/",
-                 lambda _m: SHARECARD_TX.strip("\n"), src, flags=re.S)
-    write("sharecard.js", apply(src, SHARECARD, "sharecard"))
+    src = re.sub(r"/\* @@SNS-TX@@ \*/.*?/\* @@SNS-TX-END@@ \*/",
+                 lambda _m: SNS_TX.strip("\n"), src, flags=re.S)
+    write("sns-share.js", apply(src, SNS, "sns-share"))
 
 
 # ---------------------------------------------------------------- comments
@@ -1177,7 +1288,7 @@ if __name__ == "__main__":
     build_backtest()
     build_strategies()
     build_bottom()
-    build_sharecard()
+    build_sns()
     build_halving()
     build_altcoins()
     translate_comments_all()
