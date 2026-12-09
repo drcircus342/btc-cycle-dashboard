@@ -149,6 +149,46 @@
             <a href="/cashflow.html">현금흐름 계산기</a>에서 목표 금액을 넣으면 필요한 원금과 경계선을 함께 볼 수 있습니다.
           </p>
 
+          <div class="mini-calc" data-calc="dividend" data-preset="dividend">
+            <div class="mini-calc-head">
+              <span class="mini-calc-badge">미니 계산기</span>
+              <h3>내 목표 금액으로 필요 원금 계산</h3>
+            </div>
+            <p class="mini-calc-lead">목표 월 세후 금액과 배당률을 바꾸면 필요한 원금과 금융소득 2,000만 원 초과 여부가 바로 다시 계산됩니다.</p>
+            <div class="mc-grid">
+              <div class="mc-fields">
+                <div class="field">
+                  <label for="mcTaxIsaTarget">목표 월 세후 금액 (만원)</label>
+                  <input class="input" id="mcTaxIsaTarget" data-in="target" type="number" inputmode="numeric" min="10" max="100000" step="10" value="300">
+                </div>
+                <div class="field">
+                  <label for="mcTaxIsaYield">연 배당률 (%)</label>
+                  <input class="input" id="mcTaxIsaYield" data-in="yield" type="number" inputmode="decimal" min="1" max="20" step="0.1" value="4">
+                </div>
+                <div class="field">
+                  <label>배당 세금</label>
+                  <div class="seg" role="radiogroup" aria-label="배당 세금 기준">
+                    <label><input type="radio" name="mcTaxIsa" value="kr" checked><span>국내 15.4%</span></label>
+                    <label><input type="radio" name="mcTaxIsa" value="us"><span>미국 15%</span></label>
+                  </div>
+                </div>
+              </div>
+              <div class="mc-result">
+                <span class="result-label">필요한 투자 원금</span>
+                <div class="mc-big" data-out="principal">—</div>
+                <div class="mc-sub" data-out="principalWon">—</div>
+                <div class="mt-2">
+                  <div class="kv"><span>연 세전 배당금</span><span data-out="annualGross">—</span></div>
+                  <div class="kv"><span>연 세후 배당금</span><span data-out="annualNet">—</span></div>
+                  <div class="kv"><span>월 세후 수령액</span><span data-out="monthlyNet">—</span></div>
+                </div>
+                <div class="mc-flag" data-out="flag">—</div>
+                <p class="mc-note">ISA·연금저축에서는 과세 구조가 달라 이 계산보다 세후 수령액이 늘어납니다.</p>
+              </div>
+            </div>
+            <a class="btn btn-sm mc-cta" href="/cashflow.html?preset=dividend">전체 현금흐름 시뮬레이터에서 자세히 계산하기 →</a>
+          </div>
+
           <h2 id="highdiv">3. 2026년부터 달라진 고배당기업 배당 과세</h2>
           <p>
             2026년 1월 1일 이후 지급되는 배당부터, 요건을 충족하는 <strong>고배당기업</strong>의 배당소득에는
@@ -329,5 +369,6 @@
   </div>
 </footer>
 <script src="../assets/js/common.js" defer></script>
+<script src="../assets/js/mini-calc.js" defer></script>
 </body>
 </html>

@@ -193,6 +193,43 @@
             세율만 보고 판단하지 말고 <strong>언제 팔 것인지</strong>를 먼저 정해야 합니다.
           </p>
 
+          <div class="mini-calc" data-calc="crypto" data-preset="btc">
+            <div class="mini-calc-head">
+              <span class="mini-calc-badge">미니 계산기</span>
+              <h3>매도할 때 세후로 얼마가 남나</h3>
+            </div>
+            <p class="mini-calc-lead">비트코인을 팔 때 250만 원 공제와 22%를 적용한 세후 수익을 계산합니다(2029년 시행 예정 기준).</p>
+            <div class="mc-grid">
+              <div class="mc-fields">
+                <div class="field">
+                  <label for="mcSpotSell">매도금액 (만원)</label>
+                  <input class="input" id="mcSpotSell" data-in="sell" type="number" inputmode="numeric" min="0" max="1000000" step="10" value="2000">
+                </div>
+                <div class="field">
+                  <label for="mcSpotBuy">매수금액 (만원)</label>
+                  <input class="input" id="mcSpotBuy" data-in="buy" type="number" inputmode="numeric" min="0" max="1000000" step="10" value="1000">
+                </div>
+                <div class="field">
+                  <label for="mcSpotFee">수수료 합계 (만원)</label>
+                  <input class="input" id="mcSpotFee" data-in="fee" type="number" inputmode="decimal" min="0" max="10000" step="1" value="5">
+                </div>
+              </div>
+              <div class="mc-result">
+                <span class="result-label">세후 실수령 수익</span>
+                <div class="mc-big" data-out="net">—</div>
+                <div class="mc-sub" data-out="netRate">—</div>
+                <div class="mt-2">
+                  <div class="kv"><span>양도차익</span><span data-out="gain">—</span></div>
+                  <div class="kv"><span>과세표준 (250만 원 공제 후)</span><span data-out="taxable">—</span></div>
+                  <div class="kv"><span>예상 세액 (22%)</span><span data-out="tax">—</span></div>
+                </div>
+                <div class="mc-flag" data-out="flag">—</div>
+                <p class="mc-note">미국 현물 ETF의 매매차익도 해외주식 22%로 세율은 같습니다. 환율은 반영하지 않았습니다.</p>
+              </div>
+            </div>
+            <a class="btn btn-sm mc-cta" href="/cashflow.html?preset=btc">전체 현금흐름 시뮬레이터에서 자세히 계산하기 →</a>
+          </div>
+
           <h2 id="custody">4. 보관: 개인키를 누가 쥐고 있나</h2>
           <p>
             현물 직접 보유의 가장 큰 위험은 가격이 아니라 보관입니다. 거래소에 두면 거래소 파산·해킹·출금 중단 위험을 지고,
@@ -323,5 +360,6 @@
   </div>
 </footer>
 <script src="../assets/js/common.js" defer></script>
+<script src="../assets/js/mini-calc.js" defer></script>
 </body>
 </html>

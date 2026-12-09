@@ -23,3 +23,6 @@ qa/share/
 # SNS 공유 카드 QA 이미지 (2026-12)
 qa/sns/
 qa/sns-live/
+
+# QA 산출물 (2026-12 전략1 미니 계산기 점검)
+qa/strategy1/

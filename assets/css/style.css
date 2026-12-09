@@ -2827,3 +2827,121 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
   .sns-share-btns .btn { flex: 1 1 calc(50% - 3px); font-size: 0.78rem; padding: 8px 8px; }
   .sns-share-btns .btn-primary { flex: 1 1 100%; }
 }
+
+/* ---------- 가이드 본문 미니 계산기 ---------- */
+.mini-calc {
+  margin: 1.9em 0;
+  padding: 18px;
+  border: 1px solid rgba(247, 147, 26, 0.3);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(180deg, rgba(247, 147, 26, 0.07), rgba(11, 18, 32, 0.6) 55%),
+    var(--card);
+}
+.mini-calc-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mini-calc-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(247, 147, 26, 0.4);
+  background: var(--btc-soft);
+  color: var(--btc);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.mini-calc h3 { margin: 0; font-size: 1.02rem; color: #fff; }
+.article-body .mini-calc h3 { margin-top: 0; }
+.mini-calc-lead { margin: 8px 0 14px; font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+.mc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.mc-fields .field { margin-bottom: 10px; }
+.mc-fields .field:last-child { margin-bottom: 0; }
+.mc-fields .field label { font-size: 0.78rem; }
+.mc-fields .input { padding: 9px 11px; font-size: 0.92rem; }
+.mc-fields .seg span { padding: 7px 10px; font-size: 0.78rem; }
+.mc-result {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0b1220;
+  padding: 14px 14px 12px;
+}
+.mc-result .result-label { display: block; margin-bottom: 2px; }
+.mc-big {
+  font-size: clamp(1.25rem, 3.8vw, 1.72rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: #ffd479;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+}
+.mc-big + .mc-sub { margin-top: 3px; font-size: 0.78rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mc-result .kv { font-size: 0.83rem; padding: 6px 0; }
+.mc-flag {
+  margin-top: 10px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.mc-flag.is-over { color: #ffb9ad; border-color: rgba(239, 68, 68, 0.4); background: rgba(239, 68, 68, 0.1); }
+.mc-flag.is-ok { color: #9be8b8; border-color: rgba(34, 197, 94, 0.32); background: rgba(34, 197, 94, 0.09); }
+.mc-note { margin: 12px 0 0; font-size: 0.74rem; line-height: 1.55; color: var(--muted-2); }
+.mc-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* ---------- 현금흐름 계산기 프리셋 ---------- */
+.cf-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+.cf-presets .label { font-size: 0.78rem; font-weight: 700; color: var(--muted-2); margin-right: 2px; }
+.chip {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: #0b1220;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 8px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.chip:hover { color: var(--text); border-color: rgba(247, 147, 26, 0.4); }
+.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chip[aria-pressed="true"] {
+  background: var(--btc-soft);
+  color: var(--btc);
+  border-color: rgba(247, 147, 26, 0.45);
+}
+.cf-preset-note {
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  border: 1px dashed rgba(247, 147, 26, 0.35);
+  border-radius: 10px;
+  background: rgba(247, 147, 26, 0.05);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .mc-grid { grid-template-columns: minmax(0, 1fr); }
+  .mini-calc { padding: 15px; }
+  .mini-calc h3 { font-size: 0.98rem; }
+  .chip { font-size: 0.78rem; padding: 7px 11px; }
+  .cf-presets .label { width: 100%; }
+}
+
+@media print {
+  .mini-calc, .cf-presets, .cf-preset-note { display: none; }
+}

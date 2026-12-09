@@ -105,8 +105,148 @@
     return rows;
   }
 
+  /* ---------- 시나리오 프리셋 ---------- */
+  var PRESETS = {
+    dividend: {
+      note:
+        "배당 ETF로 세후 월 300만 원을 만드는 조건입니다. 배당률 3.0%는 SCHD 최근 12개월 배당수익률(2026-12-08 기준 2.97%)에 가까운 수준이고, 세금은 배당소득세 15.4%를 뺀 세후 기준입니다. 필요 원금은 약 14억 1,800만 원으로 계산됩니다.",
+      values: { targetMan: "300", yieldNum: "3", startMan: "5000", monthlyMan: "100", simYieldNum: "3", growthRate: "5", yearsNum: "15" },
+      taxMode: "net",
+      drip: "on"
+    },
+    tax: {
+      note:
+        "연금저축·ISA로 절세 계좌를 먼저 채우는 시나리오입니다. 아래 계산은 일반 계좌 15.4% 기준이므로, 실제로는 ISA(비과세 200만 원 + 초과분 9.9%)와 연금저축(과세이연·연금수령 3.3~5.5%)에서 같은 원금으로 세후 현금흐름이 더 커집니다.",
+      values: { targetMan: "300", yieldNum: "4", startMan: "3000", monthlyMan: "100", simYieldNum: "4", growthRate: "5", yearsNum: "12" },
+      taxMode: "net",
+      drip: "on"
+    },
+    btc: {
+      note:
+        "비트코인은 배당이 없어 '연 배당률' 자리에 연 인출률을 넣어 계산합니다. 4% 인출·가격 상승 0%·배당 재투자 OFF로 둔 보수적 조건입니다. 실제 비트코인은 -70~80% 낙폭이 반복돼, 인출률이 높으면 원금이 빠르게 줄 수 있습니다.",
+      values: { targetMan: "300", yieldNum: "4", startMan: "30000", monthlyMan: "100", simYieldNum: "4", growthRate: "0", yearsNum: "20" },
+      taxMode: "net",
+      drip: "off"
+    }
+  };
+
   /* ---------- 상태 ---------- */
-  var state = { chartRows: null, chartGoal: 0 };
+  var state = { chartRows: null, chartGoal: 0, preset: null }; 
+
+  function setPresetNote(name) {
+    var note = $("presetNote");
+    var buttons = document.querySelectorAll("[data-preset]");
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-preset") === name;
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    state.preset = name || null;
+    if (!note) return;
+    if (name && PRESETS[name]) {
+      note.textContent = PRESETS[name].note;
+      note.hidden = false;
+    } else {
+      note.textContent = "";
+      note.hidden = true;
+    }
+  }
+
+  function applyPreset(name, overrides) {
+    var p = PRESETS[name];
+    if (!p) return false;
+    for (var id in p.values) {
+      if (Object.prototype.hasOwnProperty.call(p.values, id) && $(id)) $(id).value = p.values[id];
+    }
+    if ($("taxNet")) $("taxNet").checked = p.taxMode !== "gross";
+    if ($("taxGross")) $("taxGross").checked = p.taxMode === "gross";
+    if ($("dripOn")) $("dripOn").checked = p.drip !== "off";
+    if ($("dripOff")) $("dripOff").checked = p.drip === "off";
+
+    if (overrides) {
+      if (overrides.target != null && $("targetMan")) $("targetMan").value = overrides.target;
+      if (overrides.yield != null) {
+        if ($("yieldNum")) $("yieldNum").value = overrides.yield;
+        if ($("simYieldNum")) $("simYieldNum").value = overrides.yield;
+      }
+      if (overrides.start != null && $("startMan")) $("startMan").value = overrides.start;
+      if (overrides.monthly != null && $("monthlyMan")) $("monthlyMan").value = overrides.monthly;
+      if (overrides.growth != null && $("growthRate")) $("growthRate").value = overrides.growth;
+      if (overrides.years != null && $("yearsNum")) $("yearsNum").value = overrides.years;
+      if (overrides.tax === "gross") {
+        if ($("taxGross")) $("taxGross").checked = true;
+        if ($("taxNet")) $("taxNet").checked = false;
+      } else if (overrides.tax === "net") {
+        if ($("taxNet")) $("taxNet").checked = true;
+        if ($("taxGross")) $("taxGross").checked = false;
+      }
+    }
+    syncPairs();
+    setPresetNote(name);
+    if (overrides && (overrides.target != null || overrides.yield != null)) {
+      var note = $("presetNote");
+      if (note && !note.hidden) {
+        note.textContent += " 링크로 전달된 목표 금액·배당률이 입력칸에 적용되어 있습니다.";
+      }
+    }
+    update();
+    return true;
+  }
+
+  /** URL 쿼리(?preset=dividend&target=300&yield=3)를 읽어 해당 시나리오를 세팅합니다. */
+  function applyQuery() {
+    var params;
+    try {
+      params = new URLSearchParams(location.search);
+    } catch (e) {
+      return false;
+    }
+    var name = params.get("preset");
+    if (name && !PRESETS[name]) name = null;
+
+    var overrides = {};
+    var map = {
+      target: ["targetMan", 10, 100000],
+      start: ["startMan", 0, 1000000],
+      monthly: ["monthlyMan", 0, 10000],
+      years: ["yearsNum", 1, 30]
+    };
+    var hasOverride = false;
+    Object.keys(map).forEach(function (key) {
+      var raw = params.get(key);
+      if (raw == null || raw === "") return;
+      var n = clampNum(raw, map[key][1], map[key][2], null);
+      if (n == null) return;
+      overrides[key] = key === "years" ? Math.round(n) : n;
+      hasOverride = true;
+    });
+    var y = params.get("yield");
+    if (y != null && y !== "") {
+      var yn = clampNum(y, 1, 15, null);
+      if (yn != null) { overrides.yield = yn; hasOverride = true; }
+    }
+    var tax = params.get("tax");
+    if (tax === "gross" || tax === "net") { overrides.tax = tax; hasOverride = true; }
+
+    if (!name && !hasOverride) return false;
+    if (name) return applyPreset(name, overrides);
+
+    // preset 없이 값만 온 경우: 현재 입력값 위에 덮어씁니다.
+    if ($("targetMan") && overrides.target != null) $("targetMan").value = overrides.target;
+    if (overrides.yield != null) {
+      if ($("yieldNum")) $("yieldNum").value = overrides.yield;
+      if ($("simYieldNum")) $("simYieldNum").value = overrides.yield;
+    }
+    if ($("startMan") && overrides.start != null) $("startMan").value = overrides.start;
+    if ($("monthlyMan") && overrides.monthly != null) $("monthlyMan").value = overrides.monthly;
+    if ($("growthRate") && overrides.growth != null) $("growthRate").value = overrides.growth;
+    if ($("yearsNum") && overrides.years != null) $("yearsNum").value = overrides.years;
+    if (overrides.tax === "gross" && $("taxGross")) $("taxGross").checked = true;
+    if (overrides.tax === "net" && $("taxNet")) $("taxNet").checked = true;
+    syncPairs();
+    setPresetNote(null);
+    update();
+    return true;
+  }
 
   function readTaxMode() {
     var net = $("taxNet");
@@ -557,15 +697,22 @@
     calcSim(reverse);
   }
 
+  /** 직접 값을 바꾸면 프리셋 표시를 해제합니다. */
+  function markManual() {
+    if (state.preset) setPresetNote(null);
+  }
+
   function bindPair(rangeId, numId) {
     var r = $(rangeId), n = $(numId);
     if (!r || !n) return;
     r.addEventListener("input", function () {
       n.value = r.value;
+      markManual();
       update();
     });
     n.addEventListener("input", function () {
       if (n.value !== "" && isFinite(parseFloat(n.value))) r.value = n.value;
+      markManual();
       update();
     });
   }
@@ -586,13 +733,21 @@
 
     ["targetMan", "startMan", "monthlyMan"].forEach(function (id) {
       var el = $(id);
-      if (el) el.addEventListener("input", update);
+      if (el) el.addEventListener("input", function () { markManual(); update(); });
     });
 
     ["taxNet", "taxGross", "dripOn", "dripOff"].forEach(function (id) {
       var el = $(id);
-      if (el) el.addEventListener("change", update);
+      if (el) el.addEventListener("change", function () { markManual(); update(); });
     });
+
+    var presetBar = document.querySelectorAll("[data-preset]");
+    for (var pi = 0; pi < presetBar.length; pi++) {
+      presetBar[pi].addEventListener("click", function (e) {
+        var name = (e.currentTarget || e.target).getAttribute("data-preset");
+        if (name && PRESETS[name]) applyPreset(name);
+      });
+    }
 
     var preset = $("presetBtn");
     if (preset) {
@@ -623,8 +778,11 @@
       });
     }
 
+    // URL 시나리오(?preset=...)가 있으면 저장값 위에 적용, 없으면 저장값 그대로
+    var presetApplied = applyQuery();
+
     // 첫 계산 (저장값이 있으면 그것으로, 없으면 기본값으로)
-    update();
+    if (!presetApplied) update();
 
     // 차트 반응형: 크기가 바뀌면 다시 그립니다.
     var resizeTimer = null;
