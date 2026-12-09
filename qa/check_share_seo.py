@@ -21,7 +21,8 @@ from playwright.async_api import async_playwright
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from serve import serve  # noqa: E402
 
-BASE = "http://localhost:8899"
+LIVE = os.environ.get("BASE_URL")
+BASE = LIVE or "http://localhost:8899"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "share")
 PAGES = ["/", "/en/"]
 EXTERNAL = ("api.coingecko.com", "api.alternative.me", "mempool.space",
@@ -129,8 +130,9 @@ async def collect_links(page, path):
 
 
 async def main():
-    OUT and os.makedirs(OUT, exist_ok=True)
-    serve()
+    os.makedirs(OUT, exist_ok=True)
+    if not LIVE:
+        serve()
     results = []
     async with async_playwright() as p:
         browser = await p.chromium.launch(args=["--no-sandbox"])
