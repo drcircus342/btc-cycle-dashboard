@@ -52,7 +52,7 @@ btc-cycle-dashboard/
 │   ├── strategies.html             Strategies + 624주 백테스터 (USD)
 │   ├── halving.html                Halving countdown & 4-year cycle backtest
 │   ├── altcoins.html               Altcoin top 30 & 10-day returns
-│   ├── guides/                     영문 가이드 5편 + 허브 (tools/build-en-guides.py 산출물)
+│   ├── guides/                     영문 가이드 23편 + 허브 (tools/build-en-guides.py 산출물)
 │   └── assets/js/                  영문 스크립트 (빌드 산출물)
 ├── assets/
 │   ├── css/style.css               전체 스타일 (다크 테마, 반응형)
@@ -69,11 +69,13 @@ btc-cycle-dashboard/
 │   └── img/ favicon.svg, og-cover.png
 ├── tools/build-btc-history.py      btc-history.json 재생성 스크립트 (Bitstamp·ECB 환율)
 ├── tools/build-en-js.py            영문 스크립트 생성 (한국어 원본 + 문자열 매핑)
-├── tools/build-en-guides.py        영문 가이드 5편·/en/guides/ 허브 생성 (공통 head·footer)
+├── tools/build-en-guides.py        영문 가이드·/en/guides/ 허브 생성 (공통 head·footer·목차·관련 글)
+├── tools/en_guides/                영문 가이드 본문 모음 — 번역 1편당 모듈 1개(g03.py~g23.py)
 ├── tools/build-altcoins-snapshot.py  알트코인 스냅샷·10일 전 종가 갱신
 ├── tools/add-altcoins-nav.py       알트코인 내비·푸터 링크 일괄 연결 (1회 실행)
 ├── qa/check_pages.py               콘솔·가로 넘침·기능 점검 (헤드리스 Chromium)
 ├── qa/check_en_guides.py           영문 가이드·API 실패 문구·광고 자리 숨김 점검
+├── qa/check_en_full.py             영문 23편·도구 페이지 1440/390px 넘침·JS·링크·현금흐름 프리셋 점검
 ├── qa/check_nav_live.py            내비 768/900px·실시간 시세 경로 점검
 ├── qa/check_altcoins.py            알트코인 페이지 데이터·렌더·상호작용 점검
 ├── sitemap.xml / robots.txt / ads.txt
@@ -81,8 +83,21 @@ btc-cycle-dashboard/
 ```
 
 영문 페이지를 수정할 때는 `assets/js/`의 한국어 원본을 고친 뒤 `python3 tools/build-en-js.py`로
-`en/assets/js/`를 다시 생성합니다. HTML 문구는 `en/*.html`에서 직접 관리하고,
-영문 가이드(`en/guides/`)는 `tools/build-en-guides.py`의 본문을 고친 뒤 다시 실행합니다.
+`en/assets/js/`를 다시 생성합니다. 다만 **`en/assets/js/cashflow.js`는 이 스크립트가 덮어쓰지 않습니다**
+(미국 계좌·세금 프리셋이 들어 있어 영문 파일을 직접 관리). HTML 문구는 `en/*.html`에서 직접 관리합니다.
+
+영문 가이드는 두 갈래로 관리합니다. 번역 18편은 `tools/en_guides/gNN.py` 모듈 하나에
+제목·설명·본문(`BODY`)·관련 글·사이드바를 담고, 원래 손으로 쓴 5편은 `tools/build-en-guides.py`의
+본문 상수를 그대로 씁니다. 어느 쪽이든 파일을 고친 뒤
+
+```bash
+python3 tools/build-en-guides.py     # en/guides/ 23편 + 허브 재생성
+python3 tools/build-en-js.py         # 영문 스크립트 재생성 (cashflow.js 제외)
+LD_LIBRARY_PATH=/workspace/.qa-libs/ext/usr/lib/x86_64-linux-gnu python3 qa/check_en_full.py
+```
+
+를 실행합니다. 새 번역을 추가하려면 `tools/en_guides/gNN.py`를 하나 더 만들면 허브 카드까지 자동으로 붙습니다
+(`NUM`이 정렬 순서, `CATEGORY`가 허브 묶음).
 
 ## 2. 로컬에서 보기
 
