@@ -7,7 +7,8 @@ Local static server + Chromium. For every tool page (Korean and /en/):
   · generates the 1080×1080 and 1200×630 PNGs through window.BTCSns and reports bytes
 Samples for home / strategies / halving go to qa/sns/ (gitignored).
 
-    python3 qa/check_sns_share.py
+    python3 qa/check_sns_share.py                       # local
+    BASE_URL=https://www.bitcyclelab.com python3 qa/check_sns_share.py   # live
 """
 import asyncio
 import base64
@@ -21,6 +22,7 @@ from serve import serve  # noqa: E402
 from playwright.async_api import async_playwright  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LIVE = os.environ.get("BASE_URL")  # set to https://www.bitcyclelab.com to audit the deployment
 OUT = os.path.join(ROOT, "qa", "sns")
 
 PAGES = [
@@ -116,8 +118,12 @@ async def shoot(pg, path, url, kind, tag):
 
 
 async def main():
-    serve()
-    base = "http://127.0.0.1:8899"
+    global OUT
+    base = LIVE or "http://127.0.0.1:8899"
+    if not LIVE:
+        serve()
+    else:
+        OUT = os.path.join(ROOT, "qa", "sns-live")
     rows = []
     problems = []
     async with async_playwright() as p:
