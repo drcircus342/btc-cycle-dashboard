@@ -45,7 +45,7 @@
       "description": "Four halvings with exact dates: 12–18 months to the cycle peak, 363–406 days from peak to low, the signals that switch on first, and the next cycle.",
       "inLanguage": "en",
       "datePublished": "2026-12-09",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-10",
       "author": {
         "@type": "Person",
         "name": "Chiyong Kim",
@@ -87,6 +87,45 @@
           "item": "https://www.bitcyclelab.com/en/guides/halving-cycle-timing.html"
         }
       ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.bitcyclelab.com/en/guides/halving-cycle-timing.html#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Exactly how many months from a halving to the peak?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no exact number, only a range. The four readings were 12.2, 17.3, 18.0 and 17.6 months — median about 17.4, mean about 16.3. A four-month spread makes a specific date a poor trade trigger."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When is the next Bitcoin halving?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Around mid-April 2028. The 2024 halving was block 840,000 and the next is 1,050,000, so 210,000 blocks at ten minutes each is 1,458 days. Block speed moves it by a few weeks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the halving still move price?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Historically reduced issuance lowered selling pressure. Today annual issuance is about 0.83% of supply and will fall to 0.41% after 2028. Most analysts now rank ETF flows and interest rates above it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I trade on the cycle alone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not advised. The 2025 top scored 65% on overheat and the 2026 low took a record 430 days. Use the calendar to decide when to pay attention, and indicators plus written rules to decide what to do."
+          }
+        }
+      ]
     }
   ]
 }
@@ -125,26 +164,31 @@
           <div class="article-meta">
             <span><a class="article-author" href="/en/about.html">Chiyong Kim | BitCycleLab</a></span><span>·</span>
             <time datetime="2026-12-09">9 December 2026</time><span>·</span>
-            <span>About 10 minutes</span>
+            <span>About 11 minutes</span>
           </div>
+          <p class="article-updated">Last updated: 2026-12-10</p>
+          <p class="article-note-line">Educational reference only — not financial or investment advice.</p>
         </header>
 
         <div class="article-body">
           <p>
-            Bitcoin has taken <strong>12 to 18 months</strong> from a halving to the cycle peak: 12.2 months after the
-            2012 halving, 17.3 months after 2016, 18.0 months after 2020 and 17.6 months after 2024. This guide compares
-            those dates precisely and sets out the signals that move first when a peak turns into a decline.
+            The peak of a Bitcoin cycle has arrived <strong>12 to 18 months after each halving</strong>: 12.2 months
+            after the 2012 halving, 17.3 after 2016, 18.0 after 2020 and 17.6 after 2024. This guide checks those dates
+            in days, shows how the supply maths has shrunk to a rounding error, lists the signals that turn before the
+            peak, and works through the next halving's calendar. It ends with what the calendar is good for and the
+            exceptions that break it.
           </p>
 
           <div class="guide-cta">
             <a class="btn btn-sm" href="/en/halving.html">Open the halving countdown →</a>
-            <a class="btn btn-sm btn-ghost" href="/en/peak.html">Open the peak dashboard →</a>
+            <a class="btn btn-sm btn-ghost" href="/en/peak.html">Overheat score →</a>
+            <a class="btn btn-sm btn-ghost" href="/en/#mdd">MDD calculator →</a>
           </div>
 
-          <h2 id="history">1. Four halvings, actual dates</h2>
+          <h2 id="history">1. Four halvings, exact dates</h2>
           <div class="table-wrap">
             <table class="data prose">
-              <caption class="visually-hidden">Bitcoin halving dates and the time from each halving to the cycle peak</caption>
+              <caption class="visually-hidden">Halving dates, price at the halving and months to the cycle peak</caption>
               <thead>
                 <tr>
                   <th scope="col">Halving</th>
@@ -162,162 +206,245 @@
                 <tr><td>20 Apr 2024</td><td>6.25 → 3.125 BTC</td><td>About $63,800</td><td>$126,080 (6 Oct 2025)</td><td><strong>17.6 months</strong></td><td>About 2×</td></tr>
               </tbody>
             </table>
-            <div class="table-note">Prices are approximate closes on the halving day. Peak multiple here is peak ÷ halving-day price, not peak ÷ cycle low.</div>
+            <div class="table-note">Prices are approximate closing values on the halving day. The peak multiple is measured from the halving price, not from the previous low.</div>
           </div>
           <p>
-            The first cycle was short at 12 months; the next three were 17–18 months. "12 to 18 months" is the range that
-            holds all four. In the other direction, <strong>peak to low</strong> has taken 363 to 406 days: 406 days from
-            the 2013 high to the 2015 low, 363 from 2017 to 2018, and 376 from 2021 to 2022.
-          </p>
-          <p>
-            Since the October 2025 high, <strong>428 days</strong> had passed as of 8 December 2026. On the same basis
-            that is already the longest decline on record, with a drawdown in the mid -60s.
-            The <a href="/en/guides/bitcoin-mdd-bear-market.html">MDD guide</a> puts past drawdowns and durations in one table.
+            The first cycle was short at about 12 months; the next three were 17–18 months, so "12 to 18 months" is the
+            band that contains all four. In the other direction, <strong>peak to low</strong> took 363–406 days: 406 days
+            from the 2013 peak to the 2015 low, 363 from 2017 to 2018, and 376 from 2021 to 2022.
           </p>
 
-          <h2 id="why">2. Why four years — the mechanism and its weaknesses</h2>
+          <h2 id="verify">2. How the month counts are verified</h2>
           <p>
-            Bitcoin produces a block roughly every ten minutes, and the reward halves every 210,000 blocks. That is about
-            1,460 days, or four years. Less new supply means less selling pressure, a higher break-even price for miners,
-            and a "supply is shrinking" narrative that draws demand.
+            "17.6 months" is the gap between the halving and the peak divided by 30.4 days. Run the arithmetic yourself:
+          </p>
+          <blockquote>
+            <p>Months taken = (peak date − halving date) ÷ 30.4</p>
+          </blockquote>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">Checking the days and months from each halving to its peak</caption>
+              <thead>
+                <tr><th scope="col">Period</th><th scope="col">Days</th><th scope="col">÷ 30.4</th><th scope="col">Quoted</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>28 Nov 2012 → 4 Dec 2013</td><td>371</td><td>12.20</td><td>12.2 months</td></tr>
+                <tr><td>9 Jul 2016 → 17 Dec 2017</td><td>526</td><td>17.30</td><td>17.3 months</td></tr>
+                <tr><td>11 May 2020 → 10 Nov 2021</td><td>548</td><td>18.03</td><td>18.0 months</td></tr>
+                <tr><td>20 Apr 2024 → 6 Oct 2025</td><td>534</td><td>17.57</td><td>17.6 months</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">Calendar days. A leap year shifts the same "18 months" by two or three days.</div>
+          </div>
+          <p>
+            Three of the four sit in a 17–18 month cluster. The mean is (371+526+548+534) ÷ 4 = 494.8 days, about
+            16.3 months, dragged down by the short first cycle; the median is (526+534) ÷ 2 = 530 days, 17.4 months.
+            The <strong>range</strong> describes the data better than the mean does.
           </p>
           <p>
-            The explanation has a weak spot. New issuance is already under 1% of total supply and small next to what
-            changes hands on exchanges. Since 2024, with spot ETFs bringing institutional money in,
-            <strong>many analysts argue the price driver has moved from the halving to liquidity, rates and ETF flows</strong>.
-            The peak multiple of the 2024–2025 cycle was about 2×, tiny beside the 8× to 94× of earlier cycles.
+            And the range is wide: 12 months versus 18 months is half a year. A rule that says "sell 18 months after the
+            halving" would have missed the 2012 peak entirely and bought into a 30% decline in 2013. That is why the
+            calendar is a set of boundaries, not a trade date.
+          </p>
+
+          <h2 id="why">3. Why four years — mechanics and arithmetic</h2>
+          <p>
+            Bitcoin produces a block roughly every ten minutes, and the reward halves every 210,000 blocks.
+            210,000 × 10 minutes = 2.1 million minutes = 1,458 days, about four years. Less new supply means less
+            selling pressure, a higher break-even price for miners, and a narrative that attracts demand.
+          </p>
+          <p>
+            Do the issuance maths. 24 hours ÷ 10 minutes = 144 blocks a day; × 365 = 52,560 blocks a year. At the current
+            3.125 BTC reward that is <strong>164,250 BTC a year</strong>; after the next halving, at 1.5625 BTC, it is
+            <strong>82,125 BTC</strong>. Against a supply near 19.8 million coins, annual inflation is about 0.83% now
+            and about 0.41% after 2028.
+          </p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">Block reward, annual issuance and inflation by era</caption>
+              <thead>
+                <tr><th scope="col">Era</th><th scope="col">Block reward</th><th scope="col">Issued per year</th><th scope="col">Annual inflation</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2020–2024</td><td>6.25 BTC</td><td>328,500 BTC</td><td>About 1.7%</td></tr>
+                <tr class="is-current"><td>2024–2028</td><td>3.125 BTC</td><td>164,250 BTC</td><td>About 0.83%</td></tr>
+                <tr><td>2028–2032</td><td>1.5625 BTC</td><td>82,125 BTC</td><td>About 0.41%</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">Block time is not exactly ten minutes; faster blocks issue slightly more.</div>
+          </div>
+          <p>
+            The table shows the halving's influence falling to an eighth over four cycles: annual issuance was more than
+            20% of supply in 2012 and is under 1% now. Since 2024 many analysts argue that price is set more by
+            liquidity, rates and ETF flows than by the halving. The 2024–2025 peak multiple of about 2×, against 8× to
+            94× before, is consistent with that view.
           </p>
           <div class="callout">
-            <h3>Three observations are not a law</h3>
+            <h3>Four observations, not a law</h3>
             <p>
-              Four data points cannot make a rule. Peaks after halvings are a pattern, not a guarantee that the pattern
-              repeats. Use the cycle as a <strong>calendar for when to be careful</strong>, and make buy and sell
-              decisions with indicators and rules.
+              A peak after every halving is a pattern, not a guarantee. Use the cycle to decide <strong>when to be
+              careful</strong>, and decide buying and selling with indicators and written rules.
             </p>
           </div>
 
-          <h2 id="signals">3. What switches on first when a peak turns</h2>
+          <h2 id="signals">4. The signals that turn before the top</h2>
           <p>
-            Cycle dates say roughly when, never exactly when. The actual turns have been observed as a sequence of
-            signals.
+            The calendar says "around when", not "which day". In the record, the turn showed up as these signals firing
+            in roughly this order.
           </p>
           <div class="table-wrap">
             <table class="data prose">
               <caption class="visually-hidden">Signals seen at cycle turns and how to check them</caption>
               <thead>
-                <tr><th scope="col">Signal</th><th scope="col">Overheated reading</th><th scope="col">Character</th></tr>
+                <tr><th scope="col">Signal</th><th scope="col">Overheated when</th><th scope="col">Character</th></tr>
               </thead>
               <tbody>
-                <tr><td>MVRV Z-Score</td><td>7 or above (about 9 in 2017, 7 in 2021)</td><td>On-chain; cools first at a peak</td></tr>
-                <tr><td>Price vs 200-week MA</td><td>3× or more (15× in 2017, 3.8× in 2021, 2.3× in 2025)</td><td>Distance from the long-term trend</td></tr>
-                <tr><td>Pi Cycle Top</td><td>111-day MA &gt; 2 × 350-day MA</td><td>Lagging; often the last to fire</td></tr>
-                <tr><td>Fear &amp; Greed Index</td><td>80 or above (extreme greed)</td><td>Sentiment; stays on for a long time</td></tr>
-                <tr><td>Futures funding</td><td>0.05% or more per 8 hours</td><td>Leverage overheating, fuel for a slide</td></tr>
-                <tr><td>Trend break</td><td>Close below the 50-week MA, -20% from the high</td><td>Price; late but reliable</td></tr>
+                <tr><td>MVRV Z-Score</td><td>7 or more (9s in 2017, 7s in 2021)</td><td>On-chain; cools first at the top</td></tr>
+                <tr><td>200-week multiple</td><td>3× or more (15× in 2017, 3.8× in 2021, 2.31× in 2025)</td><td>Distance from the long trend</td></tr>
+                <tr><td>Pi Cycle Top</td><td>111-day MA &gt; 350-day MA × 2</td><td>Lagging; often fires last</td></tr>
+                <tr><td>Fear &amp; Greed</td><td>80 or more (extreme greed)</td><td>Sentiment; stays in a band for weeks</td></tr>
+                <tr><td>Perp funding</td><td>0.05% or more per 8 hours</td><td>Leverage heat, fuel for a crash</td></tr>
+                <tr><td>Trend break</td><td>Below the 50-week MA, -20% from the high</td><td>Price; late but certain</td></tr>
               </tbody>
             </table>
-            <div class="table-note">Values differ by provider. The <a href="/en/peak.html">peak dashboard</a> combines seven indicators into one weighted score.</div>
+            <div class="table-note">Readings differ by provider. The <a href="/en/peak.html">peak dashboard</a> combines seven indicators into one score.</div>
           </div>
           <p>
-            At the 2021 peak, MVRV, the 200-week multiple and Pi Cycle Top all fired. The 2025 peak was different: MVRV
-            reached only about 3, the 200-week multiple 2.3×, and Pi Cycle Top never fired at all. The same model scored
-            the peaks at 100% in 2017, 92% in 2021 and 65% in 2025.
+            At the 2021 top MVRV, the 200-week multiple and Pi Cycle Top all fired. The 2025 top was different: MVRV was
+            in the 3s, the 200-week multiple was 2.31×, and Pi Cycle Top never fired. The same model's overheat score
+            read 100% in 2017, 92% in 2021 and <strong>65% in 2025</strong>.
           </p>
           <p>
-            That gap matters because it means <strong>"sell when the gauges get hot" would not have caught the 2025
-            peak</strong>. What did work in that cycle were price rules: -20% from the high, and a break below the
-            50-week average. Keep signals on both sides, indicators and price.
+            That difference matters: <strong>"sell when the indicators are hot" alone did not catch the 2025 top.</strong>
+            Price rules did — -20% from the high and a 50-week break. Keep signals on both sides: indicators for the
+            early warning, price for the confirmation.
           </p>
 
-          <h2 id="next">4. When is the next halving?</h2>
+          <h2 id="now">5. Where this cycle stands</h2>
           <p>
-            The next halving comes about 210,000 blocks after 20 April 2024. If the ten-minute average block time holds,
-            that is <strong>around April 2028</strong>, and the reward falls from 3.125 BTC to 1.5625 BTC. The actual date
-            shifts by days to weeks with block speed.
+            From the 20 April 2024 halving to 10 December 2026 is <strong>964 days (month 31.7)</strong>. The peak
+            ($126,080) came on day 534, on 6 October 2025, and 430 days have passed since. That is already beyond the
+            363–406 day window in which all three previous lows formed, and the drawdown is -63.4%.
+          </p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">Peak to low duration and drawdown by cycle</caption>
+              <thead>
+                <tr><th scope="col">Period</th><th scope="col">High</th><th scope="col">Low</th><th scope="col">Days</th><th scope="col">Drawdown</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2013–2015</td><td>$1,163</td><td>$152</td><td>406</td><td>−86.9%</td></tr>
+                <tr><td>2017–2018</td><td>$19,783</td><td>$3,122</td><td>363</td><td>−84.2%</td></tr>
+                <tr><td>2021–2022</td><td>$69,000</td><td>$15,476</td><td>376</td><td>−77.6%</td></tr>
+                <tr class="is-current"><td>2025–now</td><td>$126,080</td><td>$46,159</td><td>430 (in progress)</td><td>−63.4%</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">Intraday high and low; on daily closes the drawdown is 1–2 points smaller.</div>
+          </div>
+          <p>
+            All three earlier declines lasted about a year, with the low arriving 12–14 months after the peak. Each
+            contained several 20–30% rallies, and treating those as a new trend is how cash runs out early. A rally
+            that fails to reclaim the old high is best read as continuation.
           </p>
           <p>
-            Applying the same 12–18 month rule puts the next peak candidate between <strong>April and October 2029</strong>.
-            That is only the average rhythm of the last four cycles; the macro backdrop and ETF flows at the time can
-            change it substantially.
+            This cycle is the longest (430 days) and the shallowest (-63.4%). The change is not that both shrank, but
+            that <strong>time stretched while depth compressed</strong>. A larger market with institutional flows
+            plausibly produces long grinds instead of crashes, but that explanation is not settled.
+          </p>
+
+          <h2 id="next">6. The next halving and the next peak window</h2>
+          <p>
+            The next halving is 210,000 blocks away. Multiply the remaining blocks by the average block time. The 2024
+            halving was block 840,000, so the next is 1,050,000: 210,000 × 10 minutes = 2.1 million minutes = 1,458 days
+            ≈ 4.0 years, putting it in <strong>mid-April 2028</strong>, with the reward cut from 3.125 to 1.5625 BTC.
           </p>
           <div class="table-wrap">
             <table class="data prose">
               <caption class="visually-hidden">Next halving and candidate peak windows</caption>
               <thead>
-                <tr><th scope="col">Item</th><th scope="col">Estimated timing</th><th scope="col">Basis</th></tr>
+                <tr><th scope="col">Item</th><th scope="col">Estimate</th><th scope="col">Basis</th></tr>
               </thead>
               <tbody>
-                <tr><td>Next halving</td><td>Around April 2028</td><td>210,000 blocks × 10 minutes</td></tr>
-                <tr><td>Peak candidate (12 months)</td><td>Around April 2029</td><td>The 2012 cycle</td></tr>
-                <tr><td>Peak candidate (18 months)</td><td>Around October 2029</td><td>The 2020 cycle</td></tr>
-                <tr><td>Low candidate (peak + 12–14 months)</td><td>First half of 2030</td><td>Past declines of 363–406 days</td></tr>
+                <tr><td>Next halving</td><td>Mid-April 2028</td><td>210,000 blocks × 10 min = 1,458 days</td></tr>
+                <tr><td>Peak window (12 months)</td><td>Around April 2029</td><td>2012 cycle: 371 days</td></tr>
+                <tr><td>Peak window (18 months)</td><td>Around October 2029</td><td>2020 cycle: 548 days</td></tr>
+                <tr><td>Low window (peak + 12–14 months)</td><td>First half of 2030</td><td>Past declines: 363–406 days</td></tr>
               </tbody>
             </table>
-            <div class="table-note">Estimates for reference only. They guarantee neither prices nor timing.</div>
-          </div>
-
-          <h2 id="shape">5. How the decline after a peak has unfolded</h2>
-          <p>
-            Price does not collapse the moment it tops. The usual shape is months of retesting the high and then giving
-            way. The four declines, by duration and depth:
-          </p>
-          <div class="table-wrap">
-            <table class="data prose">
-              <caption class="visually-hidden">Time and depth from each cycle peak to its low</caption>
-              <thead>
-                <tr><th scope="col">Cycle</th><th scope="col">High</th><th scope="col">Low</th><th scope="col">Duration</th><th scope="col">Drawdown</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>2013–2015</td><td>$1,163</td><td>$152</td><td>406 days</td><td>−86.9%</td></tr>
-                <tr><td>2017–2018</td><td>$19,783</td><td>$3,122</td><td>363 days</td><td>−84.2%</td></tr>
-                <tr><td>2021–2022</td><td>$69,000</td><td>$15,476</td><td>376 days</td><td>−77.6%</td></tr>
-                <tr><td>2025–now</td><td>$126,080</td><td>$46,159</td><td>428 days (ongoing)</td><td>−63.4%</td></tr>
-              </tbody>
-            </table>
-            <div class="table-note">Intraday highs and lows. On daily closes the drawdown is 1–2 percentage points smaller.</div>
+            <div class="table-note">Estimates only. They do not promise a price or a date.</div>
           </div>
           <p>
-            All three completed declines took about a year, and the low typically arrived <strong>12 to 14 months after
-            the peak</strong>. Rallies of 20–30% occurred repeatedly on the way down, so mistaking a rally for a new trend
-            burns cash early. Until a rally reclaims the old high, treating the downtrend as intact is the safer default.
-          </p>
-          <p>
-            This cycle is the longest at 428 days and the shallowest. The change is that duration and depth did not both
-            shrink; <strong>duration lengthened while depth stayed shallow</strong>. A larger market and institutional
-            flows plausibly turn crashes into long corrections, but that explanation is not settled.
+            Applying the 12–18 month band gives a peak window of <strong>April to October 2029</strong>. That assumes
+            ten-minute blocks: a surge in hashrate brings the halving forward, a miner exodus delays it.
           </p>
 
-          <h2 id="use">6. How to use a cycle calendar</h2>
+          <h2 id="use">7. How to use the calendar</h2>
           <ol>
-            <li><strong>Use it as a boundary marker only</strong> — check overheating indicators weekly from 12 months after the halving, and reduce new buying from 18 months.</li>
-            <li><strong>Do not try to hit the peak in one trade</strong> — sell in three or more tranches, with each tranche's target and weight decided in advance.</li>
-            <li><strong>Keep price rules alongside</strong> — against a weak-signal peak like 2025, have -20% from the high and a 50-week break ready.</li>
-            <li><strong>Keep money that can survive the decline</strong> — peak to low has taken over a year. Set the cash weight beforehand.</li>
-            <li><strong>Track tax and records</strong> — staged selling shifts gains between tax years. Korea's crypto tax is legislated for 2029 (not yet promulgated).</li>
+            <li><strong>Use it for boundaries</strong> — check overheat indicators weekly from month 12, and reduce new buying after month 18.</li>
+            <li><strong>Do not aim at one peak</strong> — split sales into three or more stages with written prices and weights (<a href="/en/guides/profit-taking-playbook.html">the staged-selling manual</a>).</li>
+            <li><strong>Keep a price rule</strong> — for weak-signal tops like 2025, pre-write -20% from the high and a 50-week break.</li>
+            <li><strong>Fund the wait</strong> — peak to low has taken over a year. Decide the cash weight in advance.</li>
+            <li><strong>Include tax</strong> — staged selling lands in different tax years. Korea's crypto tax start date has been deferred; see the <a href="/en/guides/crypto-tax-22-percent-guide.html">22% guide</a>.</li>
           </ol>
 
-          <h2 id="limits">7. Limits of this view</h2>
+          <h2 id="limits">8. When to be careful — limits and exceptions</h2>
           <ul>
-            <li><strong>Four observations.</strong> This is pattern observation, not statistical proof.</li>
-            <li><strong>The halving's influence has faded.</strong> ETF and institutional flows may matter more to price.</li>
-            <li><strong>Dates depend on block speed.</strong> Hashrate changes move the halving date.</li>
-            <li><strong>Past peak indicator values are approximate.</strong> MVRV and Puell differ by provider.</li>
-            <li><strong>This is not investment advice.</strong> Timing and position size depend on personal circumstances.</li>
+            <li><strong>Four observations.</strong> This is pattern-watching, not statistics, and a cycle outside the band is easy to label an exception after the fact.</li>
+            <li><strong>The halving's weight has fallen.</strong> With issuance below 1% of supply, ETF and institutional flows may matter more.</li>
+            <li><strong>Dates move with block speed.</strong> Hashrate changes shift the halving by weeks, and every candidate peak date with it.</li>
+            <li><strong>Past indicator readings are approximations.</strong> MVRV and Puell differ by provider, and so do overheat models.</li>
+            <li><strong>This cycle already broke the rule.</strong> At 430 days peak-to-low it is the longest on record; reading "one year to the bottom" literally led to a wrong call in early 2026.</li>
           </ul>
 
+          <h2 id="faq">9. Frequently asked questions</h2>
+          <div class="faq-block">
+            <div class="faq-item">
+              <h3>Exactly how many months from a halving to the peak?</h3>
+              <p>There is no exact number, only a range. The four readings were 12.2, 17.3, 18.0 and 17.6 months — median about 17.4, mean about 16.3. A four-month spread makes a specific date a poor trade trigger.</p>
+            </div>
+            <div class="faq-item">
+              <h3>When is the next Bitcoin halving?</h3>
+              <p>Around mid-April 2028. The 2024 halving was block 840,000 and the next is 1,050,000, so 210,000 blocks at ten minutes each is 1,458 days. Block speed moves it by a few weeks.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Does the halving still move price?</h3>
+              <p>Historically reduced issuance lowered selling pressure. Today annual issuance is about 0.83% of supply and will fall to 0.41% after 2028. Most analysts now rank ETF flows and interest rates above it.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Can I trade on the cycle alone?</h3>
+              <p>Not advised. The 2025 top scored 65% on overheat and the 2026 low took a record 430 days. Use the calendar to decide when to pay attention, and indicators plus written rules to decide what to do.</p>
+            </div>
+          </div>
+
+          <h2 id="checklist">10. What to check now</h2>
+          <p>
+            Month 31.7 of the fourth cycle, in the back half where lows form. Check ① the block height and days to the
+            next halving, ② 430 days and -63.4% from the high, ③ where the current phase sits on the
+            <a href="/en/halving.html">four-year clock</a>, and ④ whether the overheat score has fallen to 25 or below.
+          </p>
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="/en/halving.html">Halving countdown and cycle clock →</a>
+            <a class="btn btn-sm btn-ghost" href="/en/strategies.html">Cycle strategy backtests →</a>
+            <a class="btn btn-sm btn-ghost" href="/en/#cycles">Past cycle table →</a>
+          </div>
+
+          <p class="article-foot-meta"><span class="upd">Last updated: 2026-12-10</span><span>Educational reference only — not financial or investment advice.</span></p>
+
           <div class="disclaimer-box">
-            <strong>Important</strong> — This article is analysis for information only, not a recommendation to buy or sell
-            any asset or investment advice. Cycle theory is a hypothesis drawn from past observations and guarantees
-            nothing about the future. Crypto assets can lose their entire value; every decision is yours.
+            <strong>Important</strong> — This article is analysis for information only and not investment advice. Cycle
+            theory is a hypothesis drawn from past observation and does not guarantee the future. Crypto assets can lose
+            their entire value; every decision and its consequences are yours.
           </div>
         </div>
 
         <div class="related">
           <h2>Read next</h2>
           <div class="related-list">
-            <a class="related-item" href="/en/guides/bitcoin-mdd-bear-market.html"><span>GUIDE 01</span><strong>Bitcoin MDD — drawdown from the high and what recovery takes</strong></a>
-            <a class="related-item" href="/en/guides/profit-taking-playbook.html"><span>GUIDE 05</span><strong>A three-stage plan for taking profit</strong></a>
-            <a class="related-item" href="/en/peak.html"><span>TOOL</span><strong>Peak dashboard — seven-indicator overheat score</strong></a>
+            <a class="related-item" href="/en/guides/bitcoin-mdd-bear-market.html"><span>GUIDE 01</span><strong>Bitcoin MDD: every bear market on one basis</strong></a>
+            <a class="related-item" href="/en/guides/profit-taking-playbook.html"><span>GUIDE 19</span><strong>Taking profit in three stages</strong></a>
+            <a class="related-item" href="/en/guides/halving-cycle-etf.html"><span>GUIDE 05</span><strong>Does the four-year cycle survive ETFs?</strong></a>
+            <a class="related-item" href="/en/guides/cycle-return-multiple.html"><span>GUIDE 15</span><strong>Cycle return multiples: 567× to 8×</strong></a>
+            <a class="related-item" href="/en/halving.html"><span>TOOL</span><strong>Halving countdown and four-year clock</strong></a>
           </div>
         </div>
       </article>
@@ -327,18 +454,21 @@
           <h4>Contents</h4>
           <ul>
             <li><a href="#history">1. Four halvings</a></li>
-            <li><a href="#why">2. Why four years</a></li>
-            <li><a href="#signals">3. Turn signals</a></li>
-            <li><a href="#next">4. The next halving</a></li>
-            <li><a href="#shape">5. Shape of the decline</a></li>
-            <li><a href="#use">6. Using the calendar</a></li>
-            <li><a href="#limits">7. Limits</a></li>
+            <li><a href="#verify">2. Checking the months</a></li>
+            <li><a href="#why">3. Why four years</a></li>
+            <li><a href="#signals">4. Signals at the turn</a></li>
+            <li><a href="#now">5. This cycle</a></li>
+            <li><a href="#next">6. Next halving</a></li>
+            <li><a href="#use">7. Using the calendar</a></li>
+            <li><a href="#limits">8. Limits and exceptions</a></li>
+            <li><a href="#faq">9. FAQ</a></li>
+            <li><a href="#checklist">10. What to check now</a></li>
           </ul>
         </nav>
         <div class="cta-box">
-          <strong>What is the overheat score now?</strong>
-          <p class="small muted mt-1 mb-0">Seven indicators — MVRV, the 200-week line, fear and greed and more — combined into one score.</p>
-          <p class="mt-1 mb-0"><a href="/en/peak.html">Open the peak dashboard →</a></p>
+          <strong>Where are we in the cycle?</strong>
+          <p class="small muted mt-1 mb-0">The clock shows days since the halving, the current phase and what each past cycle did next.</p>
+          <p class="mt-1 mb-0"><a href="/en/halving.html">Open the cycle clock →</a></p>
         </div>
       </aside>
     </div>

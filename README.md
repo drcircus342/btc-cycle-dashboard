@@ -24,7 +24,7 @@ btc-cycle-dashboard/
 ├── halving.html                    반감기 카운트다운·4년 사이클·사이클 백테스트
 ├── altcoins.html                   알트코인 시총 TOP 30·최근 10일 수익률·투자 주의
 ├── guides/
-│   ├── index.html                  가이드 목록 (20편)
+│   ├── index.html                  가이드 목록 (23편)
 │   ├── bitcoin-mdd-bear-market.html    역대 약세장 MDD 분석
 │   ├── fibonacci-retracement.html      피보나치 되돌림 계산법
 │   ├── puell-multiple.html             퓨엘 멀티플·채굴자 항복
@@ -79,6 +79,11 @@ btc-cycle-dashboard/
 ├── qa/check_en_guides.py           영문 가이드·API 실패 문구·광고 자리 숨김 점검
 ├── qa/check_en_full.py             영문 23편·도구 페이지 1440/390px 넘침·JS·링크·현금흐름 프리셋 점검
 ├── qa/check_2026_12_10.py          낙폭 기준·공통 환율·고점 경고·세금 안내·GA4·작성자/방침 점검 (ko/en/checks 3그룹)
+├── qa/check_2026_12_10_guides.py   46편 날짜·1줄 고지·본문 분량·FAQ 스키마 일치·sitemap·CLS 점검 (static/cls)
+├── qa/apply_ko_guides.py           한국어 23편에 화면 날짜·고지를 넣고 핵심 5편 본문 교체 (멱등)
+├── qa/sync_faq_schema.py           한국어 가이드 FAQPage JSON-LD를 본문 .faq-item과 글자 단위로 일치
+├── qa/apply_en_guides.py           영문 손글 4편 본문·PAGES 날짜/FAQ 교체 (1회 실행 후 삭제 가능)
+├── qa/cls_probe.py                 외부 API를 늦춰 CLS(레이아웃 이동)를 재는 실측 도구
 ├── qa/check_nav_live.py            내비 768/900px·실시간 시세 경로 점검
 ├── qa/check_altcoins.py            알트코인 페이지 데이터·렌더·상호작용 점검
 ├── sitemap.xml / robots.txt / ads.txt
@@ -101,6 +106,31 @@ LD_LIBRARY_PATH=/workspace/.qa-libs/ext/usr/lib/x86_64-linux-gnu python3 qa/chec
 
 를 실행합니다. 새 번역을 추가하려면 `tools/en_guides/gNN.py`를 하나 더 만들면 허브 카드까지 자동으로 붙습니다
 (`NUM`이 정렬 순서, `CATEGORY`가 허브 묶음).
+
+### 가이드 날짜·고지·FAQ (2026-12-10)
+
+모든 가이드(한 23편·영 23편)는 byline 아래와 본문 끝에 **최종 업데이트 날짜**(`YYYY-MM-DD`)를 보여 주고,
+같은 자리에서 **1줄 고지**("이 글은 정보 제공·교육 목적이며 특정 자산의 매수·매도 권유가 아닙니다." /
+"Educational reference only — not financial or investment advice.")를 반복합니다. 날짜는 JSON-LD
+`dateModified`와 같아야 하며, 글을 고치면 세 곳(화면 두 곳·스키마)을 함께 갱신합니다.
+
+- 한국어: `python3 qa/apply_ko_guides.py`로 날짜·고지를 일괄 삽입한 뒤, 본문을 고쳤으면
+  `python3 qa/sync_faq_schema.py`로 FAQ 구조화데이터를 화면 문장과 다시 맞춥니다.
+- 영문: 모듈(`tools/en_guides/gNN.py`)은 `DATE`(발행)·`MODDATE`(수정)를 쓰고, FAQPage는 본문의
+  `.faq-item` 블록에서 자동 생성됩니다. 그래서 화면 질문과 스키마 질문이 어긋날 수 없습니다.
+- 핵심 5편(MDD·200주선·공포탐욕·반감기 시점·분할 익절)은 2026-12-10에 본문을 1,500~2,500단어로
+  보강했고 `dateModified`·`sitemap.xml` `lastmod`를 같은 날짜로 올렸습니다.
+
+### 레이아웃 이동(CLS) 확인
+
+```bash
+LD_LIBRARY_PATH=/workspace/.qa-libs/ext/usr/lib/x86_64-linux-gnu python3 qa/cls_probe.py
+LD_LIBRARY_PATH=/workspace/.qa-libs/ext/usr/lib/x86_64-linux-gnu python3 qa/check_2026_12_10_guides.py cls
+```
+
+외부 API 응답을 3초 늦춘 상태에서 CLS를 재고, 숫자 자리(`.stat-value`, `.bs-ind-val`, `.hv-big`,
+`.alt-kpi .v` 등)가 비어 있는 동안에도 높이가 잡혀 있는지 확인합니다. 목표는 0.1 미만이며,
+현재 전 페이지 0.04 이하입니다.
 
 ## 2. 로컬에서 보기
 

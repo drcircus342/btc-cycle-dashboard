@@ -316,6 +316,27 @@ section[id], div[id] { scroll-margin-top: 80px; }
 }
 .stat-sub { font-size: 0.78rem; color: var(--muted-2); }
 
+/* ---------- 숫자 자리 고정: API 응답 전후로 카드 높이가 출렁이지 않게 ----------
+   값이 비어 있는 동안에도 같은 높이를 잡아 두고, 숫자는 고정폭(tabular-nums)으로 그립니다.
+   주의: 여기 값은 '자리 표시'이며 애드센스 .ad-slot 은 그대로 숨김 상태입니다. */
+.price-value, .price-krw, .stat-value, .stat-sub, .bs-ind-val,
+.hv-big, .cf-kpi .v, .alt-kpi .v, .hv-fact, .kv span:last-child {
+  font-variant-numeric: tabular-nums;
+}
+.price-value { min-height: 1.15em; }
+.price-krw { min-height: 1.5em; line-height: 1.5; }
+.stat-value { min-height: 1.4em; }
+.stat-sub { min-height: 1.05em; }
+.bs-ind-val { min-height: 1.3em; }
+.bs-ind-desc { min-height: 1.05em; }
+.hv-big { min-height: 2.85em; }
+.hv-big small { line-height: 1.35; }
+.cf-kpi .v { min-height: 1.4em; }
+.alt-kpi .v { min-height: 1.5em; }
+.hv-fact { min-height: 2.1em; }
+.data-status, .hv-status { min-height: 1.2em; }
+.bs-clock { min-height: 1.3em; }
+
 .data-status {
   display: flex;
   align-items: center;
@@ -667,6 +688,48 @@ input[type="range"] { width: 100%; accent-color: var(--btc); }
   margin: 2em 0 1em;
 }
 .disclaimer-box strong { color: var(--warn); }
+
+/* ---------- 가이드 최종 업데이트·1줄 고지 (2026-12-10) ---------- */
+.article-updated {
+  margin: 12px 0 0;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--btc);
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  min-height: 1.2em;
+}
+.article-note-line {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted-2);
+  line-height: 1.5;
+}
+.article-foot-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 2.2em 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 0.8rem;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+}
+.article-foot-meta .upd { color: var(--muted); font-weight: 700; }
+
+/* ---------- FAQ (본문 + FAQPage 구조화데이터) ---------- */
+.faq-block { margin: 1.3em 0 0; }
+.faq-item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+.faq-item h3 { margin: 0 0 8px; font-size: 1rem; color: #fff; }
+.faq-item p { margin: 0; font-size: 0.93rem; }
+.faq-item p:last-child { margin-bottom: 0; }
 
 .toc {
   position: sticky;

@@ -1,0 +1,329 @@
+<!--BODY-->
+          <p>
+            비트코인 반감기 이후 고점까지는 <strong>12~18개월</strong>이 걸렸습니다. 2012년 반감기 후 12.2개월, 2016년 후 17.3개월, 2020년 후 18.0개월, 2024년 후 17.6개월입니다. 이 글은 그 날짜를 일 단위로 검산하고, 고점에서 하락으로 넘어갈 때 먼저 움직이는 신호와 다음 반감기의 계산 과정을 정리합니다. 마지막에는 사이클 달력을 &ldquo;무엇에 쓰고 무엇에 쓰면 안 되는지&rdquo;를 예외 상황과 함께 정리합니다.
+          </p>
+
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="/halving.html">반감기 카운트다운 보기 →</a>
+            <a class="btn btn-sm btn-ghost" href="/peak.html">고점 과열 점수 →</a>
+            <a class="btn btn-sm btn-ghost" href="/#mdd">MDD 계산기 →</a>
+          </div>
+
+          <h2 id="history">1. 네 번의 반감기, 실제 날짜</h2>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">역대 비트코인 반감기 날짜와 반감기 이후 고점까지 걸린 기간</caption>
+              <thead>
+                <tr>
+                  <th scope="col">반감기</th>
+                  <th scope="col">블록 보상</th>
+                  <th scope="col">반감기 당시 가격</th>
+                  <th scope="col">사이클 고점</th>
+                  <th scope="col">걸린 기간</th>
+                  <th scope="col">고점 배수</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>2012.11.28</td><td>50 → 25 BTC</td><td>약 $12</td><td>$1,163 (2013.12.04)</td><td><strong>12.2개월</strong></td><td>약 94배</td></tr>
+                <tr><td>2016.07.09</td><td>25 → 12.5 BTC</td><td>약 $650</td><td>$19,783 (2017.12.17)</td><td><strong>17.3개월</strong></td><td>약 30배</td></tr>
+                <tr><td>2020.05.11</td><td>12.5 → 6.25 BTC</td><td>약 $8,600</td><td>$69,000 (2021.11.10)</td><td><strong>18.0개월</strong></td><td>약 8배</td></tr>
+                <tr><td>2024.04.20</td><td>6.25 → 3.125 BTC</td><td>약 $63,800</td><td>$126,080 (2025.10.06)</td><td><strong>17.6개월</strong></td><td>약 2배</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">가격은 반감기 당일 종가 기준 근사값. 고점 배수는 반감기 가격 대비 고점 비율로, 저점 대비 배수와 다릅니다.</div>
+          </div>
+          <p>
+            첫 사이클은 12개월로 짧았고, 이후 세 번은 17~18개월로 길어졌습니다.
+            &ldquo;12~18개월&rdquo;이라는 표현은 이 네 번을 모두 담는 범위입니다.
+            반대로 <strong>고점에서 저점까지</strong>는 363~406일이 걸렸습니다.
+            2013년 고점에서 2015년 저점까지 406일, 2017년에서 2018년까지 363일,
+            2021년에서 2022년까지 376일입니다.
+          </p>
+
+          <h2 id="verify">2. 개월 수는 어떻게 세는가 — 검산</h2>
+          <p>
+            &ldquo;17.6개월&rdquo;은 반감기 날짜와 고점 날짜의 차이를 30.4일로 나눈 값입니다. 직접 계산해 보겠습니다.
+          </p>
+          <blockquote>
+            <p>걸린 개월 = (고점일 − 반감기일) ÷ 30.4</p>
+          </blockquote>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">반감기에서 고점까지 일수와 개월 수 검산</caption>
+              <thead>
+                <tr><th scope="col">구간</th><th scope="col">일수</th><th scope="col">÷ 30.4</th><th scope="col">표기</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2012.11.28 → 2013.12.04</td><td>371일</td><td>12.20</td><td>12.2개월</td></tr>
+                <tr><td>2016.07.09 → 2017.12.17</td><td>526일</td><td>17.30</td><td>17.3개월</td></tr>
+                <tr><td>2020.05.11 → 2021.11.10</td><td>548일</td><td>18.03</td><td>18.0개월</td></tr>
+                <tr><td>2024.04.20 → 2025.10.06</td><td>534일</td><td>17.57</td><td>17.6개월</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">일수는 달력 기준입니다. 윤년이 끼면 같은 &ldquo;18개월&rdquo;이라도 일수가 2~3일 달라집니다.</div>
+          </div>
+          <p>
+            검산 결과 네 번 중 세 번이 17~18개월 구간에 모여 있습니다. 평균은 (371+526+548+534) ÷ 4 = 494.75일, 약 16.3개월입니다.
+            첫 사이클이 12.2개월로 짧아 평균을 끌어내립니다. 그래서 &ldquo;평균 16개월&rdquo;보다 <strong>범위 12~18개월</strong>로 기억하는 편이
+            실제 분포에 가깝습니다. 중앙값은 (526+534) ÷ 2 = 530일, 17.4개월입니다.
+          </p>
+          <p>
+            이 계산에서 중요한 점은 <strong>오차 범위가 넉 달</strong>이라는 것입니다. 12개월과 18개월은 반년 차이입니다.
+            &ldquo;반감기 후 18개월이면 고점&rdquo;이라는 문장을 매매 날짜로 쓰면, 12개월에 고점이 나온 사이클에서는
+            고점을 지나 -30% 구간에서 사게 됩니다. 사이클 날짜는 <strong>달력의 경계</strong>로만 써야 하는 이유입니다.
+          </p>
+
+          <h2 id="why">3. 왜 4년인가 — 메커니즘과 발행량 계산</h2>
+          <p>
+            비트코인은 약 10분에 한 블록을 만들고, 21만 블록마다 보상이 절반이 됩니다.
+            21만 블록 × 10분 = 210만 분 = 1,458일, 약 4년입니다. 신규 공급이 줄면 매도 압력이 줄고,
+            채굴자의 손익분기 가격이 올라가며, &ldquo;공급이 줄었다&rdquo;는 서사가 수요를 부릅니다.
+          </p>
+          <p>
+            발행량을 직접 계산해 보겠습니다. 하루 144블록(24시간 ÷ 10분) × 365일 = 연 52,560블록입니다.
+            현재 보상 3.125 BTC를 곱하면 <strong>연 164,250 BTC</strong>, 다음 반감기 후 1.5625 BTC로 줄면 <strong>연 82,125 BTC</strong>입니다.
+            전체 공급이 약 1,980만 BTC이므로 연간 인플레이션율은 지금 약 0.83%, 반감기 후 약 0.41%입니다.
+          </p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">블록 보상과 연간 발행량, 인플레이션율</caption>
+              <thead>
+                <tr><th scope="col">시기</th><th scope="col">블록 보상</th><th scope="col">연간 발행</th><th scope="col">연 인플레이션</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2020~2024</td><td>6.25 BTC</td><td>328,500 BTC</td><td>약 1.7%</td></tr>
+                <tr class="is-current"><td>2024~2028</td><td>3.125 BTC</td><td>164,250 BTC</td><td>약 0.83%</td></tr>
+                <tr><td>2028~2032</td><td>1.5625 BTC</td><td>82,125 BTC</td><td>약 0.41%</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">블록 시간이 10분에서 벗어나면 실제 발행량도 달라집니다. 해시레이트가 늘면 블록이 빨라져 발행이 조금 늘어납니다.</div>
+          </div>
+          <p>
+            이 계산이 보여 주는 것은 <strong>반감기의 영향력이 네 번에 걸쳐 8분의 1로 줄었다</strong>는 사실입니다.
+            2012년에는 연간 발행량이 전체 공급의 20%를 넘었지만, 지금은 1% 미만입니다.
+            2024년 이후에는 현물 ETF로 기관 자금이 들어오면서 가격을 결정하는 변수가 반감기에서 유동성·금리·ETF 수급으로 옮겨갔다는 분석이 많습니다.
+            실제로 2024~2025년 사이클의 고점 배수는 2배로, 이전 사이클의 8~94배와 비교할 수 없을 만큼 작았습니다.
+          </p>
+          <div class="callout">
+            <h3>표본은 세 번뿐입니다</h3>
+            <p>
+              네 번의 관측으로 &ldquo;법칙&rdquo;을 만들 수는 없습니다. 반감기 이후 고점이 나왔다는 사실은
+              패턴이지만, 그 패턴이 다음에도 반복된다는 보장은 없습니다.
+              사이클은 <strong>언제 조심할지 정하는 달력</strong>으로 쓰고, 매수·매도 결정은 지표와 규칙으로 하는 편이 안전합니다.
+            </p>
+          </div>
+
+          <h2 id="signals">4. 고점에서 하락으로 넘어갈 때 먼저 켜지는 신호</h2>
+          <p>
+            사이클 날짜는 &ldquo;언제쯤&rdquo;을 알려 주지만, 정확한 날은 알려 주지 않습니다.
+            실제 전환은 다음 신호들이 순서대로 나타나는 모습으로 관측됐습니다.
+          </p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">사이클 전환기에 관측되는 신호와 확인 방법</caption>
+              <thead>
+                <tr><th scope="col">신호</th><th scope="col">과열 판단 기준</th><th scope="col">성격</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>MVRV Z-Score</td><td>7 이상 (2017년 9대, 2021년 7대)</td><td>온체인, 고점에서 가장 먼저 식음</td></tr>
+                <tr><td>200주선 대비 배수</td><td>3배 이상 (2017년 15배, 2021년 3.8배, 2025년 2.31배)</td><td>장기 추세 대비 거리</td></tr>
+                <tr><td>Pi Cycle Top</td><td>111일선 &gt; 350일선×2</td><td>후행, 마지막에 켜지는 경우 많음</td></tr>
+                <tr><td>공포·탐욕지수</td><td>80 이상 (극단적 탐욕)</td><td>심리, 신호가 오래 지속됨</td></tr>
+                <tr><td>선물 펀딩비</td><td>8시간 0.05% 이상</td><td>레버리지 과열, 급락의 연료</td></tr>
+                <tr><td>추세 이탈</td><td>50주선 하향 이탈, 고점 대비 -20%</td><td>가격, 늦지만 확실함</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">값은 제공처에 따라 다릅니다. <a href="/peak.html">고점 예측 대시보드</a>에서 7개 지표를 가중 합산한 점수를 확인할 수 있습니다.</div>
+          </div>
+          <p>
+            2021년 고점에서는 MVRV·200주선 배수·Pi Cycle Top이 모두 켜졌습니다.
+            반면 2025년 고점은 달랐습니다. MVRV는 3대, 200주선 배수는 2.31배에 그쳤고
+            Pi Cycle Top 신호는 끝내 발생하지 않았습니다. 같은 모델로 계산한 과열 점수도
+            2017년 100%, 2021년 92%, 2025년 65%였습니다.
+          </p>
+          <p>
+            이 차이가 중요한 이유는, <strong>&ldquo;지표가 뜨거워지면 판다&rdquo;는 규칙만으로는 2025년 고점을 잡지 못했다</strong>는 뜻이기 때문입니다.
+            그 사이클에서는 가격 기반 규칙(고점 대비 -20%, 50주선 이탈)이 실제로 작동했습니다.
+            신호는 지표와 가격 양쪽에 두는 편이 낫습니다. 지표는 이른 신호를, 가격 규칙은 늦지만 확실한 확인을 줍니다.
+          </p>
+
+          <h2 id="now">5. 이번 사이클은 어디쯤인가</h2>
+          <p>
+            2024년 4월 20일 반감기 이후 2026년 12월 10일까지 <strong>964일(31.7개월차)</strong>입니다.
+            고점($126,080)은 반감기 후 534일째인 2025년 10월 6일에 나왔고, 그 뒤 430일이 지났습니다.
+            역대 사이클의 고점→저점 기간(363~406일)을 이미 넘긴 상태이며, 낙폭은 -63.4%입니다.
+          </p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">역대 고점에서 저점까지 걸린 기간과 낙폭</caption>
+              <thead>
+                <tr><th scope="col">구간</th><th scope="col">고점</th><th scope="col">저점</th><th scope="col">걸린 기간</th><th scope="col">낙폭</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2013~2015</td><td>$1,163</td><td>$152</td><td>406일</td><td>−86.9%</td></tr>
+                <tr><td>2017~2018</td><td>$19,783</td><td>$3,122</td><td>363일</td><td>−84.2%</td></tr>
+                <tr><td>2021~2022</td><td>$69,000</td><td>$15,476</td><td>376일</td><td>−77.6%</td></tr>
+                <tr class="is-current"><td>2025~현재</td><td>$126,080</td><td>$46,159</td><td>430일 (진행 중)</td><td>−63.4%</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">장중 고점·저점 기준. 일봉 종가 기준으로 계산하면 낙폭이 1~2%포인트 작아집니다.</div>
+          </div>
+          <p>
+            세 번의 하락은 모두 1년 남짓 걸렸고, 저점은 대개 <strong>고점 후 12~14개월</strong>에 나왔습니다.
+            하락 중에는 20~30% 반등이 여러 번 나왔기 때문에, 반등을 추세 전환으로 오해하면
+            현금을 일찍 소진하게 됩니다. 반등이 전고점을 회복하지 못하면 하락 추세가 이어진 것으로 보는 편이 안전합니다.
+          </p>
+          <p>
+            이번 사이클은 기간이 430일로 가장 길고 낙폭은 가장 얕습니다. 기간과 낙폭이 함께 줄어드는 것이 아니라
+            <strong>기간이 길어지고 낙폭이 얕아지는 형태</strong>로 바뀌었다는 점이 이전 사이클과 다릅니다.
+            시장 규모가 커지고 기관 자금이 들어오면서 급락보다 긴 조정이 늘어난 결과로 해석되지만, 확정된 설명은 아닙니다.
+          </p>
+
+          <h2 id="next">6. 다음 반감기와 고점 후보 계산</h2>
+          <p>
+            다음 반감기는 21만 블록 뒤입니다. 현재 블록 높이를 기준으로 남은 블록에 평균 블록 시간 10분을 곱하면 날짜가 나옵니다.
+            2024년 4월 20일 반감기 블록이 840,000이므로 다음은 1,050,000입니다.
+            210,000블록 × 10분 = 210만 분 = 1,458일 ≈ 4.0년이므로 <strong>2028년 4월 중순</strong>이 됩니다.
+            블록 보상은 3.125 BTC에서 1.5625 BTC로 줄어듭니다.
+          </p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">다음 반감기와 고점 후보 시점 계산</caption>
+              <thead>
+                <tr><th scope="col">구분</th><th scope="col">예상 시점</th><th scope="col">근거</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>다음 반감기</td><td>2028년 4월 중순</td><td>21만 블록 × 10분 = 1,458일</td></tr>
+                <tr><td>고점 후보 (12개월)</td><td>2029년 4월경</td><td>2012년 사이클 371일</td></tr>
+                <tr><td>고점 후보 (18개월)</td><td>2029년 10월경</td><td>2020년 사이클 548일</td></tr>
+                <tr><td>저점 후보 (고점 +12~14개월)</td><td>2030년 상반기</td><td>역대 하락 기간 363~406일</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">날짜는 참고용 추정입니다. 미래 가격이나 시점을 보장하지 않습니다.</div>
+          </div>
+          <p>
+            같은 12~18개월 규칙을 적용하면 다음 고점 후보 구간은 <strong>2029년 4월~10월</strong>입니다.
+            이는 과거 네 번의 리듬을 적용한 값이고, 반감기 시점의 거시 환경과 ETF 수급에 따라 크게 달라질 수 있습니다.
+            참고로 이 계산은 블록 시간이 10분으로 유지된다는 가정 위에 있습니다. 해시레이트가 급증하면 반감기가 앞당겨지고,
+            채굴자가 대거 이탈하면 늦춰집니다.
+          </p>
+
+          <h2 id="use">7. 사이클 달력을 쓰는 방법</h2>
+          <ol>
+            <li><strong>달력은 경계 표시로만 쓴다</strong> — 반감기 후 12개월이 지나면 과열 지표를 매주 확인하고, 18개월이 지나면 신규 매수 비중을 줄이는 식입니다.</li>
+            <li><strong>고점을 한 번에 맞히지 않는다</strong> — 3분할 이상으로 나눠 팔고, 각 단계의 목표가와 비중을 미리 정합니다 (<a href="/guides/profit-taking-playbook.html">분할 익절 매뉴얼</a>).</li>
+            <li><strong>가격 규칙을 함께 둔다</strong> — 지표가 약한 고점(2025년)을 대비해 고점 대비 -20%, 50주선 이탈 같은 규칙을 준비합니다.</li>
+            <li><strong>하락 기간을 견딜 자금을 남긴다</strong> — 고점 후 저점까지 1년 이상 걸렸습니다. 현금 비중을 미리 정해 두어야 합니다.</li>
+            <li><strong>세금과 기록을 함께 본다</strong> — 분할 매도는 연도별 손익에 영향을 줍니다. 국내 가상자산 과세는 시행이 유예된 상태이며, <a href="/guides/crypto-tax-22-percent-guide.html">양도세 22% 가이드</a>에서 시행일과 공제를 확인하세요.</li>
+          </ol>
+
+          <h2 id="limits">8. 이럴 때 주의하세요 — 한계와 예외</h2>
+          <ul>
+            <li><strong>표본이 4개입니다.</strong> 통계적 검증이 아니라 패턴 관찰입니다. 12~18개월 범위를 벗어나는 사이클이 나와도 &ldquo;예외&rdquo;로 넘기기 쉽다는 점이 이 이론의 약점입니다.</li>
+            <li><strong>반감기의 영향력이 줄었습니다.</strong> 연 인플레이션이 1% 미만인 지금, ETF·기관 수급이 가격 결정에서 더 큰 변수일 수 있습니다.</li>
+            <li><strong>날짜는 블록 속도에 따라 달라집니다.</strong> 해시레이트 변화로 반감기 시점이 몇 주 움직이고, 고점 후보 날짜도 함께 밀립니다.</li>
+            <li><strong>과거 고점의 지표 값은 근사치입니다.</strong> 제공처마다 MVRV·Puell 값이 다르고, 과열 점수도 모델에 따라 달라집니다.</li>
+            <li><strong>이번 사이클은 이미 범위를 벗어났습니다.</strong> 고점→저점 기간이 430일로 역대 최장입니다. &ldquo;1년이면 바닥&rdquo;이라는 규칙을 문자 그대로 썼다면 2026년 초에 이미 틀린 판단을 하게 됩니다.</li>
+          </ul>
+
+          <h2 id="faq">9. 자주 묻는 질문</h2>
+          <div class="faq-block">
+            <div class="faq-item">
+              <h3>반감기 후 고점까지 정확히 몇 개월인가요?</h3>
+              <p>정해진 값은 없고 범위만 있습니다. 네 번의 기록은 12.2, 17.3, 18.0, 17.6개월이었고, 중앙값은 약 17.4개월, 평균은 약 16.3개월입니다. 넉 달의 편차가 있으므로 특정 날짜를 매매 시점으로 쓰면 위험합니다.</p>
+            </div>
+            <div class="faq-item">
+              <h3>다음 반감기는 언제인가요?</h3>
+              <p>2028년 4월 중순경으로 계산됩니다. 840,000블록에서 반감기가 있었고 다음은 1,050,000블록이므로 21만 블록, 평균 10분 기준 1,458일이 걸립니다. 블록 생성 속도에 따라 몇 주 앞뒤로 달라집니다.</p>
+            </div>
+            <div class="faq-item">
+              <h3>반감기가 가격에 영향을 주는 게 맞나요?</h3>
+              <p>과거에는 신규 공급 감소가 매도 압력을 줄이는 요인으로 작동했습니다. 그러나 지금 연간 발행량은 전체 공급의 0.83% 수준이고, 2028년 이후에는 0.41%로 줄어듭니다. ETF 자금과 금리 같은 변수에 비하면 영향력이 작아졌다는 분석이 우세합니다.</p>
+            </div>
+            <div class="faq-item">
+              <h3>사이클 이론만으로 매매해도 되나요?</h3>
+              <p>권하지 않습니다. 2025년 고점은 지표 기준으로 과열 점수 65%에 그쳤고, 2026년 저점은 기간이 430일로 역대 최장이었습니다. 달력은 &ldquo;언제 조심할지&rdquo; 정하는 용도로 쓰고, 실제 매매는 과열 점수·낙폭·이동평균 같은 수치 규칙으로 결정하는 편이 안전합니다.</p>
+            </div>
+          </div>
+
+          <h2 id="checklist">10. 지금 확인할 것</h2>
+          <p>
+            지금은 반감기 후 31.7개월차, 4년 사이클의 후반부에서 저점을 찾는 구간입니다.
+            확인할 것은 ① 현재 블록 높이와 다음 반감기까지 남은 일수, ② 고점 후 경과일(430일)과 낙폭(-63.4%),
+            ③ <a href="/halving.html">4년 사이클 시계</a>에서 현재 구간이 역대 어느 구간과 겹치는지,
+            ④ 과열 점수가 25 이하로 내려와 있는지입니다.
+          </p>
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="/halving.html">반감기 카운트다운·사이클 시계 →</a>
+            <a class="btn btn-sm btn-ghost" href="/strategies.html">사이클 전략 백테스트 →</a>
+            <a class="btn btn-sm btn-ghost" href="/#cycles">역대 사이클 표 →</a>
+          </div>
+
+          <p class="article-foot-meta"><span class="upd">최종 업데이트: 2026-12-10</span><span>이 글은 정보 제공·교육 목적이며 특정 자산의 매수·매도 권유가 아닙니다.</span></p>
+
+          <div class="disclaimer-box">
+            <strong>투자 유의</strong> — 이 글은 정보 제공 목적의 분석이며 특정 자산의 매수·매도 권유나 투자 자문이 아닙니다.
+            사이클 이론은 과거 관측을 정리한 가설로 미래를 보장하지 않습니다.
+            가상자산 투자는 원금 전액 손실이 가능하며, 모든 판단과 책임은 투자자 본인에게 있습니다.
+          </div>
+<!--/BODY-->
+<!--TOC-->
+            <li><a href="#history">1. 네 번의 반감기</a></li>
+            <li><a href="#verify">2. 개월 수 검산</a></li>
+            <li><a href="#why">3. 왜 4년인가</a></li>
+            <li><a href="#signals">4. 전환기에 켜지는 신호</a></li>
+            <li><a href="#now">5. 이번 사이클 위치</a></li>
+            <li><a href="#next">6. 다음 반감기 계산</a></li>
+            <li><a href="#use">7. 사이클 달력 쓰는 법</a></li>
+            <li><a href="#limits">8. 주의할 때와 예외</a></li>
+            <li><a href="#faq">9. 자주 묻는 질문</a></li>
+            <li><a href="#checklist">10. 지금 확인할 것</a></li>
+<!--/TOC-->
+<!--RELATED-->
+            <a class="related-item" href="/guides/bitcoin-mdd-bear-market.html"><span>GUIDE 01</span><strong>MDD — 역대 약세장 낙폭 비교</strong></a>
+            <a class="related-item" href="/guides/profit-taking-playbook.html"><span>GUIDE 19</span><strong>분할 익절 3단계 매뉴얼</strong></a>
+            <a class="related-item" href="/guides/halving-cycle-etf.html"><span>GUIDE 05</span><strong>ETF 시대에도 4년 사이클이 유효할까</strong></a>
+            <a class="related-item" href="/guides/cycle-return-multiple.html"><span>GUIDE 15</span><strong>사이클 상승 배수 — 567배·130배·22배·8배</strong></a>
+            <a class="related-item" href="/halving.html"><span>TOOL</span><strong>반감기 카운트다운·4년 사이클 시계</strong></a>
+<!--/RELATED-->
+<!--FAQ-->
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko-KR",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "반감기 후 고점까지 정확히 몇 개월인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "정해진 값은 없고 범위만 있습니다. 네 번의 기록은 12.2, 17.3, 18.0, 17.6개월이었고, 중앙값은 약 17.4개월, 평균은 약 16.3개월입니다. 넉 달의 편차가 있으므로 특정 날짜를 매매 시점으로 쓰면 위험합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "다음 비트코인 반감기는 언제인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2028년 4월 중순경으로 계산됩니다. 840,000블록에서 반감기가 있었고 다음은 1,050,000블록이므로 21만 블록, 평균 10분 기준 1,458일이 걸립니다. 블록 생성 속도에 따라 몇 주 앞뒤로 달라집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "반감기가 가격에 영향을 주는 게 맞나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "과거에는 신규 공급 감소가 매도 압력을 줄이는 요인으로 작동했습니다. 그러나 지금 연간 발행량은 전체 공급의 0.83% 수준이고, 2028년 이후에는 0.41%로 줄어듭니다. ETF 자금과 금리 같은 변수에 비하면 영향력이 작아졌다는 분석이 우세합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "사이클 이론만으로 매매해도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "권하지 않습니다. 2025년 고점은 과열 점수 65%에 그쳤고, 2026년 저점은 기간이 430일로 역대 최장이었습니다. 달력은 언제 조심할지 정하는 용도로 쓰고, 실제 매매는 과열 점수·낙폭·이동평균 같은 수치 규칙으로 결정하는 편이 안전합니다."
+      }
+    }
+  ]
+}
+<!--/FAQ-->

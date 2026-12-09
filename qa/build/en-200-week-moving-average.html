@@ -1,0 +1,334 @@
+<!--BODY-->
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">Technical analysis</span>
+          <h1>The Bitcoin 200-week moving average, read properly</h1>
+          <div class="article-meta">
+            <span><a class="article-author" href="/en/about.html">Chiyong Kim | BitCycleLab</a></span><span>·</span>
+            <time datetime="2026-12-09">9 December 2026</time><span>·</span>
+            <span>About 11 minutes</span>
+          </div>
+          <p class="article-updated">Last updated: 2026-12-10</p>
+          <p class="article-note-line">Educational reference only — not financial or investment advice.</p>
+        </header>
+
+        <div class="article-body">
+          <p>
+            Bitcoin's 200-week moving average is <strong>the mean of 200 weekly closes</strong> — roughly three years
+            and ten months of price, the slowest line on the chart. Set the chart to weekly and the average to 200 and
+            you can see it. Interpretation is the hard part. Touching the line is sold as a once-in-a-cycle buy, but in
+            the actual record price has crossed below it many times, sometimes for months, sometimes by 30%. This guide
+            covers the arithmetic, the multiples used to read distance, every past break, and the reading you cannot
+            take from it.
+          </p>
+
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="/en/#bottom-score">See today's multiple →</a>
+            <a class="btn btn-sm btn-ghost" href="/en/#mdd">Open the MDD calculator →</a>
+            <a class="btn btn-sm btn-ghost" href="/en/peak.html">Overheat score →</a>
+          </div>
+
+          <h2 id="what">1. What the line averages</h2>
+          <p>
+            The 200-week moving average is the plain average of the last 200 weekly closes. 200 weeks is 1,400 days,
+            about three years and ten months — almost exactly one halving cycle. That is why it clears out short-term
+            noise and shows the centre price of the whole cycle. In December 2026 the line sits near <strong>$65,000</strong>
+            and is still rising slowly.
+          </p>
+          <blockquote>
+            <p>200W MA = sum of the last 200 weekly closes ÷ 200</p>
+          </blockquote>
+          <p>
+            One property matters more than any other: <strong>each week the close from 200 weeks ago drops out and this
+            week's close goes in.</strong> The weekly change is therefore:
+          </p>
+          <blockquote>
+            <p>Weekly change = (this week's close − the close 200 weeks ago) ÷ 200</p>
+          </blockquote>
+          <p>
+            In December 2026 the close dropping out is from early 2023, around $25,000. If this week's close is $46,000,
+            the line rises by (46,000 − 25,000) ÷ 200 = <strong>$105</strong> in a week, and by about
+            <strong>$5,460</strong> over a year at the same rate. Check it the other way: price can sit still at $46,000
+            while the line climbs from $65,000 toward $70,000. Since 2020 the line has effectively never fallen.
+          </p>
+          <div class="callout">
+            <h3>The trap this creates</h3>
+            <p>
+              Because the line rises, <strong>price can fall below it without falling.</strong> "Buy when price touches
+              the line" can trigger while price is flat. Half of the reason the line looks like support is this
+              mechanical rise — and the same mechanism can end a "break" without any rally at all.
+            </p>
+          </div>
+
+          <h2 id="multiple">2. Reading it as a multiple: 0.71× and 2.31×</h2>
+          <p>
+            On a linear chart, fifteen years of a hundredfold rise flatten the recent range and distort the distance.
+            So practitioners use <strong>price ÷ 200-week MA</strong>, the 200-week multiple.
+          </p>
+          <blockquote>
+            <p>200-week multiple = price ÷ 200-week moving average</p>
+          </blockquote>
+          <p>
+            Worked example: line $65,000, price $46,159 → 46,159 ÷ 65,000 = <strong>0.71×</strong>. The distance below the
+            line is 1 − 0.71 = <strong>-29%</strong>. If price were $150,000 the multiple would be 2.31×, and 2.31× is
+            exactly what it was at the October 2025 high of $126,080.
+          </p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">200-week multiple at each cycle peak</caption>
+              <thead>
+                <tr><th scope="col">Point</th><th scope="col">Price</th><th scope="col">200W multiple</th><th scope="col">What followed</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>December 2017 peak</td><td>$19,783</td><td>About 15×</td><td>-84% by December 2018</td></tr>
+                <tr><td>November 2021 peak</td><td>$69,000</td><td>About 3.8×</td><td>-78% by November 2022</td></tr>
+                <tr><td>October 2025 peak</td><td>$126,080</td><td>2.31×</td><td>-63.4% so far</td></tr>
+                <tr class="is-current"><td>December 2026</td><td>$46,159</td><td>0.71×</td><td>29% below the line</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">Multiples move with the line's own value and with the exchange and weekly cutoff you use; expect a few per cent of difference between sources.</div>
+          </div>
+          <p>
+            The upper end of this table fell three cycles in a row: 15× → 3.8× → 2.31×. The lower end is just as
+            important. In December 2018 price touched the line (about 1×) and turned; in 2022 it went more than 30%
+            below. The floor is not fixed, so "below 1× is the bottom" was, in 2022, a rule that asked you to sit
+            through another 30% decline.
+          </p>
+
+          <h2 id="history">3. Every break below the line</h2>
+          <p>
+            On weekly closes, about 9% of all weeks have closed below the 200-week average, and those weeks clump into
+            a few episodes.
+          </p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">Episodes when Bitcoin closed below its 200-week moving average</caption>
+              <thead>
+                <tr><th scope="col">Period</th><th scope="col">Duration</th><th scope="col">Deepest break</th><th scope="col">Result</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2015</td><td>Two 2–3 week spells</td><td>Within -2%</td><td>End of the bear market, then a rally</td></tr>
+                <tr><td>December 2018</td><td>Effectively a touch</td><td>Level with the line</td><td>The low passed without a real break</td></tr>
+                <tr><td>March 2020</td><td>1 week</td><td>About -3%</td><td>COVID crash, recovered in weeks</td></tr>
+                <tr><td>June–July 2022</td><td>About 6 weeks</td><td>-20% area</td><td>Prelude to further decline</td></tr>
+                <tr><td>Aug 2022 – Mar 2023</td><td>About 30 weeks</td><td>More than -30%</td><td>Longest and deepest break on record</td></tr>
+                <tr><td>H2 2023</td><td>Three spells of 2–6 weeks</td><td>Within -7%</td><td>Repeated short breaks</td></tr>
+                <tr class="is-current"><td>2026</td><td>Several</td><td>Double digits below at the November low</td><td>In progress</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">Weekly closes. The line's position and the size of any break move a little with the exchange used.</div>
+          </div>
+          <p>Three things follow.</p>
+          <ul>
+            <li><strong>The line does not guarantee a bottom.</strong> From August 2022 to March 2023 price stayed below it for about 30 weeks and went more than 30% below at the worst point. Anyone who bought "because it is the line" waited months.</li>
+            <li><strong>Short breaks are common.</strong> 2015, 2020 and 2023 breaks ended within weeks. The problem is that there is no way to tell the two kinds apart in advance.</li>
+            <li><strong>The 2018 low is the one support case everyone quotes</strong> — a marginal touch and turn. One example became a rule, and the rule became "the 200-week never breaks".</li>
+          </ul>
+
+          <h2 id="why">4. Why it became famous — and the statistics trap</h2>
+          <p>
+            Because it worked, in hindsight. Buying below the line and waiting a year usually produced a higher price,
+            and some analyses put the median outcome near a double. But that statistic counts weekly closes that overlap
+            by days, not independent events. What has actually been tested is a handful of episodes in three different
+            periods — a sample of fewer than five.
+          </p>
+          <p>
+            A second trap is <strong>survivorship</strong>. The statistic only holds because Bitcoin survived. Dozens of
+            structurally similar assets existed in 2014 and most of them disappeared. Their "buy below the 200-week"
+            outcomes are not in the sample.
+          </p>
+
+          <h2 id="mayer">5. Not the same as the Mayer Multiple</h2>
+          <p>
+            The <strong>Mayer Multiple</strong> divides price by the 200-<em>day</em> average. The 200-week line covers
+            three years and ten months; the 200-day covers six to seven months. The Mayer Multiple therefore moves far
+            faster and uses different thresholds.
+          </p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">200-week multiple compared with the Mayer Multiple</caption>
+              <thead>
+                <tr><th scope="col">Measure</th><th scope="col">200-week multiple</th><th scope="col">Mayer Multiple (200-day)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Averaging window</td><td>1,400 days</td><td>200 days</td></tr>
+                <tr><td>Overheated</td><td>3× and above (15× in 2017)</td><td>2.4× and above</td></tr>
+                <tr><td>Cheap</td><td>Below 1×</td><td>0.8× and below</td></tr>
+                <tr><td>December 2026</td><td>0.71×</td><td>0.69×</td></tr>
+                <tr><td>Use</td><td>Position in the whole cycle</td><td>Short-term heat or freeze</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">The Mayer Multiple is Trace Mayer's measure, with 2.4× as its long-standing overheated threshold.</div>
+          </div>
+          <p>
+            Both readings being low at once — as now — means long and short averages agree that price is below trend.
+            That is unusual, but it does not time a turn: the same combination held for months in 2022.
+          </p>
+
+          <h2 id="how-to-use">6. Using it in practice</h2>
+          <h3>① A zone marker, not a buy signal</h3>
+          <p>
+            Being below the line does not mean "cheap"; it means "historically unusual". Plan for the zone to last
+            30 weeks. Counting <strong>weeks below the line</strong> is more useful than the touch itself: week two and
+            week thirty are different situations.
+          </p>
+          <h3>② Record depth and duration together</h3>
+          <p>
+            Note whether the break is -5% or -30%, and whether it is week two or week thirty. The
+            <a href="/en/guides/bitcoin-mdd-bear-market.html">MDD</a> measures the depth from the high; the 200-week
+            break measures how unusual that decline is against the average. Together they separate "shallow but long"
+            from "short and violent".
+          </p>
+          <h3>③ Keep spot and leverage apart</h3>
+          <p>
+            Using this line as a reason to lever up is dangerous. In a 2022-type break liquidation arrives first and
+            recovery comes after. A 3× product is wiped out at -33%, so a -30% break is already outside its survival
+            range. Staged spot buying and leveraged entries can use the same signal and end in opposite places.
+          </p>
+          <h3>④ Watch the slope</h3>
+          <p>
+            If the line is rising, the same price gives a lower multiple next month. If it flattens, recovering the
+            multiple depends entirely on price. The line is still rising in 2026, but less steeply than in 2021.
+          </p>
+          <h3>⑤ Keep a five-column log</h3>
+          <p>
+            Date / price / 200W MA / multiple / weeks below. Two rows make the point: 21 November 2026 (price $55,149,
+            line $64,000, 0.86×, week 3) and 8 December 2026 (price $46,159, line $65,000, 0.71×, week 7). The multiple
+            got worse while the line itself rose $1,000; a log makes that visible in a way a single number cannot.
+          </p>
+
+          <h2 id="limits">7. Limits and exceptions</h2>
+          <ul>
+            <li><strong>The sample is about five.</strong> Bitcoin is barely fifteen years old, so only three bear markets have tested this line.</li>
+            <li><strong>Definitions differ.</strong> Exchange closes and weekly cutoffs move the line by a few per cent.</li>
+            <li><strong>It lags.</strong> A four-year average describes what already happened; it does not announce a turn.</li>
+            <li><strong>Its own rise creates signals.</strong> A flat market can produce a "break", so "price fell through the line" can be the wrong description.</li>
+            <li><strong>ETFs may change the comparison.</strong> Institutional inflows can keep price above the average for longer than the old sample suggests.</li>
+            <li><strong>It does not transfer.</strong> The statistics come from the early price structure of a growth asset.</li>
+          </ul>
+
+          <h2 id="faq">8. Frequently asked questions</h2>
+          <div class="faq-block">
+            <div class="faq-item">
+              <h3>Is the 200-week moving average support?</h3>
+              <p>It is a reference zone, not support. It held briefly in 2015 and 2020, but from August 2022 to March 2023 price stayed below it for about 30 weeks and went more than 30% below at the worst point. "Buy on the touch" lost heavily in 2022.</p>
+            </div>
+            <div class="faq-item">
+              <h3>What multiple marks a top?</h3>
+              <p>There is no fixed number. The peaks printed about 15× in 2017, 3.8× in 2021 and 2.31× in 2025. Higher means more stretched, but the ceiling has fallen each cycle, so a fixed "sell at 3×" rule did not work in the last two.</p>
+            </div>
+            <div class="faq-item">
+              <h3>How is this different from the Mayer Multiple?</h3>
+              <p>The window: 1,400 days versus 200 days. The 200-week multiple places the price within the whole cycle, the Mayer Multiple measures six to seven months of heat. Their thresholds differ too — 3× versus 2.4× for overheated.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Is buying below the 200-week line always profitable?</h3>
+              <p>No. It usually worked in the past, but the sample is about three episodes and the statistic counts overlapping weeks. In 2022 price fell another 30% below the line and took more than a year to recover. Buy in stages, with money you can leave alone.</p>
+            </div>
+          </div>
+
+          <h2 id="checklist">9. What to check in this cycle</h2>
+          <p>
+            After the October 2025 high ($126,080) price closed below the line several times, and the December 2026 low
+            ($46,159) sits 29% under it. Once again the line did not act as support. Four things to check now:
+            ① the gap between price and the line (%), ② weeks spent below it, ③ whether the line is still rising,
+            ④ whether <a href="/en/guides/mvrv-z-score.html">MVRV Z-Score</a> and the
+            <a href="/en/guides/puell-multiple.html">Puell Multiple</a> point the same way.
+          </p>
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="/en/#bottom-score">See the live multiple →</a>
+            <a class="btn btn-sm btn-ghost" href="/en/halving.html">Halving and four-year clock →</a>
+            <a class="btn btn-sm btn-ghost" href="/en/strategies.html">Strategy backtests →</a>
+          </div>
+          <p>
+            The conclusion is simple. The 200-week line tells you <strong>how far the market has stretched from its
+            average</strong>; it does not tell you where the bottom is. Holding that distinction is enough to use it
+            safely.
+          </p>
+
+          <p class="article-foot-meta"><span class="upd">Last updated: 2026-12-10</span><span>Educational reference only — not financial or investment advice.</span></p>
+
+          <div class="disclaimer-box">
+            <strong>Important</strong> — This article is analysis for information only, not a recommendation to buy or
+            sell any asset. Moving averages and break depths differ by exchange and data provider; figures here are
+            reference values from public sources. Crypto assets can lose their entire value; every decision and its
+            consequences are yours.
+          </div>
+        </div>
+
+        <div class="related">
+          <h2>Read next</h2>
+          <div class="related-list">
+            <a class="related-item" href="/en/guides/bitcoin-mdd-bear-market.html"><span>GUIDE 01</span><strong>Bitcoin MDD: drawdown and the gain recovery takes</strong></a>
+            <a class="related-item" href="/en/guides/mvrv-z-score.html"><span>GUIDE 06</span><strong>MVRV Z-Score: formula, readings and this cycle</strong></a>
+            <a class="related-item" href="/en/guides/puell-multiple.html"><span>GUIDE 03</span><strong>Puell Multiple and miner capitulation</strong></a>
+            <a class="related-item" href="/en/guides/dca-vs-dip-buying.html"><span>GUIDE 20</span><strong>DCA vs buying the crash: 624 weeks of data</strong></a>
+            <a class="related-item" href="/en/#bottom-score"><span>TOOL</span><strong>See the multiple in the bottom score</strong></a>
+          </div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="Contents">
+          <h4>Contents</h4>
+          <ul>
+            <li><a href="#what">1. What it averages</a></li>
+            <li><a href="#multiple">2. Reading the multiple</a></li>
+            <li><a href="#history">3. Every break below</a></li>
+            <li><a href="#why">4. The statistics trap</a></li>
+            <li><a href="#mayer">5. Versus the Mayer Multiple</a></li>
+            <li><a href="#how-to-use">6. In practice</a></li>
+            <li><a href="#limits">7. Limits and exceptions</a></li>
+            <li><a href="#faq">8. FAQ</a></li>
+            <li><a href="#checklist">9. What to check now</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>How far from the average?</strong>
+          <p class="small muted mt-1 mb-0">The bottom score shows price ÷ 200-week average next to drawdown, MVRV and sentiment.</p>
+          <p class="mt-1 mb-0"><a href="/en/#bottom-score">Open the bottom score →</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<!--/BODY-->
+<!--FAQ-->
+[
+  {
+    "@type": "Question",
+    "name": "Is the 200-week moving average support?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is a reference zone, not support. It held briefly in 2015 and 2020, but from August 2022 to March 2023 price stayed below it for about 30 weeks and went more than 30% below at the worst point. Buying on the touch lost heavily in 2022."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What 200-week multiple marks a Bitcoin top?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "There is no fixed number. The peaks printed about 15x in 2017, 3.8x in 2021 and 2.31x in 2025. Higher means more stretched, but the ceiling has fallen each cycle, so a fixed sell-at-3x rule did not work in the last two cycles."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How is the 200-week multiple different from the Mayer Multiple?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The window: 1,400 days versus 200 days. The 200-week multiple places price within the whole cycle, while the Mayer Multiple measures six to seven months of heat. Their thresholds differ too, 3x versus 2.4x for overheated."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is buying below the 200-week moving average always profitable?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It usually worked in the past, but the sample is about three episodes and the statistic counts overlapping weeks. In 2022 price fell another 30% below the line and took more than a year to recover. Buy in stages, with money you can leave alone."
+    }
+  }
+]
+<!--/FAQ-->

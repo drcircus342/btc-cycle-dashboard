@@ -12,7 +12,9 @@ Every guide lives in its own module (g03.py … g23.py) and exposes:
   OG        og:title / schema headline
   DESC      meta description (also og/twitter description)
   MINUTES   reading time shown in the byline
-  DATE      ISO date for the byline and schema
+  DATE      ISO date for the byline and schema (datePublished)
+  MODDATE   optional ISO date of the last revision; defaults to DATE
+  FAQ       optional list of schema.org Question dicts for a FAQPage block
   BLURB     one-sentence card text on the hub
   BODY      the inner .article-body HTML (h2/h3 keep their ids)
   RELATED   [(label, href, text), …] for the "Read next" box
@@ -50,7 +52,24 @@ def _modules():
 
 
 def _clean(text):
-    return re.sub(r"<[^>]+>", "", text).replace("&amp;", "&").strip()
+    import html as htmllib
+    return htmllib.unescape(re.sub(r"<[^>]+>", "", text)).strip()
+
+
+def faq_items(body):
+    """FAQPage mainEntity from the visible .faq-item blocks, so the schema and the page
+    always carry the same questions and answers."""
+    items = []
+    for m in re.finditer(r'<div class="faq-item">\s*<h3>(.*?)</h3>(.*?)</div>', body, re.S):
+        question = _clean(m.group(1))
+        answer = _clean(m.group(2))
+        if question and answer:
+            items.append({
+                "@type": "Question",
+                "name": question,
+                "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"\s+", " ", answer)},
+            })
+    return items
 
 
 def _toc(body):
@@ -72,6 +91,8 @@ def render_article(m):
     if aside:
         aside = "        " + aside.strip() + "\n"
     date_text = _date_text(m.DATE)
+    moddate = getattr(m, "MODDATE", m.DATE)
+    moddate_text = _date_text(moddate)
     return """
 <main id="main">
   <div class="wrap">
@@ -85,9 +106,12 @@ def render_article(m):
             <time datetime="%(date)s">%(date_text)s</time><span>·</span>
             <span>About %(minutes)s minutes</span>
           </div>
+          <p class="article-updated">Last updated: %(moddate)s</p>
+          <p class="article-note-line">Educational reference only — not financial or investment advice.</p>
         </header>
 
         <div class="article-body">%(body)s
+          <p class="article-foot-meta"><span class="upd">Last updated: %(moddate)s</span><span>Educational reference only — not financial or investment advice.</span></p>
         </div>
 
         <div class="related">
@@ -114,10 +138,12 @@ def render_article(m):
         "h1": m.H1,
         "date": m.DATE,
         "date_text": date_text,
+        "moddate": moddate,
         "minutes": m.MINUTES,
         "body": m.BODY,
         "related": related,
         "toc": toc,
+        "moddate_text": moddate_text,
         "aside": aside,
     }
 
@@ -175,7 +201,7 @@ def hub_entries(mods, extra):
         rows.append({
             "num": m.NUM, "slug": m.SLUG, "category": m.CATEGORY,
             "title": _clean(m.H1), "blurb": _clean(m.BLURB),
-            "minutes": m.MINUTES, "date": m.DATE,
+            "minutes": m.MINUTES, "date": getattr(m, "MODDATE", m.DATE),
         })
     rows.extend(extra)
     rows.sort(key=lambda r: r["num"])
