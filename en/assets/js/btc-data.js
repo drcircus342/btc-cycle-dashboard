@@ -9,21 +9,21 @@
   /* Last confirmed snapshot (2026-12-08 13:55 KST, CoinGecko).
      If the API is blocked or the first visitor is offline, the calculators still work with this snapshot. */
   var FALLBACK = {
-    usd: 47184,
-    krw: 62230676,
-    change24h: -0.6026920150833557,
-    change7d: -22.0102,
-    change30d: -37.77332,
+    usd: 48406,
+    krw: 63949594,
+    change24h: 1.46828,
+    change7d: -19.3399,
+    change30d: -34.2958,
     change1y: -48.21756,
     athUsd: 126080,
     athDate: "2025-10-06T10:57:42.000Z",
-    athChange: -62.57639,
-    high24h: 48702,
-    low24h: 46159,
-    marketCapUsd: 949269014104,
-    volume24hUsd: 45437380472,
-    usdKrw: 1319,
-    fetchedAt: "2026-12-08T13:55:00+09:00",
+    athChange: -61.60682,
+    high24h: 48520,
+    low24h: 46205,
+    marketCapUsd: 974072180510,
+    volume24hUsd: 30369973726,
+    usdKrw: 1321,
+    fetchedAt: "2026-12-09T18:13:00+09:00",
     source: "fallback"
   };
 

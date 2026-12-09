@@ -1,9 +1,10 @@
 /* ==========================================================================
    peak.js — 비트코인 고점 예측 대시보드
-   1) 과열 지표 7종 가중 합산 → 고점 근접 확률(0~100) + 구간 판정
+   1) 과열 지표 7종 가중 합산 → 과열 점수(0~100) + 구간 판정
       · 공포·탐욕지수: alternative.me 공개 API 자동 조회
       · 200주선 배수: Coinbase 일봉 1,400일로 200주 이동평균 자동 계산
-      · MVRV·Puell·Pi Cycle·NUPL·펀딩비: 무료 API가 없어 참고값(수동 입력)
+      · MVRV·Puell·Pi Cycle·NUPL·펀딩비: 무료 API가 없어 직접 입력
+      · 입력되지 않은 지표는 계산에서 빼고, 남은 지표 가중치로 100점 만점 환산
    2) 사이클 상승 배수 시뮬레이터
    3) 피보나치 확장 목표가
    4) 과열 체크리스트(localStorage)
@@ -18,8 +19,8 @@
   var ATH = { usd: 126080, date: "2025-10-06" };
   var CYCLE_LOW = 46159;
   var FX_FALLBACK = 1319;
-  var MA_FALLBACK = 68300;          // 2026-12-08 Coinbase 일봉으로 계산한 200주선(주봉 종가 평균)
-  var FNG_FALLBACK = 7;             // 2026-12-08 15:50 KST alternative.me
+  var MA_FALLBACK = 68467;          // 2026-12-09 Coinbase 일봉으로 계산한 200주선(주봉 종가 평균)
+  var FNG_FALLBACK = 5;             // 2026-12-09 18:13 KST alternative.me
 
   var STORE = "btcycle.peak.v1";
   var STORE_CHECK = "btcycle.peakcheck.v1";
@@ -188,6 +189,7 @@
     maStatus: "",
     fng: null,         // { value, label, at }
     autoValues: {},    // 자동 조회로 받은 값 (버튼에 표시)
+    liveAuto: {},      // 자동 조회에 성공한 지표 (실패·미시도는 최근 확인값으로 표시)
     manual: {},        // 사용자가 직접 고친 지표
     values: {},        // 현재 지표 값
     score: 0
@@ -204,7 +206,7 @@
   function saveStore() {
     try {
       localStorage.setItem(STORE, JSON.stringify({
-        v: 1,
+        v: 2,
         low: num($("multLow").value, CYCLE_LOW),
         mult: num($("multValue").value, 3),
         fibPeak: num($("fibPeak").value, ATH.usd),
@@ -241,6 +243,8 @@
     if (isNum(s.w1)) $("exitW1").value = s.w1;
     if (isNum(s.w2)) $("exitW2").value = s.w2;
     if (isNum(s.w3)) $("exitW3").value = s.w3;
+    /* v1은 미입력 지표에 기본값을 채워 저장했으므로 지표 값은 버리고 계산기 입력만 살린다. */
+    if (s.v !== 2) return;
     state.manual = s.manual && typeof s.manual === "object" ? s.manual : {};
     if (s.ind && typeof s.ind === "object") {
       IND.forEach(function (ind) {
@@ -255,25 +259,29 @@
     if (!host) return;
     var html = "";
     IND.forEach(function (ind) {
-      var v = isNum(state.values[ind.id]) ? state.values[ind.id] : ind.def;
-      state.values[ind.id] = v;
+      var v = state.values[ind.id];
+      var has = isNum(v);
+      var tagText = ind.auto
+        ? (has ? (state.liveAuto[ind.id] ? "자동" : "최근값") : "자동 조회")
+        : (has ? "입력됨" : "미입력 · 계산 제외");
       html +=
-        '<div class="pk-ind" data-ind="' + ind.id + '">' +
+        '<div class="pk-ind' + (has ? "" : " is-empty") + '" data-ind="' + ind.id + '">' +
           '<div class="pk-ind-head">' +
             '<div class="pk-ind-name">' + ind.name +
-              '<span class="pk-tag' + (ind.auto ? " pk-tag-auto" : "") + '" data-tag="' + ind.id + '">' +
-                (ind.auto ? "자동" : "참고값") + '</span>' +
+              '<span class="pk-tag' + (ind.auto ? " pk-tag-auto" : "") + (has ? "" : " pk-tag-empty") + '" data-tag="' + ind.id + '">' +
+                tagText + '</span>' +
             '</div>' +
             '<div class="pk-ind-val">' +
               '<input class="input" id="ind-' + ind.id + '" type="number" inputmode="decimal" ' +
                 'min="' + ind.min + '" max="' + ind.max + '" step="' + ind.step + '" ' +
-                'value="' + v + '" aria-label="' + ind.name + ' 값">' +
+                'value="' + (has ? v : "") + '" placeholder="' + (ind.auto ? "자동 조회" : "미입력") + '" ' +
+                'aria-label="' + ind.name + ' 값">' +
               (ind.unit ? '<span class="unit">' + ind.unit + '</span>' : "") +
             '</div>' +
           '</div>' +
           '<div class="pk-ind-range">' +
-            '<input type="range" id="rng-' + ind.id + '" min="' + ind.min + '" max="' + ind.max + '" step="' + ind.step + '" value="' + v + '" aria-label="' + ind.name + ' 조절">' +
-            '<span class="pk-ind-pts" id="pts-' + ind.id + '">0 / ' + ind.w + '점</span>' +
+            '<input type="range" id="rng-' + ind.id + '" min="' + ind.min + '" max="' + ind.max + '" step="' + ind.step + '" value="' + (has ? v : ind.min) + '" aria-label="' + ind.name + ' 조절">' +
+            '<span class="pk-ind-pts" id="pts-' + ind.id + '">' + (has ? "0 / " + ind.w + "점" : "계산 제외") + '</span>' +
           '</div>' +
           '<div class="pk-ind-track-row">' +
             '<span class="pk-ind-tr-label">기여도</span>' +
@@ -292,11 +300,25 @@
     IND.forEach(function (ind) {
       var inp = $("ind-" + ind.id), rng = $("rng-" + ind.id);
       on(inp, "input", function () {
-        var v = num(inp.value, ind.def);
+        var raw = String(inp.value).trim();
+        if (raw === "") {
+          /* 값을 비우면 '미입력'으로 돌리고 계산에서 제외한다. */
+          delete state.values[ind.id];
+          state.manual[ind.id] = false;
+          inp.setAttribute("value", "");
+          rng.value = ind.min;
+          recalcScore();
+          renderRefTable();
+          saveStore();
+          return;
+        }
+        var v = num(raw, null);
+        if (!isNum(v)) return;
         state.values[ind.id] = v;
         state.manual[ind.id] = true;
         rng.value = clamp(v, ind.min, ind.max);
         recalcScore();
+        renderRefTable();
         saveStore();
       });
       on(rng, "input", function () {
@@ -305,6 +327,7 @@
         state.values[ind.id] = v;
         state.manual[ind.id] = true;
         recalcScore();
+        renderRefTable();
         saveStore();
       });
       var ab = $("auto-" + ind.id);
@@ -327,31 +350,38 @@
     return clamp(s, 0, 100);
   }
 
-  function totalScore(values, skipMissing) {
+  function totalScore(values) {
     var sum = 0;
     var weight = 0;
     IND.forEach(function (ind) {
       var raw = values[ind.id];
-      if (skipMissing && !isNum(raw)) return;
-      sum += indScore(ind, isNum(raw) ? raw : ind.def) * ind.w / 100;
+      /* 입력되지 않은 지표는 처음부터 계산에서 빼고, 남은 가중치로 100점 만점을 다시 환산한다. */
+      if (!isNum(raw)) return;
+      sum += indScore(ind, raw) * ind.w / 100;
       weight += ind.w;
     });
-    /* 값이 없는 지표는 빼고 남은 가중치로 다시 100점 만점으로 환산한다(역대 고점 표). */
-    if (skipMissing && weight > 0) return round(sum * 100 / weight, 1);
-    return round(sum, 1);
+    if (!weight) return null;
+    return round(sum * 100 / weight, 1);
+  }
+
+  function providedCount() {
+    var n = 0;
+    IND.forEach(function (ind) { if (isNum(state.values[ind.id])) n++; });
+    return n;
   }
 
   function recalcScore() {
     var total = totalScore(state.values);
-    state.score = total;
+    state.score = total === null ? null : total;
 
-    setText("pkScore", total.toFixed(0));
+    setText("pkScore", total === null ? "—" : total.toFixed(0));
     var pin = $("pkMeterPin");
-    if (pin) pin.style.left = clamp(total, 0, 100) + "%";
+    if (pin) pin.style.left = clamp(total === null ? 0 : total, 0, 100) + "%";
 
+    var shown = total === null ? 0 : total;
     var band = BANDS[BANDS.length - 1];
     for (var i = 0; i < BANDS.length; i++) {
-      if (total < BANDS[i].max) { band = BANDS[i]; break; }
+      if (shown < BANDS[i].max) { band = BANDS[i]; break; }
     }
     var verdict = $("pkVerdict");
     if (verdict) {
@@ -359,16 +389,29 @@
       verdict.className = "pk-verdict " + band.cls;
     }
     setText("pkScoreDesc", band.desc);
-    setText("pkRefScoreNow", total.toFixed(0) + "%");
+    setText("pkRefScoreNow", total === null ? "—" : total.toFixed(0));
+
+    var n = providedCount();
+    setText("pkCoverage", "반영 " + n + "/" + IND.length + "종 · 미입력 " + (IND.length - n) + "종은 계산 제외");
 
     IND.forEach(function (ind) {
-      var v = isNum(state.values[ind.id]) ? state.values[ind.id] : ind.def;
-      var s = indScore(ind, v);
+      var has = isNum(state.values[ind.id]);
+      var s = has ? indScore(ind, state.values[ind.id]) : 0;
       var pts = s * ind.w / 100;
-      setText("pts-" + ind.id, pts.toFixed(1) + " / " + ind.w + "점");
+      setText("pts-" + ind.id, has ? pts.toFixed(1) + " / " + ind.w + "점" : "계산 제외");
       var bar = $("bar-" + ind.id);
       if (bar) bar.style.width = s.toFixed(1) + "%";
+      var box = document.querySelector('.pk-ind[data-ind="' + ind.id + '"]');
+      if (box) box.classList.toggle("is-empty", !has);
+      if (!ind.auto) {
+        var tagEl = document.querySelector('[data-tag="' + ind.id + '"]');
+        if (tagEl) {
+          tagEl.textContent = has ? "입력됨" : "미입력 · 계산 제외";
+          tagEl.className = "pk-tag" + (has ? "" : " pk-tag-empty");
+        }
+      }
     });
+    updateBadge();
   }
 
   function renderRefTable() {
@@ -376,20 +419,21 @@
     if (!body) return;
     var html = "";
     IND.forEach(function (ind) {
-      var v = isNum(state.values[ind.id]) ? state.values[ind.id] : ind.def;
+      var v = state.values[ind.id];
       html += "<tr><td>" + ind.name + "</td>";
       ind.peaks.forEach(function (p) {
         html += '<td class="muted">' + formatInd(ind, p) + "</td>";
       });
-      html += "<td><strong>" + formatInd(ind, v) + "</strong></td></tr>";
+      html += "<td>" + (isNum(v) ? "<strong>" + formatInd(ind, v) + "</strong>" : '<span class="muted">미입력</span>') + "</td></tr>";
     });
     body.innerHTML = html;
 
     REF.forEach(function (r) {
-      var s = totalScore(r.values, true);
+      var s = totalScore(r.values);
+      var txt = s === null ? "—" : s.toFixed(0);
       var id = "pkRefScore" + r.label.slice(0, 4);
-      setText(id, s.toFixed(0) + "%");
-      setText("pkRef" + r.label.slice(0, 4), s.toFixed(0) + "%");
+      setText(id, txt);
+      setText("pkRef" + r.label.slice(0, 4), txt);
     });
   }
 
@@ -422,6 +466,7 @@
 
   function applyAuto(id, value, note) {
     state.autoValues[id] = value;
+    state.liveAuto[id] = true;
     var btn = $("auto-" + id);
     if (btn) btn.textContent = "자동값 " + formatInd(findInd(id), value);
     if (!state.manual[id]) {
@@ -447,9 +492,11 @@
   function updateBadge() {
     var autoOk = 0;
     ["ma", "fng"].forEach(function (id) {
-      if (isNum(state.autoValues[id])) autoOk++;
+      if (isNum(state.values[id])) autoOk++;
     });
-    setText("pkSourceBadge", "자동 조회 " + autoOk + "종 · 참고값 " + (IND.length - autoOk) + "종");
+    var total = providedCount();
+    var manual = total - autoOk;
+    setText("pkSourceBadge", "자동 " + autoOk + "종 · 입력 " + manual + "종 · 미입력 " + (IND.length - total) + "종");
   }
 
   function loadFng() {
@@ -474,7 +521,8 @@
         var inp = $("ind-fng");
         if (inp && !state.manual.fng) { inp.value = FNG_FALLBACK; var r = $("rng-fng"); if (r) r.value = FNG_FALLBACK; }
         var hint = $("hint-fng");
-        if (hint) hint.textContent = "자동 조회 실패 · 최근 확인값 7 (2026.12.08)";
+        if (hint) hint.textContent = "자동 조회 실패 · 최근 확인값 5 (2026.12.09)";
+        state.liveAuto.fng = false;
         setTag("fng", "최근값", "");
         recalcScore();
         updateBadge();
@@ -498,10 +546,10 @@
   /* Coinbase 공개 일봉(최대 300개)을 5번 나눠 받아 200주 이동평균을 만든다.
      공개 API에 부담을 주지 않도록 한 번에 하나씩, 120ms 간격으로 받는다. */
   function loadMa() {
-    if (!window.fetch) { applyMa(MA_FALLBACK, "최근 확인값"); return; }
+    if (!window.fetch) { applyMa(MA_FALLBACK, "최근 확인값", false); return; }
     var cached = readMaCache();
     if (cached) {
-      applyMa(cached.ma, "자동 계산(저장값)");
+      applyMa(cached.ma, "자동 계산(저장값)", true);
       return;
     }
     var day = 86400000;
@@ -546,9 +594,9 @@
         last200.forEach(function (v) { sum += v; });
         var ma = sum / last200.length;
         writeMaCache(ma);
-        applyMa(ma, "자동 계산(Coinbase 일봉)");
+        applyMa(ma, "자동 계산(Coinbase 일봉)", true);
       } catch (e) {
-        applyMa(MA_FALLBACK, "자동 계산 실패 · 최근 확인값");
+        applyMa(MA_FALLBACK, "자동 계산 실패 · 최근 확인값", false);
       }
     });
   }
@@ -564,9 +612,10 @@
       .finally(function () { clearTimeout(timer); });
   }
 
-  function applyMa(ma, how) {
+  function applyMa(ma, how, isAuto) {
     state.ma = ma;
     state.maStatus = how;
+    if (typeof isAuto === "boolean") state.liveAuto.ma = isAuto;
     var multiple = state.usd / ma;
     var ind = findInd("ma");
     state.autoValues.ma = round(multiple, 2);
@@ -584,7 +633,7 @@
     if (hint) {
       hint.textContent = "200주선 " + usd(ma) + " · " + how + " · 3배 이상 과열";
     }
-    setTag("ma", "자동", "pk-tag-auto");
+    setTag("ma", state.liveAuto.ma ? "자동" : "최근값", state.liveAuto.ma ? "pk-tag-auto" : "");
     updateBadge();
     renderRefTable();
   }
@@ -965,8 +1014,14 @@
   }
 
   /* ---------- 시작 ---------- */
-  IND.forEach(function (ind) { state.values[ind.id] = ind.def; });
+  IND.forEach(function (ind) { if (!ind.auto) delete state.values[ind.id]; });
   restoreStore();
+  /* 자동 조회 지표는 마지막으로 확인된 값(2026-12-08)을 먼저 채우고, 조회가 끝나면 덮어쓴다. */
+  if (!isNum(state.values.fng)) { state.values.fng = FNG_FALLBACK; state.autoValues.fng = FNG_FALLBACK; }
+  if (!isNum(state.values.ma)) {
+    state.values.ma = round(state.usd / MA_FALLBACK, 2);
+    state.autoValues.ma = state.values.ma;
+  }
   buildIndicators();
   renderRefTable();
   recalcScore();

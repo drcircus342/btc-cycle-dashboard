@@ -8,4 +8,4 @@ Disallow: /404.html
 User-agent: Mediapartners-Google
 Allow: /
 
-Sitemap: https://bitcyclelab.com/sitemap.xml
+Sitemap: https://www.bitcyclelab.com/sitemap.xml

@@ -68,7 +68,7 @@
         detail: "BTC {price} · {mdd} from ATH · ATH {ath}"
       },
       peak: {
-        label: "Bitcoin top proximity",
+        label: "Bitcoin overheat score",
         rowsTitle: "Now",
         caveat: "Overheating score, not a probability",
         hash: "#Bitcoin #BTC #Crypto #BitcoinTop",

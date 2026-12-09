@@ -28,17 +28,17 @@
 
     /* 현재 페이지 표시 */
     var path = location.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+    if (path.length > 1 && path.charAt(path.length - 1) === "/") path = path.slice(0, -1);
     var links = document.querySelectorAll(".site-nav a");
     for (var j = 0; j < links.length; j++) {
       var href = links[j].getAttribute("href") || "";
-      var norm = href.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
-      if (norm === "/" || norm === "" || norm === "./" || norm === "../") {
-        if (path === "/" || path === "" || /\/$/.test(path)) links[j].setAttribute("aria-current", "page");
-        continue;
-      }
-      if (norm !== "" && path.indexOf(norm.replace(/^\.\.?/, "")) !== -1) {
-        links[j].setAttribute("aria-current", "page");
-      }
+      if (!href || href.charAt(0) === "#") continue;
+      var norm = href.split("#")[0].replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+      if (norm.length > 1 && norm.charAt(norm.length - 1) === "/") norm = norm.slice(0, -1);
+      if (!norm) norm = "/";
+      var exact = path === norm;
+      var section = norm !== "/" && norm !== "/en" && path.indexOf(norm + "/") === 0;
+      if (exact || section) links[j].setAttribute("aria-current", "page");
     }
 
     /* 외부 링크 새 창 */

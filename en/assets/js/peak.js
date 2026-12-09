@@ -1,9 +1,10 @@
 /* ==========================================================================
    peak.js — Bitcoin peak dashboard
-   1) weighted score from 7 indicators → 0–100 top-proximity score + zone
+   1) 과열 지표 7종 가중 합산 → 과열 점수(0~100) + 구간 판정
       · Fear & Greed: fetched from the public alternative.me API
       · 200-week MA multiple: computed from 1,400 Coinbase daily candles
-      · MVRV, Puell, Pi Cycle, NUPL, funding: no free API, so manual reference values
+      · MVRV, Puell, Pi Cycle, NUPL, funding: no free API, so enter them yourself
+      · indicators left empty are excluded; remaining weights are rescaled to 100
    2) cycle multiple simulator
    3) Fibonacci extension targets
    4) overheating checklist (localStorage)
@@ -18,8 +19,8 @@
   var ATH = { usd: 126080, date: "2025-10-06" };
   var CYCLE_LOW = 46159;
   var FX_FALLBACK = 1319;
-  var MA_FALLBACK = 68300;          // 200-week MA from Coinbase daily candles as of 2026-12-08 (average of weekly closes)
-  var FNG_FALLBACK = 7;             // 2026-12-08 15:50 KST alternative.me
+  var MA_FALLBACK = 68467;          // 200-week MA from Coinbase daily candles (weekly closes), as of 2026-12-09
+  var FNG_FALLBACK = 5;             // 2026-12-09 18:13 KST alternative.me
 
   var STORE = "btcycle.peak.v1";
   var STORE_CHECK = "btcycle.peakcheck.v1";
@@ -64,7 +65,7 @@
   function on(el, ev, fn) { if (el) el.addEventListener(ev, fn); }
 
   /* ---------- indicator model ----------
-     score: map a value to a 0–100 overheating score (clamped)
+     score: maps the value to a 0–100 overheat score (clipped at both ends)
      w: weight (sums to 100)
   ------------------------------------ */
   var IND = [
@@ -187,8 +188,9 @@
     ma: null,          // 200-week MA (computed)
     maStatus: "",
     fng: null,         // { value, label, at }
-    autoValues: {},    // values received automatically (shown on the button)
-    manual: {},        // indicators edited by the user
+    autoValues: {},    // values fetched automatically (shown on the button)
+    liveAuto: {},      // indicators fetched successfully (failures show as the last confirmed value)
+    manual: {},        // indicators the user edited
     values: {},        // current indicator values
     score: 0
   };
@@ -204,7 +206,7 @@
   function saveStore() {
     try {
       localStorage.setItem(STORE, JSON.stringify({
-        v: 1,
+        v: 2,
         low: num($("multLow").value, CYCLE_LOW),
         mult: num($("multValue").value, 3),
         fibPeak: num($("fibPeak").value, ATH.usd),
@@ -241,6 +243,8 @@
     if (isNum(s.w1)) $("exitW1").value = s.w1;
     if (isNum(s.w2)) $("exitW2").value = s.w2;
     if (isNum(s.w3)) $("exitW3").value = s.w3;
+    /* v1 stored made-up defaults for unset indicators, so drop stored indicator values and keep only calculator inputs. */
+    if (s.v !== 2) return;
     state.manual = s.manual && typeof s.manual === "object" ? s.manual : {};
     if (s.ind && typeof s.ind === "object") {
       IND.forEach(function (ind) {
@@ -255,25 +259,29 @@
     if (!host) return;
     var html = "";
     IND.forEach(function (ind) {
-      var v = isNum(state.values[ind.id]) ? state.values[ind.id] : ind.def;
-      state.values[ind.id] = v;
+      var v = state.values[ind.id];
+      var has = isNum(v);
+      var tagText = ind.auto
+        ? (has ? (state.liveAuto[ind.id] ? "Auto" : "Last value") : "Auto")
+        : (has ? "Entered" : "Not set · excluded");
       html +=
-        '<div class="pk-ind" data-ind="' + ind.id + '">' +
+        '<div class="pk-ind' + (has ? "" : " is-empty") + '" data-ind="' + ind.id + '">' +
           '<div class="pk-ind-head">' +
             '<div class="pk-ind-name">' + ind.name +
-              '<span class="pk-tag' + (ind.auto ? " pk-tag-auto" : "") + '" data-tag="' + ind.id + '">' +
-                (ind.auto ? "Auto" : "Reference") + '</span>' +
+              '<span class="pk-tag' + (ind.auto ? " pk-tag-auto" : "") + (has ? "" : " pk-tag-empty") + '" data-tag="' + ind.id + '">' +
+                tagText + '</span>' +
             '</div>' +
             '<div class="pk-ind-val">' +
               '<input class="input" id="ind-' + ind.id + '" type="number" inputmode="decimal" ' +
                 'min="' + ind.min + '" max="' + ind.max + '" step="' + ind.step + '" ' +
-                'value="' + v + '" aria-label="' + ind.name + ' value">' +
+                'value="' + (has ? v : "") + '" placeholder="' + (ind.auto ? "auto" : "not set") + '" ' +
+                'aria-label="' + ind.name + ' value">' +
               (ind.unit ? '<span class="unit">' + ind.unit + '</span>' : "") +
             '</div>' +
           '</div>' +
           '<div class="pk-ind-range">' +
-            '<input type="range" id="rng-' + ind.id + '" min="' + ind.min + '" max="' + ind.max + '" step="' + ind.step + '" value="' + v + '" aria-label="' + ind.name + ' adjust">' +
-            '<span class="pk-ind-pts" id="pts-' + ind.id + '">0 / ' + ind.w + ' pts</span>' +
+            '<input type="range" id="rng-' + ind.id + '" min="' + ind.min + '" max="' + ind.max + '" step="' + ind.step + '" value="' + (has ? v : ind.min) + '" aria-label="' + ind.name + ' adjust">' +
+            '<span class="pk-ind-pts" id="pts-' + ind.id + '">' + (has ? "0 / " + ind.w + " pts" : "excluded") + '</span>' +
           '</div>' +
           '<div class="pk-ind-track-row">' +
             '<span class="pk-ind-tr-label">Contribution</span>' +
@@ -292,11 +300,25 @@
     IND.forEach(function (ind) {
       var inp = $("ind-" + ind.id), rng = $("rng-" + ind.id);
       on(inp, "input", function () {
-        var v = num(inp.value, ind.def);
+        var raw = String(inp.value).trim();
+        if (raw === "") {
+          /* 값을 비우면 '미입력'으로 돌리고 계산에서 제외한다. */
+          delete state.values[ind.id];
+          state.manual[ind.id] = false;
+          inp.setAttribute("value", "");
+          rng.value = ind.min;
+          recalcScore();
+          renderRefTable();
+          saveStore();
+          return;
+        }
+        var v = num(raw, null);
+        if (!isNum(v)) return;
         state.values[ind.id] = v;
         state.manual[ind.id] = true;
         rng.value = clamp(v, ind.min, ind.max);
         recalcScore();
+        renderRefTable();
         saveStore();
       });
       on(rng, "input", function () {
@@ -305,6 +327,7 @@
         state.values[ind.id] = v;
         state.manual[ind.id] = true;
         recalcScore();
+        renderRefTable();
         saveStore();
       });
       var ab = $("auto-" + ind.id);
@@ -327,31 +350,38 @@
     return clamp(s, 0, 100);
   }
 
-  function totalScore(values, skipMissing) {
+  function totalScore(values) {
     var sum = 0;
     var weight = 0;
     IND.forEach(function (ind) {
       var raw = values[ind.id];
-      if (skipMissing && !isNum(raw)) return;
-      sum += indScore(ind, isNum(raw) ? raw : ind.def) * ind.w / 100;
+      /* 입력되지 않은 지표는 처음부터 계산에서 빼고, 남은 가중치로 100점 만점을 다시 환산한다. */
+      if (!isNum(raw)) return;
+      sum += indScore(ind, raw) * ind.w / 100;
       weight += ind.w;
     });
-    /* 값이 없는 지표는 빼고 남은 가중치로 다시 100점 만점으로 환산한다(역대 고점 표). */
-    if (skipMissing && weight > 0) return round(sum * 100 / weight, 1);
-    return round(sum, 1);
+    if (!weight) return null;
+    return round(sum * 100 / weight, 1);
+  }
+
+  function providedCount() {
+    var n = 0;
+    IND.forEach(function (ind) { if (isNum(state.values[ind.id])) n++; });
+    return n;
   }
 
   function recalcScore() {
     var total = totalScore(state.values);
-    state.score = total;
+    state.score = total === null ? null : total;
 
-    setText("pkScore", total.toFixed(0));
+    setText("pkScore", total === null ? "—" : total.toFixed(0));
     var pin = $("pkMeterPin");
-    if (pin) pin.style.left = clamp(total, 0, 100) + "%";
+    if (pin) pin.style.left = clamp(total === null ? 0 : total, 0, 100) + "%";
 
+    var shown = total === null ? 0 : total;
     var band = BANDS[BANDS.length - 1];
     for (var i = 0; i < BANDS.length; i++) {
-      if (total < BANDS[i].max) { band = BANDS[i]; break; }
+      if (shown < BANDS[i].max) { band = BANDS[i]; break; }
     }
     var verdict = $("pkVerdict");
     if (verdict) {
@@ -359,16 +389,29 @@
       verdict.className = "pk-verdict " + band.cls;
     }
     setText("pkScoreDesc", band.desc);
-    setText("pkRefScoreNow", total.toFixed(0) + "%");
+    setText("pkRefScoreNow", total === null ? "—" : total.toFixed(0));
+
+    var n = providedCount();
+    setText("pkCoverage", "Using " + n + "/" + IND.length + " · " + (IND.length - n) + " not set, excluded");
 
     IND.forEach(function (ind) {
-      var v = isNum(state.values[ind.id]) ? state.values[ind.id] : ind.def;
-      var s = indScore(ind, v);
+      var has = isNum(state.values[ind.id]);
+      var s = has ? indScore(ind, state.values[ind.id]) : 0;
       var pts = s * ind.w / 100;
-      setText("pts-" + ind.id, pts.toFixed(1) + " / " + ind.w + " pts");
+      setText("pts-" + ind.id, has ? pts.toFixed(1) + " / " + ind.w + " pts" : "excluded");
       var bar = $("bar-" + ind.id);
       if (bar) bar.style.width = s.toFixed(1) + "%";
+      var box = document.querySelector('.pk-ind[data-ind="' + ind.id + '"]');
+      if (box) box.classList.toggle("is-empty", !has);
+      if (!ind.auto) {
+        var tagEl = document.querySelector('[data-tag="' + ind.id + '"]');
+        if (tagEl) {
+          tagEl.textContent = has ? "Entered" : "Not set · excluded";
+          tagEl.className = "pk-tag" + (has ? "" : " pk-tag-empty");
+        }
+      }
     });
+    updateBadge();
   }
 
   function renderRefTable() {
@@ -376,20 +419,21 @@
     if (!body) return;
     var html = "";
     IND.forEach(function (ind) {
-      var v = isNum(state.values[ind.id]) ? state.values[ind.id] : ind.def;
+      var v = state.values[ind.id];
       html += "<tr><td>" + ind.name + "</td>";
       ind.peaks.forEach(function (p) {
         html += '<td class="muted">' + formatInd(ind, p) + "</td>";
       });
-      html += "<td><strong>" + formatInd(ind, v) + "</strong></td></tr>";
+      html += "<td>" + (isNum(v) ? "<strong>" + formatInd(ind, v) + "</strong>" : '<span class="muted">not set</span>') + "</td></tr>";
     });
     body.innerHTML = html;
 
     REF.forEach(function (r) {
-      var s = totalScore(r.values, true);
+      var s = totalScore(r.values);
+      var txt = s === null ? "—" : s.toFixed(0);
       var id = "pkRefScore" + r.label.slice(0, 4);
-      setText(id, s.toFixed(0) + "%");
-      setText("pkRef" + r.label.slice(0, 4), s.toFixed(0) + "%");
+      setText(id, txt);
+      setText("pkRef" + r.label.slice(0, 4), txt);
     });
   }
 
@@ -415,6 +459,7 @@
 
   function applyAuto(id, value, note) {
     state.autoValues[id] = value;
+    state.liveAuto[id] = true;
     var btn = $("auto-" + id);
     if (btn) btn.textContent = "Auto " + formatInd(findInd(id), value);
     if (!state.manual[id]) {
@@ -440,9 +485,11 @@
   function updateBadge() {
     var autoOk = 0;
     ["ma", "fng"].forEach(function (id) {
-      if (isNum(state.autoValues[id])) autoOk++;
+      if (isNum(state.values[id])) autoOk++;
     });
-    setText("pkSourceBadge", "Auto " + autoOk + " · manual " + (IND.length - autoOk));
+    var total = providedCount();
+    var manual = total - autoOk;
+    setText("pkSourceBadge", "Auto " + autoOk + " · entered " + manual + " · not set " + (IND.length - total));
   }
 
   function loadFng() {
@@ -467,7 +514,8 @@
         var inp = $("ind-fng");
         if (inp && !state.manual.fng) { inp.value = FNG_FALLBACK; var r = $("rng-fng"); if (r) r.value = FNG_FALLBACK; }
         var hint = $("hint-fng");
-        if (hint) hint.textContent = "Auto fetch failed · last confirmed 7 (2026.12.08)";
+        if (hint) hint.textContent = "Auto fetch failed · last confirmed 5 (2026.12.09)";
+        state.liveAuto.fng = false;
         setTag("fng", "Last value", "");
         recalcScore();
         updateBadge();
@@ -491,10 +539,10 @@
   /* Fetch Coinbase daily candles (300 max) in five windows to build the 200-week MA.
      One window at a time, 120ms apart, to stay light on the public API. */
   function loadMa() {
-    if (!window.fetch) { applyMa(MA_FALLBACK, "last confirmed"); return; }
+    if (!window.fetch) { applyMa(MA_FALLBACK, "last confirmed", false); return; }
     var cached = readMaCache();
     if (cached) {
-      applyMa(cached.ma, "computed (cached)");
+      applyMa(cached.ma, "computed (cached)", true);
       return;
     }
     var day = 86400000;
@@ -539,9 +587,9 @@
         last200.forEach(function (v) { sum += v; });
         var ma = sum / last200.length;
         writeMaCache(ma);
-        applyMa(ma, "computed from Coinbase daily candles");
+        applyMa(ma, "computed from Coinbase daily candles", true);
       } catch (e) {
-        applyMa(MA_FALLBACK, "computation failed · last confirmed");
+        applyMa(MA_FALLBACK, "computation failed · last confirmed", false);
       }
     });
   }
@@ -557,9 +605,10 @@
       .finally(function () { clearTimeout(timer); });
   }
 
-  function applyMa(ma, how) {
+  function applyMa(ma, how, isAuto) {
     state.ma = ma;
     state.maStatus = how;
+    if (typeof isAuto === "boolean") state.liveAuto.ma = isAuto;
     var multiple = state.usd / ma;
     var ind = findInd("ma");
     state.autoValues.ma = round(multiple, 2);
@@ -577,7 +626,7 @@
     if (hint) {
       hint.textContent = "200-week MA " + usd(ma) + " · " + how + " · 3× or more = overheated";
     }
-    setTag("ma", "Auto", "pk-tag-auto");
+    setTag("ma", state.liveAuto.ma ? "Auto" : "Last value", state.liveAuto.ma ? "pk-tag-auto" : "");
     updateBadge();
     renderRefTable();
   }
@@ -957,8 +1006,14 @@
   }
 
   /* ---------- start ---------- */
-  IND.forEach(function (ind) { state.values[ind.id] = ind.def; });
+  IND.forEach(function (ind) { if (!ind.auto) delete state.values[ind.id]; });
   restoreStore();
+  /* auto indicators start from the last confirmed snapshot (2026-12-09) and are overwritten once the fetch returns. */
+  if (!isNum(state.values.fng)) { state.values.fng = FNG_FALLBACK; state.autoValues.fng = FNG_FALLBACK; }
+  if (!isNum(state.values.ma)) {
+    state.values.ma = round(state.usd / MA_FALLBACK, 2);
+    state.autoValues.ma = state.values.ma;
+  }
   buildIndicators();
   renderRefTable();
   recalcScore();

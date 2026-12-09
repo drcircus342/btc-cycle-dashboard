@@ -68,7 +68,7 @@
         detail: "BTC {price} · 고점 대비 {mdd} · ATH {ath}"
       },
       peak: {
-        label: "비트코인 고점 근접 확률",
+        label: "비트코인 고점 과열 점수",
         rowsTitle: "지금 수치",
         caveat: "통계적 과열 점수 · 확률 아님",
         hash: "#비트코인고점 #비트코인 #비트사이클 #암호화폐",

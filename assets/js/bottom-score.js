@@ -72,14 +72,14 @@
   /* 지표 항목에서 연결할 가이드 경로 (영문판은 build-en-js.py가 ../guides/로 바꾼다) */
   var GUIDE_BASE = "guides/";
 
-  /* ---------- 실패 시 기준값 (2026-12-08 KST 실측) ---------- */
+  /* ---------- 실패 시 기준값 (2026-12-09 18:13 KST 실측) ---------- */
   var FB = {
-    price: 47184, ath: 126080, mdd: -62.58,
-    ma200w: 68439, ma200d: 70389,
-    fng: 7, fngLabel: "Extreme Fear",
-    hashNow: 984.7e18, hashHigh: 1242.1e18,
-    diffChange: -6.52,
-    volRatio: 2.17, dom: 55.37
+    price: 48406, ath: 126080, mdd: -61.61,
+    ma200w: 68467, ma200d: 70246,
+    fng: 5, fngLabel: "Extreme Fear",
+    hashNow: 985.4e18, hashHigh: 1242.1e18,
+    diffChange: -6.14,
+    volRatio: 2.20, dom: 53.29
   };
 
   var STORE = "btccycle.bottom.v1";
