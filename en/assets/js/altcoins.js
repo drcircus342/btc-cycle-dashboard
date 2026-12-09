@@ -12,8 +12,6 @@
     "&per_page=250&page=1&price_change_percentage=24h,7d&sparkline=false";
   var PP_URL = "https://api.coinpaprika.com/v1/tickers?limit=300";
   var GLOBAL_URL = "https://api.coingecko.com/api/v3/global";
-  var FX_URL = "https://open.er-api.com/v6/latest/USD";
-
   var TOP = 30;
   var REFRESH_MS = 180000;
   var TIMEOUT_MS = 12000;
@@ -342,12 +340,9 @@
   }
 
   function loadFx() {
-    return fetchJson(FX_URL)
-      .then(function (j) {
-        var r = j && j.rates && j.rates.KRW;
-        return isNum(r) ? r : null;
-      })
-      .catch(function () { return null; });
+    /* 환율은 fx.js 공유 캐시를 쓴다(메인·고점 페이지와 같은 값). */
+    if (!window.FX) return Promise.resolve(null);
+    return window.FX.load().then(function (f) { return f && f.rate ? f.rate : null; });
   }
 
   /* ---------------- render ---------------- */
@@ -499,13 +494,15 @@
   function renderStatus() {
     var dot = $("altStatusDot"), txt = $("altStatusText");
     if (!dot || !txt) return;
-    dot.className = "dot";
     if (S.mode === "live") {
+      dot.className = "dot";
       txt.textContent = STR.live + " · " + hhmm(S.updatedAt) + " " + STR.updated;
     } else if (S.mode === "snapshot") {
-      var d = S.snap && S.snap.as_of_utc ? " · " + ymd(S.snap.as_of_utc) : "";
+      var d = S.snap && S.snap.as_of_utc ? " · " + ymd(S.snap.as_of_utc) + " " + STR.updated : "";
+      dot.className = "dot stale";
       txt.textContent = STR.snapshot + d + " · " + STR.liveFail;
     } else {
+      dot.className = "dot stale";
       txt.textContent = STR.loading;
     }
   }
@@ -559,7 +556,8 @@
       .then(function (snap) {
         if (!snap || !snap.coins || !snap.coins.length) throw new Error("snapshot empty");
         S.snap = snap;
-        S.fx = isNum(snap.fx_usd_krw) ? snap.fx_usd_krw : null;
+        var shared = window.FX ? window.FX.get() : null;
+        S.fx = (shared && shared.rate) || (isNum(snap.fx_usd_krw) ? snap.fx_usd_krw : null);
         S.dom = isNum(snap.btc_dominance) ? snap.btc_dominance : null;
         S.bySymbol = {};
         S.byName = {};

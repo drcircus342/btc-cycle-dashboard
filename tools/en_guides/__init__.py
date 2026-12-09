@@ -81,7 +81,7 @@ def render_article(m):
           <span class="badge badge-btc">%(badge)s</span>
           <h1>%(h1)s</h1>
           <div class="article-meta">
-            <span>BT Cycle editorial</span><span>·</span>
+            <span><a class="article-author" href="/en/about.html">Chiyong Kim | BitCycleLab</a></span><span>·</span>
             <time datetime="%(date)s">%(date_text)s</time><span>·</span>
             <span>About %(minutes)s minutes</span>
           </div>

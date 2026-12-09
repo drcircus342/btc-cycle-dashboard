@@ -18,7 +18,9 @@
 
   var ATH = { usd: 126080, date: "2025-10-06" };
   var CYCLE_LOW = 46159;
-  var FX_FALLBACK = 1319;
+  var LANG = String(document.documentElement.lang || "ko").toLowerCase().indexOf("en") === 0 ? "en" : "ko";
+  /* 환율은 fx.js의 공유 캐시를 쓴다(메인·알트코인 페이지와 같은 값이 보이도록). */
+  var FX_FALLBACK = window.FX ? window.FX.FALLBACK.rate : 1321;
   var MA_FALLBACK = 68467;          // 2026-12-09 Coinbase 일봉으로 계산한 200주선(주봉 종가 평균)
   var FNG_FALLBACK = 5;             // 2026-12-09 18:13 KST alternative.me
 
@@ -392,7 +394,29 @@
     setText("pkRefScoreNow", total === null ? "—" : total.toFixed(0));
 
     var n = providedCount();
-    setText("pkCoverage", "반영 " + n + "/" + IND.length + "종 · 미입력 " + (IND.length - n) + "종은 계산 제외");
+    setText("pkCoverage", LANG === "en"
+      ? "Using " + n + "/" + IND.length + " · " + (IND.length - n) + " not set, excluded"
+      : "반영 " + n + "/" + IND.length + "종 · 미입력 " + (IND.length - n) + "종은 계산 제외");
+
+    /* 일부 지표만 넣은 점수는 7개 모두 반영한 과거 고점 점수와 직접 비교할 수 없다. */
+    var warn = $("pkCoverageWarn");
+    if (warn) {
+      var full = n >= IND.length;
+      warn.hidden = full;
+      warn.className = "pk-coverage-warn " + (n <= 3 ? "is-strong" : "");
+      if (!full) {
+        warn.textContent = LANG === "en"
+          ? "Partial: " + n + "/" + IND.length + " metrics — not directly comparable to historical 7-metric peaks"
+          : n + "/" + IND.length + " 지표 반영 — 과거 7개 지표 점수와 직접 비교 불가";
+      }
+    }
+    var warnBadge = $("pkCoverageBadge");
+    if (warnBadge) {
+      warnBadge.hidden = n >= IND.length;
+      warnBadge.textContent = n <= 3
+        ? (LANG === "en" ? "Partial data" : "부분 반영")
+        : (LANG === "en" ? "Partly filled" : "일부만 반영");
+    }
 
     IND.forEach(function (ind) {
       var has = isNum(state.values[ind.id]);
@@ -642,8 +666,14 @@
   function updatePrice() {
     var u = state.usd;
     setText("pkPriceUsd", usd(u));
-    setText("pkPriceKrw", krw(state.krw) + " · 1달러 " + Math.round(state.fx) + "원");
-    setText("fxHint", Math.round(state.fx).toLocaleString("ko-KR"));
+    if (LANG === "en") {
+      var dd = (D && D.state && D.state.data) || {};
+      setText("pkPriceKrw", "24h range " + usd(dd.low24h) + " – " + usd(dd.high24h));
+    } else {
+      setText("pkPriceKrw", krw(state.krw) + " · 1달러 " + Math.round(state.fx) + "원");
+      setText("fxHint", Math.round(state.fx).toLocaleString("ko-KR"));
+    }
+    if (window.FX && window.FX.paint) window.FX.paint("fxSource");
 
     var gap = (u / ATH.usd - 1) * 100;
     var gapEl = $("pkAthGap");
@@ -666,13 +696,14 @@
     var d = st.data || {};
     if (isNum(d.usd)) state.usd = d.usd;
     if (isNum(d.krw)) state.krw = d.krw;
-    state.fx = isNum(d.usdKrw) && d.usdKrw > 0 ? d.usdKrw : (state.krw && state.usd ? state.krw / state.usd : FX_FALLBACK);
+    var f = window.FX ? window.FX.get() : null;
+    state.fx = (f && f.rate) || (isNum(d.usdKrw) && d.usdKrw > 0 ? d.usdKrw : (state.krw && state.usd ? state.krw / state.usd : FX_FALLBACK));
 
     var dot = document.querySelector("#pkStatus .dot");
     var txt = $("pkStatusText");
-    var label = st.status === "live" || st.status === "cached" ? "실시간 시세 반영" : "기준 데이터 반영";
-    var when = D && D.timeAgo ? D.timeAgo(d.fetchedAt) : "";
-    if (dot) dot.className = "dot";    if (txt) txt.textContent = label + (when ? " · " + when : "");
+    var si = D && D.statusInfo ? D.statusInfo(st, LANG) : null;
+    if (dot) dot.className = si && si.live ? "dot" : "dot stale";
+    if (txt && si) txt.textContent = si.text;
 
     updatePrice();
   }
@@ -924,8 +955,7 @@
   }
 
   /* ---------- 이벤트 연결 ---------- */
-  function wire() {
-    ["multLow", "multValue"].forEach(function (id) {
+  function wire() {    ["multLow", "multValue"].forEach(function (id) {
       on($(id), "input", function () { calcMultiple(); saveStore(); });
     });
     document.querySelectorAll(".pk-preset").forEach(function (b) {
@@ -1011,6 +1041,50 @@
       buildChecklist();
     });
   }
+
+  /* ---------- GA4 이벤트 (계산 실행 → 결과 확인) ---------- */
+  var evTimer = null, evLast = 0;
+  function fireCalc(name) {
+    var now = Date.now();
+    if (now - evLast > 1200) {
+      evLast = now;
+      try {
+        document.dispatchEvent(new CustomEvent("bc:calc", {
+          detail: { tool: "peak", calculator: name || "overheat", action: "submit" }
+        }));
+      } catch (e) { /* 구형 브라우저 */ }
+    }
+    if (evTimer) clearTimeout(evTimer);
+    evTimer = setTimeout(function () {
+      try {
+        document.dispatchEvent(new CustomEvent("bc:calc", {
+          detail: { tool: "peak", calculator: name || "overheat", action: "result" }
+        }));
+      } catch (e) { /* 구형 브라우저 */ }
+    }, 1800);
+  }
+
+  /* 사용자가 값을 바꿨을 때만 계산 실행으로 센다(첫 렌더는 제외). */
+  function calcKindFor(id) {
+    if (!id) return null;
+    if (id.indexOf("ind-") === 0 || id.indexOf("rng-") === 0) return "overheat";
+    if (id.indexOf("exit") === 0) return "staged-exit";
+    if (id.indexOf("mult") === 0) return "cycle-multiple";
+    if (id.indexOf("fib") === 0) return "fibonacci-extension";
+    return null;
+  }
+  document.addEventListener("input", function (e) {
+    var kind = calcKindFor(e.target && e.target.id);
+    if (kind) fireCalc(kind);
+  });
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.id) return;
+    if (el.id === "multUseCycleLow" || el.id === "multUseNow" || el.id === "fibUseCycle" || el.id === "fibReset" || el.id === "exitFillFib" || el.id === "exitReset") {
+      fireCalc("peak-tools");
+    }
+    if (el.className && String(el.className).indexOf("pk-preset") !== -1) fireCalc("cycle-multiple");
+  });
 
   /* ---------- 시작 ---------- */
   IND.forEach(function (ind) { if (!ind.auto) delete state.values[ind.id]; });

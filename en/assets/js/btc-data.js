@@ -6,6 +6,9 @@
 (function () {
   "use strict";
 
+  /* 환율은 fx.js의 공유 캐시를 쓴다(페이지마다 다른 값이 보이지 않도록). */
+  var FXMOD = window.FX || null;
+
   /* Last confirmed snapshot (2026-12-08 13:55 KST, CoinGecko).
      If the API is blocked or the first visitor is offline, the calculators still work with this snapshot. */
   var FALLBACK = {
@@ -22,7 +25,7 @@
     low24h: 46205,
     marketCapUsd: 974072180510,
     volume24hUsd: 30369973726,
-    usdKrw: 1321,
+    usdKrw: FXMOD ? FXMOD.FALLBACK.rate : 1321,
     fetchedAt: "2026-12-09T18:13:00+09:00",
     source: "fallback"
   };
@@ -94,7 +97,11 @@
     var s = (simple && simple.bitcoin) || {};
     var usd = num(m.current_price) || num(s.usd);
     var krw = num(s.krw);
-    var usdKrw = usd && krw ? krw / usd : FALLBACK.usdKrw;
+    var implied = usd && krw ? krw / usd : null;
+    var at = new Date().toISOString();
+    /* 환율은 여기서 한 번만 계산해 공유 캐시(fx.js)에 넣는다. 다른 페이지도 같은 값을 쓴다. */
+    var fx = implied ? (FXMOD ? FXMOD.set(implied, at) : { rate: implied }) : (FXMOD ? FXMOD.get() : null);
+    var usdKrw = fx && fx.rate ? fx.rate : FALLBACK.usdKrw;
 
     if (!usd) throw new Error("price field missing");
 
@@ -115,7 +122,8 @@
       marketCapUsd: num(m.market_cap) || FALLBACK.marketCapUsd,
       volume24hUsd: num(m.total_volume) || FALLBACK.volume24hUsd,
       usdKrw: usdKrw,
-      fetchedAt: new Date().toISOString(),
+      fxAt: (fx && fx.at) || at,
+      fetchedAt: at,
       source: "live"
     };
   }
@@ -226,6 +234,21 @@
     return base + " " + p(d.getHours()) + ":" + p(d.getMinutes());
   }
 
+  /* 데이터 상태 문구: 실시간과 기준 데이터(마지막 성공값)를 화면에서 구분한다. */
+  function statusInfo(state, lang) {
+    var d = (state && state.data) || {};
+    var when = d.fetchedAt ? fmtDate(d.fetchedAt, true) : "—";
+    var live = state && state.status === "live" && d.source !== "fallback";
+    if (lang === "en") {
+      return live
+        ? { live: true, text: "Live · " + when }
+        : { live: false, text: "Reference data (last successful value) · " + when };
+    }
+    return live
+      ? { live: true, text: "실시간 · " + when + " 갱신" }
+      : { live: false, text: "기준 데이터(마지막 성공값) · " + when + " 기준" };
+  }
+
   function timeAgo(iso) {
     if (!iso) return "—";
     var t = new Date(iso).getTime();
@@ -256,6 +279,7 @@
     fmtKrwShort: fmtKrwShort,
     fmtPct: fmtPct,
     fmtDate: fmtDate,
+    statusInfo: statusInfo,
     timeAgo: timeAgo,
     daysBetween: daysBetween
   };

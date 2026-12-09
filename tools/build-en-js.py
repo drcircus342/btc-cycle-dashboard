@@ -86,14 +86,6 @@ DASH = [
      'if (ui.athDate) ui.athDate.textContent = D.fmtDate(d.athDate) + " peak";'),
     ('ui.athDays.textContent = days !== null ? days + "일" : "—";',
      'ui.athDays.textContent = days !== null ? days + " days" : "—";'),
-    ('''        loading: "기준 데이터 동기화 중…",
-        live: "실시간 시세 반영 · " + D.fmtDate(d.fetchedAt, true) + " 기준",
-        cached: "기준 데이터 반영: " + D.fmtDate(d.fetchedAt) + " (자동 동기화)",
-        fallback: "기준 데이터 반영: " + D.fmtDate(d.fetchedAt) + " (자동 동기화)"''',
-     '''        loading: "Syncing reference data…",
-        live: "Live price · " + D.fmtDate(d.fetchedAt, true) + " local time",
-        cached: "Reference data synced · " + D.fmtDate(d.fetchedAt),
-        fallback: "Reference data synced · " + D.fmtDate(d.fetchedAt)'''),
     ('ui.refresh.textContent = "불러오는 중…";', 'ui.refresh.textContent = "Loading…";'),
     ('ui.refresh.textContent = "↻ 새로고침";', 'ui.refresh.textContent = "↻ Refresh";'),
     ('if (mdd.ratio) mdd.ratio.textContent = (trough / peak).toFixed(3) + "배";',
@@ -101,9 +93,10 @@ DASH = [
     ('''      fib.rows.innerHTML = '<p class="small muted">고점과 저점을 입력하면 가격대가 계산됩니다. (고점 &gt; 저점)</p>';''',
      '''      fib.rows.innerHTML = '<p class="small muted">Enter a high and a low to calculate levels (high &gt; low).</p>';'''),
     ('''    var cur = D.state.data.usd;
-    var rate = D.state.data.usdKrw || 1319;
+    var rate = fxRate();
     var html = "";''',
      '''    var cur = D.state.data.usd;
+    var rate = fxRate();
     var html = "";'''),
     ('''        "<small>" + D.fmtKrw(price * rate) + " · 현재가 대비 " + (diff > 0 ? "+" : "") + diff.toFixed(1) + "%</small></span>" +''',
      '''        "<small>" + (diff > 0 ? "+" : "") + diff.toFixed(1) + "% vs now</small></span>" +'''),
@@ -140,7 +133,6 @@ DASH = [
      'else msg = "A combination often seen near past lows — but no indicator set guarantees the future.";'),
     ('if (!window.confirm("체크 표시와 메모를 모두 지울까요? (이 브라우저에만 저장된 내용입니다)")) return;',
      'if (!window.confirm("Clear all checkmarks and notes? (Stored only in this browser.)")) return;'),
-    ('elDays.textContent = days + "일 (진행 중)";', 'elDays.textContent = days + " days (ongoing)";'),
 ]
 
 
@@ -218,8 +210,6 @@ PEAK = [
     ('placeholder="\' + (ind.auto ? "자동 조회" : "미입력") + \'"', 'placeholder="\' + (ind.auto ? "auto" : "not set") + \'"'),
     ('(has ? "0 / " + ind.w + "점" : "계산 제외")', '(has ? "0 / " + ind.w + " pts" : "excluded")'),
     (': "계산 제외");', ': "excluded");'),
-    ('setText("pkCoverage", "반영 " + n + "/" + IND.length + "종 · 미입력 " + (IND.length - n) + "종은 계산 제외");',
-     'setText("pkCoverage", "Using " + n + "/" + IND.length + " · " + (IND.length - n) + " not set, excluded");'),
     ('\'<span class="muted">미입력</span>\'', '\'<span class="muted">not set</span>\''),
     ("' 값\">'", "' value\">'"),
     ("' 조절\">'", "' adjust\">'"),
@@ -255,12 +245,6 @@ PEAK = [
     ('hint.textContent = "200주선 " + usd(ma) + " · " + how + " · 3배 이상 과열";', 'hint.textContent = "200-week MA " + usd(ma) + " · " + how + " · 3× or more = overheated";'),
     ('setTag("ma", state.liveAuto.ma ? "자동" : "기준값", state.liveAuto.ma ? "pk-tag-auto" : "");', 'setTag("ma", state.liveAuto.ma ? "Auto" : "Reference", state.liveAuto.ma ? "pk-tag-auto" : "");'),
     # price block
-    ('''    setText("pkPriceKrw", krw(state.krw) + " · 1달러 " + Math.round(state.fx) + "원");
-    setText("fxHint", Math.round(state.fx).toLocaleString("ko-KR"));''',
-     '''    var dd = (D && D.state && D.state.data) || {};
-    setText("pkPriceKrw", "24h range " + usd(dd.low24h) + " – " + usd(dd.high24h));'''),
-    ('var label = st.status === "live" || st.status === "cached" ? "실시간 시세 반영" : "기준 데이터 반영";',
-     'var label = st.status === "live" || st.status === "cached" ? "Live price" : "Reference data synced";'),
     # multiple
     ('setText("multTargetKrw", krw(target * state.fx) + " · " + krwShort(target * state.fx));',
      'setText("multTargetKrw", mult.toFixed(1) + "× the cycle low");'),
@@ -591,9 +575,9 @@ BOTTOM_TX = '''  var TX = {
     fng: { "Extreme Fear": "Extreme fear", "Fear": "Fear", "Neutral": "Neutral", "Greed": "Greed", "Extreme Greed": "Extreme greed" },
     ui: {
       loading: "Syncing indicators…",
-      live: "Reference data synced · {d}",
-      partial: "Reference data synced · {d}",
-      offline: "Reference data synced · {d}",
+      live: "Live · {d}",
+      partial: "Partly live · {d} (live {n}/{t} sources) · the rest is reference data (last successful value)",
+      offline: "Reference data (last successful value) · {d}",
       countdown: "{s}",
       updatedLabel: "—",
       stale: "reference",
@@ -610,9 +594,9 @@ BOTTOM_TX = '''  var TX = {
       scoreTitle: "Bottom similarity score",
       guide: "Guide",
       srcName: { price: "price", candles: "moving averages · volume", fng: "Fear & Greed", net: "hashrate", dom: "dominance" },
-      freshAll: "Reference data synced · {d}",
-      freshPart: "Reference data synced · {d}",
-      freshOff: "Reference data synced · {d}"
+      freshAll: "Live · {d} updated",
+      freshPart: "Partly live · {d} (live {n}/{t} sources) · the rest is reference data (last successful value)",
+      freshOff: "Reference data (last successful value) · {d}"
     }
   };
 '''
@@ -784,9 +768,6 @@ HALVING = [
     ('setText("hvPhaseRange", "+" + ph.from + "~" + ph.to + "개월 구간");', 'setText("hvPhaseRange", "months " + ph.from + "–" + ph.to);'),
     ("/* 사이클 시계 */", "/* cycle clock */"),
     ('setText("cycNow", monthsSince.toFixed(1) + "개월차");', 'setText("cycNow", monthsSince.toFixed(1) + " months after the halving");'),
-    ('? "mempool.space 실시간 블록 높이 · " + timeLabel(now)', '? "mempool.space live block height · " + timeLabel(now)'),
-    (': "기준 데이터 반영 · 날짜 기준 추정값(10분 블록) · " + timeLabel(now));',
-     ': "Reference data synced · estimated from the clock (10-minute blocks) · " + timeLabel(now));'),
     ('textContent = monthsSince.toFixed(1) + "개월차";', 'textContent = monthsSince.toFixed(1) + " months";'),
     ("/* ---------------------------------------------------------------- 정규화 사이클 차트 */",
      "/* ---------------------------------------------------------------- normalized cycle chart */"),

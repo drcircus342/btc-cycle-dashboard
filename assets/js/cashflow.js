@@ -695,6 +695,30 @@
     saveState();
     var reverse = calcReverse();
     calcSim(reverse);
+    if (evReady) fireCalc(state.preset || "custom");
+  }
+
+  /* ---------- GA4 이벤트 (계산 실행 → 결과 확인) ---------- */
+  var evReady = false, evTimer = null, evLast = 0;
+  function fireCalc(name) {
+    /* 타이핑 중에는 한 번만 센다(입력 한 글자마다 이벤트가 쌓이지 않도록). */
+    var now = Date.now();
+    if (now - evLast > 1200) {
+      evLast = now;
+      try {
+        document.dispatchEvent(new CustomEvent("bc:calc", {
+          detail: { tool: "cashflow", calculator: name || "goal", action: "submit" }
+        }));
+      } catch (e) { /* 구형 브라우저 */ }
+    }
+    if (evTimer) clearTimeout(evTimer);
+    evTimer = setTimeout(function () {
+      try {
+        document.dispatchEvent(new CustomEvent("bc:calc", {
+          detail: { tool: "cashflow", calculator: name || "goal", action: "result" }
+        }));
+      } catch (e) { /* 구형 브라우저 */ }
+    }, 1800);
   }
 
   /** 직접 값을 바꾸면 프리셋 표시를 해제합니다. */
@@ -792,6 +816,9 @@
         if (state.chartRows) drawChart(state.chartRows, state.chartGoal);
       }, 160);
     });
+
+    /* 첫 렌더는 '도구 열기'로만 보고, 이후 입력부터 계산 실행으로 센다. */
+    evReady = true;
   }
 
   if (document.readyState === "loading") {

@@ -15,7 +15,7 @@
 <title>비트코인 저점 유사도 점수·MDD 계산기 — 사이클 지표 대시보드 | 비트사이클</title>
 <meta name="description" content="비트코인 저점 유사도 점수 0~100점(통계적 확률 아님)과 현재가·사상 최고가 대비 낙폭(MDD), 역대 약세장 비교, 피보나치 되돌림 목표가를 한 화면에서 확인하세요. 시장·온체인 지표 8종을 60초마다 자동으로 다시 계산하는 무료 비트코인 사이클 대시보드입니다.">
 <meta name="keywords" content="비트코인 저점, 저점 유사도 점수, 비트코인 MDD 계산기, 최대 낙폭, 비트코인 사이클, 피보나치 되돌림, 퓨엘 멀티플, 파이 사이클, 약세장, 온체인 지표">
-<meta name="author" content="비트사이클 편집팀">
+<meta name="author" content="김치용 | 비트사이클 운영자">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.bitcyclelab.com/">
 <link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/">
@@ -144,20 +144,21 @@
           <div class="price-krw" id="btcKrw">₩63,949,594</div>
           <div class="price-meta">
             <span class="badge badge-up" id="btcChange">+1.47% (24시간)</span>
-            <button class="btn btn-sm btn-ghost" id="refreshBtn" type="button">↻ 새로고침</button>
+            <button class="btn btn-sm btn-ghost" id="refreshBtn" type="button" data-refresh>↻ 새로고침</button>
           </div>
           <div class="data-status">
             <span class="dot stale" id="dataStatus"></span>
-            <span id="dataStatusText">기준 데이터 반영: 2026.12.09 (자동 동기화)</span>
+            <span id="dataStatusText">기준 데이터(마지막 성공값) · 2026.12.09 18:13 기준</span>
           </div>
         </div>
 
         <div class="card stat">
-          <div class="stat-label">사상 최고가(ATH) 대비</div>
+          <div class="stat-label">현재가 기준 ATH 대비 낙폭</div>
           <div class="stat-value down" id="athMdd">-61.61%</div>
           <div class="kv"><span>최고가</span><span id="athUsd">$126,080</span></div>
           <div class="kv"><span>고점 시점</span><span id="athDate">2025.10.06 고점</span></div>
           <div class="kv"><span>경과</span><span id="athDays">428일</span></div>
+          <p class="stat-ref">현재가 기준 · <span id="athRefAt">2026.12.09 18:13</span> 시세</p>
         </div>
 
         <div class="card stat">
@@ -223,10 +224,10 @@
 
           <div class="bs-bands" id="bsBands"><div class="bs-band"><i style="background:#22c55e"></i><span class="r">0–20</span><span>과열·고점권</span></div><div class="bs-band"><i style="background:#84cc16"></i><span class="r">20–40</span><span>조정 초입</span></div><div class="bs-band"><i style="background:#facc15"></i><span class="r">40–60</span><span>중립·관찰</span></div><div class="bs-band"><i style="background:#f97316"></i><span class="r">60–80</span><span>저점 근접</span></div><div class="bs-band is-on"><i style="background:#ef4444"></i><span class="r">80–100</span><span>과거 바닥 조건과 유사</span></div></div>
 
-          <div class="bs-fresh" id="bsFresh">기준 데이터 반영: 2026.12.09 (자동 동기화)</div>
+          <div class="bs-fresh is-off" id="bsFresh">기준 데이터(마지막 성공값) · 2026.12.09 18:13 기준</div>
 
           <div class="bs-actions">
-            <button class="btn btn-sm btn-ghost" id="bsRefresh" type="button">↻ 지금 새로고침</button>
+            <button class="btn btn-sm btn-ghost" id="bsRefresh" type="button" data-refresh>↻ 지금 새로고침</button>
             <span class="bs-status" id="bsStatus">지표 8종 자동 동기화</span>
           </div>
 
@@ -335,7 +336,7 @@
               <th scope="col">사이클</th>
               <th scope="col">고점</th>
               <th scope="col">저점</th>
-              <th scope="col">최대 낙폭</th>
+              <th scope="col">사이클 최저가 기준 최대 낙폭</th>
               <th scope="col">고점→저점</th>
             </tr>
           </thead>
@@ -371,14 +372,15 @@
             <tr class="is-current">
               <td><strong>2025~현재</strong> <span class="badge badge-btc">진행 중</span></td>
               <td>$126,080 <span class="tiny muted">2025.10.06</span></td>
-              <td id="cycleLow">$46,159</td>
+              <td><span id="cycleLowPrice">$46,159</span> <span class="tiny muted" id="cycleLowDate">2026.12.08</span></td>
               <td><span class="mdd-bar" style="width:63px"></span><span class="down" id="cycleMdd">-63.4%</span></td>
               <td id="cycleDays">429일 (진행 중)</td>
             </tr>
           </tbody>
         </table>
         <div class="table-note">
-          현재 사이클 행은 화면을 열 때마다 실시간 가격으로 다시 계산됩니다. 저점이 더 낮아지면 낙폭도 함께 커집니다.
+          이 표의 낙폭은 <strong>진행 중 사이클의 최저가(사이클 저점) 기준</strong>이고, 위 카드의 낙폭은 <strong>현재가 기준</strong>입니다.
+          현재 사이클 행은 화면을 열 때마다 다시 계산되며(<span id="cycleRefAt">2026.12.09 18:13</span> 기준), 저점이 더 낮아지면 낙폭도 함께 커집니다.
         </div>
       </div>
       <p class="table-hint">좌우로 넘기면 최대 낙폭과 기간까지 볼 수 있습니다 →</p>
@@ -423,7 +425,7 @@
           </div>
           <button class="btn btn-sm" id="fibSwap" type="button">방향 바꾸기 ⇄</button>
           <p class="note small muted mt-2 mb-0">
-            원화는 실시간 환율(1달러 = <span id="fxHint">1,321</span>원)로 환산한 참고값입니다.
+            원화는 공통 환율로 환산한 참고값입니다. <span class="fx-note" id="fxSource">1달러 = 1,321원 · CoinGecko 시세 기준 · 2026.12.09 18:13 기준</span>
           </p>
         </div>
 
@@ -696,6 +698,8 @@
 </footer>
 
 <script src="assets/js/common.js" defer></script>
+<script src="assets/js/fx.js" defer></script>
+<script src="assets/js/analytics.js" defer></script>
 <script src="assets/js/btc-data.js" defer></script>
 <script src="assets/js/dashboard.js" defer></script>
 <script src="assets/js/bottom-score.js" defer></script>

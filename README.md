@@ -58,7 +58,9 @@ btc-cycle-dashboard/
 │   ├── css/style.css               전체 스타일 (다크 테마, 반응형)
 │   ├── data/btc-history.json       백테스트용 비트코인 주봉 종가 + 파생 지표 (2015.01~)
 │   ├── data/altcoins-snapshot.json 알트코인 30+6개 시총·가격·10일 전 종가 (빌드 시 생성)
-│   ├── js/btc-data.js              시세 로더 + 포맷터 (fallback/cache 처리)
+│   ├── js/fx.js                    원/달러 환율 공유 캐시 (localStorage 10분 TTL, 모든 페이지 동일 값)
+│   ├── js/analytics.js             GA4 이벤트 공통 연결 (tool_open·calculator_submit·guide_click 등, PII 없음)
+│   ├── js/btc-data.js              시세 로더 + 포맷터 (fallback/cache 처리, 데이터 상태 문구)
 │   ├── js/dashboard.js             계산기·체크리스트 로직
 │   ├── js/cashflow.js              현금흐름 계산기 로직 (역산·시뮬레이션·SVG 차트)
 │   ├── js/peak.js                  고점 예측 로직 (과열 점수·자동 조회·배수·피보나치·분할 익절)
@@ -76,6 +78,7 @@ btc-cycle-dashboard/
 ├── qa/check_pages.py               콘솔·가로 넘침·기능 점검 (헤드리스 Chromium)
 ├── qa/check_en_guides.py           영문 가이드·API 실패 문구·광고 자리 숨김 점검
 ├── qa/check_en_full.py             영문 23편·도구 페이지 1440/390px 넘침·JS·링크·현금흐름 프리셋 점검
+├── qa/check_2026_12_10.py          낙폭 기준·공통 환율·고점 경고·세금 안내·GA4·작성자/방침 점검 (ko/en/checks 3그룹)
 ├── qa/check_nav_live.py            내비 768/900px·실시간 시세 경로 점검
 ├── qa/check_altcoins.py            알트코인 페이지 데이터·렌더·상호작용 점검
 ├── sitemap.xml / robots.txt / ads.txt

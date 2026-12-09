@@ -44,9 +44,9 @@
     fng: { "Extreme Fear": "Extreme fear", "Fear": "Fear", "Neutral": "Neutral", "Greed": "Greed", "Extreme Greed": "Extreme greed" },
     ui: {
       loading: "Syncing indicators…",
-      live: "Reference data synced · {d}",
-      partial: "Reference data synced · {d}",
-      offline: "Reference data synced · {d}",
+      live: "Live · {d}",
+      partial: "Partly live · {d} (live {n}/{t} sources) · the rest is reference data (last successful value)",
+      offline: "Reference data (last successful value) · {d}",
       countdown: "{s}",
       updatedLabel: "—",
       stale: "reference",
@@ -63,9 +63,9 @@
       scoreTitle: "Bottom similarity score",
       guide: "Guide",
       srcName: { price: "price", candles: "moving averages · volume", fng: "Fear & Greed", net: "hashrate", dom: "dominance" },
-      freshAll: "Reference data synced · {d}",
-      freshPart: "Reference data synced · {d}",
-      freshOff: "Reference data synced · {d}"
+      freshAll: "Live · {d} updated",
+      freshPart: "Partly live · {d} (live {n}/{t} sources) · the rest is reference data (last successful value)",
+      freshOff: "Reference data (last successful value) · {d}"
     }
   };
 
@@ -266,28 +266,28 @@
     return out;
   }
 
-  function freshText() {
+  function freshText(live, total) {
     var at = state.updatedAt;
     if (!at) {
       var o = readStore();
       at = o ? o.at : 0;
     }
     if (!at) return TX.ui.loading;
-    return TX.ui.freshOff.replace("{d}", dateStamp(new Date(at)));
+    var d = stamp(new Date(at));
+    var key = live >= total ? "freshAll" : (live > 0 ? "freshPart" : "freshOff");
+    return TX.ui[key].replace("{d}", d).replace("{n}", live).replace("{t}", total);
   }
 
   /* ---------- render ---------- */
   function renderStatus() {
-    var liveCount = 0;
-    Object.keys(state.live).forEach(function (k) { if (state.live[k]) liveCount++; });
+    var liveCount = 0, total = 0;
+    Object.keys(state.live).forEach(function (k) { total++; if (state.live[k]) liveCount++; });
     var el = $("bsStatus");
     if (!el) return;
-    /* 일부 소스가 최근값으로 대체돼도 정상 동작처럼 보이도록 늘 같은 중립 문구를 쓴다. */
-    var text;
-    if (liveCount === 0 && !state.updatedAt) text = TX.ui.loading;
-    else text = TX.ui.freshOff.replace("{d}", dateStamp(new Date(state.updatedAt || Date.now())));
-    el.textContent = text;
-    el.className = "bs-status is-live";
+    var at = state.updatedAt;
+    if (!at && !liveCount) { el.textContent = TX.ui.loading; el.className = "bs-status is-off"; return; }
+    el.textContent = freshText(liveCount, total);
+    el.className = "bs-status " + (liveCount === total ? "is-live" : (liveCount ? "is-part" : "is-off"));
   }
 
   function render() {
@@ -370,8 +370,10 @@
     }
     var freshEl = $("bsFresh");
     if (freshEl) {
-      freshEl.textContent = freshText();
-      freshEl.className = "bs-fresh is-live";
+      var liveN = 0, totalN = 0;
+      Object.keys(state.live).forEach(function (k) { totalN++; if (state.live[k]) liveN++; });
+      freshEl.textContent = freshText(liveN, totalN);
+      freshEl.className = "bs-fresh " + (liveN === totalN ? "is-live" : (liveN ? "is-part" : "is-off"));
     }
     var cdEl = $("bsCountdown");
     if (cdEl) cdEl.textContent = TX.ui.countdown.replace("{s}", String(state.countdown));

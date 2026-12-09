@@ -2945,3 +2945,77 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 @media print {
   .mini-calc, .cf-presets, .cf-preset-note { display: none; }
 }
+
+/* ==========================================================================
+   2026-12-10 애드센스 진단 반영: 낙폭 기준 표기 · 공통 환율 · 데이터 상태 ·
+   고점 점수 부분 반영 경고 · 세금 가정 안내
+   ========================================================================== */
+.stat-ref {
+  margin: 10px 0 0;
+  font-size: 0.72rem;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+}
+.stat-ref span { color: var(--muted); }
+
+.fx-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+}
+p.fx-note { display: inline; margin: 0; }
+.alt-toolbar + .fx-note, .section-head .fx-note { margin-top: 6px; }
+
+/* 고점 점수 부분 반영 경고 (2/7 처럼 일부 지표만 계산된 상태) */
+.pk-coverage-warn {
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  background: rgba(251, 191, 36, 0.09);
+  border-radius: var(--radius-sm);
+  color: #fde68a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.pk-coverage-warn.is-strong {
+  border-color: rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.1);
+  color: #fecaca;
+}
+.pk-cov-badge {
+  margin-left: 8px;
+  vertical-align: middle;
+  font-size: 0.66rem;
+  padding: 2px 7px;
+  color: #fde68a;
+  border-color: rgba(251, 191, 36, 0.4);
+  background: rgba(251, 191, 36, 0.08);
+}
+
+/* 현금흐름 계산기 세금 가정 안내 */
+.tax-note {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  background: rgba(56, 189, 248, 0.06);
+  border-radius: var(--radius-sm);
+}
+.tax-note > strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.82rem;
+  color: #bae6fd;
+}
+.tax-note ul { margin: 0; padding-left: 1.1em; color: var(--muted); }
+.tax-note li { margin-bottom: 0.35em; line-height: 1.6; }
+.tax-note a { color: var(--accent); }
+
+.bs-fresh.is-off { color: var(--warn); }
+
+/* 데이터 상태 점: 실시간(초록) / 기준 데이터(노랑) */
+.data-status .dot, .alt-status .dot, .hv-status .dot { flex: none; }

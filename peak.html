@@ -181,10 +181,11 @@
         <!-- 종합 점수 -->
         <div class="card pk-score-card">
           <div class="result-label">과열 점수 · 0~100</div>
-          <div class="pk-score-num"><span id="pkScore">3</span><small>/ 100</small></div>
+          <div class="pk-score-num"><span id="pkScore">3</span><small>/ 100</small><span class="badge pk-cov-badge" id="pkCoverageBadge" hidden>부분 반영</span></div>
           <div class="pk-verdict is-1" id="pkVerdict">저점·축적 구간</div>
           <p class="bs-caveat"><strong>통계적 확률·매수/매도 신호 아님</strong> — 역대 고점에서 관측된 과열 조건과 지금이 얼마나 비슷한지를 0~100으로 나타낸 점수입니다.</p>
           <p class="pk-coverage" id="pkCoverage">반영 2/7종 · 미입력 5종은 계산 제외</p>
+          <p class="pk-coverage-warn is-strong" id="pkCoverageWarn" role="status">2/7 지표 반영 — 과거 7개 지표 점수와 직접 비교 불가</p>
 
           <div class="pk-meter" role="img" aria-label="과열 점수 게이지" id="pkMeter">
             <div class="pk-meter-pin" id="pkMeterPin" style="left:3%"></div>
@@ -219,7 +220,7 @@
           <div class="pk-now-row">
             <span class="pk-now-label">비트코인 현재가</span>
             <span class="pk-now-value" id="pkPriceUsd">$48,406</span>
-            <span class="pk-now-sub" id="pkPriceKrw">₩63,949,594 · 1달러 1321원</span>
+            <span class="pk-now-sub" id="pkPriceKrw">₩63,949,594 · 1달러 1,321원</span>
           </div>
 
           <div class="pk-now-row">
@@ -238,7 +239,7 @@
           </div>
 
           <div class="pk-now-foot">
-            <span class="data-status" id="pkStatus"><i class="dot"></i><span id="pkStatusText">기준 데이터 반영: 2026.12.09 (자동 동기화)</span></span>
+            <span class="data-status" id="pkStatus"><i class="dot stale"></i><span id="pkStatusText">기준 데이터(마지막 성공값) · 2026.12.09 18:13 기준</span></span>
             <span class="tiny muted">고점 후 <span id="pkSinceAth">429</span>일</span>
           </div>
           <p class="small muted mt-1 mb-0">
@@ -482,7 +483,7 @@
             <li><strong>2.618</strong> — 강한 상승 사이클에서 마지막 목표로 참고합니다.</li>
           </ul>
           <p class="small muted mt-2 mb-0">
-            원화는 실시간 환율(1달러 = <span id="fxHint">1,319</span>원)로 환산한 참고값입니다.
+            원화는 공통 환율로 환산한 참고값입니다. <span class="fx-note" id="fxSource">1달러 = 1,321원 · CoinGecko 시세 기준 · 2026.12.09 18:13 기준</span>
           </p>
         </div>
 
@@ -811,6 +812,8 @@
 </footer>
 
 <script src="assets/js/common.js" defer></script>
+<script src="assets/js/fx.js" defer></script>
+<script src="assets/js/analytics.js" defer></script>
 <script src="assets/js/btc-data.js" defer></script>
 <script src="assets/js/peak.js" defer></script>
 <script src="assets/js/sns-share.js" defer></script>

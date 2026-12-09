@@ -19,6 +19,13 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var on = function (el, ev, fn) { if (el) el.addEventListener(ev, fn); };
+  var LANG = String(document.documentElement.lang || "ko").toLowerCase().indexOf("en") === 0 ? "en" : "ko";
+
+  /* 환율은 fx.js의 공유 캐시에서 읽는다(고점·알트코인 페이지와 같은 값). */
+  function fxRate() {
+    var f = window.FX ? window.FX.get() : null;
+    return (f && f.rate) || D.state.data.usdKrw || 1321;
+  }
 
   /* ---------------------------------------------------------------- 1. 시세 */
   var ui = {
@@ -59,20 +66,15 @@
     if (ui.high24h) ui.high24h.textContent = D.fmtUsd(d.high24h);
     if (ui.low24h) ui.low24h.textContent = D.fmtUsd(d.low24h);
     var fx = $("fxHint");
-    if (fx && d.usdKrw) fx.textContent = Math.round(d.usdKrw).toLocaleString("ko-KR");
+    if (fx) fx.textContent = Math.round(fxRate()).toLocaleString("ko-KR");
+    if (window.FX && window.FX.paint) window.FX.paint("fxSource");
 
     if (ui.status) {
-      /* 데이터 출처가 바뀌어도 화면은 늘 정상 상태로 보이게 한다(에러 색·경고 없음). */
-      ui.status.className = "dot";
-    }
-    if (ui.statusText) {
-      var label = {
-        loading: "기준 데이터 동기화 중…",
-        live: "실시간 시세 반영 · " + D.fmtDate(d.fetchedAt, true) + " 기준",
-        cached: "기준 데이터 반영: " + D.fmtDate(d.fetchedAt) + " (자동 동기화)",
-        fallback: "기준 데이터 반영: " + D.fmtDate(d.fetchedAt) + " (자동 동기화)"
-      }[state.status] || "";
-      ui.statusText.textContent = label;
+      var si = D.statusInfo ? D.statusInfo(state, LANG) : null;
+      ui.status.className = si && si.live ? "dot" : "dot stale";
+      if (ui.statusText && si) ui.statusText.textContent = si.text;
+      var rd = $("athRefAt");
+      if (rd) rd.textContent = D.fmtDate(d.fetchedAt, true);
     }
 
 
@@ -129,6 +131,7 @@
     if (mdd.peak) mdd.peak.value = Math.round(d.athUsd);
     if (mdd.trough) mdd.trough.value = Math.round(d.usd);
     calcMdd();
+    fireCalc("mdd");
   });
 
   /* 지난 사이클 값을 입력칸에 넣어 비교 */
@@ -144,6 +147,7 @@
     if (mdd.peak) mdd.peak.value = p.peak;
     if (mdd.trough) mdd.trough.value = p.low;
     calcMdd();
+    fireCalc("mdd");
   });
 
   /* --------------------------------------------------- 3. 피보나치 계산기 */
@@ -162,7 +166,7 @@
     var mode = fib.mode ? fib.mode.value : "rebound";
     var range = high - low;
     var cur = D.state.data.usd;
-    var rate = D.state.data.usdKrw || 1319;
+    var rate = fxRate();
     var html = "";
 
     RATIOS.forEach(function (r) {
@@ -308,18 +312,29 @@
     var days = D.daysBetween(CYCLE.peakDate);
     var elPct = $("cycleMdd");
     var elDays = $("cycleDays");
-    var elLow = $("cycleLow");
+    var elLow = $("cycleLowPrice");
+    var elLowDate = $("cycleLowDate");
     if (elPct) {
       elPct.textContent = pct.toFixed(1) + "%";
       elPct.className = signClass(pct);
     }
-    if (elDays) elDays.textContent = days + "일 (진행 중)";
+    if (elDays) {
+      elDays.textContent = LANG === "en" ? days + " days (ongoing)" : days + "일 (진행 중)";
+    }
+    var elRef = $("cycleRefAt");
+    if (elRef) elRef.textContent = D.fmtDate(d.fetchedAt, true);
     if (elLow) elLow.textContent = D.fmtUsd(low);
+    if (elLowDate) {
+      /* 사이클 저점이 오늘 갱신됐는지, 과거 관측치인지 구분해 보여 준다. */
+      var isToday = d.usd > 0 && Math.abs(low - d.usd) < 1;
+      elLowDate.textContent = isToday
+        ? (LANG === "en" ? "current price" : "현재가")
+        : D.fmtDate(CYCLE.lowDate + "T00:00:00+09:00");
+    }
   }
 
   /* --------------------------------------------------- 기본값 채우기 */
-  var defaultsFilled = false;
-  function fillDefaults(state) {
+  var defaultsFilled = false;  function fillDefaults(state) {
     if (defaultsFilled) return;
     var d = state.data;
     if (mdd.peak && !mdd.peak.value) mdd.peak.value = Math.round(d.athUsd);
@@ -331,9 +346,35 @@
     renderFib();
   }
 
+  /* --------------------------------------------------- GA4 이벤트 */
+  var evTimer = null, evLast = 0;
+  function fireCalc(name) {
+    var now = Date.now();
+    if (now - evLast > 1200) {
+      evLast = now;
+      try {
+        document.dispatchEvent(new CustomEvent("bc:calc", {
+          detail: { tool: "bottom-dashboard", calculator: name, action: "submit" }
+        }));
+      } catch (e) { /* 구형 브라우저 */ }
+    }
+    if (evTimer) clearTimeout(evTimer);
+    evTimer = setTimeout(function () {
+      try {
+        document.dispatchEvent(new CustomEvent("bc:calc", {
+          detail: { tool: "bottom-dashboard", calculator: name, action: "result" }
+        }));
+      } catch (e) { /* 구형 브라우저 */ }
+    }, 1800);
+  }
+  document.addEventListener("input", function (e) {
+    var id = e.target && e.target.id;
+    if (id === "mddPeak" || id === "mddTrough") fireCalc("mdd");
+    else if (id === "fibHigh" || id === "fibLow") fireCalc("fibonacci");
+  });
+
   /* 시작 */
-  buildChecklist();
-  calcMdd();
+  buildChecklist();  calcMdd();
   renderFib();
   D.on(renderPrice);
 

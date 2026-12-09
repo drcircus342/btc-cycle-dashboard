@@ -199,11 +199,13 @@
 
     var st = $("hvStatus");
     if (st) {
-      /* 블록 높이를 못 받아도 화면은 정상 상태로 보이게 한다. */
-      st.className = "hv-status is-live";
+      /* 블록 높이를 못 받으면 그 사실을 숨기지 않고 '기준 데이터(추정)'로 구분해 보여 준다. */
+      st.className = "hv-status " + (live ? "is-live" : "is-stale");
+      var lv = String(document.documentElement.lang || "ko").toLowerCase().indexOf("en") === 0;
       setText("hvStatusText", live
-        ? "mempool.space 실시간 블록 높이 · " + timeLabel(now)
-        : "기준 데이터 반영 · 날짜 기준 추정값(10분 블록) · " + timeLabel(now));
+        ? (lv ? "Live · mempool.space block height · " : "실시간 · mempool.space 블록 높이 · ") + timeLabel(now)
+        : (lv ? "Reference data (estimated, not a last successful value) · clock-based 10-minute blocks · "
+              : "기준 데이터(추정) · 블록 높이 미확인 · 시계 기준 10분 블록 · ") + timeLabel(now));
     }
   }
 

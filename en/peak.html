@@ -161,10 +161,11 @@
       <div class="grid grid-2">
         <div class="card pk-score-card">
           <div class="result-label">Overheat score · 0–100</div>
-          <div class="pk-score-num"><span id="pkScore">3</span><small>/ 100</small></div>
+          <div class="pk-score-num"><span id="pkScore">3</span><small>/ 100</small><span class="badge pk-cov-badge" id="pkCoverageBadge" hidden>Partial data</span></div>
           <div class="pk-verdict is-1" id="pkVerdict">Bottom / accumulation</div>
           <p class="bs-caveat"><strong>Not a statistical probability or a buy/sell signal</strong> — a 0–100 score for how closely today resembles the overheated conditions seen at past peaks.</p>
           <p class="pk-coverage" id="pkCoverage">Using 2/7 · 5 not set, excluded</p>
+          <p class="pk-coverage-warn is-strong" id="pkCoverageWarn" role="status">Partial: 2/7 metrics — not directly comparable to historical 7-metric peaks</p>
 
           <div class="pk-meter" role="img" aria-label="Overheating score gauge" id="pkMeter">
             <div class="pk-meter-pin" id="pkMeterPin" style="left:3%"></div>
@@ -218,7 +219,7 @@
           </div>
 
           <div class="pk-now-foot">
-            <span class="data-status" id="pkStatus"><i class="dot"></i><span id="pkStatusText">Reference data synced · 2026.12.09</span></span>
+            <span class="data-status" id="pkStatus"><i class="dot stale"></i><span id="pkStatusText">Reference data (last successful value) · 2026.12.09 18:13</span></span>
             <span class="tiny muted"><span id="pkSinceAth">429</span> days since the peak</span>
           </div>
           <p class="small muted mt-1 mb-0">
@@ -731,6 +732,8 @@
 </footer>
 
 <script src="assets/js/common.js" defer></script>
+<script src="/assets/js/fx.js" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
 <script src="assets/js/btc-data.js" defer></script>
 <script src="assets/js/peak.js" defer></script>
 <script src="assets/js/sns-share.js" defer></script>

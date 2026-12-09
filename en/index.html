@@ -144,20 +144,21 @@
           <div class="price-krw" id="btcKrw">24h range $46,205 – $48,520</div>
           <div class="price-meta">
             <span class="badge badge-up" id="btcChange">+1.47% (24h)</span>
-            <button class="btn btn-sm btn-ghost" id="refreshBtn" type="button">↻ Refresh</button>
+            <button class="btn btn-sm btn-ghost" id="refreshBtn" type="button" data-refresh>↻ Refresh</button>
           </div>
           <div class="data-status">
             <span class="dot stale" id="dataStatus"></span>
-            <span id="dataStatusText">Reference data synced · Dec 9, 2026</span>
+            <span id="dataStatusText">Reference data (last successful value) · Dec 9, 2026 18:13</span>
           </div>
         </div>
 
         <div class="card stat">
-          <div class="stat-label">From the all-time high</div>
+          <div class="stat-label">Current drawdown vs ATH</div>
           <div class="stat-value down" id="athMdd">-61.61%</div>
           <div class="kv"><span>ATH</span><span id="athUsd">$126,080</span></div>
           <div class="kv"><span>Peak date</span><span id="athDate">2025.10.06 peak</span></div>
           <div class="kv"><span>Elapsed</span><span id="athDays">428 days</span></div>
+          <p class="stat-ref">Measured from the current price · <span id="athRefAt">2026.12.09 18:13</span></p>
         </div>
 
         <div class="card stat">
@@ -214,10 +215,10 @@
 
           <div class="bs-bands" id="bsBands"><div class="bs-band"><i style="background:#22c55e"></i><span class="r">0–20</span><span>Overheated · near a top</span></div><div class="bs-band"><i style="background:#84cc16"></i><span class="r">20–40</span><span>Early correction</span></div><div class="bs-band"><i style="background:#facc15"></i><span class="r">40–60</span><span>Neutral · watching</span></div><div class="bs-band"><i style="background:#f97316"></i><span class="r">60–80</span><span>Approaching a bottom</span></div><div class="bs-band is-on"><i style="background:#ef4444"></i><span class="r">80–100</span><span>Similar to past bottom conditions</span></div></div>
 
-          <div class="bs-fresh" id="bsFresh">Reference data synced · Dec 9, 2026</div>
+          <div class="bs-fresh is-off" id="bsFresh">Reference data (last successful value) · Dec 9, 2026 18:13</div>
 
           <div class="bs-actions">
-            <button class="btn btn-sm btn-ghost" id="bsRefresh" type="button">↻ Refresh now</button>
+            <button class="btn btn-sm btn-ghost" id="bsRefresh" type="button" data-refresh>↻ Refresh now</button>
             <span class="bs-status" id="bsStatus">8 indicators auto-synced</span>
           </div>
 
@@ -325,7 +326,7 @@
               <th scope="col">Cycle</th>
               <th scope="col">Peak</th>
               <th scope="col">Low</th>
-              <th scope="col">Max drawdown</th>
+              <th scope="col">Cycle low max drawdown</th>
               <th scope="col">Peak → low</th>
             </tr>
           </thead>
@@ -361,14 +362,15 @@
             <tr class="is-current">
               <td><strong>2025–now</strong> <span class="badge badge-btc">ongoing</span></td>
               <td>$126,080 <span class="tiny muted">2025.10.06</span></td>
-              <td id="cycleLow">$46,159</td>
+              <td><span id="cycleLowPrice">$46,159</span> <span class="tiny muted" id="cycleLowDate">2026.12.08</span></td>
               <td><span class="mdd-bar" style="width:63px"></span><span class="down" id="cycleMdd">-63.4%</span></td>
               <td id="cycleDays">429 days (ongoing)</td>
             </tr>
           </tbody>
         </table>
         <div class="table-note">
-          The current-cycle row recalculates with the live price each time the page loads. A lower low deepens the drawdown.
+          This column is the <strong>maximum drawdown of this cycle's low</strong>; the card at the top measures the <strong>current price</strong>, so the two numbers differ.
+          The current-cycle row is recalculated on load (<span id="cycleRefAt">Dec 9, 2026 18:13</span>); a lower low deepens the drawdown.
         </div>
       </div>
       <p class="table-hint">Swipe sideways to see the drawdown and duration →</p>
@@ -650,6 +652,8 @@
 </footer>
 
 <script src="assets/js/common.js" defer></script>
+<script src="/assets/js/fx.js" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
 <script src="assets/js/btc-data.js" defer></script>
 <script src="assets/js/dashboard.js" defer></script>
 <script src="assets/js/bottom-score.js" defer></script>

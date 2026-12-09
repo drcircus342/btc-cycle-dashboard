@@ -39,7 +39,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
 <title>%%TITLE%%</title>
 <meta name="description" content="%%DESC%%">
-<meta name="author" content="BT Cycle editorial">
+<meta name="author" content="Chiyong Kim | BitCycleLab">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="%%URL%%">
 <link rel="alternate" hreflang="ko" href="%%KO_URL%%">
@@ -69,7 +69,7 @@ HEAD = """<!DOCTYPE html>
   "inLanguage": "en",
   "datePublished": "2026-12-09",
   "dateModified": "2026-12-09",
-  "author": { "@type": "Organization", "name": "BT Cycle editorial" },
+  "author": { "@type": "Person", "name": "Chiyong Kim", "url": "https://www.bitcyclelab.com/en/about.html", "jobTitle": "BitCycleLab operator" },
   "publisher": { "@type": "Organization", "name": "BT Cycle" },
   "mainEntityOfPage": "%%URL%%"
 }
@@ -143,6 +143,7 @@ FOOTER = """
   </div>
 </footer>
 <script src="../assets/js/common.js" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
 </body>
 </html>
 """
@@ -181,7 +182,7 @@ MDD = """
           <span class="badge badge-btc">Cycle analysis</span>
           <h1>Bitcoin MDD — drawdown from the high, and what recovery takes</h1>
           <div class="article-meta">
-            <span>BT Cycle editorial</span><span>·</span>
+            <span><a class="article-author" href="/en/about.html">Chiyong Kim | BitCycleLab</a></span><span>·</span>
             <time datetime="2026-12-09">9 December 2026</time><span>·</span>
             <span>About 9 minutes</span>
           </div>
@@ -370,7 +371,7 @@ MA200 = """
           <span class="badge badge-btc">Technical analysis</span>
           <h1>The Bitcoin 200-week moving average, read properly</h1>
           <div class="article-meta">
-            <span>BT Cycle editorial</span><span>·</span>
+            <span><a class="article-author" href="/en/about.html">Chiyong Kim | BitCycleLab</a></span><span>·</span>
             <time datetime="2026-12-09">9 December 2026</time><span>·</span>
             <span>About 9 minutes</span>
           </div>
@@ -568,7 +569,7 @@ FIB = """
           <span class="badge badge-btc">Technical analysis</span>
           <h1>How to use the Fibonacci retracement calculator</h1>
           <div class="article-meta">
-            <span>BT Cycle editorial</span><span>·</span>
+            <span><a class="article-author" href="/en/about.html">Chiyong Kim | BitCycleLab</a></span><span>·</span>
             <time datetime="2026-12-09">9 December 2026</time><span>·</span>
             <span>About 8 minutes</span>
           </div>
@@ -754,7 +755,7 @@ HALVING = """
           <span class="badge badge-btc">Cycle theory</span>
           <h1>How many months from a Bitcoin halving to the cycle peak?</h1>
           <div class="article-meta">
-            <span>BT Cycle editorial</span><span>·</span>
+            <span><a class="article-author" href="/en/about.html">Chiyong Kim | BitCycleLab</a></span><span>·</span>
             <time datetime="2026-12-09">9 December 2026</time><span>·</span>
             <span>About 10 minutes</span>
           </div>
@@ -987,7 +988,7 @@ PLAYBOOK = """
           <span class="badge badge-btc">Selling strategy</span>
           <h1>Taking profit in three stages: a manual for Bitcoin</h1>
           <div class="article-meta">
-            <span>BT Cycle editorial</span><span>·</span>
+            <span><a class="article-author" href="/en/about.html">Chiyong Kim | BitCycleLab</a></span><span>·</span>
             <time datetime="2026-12-09">9 December 2026</time><span>·</span>
             <span>About 12 minutes</span>
           </div>
