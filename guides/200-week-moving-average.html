@@ -10,14 +10,14 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-5269886012356494">
-<title>200주 이동평균선은 정말 바닥의 기준선일까 | 비트사이클</title>
-<meta name="description" content="비트코인 200주 이동평균선의 계산 원리와 역대 이탈 사례를 정리했습니다. 2015년·2020년·2022년에 선이 어떻게 작동했고, 왜 '바닥 보장'이 아닌지 숫자로 설명합니다.">
+<title>비트코인 200주 이동평균선 보는 법과 과거 이탈 사례 | 비트사이클</title>
+<meta name="description" content="비트코인 200주 이동평균선(200W MA)의 계산법과 차트에서 보는 법, 2015·2018·2020·2022년 이탈 사례를 정리했습니다. 가격이 이 선을 밑돌 때 무엇을 확인해야 하는지 숫자로 설명합니다.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://bitcyclelab.com/guides/200-week-moving-average.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="비트사이클">
-<meta property="og:title" content="200주 이동평균선은 정말 바닥의 기준선일까">
-<meta property="og:description" content="역대 이탈 사례와 이탈 폭, 그리고 선이 계속 올라가는 구조가 만드는 함정까지.">
+<meta property="og:title" content="비트코인 200주 이동평균선 보는 법과 과거 이탈 사례">
+<meta property="og:description" content="비트코인 200주 이동평균선(200W MA)의 계산법과 차트에서 보는 법, 2015·2018·2020·2022년 이탈 사례를 정리했습니다. 가격이 이 선을 밑돌 때 무엇을 확인해야 하는지 숫자로 설명합니다.">
 <meta property="og:url" content="https://bitcyclelab.com/guides/200-week-moving-average.html">
 <meta property="og:image" content="https://bitcyclelab.com/assets/img/og-cover.png">
 <meta property="og:locale" content="ko_KR">
@@ -28,8 +28,8 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "200주 이동평균선은 정말 바닥의 기준선일까",
-  "description": "비트코인 200주 이동평균선의 계산 원리, 역대 이탈 사례와 이탈 폭, 실전 사용법과 한계",
+  "headline": "비트코인 200주 이동평균선 보는 법과 과거 이탈 사례",
+  "description": "비트코인 200주 이동평균선(200W MA)의 계산법과 차트에서 보는 법, 2015·2018·2020·2022년 이탈 사례를 정리했습니다. 가격이 이 선을 밑돌 때 무엇을 확인해야 하는지 숫자로 설명합니다.",
   "inLanguage": "ko-KR",
   "datePublished": "2026-12-08",
   "dateModified": "2026-12-08",
@@ -68,7 +68,7 @@
       <article>
         <header class="article-header">
           <span class="badge badge-btc">기술적 분석</span>
-          <h1>200주 이동평균선은 정말 바닥의 기준선일까</h1>
+          <h1>비트코인 200주 이동평균선 보는 법</h1>
           <div class="article-meta">
             <span>비트사이클 편집팀</span><span>·</span>
             <time datetime="2026-12-08">2026년 12월 8일</time><span>·</span>
@@ -78,12 +78,13 @@
 
         <div class="article-body">
           <p>
-            비트코인 커뮤니티에서 "200주선"은 거의 관용구처럼 쓰입니다. 가격이 200주 이동평균선에 닿으면
-            "역대급 매수 구간"이라는 말이 따라붙고, 반대로 선을 깨면 "역사가 깨졌다"는 말이 나옵니다.
-            하지만 실제 데이터를 놓고 보면 이 선은 지지선이라기보다 <strong>아주 느린 평균값</strong>이고,
-            가격은 그 평균을 여러 번, 때로는 오래, 때로는 깊게 밑돌았습니다. 이 글에서는 계산 방식과
-            실제 이탈 사례를 통해 이 선으로 할 수 있는 판단과 할 수 없는 판단을 구분합니다.
+            비트코인 200주 이동평균선은 <strong>주봉 종가 200개의 평균</strong>으로, 약 3.8년치 가격을 반영하는 아주 느린 추세선입니다. 차트에서 주봉(1W)으로 바꾸고 이동평균 기간을 200으로 두면 바로 볼 수 있습니다. 문제는 해석입니다. 이 선에 닿으면 '역대급 매수 구간'이라는 말이 따라붙지만, 실제 데이터에서 가격은 이 선을 여러 번, 때로는 오래, 때로는 깊게 밑돌았습니다. 이 글은 계산 방식과 실제 이탈 사례를 통해 이 선으로 할 수 있는 판단과 할 수 없는 판단을 구분합니다.
           </p>
+
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="../index.html#bottom-score">200주선 배수 지금 값 보기 →</a>
+            <a class="btn btn-sm btn-ghost" href="../index.html#mdd">MDD 계산기 바로가기 →</a>
+          </div>
 
           <h2 id="what">1. 200주선은 무엇을 평균하는가</h2>
           <p>
@@ -205,7 +206,7 @@
         <div class="related">
           <h2>함께 읽으면 좋은 글</h2>
           <div class="related-list">
-            <a class="related-item" href="bitcoin-mdd-bear-market.html"><span>GUIDE 01</span><strong>비트코인 MDD로 보는 역대 약세장 바닥 패턴</strong></a>
+            <a class="related-item" href="bitcoin-mdd-bear-market.html"><span>GUIDE 01</span><strong>비트코인 MDD 계산기 — 고점 대비 낙폭과 회복률</strong></a>
             <a class="related-item" href="fibonacci-retracement.html"><span>GUIDE 02</span><strong>피보나치 되돌림 0.382·0.618로 반등 목표가 계산하기</strong></a>
             <a class="related-item" href="../index.html#mdd"><span>TOOL</span><strong>MDD 계산기로 내 시나리오 직접 계산하기</strong></a>
           </div>

@@ -68,7 +68,7 @@
       var label = {
         loading: "시세 불러오는 중…",
         live: "CoinGecko 실시간 · " + D.fmtDate(d.fetchedAt, true) + " 기준",
-        cached: "최근 확인값 · " + D.timeAgo(d.fetchedAt) + " (" + D.fmtDate(d.fetchedAt, true) + ")",
+        cached: "최근 확인값 · " + D.timeAgo(d.fetchedAt) + " 전 값 (지연) · " + D.fmtDate(d.fetchedAt, true),
         fallback: "실시간 연결 실패 · " + D.fmtDate(d.fetchedAt, true) + " 기준값으로 표시 중"
       }[state.status] || "";
       ui.statusText.textContent = label;
@@ -206,16 +206,20 @@
     renderFib();
   });
 
+  /* 지표별 해설 가이드 (영문판은 build-en-js.py가 ../guides/로 바꾼다) */
+  var GUIDE_BASE = "guides/";
+  var GUIDE_LABEL = "해설";
+
   /* ------------------------------------------------------- 4. 저점 체크리스트 */
   var CHECK_KEY = "btccycle.checklist.v1";
   var ITEMS = [
-    { id: "mdd", title: "고점 대비 MDD -70% 이상", desc: "역대 약세장 저점은 대부분 -75~-87% 구간이었습니다. 현재 낙폭을 위 계산기로 확인하세요." },
-    { id: "puell", title: "Puell Multiple 0.5 이하", desc: "채굴자 수익이 1년 평균의 절반 아래로 떨어진 항복 구간. 역대 바닥권에서 자주 관측됐습니다." },
-    { id: "pi", title: "Pi Cycle Bottom 신호 발생", desc: "111일 이동평균이 350일 이동평균의 2배 아래로 내려가는 순간. 발생 빈도가 낮은 대표 바닥 지표입니다." },
-    { id: "ma200w", title: "200주 이동평균선 이탈 또는 근접", desc: "장기 추세선 아래로 내려간 구간은 역사적으로 장기 매수 구간으로 분류됐습니다." },
-    { id: "fear", title: "공포·탐욕지수 10 이하 (극단적 공포)", desc: "대중 심리가 극단으로 얼어붙은 상태. 역발상 지표로 참고됩니다." },
-    { id: "mvrv", title: "MVRV Z-Score 0 이하", desc: "시가총액이 실현시가총액 아래로 내려간 상태. 온체인 기준 저평가 구간입니다." },
-    { id: "cycle", title: "4년 사이클상 고점 후 12~14개월 경과", desc: "반감기 사이클에서 저점은 고점 후 12~14개월에 형성되는 경우가 많았습니다." }
+    { id: "mdd", title: "고점 대비 MDD -70% 이상", desc: "역대 약세장 저점은 대부분 -75~-87% 구간이었습니다. 현재 낙폭을 위 계산기로 확인하세요.", guide: "bitcoin-mdd-bear-market.html" },
+    { id: "puell", title: "Puell Multiple 0.5 이하", desc: "채굴자 수익이 1년 평균의 절반 아래로 떨어진 항복 구간. 과거 바닥권에서 자주 관측됐습니다.", guide: "puell-multiple.html" },
+    { id: "pi", title: "Pi Cycle Bottom 신호 발생", desc: "150일 지수이동평균(EMA)이 471일 단순이동평균(SMA)×0.745 아래로 교차하는 순간. 과거 데이터 기반 지표이며 이후 추가 하락이 발생할 수 있습니다.", guide: "pi-cycle-bottom.html" },
+    { id: "ma200w", title: "200주 이동평균선 이탈 또는 근접", desc: "장기 추세선 아래로 내려간 구간은 과거 저점 국면에서 자주 관측됐습니다. 다만 이후 더 밑도는 경우도 있었습니다.", guide: "200-week-moving-average.html" },
+    { id: "fear", title: "공포·탐욕지수 10 이하 (극단적 공포)", desc: "대중 심리가 극단으로 얼어붙은 상태. 역발상 지표로 참고됩니다.", guide: "fear-greed-index.html" },
+    { id: "mvrv", title: "MVRV Z-Score 0 이하", desc: "시가총액이 실현시가총액 아래로 내려간 상태. 온체인 기준 과거 저평가 구간에서 관측됐습니다.", guide: "mvrv-z-score.html" },
+    { id: "cycle", title: "4년 사이클상 고점 후 12~14개월 경과", desc: "반감기 사이클에서 저점은 고점 후 12~14개월에 형성되는 경우가 많았습니다.", guide: "halving-cycle-timing.html" }
   ];
   var checkState = loadCheck();
 
@@ -240,9 +244,10 @@
       html += '<div class="check-item' + (st.done ? " is-done" : "") + '" data-item="' + item.id + '">' +
         '<label class="check-head">' +
         '<input type="checkbox" data-check="' + item.id + '"' + (st.done ? " checked" : "") + ">" +
-        '<span><span class="check-title">' + item.title + "</span>" +
-        '<span class="check-desc">' + item.desc + "</span></span>" +
+        '<span><span class="check-title">' + item.title + '</span>' +
+        '<span class="check-desc">' + item.desc + '</span></span>' +
         "</label>" +
+        '<a class="check-guide" href="' + GUIDE_BASE + item.guide + '">' + GUIDE_LABEL + ' →</a>' +
         '<div class="check-body"><textarea class="input" data-memo="' + item.id + '" rows="2" ' +
         'placeholder="현재 수치·출처·판단을 메모하세요 (이 브라우저에만 저장)">' +
         escapeHtml(st.memo || "") + "</textarea></div>" +
@@ -290,8 +295,8 @@
     if (verdict) {
       var msg;
       if (done === 0) msg = "아직 체크한 항목이 없습니다. 지표를 확인하며 하나씩 표시해 보세요.";
-      else if (done <= 2) msg = "충족 항목이 적습니다. 아직 바닥 신호라고 보기 어려운 구간입니다.";
-      else if (done <= 4) msg = "일부 지표가 바닥권을 가리키고 있습니다. 분할 접근을 검토하는 구간입니다.";
+      else if (done <= 2) msg = "충족 항목이 적습니다. 아직 과거 바닥과 비슷한 조건이라고 보기 어려운 구간입니다.";
+      else if (done <= 4) msg = "일부 지표가 과거 바닥 범위와 겹칩니다. 다른 지표가 함께 켜지는지 확인할 구간입니다.";
       else msg = "과거 기준으로는 바닥권에서 자주 나온 조합입니다. 다만 지표는 미래를 보장하지 않습니다.";
       verdict.textContent = msg;
     }

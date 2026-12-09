@@ -17,3 +17,6 @@ qa/en-and-guides/
 qa/hv/
 qa/alt/
 __pycache__/
+
+# QA 산출물 (2026-12 신뢰·공유카드 점검)
+qa/share/

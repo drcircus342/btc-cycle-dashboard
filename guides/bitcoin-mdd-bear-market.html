@@ -10,14 +10,14 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-5269886012356494">
-<title>비트코인 MDD로 보는 역대 약세장 바닥 패턴 | 비트사이클</title>
-<meta name="description" content="2011년부터 2026년까지 비트코인 약세장의 고점·저점·최대 낙폭(MDD)과 하락 기간을 표로 비교하고, 낙폭이 점점 얕아지는 이유와 이번 사이클의 특징을 정리했습니다.">
+<title>비트코인 MDD 계산기: 고점 대비 낙폭과 회복률, 역대 약세장 비교 | 비트사이클</title>
+<meta name="description" content="비트코인 MDD(최대 낙폭)를 계산하는 방법과 고점 회복에 필요한 상승률 공식을 정리하고, 2011년부터 2026년까지 역대 약세장의 고점·저점·낙폭·기간을 같은 기준으로 비교했습니다.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://bitcyclelab.com/guides/bitcoin-mdd-bear-market.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="비트사이클">
-<meta property="og:title" content="비트코인 MDD로 보는 역대 약세장 바닥 패턴">
-<meta property="og:description" content="역대 약세장의 낙폭과 기간을 같은 기준으로 비교하고, MDD를 바닥 판단에 쓰는 방법과 한계를 설명합니다.">
+<meta property="og:title" content="비트코인 MDD 계산기: 고점 대비 낙폭과 회복률, 역대 약세장 비교">
+<meta property="og:description" content="비트코인 MDD(최대 낙폭)를 계산하는 방법과 고점 회복에 필요한 상승률 공식을 정리하고, 2011년부터 2026년까지 역대 약세장의 고점·저점·낙폭·기간을 같은 기준으로 비교했습니다.">
 <meta property="og:url" content="https://bitcyclelab.com/guides/bitcoin-mdd-bear-market.html">
 <meta property="og:image" content="https://bitcyclelab.com/assets/img/og-cover.png">
 <meta property="og:locale" content="ko_KR">
@@ -28,8 +28,8 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "비트코인 MDD로 보는 역대 약세장 바닥 패턴",
-  "description": "역대 비트코인 약세장의 고점·저점·최대 낙폭·하락 기간 비교와 MDD 지표의 활용법, 한계",
+  "headline": "비트코인 MDD 계산기: 고점 대비 낙폭과 회복률, 역대 약세장 비교",
+  "description": "비트코인 MDD(최대 낙폭)를 계산하는 방법과 고점 회복에 필요한 상승률 공식을 정리하고, 2011년부터 2026년까지 역대 약세장의 고점·저점·낙폭·기간을 같은 기준으로 비교했습니다.",
   "inLanguage": "ko-KR",
   "datePublished": "2026-12-08",
   "dateModified": "2026-12-08",
@@ -68,7 +68,7 @@
       <article>
         <header class="article-header">
           <span class="badge badge-btc">사이클 분석</span>
-          <h1>비트코인 MDD로 보는 역대 약세장 바닥 패턴</h1>
+          <h1>비트코인 MDD 계산기 — 고점 대비 낙폭과 회복률</h1>
           <div class="article-meta">
             <span>비트사이클 편집팀</span><span>·</span>
             <time datetime="2026-12-08">2026년 12월 8일</time><span>·</span>
@@ -78,12 +78,13 @@
 
         <div class="article-body">
           <p>
-            비트코인이 고점에서 60% 넘게 빠지면 시장에는 두 가지 말이 동시에 돕니다.
-            "이번엔 다르다, 더 떨어진다"와 "역대급 저점이다, 지금이 바닥이다."
-            이 두 말을 가르는 기준은 감이 아니라 <strong>숫자</strong>입니다. 그 숫자 중 가장 단순하고 강력한 것이
-            MDD(Maximum Drawdown, 최대 낙폭)입니다. 이 글에서는 MDD를 정의하고, 역대 약세장을 같은 잣대로
-            나란히 놓아 본 뒤, 이번 사이클이 과거와 무엇이 같고 무엇이 다른지 정리합니다.
+            비트코인 MDD(최대 낙폭)는 <strong>직전 고점에서 이후 최저가까지 얼마나 하락했는지</strong>를 비율로 나타낸 값입니다. 10만 달러에서 3만 달러로 내렸다면 MDD는 -70%이고, 그 지점에서 고점을 회복하려면 +233%가 필요합니다. 이 글에서는 MDD 계산식과 회복률 공식을 먼저 정리하고, 역대 약세장을 같은 잣대로 나란히 놓아 이번 사이클이 과거와 무엇이 같고 무엇이 다른지 비교합니다.
           </p>
+
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="../index.html#mdd">MDD 계산기 바로가기 →</a>
+            <a class="btn btn-sm btn-ghost" href="../index.html#cycles">역대 약세장 표 보기 →</a>
+          </div>
 
           <h2 id="definition">1. MDD는 어떻게 계산하나</h2>
           <p>

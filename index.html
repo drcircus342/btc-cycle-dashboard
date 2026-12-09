@@ -10,9 +10,9 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-5269886012356494">
-<title>비트코인 저점 대시보드 — MDD·피보나치·사이클 지표 계산기 | 비트사이클</title>
-<meta name="description" content="비트코인 저점 확률 0~100점 점수판과 현재가·사상 최고가 대비 낙폭(MDD), 역대 약세장 비교, 피보나치 되돌림 목표가를 한 화면에서 확인하세요. 온체인 지표 8종을 60초마다 자동으로 다시 계산하는 무료 비트코인 사이클 대시보드입니다.">
-<meta name="keywords" content="비트코인 저점, 저점 확률 점수, 비트코인 MDD, 최대 낙폭, 비트코인 사이클, 피보나치 되돌림, 퓨엘 멀티플, 파이 사이클, 약세장, 온체인 지표">
+<title>비트코인 저점 유사도 점수·MDD 계산기 — 사이클 지표 대시보드 | 비트사이클</title>
+<meta name="description" content="비트코인 저점 유사도 점수 0~100점(통계적 확률 아님)과 현재가·사상 최고가 대비 낙폭(MDD), 역대 약세장 비교, 피보나치 되돌림 목표가를 한 화면에서 확인하세요. 온체인 지표 8종을 60초마다 자동으로 다시 계산하는 무료 비트코인 사이클 대시보드입니다.">
+<meta name="keywords" content="비트코인 저점, 저점 유사도 점수, 비트코인 MDD 계산기, 최대 낙폭, 비트코인 사이클, 피보나치 되돌림, 퓨엘 멀티플, 파이 사이클, 약세장, 온체인 지표">
 <meta name="author" content="비트사이클 편집팀">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://bitcyclelab.com/">
@@ -22,8 +22,8 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="비트사이클">
-<meta property="og:title" content="비트코인 저점 대시보드 — MDD·피보나치·사이클 계산기">
-<meta property="og:description" content="저점 확률 0~100점 점수판·MDD·역대 약세장 비교·피보나치 목표가를 한 화면에. 온체인 지표 8종 60초 자동 갱신.">
+<meta property="og:title" content="비트코인 저점 유사도 점수판 — MDD·피보나치·사이클 계산기">
+<meta property="og:description" content="저점 유사도 점수 0~100점(통계적 확률 아님)·MDD·역대 약세장 비교·피보나치 목표가를 한 화면에. 온체인 지표 8종 60초 자동 갱신.">
 <meta property="og:url" content="https://bitcyclelab.com/">
 <meta property="og:image" content="https://bitcyclelab.com/assets/img/og-cover.png">
 <meta property="og:locale" content="ko_KR">
@@ -59,7 +59,7 @@
       "operatingSystem": "웹 브라우저",
       "inLanguage": "ko-KR",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-      "description": "비트코인 저점 확률 0~100점 점수판, 현재가, 사상 최고가 대비 낙폭(MDD), 역대 약세장 비교표, 피보나치 되돌림 계산기, 저점 체크리스트를 제공하는 웹 도구."
+      "description": "비트코인 저점 유사도 점수 0~100점 점수판(통계적 확률 아님), 현재가, 사상 최고가 대비 낙폭(MDD), 역대 약세장 비교표, 피보나치 되돌림 계산기, 저점 체크리스트를 제공하는 웹 도구."
     },
     {
       "@type": "FAQPage",
@@ -124,9 +124,16 @@
       <span class="eyebrow">Bitcoin Cycle Dashboard</span>
       <h1>비트코인 <span class="hl">저점</span>을 숫자로 읽는 대시보드</h1>
       <p class="hero-lead">
-        온체인 지표 8종으로 계산한 <strong>저점 확률 0~100점 점수판</strong>, 현재가, 사상 최고가 대비 낙폭(MDD),
+        온체인 지표 8종으로 계산한 <strong>저점 유사도 점수 0~100점</strong>, 현재가, 사상 최고가 대비 낙폭(MDD),
         역대 약세장 비교, 피보나치 목표가를 한 화면에 모았습니다. 회원가입도, 앱 설치도 필요 없습니다.
       </p>
+
+      <div class="hero-jump">
+        <a class="btn btn-sm btn-primary" href="#bottom-score">현재 지표 보기 →</a>
+        <a class="btn btn-sm" href="#mdd">MDD 계산하기 →</a>
+        <a class="btn btn-sm btn-ghost" href="guides/index.html">지표 해설 읽기 →</a>
+        <a class="btn btn-sm btn-ghost" href="#checklist-section">저점 체크리스트 →</a>
+      </div>
 
       <div class="price-panel">
         <div class="card price-main">
@@ -180,14 +187,14 @@
     </div>
   </section>
 
-  <!-- ============================ 저점 확률 점수판 ============================ -->
+  <!-- ============================ 저점 유사도 점수판 ============================ -->
   <section class="section" id="bottom-score">
     <div class="wrap">
       <div class="section-head bs-head">
         <div>
-          <span class="eyebrow">01 · Bottom Score</span>
-          <h2>저점 확률 점수판 <span class="badge">0=녹색 · 100=빨강</span></h2>
-          <p>온체인·시장 지표 8종을 0~100점으로 환산해 가중 합산합니다. 점수가 높고 색이 붉을수록 과거 바닥에서 관측된 조합에 가깝습니다.</p>
+          <span class="eyebrow">01 · Bottom Similarity</span>
+          <h2>저점 유사도 점수판 <span class="badge">0=녹색 · 100=빨강</span></h2>
+          <p>온체인·시장 지표 8종을 0~100점으로 환산해 가중 합산합니다. 점수가 높고 색이 붉을수록 과거 바닥에서 관측된 조합에 가깝다는 뜻입니다.</p>
         </div>
         <div class="bs-clock">
           <span>마지막 갱신 <strong id="bsUpdated">—</strong></span>
@@ -197,30 +204,36 @@
 
       <div class="grid grid-2">
         <div class="card bs-score-card">
-          <div class="result-label">저점 확률 점수 · 0점(녹색) ~ 100점(빨강)</div>
+          <div class="result-label">저점 유사도 점수 · 0점(녹색) ~ 100점(빨강)</div>
           <div class="bs-score-line">
             <span class="bs-score-num" id="bsScore">—</span>
             <span class="bs-score-max">/ 100</span>
           </div>
+          <p class="bs-caveat"><strong>통계적 확률·매수 신호 아님</strong> — 과거 바닥 조건과의 유사도를 0~100으로 나타낸 값입니다.</p>
           <div class="bs-verdict" id="bsVerdict">계산 중…</div>
 
-          <div class="bs-meter" id="bsMeter" role="img" aria-label="저점 확률 점수 게이지 · 0점 녹색에서 100점 빨강">
+          <div class="bs-meter" id="bsMeter" role="img" aria-label="저점 유사도 점수 게이지 · 0점 녹색에서 100점 빨강">
             <div class="bs-meter-pin" id="bsPin" style="left:0%"></div>
           </div>
           <div class="bs-scale">
             <span><i class="bs-dot-g"></i>0 · 과열·고점권</span>
             <span><i class="bs-dot-y"></i>50 · 중립</span>
-            <span><i class="bs-dot-r"></i>100 · 강한 매집</span>
+            <span><i class="bs-dot-r"></i>100 · 과거 바닥과 유사</span>
           </div>
 
           <p class="bs-desc" id="bsDesc">지표를 불러오는 중입니다.</p>
 
           <div class="bs-bands" id="bsBands"><!-- bottom-score.js가 렌더 --></div>
 
+          <div class="bs-fresh" id="bsFresh">데이터 확인 중…</div>
+
           <div class="bs-actions">
             <button class="btn btn-sm btn-ghost" id="bsRefresh" type="button">↻ 지금 새로고침</button>
+            <button class="btn btn-sm" id="bsShareImg" type="button">점수 카드 이미지 저장</button>
+            <button class="btn btn-sm btn-ghost" id="bsShareCopy" type="button">요약 복사</button>
             <span class="bs-status" id="bsStatus">지표 불러오는 중…</span>
           </div>
+          <div class="bs-share-note" id="bsShareNote" role="status"></div>
         </div>
 
         <div class="card bs-ind-card">
@@ -533,43 +546,43 @@
       <div class="grid grid-2">
         <a class="guide-card" href="guides/bitcoin-mdd-bear-market.html">
           <span class="num">GUIDE 01</span>
-          <h3>비트코인 MDD로 보는 역대 약세장 바닥 패턴</h3>
+          <h3>비트코인 MDD 계산기 — 고점 대비 낙폭과 회복률</h3>
           <p>2011년부터 2026년까지, 고점 대비 낙폭이 어디서 멈췄는지 표로 비교합니다.</p>
           <span class="meta">약 9분 · 2026.12.08</span>
         </a>
         <a class="guide-card" href="guides/fibonacci-retracement.html">
           <span class="num">GUIDE 02</span>
-          <h3>피보나치 되돌림 0.382·0.618로 반등 목표가 계산하기</h3>
+          <h3>피보나치 되돌림 계산기 사용법</h3>
           <p>왜 0.618이 '황금률'로 불리는지, 실제 계산 예시와 주의점까지.</p>
           <span class="meta">약 8분 · 2026.12.08</span>
         </a>
         <a class="guide-card" href="guides/puell-multiple.html">
           <span class="num">GUIDE 03</span>
-          <h3>퓨엘 멀티플과 채굴자 항복 구간 이해하기</h3>
+          <h3>퓨엘 멀티플 계산법과 채굴자 항복 구간</h3>
           <p>채굴자의 수익이 바닥을 찍을 때 시장은 어떻게 움직였나.</p>
           <span class="meta">약 8분 · 2026.12.08</span>
         </a>
         <a class="guide-card" href="guides/pi-cycle-bottom.html">
           <span class="num">GUIDE 04</span>
-          <h3>파이 사이클 바텀(Pi Cycle Bottom) 지표의 원리와 한계</h3>
+          <h3>파이 사이클 바텀 계산법과 한계</h3>
           <p>단 두 개의 이동평균으로 바닥을 잡는다는 주장, 어디까지 믿을 수 있을까.</p>
           <span class="meta">약 7분 · 2026.12.08</span>
         </a>
         <a class="guide-card" href="guides/halving-cycle-etf.html">
           <span class="num">GUIDE 05</span>
-          <h3>4년 반감기 사이클과 현물 ETF 시대의 변화</h3>
+          <h3>비트코인 4년 반감기 사이클, ETF 시대에도 유효할까</h3>
           <p>공급 충격이 약해진 뒤에도 사이클은 반복될까.</p>
           <span class="meta">약 10분 · 2026.12.08</span>
         </a>
         <a class="guide-card" href="guides/btc-etf-vs-spot.html">
           <span class="num">GUIDE 16</span>
-          <h3>현물 직접 보유 vs 미국 현물 ETF — 수수료·세금·보관</h3>
+          <h3>비트코인 현물 vs 미국 현물 ETF — 수수료·세금·보관</h3>
           <p>보수 0.14~0.25%, 양도소득세 22%, 개인키 책임. 같은 비트코인인데 비용 구조가 다릅니다.</p>
           <span class="meta">약 11분 · 2026.12.08</span>
         </a>
         <a class="guide-card" href="guides/profit-taking-playbook.html">
           <span class="num">GUIDE 19</span>
-          <h3>고점 과열 구간 분할 익절 3단계 매뉴얼</h3>
+          <h3>비트코인 분할 익절 3단계 매뉴얼</h3>
           <p>목표가만 걸어 두면 닿지 않는 사이클이 있습니다. 신호와 가격 규칙을 함께 두는 방법.</p>
           <span class="meta">약 12분 · 2026.12.08</span>
         </a>
@@ -656,7 +669,7 @@
           <li><a href="peak.html">고점 예측 대시보드</a></li>
           <li><a href="cashflow.html">현금흐름 계산기</a></li>
           <li><a href="strategies.html">전략 비교</a></li>
-          <li><a href="index.html#bottom-score">저점 확률 점수판</a></li>
+          <li><a href="index.html#bottom-score">저점 유사도 점수판</a></li>
           <li><a href="index.html#mdd">MDD 계산기</a></li>
           <li><a href="index.html#fibonacci">피보나치 계산기</a></li>
           <li><a href="index.html#checklist-section">저점 체크리스트</a></li>
@@ -690,5 +703,6 @@
 <script src="assets/js/btc-data.js" defer></script>
 <script src="assets/js/dashboard.js" defer></script>
 <script src="assets/js/bottom-score.js" defer></script>
+<script src="assets/js/sharecard.js" defer></script>
 </body>
 </html>

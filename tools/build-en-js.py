@@ -88,11 +88,11 @@ DASH = [
      'ui.athDays.textContent = days !== null ? days + " days" : "—";'),
     ('''        loading: "시세 불러오는 중…",
         live: "CoinGecko 실시간 · " + D.fmtDate(d.fetchedAt, true) + " 기준",
-        cached: "최근 확인값 · " + D.timeAgo(d.fetchedAt) + " (" + D.fmtDate(d.fetchedAt, true) + ")",
+        cached: "최근 확인값 · " + D.timeAgo(d.fetchedAt) + " 전 값 (지연) · " + D.fmtDate(d.fetchedAt, true),
         fallback: "실시간 연결 실패 · " + D.fmtDate(d.fetchedAt, true) + " 기준값으로 표시 중"''',
      '''        loading: "Loading price…",
         live: "CoinGecko live · " + D.fmtDate(d.fetchedAt, true) + " local time",
-        cached: "Cached · " + D.timeAgo(d.fetchedAt) + " (" + D.fmtDate(d.fetchedAt, true) + ")",
+        cached: "Cached · " + D.timeAgo(d.fetchedAt) + " old (delayed) · " + D.fmtDate(d.fetchedAt, true),
         fallback: "Live feed unavailable · last confirmed value " + D.fmtDate(d.fetchedAt, true)'''),
     ('ui.refresh.textContent = "불러오는 중…";', 'ui.refresh.textContent = "Loading…";'),
     ('ui.refresh.textContent = "↻ 새로고침";', 'ui.refresh.textContent = "↻ Refresh";'),
@@ -111,28 +111,31 @@ DASH = [
         : "고점 " + D.fmtUsd(high) + "에서 밀릴 때 <strong>0.382 지지선 " + D.fmtUsd(lvl382) + "</strong>, <strong>0.618 지지선 " + D.fmtUsd(lvl618) + "</strong>을 참고합니다.";''',
      '''        ? "From the low of " + D.fmtUsd(low) + ", the <strong>0.382 level at " + D.fmtUsd(lvl382) + "</strong> and the <strong>0.618 level at " + D.fmtUsd(lvl618) + "</strong> are the commonly cited first and second upside targets."
         : "From the high of " + D.fmtUsd(high) + ", watch the <strong>0.382 support at " + D.fmtUsd(lvl382) + "</strong> and the <strong>0.618 support at " + D.fmtUsd(lvl618) + "</strong>.";'''),
-    ('{ id: "mdd", title: "고점 대비 MDD -70% 이상", desc: "역대 약세장 저점은 대부분 -75~-87% 구간이었습니다. 현재 낙폭을 위 계산기로 확인하세요." }',
-     '{ id: "mdd", title: "Drawdown from ATH at -70% or deeper", desc: "Past bear-market lows mostly formed between -75% and -87%. Check the current drawdown with the calculator above." }'),
-    ('{ id: "puell", title: "Puell Multiple 0.5 이하", desc: "채굴자 수익이 1년 평균의 절반 아래로 떨어진 항복 구간. 역대 바닥권에서 자주 관측됐습니다." }',
-     '{ id: "puell", title: "Puell Multiple at 0.5 or below", desc: "Miner revenue falls below half of its one-year average — a capitulation zone often seen near past lows." }'),
-    ('{ id: "pi", title: "Pi Cycle Bottom 신호 발생", desc: "111일 이동평균이 350일 이동평균의 2배 아래로 내려가는 순간. 발생 빈도가 낮은 대표 바닥 지표입니다." }',
-     '{ id: "pi", title: "Pi Cycle Bottom signal fires", desc: "The 111-day moving average drops below 2× the 350-day average. A rare but widely followed bottom indicator." }'),
-    ('{ id: "ma200w", title: "200주 이동평균선 이탈 또는 근접", desc: "장기 추세선 아래로 내려간 구간은 역사적으로 장기 매수 구간으로 분류됐습니다." }',
-     '{ id: "ma200w", title: "Price at or below the 200-week moving average", desc: "Trading below the long-term trend line has historically been classified as an accumulation zone." }'),
-    ('{ id: "fear", title: "공포·탐욕지수 10 이하 (극단적 공포)", desc: "대중 심리가 극단으로 얼어붙은 상태. 역발상 지표로 참고됩니다." }',
-     '{ id: "fear", title: "Fear & Greed Index at 10 or below (extreme fear)", desc: "Crowd sentiment is frozen. Commonly used as a contrarian reference." }'),
-    ('{ id: "mvrv", title: "MVRV Z-Score 0 이하", desc: "시가총액이 실현시가총액 아래로 내려간 상태. 온체인 기준 저평가 구간입니다." }',
-     '{ id: "mvrv", title: "MVRV Z-Score at 0 or below", desc: "Market cap sits below realized cap — an on-chain undervaluation zone." }'),
-    ('{ id: "cycle", title: "4년 사이클상 고점 후 12~14개월 경과", desc: "반감기 사이클에서 저점은 고점 후 12~14개월에 형성되는 경우가 많았습니다." }',
-     '{ id: "cycle", title: "12–14 months since the cycle peak", desc: "In halving cycles, lows have often formed 12–14 months after the high." }'),
+    ('{ id: "mdd", title: "고점 대비 MDD -70% 이상", desc: "역대 약세장 저점은 대부분 -75~-87% 구간이었습니다. 현재 낙폭을 위 계산기로 확인하세요.", guide: "bitcoin-mdd-bear-market.html" }',
+     '{ id: "mdd", title: "Drawdown from ATH at -70% or deeper", desc: "Past bear-market lows mostly formed between -75% and -87%. Check the current drawdown with the calculator above.", guide: "bitcoin-mdd-bear-market.html" }'),
+    ('{ id: "puell", title: "Puell Multiple 0.5 이하", desc: "채굴자 수익이 1년 평균의 절반 아래로 떨어진 항복 구간. 과거 바닥권에서 자주 관측됐습니다.", guide: "puell-multiple.html" }',
+     '{ id: "puell", title: "Puell Multiple at 0.5 or below", desc: "Miner revenue falls below half of its one-year average — a capitulation zone often seen near past lows.", guide: "puell-multiple.html" }'),
+    ('{ id: "pi", title: "Pi Cycle Bottom 신호 발생", desc: "150일 지수이동평균(EMA)이 471일 단순이동평균(SMA)×0.745 아래로 교차하는 순간. 과거 데이터 기반 지표이며 이후 추가 하락이 발생할 수 있습니다.", guide: "pi-cycle-bottom.html" }',
+     '{ id: "pi", title: "Pi Cycle Bottom signal fires", desc: "The 150-day EMA crosses below 0.745 × the 471-day SMA. A past-data indicator: a deeper decline can still follow the signal.", guide: "pi-cycle-bottom.html" }'),
+    ('{ id: "ma200w", title: "200주 이동평균선 이탈 또는 근접", desc: "장기 추세선 아래로 내려간 구간은 과거 저점 국면에서 자주 관측됐습니다. 다만 이후 더 밑도는 경우도 있었습니다.", guide: "200-week-moving-average.html" }',
+     '{ id: "ma200w", title: "Price at or below the 200-week moving average", desc: "Trading below the long-term trend line has often been observed near past lows — but price has also undercut it further.", guide: "200-week-moving-average.html" }'),
+    ('{ id: "fear", title: "공포·탐욕지수 10 이하 (극단적 공포)", desc: "대중 심리가 극단으로 얼어붙은 상태. 역발상 지표로 참고됩니다.", guide: "fear-greed-index.html" }',
+     '{ id: "fear", title: "Fear & Greed Index at 10 or below (extreme fear)", desc: "Crowd sentiment is frozen. Commonly used as a contrarian reference.", guide: "fear-greed-index.html" }'),
+    ('{ id: "mvrv", title: "MVRV Z-Score 0 이하", desc: "시가총액이 실현시가총액 아래로 내려간 상태. 온체인 기준 과거 저평가 구간에서 관측됐습니다.", guide: "mvrv-z-score.html" }',
+     '{ id: "mvrv", title: "MVRV Z-Score at 0 or below", desc: "Market cap sits below realized cap — a reading observed at past on-chain lows.", guide: "mvrv-z-score.html" }'),
+    ('{ id: "cycle", title: "4년 사이클상 고점 후 12~14개월 경과", desc: "반감기 사이클에서 저점은 고점 후 12~14개월에 형성되는 경우가 많았습니다.", guide: "halving-cycle-timing.html" }',
+     '{ id: "cycle", title: "12–14 months since the cycle peak", desc: "In halving cycles, lows have often formed 12–14 months after the high.", guide: "halving-cycle-timing.html" }'),
+    ('var GUIDE_BASE = "guides/";', 'var GUIDE_BASE = "../guides/";'),
+    ('var GUIDE_LABEL = "해설";', 'var GUIDE_LABEL = "Guide";'),
+    ("/* 지표별 해설 가이드 (영문판은 build-en-js.py가 ../guides/로 바꾼다) */", "/* guide link for each indicator (one level up on the English pages) */"),
     ('현재 수치·출처·판단을 메모하세요 (이 브라우저에만 저장)',
      'Add the current reading, source and your call (saved in this browser only)'),
     ('if (done === 0) msg = "아직 체크한 항목이 없습니다. 지표를 확인하며 하나씩 표시해 보세요.";',
      'if (done === 0) msg = "Nothing checked yet. Work through the indicators one at a time.";'),
-    ('else if (done <= 2) msg = "충족 항목이 적습니다. 아직 바닥 신호라고 보기 어려운 구간입니다.";',
-     'else if (done <= 2) msg = "Few conditions met. Still hard to call this a bottom signal.";'),
-    ('else if (done <= 4) msg = "일부 지표가 바닥권을 가리키고 있습니다. 분할 접근을 검토하는 구간입니다.";',
-     'else if (done <= 4) msg = "Some indicators point to a bottom zone. A stage-by-stage approach is reasonable here.";'),
+    ('else if (done <= 2) msg = "충족 항목이 적습니다. 아직 과거 바닥과 비슷한 조건이라고 보기 어려운 구간입니다.";',
+     'else if (done <= 2) msg = "Few conditions met. Still hard to call these past-bottom-like conditions.";'),
+    ('else if (done <= 4) msg = "일부 지표가 과거 바닥 범위와 겹칩니다. 다른 지표가 함께 켜지는지 확인할 구간입니다.";',
+     'else if (done <= 4) msg = "Some indicators overlap the range seen at past lows. Check whether others fire too.";'),
     ('else msg = "과거 기준으로는 바닥권에서 자주 나온 조합입니다. 다만 지표는 미래를 보장하지 않습니다.";',
      'else msg = "A combination often seen near past lows — but no indicator set guarantees the future.";'),
     ('if (!window.confirm("체크 표시와 메모를 모두 지울까요? (이 브라우저에만 저장된 내용입니다)")) return;',
@@ -559,21 +562,21 @@ def build_strategies():
 # All on-screen copy lives in one TX block, so the English build swaps that block.
 BOTTOM_TX = '''  var TX = {
     ind: {
-      mdd:    { name: "Drawdown from ATH (MDD)", desc: "How far price sits below the peak. Past bottoms: -75% to -87%", src: "CoinGecko" },
-      ma200w: { name: "200-week moving average multiple", desc: "Price ÷ 200W MA. Below 1× has historically been an accumulation zone", src: "Coinbase daily" },
-      mayer:  { name: "Mayer Multiple (200-day MA)", desc: "Price ÷ 200D MA. Above 2.4× overheated, below 0.8× undervalued", src: "Coinbase daily" },
-      fng:    { name: "Fear & Greed Index", desc: "Crowd sentiment. Full score at extreme fear of 10 or below", src: "alternative.me" },
-      hash:   { name: "Mining hashrate (vs 1-year high)", desc: "A shrinking network is a miner-capitulation signal", src: "mempool.space" },
-      diff:   { name: "Difficulty adjustment (estimated)", desc: "Negative means miners are leaving", src: "mempool.space" },
-      volume: { name: "Capitulation volume (30d ÷ 1-year average)", desc: "A surge above average marks forced selling", src: "Coinbase daily" },
-      dom:    { name: "BTC dominance", desc: "Bitcoin's share of total market cap (reference weight)", src: "CoinGecko" }
+      mdd:    { name: "Drawdown from ATH (MDD)", desc: "How far price sits below the peak. Past bottoms: -75% to -87%", src: "CoinGecko", guide: "bitcoin-mdd-bear-market.html" },
+      ma200w: { name: "200-week moving average multiple", desc: "Price ÷ 200W MA. Below 1× is a reading often seen near past lows", src: "Coinbase daily", guide: "200-week-moving-average.html" },
+      mayer:  { name: "Mayer Multiple (200-day MA)", desc: "Price ÷ 200D MA. Above 2.4× overheated, below 0.8× undervalued", src: "Coinbase daily", guide: "200-week-moving-average.html" },
+      fng:    { name: "Fear & Greed Index", desc: "Crowd sentiment. A higher score at extreme fear of 10 or below", src: "alternative.me", guide: "fear-greed-index.html" },
+      hash:   { name: "Mining hashrate (vs 1-year high)", desc: "A shrinking network is a miner-capitulation signal", src: "mempool.space", guide: "puell-multiple.html" },
+      diff:   { name: "Difficulty adjustment (estimated)", desc: "Negative means miners are leaving", src: "mempool.space", guide: "puell-multiple.html" },
+      volume: { name: "Capitulation volume (30d ÷ 1-year average)", desc: "A surge above average marks forced selling", src: "Coinbase daily", guide: "exchange-reserve-lth.html" },
+      dom:    { name: "BTC dominance", desc: "Bitcoin's share of total market cap (reference weight)", src: "CoinGecko", guide: "btc-dominance.html" }
     },
     bands: [
-      { max: 20, cls: "b1", name: "Overheated · near a top", desc: "Low bottom odds. Indicators still sit near peak readings." },
-      { max: 40, cls: "b2", name: "Early correction", desc: "The decline has started, but bottom signals are still rare." },
-      { max: 60, cls: "b3", name: "Neutral · watching", desc: "Only some indicators are in bottom territory. Worth watching a little longer." },
+      { max: 20, cls: "b1", name: "Overheated · near a top", desc: "Low score. Indicators still sit near peak readings." },
+      { max: 40, cls: "b2", name: "Early correction", desc: "The decline has started, but few indicators match past lows yet." },
+      { max: 60, cls: "b3", name: "Neutral · watching", desc: "Only some indicators are in the range seen at past lows. Worth watching a little longer." },
       { max: 80, cls: "b4", name: "Approaching a bottom", desc: "Several indicators are close to the readings seen at past lows." },
-      { max: 101, cls: "b5", name: "Strong accumulation zone", desc: "Deep drawdown, extreme fear and a break below the moving averages overlap — though no signal set confirms a bottom." }
+      { max: 101, cls: "b5", name: "Similar to past bottom conditions", desc: "Deep drawdown, extreme fear and a break below the moving averages overlap — though no signal set confirms a bottom." }
     ],
     fng: { "Extreme Fear": "Extreme fear", "Fear": "Fear", "Neutral": "Neutral", "Greed": "Greed", "Extreme Greed": "Extreme greed" },
     ui: {
@@ -581,7 +584,7 @@ BOTTOM_TX = '''  var TX = {
       live: "{n} of 5 sources live · refreshes every 60s",
       partial: "{n} of 5 sources live · the rest are last confirmed values",
       offline: "Live feed unavailable · showing last confirmed values",
-      countdown: "{s}s",
+      countdown: "{s}",
       updatedLabel: "—",
       stale: "last value",
       pts: "{p} / {w} pts",
@@ -594,13 +597,23 @@ BOTTOM_TX = '''  var TX = {
       minAgo: "{n} min ago",
       hourAgo: "{n} h ago",
       dayAgo: "{n} d ago",
-      scoreTitle: "Bottom probability score"
+      scoreTitle: "Bottom similarity score",
+      guide: "guide (KR)",
+      srcName: { price: "price", candles: "moving averages · volume", fng: "Fear & Greed", net: "hashrate", dom: "dominance" },
+      freshAll: "As of {t} · all 5 sources live",
+      freshPart: "As of {t} · {n}/5 sources live · {names} last value",
+      freshOff: "Live feed unavailable · last confirmed value {t} ({ago})"
     }
   };
 '''
 
 BOTTOM = [
     ("/* ---------- 문구 ----------", "/* ---------- copy ----------"),
+    ("/* ---------- 화면 ----------", "/* ---------- render ----------"),
+    ("/* ---------- 데이터 신선도 ---------- */", "/* ---------- data freshness ---------- */"),
+    ("/* 지표 항목에서 연결할 가이드 경로 (영문판은 build-en-js.py가 ../guides/로 바꾼다) */",
+     "/* guide paths for each indicator row (relative to this page) */"),
+    ('var GUIDE_BASE = "guides/";', 'var GUIDE_BASE = "../guides/";'),
     ("/* ---------- 실패 시 기준값 (2026-12-08 KST 실측) ---------- */",
      "/* ---------- fallback values (measured 2026-12-08 KST) ---------- */"),
     ("/* ---------- 지표 모델 (가중치 합계 100) ---------- */",
@@ -633,9 +646,9 @@ BOTTOM = [
      "/* dashboard.js already requests the price, so wait briefly to avoid a duplicate call */"),
     ("/* QA·디버깅용 */", "/* for QA and debugging */"),
     ("/* peak.js와 200주선 캐시를 공유 */", "/* share the 200-week MA cache with peak.js */"),
-    ("bottom-score.js — 저점 확률 0~100점 점수판 (실시간 온체인·시장 지표)",
+    ("bottom-score.js — 저점 유사도 점수 0~100점 점수판 (실시간 온체인·시장 지표)",
      "bottom-score.js — 0–100 bottom-probability scoreboard (live on-chain and market data)"),
-    ("1) 지표 8종을 0~100점으로 환산해 가중 합산 → 저점 확률 점수(0=녹색 ~ 100=빨강)",
+    ("1) 지표 8종을 0~100점으로 환산해 가중 합산 → 저점 유사도 점수(0=녹색 ~ 100=빨강)",
      "1) eight indicators mapped to 0–100 and weighted → bottom score (0 = green, 100 = red)"),
     ("2) 데이터 출처 (브라우저에서 직접 호출, CORS 허용 확인)",
      "2) data sources (called straight from the browser, CORS verified)"),
@@ -958,6 +971,67 @@ def build_altcoins():
     write("altcoins.js", apply(src, ALT_EXTRA, "altcoins"))
 
 
+# ---------------------------------------------------------------- sharecard.js
+# All on-screen copy sits in one TX block between markers, so the English build swaps it.
+SHARECARD_TX = '''  /* @@SHARECARD-TX@@ */
+  var TX = {
+    title: "Bitcoin Bottom Similarity Score",
+    brand: "BT Cycle",
+    brandSub: "BTCYCLE",
+    site: "bitcyclelab.com",
+    outOf: "/ 100",
+    caveat: "Not a statistical probability or buy signal",
+    priceLabel: "BTC price",
+    mddLabel: "From ATH (MDD)",
+    athLabel: "All-time high",
+    footBasis: "As of",
+    footCta: "bitcyclelab.com — live",
+    saveOk: "Score card saved.",
+    saveFail: "Could not build the image. Please try again in a moment.",
+    copyOk: "Key figures and the link were copied.",
+    copyFail: "Copy was blocked. Select the score on screen and copy it manually.",
+    notReady: "Wait for the indicators to load, then try again.",
+    koTime: "local time",
+    summaryHead: "[BT Cycle] Bitcoin bottom similarity score",
+    summaryScore: "{s}/100 ({band})",
+    summaryPrice: "BTC {p} · {mdd} from ATH · ATH {ath} ({date})",
+    summaryFoot: "As of {t} · not a statistical probability or buy signal",
+    summaryUrl: "https://bitcyclelab.com/en/"
+  };
+  /* @@SHARECARD-TX-END@@ */
+'''
+
+SHARECARD = [
+    ("sharecard.js — 저점 유사도 점수 요약 카드 (index.html · en/index.html)",
+     "sharecard.js — bottom similarity summary card (index.html · en/index.html)"),
+    ("   1) '점수 카드 이미지 저장' — 현재 점수·BTC 가격·고점 대비 낙폭·기준 시각·출처를\n      1200×630 다크 테마 PNG로 그려 브라우저에서 바로 내려받습니다(HTML5 Canvas).",
+     "   1) 'Save score card' — draws the score, BTC price, drawdown from the all-time high, the\n      timestamp and the source into a 1200×630 dark PNG in the browser (HTML5 Canvas)."),
+    ("   2) '요약 복사' — 핵심 수치와 주소를 클립보드에 복사합니다.",
+     "   2) 'Copy summary' — copies the key figures and the address to the clipboard."),
+    ("   의존: bottom-score.js가 노출하는 window.BTCBottom (없으면 버튼을 숨깁니다).",
+     "   Depends on window.BTCBottom from bottom-score.js; without it the buttons do nothing."),
+    ("   서버로 보내는 데이터는 없습니다.", "   Nothing is sent to a server."),
+    ("  /* 현재 화면에 계산된 값 묶음 */", "  /* current values shown on the page */"),
+    ("    /* 배경 */", "    /* background */"),
+    ("    /* 머리글 */", "    /* header */"),
+    ("    /* 제목 */", "    /* title */"),
+    ("    /* 점수 */", "    /* score */"),
+    ("    /* 구간 이름 + 주의 문구 */", "    /* zone name and caveat */"),
+    ("    /* 오른쪽 수치 상자 */", "    /* figures panel */"),
+    ("    /* 점수 게이지 */", "    /* score gauge */"),
+    ("    /* 바닥 */", "    /* footer */"),
+    ("  /* QA·디버깅용 */", "  /* for QA and debugging */"),
+]
+
+
+def build_sharecard():
+    with open(os.path.join(SRC, "sharecard.js"), encoding="utf-8") as fh:
+        src = fh.read()
+    src = re.sub(r"/\* @@SHARECARD-TX@@ \*/.*?/\* @@SHARECARD-TX-END@@ \*/",
+                 lambda _m: SHARECARD_TX.strip("\n"), src, flags=re.S)
+    write("sharecard.js", apply(src, SHARECARD, "sharecard"))
+
+
 # ---------------------------------------------------------------- comments
 # The English bundles keep the same structure as the Korean sources; these
 # replacements translate the comments so the source stays readable in English.
@@ -1103,6 +1177,7 @@ if __name__ == "__main__":
     build_backtest()
     build_strategies()
     build_bottom()
+    build_sharecard()
     build_halving()
     build_altcoins()
     translate_comments_all()

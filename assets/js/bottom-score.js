@@ -1,6 +1,6 @@
 /* ==========================================================================
-   bottom-score.js — 저점 확률 0~100점 점수판 (실시간 온체인·시장 지표)
-   1) 지표 8종을 0~100점으로 환산해 가중 합산 → 저점 확률 점수(0=녹색 ~ 100=빨강)
+   bottom-score.js — 저점 유사도 점수 0~100점 점수판 (실시간 온체인·시장 지표)
+   1) 지표 8종을 0~100점으로 환산해 가중 합산 → 저점 유사도 점수(0=녹색 ~ 100=빨강)
    2) 데이터 출처 (브라우저에서 직접 호출, CORS 허용 확인)
       · CoinGecko  — 시세·사상 최고가·도미넌스
       · alternative.me — 공포·탐욕지수
@@ -25,21 +25,21 @@
      영문 페이지(en/)는 tools/build-en-js.py가 이 TX 블록을 영어판으로 바꾼다. */
   var TX = {
     ind: {
-      mdd:    { name: "사상 최고가 대비 낙폭 (MDD)", desc: "직전 고점에서 얼마나 내려왔는지. 역대 바닥은 -75~-87% 구간", src: "CoinGecko" },
-      ma200w: { name: "200주 이동평균 배수", desc: "가격 ÷ 200주선. 1배 아래는 역사적으로 장기 매집 구간", src: "Coinbase 일봉" },
-      mayer:  { name: "Mayer Multiple (200일선 배수)", desc: "가격 ÷ 200일선. 2.4배 이상 과열, 0.8배 이하면 저평가", src: "Coinbase 일봉" },
-      fng:    { name: "공포·탐욕 지수", desc: "대중 심리. 10 이하 극단적 공포에서 만점", src: "alternative.me" },
-      hash:   { name: "채굴 해시레이트 (1년 최고 대비)", desc: "네트워크 연산력이 줄수록 채굴자 항복 신호", src: "mempool.space" },
-      diff:   { name: "채굴 난이도 조정 (예상)", desc: "음수면 채굴자가 빠지고 있다는 뜻", src: "mempool.space" },
-      volume: { name: "투매 거래량 (30일 ÷ 1년 평균)", desc: "평균보다 크게 늘면 항복 매물이 나온 구간", src: "Coinbase 일봉" },
-      dom:    { name: "BTC 도미넌스", desc: "전체 시가총액에서 비트코인 비중 (참고 가중)", src: "CoinGecko" }
+      mdd:    { name: "사상 최고가 대비 낙폭 (MDD)", desc: "직전 고점에서 얼마나 내려왔는지. 역대 바닥은 -75~-87% 구간", src: "CoinGecko", guide: "bitcoin-mdd-bear-market.html" },
+      ma200w: { name: "200주 이동평균 배수", desc: "가격 ÷ 200주선. 1배 아래는 과거 장기 저점 구간에서 자주 관측된 값", src: "Coinbase 일봉", guide: "200-week-moving-average.html" },
+      mayer:  { name: "Mayer Multiple (200일선 배수)", desc: "가격 ÷ 200일선. 2.4배 이상 과열, 0.8배 이하면 저평가", src: "Coinbase 일봉", guide: "200-week-moving-average.html" },
+      fng:    { name: "공포·탐욕 지수", desc: "대중 심리. 10 이하 극단적 공포에서 높은 점수", src: "alternative.me", guide: "fear-greed-index.html" },
+      hash:   { name: "채굴 해시레이트 (1년 최고 대비)", desc: "네트워크 연산력이 줄수록 채굴자 항복 신호", src: "mempool.space", guide: "puell-multiple.html" },
+      diff:   { name: "채굴 난이도 조정 (예상)", desc: "음수면 채굴자가 빠지고 있다는 뜻", src: "mempool.space", guide: "puell-multiple.html" },
+      volume: { name: "투매 거래량 (30일 ÷ 1년 평균)", desc: "평균보다 크게 늘면 항복 매물이 나온 구간", src: "Coinbase 일봉", guide: "exchange-reserve-lth.html" },
+      dom:    { name: "BTC 도미넌스", desc: "전체 시가총액에서 비트코인 비중 (참고 가중)", src: "CoinGecko", guide: "btc-dominance.html" }
     },
     bands: [
-      { max: 20, cls: "b1", name: "과열·고점권", desc: "저점 확률이 낮습니다. 지표는 아직 고점권에 가깝습니다." },
-      { max: 40, cls: "b2", name: "조정 초입", desc: "하락은 시작됐지만 바닥 신호는 아직 적습니다." },
-      { max: 60, cls: "b3", name: "중립·관찰", desc: "일부 지표만 바닥권입니다. 조금 더 지켜볼 구간입니다." },
+      { max: 20, cls: "b1", name: "과열·고점권", desc: "점수가 낮습니다. 지표는 아직 고점권에 가깝습니다." },
+      { max: 40, cls: "b2", name: "조정 초입", desc: "하락은 시작됐지만 과거 바닥과 비슷한 지표는 아직 적습니다." },
+      { max: 60, cls: "b3", name: "중립·관찰", desc: "일부 지표만 과거 바닥 범위에 들어왔습니다. 조금 더 지켜볼 구간입니다." },
       { max: 80, cls: "b4", name: "저점 근접", desc: "여러 지표가 과거 바닥에서 관측된 값에 가까워졌습니다." },
-      { max: 101, cls: "b5", name: "강한 매집 구간", desc: "깊은 낙폭·극단적 공포·이평선 이탈이 겹쳤습니다. 다만 바닥을 확정하는 신호는 아닙니다." }
+      { max: 101, cls: "b5", name: "과거 바닥 조건과 유사", desc: "깊은 낙폭·극단적 공포·이평선 이탈이 겹쳤습니다. 다만 바닥을 확정하는 신호는 아닙니다." }
     ],
     fng: { "Extreme Fear": "극단적 공포", "Fear": "공포", "Neutral": "중립", "Greed": "탐욕", "Extreme Greed": "극단적 탐욕" },
     ui: {
@@ -47,7 +47,7 @@
       live: "실시간 {n}개 소스 연결 · 60초마다 자동 갱신",
       partial: "실시간 {n}개 소스 · 나머지는 최근 확인값",
       offline: "실시간 연결 실패 · 최근 확인값으로 표시",
-      countdown: "{s}초",
+      countdown: "{s}",            /* 단위(초)는 HTML에 있으므로 중복 표기하지 않는다 */
       updatedLabel: "—",
       stale: "최근값",
       pts: "{p} / {w}점",
@@ -60,9 +60,17 @@
       minAgo: "{n}분 전",
       hourAgo: "{n}시간 전",
       dayAgo: "{n}일 전",
-      scoreTitle: "저점 확률 점수"
+      scoreTitle: "저점 유사도 점수",
+      guide: "해설",
+      srcName: { price: "시세", candles: "이동평균·거래량", fng: "공포·탐욕", net: "해시레이트", dom: "도미넌스" },
+      freshAll: "{t} 기준 · 실시간 5/5 소스",
+      freshPart: "{t} 기준 · 실시간 {n}/5 소스 · {names} 최근값",
+      freshOff: "실시간 연결 실패 · 최근 확인값 {t} ({ago})"
     }
   };
+
+  /* 지표 항목에서 연결할 가이드 경로 (영문판은 build-en-js.py가 ../guides/로 바꾼다) */
+  var GUIDE_BASE = "guides/";
 
   /* ---------- 실패 시 기준값 (2026-12-08 KST 실측) ---------- */
   var FB = {
@@ -94,7 +102,8 @@
     fngLabel: FB.fngLabel,
     domSrc: "",
     live: { price: false, candles: false, fng: false, net: false, dom: false },
-    at: { fng: 0, net: 0, dom: 0 },
+    at: { price: 0, candles: 0, fng: 0, net: 0, dom: 0 },
+    bandName: "",
     updatedAt: null,
     busy: false,
     countdown: REFRESH_SEC
@@ -243,6 +252,38 @@
     return TX.ui.dayAgo.replace("{n}", Math.floor(hr / 24));
   }
 
+  /* ---------- 데이터 신선도 ---------- */
+  function staleSources() {
+    var out = [];
+    Object.keys(state.live).forEach(function (k) {
+      if (!state.live[k]) out.push({ key: k, name: TX.ui.srcName[k], at: state.at[k] || 0 });
+    });
+    return out;
+  }
+
+  function freshText() {
+    if (!state.updatedAt) {
+      var o = readStore();
+      if (!o) return TX.ui.loading;
+      return TX.ui.freshOff.replace("{t}", stamp(new Date(o.at))).replace("{ago}", ago(Date.now() - o.at));
+    }
+    var t = stamp(state.updatedAt);
+    var stale = staleSources();
+    var liveCount = 5 - stale.length;
+    if (!stale.length) return TX.ui.freshAll.replace("{t}", t);
+    if (!liveCount) return TX.ui.freshOff.replace("{t}", t).replace("{ago}", TX.ui.justNow);
+    var names = stale.map(function (s) {
+      var at = 0;
+      if (s.key === "price" && window.BTCData && window.BTCData.state && window.BTCData.state.data) {
+        at = new Date(window.BTCData.state.data.fetchedAt).getTime() || 0;
+      } else if (s.at) {
+        at = s.at;
+      }
+      return at ? s.name + " " + stamp(new Date(at)) : s.name;
+    }).join(" · ");
+    return TX.ui.freshPart.replace("{t}", t).replace("{n}", liveCount).replace("{names}", names);
+  }
+
   /* ---------- 화면 ---------- */
   function renderStatus() {
     var liveCount = 0;
@@ -269,6 +310,7 @@
       scoreEl.style.color = color;
     }
 
+    state.bandName = b.name;
     var verdict = $("bsVerdict");
     if (verdict) {
       verdict.textContent = b.name;
@@ -313,6 +355,7 @@
           '<div class="bs-ind-top">' +
             '<span class="bs-ind-nm">' + txt.name +
               '<em class="bs-src">' + srcName + (liveTag ? "" : " · " + TX.ui.stale) + '</em>' +
+              '<a class="bs-ind-link" href="' + GUIDE_BASE + txt.guide + '">' + TX.ui.guide + '</a>' +
             '</span>' +
             '<span class="bs-ind-val">' + (isNum(v) ? m.fmt(v) : "—") + '</span>' +
           '</div>' +
@@ -333,6 +376,11 @@
         var o = readStore();
         upEl.textContent = o ? stamp(new Date(o.at)) + " (" + ago(Date.now() - o.at) + ")" : TX.ui.updatedLabel;
       }
+    }
+    var freshEl = $("bsFresh");
+    if (freshEl) {
+      freshEl.textContent = freshText();
+      freshEl.className = "bs-fresh" + (staleSources().length === 0 ? " is-live" : " is-part");
     }
     var cdEl = $("bsCountdown");
     if (cdEl) cdEl.textContent = TX.ui.countdown.replace("{s}", String(state.countdown));
@@ -446,6 +494,7 @@
     state.v.ma200d = o.ma200d;
     state.v.volRatio = o.volRatio;
     state.live.candles = true;
+    if (o.at) state.at.candles = o.at;
   }
 
   function candleChunk(start, end) {
@@ -526,7 +575,7 @@
     else if (state.v.ath) state.v.mdd = (state.v.price / state.v.ath - 1) * 100;
     state.live.price = st.status === "live";
     lastPriceAt = Date.now();
-    if (state.live.price) priceFailAt = 0;
+    if (state.live.price) { priceFailAt = 0; state.at.price = Date.now(); }
     else if (!priceFailAt) priceFailAt = Date.now();
     render();
   }

@@ -10,14 +10,14 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-5269886012356494">
-<title>퓨엘 멀티플(Puell Multiple)과 채굴자 항복 구간 이해하기 | 비트사이클</title>
+<title>퓨엘 멀티플 계산법과 채굴자 항복 구간 보는 법 | 비트사이클</title>
 <meta name="description" content="퓨엘 멀티플의 계산 원리, 0.5 이하 항복 구간과 4 이상 과열 구간의 의미, 반감기 이후 지표가 왜곡되는 이유와 한계를 비트코인 채굴 경제로 설명합니다.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://bitcyclelab.com/guides/puell-multiple.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="비트사이클">
-<meta property="og:title" content="퓨엘 멀티플과 채굴자 항복 구간 이해하기">
-<meta property="og:description" content="채굴자 수익으로 사이클을 읽는 온체인 지표, 원리와 한계.">
+<meta property="og:title" content="퓨엘 멀티플 계산법과 채굴자 항복 구간 보는 법">
+<meta property="og:description" content="퓨엘 멀티플의 계산 원리, 0.5 이하 항복 구간과 4 이상 과열 구간의 의미, 반감기 이후 지표가 왜곡되는 이유와 한계를 비트코인 채굴 경제로 설명합니다.">
 <meta property="og:url" content="https://bitcyclelab.com/guides/puell-multiple.html">
 <meta property="og:image" content="https://bitcyclelab.com/assets/img/og-cover.png">
 <meta property="og:locale" content="ko_KR">
@@ -28,8 +28,8 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "퓨엘 멀티플(Puell Multiple)과 채굴자 항복 구간 이해하기",
-  "description": "퓨엘 멀티플의 계산 원리와 해석 구간, 반감기 이후의 왜곡과 한계",
+  "headline": "퓨엘 멀티플 계산법과 채굴자 항복 구간 보는 법",
+  "description": "퓨엘 멀티플의 계산 원리, 0.5 이하 항복 구간과 4 이상 과열 구간의 의미, 반감기 이후 지표가 왜곡되는 이유와 한계를 비트코인 채굴 경제로 설명합니다.",
   "inLanguage": "ko-KR",
   "datePublished": "2026-12-08",
   "dateModified": "2026-12-08",
@@ -68,7 +68,7 @@
       <article>
         <header class="article-header">
           <span class="badge badge-btc">온체인 지표</span>
-          <h1>퓨엘 멀티플(Puell Multiple)과 채굴자 항복 구간 이해하기</h1>
+          <h1>퓨엘 멀티플 계산법과 채굴자 항복 구간</h1>
           <div class="article-meta">
             <span>비트사이클 편집팀</span><span>·</span>
             <time datetime="2026-12-08">2026년 12월 8일</time><span>·</span>
@@ -78,11 +78,13 @@
 
         <div class="article-body">
           <p>
-            비트코인 가격이 흔들릴 때 가장 먼저 타격을 받는 주체는 투자자가 아니라 <strong>채굴자</strong>입니다.
-            이들은 전기세를 내기 위해 꾸준히 비트코인을 팔아야 하고, 가격이 원가 아래로 내려가면
-            기계를 끄거나 회사를 정리합니다. 이렇게 채굴자들이 버티지 못하고 매도하거나 철수하는 시기를
-            <strong>'항복(capitulation)'</strong>이라고 부릅니다. 퓨엘 멀티플은 이 항복의 깊이를 숫자 하나로 보여 주는 지표입니다.
+            퓨엘 멀티플은 <strong>채굴자의 일일 매출을 1년 이동평균으로 나눈 값</strong>입니다. 1보다 크면 채굴자가 평소보다 많이 벌고, 0.5 이하로 내려가면 전기세를 대기 어려워진 채굴자가 버티지 못하는 항복 구간으로 봅니다. 비트코인 가격이 흔들릴 때 가장 먼저 타격을 받는 주체가 채굴자라는 점에서, 이 지표는 시장의 바닥 압력을 숫자 하나로 보여 주는 지표입니다.
           </p>
+
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="../index.html#bottom-score">해시레이트·난이도 지금 값 보기 →</a>
+            <a class="btn btn-sm btn-ghost" href="../index.html#checklist-section">저점 체크리스트 →</a>
+          </div>
 
           <h2 id="what">1. 퓨엘 멀티플이란</h2>
           <p>
@@ -210,8 +212,8 @@
         <div class="related">
           <h2>함께 읽으면 좋은 글</h2>
           <div class="related-list">
-            <a class="related-item" href="pi-cycle-bottom.html"><span>GUIDE 04</span><strong>파이 사이클 바텀 지표의 원리와 한계</strong></a>
-            <a class="related-item" href="bitcoin-mdd-bear-market.html"><span>GUIDE 01</span><strong>비트코인 MDD로 보는 역대 약세장 바닥 패턴</strong></a>
+            <a class="related-item" href="pi-cycle-bottom.html"><span>GUIDE 04</span><strong>파이 사이클 바텀 계산법과 한계</strong></a>
+            <a class="related-item" href="bitcoin-mdd-bear-market.html"><span>GUIDE 01</span><strong>비트코인 MDD 계산기 — 고점 대비 낙폭과 회복률</strong></a>
             <a class="related-item" href="halving-cycle-etf.html"><span>GUIDE 05</span><strong>4년 반감기 사이클과 현물 ETF 시대의 변화</strong></a>
           </div>
         </div>

@@ -10,9 +10,9 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-5269886012356494">
-<title>Bitcoin Cycle Bottom Dashboard — Drawdown, Fibonacci &amp; Cycle Calculator | BT Cycle</title>
-<meta name="description" content="A 0–100 Bitcoin bottom probability score refreshed every 60 seconds from eight on-chain indicators, plus live price, drawdown from the all-time high, every past bear market side by side and a Fibonacci retracement calculator. Free, no sign-up.">
-<meta name="keywords" content="bitcoin bottom, bitcoin drawdown, MDD, bitcoin cycle, fibonacci retracement, puell multiple, pi cycle, bear market">
+<title>Bitcoin Bottom Similarity Score &amp; Drawdown Calculator | BT Cycle</title>
+<meta name="description" content="A 0–100 Bitcoin Bottom Similarity Score (not a statistical probability or a buy signal) refreshed every 60 seconds from eight on-chain indicators, plus live price, drawdown from the all-time high, every past bear market side by side and a Fibonacci retracement calculator. Free, no sign-up.">
+<meta name="keywords" content="bitcoin bottom similarity, bitcoin drawdown, MDD, bitcoin cycle, fibonacci retracement, puell multiple, pi cycle, bear market">
 <meta name="author" content="BT Cycle editorial">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://bitcyclelab.com/en/">
@@ -22,8 +22,8 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BT Cycle">
-<meta property="og:title" content="Bitcoin Cycle Bottom Dashboard — Drawdown, Fibonacci &amp; Cycle Calculator">
-<meta property="og:description" content="Live price, drawdown from ATH, past bear-market comparison, Fibonacci targets and a 7-point bottom checklist in one screen.">
+<meta property="og:title" content="Bitcoin Bottom Similarity Score — Drawdown &amp; Cycle Calculator">
+<meta property="og:description" content="A 0–100 bottom similarity score (not a buy signal), drawdown from ATH, past bear-market comparison and Fibonacci targets in one screen.">
 <meta property="og:url" content="https://bitcyclelab.com/en/">
 <meta property="og:image" content="https://bitcyclelab.com/assets/img/og-cover.png">
 <meta property="og:locale" content="en_US">
@@ -123,10 +123,17 @@
       <span class="eyebrow">Bitcoin Cycle Dashboard</span>
       <h1>Read the Bitcoin <span class="hl">bottom</span> in numbers</h1>
       <p class="hero-lead">
-        A <strong>0–100 bottom probability score</strong> built from eight on-chain indicators, plus the live price,
-        drawdown from the all-time high, every past bear market side by side and Fibonacci targets — on one screen.
-        No sign-up, no app.
+        A <strong>0–100 Bottom Similarity Score</strong> built from eight on-chain indicators — not a statistical probability
+        or a buy signal — plus the live price, drawdown from the all-time high, every past bear market side by side and
+        Fibonacci targets on one screen. No sign-up, no app.
       </p>
+
+      <div class="hero-jump">
+        <a class="btn btn-sm btn-primary" href="#bottom-score">See current indicators →</a>
+        <a class="btn btn-sm" href="#mdd">Calculate drawdown →</a>
+        <a class="btn btn-sm btn-ghost" href="../guides/index.html">Read the guides (KR) →</a>
+        <a class="btn btn-sm btn-ghost" href="#checklist-section">Bottom checklist →</a>
+      </div>
 
       <div class="price-panel">
         <div class="card price-main">
@@ -171,13 +178,13 @@
     </div>
   </section>
 
-  <!-- ============================ Bottom probability score ============================ -->
+  <!-- ============================ Bottom similarity score ============================ -->
   <section class="section" id="bottom-score">
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">01 · Bottom Score</span>
-          <h2>Bottom probability score <span class="badge">0 = green · 100 = red</span></h2>
+          <span class="eyebrow">01 · Bottom Similarity</span>
+          <h2>Bottom Similarity Score <span class="badge">0 = green · 100 = red</span></h2>
           <p>Eight on-chain and market indicators, each mapped to 0–100 and weighted into one score. The higher and redder the score, the closer conditions sit to the combination seen at past bottoms.</p>
         </div>
         <div class="bs-clock">
@@ -188,30 +195,36 @@
 
       <div class="grid grid-2">
         <div class="card bs-score-card">
-          <div class="result-label">Bottom probability · 0 (green) to 100 (red)</div>
+          <div class="result-label">Bottom Similarity Score · 0 (green) to 100 (red)</div>
           <div class="bs-score-line">
             <span class="bs-score-num" id="bsScore">—</span>
             <span class="bs-score-max">/ 100</span>
           </div>
+          <p class="bs-caveat"><strong>Not a statistical probability or buy signal</strong> — a 0–100 measure of similarity to past bottom conditions.</p>
           <div class="bs-verdict" id="bsVerdict">Calculating…</div>
 
-          <div class="bs-meter" id="bsMeter" role="img" aria-label="Bottom probability gauge, green at 0 through red at 100">
+          <div class="bs-meter" id="bsMeter" role="img" aria-label="Bottom similarity gauge, green at 0 through red at 100">
             <div class="bs-meter-pin" id="bsPin" style="left:0%"></div>
           </div>
           <div class="bs-scale">
             <span><i class="bs-dot-g"></i>0 · overheated</span>
             <span><i class="bs-dot-y"></i>50 · neutral</span>
-            <span><i class="bs-dot-r"></i>100 · accumulation</span>
+            <span><i class="bs-dot-r"></i>100 · similar to past bottoms</span>
           </div>
 
           <p class="bs-desc" id="bsDesc">Loading indicators.</p>
 
           <div class="bs-bands" id="bsBands"><!-- rendered by bottom-score.js --></div>
 
+          <div class="bs-fresh" id="bsFresh">Checking data…</div>
+
           <div class="bs-actions">
             <button class="btn btn-sm btn-ghost" id="bsRefresh" type="button">↻ Refresh now</button>
+            <button class="btn btn-sm" id="bsShareImg" type="button">Save score card</button>
+            <button class="btn btn-sm btn-ghost" id="bsShareCopy" type="button">Copy summary</button>
             <span class="bs-status" id="bsStatus">Loading indicators…</span>
           </div>
+          <div class="bs-share-note" id="bsShareNote" role="status"></div>
         </div>
 
         <div class="card bs-ind-card">
@@ -610,7 +623,7 @@
           <li><a href="peak.html">Peak predictor</a></li>
           <li><a href="cashflow.html">Cashflow calculator</a></li>
           <li><a href="strategies.html">Strategies &amp; backtest</a></li>
-          <li><a href="index.html#bottom-score">Bottom score</a></li>
+          <li><a href="index.html#bottom-score">Bottom similarity score</a></li>
           <li><a href="index.html#mdd">Drawdown calculator</a></li>
           <li><a href="index.html#fibonacci">Fibonacci calculator</a></li>
           <li><a href="index.html#checklist-section">Bottom checklist</a></li>
@@ -643,5 +656,6 @@
 <script src="assets/js/btc-data.js" defer></script>
 <script src="assets/js/dashboard.js" defer></script>
 <script src="assets/js/bottom-score.js" defer></script>
+<script src="assets/js/sharecard.js" defer></script>
 </body>
 </html>

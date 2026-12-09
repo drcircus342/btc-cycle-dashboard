@@ -10,16 +10,16 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-5269886012356494">
-<title>정액 적립식(DCA) vs 폭락장 거치식 매수 — 실제 비트코인 데이터 비교 | 비트사이클</title>
-<meta name="description" content="2015년부터 2026년까지 비트코인 주봉 종가로 매주 100달러 적립식과 -50% 폭락 대기 매수를 직접 계산했습니다. 시작 시점별 결과 차이와 실제로 쓸 수 있는 혼합 규칙을 정리합니다.">
+<title>적립식 vs 폭락장 매수, 624주 데이터로 비교하면 | 비트사이클</title>
+<meta name="description" content="2015년부터 2026년까지 비트코인 주봉 624주로 매주 100달러 적립식과 -50% 폭락 대기 매수를 직접 계산했습니다. 시작 시점별 결과 차이와 실제로 쓸 수 있는 혼합 규칙을 정리합니다.">
 <meta name="keywords" content="비트코인 적립식, DCA, 거치식 매수, 폭락장 매수, 하락 대기, 백테스트">
 <meta name="author" content="비트사이클 편집팀">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://bitcyclelab.com/guides/dca-vs-dip-buying.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="비트사이클">
-<meta property="og:title" content="정액 적립식(DCA) vs 폭락장 거치식 매수 — 실제 데이터 비교">
-<meta property="og:description" content="2015년 시작이면 적립식이 7배 앞섰고, 2025년 시작이면 대기가 앞섰습니다. 시작점이 결과를 바꿉니다.">
+<meta property="og:title" content="적립식 vs 폭락장 매수, 624주 데이터로 비교하면">
+<meta property="og:description" content="2015년부터 2026년까지 비트코인 주봉 624주로 매주 100달러 적립식과 -50% 폭락 대기 매수를 직접 계산했습니다. 시작 시점별 결과 차이와 실제로 쓸 수 있는 혼합 규칙을 정리합니다.">
 <meta property="og:url" content="https://bitcyclelab.com/guides/dca-vs-dip-buying.html">
 <meta property="og:image" content="https://bitcyclelab.com/assets/img/og-cover.png">
 <meta property="og:locale" content="ko_KR">
@@ -30,8 +30,8 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "정액 적립식(DCA) vs 폭락장 거치식 매수 — 실제 비트코인 데이터 비교",
-  "description": "비트코인 주봉 종가로 계산한 적립식과 폭락 대기 매수의 시작 시점별 결과, 혼합 규칙과 한계",
+  "headline": "적립식 vs 폭락장 매수, 624주 데이터로 비교하면",
+  "description": "2015년부터 2026년까지 비트코인 주봉 624주로 매주 100달러 적립식과 -50% 폭락 대기 매수를 직접 계산했습니다. 시작 시점별 결과 차이와 실제로 쓸 수 있는 혼합 규칙을 정리합니다.",
   "inLanguage": "ko-KR",
   "datePublished": "2026-12-08",
   "dateModified": "2026-12-08",
@@ -70,7 +70,7 @@
       <article>
         <header class="article-header">
           <span class="badge badge-btc">투자 전략</span>
-          <h1>정액 적립식(DCA) vs 폭락장 거치식 매수 — 실제 비트코인 데이터 비교</h1>
+          <h1>적립식 vs 폭락장 매수 — 624주 데이터 비교</h1>
           <div class="article-meta">
             <span>비트사이클 편집팀</span><span>·</span>
             <time datetime="2026-12-08">2026년 12월 8일</time><span>·</span>
@@ -80,13 +80,13 @@
 
         <div class="article-body">
           <p>
-            “매달 조금씩 사는 것”과 “폭락할 때까지 기다렸다가 한 번에 사는 것” 중 무엇이 나은지는
-            말로 싸우면 결론이 나지 않습니다. 그래서 실제 비트코인 주봉 종가로 직접 계산했습니다.
-            <strong>Bitstamp BTC/USD 주봉 종가 2015년 1월 4일~2026년 12월 8일, 624주</strong>를 대상으로
-            매주 100달러를 넣는 적립식과, 같은 돈을 모아 두었다가 전고점 대비 -50% 이하에서만 사는 방식을 비교했습니다.
-            결과는 <strong>시작 시점에 따라 완전히 뒤집혔습니다.</strong> 이 글은 그 차이가 왜 생기는지,
-            그리고 실제로 쓸 수 있는 규칙이 무엇인지 정리합니다.
+            "매달 조금씩 사는 것"과 "폭락할 때까지 기다렸다가 한 번에 사는 것" 중 무엇이 나은지는 말로 싸우면 결론이 나지 않습니다. 그래서 <strong>Bitstamp BTC/USD 주봉 종가 2015년 1월~2026년 12월, 624주</strong>로 직접 계산했습니다. 결과는 시작 시점에 따라 완전히 뒤집혔습니다. 이 글은 그 차이가 왜 생기는지, 그리고 실제로 쓸 수 있는 규칙이 무엇인지 정리합니다.
           </p>
+
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="../strategies.html#backtest">전략 백테스터 직접 돌려보기 →</a>
+            <a class="btn btn-sm btn-ghost" href="../index.html#checklist-section">저점 체크리스트 →</a>
+          </div>
 
           <h2 id="method">1. 계산 방법</h2>
           <ul>
@@ -246,7 +246,7 @@
         <div class="related">
           <h2>함께 읽으면 좋은 글</h2>
           <div class="related-list">
-            <a class="related-item" href="dca-vs-lump-sum.html"><span>GUIDE 14</span><strong>약세장 분할 매수(DCA) vs 일시 매수 — 숫자로 비교</strong></a>
+            <a class="related-item" href="dca-vs-lump-sum.html"><span>GUIDE 14</span><strong>분할 매수 vs 일시 매수 — 하락장에서 유리한 쪽은?</strong></a>
             <a class="related-item" href="profit-taking-playbook.html"><span>GUIDE 19</span><strong>고점 과열 구간 분할 익절 3단계 매뉴얼</strong></a>
             <a class="related-item" href="../strategies.html"><span>TOOL</span><strong>전략 백테스터 — 624주 데이터로 직접 돌려보기</strong></a>
           </div>
