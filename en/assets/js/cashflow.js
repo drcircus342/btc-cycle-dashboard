@@ -74,6 +74,70 @@
     return net && net.checked ? "net" : "gross";
   }
 
+  /* ---------- account / tax presets (US investors) ---------- */
+  var PRESETS = {
+    ltcg: {
+      rate: "15",
+      note: "Long-term capital gains: 15% federal, the middle of the 0/15/20% range for assets held more than a year."
+    },
+    stcg: {
+      rate: "24",
+      note: "Short-term capital gains: gains are ordinary income. 24% is an example of a middle bracket; your own marginal rate decides it."
+    },
+    k401: {
+      rate: "22",
+      note: "401(k): nothing is taxed inside the account. Withdrawals are ordinary income, so 22% stands in for the tax paid later."
+    },
+    roth: {
+      rate: "0",
+      note: "Roth IRA: qualified withdrawals are tax-free, so the cashflow is not taxed again."
+    },
+    dividend: {
+      rate: "15",
+      target: "3000",
+      yield: "4",
+      note: "US dividend ETF: $3,000 a month after tax, 4% yield, taxable account at 15%."
+    }
+  };
+
+  function checkedPreset() {
+    var nodes = document.querySelectorAll('input[name="taxPreset"]');
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].checked) return nodes[i].value;
+    }
+    return "";
+  }
+
+  function setPreset(key, silent) {
+    var p = PRESETS[key];
+    if (!p) return;
+    if ($("taxRate")) $("taxRate").value = p.rate;
+    if (p.target && $("targetUsd")) $("targetUsd").value = p.target;
+    if (p.yield && $("yieldNum")) {
+      $("yieldNum").value = p.yield;
+      if ($("yieldRange")) $("yieldRange").value = p.yield;
+    }
+    var note = $("presetNote");
+    if (note) note.textContent = p.note;
+    markPresetButtons(key);
+    if (!silent) update();
+  }
+
+  function markPresetButtons(key) {
+    var nodes = document.querySelectorAll('input[name="taxPreset"]');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].checked = (nodes[i].value === key);
+    }
+  }
+
+  /* A hand-edited rate no longer belongs to any preset. */
+  function clearPresetSelection() {
+    var nodes = document.querySelectorAll('input[name="taxPreset"]');
+    for (var i = 0; i < nodes.length; i++) nodes[i].checked = false;
+    var note = $("presetNote");
+    if (note) note.textContent = "Custom rate: the tax field below is yours to set.";
+  }
+
   /* ---------- model ---------- */
   /**
    * Monthly contributions, asset compounds monthly.
@@ -457,6 +521,7 @@
       });
       data.taxMode = readTaxMode();
       data.drip = $("dripOff") && $("dripOff").checked ? "off" : "on";
+      data.preset = checkedPreset();
       localStorage.setItem(STORE_KEY, JSON.stringify(data));
       flashSaved();
     } catch (e) { /* storage unavailable: ignore */ }
@@ -490,6 +555,13 @@
     if (data.taxMode === "gross" && $("taxGross")) $("taxGross").checked = true;
     if (data.taxMode === "net" && $("taxNet")) $("taxNet").checked = true;
     if (data.drip === "off" && $("dripOff")) $("dripOff").checked = true;
+    if (data.preset && PRESETS[data.preset]) {
+      markPresetButtons(data.preset);
+      var note = $("presetNote");
+      if (note) note.textContent = PRESETS[data.preset].note;
+    } else if (data.preset === "") {
+      clearPresetSelection();
+    }
     syncPairs();
   }
 
@@ -522,6 +594,7 @@
     }
     if ($("taxNet")) $("taxNet").checked = true;
     if ($("dripOn")) $("dripOn").checked = true;
+    setPreset("ltcg", true);
     syncPairs();
     update();
   }
@@ -548,6 +621,20 @@
       var el = $(id);
       if (el) el.addEventListener("change", update);
     });
+
+    var presetNodes = document.querySelectorAll('input[name="taxPreset"]');
+    for (var pi = 0; pi < presetNodes.length; pi++) {
+      presetNodes[pi].addEventListener("change", function (ev) {
+        setPreset(ev.target.value);
+      });
+    }
+
+    var rateInput = $("taxRate");
+    if (rateInput) {
+      rateInput.addEventListener("input", function () {
+        clearPresetSelection();
+      });
+    }
 
     var preset = $("presetBtn");
     if (preset) preset.addEventListener("click", function () { resetTo(defaults); });

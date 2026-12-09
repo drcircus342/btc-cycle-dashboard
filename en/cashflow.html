@@ -78,6 +78,11 @@
         },
         {
           "@type": "Question",
+          "name": "Should I use the 401(k), Roth IRA or long-term capital gains preset?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Use the account you will actually withdraw from. A Roth IRA is tax-free on qualified withdrawals so the preset applies 0%. A 401(k) is untaxed inside the account and taxed as ordinary income on withdrawal, so the preset uses 22% as a stand-in. A taxable account uses 15% for long-term capital gains and your marginal rate, roughly 22-24%, for short-term gains." }
+        },
+        {
+          "@type": "Question",
           "name": "Does the projection include inflation?",
           "acceptedAnswer": { "@type": "Answer", "text": "No. $5,000 in ten years buys less than $5,000 today. Treat the result as a planning reference, not a promise." }
         }
@@ -116,7 +121,7 @@
       <a href="/contact.html">Contact</a>
     </nav>
     <div class="lang-switch" aria-label="Language">
-      <a href="/en/cashflow.html" hreflang="ko" lang="ko" aria-label="한국어 버전">KR</a>
+      <a href="/cashflow.html" hreflang="ko" lang="ko" aria-label="한국어 버전">KR</a>
     </div>
   </div>
 </header>
@@ -134,6 +139,7 @@
       <div class="cf-hero-facts">
         <span class="cf-fact">Default tax <strong>15%</strong>, editable</span>
         <span class="cf-fact">Amounts in <strong>USD</strong></span>
+        <span class="cf-fact">US presets <strong>401(k) · Roth · LTCG</strong></span>
         <span class="cf-fact">Inputs <strong>saved locally</strong></span>
         <span class="cf-fact">No sign-up <strong>required</strong></span>
       </div>
@@ -159,6 +165,18 @@
               <span class="unit">/ month</span>
             </div>
             <p class="help">What you want to receive each month. $5,000 a month is $60,000 a year.</p>
+          </div>
+
+          <div class="field">
+            <label>Account &amp; tax preset</label>
+            <div class="seg" role="radiogroup" aria-label="Account and tax preset">
+              <label><input type="radio" name="taxPreset" id="presetLtcg" value="ltcg" checked><span>Long-term 15%</span></label>
+              <label><input type="radio" name="taxPreset" id="presetStcg" value="stcg"><span>Short-term 24%</span></label>
+              <label><input type="radio" name="taxPreset" id="preset401k" value="k401"><span>401(k)</span></label>
+              <label><input type="radio" name="taxPreset" id="presetRoth" value="roth"><span>Roth IRA</span></label>
+              <label><input type="radio" name="taxPreset" id="presetEtf" value="dividend"><span>Dividend ETF</span></label>
+            </div>
+            <p class="help" id="presetNote">Long-term capital gains: 15% federal, the middle of the 0/15/20% range for assets held more than a year.</p>
           </div>
 
           <div class="field">
@@ -244,6 +262,45 @@
           Note: your yield on cost is fixed when you buy, while new buyers get the current yield. A yield that looks
           high usually reflects a lower price or a dividend that may be reduced.
         </p>
+
+      <div class="card mt-2" id="presetGuide">
+        <h3>What each preset assumes</h3>
+        <div class="table-wrap">
+          <table class="data prose">
+            <caption class="visually-hidden">The tax rate each US account preset applies</caption>
+            <thead>
+              <tr><th scope="col">Preset</th><th scope="col">Rate applied</th><th scope="col">What it means</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Long-term 15%</strong></td><td>15%</td>
+                <td>A taxable account holding the asset more than a year. Federal long-term rates are 0%, 15% or 20% by bracket; 15% is the middle case, and the 3.8% net investment income tax may apply above the thresholds.</td>
+              </tr>
+              <tr>
+                <td><strong>Short-term 24%</strong></td><td>24%</td>
+                <td>A taxable account holding for a year or less: gains are ordinary income. 24% is an example of a middle bracket — your own marginal rate decides it.</td>
+              </tr>
+              <tr>
+                <td><strong>401(k)</strong></td><td>22%</td>
+                <td>Nothing is taxed while the money is inside. Withdrawals are ordinary income, so 22% is used here as a stand-in for the tax you eventually pay; it makes the capital figure deliberately conservative.</td>
+              </tr>
+              <tr>
+                <td><strong>Roth IRA</strong></td><td>0%</td>
+                <td>Qualified withdrawals are tax-free, so nothing is taken from the cashflow. Contributions can be withdrawn at any time; earnings need the account to be five years old and the holder 59½.</td>
+              </tr>
+              <tr>
+                <td><strong>Dividend ETF</strong></td><td>15%, target $3,000</td>
+                <td>Sets the goal to $3,000 a month after tax at a 4% yield in a taxable account — the starting point of the dividend ETF guide.</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-note">
+            A preset fills the tax rate (and, for the dividend ETF, the target and yield). Edit any field afterwards and the
+            calculator switches to your own numbers. It models a single flat rate, not bracket stacking, state tax or the
+            3.8% surtax.
+          </div>
+        </div>
+      </div>
       </div>
     </div>
   </section>
@@ -482,6 +539,14 @@
           <p class="small muted mb-0">
             No. It assumes a constant yield and constant growth, which never happens. Dividends get cut, prices
             fall, taxes change. Use it to set a target, not to promise an outcome.
+          </p>
+        </div>
+        <div class="card">
+          <h3>401(k), Roth or a taxable account?</h3>
+          <p class="small muted mb-0">
+            Use the account you will actually draw from. A Roth IRA pays nothing on qualified withdrawals, so its
+            cashflow is untaxed; a 401(k) taxes withdrawals as ordinary income, which is why the preset applies 22% as a
+            stand-in. A taxable account uses 15% for long-term gains and your own marginal rate for short-term ones.
           </p>
         </div>
         <div class="card">

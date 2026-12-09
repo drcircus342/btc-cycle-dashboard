@@ -26,3 +26,6 @@ qa/sns-live/
 
 # QA 산출물 (2026-12 전략1 미니 계산기 점검)
 qa/strategy1/
+
+# QA 산출물 (2026-12 영문 23편·프리셋 점검)
+qa/en-full-shots/

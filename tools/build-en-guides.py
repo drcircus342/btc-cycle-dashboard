@@ -13,6 +13,10 @@ empty ad placeholder at all (the stylesheet hides the remaining .ad-slot boxes
 on the Korean pages until approval).
 """
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import en_guides  # noqa: E402  (tools/en_guides: the translated guides)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DST = os.path.join(ROOT, "en", "guides")
@@ -189,7 +193,8 @@ MDD = """
             point afterwards</strong>, expressed as a percentage. A fall from $100,000 to $30,000 is a -70% drawdown,
             and getting back to the old high from there takes a +233% move. This guide sets out the drawdown formula
             and the recovery maths first, then lines up every past bear market on the same basis so you can see what
-            this cycle shares with history and where it differs.
+            this cycle shares with history and where it differs — a bear market drawdown comparison from 2011 to 2026
+            in one table.
           </p>
 
           <div class="guide-cta">
@@ -448,6 +453,21 @@ MA200 = """
             built from independent events: it counts weekly closes that overlap by days. What is genuinely tested is a
             handful of break episodes across three distinct periods.
           </p>
+          <h3 id="mayer">The Mayer Multiple is not the same line</h3>
+          <p>
+            Two things get confused with the 200-week average. The <strong>Mayer Multiple</strong> is price divided by
+            the <em>200-day</em> moving average — ten times faster than the 200-week line. It swings far more: readings
+            above 2.4× have marked overheated phases and readings below 0.8× the undervalued zone used on this site's
+            dashboard, which is why it works as a quick overheat gauge while the 200-week line sets the four-year
+            context.
+          </p>
+          <p>
+            A <strong>200-week heatmap</strong> keeps the same data and colours every week by how far price sits above or
+            below the line. Instead of reading a chart, you see the depth and length of each break at a glance — which is
+            exactly the point of the table above: several short breaks within a few percent, and one long one more than
+            30% deep.
+          </p>
+
           <p>
             The line also only makes sense on a <em>logarithmic</em> scale. Bitcoin rose more than a hundredfold in
             fifteen years, so on a linear chart the recent range is squashed and the distance between price and line is
@@ -1237,98 +1257,29 @@ PLAYBOOK = """
 </main>
 """
 
-# ---------------------------------------------------------------- hub
-HUB = """
-<main id="main">
-  <div class="wrap">
-    <section class="hero">
-      <span class="eyebrow">Guides · 5</span>
-      <h1>Bitcoin cycle <span class="hl">guides</span> in English</h1>
-      <p class="hero-lead">
-        Five core explainers on the indicators this site uses: <strong>how each one is calculated, what the live numbers
-        mean, and where the reading can mislead you</strong>. Each guide is a full translation of the original analysis,
-        with the same tables and data.
-      </p>
-      <div class="guide-cta">
-        <a class="btn btn-sm" href="/en/#bottom-score">See today's indicator readings →</a>
-        <a class="btn btn-sm btn-ghost" href="/en/#mdd">Open the MDD calculator →</a>
-      </div>
-    </section>
-
-    <h2 class="mt-2">Cycle analysis and selling</h2>
-    <div class="grid grid-2">
-      <a class="guide-card" href="/en/guides/bitcoin-mdd-bear-market.html">
-        <span class="num">GUIDE 01 · Cycle analysis</span>
-        <h3>Bitcoin MDD — drawdown from the high and what recovery takes</h3>
-        <p>Every bear market since 2011 compared on one basis, why drawdowns keep getting shallower, and why this cycle is long but shallow.</p>
-        <span class="meta">About 9 min · 9 Dec 2026</span>
-      </a>
-      <a class="guide-card" href="/en/guides/200-week-moving-average.html">
-        <span class="num">GUIDE 02 · Technical analysis</span>
-        <h3>The 200-week moving average, read properly</h3>
-        <p>What the line averages, every past break below it, why it rises on its own, and why it is a marker rather than a buy signal.</p>
-        <span class="meta">About 9 min · 9 Dec 2026</span>
-      </a>
-      <a class="guide-card" href="/en/guides/fibonacci-retracement.html">
-        <span class="num">GUIDE 03 · Technical analysis</span>
-        <h3>How to use the Fibonacci retracement calculator</h3>
-        <p>The two-line formula, a worked example on the 2025–2026 range, why 0.618 dominates, and the four limits to keep in view.</p>
-        <span class="meta">About 8 min · 9 Dec 2026</span>
-      </a>
-      <a class="guide-card" href="/en/guides/halving-cycle-timing.html">
-        <span class="num">GUIDE 04 · Cycle theory</span>
-        <h3>How many months from a halving to the cycle peak?</h3>
-        <p>Four halvings with exact dates, 12–18 months to the peak, the signals that turn first, and the next cycle's windows.</p>
-        <span class="meta">About 10 min · 9 Dec 2026</span>
-      </a>
-      <a class="guide-card" href="/en/guides/profit-taking-playbook.html">
-        <span class="num">GUIDE 05 · Selling strategy</span>
-        <h3>Taking profit in three stages: a manual</h3>
-        <p>Plan, execute and manage afterwards — indicator and price tests for each stage, tax timing, and re-entry rules.</p>
-        <span class="meta">About 12 min · 9 Dec 2026</span>
-      </a>
-    </div>
-
-    <h2 class="mt-2">How to read these guides</h2>
-    <div class="prose-page">
-        <p>
-          Every guide follows the same structure: the calculation, the live data, and the failure modes. Figures come
-          from public sources (CoinGecko, alternative.me, mempool.space, Coinbase) and are checked against the dashboard
-          before publication. Where providers disagree, the guide says so instead of picking the most dramatic number.
-        </p>
-        <p>
-          None of the guides says when to buy or sell. They describe conditions that were present near past extremes and
-          are explicit that conditions do not repeat on schedule.
-        </p>
-    </div>
-  </div>
-</main>
-"""
-
-
 PAGES = [
     (
         "bitcoin-mdd-bear-market.html",
         "bitcoin-mdd-bear-market.html",
-        "Bitcoin MDD Calculator: Drawdown From the High and Recovery | BT Cycle",
+        "Bitcoin Bear Market Drawdown Comparison 2011-2026 | BT Cycle",
         "Bitcoin MDD — drawdown from the high and what recovery takes",
-        "How Bitcoin's maximum drawdown is calculated, the recovery formula, and every bear market since 2011 compared on one basis — including why this cycle is the longest but not the deepest.",
+        "A bear market drawdown comparison from 2011 to 2026: how Bitcoin's MDD is calculated, the gain needed to recover, and why this cycle is long but shallow.",
         MDD,
     ),
     (
         "200-week-moving-average.html",
         "200-week-moving-average.html",
-        "Bitcoin 200-Week Moving Average: How to Read It | BT Cycle",
+        "Bitcoin 200-Week Moving Average Heatmap and Mayer Multiple | BT Cycle",
         "The Bitcoin 200-week moving average, read properly",
-        "What the 200-week moving average averages, every past break below it, why it rises even in a flat market, and how to use it as a zone marker instead of a buy signal.",
+        "What the 200-week moving average averages, a heatmap of every break below it, how the Mayer Multiple differs, and why it is a zone marker not a signal.",
         MA200,
     ),
     (
         "fibonacci-retracement.html",
         "fibonacci-retracement.html",
-        "Fibonacci Retracement Calculator for Bitcoin: 0.382 and 0.618 | BT Cycle",
+        "Bitcoin Fibonacci Retracement Calculator: 0.382 &amp; 0.618 | BT Cycle",
         "How to use the Fibonacci retracement calculator",
-        "The Fibonacci retracement formula, a worked example on the 2025 high and 2026 low, why 0.618 is the most watched level, and the limits of the tool.",
+        "The Fibonacci formula, a worked example on the 2025 high and 2026 low, why 0.618 is the most watched level, and the limits of the tool.",
         FIB,
     ),
     (
@@ -1336,7 +1287,7 @@ PAGES = [
         "halving-cycle-timing.html",
         "Bitcoin Halving to Peak: How Many Months? | BT Cycle",
         "How many months from a Bitcoin halving to the cycle peak?",
-        "Four halvings with exact dates: 12–18 months to the cycle peak, 363–406 days from peak to low, the signals that switch on first, and the next cycle's timing.",
+        "Four halvings with exact dates: 12–18 months to the cycle peak, 363–406 days from peak to low, the signals that switch on first, and the next cycle.",
         HALVING,
     ),
     (
@@ -1344,32 +1295,102 @@ PAGES = [
         "profit-taking-playbook.html",
         "Bitcoin Staged Profit Taking: A Three-Stage Manual | BT Cycle",
         "Taking profit in three stages: a manual for Bitcoin",
-        "A three-stage plan for selling Bitcoin: indicator and price tests per stage, how much to sell, tax timing, re-entry rules and the mistakes that cost the most.",
+        "A three-stage plan for selling Bitcoin: indicator and price tests per stage, how much to sell, tax timing, re-entry rules and the costliest mistakes.",
         PLAYBOOK,
     ),
 ]
 
 
+# The five guides written by hand before the translation pass. They keep their
+# own bodies; the metadata below places them on the hub alongside the
+# translated guides.
+HAND_WRITTEN = {
+    "bitcoin-mdd-bear-market.html": ("01", "Cycle analysis &amp; strategy", 9,
+        "Every bear market since 2011 compared on one basis, why drawdowns keep getting shallower, and why this cycle is long but shallow."),
+    "fibonacci-retracement.html": ("02", "Technical analysis &amp; sentiment", 8,
+        "The two-line formula, a worked example on the 2025–2026 range, why 0.618 dominates, and the four limits to keep in view."),
+    "200-week-moving-average.html": ("07", "Technical analysis &amp; sentiment", 9,
+        "What the line averages, every past break below it, why it rises on its own, and how the Mayer Multiple differs from it."),
+    "halving-cycle-timing.html": ("18", "Cycle analysis &amp; strategy", 10,
+        "Four halvings with exact dates, 12–18 months to the peak, the signals that turn first, and the next cycle's windows."),
+    "profit-taking-playbook.html": ("19", "Cycle analysis &amp; strategy", 12,
+        "Plan, execute and manage afterwards — indicator and price tests for each stage, tax timing, and re-entry rules."),
+}
+
+HUB_HERO = """
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Guides · 23</span>
+      <h1>Bitcoin cycle <span class="hl">guides</span> in English</h1>
+      <p class="hero-lead">
+        All twenty-three explainers on the indicators and accounts this site uses:
+        <strong>how each one is calculated, what the live numbers mean, and where the reading can mislead you</strong>.
+        Each guide is a full edition of the Korean original, with the same tables and data.
+      </p>
+      <div class="guide-cta">
+        <a class="btn btn-sm" href="/en/#bottom-score">See today's indicator readings →</a>
+        <a class="btn btn-sm btn-ghost" href="/en/#mdd">Open the MDD calculator →</a>
+      </div>
+    </section>
+"""
+
+HUB_FOOT = """
+
+    <h2 class="mt-2">How to read these guides</h2>
+    <div class="prose-page">
+        <p>
+          Every guide follows the same structure: the calculation, the live data, and the failure modes. Figures come
+          from public sources (CoinGecko, alternative.me, mempool.space, Coinbase, issuer disclosures) and are checked
+          against the dashboard before publication. Where providers disagree, the guide says so instead of picking the
+          most dramatic number.
+        </p>
+        <p>
+          None of the guides says when to buy or sell. They describe conditions that were present near past extremes and
+          are explicit that conditions do not repeat on schedule. Guides numbered 16 to 23 cover tax and account rules:
+          those are written for a South Korean resident and say so, with a note on how a US filer's rules differ.
+        </p>
+    </div>
+  </div>
+</main>
+"""
+
+
 def main():
     os.makedirs(DST, exist_ok=True)
+    entries = []
+
     for slug, ko_slug, title, og_title, desc, body in PAGES:
         html = page(slug, ko_slug, title, og_title, desc, body)
-        path = os.path.join(DST, slug)
-        with open(path, "w", encoding="utf-8") as fh:
+        with open(os.path.join(DST, slug), "w", encoding="utf-8") as fh:
             fh.write(html)
+        num, category, minutes, blurb = HAND_WRITTEN[slug]
+        entries.append({
+            "num": num, "slug": slug, "category": category, "title": og_title,
+            "blurb": blurb, "minutes": minutes, "date": "2026-12-09",
+        })
         print(f"wrote en/guides/{slug} ({len(html.splitlines())} lines)")
 
+    translated = en_guides.pages()
+    for m in translated:
+        html = page(m.SLUG, m.KO, m.TITLE, m.OG, m.DESC, en_guides.render_article(m))
+        with open(os.path.join(DST, m.SLUG), "w", encoding="utf-8") as fh:
+            fh.write(html)
+        print(f"wrote en/guides/{m.SLUG} ({len(html.splitlines())} lines)")
+
+    all_entries = en_guides.hub_entries(translated, entries)
+    hub_body = HUB_HERO + "\n" + en_guides.render_hub(all_entries) + HUB_FOOT
     hub = page(
         "index.html",
         "index.html",
-        "Bitcoin Cycle Guides in English — Drawdown, 200-Week MA, Fibonacci, Halving | BT Cycle",
+        "Bitcoin Cycle Guides: 23 English Guides to the Indicators | BT Cycle",
         "Bitcoin cycle guides in English",
-        "Five English guides to the indicators behind BT Cycle: maximum drawdown, the 200-week moving average, Fibonacci retracement, halving cycle timing and staged profit taking.",
-        HUB,
+        "All 23 English guides behind BT Cycle: drawdown 2011 to 2026, the 200-week moving average heatmap, MVRV, fear and greed, ETF flows and Korea's crypto tax.",
+        hub_body,
     )
     with open(os.path.join(DST, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(hub)
-    print(f"wrote en/guides/index.html ({len(hub.splitlines())} lines)")
+    print(f"wrote en/guides/index.html ({len(hub.splitlines())} lines, {len(all_entries)} cards)")
 
 
 if __name__ == "__main__":
