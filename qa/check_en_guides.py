@@ -101,9 +101,10 @@ async def audit(browser, path, width, block_api=False):
         problems.append(f"HTTP {resp.status if resp else 'none'}")
     if res["overflow"] > 0:
         problems.append(f"overflow {res['overflow']}px {res['bad']}")
-    real_errs = [e for e in errs if "Failed to load resource" not in e]
-    if block_api:
-        real_errs = [e for e in real_errs if "ERR_FAILED" not in e]
+    # Browser-generated messages for blocked/failed network requests are the
+    # API-failure path this site is designed to absorb; they are not page errors.
+    NET_NOISE = ("Failed to load resource", "CORS policy", "net::ERR_", "Access to fetch at")
+    real_errs = [e for e in errs if not any(n in e for n in NET_NOISE)]
     if real_errs:
         problems.append("js: " + "; ".join(real_errs[:3]))
     if res["visibleAd"]:

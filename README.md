@@ -52,6 +52,7 @@ btc-cycle-dashboard/
 │   ├── strategies.html             Strategies + 624주 백테스터 (USD)
 │   ├── halving.html                Halving countdown & 4-year cycle backtest
 │   ├── altcoins.html               Altcoin top 30 & 10-day returns
+│   ├── guides/                     영문 가이드 5편 + 허브 (tools/build-en-guides.py 산출물)
 │   └── assets/js/                  영문 스크립트 (빌드 산출물)
 ├── assets/
 │   ├── css/style.css               전체 스타일 (다크 테마, 반응형)
@@ -68,9 +69,11 @@ btc-cycle-dashboard/
 │   └── img/ favicon.svg, og-cover.png
 ├── tools/build-btc-history.py      btc-history.json 재생성 스크립트 (Bitstamp·ECB 환율)
 ├── tools/build-en-js.py            영문 스크립트 생성 (한국어 원본 + 문자열 매핑)
+├── tools/build-en-guides.py        영문 가이드 5편·/en/guides/ 허브 생성 (공통 head·footer)
 ├── tools/build-altcoins-snapshot.py  알트코인 스냅샷·10일 전 종가 갱신
 ├── tools/add-altcoins-nav.py       알트코인 내비·푸터 링크 일괄 연결 (1회 실행)
 ├── qa/check_pages.py               콘솔·가로 넘침·기능 점검 (헤드리스 Chromium)
+├── qa/check_en_guides.py           영문 가이드·API 실패 문구·광고 자리 숨김 점검
 ├── qa/check_nav_live.py            내비 768/900px·실시간 시세 경로 점검
 ├── qa/check_altcoins.py            알트코인 페이지 데이터·렌더·상호작용 점검
 ├── sitemap.xml / robots.txt / ads.txt
@@ -78,7 +81,8 @@ btc-cycle-dashboard/
 ```
 
 영문 페이지를 수정할 때는 `assets/js/`의 한국어 원본을 고친 뒤 `python3 tools/build-en-js.py`로
-`en/assets/js/`를 다시 생성합니다. HTML 문구는 `en/*.html`에서 직접 관리합니다.
+`en/assets/js/`를 다시 생성합니다. HTML 문구는 `en/*.html`에서 직접 관리하고,
+영문 가이드(`en/guides/`)는 `tools/build-en-guides.py`의 본문을 고친 뒤 다시 실행합니다.
 
 ## 2. 로컬에서 보기
 
