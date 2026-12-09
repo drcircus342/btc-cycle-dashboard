@@ -21,6 +21,8 @@ btc-cycle-dashboard/
 ├── 404.html                        오류 페이지
 ├── cashflow.html                   월배당 현금흐름 목표 계산기 (역산·시뮬레이터)
 ├── peak.html                       고점 예측 대시보드 (과열 점수·배수·피보나치 확장·분할 익절)
+├── halving.html                    반감기 카운트다운·4년 사이클·사이클 백테스트
+├── altcoins.html                   알트코인 시총 TOP 30·최근 10일 수익률·투자 주의
 ├── guides/
 │   ├── index.html                  가이드 목록 (20편)
 │   ├── bitcoin-mdd-bear-market.html    역대 약세장 MDD 분석
@@ -43,26 +45,34 @@ btc-cycle-dashboard/
 │   ├── halving-cycle-timing.html       반감기 12~18개월 사이클과 전환 신호
 │   ├── profit-taking-playbook.html     고점 분할 익절 3단계 매뉴얼
 │   └── dca-vs-dip-buying.html          적립식 vs 폭락장 거치식 (실데이터)
-├── en/                             영문 버전 (index·peak·cashflow·strategies)
+├── en/                             영문 버전 (index·peak·cashflow·strategies·halving·altcoins)
 │   ├── index.html                  Bitcoin Cycle Bottom Dashboard
 │   ├── peak.html                   Peak Predictor (7지표 과열 점수)
 │   ├── cashflow.html               Cashflow Goal Calculator (USD, 세율 조정)
 │   ├── strategies.html             Strategies + 624주 백테스터 (USD)
+│   ├── halving.html                Halving countdown & 4-year cycle backtest
+│   ├── altcoins.html               Altcoin top 30 & 10-day returns
 │   └── assets/js/                  영문 스크립트 (빌드 산출물)
 ├── assets/
 │   ├── css/style.css               전체 스타일 (다크 테마, 반응형)
 │   ├── data/btc-history.json       백테스트용 비트코인 주봉 종가 + 파생 지표 (2015.01~)
+│   ├── data/altcoins-snapshot.json 알트코인 30+6개 시총·가격·10일 전 종가 (빌드 시 생성)
 │   ├── js/btc-data.js              시세 로더 + 포맷터 (fallback/cache 처리)
 │   ├── js/dashboard.js             계산기·체크리스트 로직
 │   ├── js/cashflow.js              현금흐름 계산기 로직 (역산·시뮬레이션·SVG 차트)
 │   ├── js/peak.js                  고점 예측 로직 (과열 점수·자동 조회·배수·피보나치·분할 익절)
 │   ├── js/backtest.js              전략 백테스팅 시뮬레이터 (주봉 규칙·TWR 수익률·SVG 차트)
+│   ├── js/halving.js               반감기 카운트다운·사이클 시계·정규화 차트
+│   ├── js/altcoins.js              알트코인 TOP 30 (실시간 1회 호출 + 스냅샷 기준가)
 │   ├── js/common.js                공통 UI (모바일 메뉴 등)
 │   └── img/ favicon.svg, og-cover.png
 ├── tools/build-btc-history.py      btc-history.json 재생성 스크립트 (Bitstamp·ECB 환율)
 ├── tools/build-en-js.py            영문 스크립트 생성 (한국어 원본 + 문자열 매핑)
+├── tools/build-altcoins-snapshot.py  알트코인 스냅샷·10일 전 종가 갱신
+├── tools/add-altcoins-nav.py       알트코인 내비·푸터 링크 일괄 연결 (1회 실행)
 ├── qa/check_pages.py               콘솔·가로 넘침·기능 점검 (헤드리스 Chromium)
 ├── qa/check_nav_live.py            내비 768/900px·실시간 시세 경로 점검
+├── qa/check_altcoins.py            알트코인 페이지 데이터·렌더·상호작용 점검
 ├── sitemap.xml / robots.txt / ads.txt
 └── README.md
 ```

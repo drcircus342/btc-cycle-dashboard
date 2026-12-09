@@ -859,6 +859,105 @@ def build_halving():
         write("halving.js", apply(fh.read(), HALVING, "halving"))
 
 
+
+# ---------------------------------------------------------------- altcoins.js
+ALT_STR_EN = '''  var STR = {
+    lang: "en",
+    snap: "../assets/data/altcoins-snapshot.json",
+    loading: "Loading prices…",
+    live: "Live",
+    snapshot: "Saved snapshot",
+    updated: "updated",
+    basis: "Close 10 days ago",
+    liveFail: "live prices unavailable, showing the saved snapshot",
+    empty: "No coins match these filters",
+    up: "up out of 30",
+    median: "median",
+    best: "Top gainer",
+    domHigh: "higher is worse for altcoins",
+    fdv: "FDV",
+    circ: "circulating",
+    rank: "Rank",
+    price: "Price",
+    cap: "Market cap",
+    d10: "10d",
+    d1: "24h",
+    ath: "vs ATH",
+    spark: "10-day trend",
+    riskMeme: "meme · high vol",
+    riskHigh: "high risk",
+    riskLowLiq: "thin liquidity",
+    trJo: "T",
+    trEok: "B",
+    trMan: "M",
+    won: "KRW",
+    noBasis: "no baseline"
+  };'''
+
+ALT_KRW_EN = '''  function fmtKrwPrice(v) {
+    if (!isNum(v)) return "—";
+    var k = v * (S.fx || 0);
+    if (!k) return "—";
+    if (k < 1) return "₩" + k.toLocaleString("en-US", { maximumFractionDigits: 4 });
+    if (k < 10) return "₩" + k.toLocaleString("en-US", { maximumFractionDigits: 2 });
+    return "₩" + Math.round(k).toLocaleString("en-US");
+  }
+  function fmtKrwCap(v) {
+    if (!isNum(v)) return "—";
+    var k = v * (S.fx || 0);
+    if (!k) return "—";
+    if (k >= 1e12) return "₩" + (k / 1e12).toFixed(1) + "T";
+    if (k >= 1e9) return "₩" + (k / 1e9).toFixed(1) + "B";
+    return "₩" + Math.round(k / 1e6) + "M";
+  }'''
+
+ALT_EXTRA = [
+    ("altcoins.js — 알트코인 시총 TOP 30 · 최근 10일 수익률 (altcoins.html)",
+     "altcoins.js — altcoin top 30 by market cap and 10-day return (altcoins.html)"),
+    ("· 스냅샷(assets/data/altcoins-snapshot.json)을 먼저 그려 두고,",
+     "· renders the snapshot (assets/data/altcoins-snapshot.json) first, then"),
+    ("  CoinGecko markets 1회 호출로 실시간 시총 순위·가격을 덮어쓴다(429 회피).",
+     "  overwrites rank and price from a single CoinGecko markets call (avoids 429s)."),
+    ("· 10일 수익률 = 실시간 가격 ÷ 스냅샷의 10일 전 일봉 종가 − 1",
+     "· 10-day return = live price / snapshot close 10 days ago - 1"),
+    ("· 모든 계산은 브라우저에서만 수행합니다. 서버로 아무것도 보내지 않습니다.",
+     "· every calculation runs in the browser; nothing is sent to a server."),
+    ("/* ---------------- 화면 문구 ---------------- */", "/* ---------------- UI strings ---------------- */"),
+    ("/* ---------------- 제외 규칙 (스냅샷과 같은 기준) ---------------- */",
+     "/* ---------------- exclusions (same rules as the snapshot) ---------------- */"),
+    ("/* ---------------- 상태 ---------------- */", "/* ---------------- state ---------------- */"),
+    ("/* ---------------- 숫자 포맷 ---------------- */", "/* ---------------- number formats ---------------- */"),
+    ("/* 데이터 소스마다 다른 티커 표기를 스냅샷 기준으로 맞춘다. */",
+     "/* map ticker spellings that differ between data sources onto the snapshot rows */"),
+    ("/* 스냅샷에 없는 코인이 실시간 상위 30위로 들어오면 기준가 없이 표에 남긴다. */",
+     "/* a coin that enters the live top 30 without a snapshot row stays in the table with no baseline */"),
+    ("기타 · 분류 없음", "Other"),
+    ("/* 원화 표기: 1조 이상은 조, 1억 이상은 억, 그 아래는 만 단위. */",
+     "/* KRW notation: full won amounts with thousands separators. */"),
+    ("/* ---------------- 스파크라인 ---------------- */", "/* ---------------- sparkline ---------------- */"),
+    ("/* ---------------- 스냅샷 → 코인 레코드 ---------------- */",
+     "/* ---------------- snapshot to coin records ---------------- */"),
+    ("/* ---------------- 실시간 데이터 ---------------- */", "/* ---------------- live data ---------------- */"),
+    ("/* ---------------- 렌더 ---------------- */", "/* ---------------- render ---------------- */"),
+    ("/* ---------------- 이벤트 ---------------- */", "/* ---------------- events ---------------- */"),
+    ("/* ---------------- 시작 ---------------- */", "/* ---------------- boot ---------------- */"),
+    ("/* 실시간 시세는 한 번의 호출로. 실패해도 스냅샷 화면은 그대로 둔다. */",
+     "/* live prices in a single call; if it fails, keep the snapshot on screen */"),
+    ('(STR.lang === "en" ? "daily close" : "일봉")', '"daily close"'),
+    ('"데이터를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요."',
+     '"Could not load the dataset. Please refresh in a moment."'),
+    ("/* QA·디버깅용 */", "/* QA and debugging */"),
+]
+
+
+def build_altcoins():
+    with open(os.path.join(SRC, "altcoins.js"), encoding="utf-8") as fh:
+        src = fh.read()
+    src = re.sub(r"/\* @@ALT-STR@@ \*/.*?/\* @@ALT-STR-END@@ \*/", lambda _m: ALT_STR_EN, src, flags=re.S)
+    src = re.sub(r"/\* @@ALT-KRW@@ \*/.*?/\* @@ALT-KRW-END@@ \*/", lambda _m: ALT_KRW_EN, src, flags=re.S)
+    write("altcoins.js", apply(src, ALT_EXTRA, "altcoins"))
+
+
 # ---------------------------------------------------------------- comments
 # The English bundles keep the same structure as the Korean sources; these
 # replacements translate the comments so the source stays readable in English.
@@ -1005,4 +1104,5 @@ if __name__ == "__main__":
     build_strategies()
     build_bottom()
     build_halving()
+    build_altcoins()
     translate_comments_all()

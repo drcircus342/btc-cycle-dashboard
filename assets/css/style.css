@@ -2440,3 +2440,249 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
   .cyc-axis { font-size: 0.64rem; }
   .hv-kpis { grid-template-columns: 1fr 1fr; }
 }
+
+/* ==========================================================================
+   altcoins.html — 알트코인 TOP 30 · 투자 주의
+   ========================================================================== */
+
+/* ---------- 경고 배너 ---------- */
+.alt-warn {
+  position: relative;
+  margin-top: 6px;
+  padding: 22px 22px 20px 26px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  background:
+    radial-gradient(600px 200px at 0% 0%, rgba(239, 68, 68, 0.18), transparent 70%),
+    linear-gradient(180deg, rgba(239, 68, 68, 0.10), rgba(251, 191, 36, 0.05) 60%, rgba(17, 24, 40, 0.55));
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+.alt-warn::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 5px;
+  background: linear-gradient(180deg, #ef4444, #fbbf24);
+}
+.alt-warn-head { display: flex; gap: 14px; align-items: flex-start; }
+.alt-warn-icon {
+  flex: 0 0 auto;
+  width: 46px; height: 46px;
+  display: grid; place-items: center;
+  font-size: 1.45rem; line-height: 1;
+  border-radius: 13px;
+  color: #fecaca;
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+}
+.alt-warn h2 {
+  margin: 0 0 6px;
+  font-size: clamp(1.12rem, 3vw, 1.42rem);
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.alt-warn-lead { margin: 0; font-size: 0.94rem; color: #f6d9d9; }
+.alt-warn-lead strong { color: #fff; }
+.alt-warn-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.alt-warn-list li {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(8, 11, 18, 0.55);
+  border: 1px solid rgba(239, 68, 68, 0.22);
+  font-size: 0.855rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+.alt-warn-list b {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: #fca5a5;
+}
+
+/* ---------- 체크리스트 ---------- */
+.alt-check-title { margin: 26px 0 12px; font-size: 1.06rem; }
+.alt-check-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.alt-check {
+  padding: 14px;
+  border-radius: 13px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.alt-check .n {
+  display: inline-grid; place-items: center;
+  width: 24px; height: 24px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  font-size: 0.76rem; font-weight: 800;
+  color: var(--warn);
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+.alt-check h3 { margin: 0 0 5px; font-size: 0.9rem; line-height: 1.4; }
+.alt-check p { margin: 0; font-size: 0.78rem; line-height: 1.55; color: var(--muted); }
+
+/* ---------- 요약 지표 ---------- */
+.alt-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.alt-kpi {
+  padding: 14px 16px;
+  border-radius: 13px;
+  background: rgba(11, 18, 32, 0.72);
+  border: 1px solid var(--line);
+}
+.alt-kpi .k { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; color: var(--muted-2); }
+.alt-kpi .v { display: block; margin-top: 4px; font-size: 1.22rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.alt-kpi .s { display: block; font-size: 0.74rem; color: var(--muted-2); }
+
+/* ---------- 도구 모음 ---------- */
+.alt-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #0b1220;
+}
+.alt-toolbar-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.alt-toolbar .seg span { padding: 7px 11px; font-size: 0.8rem; }
+.alt-search { display: flex; align-items: center; gap: 6px; }
+.alt-search .input { width: 158px; padding: 7px 10px; font-size: 0.84rem; }
+.alt-status { display: flex; align-items: center; gap: 7px; font-size: 0.76rem; color: var(--muted-2); }
+.alt-status .dot { width: 7px; height: 7px; }
+
+/* ---------- 표 ---------- */
+.alt-table { min-width: 880px; }
+.alt-table th, .alt-table td { padding: 10px 11px; }
+.alt-table th:first-child, .alt-table td:first-child { width: 40px; padding-right: 0; text-align: center; }
+.alt-table th:nth-child(2), .alt-table td:nth-child(2) { text-align: left; }
+.alt-rank {
+  display: inline-grid; place-items: center;
+  min-width: 24px; height: 24px;
+  border-radius: 7px;
+  font-size: 0.76rem; font-weight: 800;
+  color: var(--muted);
+  background: var(--card-2);
+  font-variant-numeric: tabular-nums;
+}
+.alt-table tr.is-top3 .alt-rank { color: #080b12; background: #f7d774; }
+.alt-coin-cell { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.alt-tick {
+  flex: 0 0 auto;
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+  border-radius: 9px;
+  font-size: 0.6rem; font-weight: 800; letter-spacing: 0.02em;
+  color: var(--muted);
+  background: #0b1220;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.alt-nm { display: block; font-weight: 700; font-size: 0.9rem; line-height: 1.25; }
+.alt-sub { display: block; font-size: 0.72rem; color: var(--muted-2); line-height: 1.35; }
+.alt-cap-sub { display: block; font-size: 0.7rem; color: var(--muted-2); }
+.alt-badge {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.64rem; font-weight: 800;
+  vertical-align: 1px;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  color: var(--warn);
+  background: rgba(251, 191, 36, 0.1);
+}
+.alt-badge.is-meme { border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; background: rgba(239, 68, 68, 0.1); }
+.alt-spark { display: block; }
+.alt-spark svg { display: block; }
+.alt-spark .ln { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.alt-spark .dot-end { r: 1.9; }
+.alt-spark.up .ln { stroke: var(--up); }
+.alt-spark.up .dot-end { fill: var(--up); }
+.alt-spark.down .ln { stroke: var(--down); }
+.alt-spark.down .dot-end { fill: var(--down); }
+.alt-empty { padding: 26px; text-align: center; color: var(--muted-2); font-size: 0.88rem; }
+
+/* ---------- 모바일 카드 ---------- */
+.alt-cards { display: none; }
+.alt-card {
+  min-width: 0;
+  padding: 12px 13px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.alt-card-top { display: flex; align-items: center; gap: 9px; }
+.alt-card-top .alt-rank { flex: 0 0 auto; }
+.alt-card-id { min-width: 0; flex: 1 1 auto; }
+.alt-card-id b { display: block; font-size: 0.92rem; line-height: 1.2; }
+.alt-card-id > span { display: block; font-size: 0.72rem; color: var(--muted-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.alt-card-id .alt-badge { display: inline-block; vertical-align: 0; }
+.alt-card-price { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; font-size: 0.92rem; }
+.alt-card-price small { display: block; font-size: 0.72rem; font-weight: 700; }
+.alt-card-mid { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+.alt-card-mid .alt-cat-line { font-size: 0.72rem; color: var(--muted-2); }
+.alt-card-bot {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line-soft);
+  font-variant-numeric: tabular-nums;
+}
+.alt-card-bot span { display: block; font-size: 0.66rem; color: var(--muted-2); }
+.alt-card-bot b { display: block; font-size: 0.82rem; }
+
+/* ---------- 사이클 섹션 ---------- */
+.alt-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.alt-flow .card h3 { margin: 0 0 6px; font-size: 0.96rem; }
+.alt-flow .card p { margin: 0; font-size: 0.84rem; color: var(--muted); }
+.alt-dom { display: flex; align-items: baseline; gap: 8px; }
+.alt-dom .v { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; }
+.alt-dom .u { font-size: 0.82rem; color: var(--muted-2); }
+
+@media (max-width: 960px) {
+  .alt-check-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .alt-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .alt-flow { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .alt-warn-list { grid-template-columns: 1fr; }
+  .alt-check-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .alt-table-wrap, .alt-table-hint { display: none; }
+  .alt-cards { display: grid; gap: 9px; }
+  .alt-toolbar { padding: 10px; }
+  .alt-toolbar-row { width: 100%; }
+  .alt-toolbar .seg { width: 100%; justify-content: space-between; }
+  .alt-toolbar .seg label { flex: 1 1 auto; }
+  .alt-toolbar .seg span { text-align: center; padding: 7px 4px; }
+  .alt-search .input { width: 100%; }
+  .alt-search { width: 100%; }
+}
+@media (max-width: 420px) {
+  .alt-card-bot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .alt-check-grid { grid-template-columns: 1fr; }
+  .alt-kpis { grid-template-columns: 1fr 1fr; }
+  .alt-warn { padding: 18px 16px 16px 20px; }
+}
+
+/* 9개 내비 항목(알트코인 포함)이 761~880px에서도 한 줄에 들어가도록 압축 */
+@media (min-width: 761px) and (max-width: 880px) {
+  .brand { font-size: 0.96rem; }
+  .brand-sub { display: none; }
+  .site-nav a { padding: 6px 5px; font-size: 0.76rem; }
+  .header-inner { gap: 6px; }
+}

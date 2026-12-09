@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<title>알트코인 시총 TOP 30 · 최근 10일 수익률 — 알트코인 투자 주의 | 비트사이클</title>
+<meta name="description" content="비트코인과 스테이블코인을 뺀 실제 알트코인 시가총액 상위 30개의 실시간 순위, 최근 10일 수익률, 24시간 변동, 고점 대비 낙폭을 한 표에서 봅니다. 10일 전 종가는 실제 일봉으로 계산하고 USD·KRW 전환과 정렬·필터를 지원하는 무료 도구.">
+<meta name="keywords" content="알트코인 순위, 알트코인 시가총액, 알트코인 top30, 최근 10일 수익률, 알트코인 투자 주의, 알트코인 위험, FDV, 토큰 언락, 비트코인 도미넌스, 알트시즌">
+<meta name="author" content="비트사이클 편집팀">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://bitcyclelab.com/altcoins.html">
+<link rel="alternate" hreflang="ko" href="https://bitcyclelab.com/altcoins.html">
+<link rel="alternate" hreflang="en" href="https://bitcyclelab.com/en/altcoins.html">
+<link rel="alternate" hreflang="x-default" href="https://bitcyclelab.com/altcoins.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="비트사이클">
+<meta property="og:title" content="알트코인 시총 TOP 30 · 최근 10일 수익률">
+<meta property="og:description" content="비트코인·스테이블코인을 뺀 알트코인 30개의 실시간 순위와 10일 수익률, 고점 대비 낙폭. 그리고 반드시 읽어야 할 알트코인 위험 4가지.">
+<meta property="og:url" content="https://bitcyclelab.com/altcoins.html">
+<meta property="og:image" content="https://bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="알트코인 시총 TOP 30 · 최근 10일 수익률 | 비트사이클">
+<meta name="twitter:description" content="알트코인 30개 실시간 순위 · 10일 수익률 · FDV 희석 위험까지 한 화면에.">
+<meta name="twitter:image" content="https://bitcyclelab.com/assets/img/og-cover.png">
+
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/favicon.svg">
+<link rel="preconnect" href="https://api.coingecko.com" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "알트코인 시총 TOP 30 · 최근 10일 수익률",
+      "url": "https://bitcyclelab.com/altcoins.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "웹 브라우저",
+      "inLanguage": "ko-KR",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "비트코인과 스테이블코인을 제외한 알트코인 시가총액 상위 30개의 실시간 순위, 최근 10일 수익률, 24시간 변동률, 고점(ATH) 대비 낙폭을 표시하고, FDV 희석·토큰 언락 위험과 필수 체크리스트를 함께 제공하는 무료 웹 도구."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "알트코인이란 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "비트코인을 제외한 모든 암호화폐를 통칭합니다. 이 페이지는 그중에서도 시가총액 상위 30개를 보여 주며, 스테이블코인(USDT·USDC·DAI 등), 금 토큰(XAUT·PAXG), 랩드 비트코인, 유동성 스테이킹 파생은 순위에서 뺍니다. 1달러에 고정된 토큰은 수익률 비교의 의미가 없고, 비트코인은 알트코인의 비교 기준이기 때문입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "최근 10일 수익률은 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "(현재 가격 ÷ 10일 전 일봉 종가 − 1) × 100으로 계산합니다. 10일 전 종가는 미리 받아 둔 일봉 데이터(기준일은 표 아래에 표시)를 쓰고, 현재 가격은 3분마다 한 번씩 받아 갱신합니다. 브라우저가 코인마다 따로 요청하면 무료 API의 호출 제한(429)에 걸리기 때문에, 시세는 한 번의 호출로 250개를 받아 순위를 다시 매기고 기준 종가와 비교합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "FDV(완전희석시총)는 왜 중요한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "FDV는 최대 발행량이 모두 유통됐을 때의 시가총액입니다. 유통 시가총액이 FDV보다 훨씬 작다면, 앞으로 풀릴 물량이 그만큼 많다는 뜻입니다. 락업이 풀리거나 재단·초기 투자자 물량이 나오면 같은 수요로도 가격이 희석될 수 있어, 시총과 FDV의 차이를 먼저 봐야 합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "알트코인은 왜 비트코인보다 위험한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "첫째, 하락 폭이 큽니다. 역대 약세장에서 시가총액 상위 알트코인들이 고점 대비 -80%에서 -99%까지 하락한 사례가 많습니다. 둘째, 토큰 언락과 FDV 희석으로 공급이 늘어납니다. 셋째, 상장폐지와 유동성 고갈 위험이 있습니다. 넷째, 비트코인 도미넌스가 오르면 자금이 비트코인으로 모이면서 알트코인은 함께 약해지기 쉽습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "알트코인 투자 전에 무엇을 확인해야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "① 비트코인 대비 수익률을 함께 보기, ② 유통 시총과 FDV 비교하기, ③ 락업 해제 일정 확인하기, ④ 프로젝트의 매출과 생존력 확인하기, ⑤ 소액·분산과 손절 기준을 미리 정하기, 다섯 가지를 확인하는 것이 좋습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "이 표의 순위대로 사면 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 이 표는 시가총액 순위와 최근 가격 흐름을 보여 주는 정보 도구이며, 매수 추천이나 투자 자문이 아닙니다. 시가총액이 크다는 사실은 안전하다는 뜻이 아니며, 과거 수익률은 미래 수익률을 보장하지 않습니다." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "비트사이클", "item": "https://bitcyclelab.com/" },
+        { "@type": "ListItem", "position": 2, "name": "알트코인 TOP 30", "item": "https://bitcyclelab.com/altcoins.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">₿</span>
+      비트사이클 <span class="brand-sub">BTCYCLE</span>
+    </a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="index.html">대시보드</a>
+      <a href="halving.html">반감기</a>
+      <a href="altcoins.html" aria-current="page">알트코인</a>
+      <a href="peak.html">고점 예측</a>
+      <a href="cashflow.html">현금흐름 계산기</a>
+      <a href="strategies.html">전략 비교</a>
+      <a href="guides/index.html">가이드</a>
+      <a href="about.html">소개</a>
+      <a href="contact.html">문의</a>
+    </nav>
+    <div class="lang-switch" aria-label="Language">
+      <a href="en/altcoins.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============================ 히어로 ============================ -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Altcoin Top 30</span>
+      <h1>알트코인 <span class="hl">TOP 30</span> &amp; 최근 10일 수익률</h1>
+      <p class="hero-lead">
+        비트코인과 스테이블코인을 뺀 <strong>실제 알트코인 시가총액 상위 30개</strong>를 실시간 순위로 보여 줍니다.
+        현재가·시총·최근 10일 수익률·고점 대비 낙폭을 한 표에서 비교하고, 그 아래에서
+        <strong>알트코인 투자 전에 반드시 확인해야 할 위험</strong>을 함께 읽어 보세요.
+      </p>
+      <div class="hv-facts">
+        <span class="hv-fact">대상 <strong>알트코인 30개</strong></span>
+        <span class="hv-fact">10일 전 종가 <strong id="altBasisFact">2026-11-29 일봉</strong></span>
+        <span class="hv-fact">시세 갱신 <strong>3분마다</strong></span>
+        <span class="hv-fact">통화 <strong>USD · KRW</strong></span>
+      </div>
+
+      <div class="alt-kpis">
+        <div class="alt-kpi">
+          <span class="k">10일 상승</span>
+          <span class="v" id="altKpiUp">—</span>
+          <span class="s" id="altKpiUpSub">30개 중</span>
+        </div>
+        <div class="alt-kpi">
+          <span class="k">10일 중간값</span>
+          <span class="v" id="altKpiMedian">—</span>
+          <span class="s">30개 수익률의 중앙값</span>
+        </div>
+        <div class="alt-kpi">
+          <span class="k">10일 최대 상승</span>
+          <span class="v" id="altKpiBest">—</span>
+          <span class="s" id="altKpiBestSub">&nbsp;</span>
+        </div>
+        <div class="alt-kpi">
+          <span class="k">비트코인 도미넌스</span>
+          <span class="v" id="altKpiDom">—</span>
+          <span class="s" id="altKpiDomSub">높을수록 알트에 불리</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-hidden="true">
+      <span class="ad-label">ADVERTISEMENT</span>
+      애드센스 승인 후 이 자리에 광고가 표시됩니다
+    </div>
+  </div>
+
+  <!-- ============================ 01 · 알트코인 투자 주의 ============================ -->
+  <section class="section" id="risk">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 · 먼저 읽어야 할 것</span>
+          <h2>알트코인은 비트코인보다 훨씬 위험합니다</h2>
+          <p>순위표를 보기 전에 이 네 가지를 먼저 확인하세요. 아래 숫자가 좋아 보여도, 위험은 사라지지 않습니다.</p>
+        </div>
+      </div>
+
+      <div class="alt-warn" role="note" aria-labelledby="altWarnTitle">
+        <div class="alt-warn-head">
+          <span class="alt-warn-icon" aria-hidden="true">⚠</span>
+          <div>
+            <h2 id="altWarnTitle">경고 — 알트코인 투자에는 반드시 주의가 필요합니다</h2>
+            <p class="alt-warn-lead">
+              알트코인은 비트코인보다 <strong>훨씬 크게 오르고, 훨씬 크게 무너집니다.</strong>
+              시가총액 상위 코인도 예외가 아니며, 원금 대부분을 잃는 사례가 반복돼 왔습니다.
+            </p>
+          </div>
+        </div>
+        <ul class="alt-warn-list">
+          <li>
+            <b>① 변동성이 다릅니다</b>
+            역대 약세장에서 시총 상위 알트코인들은 고점 대비 <strong>-80%에서 -99%</strong>까지 하락했습니다.
+            비트코인의 -70~-85%보다 낙폭이 크고, 회복도 늦습니다.
+          </li>
+          <li>
+            <b>② 물량이 풀립니다 — 언락 · FDV 희석</b>
+            유통 시총이 FDV(완전희석시총)의 일부에 불과한 코인은 앞으로 공급이 계속 늘어납니다.
+            락업 해제·재단 물량·초기 투자자 물량이 나오면 가격이 희석될 수 있습니다.
+          </li>
+          <li>
+            <b>③ 상장폐지와 유동성 고갈</b>
+            거래량이 줄고 호가가 얇아지면 조금만 팔아도 가격이 밀립니다. 거래소 상장폐지로
+            원금 회수 자체가 어려워지는 경우도 있습니다.
+          </li>
+          <li>
+            <b>④ 비트코인 도미넌스가 오르면 함께 약해집니다</b>
+            위험 회피 국면에서 자금은 비트코인으로 모입니다. 도미넌스가 오르는 구간에는
+            알트코인이 비트코인보다 더 크게 하락하는 일이 흔합니다.
+          </li>
+        </ul>
+      </div>
+
+      <h3 class="alt-check-title">알트코인 투자 전 필수 체크리스트 5</h3>
+      <div class="alt-check-grid">
+        <div class="alt-check">
+          <span class="n">1</span>
+          <h3>비트코인 대비 수익률</h3>
+          <p>알트코인 수익률만 보지 말고 같은 기간 비트코인과 비교하세요. 비트코인보다 못 벌었다면 알트코인을 들 이유가 약합니다.</p>
+        </div>
+        <div class="alt-check">
+          <span class="n">2</span>
+          <h3>유통 시총 vs FDV</h3>
+          <p>시총이 FDV의 몇 %인지 확인하세요. 차이가 클수록 앞으로 풀릴 물량이 많습니다. 표의 시총 칸 아래에 함께 표시합니다.</p>
+        </div>
+        <div class="alt-check">
+          <span class="n">3</span>
+          <h3>락업 해제 일정</h3>
+          <p>토큰 언락 날짜와 규모를 미리 확인하세요. 큰 언락은 가격에 부담으로 작용할 수 있습니다.</p>
+        </div>
+        <div class="alt-check">
+          <span class="n">4</span>
+          <h3>프로젝트 생존 · 매출</h3>
+          <p>매출이나 수수료 수익이 실제로 발생하는지, 재단이 오래 버틸 자금이 있는지 봅니다. 가격 상승만으로 유지되는 코인은 오래 가지 못합니다.</p>
+        </div>
+        <div class="alt-check">
+          <span class="n">5</span>
+          <h3>소액 · 분산 · 손절 기준</h3>
+          <p>잃어도 되는 금액만 넣고, 한 코인에 몰지 않습니다. 매수 전에 손절 기준을 숫자로 정해 둡니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 02 · TOP 30 ============================ -->
+  <section class="section" id="ranking">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02 · 실시간 순위</span>
+          <h2>알트코인 시가총액 TOP 30</h2>
+          <p>
+            순위는 시가총액 기준이며, 비트코인·스테이블코인·금 토큰은 제외합니다.
+            10일 수익률은 <strong>(현재가 ÷ 10일 전 종가 − 1)</strong>로 계산합니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="alt-toolbar">
+        <div class="alt-toolbar-row">
+          <div class="seg" role="radiogroup" aria-label="정렬 기준">
+            <label><input type="radio" name="altSort" value="cap" checked><span>시총 순</span></label>
+            <label><input type="radio" name="altSort" value="ret"><span>10일 수익률 순</span></label>
+            <label><input type="radio" name="altSort" value="dd"><span>낙폭 순</span></label>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="통화">
+            <label><input type="radio" name="altCur" value="usd" checked><span>USD</span></label>
+            <label><input type="radio" name="altCur" value="krw"><span>KRW</span></label>
+          </div>
+        </div>
+        <div class="alt-toolbar-row">
+          <div class="seg" role="radiogroup" aria-label="카테고리">
+            <label><input type="radio" name="altCat" value="all" checked><span>전체</span></label>
+            <label><input type="radio" name="altCat" value="l1"><span>L1/인프라</span></label>
+            <label><input type="radio" name="altCat" value="defi"><span>DeFi</span></label>
+            <label><input type="radio" name="altCat" value="ai"><span>AI/데이터</span></label>
+            <label><input type="radio" name="altCat" value="risk"><span>밈/고위험</span></label>
+          </div>
+          <div class="alt-search">
+            <input class="input" type="search" id="altSearch" placeholder="코인명·티커 검색" aria-label="코인 검색" autocomplete="off">
+          </div>
+        </div>
+      </div>
+
+      <div class="alt-status" id="altStatus">
+        <span class="dot" id="altStatusDot"></span>
+        <span id="altStatusText">시세를 불러오는 중…</span>
+      </div>
+
+      <div class="table-wrap alt-table-wrap">
+        <table class="data alt-table">
+          <caption class="visually-hidden">알트코인 시가총액 상위 30개의 순위, 현재가, 시가총액, 최근 10일 수익률, 24시간 변동률, 사상 최고가 대비 낙폭</caption>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">코인</th>
+              <th scope="col">현재가</th>
+              <th scope="col">시가총액</th>
+              <th scope="col">10일</th>
+              <th scope="col">24시간</th>
+              <th scope="col">고점 대비</th>
+              <th scope="col">10일 흐름</th>
+            </tr>
+          </thead>
+          <tbody id="altRows">
+            <tr><td colspan="8" class="alt-empty">시세를 불러오는 중…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-hint alt-table-hint">좌우로 넘기면 고점 대비 낙폭과 흐름까지 볼 수 있습니다 →</p>
+
+      <div class="alt-cards" id="altCards"></div>
+
+      <div class="table-note">
+        <strong>기준일</strong> <span id="altBasisNote">2026-11-29</span> 종가 대비.
+        제외: 비트코인·랩드 BTC·ETH, 스테이블코인(USDT·USDC·DAI·USDe·PYUSD·RLUSD 등 1달러 고정 토큰),
+        금 토큰(XAUT·PAXG), 토큰화 펀드(BUIDL·USYC 등), 유동성 스테이킹 파생.
+        시총 칸 아래 <em>FDV</em>는 완전희석시총, <em>유통</em>은 유통 시총이 FDV에서 차지하는 비율입니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 03 · 비트코인과 알트코인 ============================ -->
+  <section class="section" id="cycle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">03 · 사이클과 자금 흐름</span>
+          <h2>비트코인 도미넌스가 알트코인을 결정합니다</h2>
+          <p>알트코인은 독립적으로 움직이지 않습니다. 비트코인의 사이클과 도미넌스에 따라 같은 코인이 두 배가 되기도, 반 토막이 되기도 합니다.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tiny muted">지금 비트코인 도미넌스</div>
+        <div class="alt-dom">
+          <span class="v" id="altDomValue">—</span>
+          <span class="u">전체 암호화폐 시총에서 비트코인이 차지하는 비율</span>
+        </div>
+        <p class="small muted mb-0 mt-1" id="altDomNote">
+          도미넌스가 오르는 구간은 자금이 비트코인으로 모이는 구간입니다. 이때 알트코인은 시가총액이 줄고,
+          같은 하락장에서도 낙폭이 더 커지는 일이 많습니다. 반대로 도미넌스가 꺾이면 알트코인으로 자금이 퍼지며
+          이른바 '알트 시즌'이 나타나기도 합니다. 다만 이는 과거 관측된 경향이며 미래를 보장하지 않습니다.
+        </p>
+      </div>
+
+      <div class="alt-flow mt-2">
+        <div class="card">
+          <h3>① 비트코인이 먼저 움직입니다</h3>
+          <p>유동성이 풀리면 대형 자금은 가장 깊은 시장인 비트코인으로 들어옵니다. 알트코인 상승은 보통 비트코인의 상승이 자리를 잡은 뒤에 따라옵니다.</p>
+        </div>
+        <div class="card">
+          <h3>② 도미넌스가 꺾일 때 알트로 퍼집니다</h3>
+          <p>비트코인이 횡보하거나 상승 폭이 줄어들 때 남은 자금이 상대적으로 싼 알트코인으로 이동합니다. 이때 순환매가 빠르게 돌지만, 오래 가지 않는 경우도 많습니다.</p>
+        </div>
+        <div class="card">
+          <h3>③ 위험 회피 국면에서는 가장 먼저 버려집니다</h3>
+          <p>금리가 오르거나 시장이 흔들리면 자금은 비트코인으로 되돌아가고, 유동성이 얇은 알트코인부터 매도됩니다. 그래서 알트코인 비중은 항상 '잃어도 되는 돈' 안에서 정해야 합니다.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-accent mt-2">
+        <h3>같이 보면 좋은 도구</h3>
+        <p>
+          알트코인을 볼 때는 비트코인의 위치를 함께 확인하는 편이 안전합니다.
+          <a href="index.html">저점 확률 점수판</a>에서 시장이 사이클의 어디쯤인지,
+          <a href="halving.html">반감기 · 4년 사이클</a>에서 다음 반감기까지의 시간을,
+          <a href="guides/btc-dominance.html">비트코인 도미넌스 가이드</a>에서 도미넌스가 알트코인에 미치는 영향을 볼 수 있습니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 04 · 읽는 법 ============================ -->
+  <section class="section" id="howto">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">04 · 데이터 읽는 법</span>
+          <h2>이 표의 숫자를 해석하는 방법</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>10일 수익률</h3>
+          <p class="small muted mb-0">
+            현재가를 10일 전 일봉 종가로 나눈 값입니다. 짧은 기간이라 변동이 크게 보일 수 있고,
+            한 번의 급등락이 수치를 크게 바꿉니다. 30개 전체의 중간값과 함께 보면 시장 전체의 방향을 읽기 쉽습니다.
+          </p>
+        </div>
+        <div class="card">
+          <h3>고점(ATH) 대비 낙폭</h3>
+          <p class="small muted mb-0">
+            사상 최고가에서 지금 가격이 얼마나 내려왔는지입니다. -90%는 고점 대비 10분의 1이라는 뜻이며,
+            여기서 고점까지 다시 오르려면 10배가 필요합니다. 낙폭이 크다고 반드시 싼 것은 아닙니다.
+          </p>
+        </div>
+        <div class="card">
+          <h3>시총과 FDV</h3>
+          <p class="small muted mb-0">
+            시총은 지금 유통되는 물량의 가치, FDV는 최대 발행량이 모두 풀렸을 때의 가치입니다.
+            유통 비율이 낮은 코인은 앞으로의 공급 증가를 감안해야 합니다.
+          </p>
+        </div>
+        <div class="card">
+          <h3>데이터 출처와 갱신</h3>
+          <p class="small muted mb-0">
+            시세와 시총은 CoinGecko 공개 API(실패 시 CoinPaprika)에서 한 번에 받아 3분마다 갱신하고,
+            10일 전 종가는 빌드 시점에 받아 둔 일봉 종가입니다. API가 막히면 저장된 스냅샷으로 표시하며,
+            화면 위 상태 표시에 실시간인지 스냅샷인지 적습니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FAQ ============================ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">FAQ</span>
+          <h2>자주 묻는 질문</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>알트코인이란 무엇인가요?</h3>
+          <p class="small muted mb-0">
+            비트코인을 제외한 모든 암호화폐를 통칭합니다. 이 페이지는 그중에서도 시가총액 상위 30개를 보여 주며,
+            스테이블코인(USDT·USDC·DAI 등), 금 토큰(XAUT·PAXG), 랩드 비트코인, 유동성 스테이킹 파생은 순위에서 뺍니다.
+            1달러에 고정된 토큰은 수익률 비교의 의미가 없고, 비트코인은 알트코인의 비교 기준이기 때문입니다.
+          </p>
+        </div>
+        <div class="card">
+          <h3>최근 10일 수익률은 어떻게 계산하나요?</h3>
+          <p class="small muted mb-0">
+            (현재 가격 ÷ 10일 전 일봉 종가 − 1) × 100으로 계산합니다. 10일 전 종가는 미리 받아 둔 일봉 데이터(기준일은 표 아래에 표시)를 쓰고,
+            현재 가격은 3분마다 한 번씩 받아 갱신합니다. 브라우저가 코인마다 따로 요청하면 무료 API의 호출 제한(429)에 걸리기 때문에,
+            시세는 한 번의 호출로 250개를 받아 순위를 다시 매기고 기준 종가와 비교합니다.
+          </p>
+        </div>
+        <div class="card">
+          <h3>FDV(완전희석시총)는 왜 중요한가요?</h3>
+          <p class="small muted mb-0">
+            FDV는 최대 발행량이 모두 유통됐을 때의 시가총액입니다. 유통 시가총액이 FDV보다 훨씬 작다면,
+            앞으로 풀릴 물량이 그만큼 많다는 뜻입니다. 락업이 풀리거나 재단·초기 투자자 물량이 나오면
+            같은 수요로도 가격이 희석될 수 있어, 시총과 FDV의 차이를 먼저 봐야 합니다.
+          </p>
+        </div>
+        <div class="card">
+          <h3>알트코인은 왜 비트코인보다 위험한가요?</h3>
+          <p class="small muted mb-0">
+            첫째, 하락 폭이 큽니다. 역대 약세장에서 시가총액 상위 알트코인들이 고점 대비 -80%에서 -99%까지 하락한 사례가 많습니다.
+            둘째, 토큰 언락과 FDV 희석으로 공급이 늘어납니다. 셋째, 상장폐지와 유동성 고갈 위험이 있습니다.
+            넷째, 비트코인 도미넌스가 오르면 자금이 비트코인으로 모이면서 알트코인은 함께 약해지기 쉽습니다.
+          </p>
+        </div>
+        <div class="card">
+          <h3>알트코인 투자 전에 무엇을 확인해야 하나요?</h3>
+          <p class="small muted mb-0">
+            ① 비트코인 대비 수익률을 함께 보기, ② 유통 시총과 FDV 비교하기, ③ 락업 해제 일정 확인하기,
+            ④ 프로젝트의 매출과 생존력 확인하기, ⑤ 소액·분산과 손절 기준을 미리 정하기, 다섯 가지를 확인하는 것이 좋습니다.
+          </p>
+        </div>
+        <div class="card">
+          <h3>이 표의 순위대로 사면 되나요?</h3>
+          <p class="small muted mb-0">
+            아닙니다. 이 표는 시가총액 순위와 최근 가격 흐름을 보여 주는 정보 도구이며, 매수 추천이나 투자 자문이 아닙니다.
+            시가총액이 크다는 사실은 안전하다는 뜻이 아니며, 과거 수익률은 미래 수익률을 보장하지 않습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>투자 유의</strong> — 이 페이지는 정보 제공 목적이며 특정 자산의 매수·매도 권유나 투자 자문이 아닙니다.
+        알트코인은 비트코인보다 변동성이 크고, 원금 전액 손실이 가능합니다. 표시되는 가격은 지연되거나 부정확할 수 있으며,
+        시가총액 순위는 안전성을 뜻하지 않습니다. 모든 투자 판단과 책임은 투자자 본인에게 있습니다.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">₿</span>
+          비트사이클 <span class="brand-sub">BTCYCLE</span>
+        </a>
+        <p>비트코인 사이클을 숫자로 읽는 무료 도구와 가이드. 매수 추천이 아니라, 스스로 판단할 수 있는 계산기를 만듭니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4>도구</h4>
+        <ul>
+          <li><a href="index.html">저점 대시보드</a></li>
+          <li><a href="halving.html">반감기 · 사이클</a></li>
+          <li><a href="altcoins.html">알트코인 TOP 30</a></li>
+          <li><a href="peak.html">고점 예측 대시보드</a></li>
+          <li><a href="cashflow.html">현금흐름 계산기</a></li>
+          <li><a href="strategies.html">전략 비교 · 백테스트</a></li>
+          <li><a href="index.html#fibonacci">피보나치 계산기</a></li>
+          <li><a href="index.html#cycles">역대 약세장 비교</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>사이트</h4>
+        <ul>
+          <li><a href="guides/index.html">가이드</a></li>
+          <li><a href="about.html">소개·데이터 출처</a></li>
+          <li><a href="contact.html">문의하기</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">
+      본 사이트는 정보 제공을 목적으로 하며 투자 자문·권유가 아닙니다. 표시되는 가격은 지연되거나 부정확할 수 있습니다.
+      © <span data-year>2026</span> 비트사이클. All rights reserved.
+    </p>
+    <div class="footer-bottom">
+      <span>계산 기준: Bitstamp 주봉 종가 · ECB 환율 · 수수료·세금 미반영</span>
+      <span><a href="privacy.html">개인정보처리방침</a> · <a href="about.html">운영자 정보</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/common.js" defer></script>
+<script src="assets/js/altcoins.js" defer></script>
+</body>
+</html>

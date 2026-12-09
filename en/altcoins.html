@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<title>Top 30 Altcoins by Market Cap — 10-Day Returns &amp; Altcoin Risk Guide | BT Cycle</title>
+<meta name="description" content="The 30 largest altcoins by market cap, excluding Bitcoin and stablecoins: live ranking, 10-day return, 24-hour move and drawdown from all-time high in one table, with USD/KRW switching, sorting and filters. Plus the four risks every altcoin investor must check.">
+<meta name="keywords" content="altcoin ranking, top 30 altcoins, altcoin market cap, 10 day return, altcoin risk, FDV, token unlock, bitcoin dominance, altseason">
+<meta name="author" content="BT Cycle editorial">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://bitcyclelab.com/en/altcoins.html">
+<link rel="alternate" hreflang="ko" href="https://bitcyclelab.com/altcoins.html">
+<link rel="alternate" hreflang="en" href="https://bitcyclelab.com/en/altcoins.html">
+<link rel="alternate" hreflang="x-default" href="https://bitcyclelab.com/altcoins.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="Top 30 Altcoins by Market Cap — 10-Day Returns">
+<meta property="og:description" content="Live ranking and 10-day returns for 30 altcoins (Bitcoin and stablecoins excluded), plus the four altcoin risks you must check first.">
+<meta property="og:url" content="https://bitcyclelab.com/en/altcoins.html">
+<meta property="og:image" content="https://bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Top 30 Altcoins by Market Cap — 10-Day Returns | BT Cycle">
+<meta name="twitter:description" content="30 altcoins ranked live, 10-day returns, and FDV dilution risk in one screen.">
+<meta name="twitter:image" content="https://bitcyclelab.com/assets/img/og-cover.png">
+
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/favicon.svg">
+<link rel="preconnect" href="https://api.coingecko.com" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Top 30 Altcoins by Market Cap — 10-Day Returns",
+      "url": "https://bitcyclelab.com/en/altcoins.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web browser",
+      "inLanguage": "en",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Live market-cap ranking, 10-day return, 24-hour change and drawdown from all-time high for the 30 largest altcoins, excluding Bitcoin and stablecoins, with FDV dilution risk and a five-point pre-investment checklist. Free, no sign-up."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What counts as an altcoin here?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Everything except Bitcoin. This page ranks the 30 largest by market cap but leaves out stablecoins (USDT, USDC, DAI and other tokens pegged near one dollar), gold tokens (XAUT, PAXG), wrapped Bitcoin and liquid staking derivatives. A token pegged to the dollar has no meaningful return to compare, and Bitcoin is the benchmark the altcoins are measured against." }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the 10-day return calculated?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It is (current price / close 10 days ago - 1) x 100. The baseline close comes from daily candle data stored with the page (the baseline date is printed under the table); the current price is refreshed every three minutes. Asking a free API for 30 coins one by one hits the rate limit (429), so the page pulls 250 coins in a single call, re-ranks them and compares each with its stored baseline close." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does FDV matter?",
+          "acceptedAnswer": { "@type": "Answer", "text": "FDV, fully diluted valuation, is the market value if the maximum supply were already circulating. When circulating market cap is far below FDV, much of the supply is still to come. Unlocks and foundation or early-investor allocations can dilute the price even if demand stays the same, so the gap between market cap and FDV is worth checking first." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are altcoins riskier than Bitcoin?",
+          "acceptedAnswer": { "@type": "Answer", "text": "First, they fall further: in past bear markets many large altcoins dropped 80% to 99% from their highs. Second, token unlocks and FDV dilution increase supply. Third, delisting and liquidity drain are real risks. Fourth, when Bitcoin dominance rises, capital rotates into Bitcoin and altcoins tend to weaken together." }
+        },
+        {
+          "@type": "Question",
+          "name": "What should I check before buying an altcoin?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Five things: compare the return with Bitcoin over the same period, compare circulating market cap with FDV, check the unlock schedule, check whether the project has real revenue and runway, and decide position size, diversification and a stop-loss level before you buy." }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I just buy the top of this list?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. This table is an information tool that shows market-cap rank and recent price movement; it is not a recommendation or investment advice. A large market cap does not mean safe, and past returns do not guarantee future returns." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "BT Cycle", "item": "https://bitcyclelab.com/en/" },
+        { "@type": "ListItem", "position": 2, "name": "Altcoin top 30", "item": "https://bitcyclelab.com/en/altcoins.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">₿</span>
+      BT Cycle <span class="brand-sub">BTCYCLE</span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="Main menu">
+      <a href="index.html">Dashboard</a>
+      <a href="halving.html">Halving</a>
+      <a href="altcoins.html" aria-current="page">Altcoins</a>
+      <a href="peak.html">Peak</a>
+      <a href="cashflow.html">Cashflow</a>
+      <a href="strategies.html">Strategies</a>
+      <a href="../guides/index.html">Guides (KR)</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="lang-switch" aria-label="Language">
+      <a href="../altcoins.html" hreflang="ko" lang="ko" aria-label="한국어 버전">KR</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============================ hero ============================ -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Altcoin Top 30</span>
+      <h1>Top <span class="hl">30 altcoins</span> &amp; 10-day returns</h1>
+      <p class="hero-lead">
+        The <strong>30 largest altcoins by market cap</strong>, with Bitcoin and stablecoins removed, ranked live.
+        Compare price, market cap, the last 10 days of return and the drawdown from the all-time high in one table —
+        then read the <strong>risks you must check before buying any altcoin</strong>.
+      </p>
+      <div class="hv-facts">
+        <span class="hv-fact">Scope <strong>30 altcoins</strong></span>
+        <span class="hv-fact">Baseline <strong id="altBasisFact">daily close</strong></span>
+        <span class="hv-fact">Refresh <strong>every 3 min</strong></span>
+        <span class="hv-fact">Currency <strong>USD · KRW</strong></span>
+      </div>
+
+      <div class="alt-kpis">
+        <div class="alt-kpi">
+          <span class="k">Up over 10 days</span>
+          <span class="v" id="altKpiUp">—</span>
+          <span class="s" id="altKpiUpSub">up</span>
+        </div>
+        <div class="alt-kpi">
+          <span class="k">10-day median</span>
+          <span class="v" id="altKpiMedian">—</span>
+          <span class="s">median of 30 returns</span>
+        </div>
+        <div class="alt-kpi">
+          <span class="k">Top gainer (10d)</span>
+          <span class="v" id="altKpiBest">—</span>
+          <span class="s" id="altKpiBestSub">&nbsp;</span>
+        </div>
+        <div class="alt-kpi">
+          <span class="k">Bitcoin dominance</span>
+          <span class="v" id="altKpiDom">—</span>
+          <span class="s" id="altKpiDomSub">higher is worse for altcoins</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-hidden="true">
+      <span class="ad-label">ADVERTISEMENT</span>
+      Ad slot — enabled after AdSense approval
+    </div>
+  </div>
+
+  <!-- ============================ 01 · risk ============================ -->
+  <section class="section" id="risk">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 · Read this first</span>
+          <h2>Altcoins are far riskier than Bitcoin</h2>
+          <p>Check these four points before you read the table. A good-looking number does not make the risk go away.</p>
+        </div>
+      </div>
+
+      <div class="alt-warn" role="note" aria-labelledby="altWarnTitle">
+        <div class="alt-warn-head">
+          <span class="alt-warn-icon" aria-hidden="true">⚠</span>
+          <div>
+            <h2 id="altWarnTitle">Warning — altcoin investing demands real caution</h2>
+            <p class="alt-warn-lead">
+              Altcoins rise much more and collapse much harder than Bitcoin. <strong>Even top-30 coins are no exception</strong>,
+              and losing most of the principal has happened again and again.
+            </p>
+          </div>
+        </div>
+        <ul class="alt-warn-list">
+          <li>
+            <b>1. Volatility is different</b>
+            In past bear markets, large altcoins fell <strong>80% to 99%</strong> from their highs — deeper than Bitcoin's
+            70–85%, and slower to recover.
+          </li>
+          <li>
+            <b>2. Supply keeps unlocking — FDV dilution</b>
+            When circulating market cap is only a fraction of FDV, more supply is coming. Unlocks, foundation wallets and
+            early-investor allocations can dilute the price.
+          </li>
+          <li>
+            <b>3. Delisting and drained liquidity</b>
+            Thinner order books mean a modest sell moves the price hard, and a delisting can make it impossible to recover
+            your principal at all.
+          </li>
+          <li>
+            <b>4. Rising Bitcoin dominance drags altcoins down</b>
+            In risk-off phases capital moves into Bitcoin. When dominance climbs, altcoins usually fall harder than Bitcoin.
+          </li>
+        </ul>
+      </div>
+
+      <h3 class="alt-check-title">Five checks before you buy an altcoin</h3>
+      <div class="alt-check-grid">
+        <div class="alt-check">
+          <span class="n">1</span>
+          <h3>Return vs Bitcoin</h3>
+          <p>Compare the same period with Bitcoin. If the altcoin did worse, holding it is hard to justify.</p>
+        </div>
+        <div class="alt-check">
+          <span class="n">2</span>
+          <h3>Market cap vs FDV</h3>
+          <p>Check what share of FDV is already circulating. The bigger the gap, the more supply is still to come. It is shown under the market cap.</p>
+        </div>
+        <div class="alt-check">
+          <span class="n">3</span>
+          <h3>Unlock schedule</h3>
+          <p>Know the dates and size of token unlocks. Large unlocks can weigh on price.</p>
+        </div>
+        <div class="alt-check">
+          <span class="n">4</span>
+          <h3>Revenue and survival</h3>
+          <p>Does the project earn fees? Can the foundation fund itself for years? A coin upheld only by price appreciation rarely lasts.</p>
+        </div>
+        <div class="alt-check">
+          <span class="n">5</span>
+          <h3>Small size, spread, stop-loss</h3>
+          <p>Only put in money you can lose, spread across coins, and write down a stop-loss level before buying.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 02 · ranking ============================ -->
+  <section class="section" id="ranking">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02 · Live ranking</span>
+          <h2>Top 30 altcoins by market cap</h2>
+          <p>
+            Ranked by market cap, with Bitcoin, stablecoins and gold tokens excluded.
+            The 10-day return is <strong>(current price / close 10 days ago - 1)</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="alt-toolbar">
+        <div class="alt-toolbar-row">
+          <div class="seg" role="radiogroup" aria-label="Sort by">
+            <label><input type="radio" name="altSort" value="cap" checked><span>Market cap</span></label>
+            <label><input type="radio" name="altSort" value="ret"><span>10-day return</span></label>
+            <label><input type="radio" name="altSort" value="dd"><span>Drawdown</span></label>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="Currency">
+            <label><input type="radio" name="altCur" value="usd" checked><span>USD</span></label>
+            <label><input type="radio" name="altCur" value="krw"><span>KRW</span></label>
+          </div>
+        </div>
+        <div class="alt-toolbar-row">
+          <div class="seg" role="radiogroup" aria-label="Category">
+            <label><input type="radio" name="altCat" value="all" checked><span>All</span></label>
+            <label><input type="radio" name="altCat" value="l1"><span>L1/Infra</span></label>
+            <label><input type="radio" name="altCat" value="defi"><span>DeFi</span></label>
+            <label><input type="radio" name="altCat" value="ai"><span>AI/Data</span></label>
+            <label><input type="radio" name="altCat" value="risk"><span>Meme/Risk</span></label>
+          </div>
+          <div class="alt-search">
+            <input class="input" type="search" id="altSearch" placeholder="Search name or ticker" aria-label="Search coins" autocomplete="off">
+          </div>
+        </div>
+      </div>
+
+      <div class="alt-status" id="altStatus">
+        <span class="dot" id="altStatusDot"></span>
+        <span id="altStatusText">Loading prices…</span>
+      </div>
+
+      <div class="table-wrap alt-table-wrap">
+        <table class="data alt-table">
+          <caption class="visually-hidden">Rank, price, market cap, 10-day return, 24-hour change and drawdown from the all-time high for the 30 largest altcoins</caption>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Coin</th>
+              <th scope="col">Price</th>
+              <th scope="col">Market cap</th>
+              <th scope="col">10d</th>
+              <th scope="col">24h</th>
+              <th scope="col">vs ATH</th>
+              <th scope="col">10-day trend</th>
+            </tr>
+          </thead>
+          <tbody id="altRows">
+            <tr><td colspan="8" class="alt-empty">Loading prices…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-hint alt-table-hint">Scroll sideways for the ATH drawdown and trend →</p>
+
+      <div class="alt-cards" id="altCards"></div>
+
+      <div class="table-note">
+        <strong>Baseline</strong> <span id="altBasisNote">2026-11-29</span> close.
+        Excluded: Bitcoin, wrapped BTC and ETH, stablecoins (USDT, USDC, DAI, USDe, PYUSD, RLUSD and other tokens pegged near $1),
+        gold tokens (XAUT, PAXG), tokenized funds (BUIDL, USYC and similar) and liquid staking derivatives.
+        <em>FDV</em> under the market cap is the fully diluted valuation and <em>circulating</em> is the share of FDV already in circulation.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 03 · cycle ============================ -->
+  <section class="section" id="cycle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">03 · Cycle and flows</span>
+          <h2>Bitcoin dominance decides the altcoin tide</h2>
+          <p>Altcoins do not move on their own. The same coin can double or halve depending on where Bitcoin is in its cycle and where dominance is going.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tiny muted">Bitcoin dominance right now</div>
+        <div class="alt-dom">
+          <span class="v" id="altDomValue">—</span>
+          <span class="u">share of total crypto market cap held by Bitcoin</span>
+        </div>
+        <p class="small muted mb-0 mt-1">
+          When dominance rises, capital is rotating into Bitcoin. Altcoin market caps shrink and, in the same sell-off,
+          altcoins usually fall harder. When dominance rolls over, capital spreads into altcoins and an "alt season"
+          sometimes follows. That is a pattern from past cycles, not a guarantee.
+        </p>
+      </div>
+
+      <div class="alt-flow mt-2">
+        <div class="card">
+          <h3>1. Bitcoin moves first</h3>
+          <p>When liquidity returns, large capital enters the deepest market first. Altcoin rallies usually follow once the Bitcoin move is established.</p>
+        </div>
+        <div class="card">
+          <h3>2. Altcoins catch the spillover</h3>
+          <p>When Bitcoin stalls, the remaining money rotates into cheaper altcoins. Rotation can be fast and violent, but often short-lived.</p>
+        </div>
+        <div class="card">
+          <h3>3. Altcoins are sold first in risk-off</h3>
+          <p>When rates rise or the market shakes, money returns to Bitcoin and the thinnest altcoins are sold first. Size altcoin positions with money you can lose.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-accent mt-2">
+        <h3>Useful together</h3>
+        <p>
+          Read altcoins with Bitcoin's position in mind:
+          <a href="index.html">the bottom-probability dashboard</a> shows where the cycle sits,
+          <a href="halving.html">the halving and 4-year cycle page</a> shows the time to the next halving, and
+          <a href="../guides/btc-dominance.html">the Bitcoin dominance guide</a> (Korean) explains how dominance moves altcoins.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 04 · how to read ============================ -->
+  <section class="section" id="howto">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">04 · How to read the numbers</span>
+          <h2>Reading this table without fooling yourself</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>10-day return</h3>
+          <p class="small muted mb-0">
+            Current price divided by the close 10 days ago. Ten days is short, so one spike can swing the number.
+            Compare it with the median across all 30 to read the direction of the market.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Drawdown from the all-time high</h3>
+          <p class="small muted mb-0">
+            How far the price is below its record high. -90% means a tenth of the peak — and a 10x is needed to get back.
+            A large drawdown does not by itself mean cheap.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Market cap and FDV</h3>
+          <p class="small muted mb-0">
+            Market cap values the coins already circulating; FDV values the maximum supply at today's price.
+            A low circulating share means more supply is coming.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Sources and refresh</h3>
+          <p class="small muted mb-0">
+            Prices and market caps come from the CoinGecko public API (CoinPaprika if that fails) in a single call,
+            refreshed every three minutes. The 10-day baseline is a daily close stored when the page was built.
+            If the API is blocked, the page falls back to the saved snapshot and says so above the table.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FAQ ============================ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">FAQ</span>
+          <h2>Frequently asked questions</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>What counts as an altcoin here?</h3>
+          <p class="small muted mb-0">
+            Everything except Bitcoin. This page ranks the 30 largest by market cap but leaves out stablecoins (USDT, USDC, DAI
+            and other tokens pegged near one dollar), gold tokens (XAUT, PAXG), wrapped Bitcoin and liquid staking derivatives.
+            A token pegged to the dollar has no meaningful return to compare, and Bitcoin is the benchmark the altcoins are
+            measured against.
+          </p>
+        </div>
+        <div class="card">
+          <h3>How is the 10-day return calculated?</h3>
+          <p class="small muted mb-0">
+            (Current price / close 10 days ago - 1) x 100. The baseline close comes from daily candle data stored with the page
+            (the baseline date is printed under the table); the current price is refreshed every three minutes. Asking a free
+            API for 30 coins one by one hits the rate limit (429), so the page pulls 250 coins in a single call, re-ranks them
+            and compares each with its stored baseline close.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Why does FDV matter?</h3>
+          <p class="small muted mb-0">
+            FDV (fully diluted valuation) is the market value if the maximum supply were already circulating. When circulating
+            market cap is far below FDV, much of the supply is still to come. Unlocks and foundation or early-investor allocations
+            can dilute the price even if demand stays the same, so the gap between market cap and FDV is worth checking first.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Why are altcoins riskier than Bitcoin?</h3>
+          <p class="small muted mb-0">
+            First, they fall further: in past bear markets many large altcoins dropped 80% to 99% from their highs.
+            Second, token unlocks and FDV dilution increase supply. Third, delisting and liquidity drain are real risks.
+            Fourth, when Bitcoin dominance rises, capital rotates into Bitcoin and altcoins tend to weaken together.
+          </p>
+        </div>
+        <div class="card">
+          <h3>What should I check before buying an altcoin?</h3>
+          <p class="small muted mb-0">
+            Five things: compare the return with Bitcoin over the same period, compare circulating market cap with FDV,
+            check the unlock schedule, check whether the project has real revenue and runway, and decide position size,
+            diversification and a stop-loss level before you buy.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Should I just buy the top of this list?</h3>
+          <p class="small muted mb-0">
+            No. This table is an information tool that shows market-cap rank and recent price movement; it is not a
+            recommendation or investment advice. A large market cap does not mean safe, and past returns do not guarantee
+            future returns.
+          </p>
+        </div>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>Not investment advice</strong> — This page is for information only and is not a recommendation to buy or sell
+        any asset. Altcoins are more volatile than Bitcoin and a total loss of principal is possible. Prices shown may be
+        delayed or inaccurate, and a high market-cap rank does not imply safety. Every decision and its consequences are
+        the investor's own.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">₿</span>
+          BT Cycle <span class="brand-sub">BTCYCLE</span>
+        </a>
+        <p>Free tools and guides that read the Bitcoin cycle in numbers. Not buy calls — calculators that let you decide.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="index.html">Bottom dashboard</a></li>
+          <li><a href="halving.html">Halving &amp; cycle</a></li>
+          <li><a href="altcoins.html">Altcoin top 30</a></li>
+          <li><a href="peak.html">Peak predictor</a></li>
+          <li><a href="cashflow.html">Cashflow calculator</a></li>
+          <li><a href="strategies.html">Strategies &amp; backtest</a></li>
+          <li><a href="index.html#mdd">Drawdown calculator</a></li>
+          <li><a href="index.html#fibonacci">Fibonacci calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <ul>
+          <li><a href="../guides/index.html">Guides (Korean)</a></li>
+          <li><a href="../about.html">About &amp; data sources</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li><a href="../privacy.html">Privacy policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">
+      For information only; not investment advice. Prices may be delayed or inaccurate.
+      © <span data-year>2026</span> BT Cycle. All rights reserved.
+    </p>
+    <div class="footer-bottom">
+      <span>Basis: Bitstamp weekly closes · ECB FX · fees and taxes excluded</span>
+      <span><a href="../privacy.html">Privacy</a> · <a href="../about.html">Operator info</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/common.js" defer></script>
+<script src="assets/js/altcoins.js" defer></script>
+</body>
+</html>
