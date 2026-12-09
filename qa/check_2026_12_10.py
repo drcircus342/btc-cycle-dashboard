@@ -227,7 +227,12 @@ async def checks(browser):
           const a = document.querySelector('.article-author');
           const ld = document.querySelector('script[type="application/ld+json"]');
           let author = null;
-          try { author = JSON.parse(ld.textContent).author; } catch (e) {}
+          try {
+            const o = JSON.parse(ld.textContent);
+            const nodes = o['@graph'] || [o];
+            const art = nodes.find(n => n['@type'] === 'Article') || nodes[0];
+            author = art ? art.author : null;
+          } catch (e) {}
           return { byline: a ? a.textContent.trim() : null, href: a ? a.getAttribute('href') : null, author };
         }""")
         await ctx.close()

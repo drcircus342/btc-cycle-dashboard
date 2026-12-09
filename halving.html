@@ -12,10 +12,10 @@
 <meta name="google-adsense-account" content="ca-pub-5269886012356494">
 <meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
 <meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
-<title>비트코인 반감기 카운트다운 — 4년 사이클 투자 시뮬레이터 | 비트사이클</title>
-<meta name="description" content="5차 비트코인 반감기(블록 1,050,000)까지 남은 블록을 실시간으로 세고, 역대 1~4차 반감기 이후 가격 흐름을 1.0배로 겹쳐 비교합니다. 저점 매수·고점 매도 규칙을 2015~2026년 주봉 데이터로 직접 백테스트하는 무료 도구.">
+<title>비트코인 반감기 카운트다운 | 4년 사이클·과거 상승률 비교 | 비트사이클</title>
+<meta name="description" content="5차 비트코인 반감기(블록 1,050,000)까지 남은 블록과 예상 시점을 계산하고, 역대 1~4차 반감기 이후 가격을 1.0배로 겹쳐 비교합니다. 2015~2026년 주봉으로 저점 매수·고점 매도 규칙을 백테스트하는 무료 도구.">
 <meta name="keywords" content="비트코인 반감기, 반감기 카운트다운, 4년 사이클, 5차 반감기, 반감기 투자 전략, 사이클 백테스팅, 비트코인 고점 저점, 블록 보상, 1050000">
-<meta name="author" content="비트사이클 편집팀">
+<meta name="author" content="김치용 | 비트사이클 운영자">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.bitcyclelab.com/halving.html">
 <link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/halving.html">
@@ -24,14 +24,14 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="비트사이클">
-<meta property="og:title" content="비트코인 반감기 카운트다운 — 4년 사이클 투자 시뮬레이터">
-<meta property="og:description" content="5차 반감기까지 남은 블록, 역대 반감기 이후 가격 흐름 비교, 저점 매수·고점 매도 규칙 백테스트를 한 화면에.">
+<meta property="og:title" content="비트코인 반감기 카운트다운 | 4년 사이클·과거 상승률 비교 | 비트사이클">
+<meta property="og:description" content="5차 비트코인 반감기(블록 1,050,000)까지 남은 블록과 예상 시점을 계산하고, 역대 1~4차 반감기 이후 가격을 1.0배로 겹쳐 비교합니다. 2015~2026년 주봉으로 저점 매수·고점 매도 규칙을 백테스트하는 무료 도구.">
 <meta property="og:url" content="https://www.bitcyclelab.com/halving.html">
 <meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="비트코인 반감기 카운트다운 | 비트사이클">
-<meta name="twitter:description" content="5차 반감기까지 남은 블록 + 역대 반감기 정규화 차트 + 사이클 전략 백테스트.">
+<meta name="twitter:title" content="비트코인 반감기 카운트다운 · 4년 사이클 시뮬레이터">
+<meta name="twitter:description" content="5차 비트코인 반감기(블록 1,050,000)까지 남은 블록과 예상 시점을 계산하고, 역대 1~4차 반감기 이후 가격을 1.0배로 겹쳐 비교합니다. 2015~2026년 주봉으로 저점 매수·고점 매도 규칙을 백테스트하는 무료 도구.">
 <meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
 
 <meta name="theme-color" content="#080b12">
@@ -45,14 +45,66 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "WebApplication",
-      "name": "비트코인 반감기 · 4년 사이클 투자 시뮬레이터",
+      "@type": "WebSite",
+      "@id": "https://www.bitcyclelab.com/#website",
+      "url": "https://www.bitcyclelab.com/",
+      "name": "비트사이클",
+      "inLanguage": "ko-KR",
+      "description": "비트코인 사이클 지표와 계산기를 제공하는 무료 대시보드"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.bitcyclelab.com/halving.html#app",
+      "name": "비트코인 반감기 카운트다운 · 4년 사이클 시뮬레이터",
       "url": "https://www.bitcyclelab.com/halving.html",
       "applicationCategory": "FinanceApplication",
-      "operatingSystem": "웹 브라우저",
+      "operatingSystem": "Web",
       "inLanguage": "ko-KR",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-      "description": "5차 비트코인 반감기(블록 1,050,000)까지 남은 블록을 실시간으로 계산하고, 역대 1~4차 반감기 이후 가격을 1.0배로 정규화해 비교하며, 반감기 사이클 매수·매도 규칙을 2015~2026년 주봉 데이터로 백테스트하는 무료 웹 도구."
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "5차 비트코인 반감기(블록 1,050,000)까지 남은 블록을 계산하고, 역대 1~4차 반감기 이후 가격을 1.0배로 정규화해 비교하며, 반감기 사이클 매수·매도 규칙을 2015~2026년 주봉 데이터로 백테스트하는 무료 웹 도구.",
+      "featureList": [
+        "5차 반감기 남은 블록·예상 시점",
+        "역대 1~4차 반감기 이후 가격 1.0배 정규화 비교",
+        "반감기 사이클 4단계 시계",
+        "저점 매수·고점 매도 규칙 백테스트"
+      ],
+      "author": {
+        "@id": "https://www.bitcyclelab.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.bitcyclelab.com/#website"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.bitcyclelab.com/#person",
+      "name": "김치용",
+      "alternateName": "Chiyong Kim",
+      "url": "https://www.bitcyclelab.com/about.html",
+      "jobTitle": "비트사이클 운영자"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/halving.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "비트사이클",
+          "item": "https://www.bitcyclelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "비트코인 반감기 카운트다운",
+          "item": "https://www.bitcyclelab.com/halving.html"
+        }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -60,40 +112,51 @@
         {
           "@type": "Question",
           "name": "비트코인 반감기는 무엇이고 왜 4년마다 오나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "비트코인은 약 10분에 블록 하나를 만들고, 21만 블록마다 채굴 보상이 절반으로 줄어듭니다. 21만 블록은 평균 블록 시간 10분 기준 약 1,460일, 즉 4년입니다. 보상은 50 → 25 → 12.5 → 6.25 → 3.125 BTC로 줄었고, 5차 반감기(블록 1,050,000)부터는 1.5625 BTC가 됩니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "비트코인은 약 10분에 블록 하나를 만들고, 21만 블록마다 채굴 보상이 절반으로 줄어듭니다. 21만 블록은 평균 블록 시간 10분 기준 약 1,460일, 즉 4년입니다. 보상은 50 → 25 → 12.5 → 6.25 → 3.125 BTC로 줄었고, 5차 반감기(블록 1,050,000)부터는 1.5625 BTC가 됩니다."
+          }
         },
         {
           "@type": "Question",
           "name": "다음(5차) 반감기는 언제인가요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "블록 높이 1,050,000에서 발생합니다. 2026년 12월 9일 기준 블록 높이는 약 979,000으로 남은 블록은 7만 개 남짓이고, 최근 평균 블록 시간과 10분 기준을 적용하면 2028년 상반기(4~5월경)입니다. 실제 날짜는 블록 생성 속도에 따라 몇 주에서 몇 달 앞뒤로 움직입니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "블록 높이 1,050,000에서 발생합니다. 2026년 12월 9일 기준 블록 높이는 약 979,000으로 남은 블록은 7만 개 남짓이고, 최근 평균 블록 시간과 10분 기준을 적용하면 2028년 상반기(4~5월경)입니다. 실제 날짜는 블록 생성 속도에 따라 몇 주에서 몇 달 앞뒤로 움직입니다."
+          }
         },
         {
           "@type": "Question",
           "name": "반감기 뒤 고점은 몇 개월 만에 나왔나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "1차는 12.2개월(2013.12.04), 2차는 17.3개월(2017.12.17), 3차는 18.0개월(2021.11.10), 4차는 17.6개월(2025.10.06)이었습니다. 네 번의 평균은 약 16.3개월이고, 1차를 빼면 17~18개월로 모입니다. 표본이 네 개뿐이라 법칙으로 볼 수는 없습니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1차는 12.2개월(2013.12.04), 2차는 17.3개월(2017.12.17), 3차는 18.0개월(2021.11.10), 4차는 17.6개월(2025.10.06)이었습니다. 네 번의 평균은 약 16.3개월이고, 1차를 빼면 17~18개월로 모입니다. 표본이 네 개뿐이라 법칙으로 볼 수는 없습니다."
+          }
         },
         {
           "@type": "Question",
           "name": "지금은 4년 사이클의 어느 단계인가요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "2026년 12월 9일은 4차 반감기(2024.04.20) 이후 963일, 약 31.6개월째입니다. 이 페이지가 쓰는 4단계 구분으로는 ③ 약세장·저점 형성(18~34개월) 구간에 해당합니다. 2025년 10월 고점 이후 하락이 428일 이어졌고, 낙폭은 -63.4%입니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 12월 9일은 4차 반감기(2024.04.20) 이후 963일, 약 31.6개월째입니다. 이 페이지가 쓰는 4단계 구분으로는 ③ 약세장·저점 형성(18~34개월) 구간에 해당합니다. 2025년 10월 고점 이후 하락이 428일 이어졌고, 낙폭은 -63.4%입니다."
+          }
         },
         {
           "@type": "Question",
           "name": "사이클 전략 시뮬레이터는 무엇을 계산하나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "2015년 1월부터 2026년 12월 8일까지 주봉 종가 624주를 사용해, 같은 초기 원금과 월 적립액을 넣고 매수·매도 시점만 다르게 했을 때의 최종 평가금액, 총 수익률, 연평균 수익률(CAGR), 최대 낙폭(MDD)을 계산합니다. 수수료·세금·슬리피지는 반영하지 않고, 대기 중인 현금 이자는 0%로 둡니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2015년 1월부터 2026년 12월 8일까지 주봉 종가 624주를 사용해, 같은 초기 원금과 월 적립액을 넣고 매수·매도 시점만 다르게 했을 때의 최종 평가금액, 총 수익률, 연평균 수익률(CAGR), 최대 낙폭(MDD)을 계산합니다. 수수료·세금·슬리피지는 반영하지 않고, 대기 중인 현금 이자는 0%로 둡니다."
+          }
         },
         {
           "@type": "Question",
           "name": "과거에 잘 된 전략을 그대로 따라도 되나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 백테스트는 2015~2026년 한 번의 큰 상승 추세를 통과한 결과이고, 미래 가격을 보장하지 않습니다. 반감기의 영향력은 신규 발행량이 전체 공급의 1% 미만으로 줄면서 약해졌다는 분석도 있습니다. 과거 수치는 규칙을 점검하는 참고값으로만 쓰고, 투자 판단과 책임은 본인에게 있습니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 백테스트는 2015~2026년 한 번의 큰 상승 추세를 통과한 결과이고, 미래 가격을 보장하지 않습니다. 반감기의 영향력은 신규 발행량이 전체 공급의 1% 미만으로 줄면서 약해졌다는 분석도 있습니다. 과거 수치는 규칙을 점검하는 참고값으로만 쓰고, 투자 판단과 책임은 본인에게 있습니다."
+          }
         }
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "비트사이클", "item": "https://www.bitcyclelab.com/" },
-        { "@type": "ListItem", "position": 2, "name": "반감기 · 4년 사이클", "item": "https://www.bitcyclelab.com/halving.html" }
       ]
     }
   ]
@@ -564,6 +627,63 @@
           <li>사이클 전략은 <strong>현금으로 오래 기다립니다.</strong> 2015~2026년은 큰 상승 추세였기 때문에, 대기 기간의 기회비용이 결과에 크게 반영됩니다.</li>
           <li>과거에 좋았던 규칙이 다음 사이클에도 통한다는 보장은 없습니다. 특히 2024년 이후에는 현물 ETF 수급이 반감기보다 큰 변수라는 분석이 많습니다.</li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 계산식과 해석 ============================ -->
+  <section class="section" id="formula">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Formula &amp; Reading</span>
+          <h2>카운트다운과 정규화 차트의 계산식</h2>
+          <p>남은 블록과 예상 날짜, 1.0배 정규화, 백테스트 수익률이 각각 어떻게 계산되는지 적었습니다.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>① 계산식</h3>
+          <p class="small muted mb-0">5차 반감기까지 남은 블록</p>
+          <p class="mono small">1,050,000 − 현재 블록 높이</p>
+          <p class="small muted mb-0">예상 시점</p>
+          <p class="mono small">남은 블록 × 평균 블록 시간</p>
+          <p class="small muted mb-0">반감기 기준 정규화</p>
+          <p class="mono small">현재가 ÷ 반감기 직전 주봉 종가</p>
+          <p class="small muted mb-0">연평균 수익률(CAGR)</p>
+          <p class="mono small mb-0">(최종 평가 ÷ 총 투입)^(1 ÷ 운용 연수) − 1</p>
+        </div>
+
+        <div class="card">
+          <h3>② 실제 입력 예시</h3>
+          <div class="kv"><span>블록 높이 (2026.12.09)</span><span>약 979,000</span></div>
+          <div class="kv"><span>남은 블록 × 10분</span><span>71,000 × 10분 ≈ 493일</span></div>
+          <div class="kv"><span>예상 시점</span><span>2028년 상반기(4~5월경)</span></div>
+          <div class="kv"><span>4차 반감기 이후</span><span>963일 · 약 31.6개월 → ③ 구간</span></div>
+          <div class="kv"><span>1.0배 기준</span><span>2024.04.20 직전 주봉 종가</span></div>
+          <p class="small muted mt-2 mb-0">블록 높이는 mempool.space에서 받아오며, API가 막히면 마지막 성공값과 시각을 표시합니다.</p>
+        </div>
+
+        <div class="card">
+          <h3>③ 오해하기 쉬운 점</h3>
+          <ul class="small muted">
+            <li><strong>반감기 날짜는 고정이 아닙니다.</strong> 블록 생성이 빨라지거나 느려지면 몇 주에서 몇 달 움직입니다.</li>
+            <li><strong>표본은 네 번뿐입니다.</strong> 고점까지 평균 16.3개월은 법칙이 아니라 관찰입니다.</li>
+            <li><strong>1.0배 겹치기는 시작점만 맞춘 비교입니다.</strong> 모양은 비교되지만 절대 가격은 아닙니다.</li>
+            <li><strong>백테스트에는 기회비용·수수료·세금이 없습니다.</strong> 현금으로 대기한 기간의 손실은 결과에 반영되지 않습니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout mt-2">
+        <h3>다음 도구</h3>
+        <p>
+          지금이 사이클의 어디쯤인지는 <a href="/">저점 유사도 대시보드</a>에서 지표 8종으로,
+          고점이 가까운지는 <a href="/peak.html">고점 과열 지표</a>에서 7개 지표로 확인할 수 있습니다.
+          반감기 이후 고점·저점 날짜를 더 자세히 보려면 <a href="/guides/halving-cycle-timing.html">반감기 사이클 타이밍</a>,
+          ETF 시대의 사이클 변화는 <a href="/guides/halving-cycle-etf.html">반감기와 ETF 해설</a>을 읽어 보세요.
+        </p>
       </div>
     </div>
   </section>

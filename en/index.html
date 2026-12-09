@@ -12,10 +12,10 @@
 <meta name="google-adsense-account" content="ca-pub-5269886012356494">
 <meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
 <meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
-<title>Bitcoin Bottom Similarity Score &amp; Drawdown Calculator | BT Cycle</title>
-<meta name="description" content="A 0–100 Bitcoin Bottom Similarity Score (not a statistical probability or a buy signal) refreshed every 60 seconds from eight market and on-chain indicators, plus live price, drawdown from the all-time high, every past bear market side by side and a Fibonacci retracement calculator. Free, no sign-up.">
+<title>Bitcoin Bottom Indicators: MDD, Fear &amp; Greed, 200W MA | BT Cycle</title>
+<meta name="description" content="Bottom similarity score, drawdown from the ATH, past bear markets and Fibonacci targets on one screen. Eight indicators refreshed every 60 seconds. Free.">
 <meta name="keywords" content="bitcoin bottom similarity, bitcoin drawdown, MDD, bitcoin cycle, fibonacci retracement, puell multiple, pi cycle, bear market">
-<meta name="author" content="BT Cycle editorial">
+<meta name="author" content="Chiyong Kim | BT Cycle operator">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.bitcyclelab.com/en/">
 <link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/">
@@ -24,14 +24,14 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BT Cycle">
-<meta property="og:title" content="Bitcoin Bottom Similarity Score — Drawdown &amp; Cycle Calculator">
-<meta property="og:description" content="A 0–100 bottom similarity score (not a buy signal), drawdown from ATH, past bear-market comparison and Fibonacci targets in one screen.">
+<meta property="og:title" content="Bitcoin Bottom Indicators: MDD, Fear &amp; Greed, 200W MA | BT Cycle">
+<meta property="og:description" content="Bottom similarity score, drawdown from the ATH, past bear markets and Fibonacci targets on one screen. Eight indicators refreshed every 60 seconds. Free.">
 <meta property="og:url" content="https://www.bitcyclelab.com/en/">
 <meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Bitcoin Cycle Bottom Dashboard | BT Cycle">
-<meta name="twitter:description" content="Drawdown, Fibonacci targets and a bottom checklist in one free tool.">
+<meta name="twitter:title" content="Bitcoin Bottom Indicators Dashboard">
+<meta name="twitter:description" content="Bottom similarity score, drawdown from the ATH, past bear markets and Fibonacci targets on one screen. Eight indicators refreshed every 60 seconds. Free.">
 <meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
 
 <meta name="theme-color" content="#080b12">
@@ -51,17 +51,57 @@
       "url": "https://www.bitcyclelab.com/en/",
       "name": "BT Cycle",
       "inLanguage": "en",
-      "description": "Free Bitcoin cycle indicators and calculators"
+      "description": "Free Bitcoin cycle dashboards and calculators"
     },
     {
-      "@type": "WebApplication",
-      "name": "Bitcoin Cycle Bottom Dashboard",
+      "@type": "SoftwareApplication",
+      "@id": "https://www.bitcyclelab.com/en/#app",
+      "name": "Bitcoin Bottom Indicators Dashboard",
       "url": "https://www.bitcyclelab.com/en/",
       "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Any browser",
+      "operatingSystem": "Web",
       "inLanguage": "en",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "description": "Live Bitcoin price, drawdown from the all-time high, bear-market comparison, Fibonacci retracement calculator and a 7-point bottom checklist."
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "A bottom similarity score (0–100, not a statistical probability), live price and drawdown from the all-time high, past bear markets side by side, a Fibonacci retracement calculator and a bottom checklist on one screen.",
+      "featureList": [
+        "Bitcoin bottom similarity score (0–100)",
+        "Drawdown from the all-time high (MDD) calculator",
+        "Past Bitcoin bear markets compared",
+        "Fibonacci retracement targets",
+        "Bottom checklist saved in the browser",
+        "Eight indicators refreshed every 60 seconds"
+      ],
+      "author": {
+        "@id": "https://www.bitcyclelab.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.bitcyclelab.com/en/#website"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.bitcyclelab.com/#person",
+      "name": "Chiyong Kim",
+      "alternateName": "김치용",
+      "url": "https://www.bitcyclelab.com/en/about.html",
+      "jobTitle": "Operator, BT Cycle"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/en/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/en/"
+        }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -69,22 +109,34 @@
         {
           "@type": "Question",
           "name": "What is maximum drawdown (MDD)?",
-          "acceptedAnswer": { "@type": "Answer", "text": "MDD is the deepest fall from a previous high to a later low, expressed as a percentage. Falling from $100,000 to $30,000 is a -70% drawdown. Unlike a daily change, it shows how deep a decline went." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MDD is the deepest fall from a previous high to a later low, expressed as a percentage. Falling from $100,000 to $30,000 is a -70% drawdown. Unlike a daily change, it shows how deep a decline went."
+          }
         },
         {
           "@type": "Question",
           "name": "How deep were past Bitcoin bear markets?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The major cycles fell about -87% (2013-2015), -84% (2017-2018) and -78% (2021-2022). The decline that began at the October 2025 high is around -63% as of December 2026 — shallower than past cycles but already the longest." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The major cycles fell about -87% (2013-2015), -84% (2017-2018) and -78% (2021-2022). The decline that began at the October 2025 high is around -63% as of December 2026 — shallower than past cycles but already the longest."
+          }
         },
         {
           "@type": "Question",
           "name": "How do I use the 0.618 Fibonacci level?",
-          "acceptedAnswer": { "@type": "Answer", "text": "When price rebounds, the 61.8% retracement of the whole decline (low + range x 0.618) is commonly watched as a first target. Enter the high and low in the calculator and it returns all levels in USD." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When price rebounds, the 61.8% retracement of the whole decline (low + range x 0.618) is commonly watched as a first target. Enter the high and low in the calculator and it returns all levels in USD."
+          }
         },
         {
           "@type": "Question",
           "name": "Can the checklist tell me the bottom?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. MDD, Puell Multiple, Pi Cycle and MVRV describe conditions that were often present near past lows; they do not guarantee the future. Use them as context, not as a signal to buy or sell." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. MDD, Puell Multiple, Pi Cycle and MVRV describe conditions that were often present near past lows; they do not guarantee the future. Use them as context, not as a signal to buy or sell."
+          }
         }
       ]
     }
@@ -419,6 +471,60 @@
           <div class="fib-ladder" id="fibRows"><div class="fib-row"><span class="lvl">0.236</span><span class="bar" style="width:24%"></span><span class="price">$65,020<small>+34.3% vs now</small></span></div><div class="fib-row"><span class="lvl">0.382</span><span class="bar" style="width:38%"></span><span class="price">$76,689<small>+58.4% vs now</small></span></div><div class="fib-row"><span class="lvl">0.500</span><span class="bar" style="width:50%"></span><span class="price">$86,120<small>+77.9% vs now</small></span></div><div class="fib-row is-golden"><span class="lvl is-golden">0.618</span><span class="bar" style="width:62%"></span><span class="price">$95,550<small>+97.4% vs now</small></span></div><div class="fib-row"><span class="lvl">0.786</span><span class="bar" style="width:79%"></span><span class="price">$108,977<small>+125.1% vs now</small></span></div></div>
           <p class="small muted mt-2 mb-0" id="fibNote">From the low of $46,159, the 0.382 level at $76,689 and the 0.618 level at $95,550 are the commonly cited first and second upside targets.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="formula">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Formula &amp; reading</span>
+          <h2>How the numbers are calculated — with a worked example</h2>
+          <p>Every result on this page can be checked by hand. Here are the formulas and the exact inputs behind the screen.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>① Formulas</h3>
+          <p class="small muted mb-0">Drawdown from the high (current price)</p>
+          <p class="mono small">(price ÷ ATH − 1) × 100</p>
+          <p class="small muted mb-0">Gain needed to recover the old high</p>
+          <p class="mono small">(ATH ÷ price − 1) × 100</p>
+          <p class="small muted mb-0">Fibonacci target</p>
+          <p class="mono small mb-0">low + (high − low) × level</p>
+        </div>
+
+        <div class="card">
+          <h3>② Worked example (Dec 9, 2026)</h3>
+          <div class="kv"><span>High (Oct 6, 2025)</span><span>$126,080</span></div>
+          <div class="kv"><span>At the current price</span><span>$48,406 → −61.6%, recovery +160.5%</span></div>
+          <div class="kv"><span>At the cycle low (Dec 8, 2026)</span><span>$46,159 → −63.4%, recovery +173.1%</span></div>
+          <div class="kv"><span>0.618 target</span><span>46,159 + 79,921 × 0.618 = $95,550</span></div>
+          <p class="small muted mt-2 mb-0">Enter the same numbers in the calculators above and you get the same results.</p>
+        </div>
+
+        <div class="card">
+          <h3>③ Where the reading goes wrong</h3>
+          <ul class="small muted">
+            <li><strong>−61.6% (current price) and −63.4% (cycle low) are different baselines.</strong> Mixing them in one table makes the decline look like it jumped.</li>
+            <li><strong>A drawdown and its recovery are not the same size.</strong> Undoing −63% takes +173%.</li>
+            <li><strong>The bottom similarity score is not a probability.</strong> A score of 100 still allows further declines.</li>
+            <li><strong>KRW values use the FX rate fetched when the page loads.</strong> The same dollar figure converts differently at another timestamp.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout mt-2">
+        <h3>Next tool</h3>
+        <p>
+          Once the bottom is in, the next question is when to sell. The <a href="/en/peak.html">peak overheating dashboard</a>
+          scores seven indicators the same way, and the <a href="/en/halving.html">halving cycle</a> page shows the time
+          left to the next halving. For the reasoning behind the numbers, read the
+          <a href="/en/guides/bitcoin-mdd-bear-market.html">MDD guide</a> and the
+          <a href="/en/guides/fibonacci-retracement.html">Fibonacci guide</a>.
+        </p>
       </div>
     </div>
   </section>

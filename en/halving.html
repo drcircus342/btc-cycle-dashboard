@@ -12,10 +12,10 @@
 <meta name="google-adsense-account" content="ca-pub-5269886012356494">
 <meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
 <meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
-<title>Bitcoin Halving Countdown — 4-Year Cycle Investment Simulator | BT Cycle</title>
-<meta name="description" content="Count the blocks left until the 5th Bitcoin halving (block 1,050,000) in real time, compare the last four halving cycles on a 1.0× normalized chart, and backtest low-buy/high-sell rules on 2015–2026 weekly data. Free, no sign-up.">
+<title>Bitcoin Halving Countdown &amp; 4-Year Cycle Comparison | BT Cycle</title>
+<meta name="description" content="Blocks left to the 5th halving, four past cycles overlaid on one chart, and a 2015–2026 backtest of low-buy, high-sell rules. Free, no sign-up.">
 <meta name="keywords" content="bitcoin halving, halving countdown, 4 year cycle, fifth halving, bitcoin cycle investing, halving backtest, block reward, 1050000">
-<meta name="author" content="BT Cycle editorial">
+<meta name="author" content="Chiyong Kim | BT Cycle operator">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.bitcyclelab.com/en/halving.html">
 <link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/halving.html">
@@ -24,14 +24,14 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BT Cycle">
-<meta property="og:title" content="Bitcoin Halving Countdown — 4-Year Cycle Investment Simulator">
-<meta property="og:description" content="Blocks left to the 5th halving, four cycles compared, and a halving-cycle strategy backtest in one screen.">
+<meta property="og:title" content="Bitcoin Halving Countdown &amp; 4-Year Cycle Comparison | BT Cycle">
+<meta property="og:description" content="Blocks left to the 5th halving, four past cycles overlaid on one chart, and a 2015–2026 backtest of low-buy, high-sell rules. Free, no sign-up.">
 <meta property="og:url" content="https://www.bitcyclelab.com/en/halving.html">
 <meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Bitcoin Halving Countdown | BT Cycle">
-<meta name="twitter:description" content="Blocks to the next halving + normalized cycle chart + halving strategy backtest.">
+<meta name="twitter:title" content="Bitcoin Halving Countdown &amp; Cycle Simulator">
+<meta name="twitter:description" content="Blocks left to the 5th halving, four past cycles overlaid on one chart, and a 2015–2026 backtest of low-buy, high-sell rules. Free, no sign-up.">
 <meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
 
 <meta name="theme-color" content="#080b12">
@@ -45,14 +45,66 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "WebApplication",
-      "name": "Bitcoin Halving & 4-Year Cycle Investment Simulator",
+      "@type": "WebSite",
+      "@id": "https://www.bitcyclelab.com/en/#website",
+      "url": "https://www.bitcyclelab.com/en/",
+      "name": "BT Cycle",
+      "inLanguage": "en",
+      "description": "Free Bitcoin cycle dashboards and calculators"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.bitcyclelab.com/en/halving.html#app",
+      "name": "Bitcoin Halving Countdown & Cycle Simulator",
       "url": "https://www.bitcyclelab.com/en/halving.html",
       "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web browser",
+      "operatingSystem": "Web",
       "inLanguage": "en",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "description": "Calculates the blocks remaining until the 5th Bitcoin halving (block 1,050,000), normalizes the last four halving cycles to 1.0× for comparison, and backtests halving-cycle buy and sell rules on weekly data from 2015 to 2026."
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Counts the blocks left until the 5th Bitcoin halving (block 1,050,000), compares the last four halving cycles on a 1.0× normalized chart and backtests low-buy/high-sell rules on 2015–2026 weekly data.",
+      "featureList": [
+        "5th halving block countdown and expected date",
+        "Four past halving cycles normalized to 1.0×",
+        "Four-stage cycle clock",
+        "Low-buy / high-sell rule backtest"
+      ],
+      "author": {
+        "@id": "https://www.bitcyclelab.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.bitcyclelab.com/en/#website"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.bitcyclelab.com/#person",
+      "name": "Chiyong Kim",
+      "alternateName": "김치용",
+      "url": "https://www.bitcyclelab.com/en/about.html",
+      "jobTitle": "Operator, BT Cycle"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/en/halving.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bitcoin Halving Countdown",
+          "item": "https://www.bitcyclelab.com/en/halving.html"
+        }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -60,40 +112,51 @@
         {
           "@type": "Question",
           "name": "What is the Bitcoin halving and why does it happen every four years?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Bitcoin produces a block roughly every 10 minutes, and every 210,000 blocks the mining reward is cut in half. At a 10-minute average that is about 1,460 days, or four years. The reward has gone 50 → 25 → 12.5 → 6.25 → 3.125 BTC, and from the 5th halving (block 1,050,000) it becomes 1.5625 BTC." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bitcoin produces a block roughly every 10 minutes, and every 210,000 blocks the mining reward is cut in half. At a 10-minute average that is about 1,460 days, or four years. The reward has gone 50 → 25 → 12.5 → 6.25 → 3.125 BTC, and from the 5th halving (block 1,050,000) it becomes 1.5625 BTC."
+          }
         },
         {
           "@type": "Question",
           "name": "When is the next (5th) halving?",
-          "acceptedAnswer": { "@type": "Answer", "text": "It happens at block height 1,050,000. On 9 December 2026 the chain height was about 979,000, leaving a little over 70,000 blocks. At recent average block times and the 10-minute target that points to the first half of 2028 (around April–May). The real date shifts by weeks or months with block production speed." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It happens at block height 1,050,000. On 9 December 2026 the chain height was about 979,000, leaving a little over 70,000 blocks. At recent average block times and the 10-minute target that points to the first half of 2028 (around April–May). The real date shifts by weeks or months with block production speed."
+          }
         },
         {
           "@type": "Question",
           "name": "How many months after a halving did the cycle peak arrive?",
-          "acceptedAnswer": { "@type": "Answer", "text": "12.2 months in 2013 (4 Dec), 17.3 months in 2017 (17 Dec), 18.0 months in 2021 (10 Nov) and 17.6 months in 2025 (6 Oct). The four average about 16.3 months, and excluding the first they cluster at 17–18 months. Four observations are not a law." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "12.2 months in 2013 (4 Dec), 17.3 months in 2017 (17 Dec), 18.0 months in 2021 (10 Nov) and 17.6 months in 2025 (6 Oct). The four average about 16.3 months, and excluding the first they cluster at 17–18 months. Four observations are not a law."
+          }
         },
         {
           "@type": "Question",
           "name": "Where are we in the four-year cycle right now?",
-          "acceptedAnswer": { "@type": "Answer", "text": "As of 9 December 2026 it has been 963 days, about 31.6 months, since the 4th halving on 20 April 2024. In the four-phase framework used on this page that is phase 3, the bear market and bottom formation window of 18–34 months. The decline from the October 2025 peak has run 428 days with a drawdown of -63.4%." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As of 9 December 2026 it has been 963 days, about 31.6 months, since the 4th halving on 20 April 2024. In the four-phase framework used on this page that is phase 3, the bear market and bottom formation window of 18–34 months. The decline from the October 2025 peak has run 428 days with a drawdown of -63.4%."
+          }
         },
         {
           "@type": "Question",
           "name": "What does the cycle strategy simulator calculate?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Using 624 weekly closes from January 2015 to 8 December 2026, it invests the same initial capital and monthly contribution under different buy and sell timing rules, then reports the final value, total return, CAGR and maximum drawdown. Fees, taxes and slippage are not included, and idle cash earns 0%." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Using 624 weekly closes from January 2015 to 8 December 2026, it invests the same initial capital and monthly contribution under different buy and sell timing rules, then reports the final value, total return, CAGR and maximum drawdown. Fees, taxes and slippage are not included, and idle cash earns 0%."
+          }
         },
         {
           "@type": "Question",
           "name": "Should I just copy a strategy that worked in the past?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. A backtest is one path through one large uptrend and does not guarantee future prices. Some analysis suggests halving impact has weakened now that new issuance is under 1% of total supply. Use past numbers to test your rules, not to predict returns; every investment decision and its consequences are your own." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A backtest is one path through one large uptrend and does not guarantee future prices. Some analysis suggests halving impact has weakened now that new issuance is under 1% of total supply. Use past numbers to test your rules, not to predict returns; every investment decision and its consequences are your own."
+          }
         }
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "BT Cycle", "item": "https://www.bitcyclelab.com/en/" },
-        { "@type": "ListItem", "position": 2, "name": "Halving & 4-year cycle", "item": "https://www.bitcyclelab.com/en/halving.html" }
       ]
     }
   ]
@@ -561,6 +624,62 @@
           <li>Cycle strategies <strong>sit in cash for long stretches.</strong> Because 2015–2026 was a strong uptrend, that waiting cost shows up clearly in the result.</li>
           <li>A rule that worked once is not a promise. Since 2024 many analysts argue spot ETF flows matter more than the halving itself.</li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="formula">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Formula &amp; reading</span>
+          <h2>The maths behind the countdown and the overlay</h2>
+          <p>Blocks remaining, the expected date, the 1.0× normalization and the backtest return, each written out.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>① Formulas</h3>
+          <p class="small muted mb-0">Blocks to the 5th halving</p>
+          <p class="mono small">1,050,000 − current block height</p>
+          <p class="small muted mb-0">Expected date</p>
+          <p class="mono small">blocks left × average block time</p>
+          <p class="small muted mb-0">Halving-normalized index</p>
+          <p class="mono small">price ÷ weekly close before the halving</p>
+          <p class="small muted mb-0">Compound annual growth (CAGR)</p>
+          <p class="mono small mb-0">(final value ÷ invested)^(1 ÷ years) − 1</p>
+        </div>
+
+        <div class="card">
+          <h3>② Worked example</h3>
+          <div class="kv"><span>Block height (Dec 9, 2026)</span><span>about 979,000</span></div>
+          <div class="kv"><span>Blocks left × 10 min</span><span>71,000 × 10 min ≈ 493 days</span></div>
+          <div class="kv"><span>Expected date</span><span>first half of 2028 (April–May)</span></div>
+          <div class="kv"><span>Since the 4th halving</span><span>963 days (31.6 months) → stage ③</span></div>
+          <div class="kv"><span>1.0× baseline</span><span>weekly close before Apr 20, 2024</span></div>
+          <p class="small muted mt-2 mb-0">Block height comes from mempool.space; if the API fails the page shows the last good value and its timestamp.</p>
+        </div>
+
+        <div class="card">
+          <h3>③ Where the reading goes wrong</h3>
+          <ul class="small muted">
+            <li><strong>The halving date is not fixed.</strong> Faster or slower blocks move it by weeks to months.</li>
+            <li><strong>There are only four samples.</strong> The 16.3-month average to the peak is an observation, not a law.</li>
+            <li><strong>A 1.0× overlay aligns only the start.</strong> Shapes are comparable; absolute prices are not.</li>
+            <li><strong>The backtest has no opportunity cost, fees or taxes.</strong> Cash waiting on the sidelines is not charged for the wait.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout mt-2">
+        <h3>Next tool</h3>
+        <p>
+          To place the cycle in the indicators, the <a href="/en/">bottom similarity dashboard</a> scores eight of them
+          and the <a href="/en/peak.html">peak dashboard</a> scores seven. Dates of past peaks and lows are in the
+          <a href="/en/guides/halving-cycle-timing.html">halving timing guide</a>, and the effect of ETF flows is in the
+          <a href="/en/guides/halving-cycle-etf.html">halving in the ETF era</a> guide.
+        </p>
       </div>
     </div>
   </section>

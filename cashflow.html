@@ -12,10 +12,10 @@
 <meta name="google-adsense-account" content="ca-pub-5269886012356494">
 <meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
 <meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
-<title>월배당 현금흐름 계산기 — 월 500만 원에 필요한 원금 역산 | 비트사이클</title>
-<meta name="description" content="목표 월 현금흐름(예: 500만 원)을 배당소득세 15.4% 반영 세후 기준으로 받으려면 필요한 투자 원금을 배당률별로 역산하고, 현재 자산과 월 적립금으로 목표 달성 시점을 연도별 차트로 시뮬레이션합니다. 설치 없이 무료.">
+<title>배당금 계산기 | 목표 월 현금흐름에 필요한 투자 원금 | 비트사이클</title>
+<meta name="description" content="목표 월 현금흐름을 세후 기준으로 환산해 필요한 투자 원금을 배당률별로 역산합니다. 현재 자산과 월 적립금으로 목표 시점을 연도별로 계산하고, 배당소득세 15.4% 단순 가정과 2,000만 원 종합과세 기준도 함께 안내합니다.">
 <meta name="keywords" content="월배당, 배당 현금흐름, 필요 원금 계산기, 배당소득세 15.4%, 배당 재투자, DRIP, 금융소득종합과세, 은퇴 현금흐름, 배당률 계산">
-<meta name="author" content="비트사이클 편집팀">
+<meta name="author" content="김치용 | 비트사이클 운영자">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.bitcyclelab.com/cashflow.html">
 <link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/cashflow.html">
@@ -24,14 +24,14 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="비트사이클">
-<meta property="og:title" content="월배당 현금흐름 목표 계산기 — 월 500만 원에 필요한 원금은?">
-<meta property="og:description" content="세후 기준 목표 월 현금흐름에서 필요한 투자 원금을 역산하고, 현재 자산·월 적립금으로 목표 달성 시점을 시뮬레이션합니다.">
+<meta property="og:title" content="배당금 계산기 | 목표 월 현금흐름에 필요한 투자 원금 | 비트사이클">
+<meta property="og:description" content="목표 월 현금흐름을 세후 기준으로 환산해 필요한 투자 원금을 배당률별로 역산합니다. 현재 자산과 월 적립금으로 목표 시점을 연도별로 계산하고, 배당소득세 15.4% 단순 가정과 2,000만 원 종합과세 기준도 함께 안내합니다.">
 <meta property="og:url" content="https://www.bitcyclelab.com/cashflow.html">
 <meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="월배당 현금흐름 목표 계산기 | 비트사이클">
-<meta name="twitter:description" content="목표 월 현금흐름에 필요한 원금 역산 + 연도별 달성 시뮬레이터. 배당소득세 15.4% 반영.">
+<meta name="twitter:title" content="배당금 계산기 — 목표 월 현금흐름 역산">
+<meta name="twitter:description" content="목표 월 현금흐름을 세후 기준으로 환산해 필요한 투자 원금을 배당률별로 역산합니다. 현재 자산과 월 적립금으로 목표 시점을 연도별로 계산하고, 배당소득세 15.4% 단순 가정과 2,000만 원 종합과세 기준도 함께 안내합니다.">
 <meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
 
 <meta name="theme-color" content="#080b12">
@@ -44,14 +44,68 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "WebApplication",
-      "name": "월배당 현금흐름 목표 계산기",
+      "@type": "WebSite",
+      "@id": "https://www.bitcyclelab.com/#website",
+      "url": "https://www.bitcyclelab.com/",
+      "name": "비트사이클",
+      "inLanguage": "ko-KR",
+      "description": "비트코인 사이클 지표와 계산기를 제공하는 무료 대시보드"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.bitcyclelab.com/cashflow.html#app",
+      "name": "배당금 계산기 — 목표 월 현금흐름 역산",
       "url": "https://www.bitcyclelab.com/cashflow.html",
       "applicationCategory": "FinanceApplication",
-      "operatingSystem": "웹 브라우저",
+      "operatingSystem": "Web",
       "inLanguage": "ko-KR",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-      "description": "목표 월 현금흐름을 세후 기준으로 환산해 필요한 투자 원금을 배당률별로 역산하고, 현재 자산과 월 적립금으로 목표 달성 시점을 연도별로 시뮬레이션하는 무료 웹 도구."
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "목표 월 현금흐름을 세후 기준으로 환산해 필요한 투자 원금을 배당률별로 역산하고, 현재 자산과 월 적립금으로 목표 달성 시점을 연도별로 시뮬레이션하는 무료 웹 도구.",
+      "featureList": [
+        "목표 월 현금흐름 → 필요 원금 역산",
+        "배당률 3~6%별 원금 비교",
+        "배당소득세 15.4% 단순 가정 안내",
+        "금융소득 2,000만 원 종합과세 경고",
+        "현재 자산·월 적립금 기준 목표 시점 계산",
+        "배당 재투자(DRIP) 비교"
+      ],
+      "author": {
+        "@id": "https://www.bitcyclelab.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.bitcyclelab.com/#website"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.bitcyclelab.com/#person",
+      "name": "김치용",
+      "alternateName": "Chiyong Kim",
+      "url": "https://www.bitcyclelab.com/about.html",
+      "jobTitle": "비트사이클 운영자"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/cashflow.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "비트사이클",
+          "item": "https://www.bitcyclelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "배당금 계산기",
+          "item": "https://www.bitcyclelab.com/cashflow.html"
+        }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -59,35 +113,43 @@
         {
           "@type": "Question",
           "name": "월 500만 원 배당을 받으려면 원금이 얼마나 필요한가요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "배당소득세 15.4%를 뗀 세후 500만 원을 매달 받으려면 세전 배당이 연 7,092만 원 필요하고, 배당률 4% 기준 투자 원금은 약 17억 7,300만 원입니다. 세전 500만 원이 목표라면 원금은 15억 원입니다. 배당률이 3%면 약 23억 6,400만 원, 5%면 약 14억 1,800만 원으로 달라집니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "배당소득세 15.4%를 뗀 세후 500만 원을 매달 받으려면 세전 배당이 연 7,092만 원 필요하고, 배당률 4% 기준 투자 원금은 약 17억 7,300만 원입니다. 세전 500만 원이 목표라면 원금은 15억 원입니다. 배당률이 3%면 약 23억 6,400만 원, 5%면 약 14억 1,800만 원으로 달라집니다."
+          }
         },
         {
           "@type": "Question",
           "name": "배당소득세 15.4%는 어떻게 계산되나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "배당소득에는 소득세 14%와 그 10%에 해당하는 지방소득세 1.4%가 붙어 15.4%가 원천징수됩니다. 세전 배당 1,000만 원이면 154만 원을 떼고 846만 원을 받습니다. 이 원천징수로 납세가 종결되는 분리과세이며, 금융소득이 연 2,000만 원을 넘으면 다음 해 5월 종합소득세 신고 대상이 됩니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "배당소득에는 소득세 14%와 그 10%에 해당하는 지방소득세 1.4%가 붙어 15.4%가 원천징수됩니다. 세전 배당 1,000만 원이면 154만 원을 떼고 846만 원을 받습니다. 이 원천징수로 납세가 종결되는 분리과세이며, 금융소득이 연 2,000만 원을 넘으면 다음 해 5월 종합소득세 신고 대상이 됩니다."
+          }
         },
         {
           "@type": "Question",
           "name": "금융소득종합과세 기준은 얼마인가요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "이자와 배당을 합친 금융소득이 연 2,000만 원을 넘으면 다른 소득과 합산해 6~45%의 누진세율로 종합과세됩니다. 배당률 4% 기준 원금 5억 원이면 세전 배당이 2,000만 원이라 경계선에 걸립니다. 원천징수된 15.4%는 선납으로 처리되고, 5월에 차액을 정산합니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이자와 배당을 합친 금융소득이 연 2,000만 원을 넘으면 다른 소득과 합산해 6~45%의 누진세율로 종합과세됩니다. 배당률 4% 기준 원금 5억 원이면 세전 배당이 2,000만 원이라 경계선에 걸립니다. 원천징수된 15.4%는 선납으로 처리되고, 5월에 차액을 정산합니다."
+          }
         },
         {
           "@type": "Question",
           "name": "배당 재투자(DRIP)는 결과를 얼마나 바꾸나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "배당을 현금으로 쓰지 않고 다시 사들이면 그만큼 원금이 커져 다음 배당도 늘어납니다. 배당률 4%, 자산상승률 5%, 10년 조건에서 재투자를 켜면 끈 경우보다 최종 자산이 20~30%가량 커지는 것으로 계산됩니다. 차이는 기간이 길수록 벌어집니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "배당을 현금으로 쓰지 않고 다시 사들이면 그만큼 원금이 커져 다음 배당도 늘어납니다. 배당률 4%, 자산상승률 5%, 10년 조건에서 재투자를 켜면 끈 경우보다 최종 자산이 20~30%가량 커지는 것으로 계산됩니다. 차이는 기간이 길수록 벌어집니다."
+          }
         },
         {
           "@type": "Question",
           "name": "계산기 결과를 그대로 믿어도 되나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 배당률과 자산상승률이 매년 똑같이 유지된다고 가정한 단순 모델입니다. 실제 배당은 감액·중단될 수 있고 주가는 하락할 수 있으며, 세법과 환율도 바뀝니다. 목표를 세우는 참고값으로만 쓰고, 투자 판단과 책임은 본인에게 있습니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 배당률과 자산상승률이 매년 똑같이 유지된다고 가정한 단순 모델입니다. 실제 배당은 감액·중단될 수 있고 주가는 하락할 수 있으며, 세법과 환율도 바뀝니다. 목표를 세우는 참고값으로만 쓰고, 투자 판단과 책임은 본인에게 있습니다."
+          }
         }
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "비트사이클", "item": "https://www.bitcyclelab.com/" },
-        { "@type": "ListItem", "position": 2, "name": "월배당 현금흐름 계산기", "item": "https://www.bitcyclelab.com/cashflow.html" }
       ]
     }
   ]
@@ -392,6 +454,60 @@
           그해 배당금은 그해 평균 자산 × 배당률로 계산하고, 15.4%를 뗀 뒤 재투자 여부를 적용합니다.
           세율 15.4%는 국내 상장 배당소득을 가정한 단순 가정치입니다.
           수수료·거래세·환율 변동은 넣지 않았습니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 계산식과 해석 ============================ -->
+  <section class="section" id="formula">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Formula &amp; Reading</span>
+          <h2>필요 원금은 어떻게 역산하나</h2>
+          <p>화면의 원금과 시점을 손으로 검산할 수 있도록 계산식과 기본 예시를 적었습니다.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>① 계산식</h3>
+          <p class="small muted mb-0">필요 원금</p>
+          <p class="mono small">목표 월액 × 12 ÷ (1 − 세율) ÷ 배당률</p>
+          <p class="small muted mb-0">세전으로 필요한 연 배당</p>
+          <p class="mono small">목표 월액 × 12 ÷ (1 − 0.154)</p>
+          <p class="small muted mb-0">배당 재투자 시 다음 해 배당</p>
+          <p class="mono small mb-0">(연말 자산 + 재투자분) × 배당률</p>
+        </div>
+
+        <div class="card">
+          <h3>② 실제 입력 예시</h3>
+          <div class="kv"><span>목표 월 500만 원 · 세후</span><span>세전 연 7,092만 원</span></div>
+          <div class="kv"><span>배당률 4%</span><span>원금 약 17억 7,300만 원</span></div>
+          <div class="kv"><span>배당률 3%</span><span>원금 약 23억 6,400만 원</span></div>
+          <div class="kv"><span>배당률 5%</span><span>원금 약 14억 1,800만 원</span></div>
+          <div class="kv"><span>세전 500만 원이 목표라면</span><span>4% 기준 원금 15억 원</span></div>
+          <p class="small muted mt-2 mb-0">계산기에 목표 월액과 배당률을 넣으면 같은 역산이 즉시 나옵니다.</p>
+        </div>
+
+        <div class="card">
+          <h3>③ 오해하기 쉬운 점</h3>
+          <ul class="small muted">
+            <li><strong>15.4%는 단순 가정치입니다.</strong> 미국 상장 ETF는 현지 원천징수와 외국납부세액공제로 세후 금액이 달라집니다.</li>
+            <li><strong>2,000만 원을 넘으면 세율이 달라집니다.</strong> 4% 기준 원금 5억 원이 종합과세 경계선입니다.</li>
+            <li><strong>배당률은 총수익률이 아닙니다.</strong> 배당 5%를 받아도 주가가 10% 빠지면 총수익은 마이너스입니다.</li>
+            <li><strong>물가·환율·수수료는 빠져 있습니다.</strong> 10년 뒤 500만 원은 오늘보다 적게 삽니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout mt-2">
+        <h3>다음 도구 · 가이드</h3>
+        <p>
+          국내·해외 상품의 세후 차이는 <a href="/guides/dividend-etf-monthly-income.html">배당 ETF 세후 계산 가이드</a>,
+          계좌 설계는 <a href="/guides/pension-isa-sp500-vs-btc-etf.html">연금저축·ISA·ETF 비교</a>에 정리했습니다.
+          배당 자산과 비트코인의 수익률·낙폭을 같은 기간으로 비교하려면 <a href="/strategies.html">전략 비교·백테스트</a>를 쓰세요.
         </p>
       </div>
     </div>

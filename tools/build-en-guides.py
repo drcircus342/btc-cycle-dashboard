@@ -61,18 +61,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="apple-touch-icon" href="/assets/img/favicon.svg">
 <link rel="stylesheet" href="/assets/css/style.css">
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": %%JSON_HEADLINE%%,
-  "description": %%JSON_DESC%%,
-  "inLanguage": "en",
-  "datePublished": "2026-12-09",
-  "dateModified": "2026-12-09",
-  "author": { "@type": "Person", "name": "Chiyong Kim", "url": "https://www.bitcyclelab.com/en/about.html", "jobTitle": "BitCycleLab operator" },
-  "publisher": { "@type": "Organization", "name": "BT Cycle" },
-  "mainEntityOfPage": "%%URL%%"
-}
+%%LD_JSON%%
 </script>
 </head>
 <body>
@@ -149,6 +138,39 @@ FOOTER = """
 """
 
 
+def ld_json(url, og_title, desc):
+    """Article (or CollectionPage for the hub) plus the Home → Guides → page trail."""
+    import json
+    title = og_title.replace("&amp;", "&")
+    plain = desc.replace("&amp;", "&")
+    is_hub = url.endswith("/en/guides/")
+    crumbs = [
+        {"@type": "ListItem", "position": 1, "name": "BT Cycle", "item": f"{SITE}/en/"},
+        {"@type": "ListItem", "position": 2, "name": "Guides", "item": f"{SITE}/en/guides/"},
+    ]
+    if is_hub:
+        main = {"@type": "CollectionPage", "name": title, "url": url, "inLanguage": "en",
+                "description": plain}
+    else:
+        crumbs.append({"@type": "ListItem", "position": 3, "name": title, "item": url})
+        main = {
+            "@type": "Article", "headline": title, "description": plain, "inLanguage": "en",
+            "datePublished": "2026-12-09", "dateModified": "2026-12-09",
+            "author": {"@type": "Person", "name": "Chiyong Kim", "url": f"{SITE}/en/about.html",
+                       "jobTitle": "BitCycleLab operator"},
+            "publisher": {"@type": "Organization", "name": "BT Cycle"},
+            "mainEntityOfPage": url,
+        }
+    main["isPartOf"] = {"@type": "WebSite", "@id": f"{SITE}/en/#website",
+                        "name": "BT Cycle", "url": f"{SITE}/en/"}
+    graph = {
+        "@context": "https://schema.org",
+        "@graph": [main, {"@type": "BreadcrumbList", "@id": url + "#breadcrumb",
+                           "itemListElement": crumbs}],
+    }
+    return json.dumps(graph, ensure_ascii=False, indent=2)
+
+
 def page(slug, ko_slug, title, og_title, desc, body):
     if slug == "index.html":
         url = f"{SITE}/en/guides/"
@@ -156,7 +178,6 @@ def page(slug, ko_slug, title, og_title, desc, body):
     else:
         url = f"{SITE}/en/guides/{slug}"
         ko_url = f"{SITE}/guides/{ko_slug}"
-    import json
     head = HEAD
     for key, val in (
         ("%%TITLE%%", title),
@@ -165,8 +186,7 @@ def page(slug, ko_slug, title, og_title, desc, body):
         ("%%URL%%", url),
         ("%%KO_URL%%", ko_url),
         ("%%KO_PATH%%", "/guides/" + ("" if ko_slug == "index.html" else ko_slug)),
-        ("%%JSON_HEADLINE%%", json.dumps(og_title.replace("&amp;", "&"), ensure_ascii=False)),
-        ("%%JSON_DESC%%", json.dumps(desc.replace("&amp;", "&"), ensure_ascii=False)),
+        ("%%LD_JSON%%", ld_json(url, og_title, desc)),
     ):
         head = head.replace(key, val)
     return head + body + FOOTER

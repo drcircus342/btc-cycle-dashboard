@@ -12,10 +12,10 @@
 <meta name="google-adsense-account" content="ca-pub-5269886012356494">
 <meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
 <meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
-<title>비트코인 고점 예측 대시보드 — 과열 점수·사이클 배수·피보나치 확장 | 비트사이클</title>
-<meta name="description" content="온체인·시장 지표 7종을 가중 합산한 과열 점수(0~100, 통계적 확률 아님)와 구간 판정, 역대 사이클 상승 배수 시뮬레이터, 피보나치 확장 목표가, 분할 익절 계산기를 한 화면에서. 공포·탐욕지수와 200주선은 자동 조회합니다. 설치 없이 무료.">
+<title>비트코인 고점 과열 지표 | MVRV·Puell·공포탐욕 점수 계산 | 비트사이클</title>
+<meta name="description" content="MVRV·Puell·Pi Cycle·200주선·공포탐욕·NUPL·펀딩비 7종을 가중 합산한 과열 점수(0~100)와 구간 판정, 사이클 상승 배수 목표가, 피보나치 확장, 분할 익절 계산기. 반영한 지표 수와 마지막 갱신 시각을 함께 보여 줍니다.">
 <meta name="keywords" content="비트코인 고점, 고점 예측, MVRV Z-Score, Puell Multiple, Pi Cycle Top, 200주 이동평균, 공포탐욕지수, NUPL, 펀딩비, 피보나치 확장, 분할 익절, 사이클 상승 배수">
-<meta name="author" content="비트사이클 편집팀">
+<meta name="author" content="김치용 | 비트사이클 운영자">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.bitcyclelab.com/peak.html">
 <link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/peak.html">
@@ -24,14 +24,14 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="비트사이클">
-<meta property="og:title" content="비트코인 고점 예측 대시보드 — 과열 점수·사이클 배수·피보나치 확장">
-<meta property="og:description" content="지표 7종 가중 합산 과열 점수(0~100, 통계적 확률 아님), 사이클 상승 배수 시뮬레이터, 피보나치 확장 목표가, 분할 익절 계산기. 공포·탐욕지수·200주선 자동 조회.">
+<meta property="og:title" content="비트코인 고점 과열 지표 | MVRV·Puell·공포탐욕 점수 계산 | 비트사이클">
+<meta property="og:description" content="MVRV·Puell·Pi Cycle·200주선·공포탐욕·NUPL·펀딩비 7종을 가중 합산한 과열 점수(0~100)와 구간 판정, 사이클 상승 배수 목표가, 피보나치 확장, 분할 익절 계산기. 반영한 지표 수와 마지막 갱신 시각을 함께 보여 줍니다.">
 <meta property="og:url" content="https://www.bitcyclelab.com/peak.html">
 <meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="비트코인 고점 예측 대시보드 | 비트사이클">
-<meta name="twitter:description" content="과열 지표 7종으로 계산하는 과열 점수 + 사이클 배수·피보나치 확장·분할 익절 계산기.">
+<meta name="twitter:title" content="비트코인 고점 과열 지표 대시보드">
+<meta name="twitter:description" content="MVRV·Puell·Pi Cycle·200주선·공포탐욕·NUPL·펀딩비 7종을 가중 합산한 과열 점수(0~100)와 구간 판정, 사이클 상승 배수 목표가, 피보나치 확장, 분할 익절 계산기. 반영한 지표 수와 마지막 갱신 시각을 함께 보여 줍니다.">
 <meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
 
 <meta name="theme-color" content="#080b12">
@@ -46,14 +46,68 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "WebApplication",
-      "name": "비트코인 고점 예측 대시보드",
+      "@type": "WebSite",
+      "@id": "https://www.bitcyclelab.com/#website",
+      "url": "https://www.bitcyclelab.com/",
+      "name": "비트사이클",
+      "inLanguage": "ko-KR",
+      "description": "비트코인 사이클 지표와 계산기를 제공하는 무료 대시보드"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.bitcyclelab.com/peak.html#app",
+      "name": "비트코인 고점 과열 지표 대시보드",
       "url": "https://www.bitcyclelab.com/peak.html",
       "applicationCategory": "FinanceApplication",
-      "operatingSystem": "웹 브라우저",
+      "operatingSystem": "Web",
       "inLanguage": "ko-KR",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-      "description": "온체인·시장 지표 7종을 가중 합산한 과열 점수(0~100, 통계적 확률 아님), 사이클 상승 배수 시뮬레이터, 피보나치 확장 목표가, 과열 체크리스트, 분할 익절 계산기를 제공하는 무료 웹 도구."
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "온체인·시장 지표 7종을 가중 합산한 과열 점수(0~100, 통계적 확률 아님), 사이클 상승 배수 시뮬레이터, 피보나치 확장 목표가, 과열 체크리스트, 분할 익절 계산기를 제공하는 무료 웹 도구.",
+      "featureList": [
+        "지표 7종 가중 합산 과열 점수",
+        "반영 지표 수·마지막 갱신 시각 표시",
+        "사이클 상승 배수 목표가 시뮬레이터",
+        "피보나치 확장 목표가 계산기",
+        "고점 과열 체크리스트",
+        "분할 익절 시뮬레이터"
+      ],
+      "author": {
+        "@id": "https://www.bitcyclelab.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.bitcyclelab.com/#website"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.bitcyclelab.com/#person",
+      "name": "김치용",
+      "alternateName": "Chiyong Kim",
+      "url": "https://www.bitcyclelab.com/about.html",
+      "jobTitle": "비트사이클 운영자"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/peak.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "비트사이클",
+          "item": "https://www.bitcyclelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "비트코인 고점 과열 지표",
+          "item": "https://www.bitcyclelab.com/peak.html"
+        }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -106,13 +160,6 @@
             "text": "아닙니다. 이 도구는 과거 고점에서 자주 관측된 조건과 입력한 가정을 계산할 뿐 미래 가격을 예측하지 않습니다. 지표 값은 제공처마다 다르고 갱신도 늦습니다. 투자 판단과 그 결과에 대한 책임은 투자자 본인에게 있습니다."
           }
         }
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "비트사이클", "item": "https://www.bitcyclelab.com/" },
-        { "@type": "ListItem", "position": 2, "name": "고점 예측 대시보드", "item": "https://www.bitcyclelab.com/peak.html" }
       ]
     }
   ]
@@ -639,6 +686,62 @@
         </div>
       </div>
       <p class="table-hint">좌우로 넘기면 원화 수령액까지 볼 수 있습니다 →</p>
+    </div>
+  </section>
+
+  <!-- ============================ 계산식과 해석 ============================ -->
+  <section class="section" id="formula">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Formula &amp; Reading</span>
+          <h2>점수와 목표가는 어떻게 계산되나</h2>
+          <p>가중치·배수·확장 공식을 그대로 적었습니다. 화면의 숫자를 손으로 다시 계산해 볼 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>① 계산식</h3>
+          <p class="small muted mb-0">과열 점수 (입력한 지표만)</p>
+          <p class="mono small">Σ(지표 점수 × 가중치) ÷ Σ가중치</p>
+          <p class="small muted mb-0">가중치</p>
+          <p class="mono small">MVRV 20 · Puell 14 · Pi Cycle 14 ·<br>200주선 14 · NUPL 14 · 공포탐욕 12 · 펀딩비 12</p>
+          <p class="small muted mb-0">사이클 배수 목표가</p>
+          <p class="mono small">현재 사이클 저점 × 배수</p>
+          <p class="small muted mb-0">피보나치 확장 목표가</p>
+          <p class="mono small mb-0">저점 + (고점 − 저점) × 1.618</p>
+        </div>
+
+        <div class="card">
+          <h3>② 실제 입력 예시</h3>
+          <div class="kv"><span>사이클 저점 (2026.12.08)</span><span>$46,159</span></div>
+          <div class="kv"><span>3배 시나리오</span><span>$46,159 × 3 = $138,477</span></div>
+          <div class="kv"><span>1.618 확장</span><span>46,159 + 79,921 × 1.618 = $175,471</span></div>
+          <div class="kv"><span>공포탐욕·200주선만 입력</span><span>가중치 합 26으로 100점 환산</span></div>
+          <p class="small muted mt-2 mb-0">입력한 지표가 적을수록 점수는 남은 가중치에 맞춰 다시 늘어납니다. 그래서 <strong>반영 지표 수를 함께 봐야</strong> 합니다.</p>
+        </div>
+
+        <div class="card">
+          <h3>③ 오해하기 쉬운 점</h3>
+          <ul class="small muted">
+            <li><strong>2/7 점수와 과거 고점의 7/7 점수는 비교할 수 없습니다.</strong> 지표를 더 입력하기 전까지는 참고값으로만 보세요.</li>
+            <li><strong>사이클 배수는 계속 줄었습니다.</strong> 567 → 130 → 22 → 8.1배. 3배는 가정이지 목표가 아닙니다.</li>
+            <li><strong>확장 목표가는 예측이 아닙니다.</strong> 가격이 그 자리에서 멈출 이유를 보장하지 않습니다.</li>
+            <li><strong>자동 조회값과 직접 입력값은 기준 시각이 다릅니다.</strong> 점수 옆의 갱신 시각과 상태 표시를 함께 보세요.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout mt-2">
+        <h3>다음 도구</h3>
+        <p>
+          지금이 바닥권인지 먼저 보고 싶다면 <a href="/">저점 유사도 대시보드</a>에서 같은 방식의 8개 지표를 확인하세요.
+          고점 이후 시간은 <a href="/halving.html">반감기 사이클</a>, 익절 규칙은
+          <a href="/guides/profit-taking-playbook.html">분할 익절 매뉴얼</a>, 다른 사람들의 매도 규칙은
+          <a href="/strategies.html">전략 비교·백테스트</a>에 정리했습니다.
+        </p>
+      </div>
     </div>
   </section>
 

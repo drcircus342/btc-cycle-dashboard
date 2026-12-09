@@ -12,10 +12,10 @@
 <meta name="google-adsense-account" content="ca-pub-5269886012356494">
 <meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
 <meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
-<title>Bitcoin Cycle Peak Predictor — 7-Indicator Overheating Score &amp; Profit-Taking Simulator | BT Cycle</title>
-<meta name="description" content="A weighted 0–100 overheating score built from MVRV, Puell, Pi Cycle, the 200-week MA, Fear &amp; Greed, NUPL and funding. Plus cycle multiple targets, Fibonacci extensions and a staged profit-taking simulator. Fear &amp; Greed and the 200-week MA load automatically.">
+<title>Bitcoin Peak Indicators: MVRV, Puell &amp; Fear-Greed Score | BT Cycle</title>
+<meta name="description" content="A 0–100 overheating score from MVRV, Puell, Pi Cycle, the 200W MA, Fear &amp; Greed and funding, with cycle targets and a staged profit-taking simulator.">
 <meta name="keywords" content="bitcoin peak, cycle top, MVRV Z-Score, Puell Multiple, Pi Cycle Top, 200-week moving average, fear and greed, NUPL, funding rate, fibonacci extension, take profit">
-<meta name="author" content="BT Cycle editorial">
+<meta name="author" content="Chiyong Kim | BT Cycle operator">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.bitcyclelab.com/en/peak.html">
 <link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/peak.html">
@@ -24,14 +24,14 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BT Cycle">
-<meta property="og:title" content="Bitcoin Cycle Peak Predictor — Overheating Score &amp; Profit-Taking Simulator">
-<meta property="og:description" content="Seven weighted indicators, cycle multiples, Fibonacci extensions and a staged exit simulator.">
+<meta property="og:title" content="Bitcoin Peak Indicators: MVRV, Puell &amp; Fear-Greed Score | BT Cycle">
+<meta property="og:description" content="A 0–100 overheating score from MVRV, Puell, Pi Cycle, the 200W MA, Fear &amp; Greed and funding, with cycle targets and a staged profit-taking simulator.">
 <meta property="og:url" content="https://www.bitcyclelab.com/en/peak.html">
 <meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Bitcoin Peak Predictor | BT Cycle">
-<meta name="twitter:description" content="Overheating score from 7 indicators + cycle multiple + staged profit taking.">
+<meta name="twitter:title" content="Bitcoin Peak Overheating Dashboard">
+<meta name="twitter:description" content="A 0–100 overheating score from MVRV, Puell, Pi Cycle, the 200W MA, Fear &amp; Greed and funding, with cycle targets and a staged profit-taking simulator.">
 <meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
 
 <meta name="theme-color" content="#080b12">
@@ -46,14 +46,68 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "WebApplication",
-      "name": "Bitcoin Cycle Peak Predictor",
+      "@type": "WebSite",
+      "@id": "https://www.bitcyclelab.com/en/#website",
+      "url": "https://www.bitcyclelab.com/en/",
+      "name": "BT Cycle",
+      "inLanguage": "en",
+      "description": "Free Bitcoin cycle dashboards and calculators"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.bitcyclelab.com/en/peak.html#app",
+      "name": "Bitcoin Peak Overheating Dashboard",
       "url": "https://www.bitcyclelab.com/en/peak.html",
       "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Any browser",
+      "operatingSystem": "Web",
       "inLanguage": "en",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "description": "Weighted overheating score from seven indicators, cycle multiple simulator, Fibonacci extension targets and a staged profit-taking calculator."
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "A weighted 0–100 overheating score from seven market and on-chain indicators (not a statistical probability), a cycle-multiple target simulator, Fibonacci extensions, an overheating checklist and a staged profit-taking simulator.",
+      "featureList": [
+        "Seven-indicator weighted overheating score",
+        "Coverage count and last-updated time",
+        "Cycle multiple targets",
+        "Fibonacci extension targets",
+        "Overheating checklist",
+        "Staged profit-taking simulator"
+      ],
+      "author": {
+        "@id": "https://www.bitcyclelab.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.bitcyclelab.com/en/#website"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.bitcyclelab.com/#person",
+      "name": "Chiyong Kim",
+      "alternateName": "김치용",
+      "url": "https://www.bitcyclelab.com/en/about.html",
+      "jobTitle": "Operator, BT Cycle"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/en/peak.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bitcoin Peak Indicators",
+          "item": "https://www.bitcyclelab.com/en/peak.html"
+        }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -61,40 +115,51 @@
         {
           "@type": "Question",
           "name": "How is the overheating score calculated?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Each of seven indicators is mapped to a 0–100 score over its own range and weighted: MVRV Z-Score 20, Puell Multiple 14, Pi Cycle Top ratio 14, 200-week MA multiple 14, NUPL 14, Fear & Greed 12 and funding 12. Indicators left empty are excluded and the remaining weights are rescaled to 100, so the page shows how many indicators the score used. A score near 100 means conditions are close to the combinations seen at past peaks; it is not a statistically calibrated probability or a buy/sell signal." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each of seven indicators is mapped to a 0–100 score over its own range and weighted: MVRV Z-Score 20, Puell Multiple 14, Pi Cycle Top ratio 14, 200-week MA multiple 14, NUPL 14, Fear & Greed 12 and funding 12. Indicators left empty are excluded and the remaining weights are rescaled to 100, so the page shows how many indicators the score used. A score near 100 means conditions are close to the combinations seen at past peaks; it is not a statistically calibrated probability or a buy/sell signal."
+          }
         },
         {
           "@type": "Question",
           "name": "What did the score read at past peaks?",
-          "acceptedAnswer": { "@type": "Answer", "text": "On the same model, roughly 100 in December 2017, 92 in November 2021 and 65 in October 2025. 2025 shows a peak can form without the indicators getting as hot, so no single score can confirm a top." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On the same model, roughly 100 in December 2017, 92 in November 2021 and 65 in October 2025. 2025 shows a peak can form without the indicators getting as hot, so no single score can confirm a top."
+          }
         },
         {
           "@type": "Question",
           "name": "Are the MVRV and Puell values live?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. There is no free public API for MVRV, Puell, the Pi Cycle ratio, NUPL or funding, so those fields start empty and stay out of the score until you enter a value. Only Fear & Greed and the 200-week MA multiple load automatically." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. There is no free public API for MVRV, Puell, the Pi Cycle ratio, NUPL or funding, so those fields start empty and stay out of the score until you enter a value. Only Fear & Greed and the 200-week MA multiple load automatically."
+          }
         },
         {
           "@type": "Question",
           "name": "Where does the 3× cycle multiple come from?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Low-to-peak multiples were about 567× in 2011, 130× in 2015, 22.1× in 2018 and 8.1× in 2022 — shrinking each cycle. The tool offers conservative 2×, base 3× and bull 4× scenarios to reflect that trend." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Low-to-peak multiples were about 567× in 2011, 130× in 2015, 22.1× in 2018 and 8.1× in 2022 — shrinking each cycle. The tool offers conservative 2×, base 3× and bull 4× scenarios to reflect that trend."
+          }
         },
         {
           "@type": "Question",
           "name": "How is the 1.618 Fibonacci extension calculated?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Low + (previous high − low) × 1.618. With a high of $126,080 and a low of $46,159: 46,159 + 79,921 × 1.618 = $175,471. Unlike a retracement, an extension puts targets above the previous high." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Low + (previous high − low) × 1.618. With a high of $126,080 and a low of $46,159: 46,159 + 79,921 × 1.618 = $175,471. Unlike a retracement, an extension puts targets above the previous high."
+          }
         },
         {
           "@type": "Question",
           "name": "Should I trust the calculator output?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. It calculates conditions that were often present at past peaks plus your own assumptions; it does not forecast price. Indicator values differ by provider and update slowly. Decisions and their consequences are yours." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It calculates conditions that were often present at past peaks plus your own assumptions; it does not forecast price. Indicator values differ by provider and update slowly. Decisions and their consequences are yours."
+          }
         }
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "BT Cycle", "item": "https://www.bitcyclelab.com/en/" },
-        { "@type": "ListItem", "position": 2, "name": "Peak predictor", "item": "https://www.bitcyclelab.com/en/peak.html" }
       ]
     }
   ]
@@ -608,6 +673,61 @@
         </div>
       </div>
       <p class="table-hint">Swipe sideways to see all columns →</p>
+    </div>
+  </section>
+
+  <section class="section" id="formula">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Formula &amp; reading</span>
+          <h2>How the score and the targets are calculated</h2>
+          <p>The weights, the multiple and the extension formula, written out so you can recompute the screen by hand.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>① Formulas</h3>
+          <p class="small muted mb-0">Overheat score (entered indicators only)</p>
+          <p class="mono small">Σ(indicator score × weight) ÷ Σweights</p>
+          <p class="small muted mb-0">Weights</p>
+          <p class="mono small">MVRV 20 · Puell 14 · Pi Cycle 14 ·<br>200W MA 14 · NUPL 14 · Fear &amp; Greed 12 · Funding 12</p>
+          <p class="small muted mb-0">Cycle multiple target</p>
+          <p class="mono small">cycle low × multiple</p>
+          <p class="small muted mb-0">Fibonacci extension</p>
+          <p class="mono small mb-0">low + (high − low) × 1.618</p>
+        </div>
+
+        <div class="card">
+          <h3>② Worked example</h3>
+          <div class="kv"><span>Cycle low (Dec 8, 2026)</span><span>$46,159</span></div>
+          <div class="kv"><span>3× scenario</span><span>$46,159 × 3 = $138,477</span></div>
+          <div class="kv"><span>1.618 extension</span><span>46,159 + 79,921 × 1.618 = $175,471</span></div>
+          <div class="kv"><span>Fear &amp; Greed + 200W MA only</span><span>rescaled over 26 weight</span></div>
+          <p class="small muted mt-2 mb-0">The fewer indicators are entered, the more the remaining weights are rescaled. Always read the score together with <strong>how many indicators it covers</strong>.</p>
+        </div>
+
+        <div class="card">
+          <h3>③ Where the reading goes wrong</h3>
+          <ul class="small muted">
+            <li><strong>A 2/7 score cannot be compared with a 7/7 past-peak score.</strong> Until the rest are entered, treat it as a partial reading.</li>
+            <li><strong>The cycle multiple keeps shrinking.</strong> 567 → 130 → 22 → 8.1×. A 3× is an assumption, not a target.</li>
+            <li><strong>An extension level is not a forecast.</strong> Nothing guarantees price stops there.</li>
+            <li><strong>Fetched and hand-entered values carry different timestamps.</strong> Check the updated-at line next to the score.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout mt-2">
+        <h3>Next tool</h3>
+        <p>
+          To see whether this is still a bottom, the <a href="/en/">bottom similarity dashboard</a> scores eight indicators
+          the same way. Time since the peak is on the <a href="/en/halving.html">halving cycle</a> page, and the rules for
+          selling are in the <a href="/en/guides/profit-taking-playbook.html">staged profit-taking guide</a> and the
+          <a href="/en/strategies.html">strategy backtester</a>.
+        </p>
+      </div>
     </div>
   </section>
 

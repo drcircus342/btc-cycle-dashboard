@@ -12,10 +12,10 @@
 <meta name="google-adsense-account" content="ca-pub-5269886012356494">
 <meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
 <meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
-<title>Monthly Dividend &amp; Cashflow Goal Calculator — How Much Capital Do You Need? | BT Cycle</title>
-<meta name="description" content="Work backwards from a target monthly cashflow to the principal you need at 3–6% yields, with a configurable tax rate (default 15%), a DRIP projection chart and a year-by-year table. USD, free, no sign-up.">
+<title>Dividend Calculator: Capital Needed for Monthly Income | BT Cycle</title>
+<meta name="description" content="Work back from a target monthly income to the capital you need at 3–6% yields, with tax, a DRIP projection and a year-by-year table. USD, free.">
 <meta name="keywords" content="monthly dividend calculator, cashflow goal, dividend yield, DRIP, financial independence, target capital">
-<meta name="author" content="BT Cycle editorial">
+<meta name="author" content="Chiyong Kim | BT Cycle operator">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.bitcyclelab.com/en/cashflow.html">
 <link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/cashflow.html">
@@ -24,14 +24,14 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BT Cycle">
-<meta property="og:title" content="Monthly Dividend &amp; Cashflow Goal Calculator">
-<meta property="og:description" content="Target monthly income → required capital at 3–6% yield, with configurable tax and DRIP projection.">
+<meta property="og:title" content="Dividend Calculator: Capital Needed for Monthly Income | BT Cycle">
+<meta property="og:description" content="Work back from a target monthly income to the capital you need at 3–6% yields, with tax, a DRIP projection and a year-by-year table. USD, free.">
 <meta property="og:url" content="https://www.bitcyclelab.com/en/cashflow.html">
 <meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Monthly Cashflow Goal Calculator | BT Cycle">
-<meta name="twitter:description" content="How much capital do you need for $5,000 a month? Calculate it at any yield and tax rate.">
+<meta name="twitter:title" content="Dividend &amp; Monthly Cashflow Calculator">
+<meta name="twitter:description" content="Work back from a target monthly income to the capital you need at 3–6% yields, with tax, a DRIP projection and a year-by-year table. USD, free.">
 <meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
 
 <meta name="theme-color" content="#080b12">
@@ -44,14 +44,67 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "WebApplication",
-      "name": "Monthly Dividend & Cashflow Goal Calculator",
+      "@type": "WebSite",
+      "@id": "https://www.bitcyclelab.com/en/#website",
+      "url": "https://www.bitcyclelab.com/en/",
+      "name": "BT Cycle",
+      "inLanguage": "en",
+      "description": "Free Bitcoin cycle dashboards and calculators"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.bitcyclelab.com/en/cashflow.html#app",
+      "name": "Dividend & Monthly Cashflow Calculator",
       "url": "https://www.bitcyclelab.com/en/cashflow.html",
       "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Any browser",
+      "operatingSystem": "Web",
       "inLanguage": "en",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "description": "Reverse-calculates the capital needed for a target monthly cashflow at different dividend yields, with configurable tax and DRIP projection."
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Works back from a target monthly cashflow to the principal needed at 3–6% yields, with a configurable tax rate, a DRIP projection chart and a year-by-year table.",
+      "featureList": [
+        "Target monthly cashflow → required capital",
+        "Yield comparison at 3–6%",
+        "Configurable tax rate",
+        "DRIP on/off comparison",
+        "Year-by-year projection chart"
+      ],
+      "author": {
+        "@id": "https://www.bitcyclelab.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.bitcyclelab.com/en/#website"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.bitcyclelab.com/#person",
+      "name": "Chiyong Kim",
+      "alternateName": "김치용",
+      "url": "https://www.bitcyclelab.com/en/about.html",
+      "jobTitle": "Operator, BT Cycle"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/en/cashflow.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dividend Calculator",
+          "item": "https://www.bitcyclelab.com/en/cashflow.html"
+        }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -59,40 +112,51 @@
         {
           "@type": "Question",
           "name": "How much capital do I need for $5,000 a month in dividends?",
-          "acceptedAnswer": { "@type": "Answer", "text": "At a 4% yield and a 15% tax rate, after-tax $5,000 a month needs roughly $1.76 million. Before tax it is $1.5 million, and at a 5% yield it falls to about $1.41 million. The calculator recalculates as you change the inputs." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At a 4% yield and a 15% tax rate, after-tax $5,000 a month needs roughly $1.76 million. Before tax it is $1.5 million, and at a 5% yield it falls to about $1.41 million. The calculator recalculates as you change the inputs."
+          }
         },
         {
           "@type": "Question",
           "name": "Why is the tax rate adjustable?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Dividend tax depends on where you live and what account you use: withholding rates, local surtaxes and tax-advantaged accounts all change the effective rate. The default is 15%, close to the US qualified-dividend rate and Korea's 15.4%; set it to your own rate." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dividend tax depends on where you live and what account you use: withholding rates, local surtaxes and tax-advantaged accounts all change the effective rate. The default is 15%, close to the US qualified-dividend rate and Korea's 15.4%; set it to your own rate."
+          }
         },
         {
           "@type": "Question",
           "name": "What does DRIP change?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Reinvesting after-tax dividends grows the principal, so next year's dividend is larger. Over ten years the gap is typically 20–30% of final portfolio value at these assumptions. Taking the cash stops that compounding." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Reinvesting after-tax dividends grows the principal, so next year's dividend is larger. Over ten years the gap is typically 20–30% of final portfolio value at these assumptions. Taking the cash stops that compounding."
+          }
         },
         {
           "@type": "Question",
           "name": "Is a high yield always better?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. A high yield often reflects a falling price or a payout that may be cut. The calculator shows the capital required, not the risk taken to get the yield." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A high yield often reflects a falling price or a payout that may be cut. The calculator shows the capital required, not the risk taken to get the yield."
+          }
         },
         {
           "@type": "Question",
           "name": "Should I use the 401(k), Roth IRA or long-term capital gains preset?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Use the account you will actually withdraw from. A Roth IRA is tax-free on qualified withdrawals so the preset applies 0%. A 401(k) is untaxed inside the account and taxed as ordinary income on withdrawal, so the preset uses 22% as a stand-in. A taxable account uses 15% for long-term capital gains and your marginal rate, roughly 22-24%, for short-term gains." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the account you will actually withdraw from. A Roth IRA is tax-free on qualified withdrawals so the preset applies 0%. A 401(k) is untaxed inside the account and taxed as ordinary income on withdrawal, so the preset uses 22% as a stand-in. A taxable account uses 15% for long-term capital gains and your marginal rate, roughly 22-24%, for short-term gains."
+          }
         },
         {
           "@type": "Question",
           "name": "Does the projection include inflation?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. $5,000 in ten years buys less than $5,000 today. Treat the result as a planning reference, not a promise." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. $5,000 in ten years buys less than $5,000 today. Treat the result as a planning reference, not a promise."
+          }
         }
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "BT Cycle", "item": "https://www.bitcyclelab.com/en/" },
-        { "@type": "ListItem", "position": 2, "name": "Cashflow calculator", "item": "https://www.bitcyclelab.com/en/cashflow.html" }
       ]
     }
   ]
@@ -432,6 +496,61 @@
           Method: the monthly contribution is added each month and the asset compounds at the annual growth rate
           divided by twelve. The year's dividend is the average asset × yield, taxed at your rate, then reinvested
           or taken as cash. Fees, transaction taxes and FX are not included.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="formula">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Formula &amp; reading</span>
+          <h2>How the required capital is calculated</h2>
+          <p>The formulas and the default example, so you can check the screen by hand.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>① Formulas</h3>
+          <p class="small muted mb-0">Capital required</p>
+          <p class="mono small">target monthly × 12 ÷ (1 − tax) ÷ yield</p>
+          <p class="small muted mb-0">Dividend needed before tax</p>
+          <p class="mono small">target monthly × 12 ÷ (1 − tax rate)</p>
+          <p class="small muted mb-0">Next year's dividend with DRIP</p>
+          <p class="mono small mb-0">(year-end value + reinvested) × yield</p>
+        </div>
+
+        <div class="card">
+          <h3>② Worked example</h3>
+          <div class="kv"><span>Target $5,000/month after tax</span><span>$60,000 a year</span></div>
+          <div class="kv"><span>At a 15% tax rate</span><span>$70,588 before tax</span></div>
+          <div class="kv"><span>At a 4% yield</span><span>capital of $1,764,706</span></div>
+          <div class="kv"><span>At 3%</span><span>$2,352,941</span></div>
+          <div class="kv"><span>At 5%</span><span>$1,411,765</span></div>
+          <p class="small muted mt-2 mb-0">Enter the same target and yield above and the reverse calculation matches.</p>
+        </div>
+
+        <div class="card">
+          <h3>③ Where the reading goes wrong</h3>
+          <ul class="small muted">
+            <li><strong>The tax rate is a flat assumption.</strong> Withholding, foreign tax credits and account type (401k, Roth, ISA) all change the after-tax number.</li>
+            <li><strong>Yield is not total return.</strong> A 5% dividend with a 10% price fall is a −5% total return.</li>
+            <li><strong>Dividends can be cut.</strong> Neither a company nor an ETF distributes a fixed amount.</li>
+            <li><strong>Inflation and FX are missing.</strong> $5,000 in ten years buys less than it does today.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout mt-2">
+        <h3>Next tool and guides</h3>
+        <p>
+          For after-tax dividend maths in Korea, read the
+          <a href="/en/guides/dividend-etf-monthly-income.html">after-tax dividend guide</a>; for account design, the
+          <a href="/en/guides/pension-isa-sp500-vs-btc-etf.html">pension and ISA comparison</a>. To put a dividend
+          portfolio next to Bitcoin on return and drawdown, use the
+          <a href="/en/strategies.html">strategy backtester</a>.
         </p>
       </div>
     </div>

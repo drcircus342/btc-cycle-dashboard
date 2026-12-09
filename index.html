@@ -12,8 +12,8 @@
 <meta name="google-adsense-account" content="ca-pub-5269886012356494">
 <meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
 <meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
-<title>비트코인 저점 유사도 점수·MDD 계산기 — 사이클 지표 대시보드 | 비트사이클</title>
-<meta name="description" content="비트코인 저점 유사도 점수 0~100점(통계적 확률 아님)과 현재가·사상 최고가 대비 낙폭(MDD), 역대 약세장 비교, 피보나치 되돌림 목표가를 한 화면에서 확인하세요. 시장·온체인 지표 8종을 60초마다 자동으로 다시 계산하는 무료 비트코인 사이클 대시보드입니다.">
+<title>비트코인 저점 지표 대시보드 | MDD·공포탐욕·200주선 자동 갱신 | 비트사이클</title>
+<meta name="description" content="비트코인 저점 유사도 점수(통계 확률 아님), 현재가와 사상 최고가 대비 낙폭(MDD), 역대 약세장 비교, 피보나치 목표가를 한 화면에서 확인하세요. 지표 8종을 60초마다 다시 계산하고 환율과 기준 시각을 함께 표시하는 무료 도구.">
 <meta name="keywords" content="비트코인 저점, 저점 유사도 점수, 비트코인 MDD 계산기, 최대 낙폭, 비트코인 사이클, 피보나치 되돌림, 퓨엘 멀티플, 파이 사이클, 약세장, 온체인 지표">
 <meta name="author" content="김치용 | 비트사이클 운영자">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -24,14 +24,14 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="비트사이클">
-<meta property="og:title" content="비트코인 저점 유사도 점수판 — MDD·피보나치·사이클 계산기">
-<meta property="og:description" content="저점 유사도 점수 0~100점(통계적 확률 아님)·MDD·역대 약세장 비교·피보나치 목표가를 한 화면에. 시장·온체인 지표 8종 60초 자동 갱신.">
+<meta property="og:title" content="비트코인 저점 지표 대시보드 | MDD·공포탐욕·200주선 자동 갱신 | 비트사이클">
+<meta property="og:description" content="비트코인 저점 유사도 점수(통계 확률 아님), 현재가와 사상 최고가 대비 낙폭(MDD), 역대 약세장 비교, 피보나치 목표가를 한 화면에서 확인하세요. 지표 8종을 60초마다 다시 계산하고 환율과 기준 시각을 함께 표시하는 무료 도구.">
 <meta property="og:url" content="https://www.bitcyclelab.com/">
 <meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="비트코인 저점 대시보드 | 비트사이클">
-<meta name="twitter:description" content="MDD·피보나치·저점 체크리스트를 한 화면에서. 무료 계산 도구.">
+<meta name="twitter:title" content="비트코인 저점 지표 대시보드">
+<meta name="twitter:description" content="비트코인 저점 유사도 점수(통계 확률 아님), 현재가와 사상 최고가 대비 낙폭(MDD), 역대 약세장 비교, 피보나치 목표가를 한 화면에서 확인하세요. 지표 8종을 60초마다 다시 계산하고 환율과 기준 시각을 함께 표시하는 무료 도구.">
 <meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
 
 <meta name="theme-color" content="#080b12">
@@ -54,14 +54,54 @@
       "description": "비트코인 사이클 지표와 계산기를 제공하는 무료 대시보드"
     },
     {
-      "@type": "WebApplication",
-      "name": "비트코인 저점 대시보드",
+      "@type": "SoftwareApplication",
+      "@id": "https://www.bitcyclelab.com/#app",
+      "name": "비트코인 저점 지표 대시보드",
       "url": "https://www.bitcyclelab.com/",
       "applicationCategory": "FinanceApplication",
-      "operatingSystem": "웹 브라우저",
+      "operatingSystem": "Web",
       "inLanguage": "ko-KR",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-      "description": "비트코인 저점 유사도 점수 0~100점 점수판(통계적 확률 아님), 현재가, 사상 최고가 대비 낙폭(MDD), 역대 약세장 비교표, 피보나치 되돌림 계산기, 저점 체크리스트를 제공하는 웹 도구."
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "저점 유사도 점수(0~100, 통계적 확률 아님), 현재가와 사상 최고가 대비 낙폭(MDD), 역대 약세장 비교표, 피보나치 되돌림 계산기, 저점 체크리스트를 한 화면에서 제공하는 무료 웹 도구.",
+      "featureList": [
+        "비트코인 저점 유사도 점수 0~100점",
+        "현재가 기준 ATH 대비 낙폭(MDD) 계산기",
+        "역대 비트코인 약세장 비교표",
+        "피보나치 되돌림 목표가 계산기",
+        "저점 체크리스트(브라우저 저장)",
+        "시장·온체인 지표 8종 60초 자동 갱신"
+      ],
+      "author": {
+        "@id": "https://www.bitcyclelab.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.bitcyclelab.com/#website"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.bitcyclelab.com/#person",
+      "name": "김치용",
+      "alternateName": "Chiyong Kim",
+      "url": "https://www.bitcyclelab.com/about.html",
+      "jobTitle": "비트사이클 운영자"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "비트사이클",
+          "item": "https://www.bitcyclelab.com/"
+        }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -69,22 +109,34 @@
         {
           "@type": "Question",
           "name": "비트코인 MDD(최대 낙폭)란 무엇인가요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "MDD는 Maximum Drawdown의 약자로, 직전 최고가에서 이후 최저가까지 얼마나 하락했는지를 비율로 나타낸 값입니다. 예를 들어 10만 달러에서 3만 달러로 내렸다면 MDD는 -70%입니다. 하루 등락률과 달리, 하락이 얼마나 깊었는지를 보여 주는 지표입니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MDD는 Maximum Drawdown의 약자로, 직전 최고가에서 이후 최저가까지 얼마나 하락했는지를 비율로 나타낸 값입니다. 예를 들어 10만 달러에서 3만 달러로 내렸다면 MDD는 -70%입니다. 하루 등락률과 달리, 하락이 얼마나 깊었는지를 보여 주는 지표입니다."
+          }
         },
         {
           "@type": "Question",
           "name": "역대 비트코인 약세장은 얼마나 하락했나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "대표적으로 2013~2015년 약 -87%, 2017~2018년 약 -84%, 2021~2022년 약 -78%의 낙폭을 기록했습니다. 2025년 10월 고점 이후 진행된 하락은 2026년 12월 현재 -60%대 중반으로, 과거보다 얕지만 하락 기간은 역대 최장 수준입니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "대표적으로 2013~2015년 약 -87%, 2017~2018년 약 -84%, 2021~2022년 약 -78%의 낙폭을 기록했습니다. 2025년 10월 고점 이후 진행된 하락은 2026년 12월 현재 -60%대 중반으로, 과거보다 얕지만 하락 기간은 역대 최장 수준입니다."
+          }
         },
         {
           "@type": "Question",
           "name": "피보나치 되돌림 0.618은 어떻게 쓰나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "저점에서 반등할 때 전체 하락 폭의 61.8%를 되돌린 가격, 즉 0.618 지점을 1차 목표가로 참고하는 방식입니다. 계산식은 '저점 + (고점 - 저점) × 0.618'이며, 이 페이지의 계산기에 두 값을 넣으면 원화까지 바로 환산됩니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "저점에서 반등할 때 전체 하락 폭의 61.8%를 되돌린 가격, 즉 0.618 지점을 1차 목표가로 참고하는 방식입니다. 계산식은 '저점 + (고점 - 저점) × 0.618'이며, 이 페이지의 계산기에 두 값을 넣으면 원화까지 바로 환산됩니다."
+          }
         },
         {
           "@type": "Question",
           "name": "저점 체크리스트의 지표만 보면 바닥을 알 수 있나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "알 수 없습니다. MDD, 퓨엘 멀티플, 파이 사이클, MVRV 같은 지표는 과거 바닥에서 자주 관측된 조건일 뿐 미래를 보장하지 않습니다. 여러 지표가 동시에 켜지는지 참고하고, 투자 판단과 책임은 본인에게 있습니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "알 수 없습니다. MDD, 퓨엘 멀티플, 파이 사이클, MVRV 같은 지표는 과거 바닥에서 자주 관측된 조건일 뿐 미래를 보장하지 않습니다. 여러 지표가 동시에 켜지는지 참고하고, 투자 판단과 책임은 본인에게 있습니다."
+          }
         }
       ]
     }
@@ -433,6 +485,61 @@
           <div class="fib-ladder" id="fibRows"><div class="fib-row"><span class="lvl">0.236</span><span class="bar" style="width:24%"></span><span class="price">$65,020<small>₩85,891,890 · 현재가 대비 +34.3%</small></span></div><div class="fib-row"><span class="lvl">0.382</span><span class="bar" style="width:38%"></span><span class="price">$76,689<small>₩101,305,934 · 현재가 대비 +58.4%</small></span></div><div class="fib-row"><span class="lvl">0.500</span><span class="bar" style="width:50%"></span><span class="price">$86,120<small>₩113,763,860 · 현재가 대비 +77.9%</small></span></div><div class="fib-row is-golden"><span class="lvl is-golden">0.618</span><span class="bar" style="width:62%"></span><span class="price">$95,550<small>₩126,221,785 · 현재가 대비 +97.4%</small></span></div><div class="fib-row"><span class="lvl">0.786</span><span class="bar" style="width:79%"></span><span class="price">$108,977<small>₩143,958,493 · 현재가 대비 +125.1%</small></span></div></div>
           <p class="small muted mt-2 mb-0" id="fibNote">저점 $46,159에서 반등할 때 0.382 지점 $76,689과 0.618 지점 $95,550이 1차·2차 목표가로 자주 언급됩니다.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 계산식과 해석 ============================ -->
+  <section class="section" id="formula">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Formula &amp; Reading</span>
+          <h2>이 숫자는 어떻게 나오나 — 계산식과 예시</h2>
+          <p>화면의 결과를 손으로 검산할 수 있도록 계산식과 실제 입력 예시를 그대로 적었습니다.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>① 계산식</h3>
+          <p class="small muted mb-0">현재가 기준 낙폭</p>
+          <p class="mono small">(현재가 ÷ 사상 최고가 − 1) × 100</p>
+          <p class="small muted mb-0">고점까지 회복에 필요한 상승률</p>
+          <p class="mono small">(사상 최고가 ÷ 현재가 − 1) × 100</p>
+          <p class="small muted mb-0">피보나치 목표가</p>
+          <p class="mono small mb-0">저점 + (고점 − 저점) × 레벨</p>
+        </div>
+
+        <div class="card">
+          <h3>② 실제 입력 예시</h3>
+          <p class="small muted mb-0">2026.12.09 화면 값으로 검산하면</p>
+          <div class="kv"><span>고점 (2025.10.06)</span><span>$126,080</span></div>
+          <div class="kv"><span>현재가로 계산</span><span>$48,406 → −61.6% · 회복 +160.5%</span></div>
+          <div class="kv"><span>사이클 최저 (2026.12.08)</span><span>$46,159 → −63.4% · 회복 +173.1%</span></div>
+          <div class="kv"><span>0.618 목표가</span><span>46,159 + 79,921 × 0.618 = $95,550</span></div>
+          <p class="small muted mt-2 mb-0">계산기에 같은 값을 넣으면 위 숫자가 그대로 나옵니다.</p>
+        </div>
+
+        <div class="card">
+          <h3>③ 오해하기 쉬운 점</h3>
+          <ul class="small muted">
+            <li><strong>−61.6%(현재가 기준)와 −63.4%(사이클 최저가 기준)는 기준이 다릅니다.</strong> 두 값을 한 표에서 섞어 비교하면 낙폭이 갑자기 커진 것처럼 보입니다.</li>
+            <li><strong>낙폭과 회복률은 크기가 다릅니다.</strong> −63%를 되돌리려면 +173%가 필요합니다.</li>
+            <li><strong>저점 유사도 점수는 확률이 아닙니다.</strong> 100점이어도 추가 하락은 얼마든지 가능합니다.</li>
+            <li><strong>원화 값은 화면을 연 시점의 환율로 환산합니다.</strong> 달러 값이 같아도 기준 시각이 다르면 원화가 어긋납니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout mt-2">
+        <h3>다음 도구</h3>
+        <p>
+          바닥을 봤다면 다음 질문은 “언제 파나”입니다. <a href="/peak.html">고점 과열 지표</a>에서 같은 방식의 7개 지표를
+          보고, <a href="/halving.html">반감기 사이클</a>에서 다음 반감기까지 남은 시간을 확인하세요.
+          낙폭의 원리와 회복 기간은 <a href="/guides/bitcoin-mdd-bear-market.html">MDD 해설</a>, 목표가 계산은
+          <a href="/guides/fibonacci-retracement.html">피보나치 계산법</a>에 이어집니다.
+        </p>
       </div>
     </div>
   </section>
