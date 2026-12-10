@@ -67,13 +67,13 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "A weighted 0–100 overheating score from seven market and on-chain indicators (not a statistical probability), a cycle-multiple target simulator, Fibonacci extensions, a gold-to-bitcoin lag chart by cycle, a BTC/gold ratio and gold market-share peak simulator, and a staged profit-taking simulator.",
+      "description": "A weighted 0–100 overheating score from seven market and on-chain indicators (not a statistical probability), a cycle-multiple target simulator, Fibonacci extensions, gold and bitcoin price curves overlaid cycle by cycle, a BTC/gold ratio and gold market-share peak simulator, and a staged profit-taking simulator.",
       "featureList": [
         "Seven-indicator weighted overheating score",
         "Coverage count and last-updated time",
         "Cycle multiple targets",
         "Fibonacci extension targets",
-        "Gold-to-bitcoin lag by cycle, with the median and where today sits",
+        "Gold and bitcoin price curves overlaid cycle by cycle, with the lag between their highs and where today sits",
         "BTC/gold ratio and gold market-share peak simulator",
         "Staged profit-taking simulator"
       ],
@@ -582,15 +582,23 @@
         <div class="section-head">
           <div>
             <h3>① Gold moves first, bitcoin follows</h3>
-            <p class="small muted">Gold makes a new high → demand for safety and liquidity → risk appetite returns → bitcoin rallies. We measured the gap between gold's high and bitcoin's high in four past cycles, and marked where today sits against their median.</p>
+            <p class="small muted">Gold makes a new high → demand for safety and liquidity → risk appetite returns → bitcoin rallies. Gold and bitcoin prices are drawn on the same time axis, with the gap between their highs marked right on the chart.</p>
           </div>
         </div>
 
-        <div class="gb-stats">
-          <div class="gb-stat is-key"><span>Median lag</span><b id="gbMedianDays">495 days</b><small id="gbMedianMonths">about 16.3 months</small></div>
-          <div class="gb-stat"><span>Shortest lag</span><b id="gbMinDays">3 days</b><small id="gbMinCycle">2024–25</small></div>
-          <div class="gb-stat"><span>Longest lag</span><b id="gbMaxDays">820 days</b><small id="gbMaxCycle">2011–13</small></div>
-          <div class="gb-stat is-now"><span>Since gold's high</span><b id="gbNowDays">—</b><small id="gbNowPct">—</small></div>
+        <div class="gb-now" id="gbNow">
+          <div class="gb-now-k">Where we are now</div>
+          <p class="gb-now-head" id="gbNowHead">—</p>
+          <div class="gb-meter">
+            <div class="gb-meter-bar"><i id="gbProgBar" style="width:0%"></i><span class="gb-meter-dot" id="gbProgDot"></span></div>
+            <div class="gb-meter-scale"><span>Gold record · day 0</span><span id="gbProgMedianMark">median 495 days</span></div>
+          </div>
+          <div class="gb-now-grid">
+            <div class="gb-now-cell is-gold"><span>Gold now</span><b id="gbProgGold">—</b><small id="gbProgGoldSub">—</small></div>
+            <div class="gb-now-cell is-btc"><span>Bitcoin now</span><b id="gbProgBtc">—</b><small id="gbProgBtcSub">—</small></div>
+            <div class="gb-now-cell"><span>Gold record</span><b>$5,478</b><small>2026.01.29 close</small></div>
+            <div class="gb-now-cell"><span>Bitcoin record</span><b>$126,080</b><small>2025.10.06</small></div>
+          </div>
         </div>
 
         <div class="gb-flow" aria-hidden="true">
@@ -598,28 +606,21 @@
         </div>
 
         <div class="gb-graph-head">
-          <h4>Lag by cycle — gold's high to bitcoin's high</h4>
-          <p class="small muted">Each bar is one cycle. The dashed line is the median of the four.</p>
+          <h4>Gold and bitcoin prices — each cycle overlaid</h4>
+          <p class="small muted">The gold line is gold, the blue line is bitcoin. Each circle marks that asset's high, and the shaded span between the two circles is the lag.</p>
         </div>
-        <div class="chart-box gb-chart" id="gbLagChart" role="img" aria-label="Bar chart of the days from each cycle's gold high to bitcoin's high"></div>
+        <div class="seg gb-tabs" role="radiogroup" aria-label="Choose a cycle" id="gbCycleTabs">
+          <label><input type="radio" name="gbCycle" value="c2011"><span>2011–13 · 820 days</span></label>
+          <label><input type="radio" name="gbCycle" value="c2016"><span>2016–17 · 529 days</span></label>
+          <label><input type="radio" name="gbCycle" value="c2020"><span>2020–21 · 461 days</span></label>
+          <label><input type="radio" name="gbCycle" value="c2024" checked><span>2024–26 · now</span></label>
+        </div>
+        <div class="gb-legend" id="gbCycleLegend"></div>
+        <div class="chart-box gb-chart gb-cycle-chart" id="gbCycleChart" role="img" aria-label="Gold and bitcoin price curves for each cycle with the lag between the two highs"></div>
+        <p class="gb-cycle-line" id="gbCycleLine">—</p>
         <ol class="gb-lag-list" id="gbLagList"></ol>
-        <p class="small muted mt-1 mb-0">In the 2024–25 cycle gold set a record three days before bitcoin's peak, then went on to a higher record of $5,478 on 29 Jan 2026, after that peak. The timeline below counts from this latest record.</p>
-
-        <div class="gb-graph-head">
-          <h4>Where are we now — since gold's record</h4>
-          <p class="small muted">The days since gold's all-time high are laid on the same scale as the past lags.</p>
-        </div>
-        <div class="chart-box gb-chart" id="gbProgChart" role="img" aria-label="Timeline of the days since gold's all-time high against the median past lag"></div>
-        <p class="gb-prog-line" id="gbProgLine">—</p>
-        <div class="gb-prog-facts">
-          <div class="gb-fact"><span>Gold record</span><b>$5,478</b><small>2026.01.29 · close</small></div>
-          <div class="gb-fact"><span>Gold now</span><b id="gbProgGold">—</b><small id="gbProgGoldSub">—</small></div>
-          <div class="gb-fact"><span>Bitcoin record</span><b>$126,080</b><small>2025.10.06</small></div>
-          <div class="gb-fact"><span>Bitcoin now</span><b id="gbProgBtc">—</b><small id="gbProgBtcSub">—</small></div>
-        </div>
-        <p class="small muted mt-2 mb-0">Past lags are a reference pattern, and they do not repeat the same way in every cycle.</p>
+        <p class="small muted mt-2 mb-0">Chart prices are daily closes: COMEX gold futures (GC=F) and the average across major bitcoin exchanges. The lag is the number of days between the two highs. Past lags are a reference pattern and do not repeat the same way in every cycle.</p>
       </div>
-
       <div class="grid grid-2 mt-2">
         <div class="card">
           <h3>② BTC / Gold — how many ounces is one bitcoin?</h3>

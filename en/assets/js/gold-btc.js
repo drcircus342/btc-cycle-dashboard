@@ -1,9 +1,13 @@
 /* ==========================================================================
    gold-btc.js — 금 × 비트코인 관계로 보는 고점 예측 (#gold-btc)
-   1) 금 선행 → 비트코인 후행 시차: 사이클별 시차 막대 + 중간값 + 현재 진행 타임라인
-   2) BTC/Gold 비율(온스): 사이클 고점 궤적 + 목표 비율 → 예상 고점 가격
-   3) 금 시가총액 대비 비트코인 점유율: 목표 점유율 → 예상 가격·상승 배수
-   · 금 가격: CoinGecko PAX Gold(실패 시 Tether Gold) 공개 API → 실패하면 기준값
+   ① 금 선행 → 비트코인 후행: 지금 상황(경과일·중간값 대비·현재 금/BTC)을 맨 위에 두고,
+      사이클별 금 가격 곡선과 비트코인 가격 곡선을 같은 시간축에 겹쳐 그린 차트에
+      두 고점 사이의 시차를 직접 표시한다.
+   ② BTC/Gold 비율(온스): 사이클 고점 궤적 + 목표 비율 → 예상 고점 가격
+   ③ 금 시가총액 대비 비트코인 점유율: 목표 점유율 → 예상 가격·상승 배수
+   · 과거 가격: assets/data/gold-btc-cycles.json
+       금 = COMEX 금 선물(GC=F) 일별 종가, 비트코인 = 주요 거래소 평균 일별 가격 (주 단위 표본)
+   · 금 현재값: CoinGecko PAX Gold(실패 시 Tether Gold) 공개 API → 실패하면 기준값
    · 비트코인 가격·시총: btc-data.js(CoinGecko)의 공유 상태를 그대로 쓴다
    · 시차·경과일은 브라우저의 오늘 날짜(new Date)로 매번 다시 계산한다
    외부 라이브러리 없이 동작합니다.
@@ -43,24 +47,35 @@
     shareVsNow: "{x} the current price of {n}",
     formula: "Ratio = {btc} ÷ {gold} = {r} oz",
     supplyUnit: "M",
-    lagAria: "Bar chart of the days from each cycle's gold high to bitcoin's high, with the median marked",
-    lagAxis: "days",
     lagDays: "{d} days",
     lagMonths: "about {m} months",
-    lagMoShort: "{m} mo",
     lagUnderMonth: "under a month",
     lagGold: "Gold {d}",
-    lagMedian: "median {d} days",
-    progAria: "Timeline of the days since gold's all-time high, on the same scale as the median past lag",
-    progNow: "now +{d} days",
-    progNowNew: "new high today",
-    progMedian: "median {d} days",
-    progLine: "{d} days since gold's high · {p}% of the {m}-day median",
-    progLeft: " · {r} days (about {x} months) left to the median",
-    progOver: " · {r} days past the median",
-    progCrossed: "The gold price you entered is above the record, so today is used as the starting point.",
     progPct: "{p}% of the median",
-    goldVsHigh: "{p} vs the record"
+    goldVsHigh: "{p} vs the record",
+    nowHead: "<b>{d} days</b> since gold's record <b>{g}</b> ({gd}) — <b>{p}%</b> of the past median lag of <b>{m} days</b> (about {mo} months), <b>{r} days</b> to go",
+    nowHeadOver: "<b>{d} days</b> since gold's record <b>{g}</b> ({gd}) — <b>{r} days</b> past the past median lag of <b>{m} days</b>",
+    nowHeadNew: "Gold is above its record today, so today is used as day 0.",
+    progMedianMark: "median {d} days",
+    cycleHead: "Gold and bitcoin prices — each cycle overlaid",
+    legendGold: "Gold price",
+    legendBtc: "Bitcoin price",
+    legendLag: "Lag",
+    tabNow: "now",
+    cycleAria: "Gold and bitcoin price curves for the {cy} cycle: gold high {gd}, bitcoin high {bd}, a lag of {d} days",
+    cycleLine: "<b>{cy}</b> · gold high {gd} {gp} → bitcoin high {bd} {bp} · <b>lag {d} days</b> (about {mo} months)",
+    cycleLineNow: "<b>{cy}</b> · gold high {gd} {gp} → bitcoin high {bd} {bp} · <b>lag {d} days</b> · <b>+{e} days</b> since gold's record ({ah})",
+    goldPeak: "Gold high {p}",
+    btcPeak: "BTC high {p}",
+    goldHigh: "Record {d}",
+    bandDays: "{d} days",
+    bandLong: "{d} days · about {m} months",
+    bandBoth: "Gold {g} → BTC {b} · {d} days",
+    nowMark: "now {d} days",
+    projMark: "median {d} days → {date}",
+    axisGold: "Gold $",
+    axisBtc: "BTC $",
+    noData: "Could not load the price data. Please reload."
   };
   /* @@GB-TX-END@@ */
 
@@ -78,22 +93,22 @@
   var PEAK2021 = 36.3;
   var PEAK2017 = 15.6;
 
-  /* 금 고점 → BTC 고점 시차: 확인된 역사 날짜만 쓴다.
-     2011.09.06 금 $1,921(당시 사상 최고) → 2013.12.04 BTC $1,163(첫 $1,000 돌파 고점)
-     2016.07.06 금 $1,366(2016년 고점)      → 2017.12.17 BTC $19,783
-     2020.08.06 금 $2,075(사상 최고)        → 2021.11.10 BTC $69,000
-     2025.10.03 금 $3,909(당시 사상 최고)   → 2025.10.06 BTC $126,080 */
-  var LAG = [
-    { cy: "2011–13", g: "2011-09-06", gUsd: 1921, b: "2013-12-04", bUsd: 1163 },
-    { cy: "2016–17", g: "2016-07-06", gUsd: 1366, b: "2017-12-17", bUsd: 19783 },
-    { cy: "2020–21", g: "2020-08-06", gUsd: 2075, b: "2021-11-10", bUsd: 69000 },
-    { cy: "2024–25", g: "2025-10-03", gUsd: 3909, b: "2025-10-06", bUsd: 126080 }
-  ];
-
-  /* 금의 가장 최근 사상 최고(종가) — 진행 막대의 기준일 */
+  /* 금의 가장 최근 사상 최고(종가) — ① 진행 막대의 기준일 */
   var GOLD_HIGH = { d: "2026-01-29", usd: 5478 };
   var MONTH = 30.44;        /* 평균 한 달(일) */
-  var LAG_MAX = 900;        /* 시차 축 상한(일) */
+  var DAY = 86400000;
+
+  /* 데이터를 불러오기 전에도 화면이 비지 않도록 하는 기본값 — gold-btc-cycles.json과 같은 값 */
+  var FALLBACK_CYCLES = [
+    { id: "c2011", label: "2011–13", from: "2011-01-03", to: "2014-04-30", open: false,
+      gp: { d: "2011-09-06", usd: 1870 }, bp: { d: "2013-12-04", usd: 1050 }, days: 820 },
+    { id: "c2016", label: "2016–17", from: "2015-07-06", to: "2018-04-17", open: false,
+      gp: { d: "2016-07-06", usd: 1365 }, bp: { d: "2017-12-17", usd: 19280 }, days: 529 },
+    { id: "c2020", label: "2020–21", from: "2019-08-06", to: "2022-03-10", open: false,
+      gp: { d: "2020-08-06", usd: 2069 }, bp: { d: "2021-11-10", usd: 66954 }, days: 461 },
+    { id: "c2024", label: "2024–26", from: "2024-01-02", to: null, open: true,
+      gp: { d: "2025-10-03", usd: 3909 }, bp: { d: "2025-10-06", usd: 123519 }, days: 3 }
+  ];
 
   var state = {
     gold: FALLBACK_GOLD,
@@ -105,13 +120,20 @@
     supply: BTC_SUPPLY,
     ath: ATH,
     chartW: 0,
-    lagW: 0,
-    progW: 0
+    cycW: 0,
+    cycle: -1,                  /* 열려 있는 사이클(기본: 지금 진행 중인 마지막 사이클) */
+    ready: false,
+    failed: false
   };
+
+  var CYCLES = FALLBACK_CYCLES.slice();
+  var SERIES = { gold: [], btc: [] };
+  var MEDIAN = 0;
 
   /* ---------- 도우미 ---------- */
   function $(id) { return document.getElementById(id); }
   function setText(id, t) { var el = $(id); if (el) el.textContent = t; }
+  function setHtml(id, h) { var el = $(id); if (el) el.innerHTML = h; }
   function on(el, ev, fn) { if (el) el.addEventListener(ev, fn); }
   function isNum(v) { return typeof v === "number" && isFinite(v); }
   function num(v, fb) {
@@ -127,6 +149,16 @@
     if (a >= 1e9) return "$" + (v / 1e9).toFixed(0) + "B";
     if (a >= 1e6) return "$" + (v / 1e6).toFixed(0) + "M";
     return usd(v);
+  }
+  function axisMoney(v) {
+    if (!isFinite(v)) return "";
+    var a = Math.abs(v);
+    if (a < 0.005) return "$0";
+    if (a >= 10000) return "$" + Math.round(v / 1000) + "K";
+    if (a >= 1000) return "$" + Math.round(v).toLocaleString("en-US");
+    if (a >= 100) return "$" + Math.round(v);
+    if (a >= 10) return "$" + v.toFixed(0);
+    return "$" + v.toFixed(2);
   }
   function fmtRatio(v) { return isNum(v) ? (Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : v.toFixed(1)) : "—"; }
   function signedPct(v, base) {
@@ -164,10 +196,14 @@
     var p = String(s).split("-");
     return Date.UTC(+p[0], +p[1] - 1, +p[2]);
   }
-  function dayDiff(a, b) { return Math.round((utc(b) - utc(a)) / 86400000); }
+  function dayDiff(a, b) { return Math.round((utc(b) - utc(a)) / DAY); }
   function dateDots(s) {
     var p = String(s).split("-");
     return p[0] + "." + pad2(+p[1]) + "." + pad2(+p[2]);
+  }
+  function msToDay(ms) {
+    var d = new Date(ms);
+    return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
   }
   function todayStr() {
     var d = new Date();
@@ -183,16 +219,13 @@
     if (days < 30) return TX.lagUnderMonth;
     return TX.lagMonths.replace("{m}", (days / MONTH).toFixed(1));
   }
-  /* 차트 축 아래에는 짧은 표기(26.9개월)만 쓴다 */
-  function monthsShort(days) {
-    if (days < 30) return TX.lagUnderMonth;
-    return TX.lagMoShort.replace("{m}", (days / MONTH).toFixed(1));
-  }
 
-  (function initLag() {
-    LAG.forEach(function (r) { r.days = dayDiff(r.g, r.b); });
-  })();
-  var MEDIAN = median(LAG.map(function (r) { return r.days; }));
+  function refreshMedian() {
+    MEDIAN = median(CYCLES.map(function (c) { return c.days; }));
+    if (!isNum(MEDIAN) || MEDIAN <= 0) MEDIAN = 495;
+  }
+  refreshMedian();
+  if (state.cycle < 0) state.cycle = CYCLES.length - 1;
 
   /* 금 신고가 이후 오늘까지의 진행 상태 — 사용자가 신고가를 넘는 금값을 넣으면 기준일을 오늘로 본다 */
   function progress() {
@@ -319,167 +352,35 @@
     body.innerHTML = html.join("");
   }
 
-  /* ---------- ① 시차: 요약 수치 띠 ---------- */
-  function renderLagStats() {
+  /* ==========================================================================
+     ① 지금 상황 — 맨 위 요약
+     ========================================================================== */
+  function renderHero() {
     var p = progress();
-    var sorted = LAG.slice().sort(function (a, b) { return a.days - b.days; });
-    var lo = sorted[0];
-    var hi = sorted[sorted.length - 1];
 
-    setText("gbMedianDays", TX.lagDays.replace("{d}", int(MEDIAN)));
-    setText("gbMedianMonths", monthsOf(MEDIAN));
-    setText("gbMinDays", TX.lagDays.replace("{d}", int(lo.days)));
-    setText("gbMinCycle", lo.cy);
-    setText("gbMaxDays", TX.lagDays.replace("{d}", int(hi.days)));
-    setText("gbMaxCycle", hi.cy);
-    setText("gbNowDays", p.crossed ? TX.progNowNew : TX.lagDays.replace("{d}", int(p.days)));
-    setText("gbNowPct", isNum(p.pct) ? TX.progPct.replace("{p}", Math.round(p.pct * 100)) : "—");
-  }
-
-  /* ---------- ① 시차: 사이클별 목록 ---------- */
-  function renderLagList() {
-    var el = $("gbLagList");
-    if (!el || !C) return;
-    el.innerHTML = LAG.map(function (r) {
-      return '<li><span class="cy">' + C.esc(r.cy) + '</span>' +
-        '<span class="dt">' + C.esc(TX.lagGold.replace("{d}", dateDots(r.g))) + " " + usd(r.gUsd) +
-        "<em>→ BTC " + dateDots(r.b) + " " + usd(r.bUsd) + "</em></span>" +
-        "<b>" + C.esc(TX.lagDays.replace("{d}", int(r.days))) +
-        "<small>" + C.esc(monthsOf(r.days)) + "</small></b></li>";
-    }).join("");
-  }
-
-  /* ---------- ① 시차: 사이클별 막대 + 중간값 ---------- */
-  function renderLagChart() {
-    var box = $("gbLagChart");
-    var W = state.lagW;
-    if (!box || !W || !C) return;
-    var narrow = W < 560;
-    var H = narrow ? 216 : 272;
-    var pad = { l: narrow ? 22 : 30, r: narrow ? 8 : 12, t: 26, b: narrow ? 46 : 44 };
-    var base = pad.t + (H - pad.t - pad.b);
-    var inner = W - pad.l - pad.r;
-    var slot = inner / LAG.length;
-    var bw = Math.min(narrow ? 26 : 42, slot * 0.46);
-    var s = [];
-
-    function Y(v) { return pad.t + (1 - Math.min(1, Math.max(0, v / LAG_MAX))) * (H - pad.t - pad.b); }
-
-    s.push('<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + C.esc(TX.lagAria) + '">');
-
-    /* 가로 눈금 */
-    [0, 300, 600, 900].forEach(function (v) {
-      if (v > LAG_MAX) return;
-      var y = Y(v);
-      s.push('<line x1="' + pad.l + '" y1="' + y.toFixed(1) + '" x2="' + (W - pad.r) + '" y2="' + y.toFixed(1) +
-        '" stroke="#1a2436" stroke-width="1"/>');
-      s.push('<text x="' + (pad.l - 5) + '" y="' + (y + 3.5).toFixed(1) + '" font-size="9.5" text-anchor="end" style="fill:#6b7c93">' + v + '</text>');
-    });
-    s.push('<text x="' + (pad.l - 5) + '" y="' + (pad.t - 11) + '" font-size="9.5" text-anchor="end" style="fill:#6b7c93">' + C.esc(TX.lagAxis) + '</text>');
-
-    /* 막대 */
-    LAG.forEach(function (r, i) {
-      var cx = pad.l + slot * (i + 0.5);
-      var h = Math.max(3, base - Y(r.days));
-      var y = base - h;
-      s.push('<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) +
-        '" height="' + h.toFixed(1) + '" rx="4" fill="#f5c451" opacity="0.75"/>');
-      s.push('<text x="' + cx.toFixed(1) + '" y="' + (y - 7).toFixed(1) + '" font-size="' + (narrow ? 10.5 : 11.5) +
-        '" font-weight="700" text-anchor="middle" style="fill:#ffd98a">' + C.esc(TX.lagDays.replace("{d}", int(r.days))) + '</text>');
-      s.push('<text x="' + cx.toFixed(1) + '" y="' + (base + 15) + '" font-size="' + (narrow ? 10 : 11) +
-        '" font-weight="700" text-anchor="middle" style="fill:#c7d3e3">' + C.esc(r.cy) + '</text>');
-      s.push('<text x="' + cx.toFixed(1) + '" y="' + (base + 28) + '" font-size="9.5" text-anchor="middle" style="fill:#6b7c93">' +
-        C.esc(monthsShort(r.days)) + '</text>');
-    });
-
-    /* 중간값 기준선 — 글자는 선 아래에 붙여 막대 수치와 겹치지 않게 한다 */
-    var my = Y(MEDIAN);
-    var mLabel = TX.lagMedian.replace("{d}", int(MEDIAN));
-    var mw = C.measure(mLabel, 10.5, 700) + 10;
-    s.push('<line x1="' + pad.l + '" y1="' + my.toFixed(1) + '" x2="' + (W - pad.r) + '" y2="' + my.toFixed(1) +
-      '" stroke="#f7931a" stroke-width="1.4" stroke-dasharray="6 5"/>');
-    s.push('<rect x="' + (W - pad.r - mw).toFixed(1) + '" y="' + (my + 2).toFixed(1) + '" width="' + mw.toFixed(1) +
-      '" height="14" rx="4" fill="#0d121c" opacity="0.9"/>');
-    s.push('<text x="' + (W - pad.r) + '" y="' + (my + 13).toFixed(1) + '" font-size="10.5" font-weight="700" text-anchor="end" style="fill:#f7931a">' +
-      C.esc(mLabel) + '</text>');
-
-    s.push("</svg>");
-    box.innerHTML = s.join("");
-  }
-
-  /* ---------- ① 시차: 지금 진행 타임라인 ---------- */
-  function renderProgChart() {
-    var box = $("gbProgChart");
-    var W = state.progW;
-    if (!box || !W || !C) return;
-    var p = progress();
-    var narrow = W < 560;
-    var H = narrow ? 138 : 150;
-    var pad = { l: 16, r: 16 };
-    var inner = W - pad.l - pad.r;
-    var ty = narrow ? 90 : 98;
-    var th = narrow ? 14 : 16;
-    var s = [];
-
-    function X(v) { return pad.l + Math.min(1, Math.max(0, v / LAG_MAX)) * inner; }
-    function anchor(x, w) {
-      /* 라벨이 그림 밖으로 나가지 않게 정렬만 바꾼다 */
-      if (x - w / 2 < 4) return ["start", x];
-      if (x + w / 2 > W - 4) return ["end", x];
-      return ["middle", x];
+    var head;
+    if (p.crossed) {
+      head = TX.nowHeadNew;
+    } else if (p.left >= 0) {
+      head = TX.nowHead
+        .replace("{g}", usd(GOLD_HIGH.usd)).replace("{gd}", dateDots(GOLD_HIGH.d))
+        .replace("{d}", int(p.days)).replace("{m}", int(MEDIAN))
+        .replace("{mo}", (MEDIAN / MONTH).toFixed(1))
+        .replace("{p}", isNum(p.pct) ? Math.round(p.pct * 100) : "—")
+        .replace("{r}", int(p.left));
+    } else {
+      head = TX.nowHeadOver
+        .replace("{g}", usd(GOLD_HIGH.usd)).replace("{gd}", dateDots(GOLD_HIGH.d))
+        .replace("{d}", int(p.days)).replace("{m}", int(MEDIAN)).replace("{r}", int(-p.left));
     }
-    function label(txt, x, y, size, color, weight) {
-      var a = anchor(x, C.measure(txt, size, weight || 700));
-      return '<text x="' + a[1].toFixed(1) + '" y="' + y + '" font-size="' + size + '" font-weight="' + (weight || 700) +
-        '" text-anchor="' + a[0] + '" style="fill:' + color + '">' + C.esc(txt) + '</text>';
-    }
+    setHtml("gbNowHead", head);
 
-    s.push('<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + C.esc(TX.progAria) + '">');
-
-    /* 트랙 */
-    s.push('<rect x="' + pad.l + '" y="' + (ty - th / 2) + '" width="' + inner + '" height="' + th +
-      '" rx="' + (th / 2) + '" fill="#0b1220" stroke="#1e2a3f" stroke-width="1"/>');
-
-    /* 경과 구간 */
-    var nx = X(p.days);
-    var fw = Math.max(th, nx - pad.l);
-    s.push('<rect x="' + pad.l + '" y="' + (ty - th / 2) + '" width="' + fw.toFixed(1) + '" height="' + th +
-      '" rx="' + (th / 2) + '" fill="#38bdf8" opacity="0.5"/>');
-
-    /* 눈금 */
-    [0, 300, 600, 900].forEach(function (v) {
-      var x = X(v);
-      s.push('<line x1="' + x.toFixed(1) + '" y1="' + (ty + th / 2) + '" x2="' + x.toFixed(1) + '" y2="' + (ty + th / 2 + 5) +
-        '" stroke="#2c3d5a" stroke-width="1"/>');
-      s.push('<text x="' + x.toFixed(1) + '" y="' + (ty + th / 2 + 18) + '" font-size="9.5" text-anchor="middle" style="fill:#6b7c93">' + v + '</text>');
-    });
-
-    /* 중간값 기준선 */
-    var mx = X(MEDIAN);
-    s.push('<line x1="' + mx.toFixed(1) + '" y1="' + (ty - th / 2 - 9) + '" x2="' + mx.toFixed(1) + '" y2="' + (ty + th / 2 + 9) +
-      '" stroke="#f7931a" stroke-width="1.6" stroke-dasharray="5 4"/>');
-    s.push(label(TX.progMedian.replace("{d}", int(MEDIAN)), mx, ty - th / 2 - 15, narrow ? 10 : 10.5, "#f7931a"));
-
-    /* 지금 마커 */
-    s.push('<line x1="' + nx.toFixed(1) + '" y1="20" x2="' + nx.toFixed(1) + '" y2="' + (ty - th / 2 - 2) +
-      '" stroke="rgba(56,189,248,0.55)" stroke-width="1" stroke-dasharray="3 3"/>');
-    s.push(label(p.crossed ? TX.progNowNew : TX.progNow.replace("{d}", int(p.days)), nx, 14, narrow ? 10.5 : 11.5, "#7dd3fc"));
-    s.push('<circle cx="' + nx.toFixed(1) + '" cy="' + ty + '" r="' + (narrow ? 6.5 : 7.5) +
-      '" fill="#38bdf8" stroke="#080b12" stroke-width="2"/>');
-
-    s.push("</svg>");
-    box.innerHTML = s.join("");
-  }
-
-  /* ---------- ① 시차: 진행 수치·금/BTC 현재값 ---------- */
-  function renderProgFacts() {
-    var p = progress();
-    var line = TX.progLine.replace("{d}", int(p.days)).replace("{m}", int(MEDIAN))
-      .replace("{p}", isNum(p.pct) ? Math.round(p.pct * 100) : "—");
-    if (p.crossed) line = TX.progCrossed;
-    else if (p.left >= 0) line += TX.progLeft.replace("{r}", int(p.left)).replace("{x}", (p.left / MONTH).toFixed(1));
-    else line += TX.progOver.replace("{r}", int(-p.left));
-    setText("gbProgLine", line);
+    var pct = isNum(p.pct) ? Math.min(1, Math.max(0, p.pct)) : 0;
+    var bar = $("gbProgBar");
+    if (bar) bar.style.width = (pct * 100).toFixed(1) + "%";
+    var dot = $("gbProgDot");
+    if (dot) dot.style.left = "calc(" + (pct * 100).toFixed(1) + "% - 6px)";
+    setText("gbProgMedianMark", TX.progMedianMark.replace("{d}", int(MEDIAN)));
 
     setText("gbProgGold", usd(state.gold));
     var gv = state.gold / GOLD_HIGH.usd - 1;
@@ -488,6 +389,320 @@
     setText("gbProgBtc", usd(state.btc));
     var bv = state.ath > 0 ? state.btc / state.ath - 1 : NaN;
     setText("gbProgBtcSub", isNum(bv) ? TX.goldVsHigh.replace("{p}", (bv > 0 ? "+" : "") + (bv * 100).toFixed(1) + "%") : "—");
+  }
+
+  /* ---------- ① 사이클 탭 ---------- */
+  function renderTabs() {
+    var wrap = $("gbCycleTabs");
+    if (!wrap) return;
+    var labels = wrap.querySelectorAll("label");
+    for (var i = 0; i < labels.length; i++) {
+      var input = labels[i].querySelector("input");
+      var span = labels[i].querySelector("span");
+      var c = CYCLES[i];
+      if (!input || !span || !c) continue;
+      span.textContent = c.label + " · " + (c.open ? TX.tabNow : TX.lagDays.replace("{d}", int(c.days)));
+      input.checked = i === state.cycle;
+      input.setAttribute("aria-label", c.label + " " + TX.lagDays.replace("{d}", int(c.days)));
+    }
+  }
+
+  function renderLagList() {
+    var el = $("gbLagList");
+    if (!el) return;
+    var esc = C ? C.esc : function (s) { return String(s); };
+    el.innerHTML = CYCLES.map(function (c) {
+      return '<li><span class="cy">' + esc(c.label) + '</span>' +
+        '<span class="dt">' + esc(TX.lagGold.replace("{d}", dateDots(c.gp.d))) + " " + usd(c.gp.usd) +
+        "<em>→ BTC " + dateDots(c.bp.d) + " " + usd(c.bp.usd) + "</em></span>" +
+        "<b>" + esc(TX.lagDays.replace("{d}", int(c.days))) +
+        "<small>" + esc(monthsOf(c.days)) + "</small></b></li>";
+    }).join("");
+  }
+
+  function renderCycleLine() {
+    var c = CYCLES[state.cycle];
+    if (!c) return;
+    var esc = C ? C.esc : function (s) { return String(s); };
+    var txt = TX.cycleLine
+      .replace("{cy}", c.label)
+      .replace("{gd}", dateDots(c.gp.d)).replace("{gp}", usd(c.gp.usd))
+      .replace("{bd}", dateDots(c.bp.d)).replace("{bp}", usd(c.bp.usd))
+      .replace("{d}", int(c.days)).replace("{mo}", (c.days / MONTH).toFixed(1));
+    if (c.open) {
+      var p = progress();
+      txt = TX.cycleLineNow
+        .replace("{cy}", c.label)
+        .replace("{gd}", dateDots(c.gp.d)).replace("{gp}", usd(c.gp.usd))
+        .replace("{bd}", dateDots(c.bp.d)).replace("{bp}", usd(c.bp.usd))
+        .replace("{d}", int(c.days)).replace("{mo}", (c.days / MONTH).toFixed(1))
+        .replace("{ah}", dateDots(GOLD_HIGH.d)).replace("{e}", int(p.days));
+    }
+    setHtml("gbCycleLine", txt);
+    var el = $("gbCycleLine");
+    if (el && c.open) el.className = "gb-cycle-line is-now";
+    else if (el) el.className = "gb-cycle-line";
+  }
+
+  function renderLegend() {
+    var lg = $("gbCycleLegend");
+    if (!lg) return;
+    var esc = C ? C.esc : function (s) { return String(s); };
+    lg.innerHTML =
+      '<span class="lg"><i style="background:#f5c451"></i>' + esc(TX.legendGold) + "</span>" +
+      '<span class="lg"><i style="background:#38bdf8"></i>' + esc(TX.legendBtc) + "</span>" +
+      '<span class="lg"><i style="background:rgba(245,196,81,.22);box-shadow:inset 0 0 0 1px rgba(245,196,81,.55)"></i>' +
+      esc(TX.legendLag) + "</span>";
+  }
+
+  /* ---------- ① 사이클별 금·비트코인 가격 겹쳐보기 ---------- */
+  function sliceSeries(rows, from, to) {
+    var out = [];
+    for (var i = 0; i < rows.length; i++) {
+      var d = rows[i][0];
+      if (d >= from && d <= to) out.push([d, rows[i][1]]);
+    }
+    return out;
+  }
+
+  function rangeOf(rows) {
+    var lo = Infinity, hi = -Infinity, i, v;
+    for (i = 0; i < rows.length; i++) {
+      v = rows[i][1];
+      if (!isNum(v)) continue;
+      if (v < lo) lo = v;
+      if (v > hi) hi = v;
+    }
+    if (!isFinite(lo) || !isFinite(hi)) return [0, 1];
+    if (hi === lo) hi = lo * 1.1 + 1;
+    var padv = (hi - lo) * 0.14;
+    return [Math.max(0, lo - padv), hi + padv];
+  }
+
+  function renderCycleChart() {
+    var box = $("gbCycleChart");
+    var W = state.cycW;
+    if (!box) return;
+    if (!W || !C) return;
+    var c = CYCLES[state.cycle];
+    if (!c) return;
+    if (!SERIES.gold.length || !SERIES.btc.length) {
+      if (state.failed) box.innerHTML = '<p class="small muted">' + C.esc(TX.noData) + "</p>";
+      return;
+    }
+
+    var narrow = W < 560;
+    var H = narrow ? 258 : 326;
+    var pad = { l: narrow ? 42 : 50, r: narrow ? 44 : 56, t: narrow ? 42 : 46, b: narrow ? 40 : 42 };
+    var plotR = W - pad.r;
+    var plotB = H - pad.b;
+    var today = todayStr();
+    var dataTo = c.open ? today : c.to;
+    var x0 = utc(c.from);
+    var x1 = utc(dataTo);
+    var projMs = utc(GOLD_HIGH.d) + MEDIAN * DAY;
+    if (c.open) x1 = Math.max(x1, projMs + 30 * DAY);
+    if (x1 <= x0) x1 = x0 + 30 * DAY;
+
+    function X(ms) { return pad.l + (ms - x0) / (x1 - x0) * (plotR - pad.l); }
+    function XD(d) { return X(utc(d)); }
+
+    var gold = sliceSeries(SERIES.gold, c.from, dataTo);
+    var btc = sliceSeries(SERIES.btc, c.from, dataTo);
+    if (c.open) {
+      if (gold.length && gold[gold.length - 1][0] === today) gold[gold.length - 1] = [today, state.gold];
+      else gold.push([today, state.gold]);
+      if (btc.length && btc[btc.length - 1][0] === today) btc[btc.length - 1] = [today, state.btc];
+      else btc.push([today, state.btc]);
+    }
+
+    var gR = rangeOf(gold), bR = rangeOf(btc);
+    function YG(v) { return pad.t + (1 - (v - gR[0]) / (gR[1] - gR[0])) * (plotB - pad.t); }
+    function YB(v) { return pad.t + (1 - (v - bR[0]) / (bR[1] - bR[0])) * (plotB - pad.t); }
+
+    var s = [];
+    var fs = narrow ? 9 : 10;          /* 축 눈금 */
+    var ml = narrow ? 9.5 : 10.5;      /* 마커 라벨 */
+
+    s.push('<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' +
+      C.esc(TX.cycleAria.replace("{cy}", c.label).replace("{gd}", dateDots(c.gp.d))
+        .replace("{bd}", dateDots(c.bp.d)).replace("{d}", int(c.days))) + '">');
+
+    /* 아직 오지 않은 구간(지금 이후) — 진행 중인 사이클에만 */
+    if (c.open) {
+      var xNow = X(utc(today));
+      s.push('<rect x="' + xNow.toFixed(1) + '" y="' + pad.t + '" width="' + Math.max(0, plotR - xNow).toFixed(1) +
+        '" height="' + (plotB - pad.t) + '" fill="#0b1220" opacity="0.55"/>');
+    }
+
+    /* 눈금 값 계산 — 목표 개수에 가장 가까운 보기 좋은 간격을 고른다 */
+    function niceTicks(range, target) {
+      var out = [];
+      var span = range[1] - range[0];
+      if (!(span > 0)) return out;
+      var mag = Math.pow(10, Math.floor(Math.log10(span / target)));
+      var cands = [1, 2, 2.5, 5, 10].map(function (m) { return m * mag; });
+      var step = cands[cands.length - 1];
+      for (var i = 0; i < cands.length; i++) {
+        var n = Math.floor(range[1] / cands[i]) - Math.ceil(range[0] / cands[i]) + 1;
+        if (n >= 3 && n <= 6) { step = cands[i]; break; }
+      }
+      for (var v = Math.ceil(range[0] / step) * step; v <= range[1] + 1e-9; v += step) out.push(v);
+      return out;
+    }
+
+    /* 가로 눈금 — 왼쪽 눈금선은 금 기준, 오른쪽 라벨은 비트코인 기준 */
+    niceTicks(gR, narrow ? 3 : 4).forEach(function (v) {
+      var y = YG(v);
+      s.push('<line x1="' + pad.l + '" y1="' + y.toFixed(1) + '" x2="' + plotR + '" y2="' + y.toFixed(1) +
+        '" stroke="#1a2436" stroke-width="1"/>');
+      s.push('<text x="' + (pad.l - 6) + '" y="' + (y + 3.2).toFixed(1) + '" font-size="' + fs +
+        '" text-anchor="end" style="fill:#d8ab45">' + C.esc(axisMoney(v)) + "</text>");
+    });
+    niceTicks(bR, narrow ? 3 : 4).forEach(function (v) {
+      var y = YB(v);
+      s.push('<text x="' + (plotR + 6) + '" y="' + (y + 3.2).toFixed(1) + '" font-size="' + fs +
+        '" text-anchor="start" style="fill:#5fa8d3">' + C.esc(axisMoney(v)) + "</text>");
+    });
+
+    /* 축 이름 — 좁은 화면에서는 범례로 충분하므로 생략 */
+    if (!narrow) {
+      s.push('<text x="' + (pad.l - 6) + '" y="' + (pad.t - 12) + '" font-size="' + fs + '" text-anchor="end" style="fill:#d8ab45">' +
+        C.esc(TX.axisGold) + "</text>");
+      s.push('<text x="' + (plotR + 6) + '" y="' + (pad.t - 12) + '" font-size="' + fs + '" text-anchor="start" style="fill:#5fa8d3">' +
+        C.esc(TX.axisBtc) + "</text>");
+    }
+
+    /* x축 — 연 단위 눈금 */
+    var ticksX = [];
+    var yStart = new Date(x0).getUTCFullYear();
+    for (var yy = yStart; yy <= yStart + 30; yy++) {
+      var ms = Date.UTC(yy, 0, 1);
+      if (ms < x0 || ms > x1) continue;
+      if (ms - x0 < (x1 - x0) * 0.06) continue;
+      if (x1 - ms < (x1 - x0) * 0.04) continue;
+      if (c.open && ms > utc(today)) continue;
+      ticksX.push(ms);
+    }
+    ticksX.forEach(function (ms) {
+      var x = X(ms);
+      s.push('<line x1="' + x.toFixed(1) + '" y1="' + plotB + '" x2="' + x.toFixed(1) + '" y2="' + (plotB + 4) +
+        '" stroke="#2c3d5a" stroke-width="1"/>');
+      s.push('<text x="' + x.toFixed(1) + '" y="' + (plotB + 16) + '" font-size="' + fs +
+        '" text-anchor="middle" style="fill:#6b7c93">' + new Date(ms).getUTCFullYear() + "</text>");
+    });
+
+    /* 시차 구간 — 금 고점과 비트코인 고점 사이 */
+    var xG = XD(c.gp.d), xB = XD(c.bp.d);
+    var lo = Math.min(xG, xB), hi = Math.max(xG, xB);
+    s.push('<rect x="' + lo.toFixed(1) + '" y="' + pad.t + '" width="' + Math.max(1.2, hi - lo).toFixed(1) +
+      '" height="' + (plotB - pad.t) + '" fill="rgba(245,196,81,0.12)"/>');
+    s.push('<line x1="' + xG.toFixed(1) + '" y1="' + pad.t + '" x2="' + xG.toFixed(1) + '" y2="' + plotB +
+      '" stroke="rgba(245,196,81,0.45)" stroke-width="1" stroke-dasharray="3 3"/>');
+    s.push('<line x1="' + xB.toFixed(1) + '" y1="' + pad.t + '" x2="' + xB.toFixed(1) + '" y2="' + plotB +
+      '" stroke="rgba(56,189,248,0.45)" stroke-width="1" stroke-dasharray="3 3"/>');
+
+    /* 곡선 */
+    function path(rows, toY) {
+      var d = "";
+      for (var i = 0; i < rows.length; i++) {
+        d += (i ? " L" : "M") + XD(rows[i][0]).toFixed(1) + " " + toY(rows[i][1]).toFixed(1);
+      }
+      return d;
+    }
+    s.push('<path d="' + path(btc, YB) + '" fill="none" stroke="#38bdf8" stroke-width="' + (narrow ? 1.7 : 2) +
+      '" stroke-linejoin="round" stroke-linecap="round"/>');
+    s.push('<path d="' + path(gold, YG) + '" fill="none" stroke="#f5c451" stroke-width="' + (narrow ? 1.7 : 2) +
+      '" stroke-linejoin="round" stroke-linecap="round"/>');
+
+    /* 라벨 배치 도우미 — 글자가 그림 밖으로 나가지 않게 정렬만 바꾼다 */
+    function put(txt, x, y, size, color, weight, anchor, bounds) {
+      var w = C.measure(txt, size, weight || 700);
+      var loX = bounds ? bounds.l : 3;
+      var hiX = bounds ? bounds.r : W - 3;
+      var a = anchor || "middle";
+      if (a === "middle") {
+        if (x - w / 2 < loX) { a = "start"; x = loX; }
+        else if (x + w / 2 > hiX) { a = "end"; x = hiX; }
+      } else if (a === "start" && x + w > hiX) {
+        a = "end"; x = hiX;
+      } else if (a === "end" && x - w < loX) {
+        a = "start"; x = loX;
+      }
+      s.push('<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" font-size="' + size +
+        '" font-weight="' + (weight || 700) + '" text-anchor="' + a + '" style="fill:' + color + '">' +
+        C.esc(txt) + "</text>");
+      return w;
+    }
+    var inner = { l: pad.l + 2, r: plotR - 2 };
+
+    /* 고점 마커 */
+    var gy = YG(c.gp.usd), by = YB(c.bp.usd);
+    s.push('<circle cx="' + xG.toFixed(1) + '" cy="' + gy.toFixed(1) + '" r="' + (narrow ? 4 : 4.6) +
+      '" fill="#f5c451" stroke="#0b1220" stroke-width="1.6"/>');
+    s.push('<circle cx="' + xB.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="' + (narrow ? 4 : 4.6) +
+      '" fill="#38bdf8" stroke="#0b1220" stroke-width="1.6"/>');
+
+    /* 시차 라벨 — 두 고점 사이 위쪽. 두 고점이 거의 같은 날이면(진행 중인 사이클) 가격을 한 줄에 모아 쓴다. */
+    var bandTxt;
+    if (c.open) {
+      bandTxt = narrow ? TX.bandDays.replace("{d}", int(c.days))
+        : TX.bandBoth.replace("{g}", usd(c.gp.usd)).replace("{b}", usd(c.bp.usd)).replace("{d}", int(c.days));
+    } else {
+      put(TX.goldPeak.replace("{p}", usd(c.gp.usd)), xG, gy - 9, ml, "#f5c451", 700, "middle", inner);
+      put(TX.btcPeak.replace("{p}", usd(c.bp.usd)), xB, by - 9, ml, "#7dd3fc", 700, "middle", inner);
+      bandTxt = c.days < 30 ? TX.bandDays.replace("{d}", int(c.days))
+        : TX.bandLong.replace("{d}", int(c.days)).replace("{m}", (c.days / MONTH).toFixed(1));
+    }
+    var midX = (xG + xB) / 2;
+    var bw = C.measure(bandTxt, ml, 700);
+    var bx = Math.min(Math.max(midX, pad.l + bw / 2), plotR - bw / 2);
+    if (hi - lo > 12) {
+      s.push('<line x1="' + lo.toFixed(1) + '" y1="' + (pad.t - 7) + '" x2="' + hi.toFixed(1) + '" y2="' + (pad.t - 7) +
+        '" stroke="rgba(245,196,81,0.75)" stroke-width="1.4"/>');
+      s.push('<path d="M' + lo.toFixed(1) + " " + (pad.t - 7) + " l5 -3 v6 z" + '" fill="rgba(245,196,81,0.85)"/>');
+      s.push('<path d="M' + hi.toFixed(1) + " " + (pad.t - 7) + " l-5 -3 v6 z" + '" fill="rgba(245,196,81,0.85)"/>');
+    }
+    put(bandTxt, bx, pad.t - 12, ml, "#f5c451", 700, "middle");
+    /* 진행 중인 사이클: 천장(금 사상 최고), 오늘, 중간값 예상일 */
+    if (c.open) {
+      var highPt = nearest(gold, GOLD_HIGH.d);
+      var xHigh = XD(highPt[0]);
+      var highY = YG(highPt[1]);
+      s.push('<circle cx="' + xHigh.toFixed(1) + '" cy="' + highY.toFixed(1) + '" r="' + (narrow ? 3.4 : 3.9) +
+        '" fill="#fde68a" stroke="#0b1220" stroke-width="1.4"/>');
+      if (!narrow) {
+        put(TX.goldHigh.replace("{d}", dateDots(GOLD_HIGH.d)), xHigh + 7, highY - 12, ml, "#fde68a", 700, "start", { l: pad.l + 2, r: plotR - 2 });
+      }
+
+      var xNow2 = X(utc(today));
+      s.push('<line x1="' + xNow2.toFixed(1) + '" y1="' + pad.t + '" x2="' + xNow2.toFixed(1) + '" y2="' + plotB +
+        '" stroke="rgba(226,234,245,0.55)" stroke-width="1" stroke-dasharray="4 3"/>');
+      if (!narrow) {
+        var nowTxt = TX.nowMark.replace("{d}", int(progress().days));
+        var nw = C.measure(nowTxt, ml, 700);
+        put(nowTxt, Math.min(xNow2, plotR - nw / 2), pad.t - 12, ml, "#e2eaf5", 700, "middle");
+      }
+
+      var xProj = X(projMs);
+      s.push('<line x1="' + xProj.toFixed(1) + '" y1="' + pad.t + '" x2="' + xProj.toFixed(1) + '" y2="' + plotB +
+        '" stroke="rgba(148,163,184,0.7)" stroke-width="1" stroke-dasharray="5 4"/>');
+      var projTxt = TX.projMark.replace("{d}", int(MEDIAN)).replace("{date}", dateDots(msToDay(projMs)));
+      put(projTxt, Math.min(xProj, plotR), H - 6, fs, "#94a3b8", 700, "end");
+    }
+
+    s.push("</svg>");
+    box.innerHTML = s.join("");
+  }
+
+  /* 사이클 곡선에서 특정 날짜에 가장 가까운 표본 */
+  function nearest(rows, day) {
+    var best = rows[0], bestD = Infinity;
+    for (var i = 0; i < rows.length; i++) {
+      var d = Math.abs(dayDiff(rows[i][0], day));
+      if (d < bestD) { bestD = d; best = rows[i]; }
+    }
+    return best;
   }
 
   /* ---------- ② 차트 ---------- */
@@ -558,7 +773,7 @@
     host.innerHTML = s.join("");
   }
 
-  function renderLegend() {
+  function renderLegend2() {
     var lg = $("gbLegend");
     if (!lg || !C) return;
     lg.innerHTML = '<span class="lg"><i style="background:#f7931a;opacity:.7"></i>' + C.esc(TX.legendPeak) + "</span>" +
@@ -569,15 +784,39 @@
 
   /* ---------- 전체 다시 그리기 ---------- */
   function renderAll() {
-    renderLagStats();
+    renderHero();
+    renderTabs();
+    renderCycleChart();
+    renderCycleLine();
     renderLagList();
-    renderLagChart();
-    renderProgChart();
-    renderProgFacts();
     renderNow();
     renderTarget();
     renderShare();
     renderChart();
+  }
+
+  /* ---------- 사이클 데이터 ---------- */
+  function applyData(json) {
+    if (!json || !json.cycles || !json.gold || !json.btc) return;
+    CYCLES = json.cycles.map(function (c) {
+      return {
+        id: c.id, label: c.label, from: c.from, to: c.to, open: !!c.open,
+        gp: { d: c.gp.d, usd: c.gp.usd }, bp: { d: c.bp.d, usd: c.bp.usd }, days: c.days
+      };
+    });
+    SERIES.gold = json.gold;
+    SERIES.btc = json.btc;
+    refreshMedian();
+    if (state.cycle < 0 || state.cycle >= CYCLES.length) state.cycle = CYCLES.length - 1;
+    state.ready = true;
+    renderAll();
+  }
+
+  function loadCycles() {
+    if (!C || !C.fetchJson) { renderAll(); return; }
+    C.fetchJson(C.dataUrl("assets/data/gold-btc-cycles.json"))
+      .then(applyData)
+      .catch(function () { state.failed = true; renderAll(); });
   }
 
   /* ---------- 금 시세 조회 ---------- */
@@ -645,6 +884,19 @@
     state.gold = v;
   });
 
+  /* 사이클 탭 */
+  var tabs = $("gbCycleTabs");
+  on(tabs, "change", function (e) {
+    var t = e.target;
+    if (!t || t.name !== "gbCycle") return;
+    var i = -1;
+    for (var k = 0; k < CYCLES.length; k++) if (CYCLES[k].id === t.value) i = k;
+    if (i < 0) return;
+    state.cycle = i;
+    renderCycleChart();
+    renderCycleLine();
+  });
+
   /* 목표 비율 */
   document.addEventListener("change", function (e) {
     var t = e.target;
@@ -697,6 +949,7 @@
   });
 
   /* ---------- 시작 ---------- */
+  renderLegend2();
   renderLegend();
   paintGold(true);
   renderAll();
@@ -705,15 +958,12 @@
       state.chartW = w;
       renderChart();
     });
-    C.watch($("gbLagChart"), function (w) {
-      state.lagW = w;
-      renderLagChart();
-    });
-    C.watch($("gbProgChart"), function (w) {
-      state.progW = w;
-      renderProgChart();
+    C.watch($("gbCycleChart"), function (w) {
+      state.cycW = w;
+      renderCycleChart();
     });
   }
   if (D && D.on) D.on(syncBtc);
   loadGold();
+  loadCycles();
 })();

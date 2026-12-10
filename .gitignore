@@ -36,3 +36,6 @@ qa/seo2026/
 # QA 산출물 (2026-12 저점 비교 차트 360~410일 띠·위기 사건 마커)
 qa/bottom-compare/
 qa/qa-pages.log
+
+# 데이터 빌드 캐시 (tools/build-gold-btc-cycles.py)
+tools/.cache/
