@@ -23,7 +23,7 @@ from playwright.async_api import async_playwright  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "qa", "sns")
 SHOTS = "/workspace/qa/bottom-colors"
-BASE = f"http://127.0.0.1:{PORT}"
+BASE = os.environ.get("BASE_URL", f"http://127.0.0.1:{PORT}")
 
 PROBE = """() => {
   const cs = el => el ? getComputedStyle(el) : null;
@@ -52,7 +52,8 @@ PROBE = """() => {
 
 
 async def run():
-    serve()
+    if not os.environ.get("BASE_URL"):
+        serve()
     rows = []
     problems = []
     os.makedirs(OUT, exist_ok=True)
