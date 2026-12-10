@@ -2093,7 +2093,8 @@ table.data.bt-table td:first-child { min-width: 190px; }
 
 /* ==========================================================================
    저점 확률 점수판 (index.html · en/index.html)
-   0점 = 녹색 #22c55e · 50점 = 노랑 #facc15 · 100점 = 빨강 #ef4444
+   0점 = 빨강 #ef4444 · 50점 = 노랑 #facc15 · 100점 = 녹색 #22c55e
+   (점수가 높을수록 과거 바닥에 가깝다는 뜻이므로 100점 쪽이 녹색이다)
    ========================================================================== */
 .bs-clock {
   display: flex;
@@ -2112,8 +2113,8 @@ table.data.bt-table td:first-child { min-width: 190px; }
   display: flex;
   flex-direction: column;
   background:
-    radial-gradient(420px 220px at 0% 0%, rgba(34, 197, 94, 0.10), transparent 70%),
-    radial-gradient(380px 220px at 100% 10%, rgba(239, 68, 68, 0.10), transparent 70%),
+    radial-gradient(420px 220px at 0% 0%, rgba(239, 68, 68, 0.10), transparent 70%),
+    radial-gradient(380px 220px at 100% 10%, rgba(34, 197, 94, 0.10), transparent 70%),
     linear-gradient(180deg, var(--card), #0e1523);
 }
 .bs-score-line { display: flex; align-items: baseline; gap: 6px; margin: 4px 0 8px; }
@@ -2143,7 +2144,7 @@ table.data.bt-table td:first-child { min-width: 190px; }
   height: 14px;
   border-radius: 8px;
   margin-top: 18px;
-  background: linear-gradient(90deg, #22c55e 0%, #84cc16 25%, #facc15 50%, #f97316 75%, #ef4444 100%);
+  background: linear-gradient(90deg, #ef4444 0%, #f97316 25%, #facc15 50%, #84cc16 75%, #22c55e 100%);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 .bs-meter-pin {

@@ -145,9 +145,13 @@
     return d.getFullYear() + "." + pad2(d.getMonth() + 1) + "." + pad2(d.getDate()) +
       " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
   }
-  /* 점수(0~100)를 색으로: 낮을수록 초록, 높을수록 빨강 */
-  function toneOfScore(s) {
-    var stops = [[0, [34, 197, 94]], [25, [132, 204, 22]], [50, [250, 204, 21]], [75, [249, 115, 22]], [100, [239, 68, 68]]];
+  /* 점수(0~100)를 색으로
+     · 고점 과열 점수(rev 없음): 높을수록 빨강, 낮을수록 초록
+     · 저점 유사도 점수(rev=true): 0점 빨강 → 100점 초록 */
+  function toneOfScore(s, rev) {
+    var stops = rev
+      ? [[0, [239, 68, 68]], [25, [249, 115, 22]], [50, [250, 204, 21]], [75, [132, 204, 22]], [100, [34, 197, 94]]]
+      : [[0, [34, 197, 94]], [25, [132, 204, 22]], [50, [250, 204, 21]], [75, [249, 115, 22]], [100, [239, 68, 68]]];
     s = clamp(isNum(s) ? s : 0, 0, 100);
     for (var i = 1; i < stops.length; i++) {
       if (s <= stops[i][0]) {
@@ -158,7 +162,7 @@
           Math.round(a[1][2] + (b[1][2] - a[1][2]) * t) + ")";
       }
     }
-    return "rgb(239,68,68)";
+    return rev ? "rgb(34,197,94)" : "rgb(239,68,68)";
   }
   function pageUrl() {
     var p = location.pathname.replace(/\/index\.html$/, "/");
@@ -197,8 +201,8 @@
       main: String(Math.round(score)),
       unit: "/ 100",
       band: band,
-      tone: toneOfScore(score),
-      gauge: { pct: clamp(score, 0, 100), kind: "score" },
+      tone: toneOfScore(score, true),
+      gauge: { pct: clamp(score, 0, 100), kind: "score", rev: true },
       rows: [
         { label: TX.lblPrice, value: usd(v.price) },
         { label: TX.lblMdd, value: mdd, tone: "neg" },
@@ -506,11 +510,15 @@
     var c = clamp(g.pct || 0, 0, 100);
     if (g.kind === "score") {
       var grad = ctx.createLinearGradient(x, 0, x + w, 0);
-      grad.addColorStop(0, "#22c55e");
-      grad.addColorStop(0.25, "#84cc16");
-      grad.addColorStop(0.5, "#facc15");
-      grad.addColorStop(0.75, "#f97316");
-      grad.addColorStop(1, "#ef4444");
+      /* g.rev: 저점 유사도 점수판 — 0점 빨강에서 100점 초록 */
+      var keys = g.rev
+        ? ["#ef4444", "#f97316", "#facc15", "#84cc16", "#22c55e"]
+        : ["#22c55e", "#84cc16", "#facc15", "#f97316", "#ef4444"];
+      grad.addColorStop(0, keys[0]);
+      grad.addColorStop(0.25, keys[1]);
+      grad.addColorStop(0.5, keys[2]);
+      grad.addColorStop(0.75, keys[3]);
+      grad.addColorStop(1, keys[4]);
       ctx.fillStyle = grad;
     } else {
       ctx.fillStyle = "rgba(255,255,255,0.10)";

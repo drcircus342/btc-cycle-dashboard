@@ -1,6 +1,6 @@
 /* ==========================================================================
    bottom-score.js — 0–100 bottom-probability scoreboard (live on-chain and market data)
-   1) eight indicators mapped to 0–100 and weighted → bottom score (0 = green, 100 = red)
+   1) eight indicators mapped to 0–100 and weighted → bottom score (0 = red, 100 = green)
    2) data sources (called straight from the browser, CORS verified)
       · CoinGecko  — price, all-time high, dominance
       · alternative.me — Fear & Greed Index
@@ -168,9 +168,10 @@
     }
   ];
 
-  /* ---------- colors (0 = green #22c55e → 50 = yellow → 100 = red #ef4444) ---------- */
-  var BAND_COLORS = ["#22c55e", "#84cc16", "#facc15", "#f97316", "#ef4444"];
-  var STOPS = [[0, [34, 197, 94]], [25, [132, 204, 22]], [50, [250, 204, 21]], [75, [249, 115, 22]], [100, [239, 68, 68]]];
+  /* ---------- colors (0 = red #ef4444 → 50 = yellow → 100 = green #22c55e) ----------
+     A higher score means closer to a past bottom, so 100 is the green end. */
+  var BAND_COLORS = ["#ef4444", "#f97316", "#facc15", "#84cc16", "#22c55e"];
+  var STOPS = [[0, [239, 68, 68]], [25, [249, 115, 22]], [50, [250, 204, 21]], [75, [132, 204, 22]], [100, [34, 197, 94]]];
 
   function mix(a, b, t) {
     var r = Math.round(a[0] + (b[0] - a[0]) * t);
@@ -188,7 +189,7 @@
         return mix(a[1], b[1], span ? (s - a[0]) / span : 0);
       }
     }
-    return "rgb(239,68,68)";
+    return "rgb(34,197,94)";
   }
 
   function band(total) {
