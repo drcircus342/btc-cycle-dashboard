@@ -119,6 +119,18 @@ LD_LIBRARY_PATH=/workspace/.qa-libs/ext/usr/lib/x86_64-linux-gnu python3 qa/chec
 를 실행합니다. 새 번역을 추가하려면 `tools/en_guides/gNN.py`를 하나 더 만들면 허브 카드까지 자동으로 붙습니다
 (`NUM`이 정렬 순서, `CATEGORY`가 허브 묶음).
 
+### 기준 저점 $40,832(2026.12.05) 일괄 반영 (2026-12-10)
+
+- 이번 사이클 기준 저점을 `$46,159 (2026.12.08)`에서 장중 최저 **`$40,832 (2026.12.05)`**로 바꾸고 파생
+  숫자를 모두 다시 계산했습니다: MDD `-67.6%`, 고점 회복 `+208.8%`, 파동 폭 `$85,248`, 고점→저점 `425일`,
+  피보나치 0.382 `$73,397` · 0.618 `$93,515` · 1.618 확장 `$178,763`, 3배 목표 `$122,496`.
+- 값이 사는 곳: `CYCLE`(dashboard.js) · `CYCLE_LOW`(peak.js) · `HALVINGS`(halving.js), index·peak·halving
+  한/영 페이지, 가이드 8편 + 생성 소스(`tools/build-en-guides.py`, `tools/en_guides/g05·g08·g15·g23`,
+  `qa/build/ko-*.html`).
+- `bottom-chart.js`의 주봉 **종가** 기준 값(`지금 -63.2%`)은 그대로 둡니다. 장중 저점 기준과 다른 잣대라
+  각주에 이미 종가 기준이라고 적혀 있습니다.
+- 재생성: `tools/build-en-js.py` · `tools/build-en-guides.py` · `qa/apply_ko_guides.py`.
+
 ### 그래프·만화 공유·콤마 입력 (2026-12-10)
 
 - **가격 흐름 차트** — 대시보드 히어로와 저점 유사도 점수판 아래에 SVG 차트 두 개를 붙였습니다.

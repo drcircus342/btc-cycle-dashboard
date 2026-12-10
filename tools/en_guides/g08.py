@@ -183,8 +183,8 @@ BODY = """
               </thead>
               <tbody>
                 <tr><td>Sentiment: Fear &amp; Greed 10 or below</td><td>Single digits</td><td>Yes</td><td>14 / 14</td></tr>
-                <tr><td>Price: drawdown 60% or more</td><td>-63.4%</td><td>Yes</td><td>16 / 20</td></tr>
-                <tr><td>Trend: below the 200-week average</td><td>0.71×</td><td>Yes</td><td>14 / 16</td></tr>
+                <tr><td>Price: drawdown 60% or more</td><td>-67.6%</td><td>Yes</td><td>16 / 20</td></tr>
+                <tr><td>Trend: below the 200-week average</td><td>0.63×</td><td>Yes</td><td>14 / 16</td></tr>
                 <tr class="is-current"><td><strong>Total</strong></td><td>—</td><td>3 / 3</td><td><strong>44 / 50</strong></td></tr>
               </tbody>
             </table>

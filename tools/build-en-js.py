@@ -118,6 +118,8 @@ DASH = [
      '{ id: "mvrv", title: "MVRV Z-Score at 0 or below", desc: "Market cap sits below realized cap — a reading observed at past on-chain lows.", guide: "mvrv-z-score.html" }'),
     ('{ id: "cycle", title: "4년 사이클상 고점 후 12~14개월 경과", desc: "반감기 사이클에서 저점은 고점 후 12~14개월에 형성되는 경우가 많았습니다.", guide: "halving-cycle-timing.html" }',
      '{ id: "cycle", title: "12–14 months since the cycle peak", desc: "In halving cycles, lows have often formed 12–14 months after the high.", guide: "halving-cycle-timing.html" }'),
+    ('    /* 저점이 오늘 갱신됐는지, 과거 관측치인지에 따라 고점→저점 기간의 끝을 정한다. */',
+     '    /* the peak-to-low span ends at the low date when the low is a past observation */'),
     ('var GUIDE_BASE = "guides/";', 'var GUIDE_BASE = "/en/guides/";'),
     ('var GUIDE_LABEL = "해설";', 'var GUIDE_LABEL = "Guide";'),
     ("/* 지표별 해설 가이드 (영문판은 build-en-js.py가 ../guides/로 바꾼다) */", "/* guide link for each indicator (the English guides live under /en/guides/) */"),

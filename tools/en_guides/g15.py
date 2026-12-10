@@ -105,7 +105,7 @@ BODY = """
                 <tr><td>2013–2015</td><td>-86.9%</td><td>About 1,177 days</td></tr>
                 <tr><td>2017–2018</td><td>-84.2%</td><td>About 1,080 days</td></tr>
                 <tr><td>2021–2022</td><td>-77.6%</td><td>About 847 days</td></tr>
-                <tr><td>2025–now</td><td>-63.4% (ongoing)</td><td>Not recovered</td></tr>
+                <tr><td>2025–now</td><td>-67.6% (ongoing)</td><td>Not recovered</td></tr>
               </tbody>
             </table>
             <div class="table-note">Intraday highs. Recovery time is the number of days from the high until that prices was reached again.</div>
@@ -123,18 +123,18 @@ BODY = """
           </p>
           <div class="table-wrap">
             <table class="data prose">
-              <caption class="visually-hidden">Prices implied by different multiples from a $46,159 low</caption>
+              <caption class="visually-hidden">Prices implied by different multiples from a $40,832 low</caption>
               <thead>
-                <tr><th scope="col">Multiple from the low</th><th scope="col">Implied price (low of $46,159)</th><th scope="col">Note</th></tr>
+                <tr><th scope="col">Multiple from the low</th><th scope="col">Implied price (low of $40,832)</th><th scope="col">Note</th></tr>
               </thead>
               <tbody>
-                <tr><td>2×</td><td>About $92,000</td><td>Below the previous peak</td></tr>
-                <tr><td>3×</td><td>About $138,000</td><td>1.1× the previous peak</td></tr>
-                <tr><td>4×</td><td>About $185,000</td><td></td></tr>
-                <tr><td>8×</td><td>About $369,000</td><td>The same multiple as this cycle</td></tr>
+                <tr><td>2×</td><td>About $82,000</td><td>Below the previous peak</td></tr>
+                <tr><td>3×</td><td>About $122,000</td><td>0.97× the previous peak</td></tr>
+                <tr><td>4×</td><td>About $163,000</td><td></td></tr>
+                <tr><td>8×</td><td>About $327,000</td><td>The same multiple as this cycle</td></tr>
               </tbody>
             </table>
-            <div class="table-note">$46,159 is the cycle low confirmed as of 8 December 2026. A lower low would lower every price in this table.</div>
+            <div class="table-note">$40,832 is the cycle low confirmed as of 5 December 2026. A lower low would lower every price in this table.</div>
           </div>
           <p>
             The table shows how much the assumption decides the answer: 2× and 8× differ by a factor of four. So rather

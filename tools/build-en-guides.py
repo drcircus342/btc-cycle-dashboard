@@ -253,22 +253,22 @@ MDD = """
                 <tr><th scope="col">High</th><th scope="col">Low</th><th scope="col">Working</th><th scope="col">MDD</th></tr>
               </thead>
               <tbody>
-                <tr><td>$126,080</td><td>$46,159</td><td>46,159 ÷ 126,080 = 0.3661 → −1 = −0.6339</td><td><strong>−63.4%</strong></td></tr>
+                <tr><td>$126,080</td><td>$40,832</td><td>40,832 ÷ 126,080 = 0.3239 → −1 = −0.6761</td><td><strong>−67.6%</strong></td></tr>
                 <tr><td>$69,000</td><td>$15,476</td><td>15,476 ÷ 69,000 = 0.2243 → −1 = −0.7757</td><td><strong>−77.6%</strong></td></tr>
                 <tr><td>$19,783</td><td>$3,122</td><td>3,122 ÷ 19,783 = 0.1578 → −1 = −0.8422</td><td><strong>−84.2%</strong></td></tr>
               </tbody>
             </table>
-            <div class="table-note">Check it backwards: 126,080 × (1 − 0.634) = 46,146, thirteen dollars from the low in the table — rounding.</div>
+            <div class="table-note">Check it backwards: 126,080 × (1 − 0.676) = 40,850, eighteen dollars from the low in the table — rounding.</div>
           </div>
           <p>
-            A day that falls 5% and a -63% MDD are different things entirely: the first is one day's move,
+            A day that falls 5% and a -68% MDD are different things entirely: the first is one day's move,
             the second is <em>the worst loss suffered by anyone who bought the top</em>. Two declines of the same depth
             are also different experiences: the May 2021 crash recovered in weeks, while the current one has run
             past 400 days. That is why an MDD figure should always be quoted <strong>with its duration</strong>.
           </p>
           <p>
-            One caveat matters. An MDD is only final <strong>once the low is confirmed</strong>. The -63.4% you can
-            calculate today is the drawdown so far; a lower price next week turns it into -68% or -75%. That is why the
+            One caveat matters. An MDD is only final <strong>once the low is confirmed</strong>. The -67.6% you can
+            calculate today is the drawdown so far; a lower price next week turns it into -70% or -75%. That is why the
             dashboard on this site recalculates the current-cycle row — low, drawdown and days — live instead of
             printing a fixed number.
           </p>
@@ -290,7 +290,7 @@ MDD = """
               <tbody>
                 <tr><td>−30%</td><td>70% of the high</td><td>+42.9%</td><td>—</td></tr>
                 <tr><td>−50%</td><td>50% of the high</td><td>+100.0%</td><td>—</td></tr>
-                <tr><td>−63.4%</td><td>36.6% of the high</td><td>+173.1%</td><td>2025–2026 (in progress)</td></tr>
+                <tr><td>−67.6%</td><td>32.4% of the high</td><td>+208.8%</td><td>2025–2026 (in progress)</td></tr>
                 <tr><td>−77.6%</td><td>22.4% of the high</td><td>+345.9%</td><td>2021–2022</td></tr>
                 <tr><td>−84.2%</td><td>15.8% of the high</td><td>+533.7%</td><td>2017–2018</td></tr>
                 <tr><td>−86.9%</td><td>13.1% of the high</td><td>+665.1%</td><td>2013–2015</td></tr>
@@ -300,9 +300,9 @@ MDD = """
             <div class="table-note">Working: 1 ÷ (1 − drawdown) − 1. For example 1 ÷ 0.224 − 1 = 3.459, i.e. +345.9%.</div>
           </div>
           <p>
-            This asymmetry is the practical point. Going from -63% to -84% is 21 percentage points deeper, but the
-            gain required rises from +173% to +534% — roughly three times. That is why "it only has to get back to
-            break-even" is a dangerous thought late in a bear market. On the other hand, +173% from here is not
+            This asymmetry is the practical point. Going from -68% to -84% is about 17 percentage points deeper, but the
+            gain required rises from +209% to +534% — roughly two and a half times. That is why "it only has to get back to
+            break-even" is a dangerous thought late in a bear market. On the other hand, +209% from here is not
             extraordinary by Bitcoin's own record: after the 2022 low price ran +346%. It took 847 days from the peak
             to get there, which is the part people forget.
           </p>
@@ -325,7 +325,7 @@ MDD = """
                 <tr><td>2013–2015</td><td>$1,163</td><td>$152</td><td>-86.9%</td><td>406 days</td><td>About 771 days</td></tr>
                 <tr><td>2017–2018</td><td>$19,783</td><td>$3,122</td><td>-84.2%</td><td>363 days</td><td>About 717 days</td></tr>
                 <tr><td>2021–2022</td><td>$69,000</td><td>$15,476</td><td>-77.6%</td><td>376 days</td><td>About 471 days</td></tr>
-                <tr class="is-current"><td>2025–now</td><td>$126,080</td><td>$46,159 (so far)</td><td>-63.4% (so far)</td><td>430 days (so far)</td><td>Not recovered</td></tr>
+                <tr class="is-current"><td>2025–now</td><td>$126,080</td><td>$40,832 (so far)</td><td>-67.6% (so far)</td><td>425 days (so far)</td><td>Not recovered</td></tr>
               </tbody>
             </table>
             <div class="table-note">Intraday high and low. On daily closes the drawdown is 1–3 percentage points smaller. The 2011 recovery is left out because exchange data for that period is fragmented.</div>
@@ -333,8 +333,8 @@ MDD = """
 
           <p>Three patterns stand out.</p>
           <ul>
-            <li><strong>Each drawdown was shallower than the last.</strong> -93.6% → -86.9% → -84.2% → -77.6% → -63.4% (in progress). As market cap grew and the holder base widened, the share of the market that can collapse at once fell.</li>
-            <li><strong>The duration barely changed.</strong> All three major declines since 2013 bottomed 360–410 days after the high. This cycle is already at 430 days, outside that window.</li>
+            <li><strong>Each drawdown was shallower than the last.</strong> -93.6% → -86.9% → -84.2% → -77.6% → -67.6% (in progress). As market cap grew and the holder base widened, the share of the market that can collapse at once fell.</li>
+            <li><strong>The duration barely changed.</strong> All three major declines since 2013 bottomed 360–410 days after the high. This cycle bottomed 425 days after the high, outside that window.</li>
             <li><strong>Recovery took longer.</strong> Getting back to the old high took about 1,177 days from the high in 2015, 1,080 days after 2018 and 847 days after 2022. Bottoming and recovering are separate problems.</li>
           </ul>
 
@@ -365,19 +365,19 @@ MDD = """
               From the 6 October 2025 high ($126,080) to the 21 November 2026 low ($55,149) took <strong>411 days</strong>
               — longer than the 406 days of 2013–2015, and the <strong>longest decline on record</strong>. The drawdown at
               that point was 55,149 ÷ 126,080 − 1 = <strong>-56.3%</strong>, shallower than the -87%, -84% and -78% of the
-              three earlier cycles. Through December price fell further to $46,159, extending the drawdown to
-              <strong>-63.4%</strong> and the elapsed time to <strong>430 days</strong>.
+              three earlier cycles. Through December price fell further to $40,832 on 5 December, extending the drawdown to
+              <strong>-67.6%</strong> and the elapsed time to <strong>425 days</strong>.
             </p>
           </div>
           <p>
-            As a share of the previous bear markets, the current drawdown is 63.4 ÷ 77.6 = <strong>81.7%</strong> of
-            2021–2022, 75.3% of 2017–2018, 73.0% of 2013–2015 and 67.7% of 2011. If you use an 80–90% yardstick,
-            this is "eight-tenths of the last cycle's fall, in price". In time it is already past 100%
-            (430 ÷ 376 = 114%).
+            As a share of the previous bear markets, the current drawdown is 67.6 ÷ 77.6 = <strong>87.1%</strong> of
+            2021–2022, 80.3% of 2017–2018, 77.8% of 2013–2015 and 72.2% of 2011. If you use an 80–90% yardstick,
+            this is "eight to nine tenths of the last cycle's fall, in price". In time it is already past 100%
+            (425 ÷ 376 = 113%).
           </p>
           <p>
             In short: <strong>shallow in price, long in time</strong>. The three earlier lows arrived "deep, at about
-            400 days"; this one is arriving "shallow, past 430 days". Nobody knows which shape the next low takes, but a
+            400 days"; this one is arriving "shallow, at 425 days". Nobody knows which shape the next low takes, but a
             plan that waits for -80% because the table says so will do nothing in a cycle where -80% never prints.
             The reverse is just as costly.
           </p>
@@ -385,13 +385,13 @@ MDD = """
           <h2 id="how-to-use">6. Three ways to use MDD when judging a bottom</h2>
           <h3>① Look at the absolute drawdown</h3>
           <p>
-            Past lows mostly formed between -75% and -87%. On that yardstick, -63% is "a long way down but not yet
+            Past lows mostly formed between -75% and -87%. On that yardstick, -68% is "a long way down but not yet
             in the historical bottom zone". If drawdowns themselves are structurally getting shallower, this benchmark
             grows more conservative every cycle — so use it as a boundary, not a buy signal.
           </p>
           <h3>② Compare with the previous cycle</h3>
           <p>
-            Ask what share of the last bear market's decline has been delivered: 81.7%, from the calculation above.
+            Ask what share of the last bear market's decline has been delivered: 87.1%, from the calculation above.
             Its strength is that the yardstick moves with the market; its weakness is that it assumes the previous
             cycle's depth is the right reference. Using 2018 as the reference would have started buying 8 percentage
             points early in 2022.
@@ -400,20 +400,20 @@ MDD = """
           <p>
             Depth alone says "not deep enough yet". Depth plus time says something different: past 400 days from the
             high is the far edge of the window in which past lows formed. Add the <strong>speed of new lows</strong>.
-            If the 21 November low was broken again on 8 December, the decline is not finished. Two or three weeks
+            If the 21 November low was broken again on 5 December, the decline is not finished. Two or three weeks
             without a new low, on shrinking volume, is the price-only confirmation.
           </p>
           <p>
             A worked plan: split 10 million won into 400/300/300 and write three conditions — ① -70% drawdown (about
             $37,800), ② four or more weeks below the 200-week moving average, ③ Fear &amp; Greed at 10 or below for ten
-            days. If price stops at -63%, conditions ② and ③ still let you act; if it falls to -80%, ① fills first.
+            days. If price stops at -68%, conditions ② and ③ still let you act; if it falls to -80%, ① fills first.
             Never let one condition carry the whole position.
           </p>
 
           <h2 id="limits">7. When to be careful — limits and exceptions</h2>
           <ul>
-            <li><strong>It keeps changing until the low is in.</strong> Today's -63.4% is progress, not a verdict. An article that quotes it as "the bottom" will be wrong in a month.</li>
-            <li><strong>The reference high changes the answer.</strong> Intraday versus close, and one exchange versus another, move MDD by 1–3 percentage points. The same day can be -63.4% on Coinbase and -65% elsewhere.</li>
+            <li><strong>It keeps changing until the low is in.</strong> Today's -67.6% is progress, not a verdict. An article that quotes it as "the bottom" will be wrong in a month.</li>
+            <li><strong>The reference high changes the answer.</strong> Intraday versus close, and one exchange versus another, move MDD by 1–3 percentage points. The same day can be -67.6% on Coinbase and -69% elsewhere.</li>
             <li><strong>Exchange failures are not in the number.</strong> In the 2022 FTX collapse the price drawdown was -77%, but anyone who held on the exchange lost -100%. A price indicator does not measure custody risk.</li>
             <li><strong>It does not transfer.</strong> Applying Bitcoin's cycle pattern to altcoins or single stocks produces errors; altcoins routinely fall two to three times deeper.</li>
             <li><strong>It is a spot measure.</strong> A 3× leveraged product is liquidated at -33%, so a -30% zone is not a survivable entry for it.</li>
@@ -423,7 +423,7 @@ MDD = """
           <h2 id="faq">8. Frequently asked questions</h2>
           <div class="faq-block">
             <div class="faq-item">
-              <h3>Does a -63% MDD mean we are at the bottom?</h3>
+              <h3>Does a -68% MDD mean we are at the bottom?</h3>
               <p>No. An MDD only becomes final once the low is confirmed, and today's figure is in progress. Past lows formed at -75% to -87%, but if drawdowns are structurally getting shallower there is no guarantee that range repeats. A bottom claim needs drawdown, duration and on-chain readings together.</p>
             </div>
             <div class="faq-item">
@@ -432,7 +432,7 @@ MDD = """
             </div>
             <div class="faq-item">
               <h3>If price falls 50%, how much does it take to recover?</h3>
-              <p>+100%. $100 becomes $50, so it has to double to get back. -63.4% needs +173%, -84.2% needs +534% and -93.6% needs +1,461%. The required gain accelerates as the drawdown deepens.</p>
+              <p>+100%. $100 becomes $50, so it has to double to get back. -67.6% needs +209%, -84.2% needs +534% and -93.6% needs +1,461%. The required gain accelerates as the drawdown deepens.</p>
             </div>
             <div class="faq-item">
               <h3>If drawdowns keep shrinking, will -80% ever happen again?</h3>
@@ -572,7 +572,7 @@ MA200 = """
             </p>
           </div>
 
-          <h2 id="multiple">2. Reading it as a multiple: 0.71× and 2.31×</h2>
+          <h2 id="multiple">2. Reading it as a multiple: 0.63× and 2.31×</h2>
           <p>
             On a linear chart, fifteen years of a hundredfold rise flatten the recent range and distort the distance.
             So practitioners use <strong>price ÷ 200-week MA</strong>, the 200-week multiple.
@@ -581,8 +581,8 @@ MA200 = """
             <p>200-week multiple = price ÷ 200-week moving average</p>
           </blockquote>
           <p>
-            Worked example: line $65,000, price $46,159 → 46,159 ÷ 65,000 = <strong>0.71×</strong>. The distance below the
-            line is 1 − 0.71 = <strong>-29%</strong>. If price were $150,000 the multiple would be 2.31×, and 2.31× is
+            Worked example: line $65,000, price $40,832 → 40,832 ÷ 65,000 = <strong>0.63×</strong>. The distance below the
+            line is 1 − 0.63 = <strong>-37%</strong>. If price were $150,000 the multiple would be 2.31×, and 2.31× is
             exactly what it was at the October 2025 high of $126,080.
           </p>
           <div class="table-wrap">
@@ -594,8 +594,8 @@ MA200 = """
               <tbody>
                 <tr><td>December 2017 peak</td><td>$19,783</td><td>About 15×</td><td>-84% by December 2018</td></tr>
                 <tr><td>November 2021 peak</td><td>$69,000</td><td>About 3.8×</td><td>-78% by November 2022</td></tr>
-                <tr><td>October 2025 peak</td><td>$126,080</td><td>2.31×</td><td>-63.4% so far</td></tr>
-                <tr class="is-current"><td>December 2026</td><td>$46,159</td><td>0.71×</td><td>29% below the line</td></tr>
+                <tr><td>October 2025 peak</td><td>$126,080</td><td>2.31×</td><td>-67.6% so far</td></tr>
+                <tr class="is-current"><td>December 2026</td><td>$40,832</td><td>0.63×</td><td>37% below the line</td></tr>
               </tbody>
             </table>
             <div class="table-note">Multiples move with the line's own value and with the exchange and weekly cutoff you use; expect a few per cent of difference between sources.</div>
@@ -666,7 +666,7 @@ MA200 = """
                 <tr><td>Averaging window</td><td>1,400 days</td><td>200 days</td></tr>
                 <tr><td>Overheated</td><td>3× and above (15× in 2017)</td><td>2.4× and above</td></tr>
                 <tr><td>Cheap</td><td>Below 1×</td><td>0.8× and below</td></tr>
-                <tr><td>December 2026</td><td>0.71×</td><td>0.69×</td></tr>
+                <tr><td>December 2026</td><td>0.63×</td><td>0.61×</td></tr>
                 <tr><td>Use</td><td>Position in the whole cycle</td><td>Short-term heat or freeze</td></tr>
               </tbody>
             </table>
@@ -705,7 +705,7 @@ MA200 = """
           <h3>⑤ Keep a five-column log</h3>
           <p>
             Date / price / 200W MA / multiple / weeks below. Two rows make the point: 21 November 2026 (price $55,149,
-            0.86×, week 3) and 8 December 2026 (price $46,159, 0.71×, week 7). The multiple got worse while the line
+            0.86×, week 3) and 5 December 2026 (price $40,832, 0.63×, week 7). The multiple got worse while the line
             itself rose about $900; a log makes that visible in a way a single number cannot.
           </p>
 
@@ -742,7 +742,7 @@ MA200 = """
           <h2 id="checklist">9. What to check in this cycle</h2>
           <p>
             After the October 2025 high ($126,080) price closed below the line several times, and the December 2026 low
-            ($46,159) sits 29% under it. Once again the line did not act as support. Four things to check now:
+            ($40,832) sits 37% under it. Once again the line did not act as support. Four things to check now:
             ① the gap between price and the line (%), ② weeks spent below it, ③ whether the line is still rising,
             ④ whether <a href="/en/guides/mvrv-z-score.html">MVRV Z-Score</a> and the
             <a href="/en/guides/puell-multiple.html">Puell Multiple</a> point the same way.
@@ -870,35 +870,35 @@ FIB = """
 
           <h2 id="example">3. Worked with real Bitcoin numbers</h2>
           <p>
-            Take the October 2025 high of <strong>$126,080</strong> and the low confirmed in December 2026 of
-            <strong>$46,159</strong>. The width of the move is 126,080 − 46,159 = <strong>$79,921</strong>.
+            Take the October 2025 high of <strong>$126,080</strong> and the low confirmed on 5 December 2026 of
+            <strong>$40,832</strong>. The width of the move is 126,080 − 40,832 = <strong>$85,248</strong>.
           </p>
 
           <div class="table-wrap">
             <table class="data">
-              <caption class="visually-hidden">Fibonacci levels for a high of $126,080 and a low of $46,159</caption>
+              <caption class="visually-hidden">Fibonacci levels for a high of $126,080 and a low of $40,832</caption>
               <thead>
                 <tr><th scope="col">Ratio</th><th scope="col">Rebound target (from the low)</th><th scope="col">Support (from the high)</th><th scope="col">Meaning</th></tr>
               </thead>
               <tbody>
-                <tr><td>0.236</td><td>$65,020</td><td>$107,219</td><td>Shallow retracement</td></tr>
-                <tr><td>0.382</td><td>$76,689</td><td>$95,550</td><td>First target</td></tr>
-                <tr><td>0.5</td><td>$86,120</td><td>$86,120</td><td>Midpoint (the crossover)</td></tr>
-                <tr><td><strong>0.618</strong></td><td><strong>$95,550</strong></td><td><strong>$76,689</strong></td><td><strong>Golden zone</strong></td></tr>
-                <tr><td>0.786</td><td>$108,977</td><td>$63,102</td><td>Deep retracement</td></tr>
+                <tr><td>0.236</td><td>$60,951</td><td>$105,961</td><td>Shallow retracement</td></tr>
+                <tr><td>0.382</td><td>$73,397</td><td>$93,515</td><td>First target</td></tr>
+                <tr><td>0.5</td><td>$83,456</td><td>$83,456</td><td>Midpoint (the crossover)</td></tr>
+                <tr><td><strong>0.618</strong></td><td><strong>$93,515</strong></td><td><strong>$73,397</strong></td><td><strong>Golden zone</strong></td></tr>
+                <tr><td>0.786</td><td>$107,837</td><td>$59,075</td><td>Deep retracement</td></tr>
               </tbody>
             </table>
-            <div class="table-note">Example calculated on 9 December 2026. The calculators convert to KRW at the live rate.</div>
+            <div class="table-note">Example calculated on 5 December 2026. The calculators convert to KRW at the live rate.</div>
           </div>
 
           <p>
-            The table shows a neat property: <strong>the 0.382 rebound level ($76,689) and the 0.618 support level are the
+            The table shows a neat property: <strong>the 0.382 rebound level ($73,397) and the 0.618 support level are the
             same price</strong>. That is arithmetically inevitable (1 − 0.618 = 0.382). It is why people speak of the
             "0.382–0.618 zone", and why price often decides direction inside it.
           </p>
           <p>
-            With price at $47,184, reaching the 0.236 target takes about +38%, the 0.382 about +63% and the 0.618 about
-            +103%. On paper that looks attractive; there is no guarantee any of them is reached. Fibonacci levels are
+            With price at $47,184, reaching the 0.236 target takes about +29%, the 0.382 about +56% and the 0.618 about
+            +98%. On paper that looks attractive; there is no guarantee any of them is reached. Fibonacci levels are
             <strong>candidate points, not forecasts</strong>.
           </p>
 
@@ -1167,8 +1167,8 @@ HALVING = """
           <h2 id="now">5. Where this cycle stands</h2>
           <p>
             From the 20 April 2024 halving to 10 December 2026 is <strong>964 days (month 31.7)</strong>. The peak
-            ($126,080) came on day 534, on 6 October 2025, and 430 days have passed since. That is already beyond the
-            363–406 day window in which all three previous lows formed, and the drawdown is -63.4%.
+            ($126,080) came on day 534, on 6 October 2025, and the low ($40,832) came 425 days later, on 5 December 2026. That is beyond the
+            363–406 day window in which all three previous lows formed, and the drawdown is -67.6%.
           </p>
           <div class="table-wrap">
             <table class="data prose">
@@ -1180,7 +1180,7 @@ HALVING = """
                 <tr><td>2013–2015</td><td>$1,163</td><td>$152</td><td>406</td><td>−86.9%</td></tr>
                 <tr><td>2017–2018</td><td>$19,783</td><td>$3,122</td><td>363</td><td>−84.2%</td></tr>
                 <tr><td>2021–2022</td><td>$69,000</td><td>$15,476</td><td>376</td><td>−77.6%</td></tr>
-                <tr class="is-current"><td>2025–now</td><td>$126,080</td><td>$46,159</td><td>430 (in progress)</td><td>−63.4%</td></tr>
+                <tr class="is-current"><td>2025–now</td><td>$126,080</td><td>$40,832</td><td>425 (in progress)</td><td>−67.6%</td></tr>
               </tbody>
             </table>
             <div class="table-note">Intraday high and low; on daily closes the drawdown is 1–2 points smaller.</div>
@@ -1191,7 +1191,7 @@ HALVING = """
             that fails to reclaim the old high is best read as continuation.
           </p>
           <p>
-            This cycle is the longest (430 days) and the shallowest (-63.4%). The change is not that both shrank, but
+            This cycle is the longest (425 days) and the shallowest (-67.6%). The change is not that both shrank, but
             that <strong>time stretched while depth compressed</strong>. A larger market with institutional flows
             plausibly produces long grinds instead of crashes, but that explanation is not settled.
           </p>
@@ -1237,7 +1237,7 @@ HALVING = """
             <li><strong>The halving's weight has fallen.</strong> With issuance below 1% of supply, ETF and institutional flows may matter more.</li>
             <li><strong>Dates move with block speed.</strong> Hashrate changes shift the halving by weeks, and every candidate peak date with it.</li>
             <li><strong>Past indicator readings are approximations.</strong> MVRV and Puell differ by provider, and so do overheat models.</li>
-            <li><strong>This cycle already broke the rule.</strong> At 430 days peak-to-low it is the longest on record; reading "one year to the bottom" literally led to a wrong call in early 2026.</li>
+            <li><strong>This cycle already broke the rule.</strong> At 425 days peak-to-low it is the longest on record; reading "one year to the bottom" literally led to a wrong call in early 2026.</li>
           </ul>
 
           <h2 id="faq">9. Frequently asked questions</h2>
@@ -1256,14 +1256,14 @@ HALVING = """
             </div>
             <div class="faq-item">
               <h3>Can I trade on the cycle alone?</h3>
-              <p>Not advised. The 2025 top scored 65% on overheat and the 2026 low took a record 430 days. Use the calendar to decide when to pay attention, and indicators plus written rules to decide what to do.</p>
+              <p>Not advised. The 2025 top scored 65% on overheat and the 2026 low took a record 425 days. Use the calendar to decide when to pay attention, and indicators plus written rules to decide what to do.</p>
             </div>
           </div>
 
           <h2 id="checklist">10. What to check now</h2>
           <p>
             Month 31.7 of the fourth cycle, in the back half where lows form. Check ① the block height and days to the
-            next halving, ② 430 days and -63.4% from the high, ③ where the current phase sits on the
+            next halving, ② 425 days and -67.6% from the high, ③ where the current phase sits on the
             <a href="/en/halving.html">four-year clock</a>, and ④ whether the overheat score has fallen to 25 or below.
           </p>
           <div class="guide-cta">
@@ -1421,7 +1421,7 @@ PLAYBOOK = """
           <h2 id="math">2. Three choices, priced</h2>
           <p>
             Assume one BTC held from the October 2025 high to December 2026. Prices used: the first sale at $118,000,
-            the trend-break sale at $100,864 (20% below the high), and $46,159 today.
+            the trend-break sale at $100,864 (20% below the high), and $40,832 at the low.
           </p>
           <div class="table-wrap">
             <table class="data prose">
@@ -1430,16 +1430,16 @@ PLAYBOOK = """
                 <tr><th scope="col">Approach</th><th scope="col">Fills</th><th scope="col">Proceeds</th><th scope="col">Remaining value</th><th scope="col">Total</th></tr>
               </thead>
               <tbody>
-                <tr><td>Hold everything</td><td>None</td><td>$0</td><td>1.00 × $46,159 = $46,159</td><td><strong>$46,159</strong></td></tr>
-                <tr><td>Single $150,000 target</td><td>None</td><td>$0</td><td>$46,159</td><td><strong>$46,159</strong></td></tr>
-                <tr><td>Three stages (1st and 3rd filled)</td><td>0.30 + 0.40</td><td>$35,400 + $40,346 = $75,746</td><td>0.30 × $46,159 = $13,848</td><td><strong>$89,594</strong></td></tr>
+                <tr><td>Hold everything</td><td>None</td><td>$0</td><td>1.00 × $40,832 = $40,832</td><td><strong>$40,832</strong></td></tr>
+                <tr><td>Single $150,000 target</td><td>None</td><td>$0</td><td>$40,832</td><td><strong>$40,832</strong></td></tr>
+                <tr><td>Three stages (1st and 3rd filled)</td><td>0.30 + 0.40</td><td>$35,400 + $40,346 = $75,746</td><td>0.30 × $40,832 = $12,250</td><td><strong>$87,996</strong></td></tr>
               </tbody>
             </table>
             <div class="table-note">Before fees and tax. Average sale price = $75,746 ÷ 0.70 = $108,208.</div>
           </div>
           <p>
             Check it: an average of $108,208 is 85.8% of the $126,080 high. Not the top, but "70% of the position out
-            at 86% of the high". Holding the same period produced $46,159, a difference of $43,435 — and the difference
+            at 86% of the high". Holding the same period produced $40,832, a difference of $47,164 — and the difference
             came from <strong>procedure, not prediction</strong>. The first sale was triggered by a written score of 65,
             the third by a written -20% rule. Both could have been written down in advance.
           </p>
@@ -1475,7 +1475,7 @@ PLAYBOOK = """
           <div class="callout">
             <h3>What the 2025 top taught</h3>
             <p>
-              From $126,080 on 6 October 2025 to $46,159 in December 2026 is about -63%. The overheat score at the top
+              From $126,080 on 6 October 2025 to $40,832 on 5 December 2026 is about -68%. The overheat score at the top
               was 65% — barely at the first threshold and far from the second.
               <strong>Stages one and three alone would have cleared 70% of the position above $100,000.</strong> Set only
               $150,000·$180,000·$220,000 targets instead and nothing filled at all. The weaker the indicator signal at a
@@ -1521,8 +1521,9 @@ PLAYBOOK = """
           </ul>
           <p>
             Split the cash into thirds. A worked example: $100,000 into $33,333 at $53,000, $46,000 and $38,000 buys
-            0.6289 + 0.7246 + 0.8772 = 2.2307 BTC, an average of <strong>$44,830</strong>. All-in at the $46,159 low
-            would have bought 2.1664 BTC. The staged route is slightly better — and if price never fell below $38,000,
+            0.6289 + 0.7246 + 0.8772 = 2.2307 BTC, an average of <strong>$44,830</strong>. All-in at the $40,832 low
+            would have bought 2.4490 BTC, so in this example the all-in wins. But knowing that was the low is hindsight;
+            the staged route is the one you can run without that knowledge, and if price never fell below $38,000,
             the first third still bought something rather than nothing.
           </p>
 
@@ -1566,7 +1567,7 @@ PLAYBOOK = """
             </div>
             <div class="faq-item">
               <h3>Is staged selling better than holding?</h3>
-              <p>It depends on the cycle. In the 2025–2026 decline, stages one and three produced $89,594 against $46,159 for holding. Had price run to $180,000 after the first sale, the same plan would have cost $18,600 in foregone gains. Staged selling trades the chance of the exact top for a narrower range of outcomes.</p>
+              <p>It depends on the cycle. In the 2025–2026 decline, stages one and three produced $87,996 against $40,832 for holding. Had price run to $180,000 after the first sale, the same plan would have cost $18,600 in foregone gains. Staged selling trades the chance of the exact top for a narrower range of outcomes.</p>
             </div>
             <div class="faq-item">
               <h3>How much of a sale should I hold back for tax?</h3>

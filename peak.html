@@ -150,7 +150,7 @@
           "name": "피보나치 확장 1.618은 어떻게 계산하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "저점 + (직전 고점 - 저점) × 1.618입니다. 고점 126,080달러, 저점 46,159달러라면 46,159 + 79,921 × 1.618 = 175,471달러입니다. 되돌림(0~100%)과 달리 확장은 직전 고점 위쪽 목표가를 만듭니다."
+            "text": "저점 + (직전 고점 - 저점) × 1.618입니다. 고점 126,080달러, 저점 40,832달러라면 40,832 + 85,248 × 1.618 = 178,763달러입니다. 되돌림(0~100%)과 달리 확장은 직전 고점 위쪽 목표가를 만듭니다."
           }
         },
         {
@@ -280,10 +280,10 @@
 
           <div class="pk-now-row">
             <span class="pk-now-label">예상 목표 고점 대비 진행률</span>
-            <span class="pk-now-value" id="pkProgress">35.0%</span>
-            <span class="pk-now-sub" id="pkTargetText">목표 $138,477 · 남은 상승 +186%</span>
+            <span class="pk-now-value" id="pkProgress">39.5%</span>
+            <span class="pk-now-sub" id="pkTargetText">목표 $122,496 · 남은 상승 +153%</span>
             <div class="gauge" aria-hidden="true">
-              <div class="gauge-track"><div class="gauge-fill" id="pkProgressFill" style="width:35%"></div></div>
+              <div class="gauge-track"><div class="gauge-fill" id="pkProgressFill" style="width:40%"></div></div>
             </div>
           </div>
 
@@ -412,7 +412,7 @@
             </tr>
             <tr class="is-current">
               <td><strong>2026 → ?</strong> <span class="badge badge-btc">진행 중</span></td>
-              <td id="multLowCell">$46,159</td>
+              <td id="multLowCell">$40,832</td>
               <td class="muted">다음 고점</td>
               <td class="muted">—</td>
               <td class="muted">—</td>
@@ -431,7 +431,7 @@
           <div class="field-row">
             <div class="field">
               <label for="multLow">기준 저점 (USD)</label>
-              <input class="input" id="multLow" type="number" inputmode="decimal" min="100" step="1" value="46159">
+              <input class="input" id="multLow" type="number" inputmode="decimal" min="100" step="1" value="40832">
             </div>
             <div class="field">
               <label for="multValue">예상 상승 배수</label>
@@ -455,7 +455,7 @@
           <div class="field">
             <label for="multLowAuto">저점 값 불러오기</label>
             <div class="pk-inline-btns">
-              <button class="btn btn-sm" id="multUseCycleLow" type="button">이번 사이클 저점 ($46,159)</button>
+              <button class="btn btn-sm" id="multUseCycleLow" type="button">이번 사이클 저점 ($40,832)</button>
               <button class="btn btn-sm btn-ghost" id="multUseNow" type="button">현재가</button>
             </div>
           </div>
@@ -467,14 +467,14 @@
 
         <div class="card">
           <div class="result-label">예상 고점 가격</div>
-          <div class="big-money" id="multTargetUsd">$138,477</div>
-          <div class="big-money-sub" id="multTargetKrw">₩182,928,117 · 1억 8,293만 원</div>
+          <div class="big-money" id="multTargetUsd">$122,496</div>
+          <div class="big-money-sub" id="multTargetKrw">₩161,817,216 · 1억 6,182만 원</div>
 
           <div class="mt-2">
             <div class="kv"><span>저점 대비 상승 배수</span><span id="multOutValue">3.0배</span></div>
-            <div class="kv"><span>현재가 대비 상승 여력</span><span id="multUpside">+186.1%</span></div>
-            <div class="kv"><span>고점까지 남은 금액 (1 BTC)</span><span id="multGap">$90,071</span></div>
-            <div class="kv"><span>현재가에서 목표 도달까지</span><span id="multProgress">35.0%</span></div>
+            <div class="kv"><span>현재가 대비 상승 여력</span><span id="multUpside">+153.1%</span></div>
+            <div class="kv"><span>고점까지 남은 금액 (1 BTC)</span><span id="multGap">$74,090</span></div>
+            <div class="kv"><span>현재가에서 목표 도달까지</span><span id="multProgress">39.5%</span></div>
           </div>
 
           <div class="goal-banner mt-2" id="multBanner">
@@ -538,7 +538,7 @@
             </div>
             <div class="field">
               <label for="fibLow">사이클 저점 (USD)</label>
-              <input class="input" id="fibLow" type="number" inputmode="decimal" min="1" step="1" value="46159">
+              <input class="input" id="fibLow" type="number" inputmode="decimal" min="1" step="1" value="40832">
             </div>
           </div>
 
@@ -566,8 +566,8 @@
         </div>
 
         <div class="card">
-          <div class="fib-ladder" id="fibRows"><div class="fib-row"><span class="lvl">1.272×<small>+205.4%</small></span><span class="bar" style="width:57.9%"></span><span class="price">$147,819<small>₩195,268,254</small></span></div><div class="fib-row"><span class="lvl">1.414×<small>+228.8%</small></span><span class="bar" style="width:62.3%"></span><span class="price">$159,167<small>₩210,259,995</small></span></div><div class="fib-row is-golden"><span class="lvl is-golden">1.618×<small>+262.5%</small></span><span class="bar" style="width:68.7%"></span><span class="price">$175,471<small>₩231,797,426</small></span></div><div class="fib-row"><span class="lvl">2×<small>+325.6%</small></span><span class="bar" style="width:80.7%"></span><span class="price">$206,001<small>₩272,127,321</small></span></div><div class="fib-row"><span class="lvl">2.618×<small>+427.6%</small></span><span class="bar" style="width:100.0%"></span><span class="price">$255,392<small>₩337,373,067</small></span></div></div>
-          <p class="small muted mt-2 mb-0" id="fibNote">1.618(황금률) 지점은 $175,471(2억 3,180만 원)입니다. 확장 목표는 추세가 이어질 때 참고하는 값이고, 도달을 보장하지 않습니다.</p>
+<div class="fib-ladder" id="fibRows"><div class="fib-row"><span class="lvl">1.272×<small>+208.4%</small></span><span class="bar" style="width:56.5%"></span><span class="price">$149,267<small>₩197,182,309</small></span></div><div class="fib-row"><span class="lvl">1.414×<small>+233.4%</small></span><span class="bar" style="width:61.1%"></span><span class="price">$161,373<small>₩213,173,300</small></span></div><div class="fib-row is-golden"><span class="lvl is-golden">1.618×<small>+269.3%</small></span><span class="bar" style="width:67.7%"></span><span class="price">$178,763<small>₩236,146,272</small></span></div><div class="fib-row"><span class="lvl">2×<small>+336.6%</small></span><span class="bar" style="width:80.0%"></span><span class="price">$211,328<small>₩279,164,288</small></span></div><div class="fib-row"><span class="lvl">2.618×<small>+445.4%</small></span><span class="bar" style="width:100.0%"></span><span class="price">$264,011<small>₩348,758,880</small></span></div></div>
+          <p class="small muted mt-2 mb-0" id="fibNote">1.618(황금률) 지점은 $178,763(2억 3,615만 원)입니다. 확장 목표는 추세가 이어질 때 참고하는 값이고, 도달을 보장하지 않습니다.</p>
         </div>
       </div>
     </div>
@@ -874,9 +874,9 @@
 
         <div class="card">
           <h3>② 실제 입력 예시</h3>
-          <div class="kv"><span>사이클 저점 (2026.12.08)</span><span>$46,159</span></div>
-          <div class="kv"><span>3배 시나리오</span><span>$46,159 × 3 = $138,477</span></div>
-          <div class="kv"><span>1.618 확장</span><span>46,159 + 79,921 × 1.618 = $175,471</span></div>
+          <div class="kv"><span>사이클 저점 (2026.12.05)</span><span>$40,832</span></div>
+          <div class="kv"><span>3배 시나리오</span><span>$40,832 × 3 = $122,496</span></div>
+          <div class="kv"><span>1.618 확장</span><span>40,832 + 85,248 × 1.618 = $178,763</span></div>
           <div class="kv"><span>공포탐욕·200주선만 입력</span><span>가중치 합 26으로 100점 환산</span></div>
           <p class="small muted mt-2 mb-0">입력한 지표가 적을수록 점수는 남은 가중치에 맞춰 다시 늘어납니다. 그래서 <strong>반영 지표 수를 함께 봐야</strong> 합니다.</p>
         </div>
@@ -997,8 +997,8 @@
         <div class="card">
           <h3>피보나치 확장 1.618은 어떻게 계산하나요?</h3>
           <p class="small muted mb-0">
-            저점 + (고점 − 저점) × 1.618입니다. 고점 $126,080, 저점 $46,159라면
-            <span class="mono">46,159 + 79,921 × 1.618 = $175,471</span>입니다.
+            저점 + (고점 − 저점) × 1.618입니다. 고점 $126,080, 저점 $40,832라면
+            <span class="mono">40,832 + 85,248 × 1.618 = $178,763</span>입니다.
             되돌림(0~100%)과 달리 확장은 직전 고점 위쪽 목표가를 만듭니다.
           </p>
         </div>

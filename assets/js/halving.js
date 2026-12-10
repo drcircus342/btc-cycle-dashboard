@@ -34,7 +34,7 @@
       low: 15476, lowDate: "2022-11-21", mdd: -77.6, inData: true },
     { n: 4, date: "2024-04-20", block: 840000, rewardFrom: 6.25, rewardTo: 3.125,
       price: 65749, priceNote: "2024-04-14 주봉", peak: 126080, peakDate: "2025-10-06",
-      low: 46159, lowDate: null, mdd: -63.4, inData: true, current: true }
+      low: 40832, lowDate: "2026-12-05", mdd: -67.6, inData: true, current: true }
   ];
 
   /* 4년 사이클 4단계 (개월) */

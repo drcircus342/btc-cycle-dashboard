@@ -16,7 +16,7 @@
   var D = window.BTCData;
 
   var ATH = { usd: 126080, date: "2025-10-06" };
-  var CYCLE_LOW = 46159;
+  var CYCLE_LOW = 40832;
   var LANG = String(document.documentElement.lang || "ko").toLowerCase().indexOf("en") === 0 ? "en" : "ko";
   /* 환율은 fx.js의 공유 캐시를 쓴다(메인·알트코인 페이지와 같은 값이 보이도록). */
   var FX_FALLBACK = window.FX ? window.FX.FALLBACK.rate : 1321;

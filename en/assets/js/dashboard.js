@@ -13,8 +13,8 @@
   var CYCLE = {
     peakUsd: 126080,
     peakDate: "2025-10-06",
-    lowUsd: 46159,
-    lowDate: "2026-12-08"
+    lowUsd: 40832,
+    lowDate: "2026-12-05"
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -139,7 +139,7 @@
     "2013": { peak: 1163, low: 152 },
     "2017": { peak: 19783, low: 3122 },
     "2021": { peak: 69000, low: 15476 },
-    "now": { peak: 126080, low: 46159 }
+    "now": { peak: 126080, low: 40832 }
   };
   on(mdd.cycle, "change", function () {
     var p = CYCLE_PRESETS[mdd.cycle.value];
@@ -206,7 +206,11 @@
     var d = state.data;
     var low = Math.min(CYCLE.lowUsd, d.usd, d.low24h || d.usd);
     var pct = (low - CYCLE.peakUsd) / CYCLE.peakUsd * 100;
-    var days = D.daysBetween(CYCLE.peakDate);
+    /* the peak-to-low span ends at the low date when the low is a past observation */
+    var isToday = d.usd > 0 && Math.abs(low - d.usd) < 1;
+    var days = (!isToday && low === CYCLE.lowUsd)
+      ? D.daysBetween(CYCLE.peakDate, CYCLE.lowDate)
+      : D.daysBetween(CYCLE.peakDate);
     var elPct = $("cycleMdd");
     var elDays = $("cycleDays");
     var elLow = $("cycleLowPrice");
@@ -222,8 +226,6 @@
     if (elRef) elRef.textContent = D.fmtDate(d.fetchedAt, true);
     if (elLow) elLow.textContent = D.fmtUsd(low);
     if (elLowDate) {
-      /* 사이클 저점이 오늘 갱신됐는지, 과거 관측치인지 구분해 보여 준다. */
-      var isToday = d.usd > 0 && Math.abs(low - d.usd) < 1;
       elLowDate.textContent = isToday
         ? (LANG === "en" ? "current price" : "현재가")
         : D.fmtDate(CYCLE.lowDate + "T00:00:00+09:00");
