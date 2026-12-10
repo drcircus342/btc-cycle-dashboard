@@ -356,7 +356,7 @@
   </section>
 
   <!-- ============================ 02 · 사이클 상승 배수 ============================ -->
-  <section class="section" id="multiple">
+  <section class="section section-fun" id="multiple">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -485,6 +485,35 @@
       </div>
     </div>
   </section>
+
+      <div class="card comic-card" id="comic-share">
+        <div class="comic-head">
+          <div>
+            <span class="eyebrow">재미로 보는 타임캡슐</span>
+            <h3>이 예측을 만화로 남겨 두세요</h3>
+            <p class="small muted mb-0" id="comicHint">값을 바꾸면 그림과 말풍선이 바로 바뀝니다.</p>
+          </div>
+          <span class="comic-tier" id="comicTier">기대 구간 · 3.0배</span>
+        </div>
+        <div class="comic-tiers" id="comicTiers">
+          <span data-tier="1">1.5배 이하 · 차분</span>
+          <span data-tier="2">1.5~2.5배 · 기대</span>
+          <span data-tier="3">2.5~4배 · 강세</span>
+          <span data-tier="4">4배 초과 · 초강세</span>
+        </div>
+        <div class="comic-stage">
+          <canvas id="comicCanvas" width="1080" height="1080" aria-label="예측 배수에 따라 장면이 바뀌는 만화 이미지 미리보기"></canvas>
+        </div>
+        <div class="comic-actions" id="comicActions">
+          <button class="btn btn-sm btn-primary" type="button" data-comic="share">이미지 공유</button>
+          <button class="btn btn-sm" type="button" data-comic="square">인스타용 1:1 저장</button>
+          <button class="btn btn-sm" type="button" data-comic="wide">가로형 저장</button>
+          <button class="btn btn-sm" type="button" data-comic="threads">스레드 올리기</button>
+          <button class="btn btn-sm" type="button" data-comic="facebook">페이스북 공유</button>
+          <button class="btn btn-sm btn-ghost" type="button" data-comic="caption">캡션 복사</button>
+        </div>
+        <p class="comic-note" id="comicNote" role="status" aria-live="polite"></p>
+      </div>
 
   <!-- ============================ 03 · 피보나치 확장 ============================ -->
   <section class="section" id="extension">
@@ -920,5 +949,6 @@
 <script src="assets/js/btc-data.js" defer></script>
 <script src="assets/js/peak.js" defer></script>
 <script src="assets/js/sns-share.js" defer></script>
+<script src="assets/js/peak-comic.js" defer></script>
 </body>
 </html>

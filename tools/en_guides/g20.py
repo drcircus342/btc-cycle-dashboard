@@ -21,7 +21,7 @@ BODY = """
 
           <div class="guide-cta">
             <a class="btn btn-sm" href="/en/strategies.html#backtest">Run the strategy backtester yourself →</a>
-            <a class="btn btn-sm btn-ghost" href="/en/#checklist-section">Open the bottom checklist →</a>
+            <a class="btn btn-sm btn-ghost" href="/en/#bottom-score">Open the bottom similarity score →</a>
           </div>
 
           <h2 id="method">1. How it was calculated</h2>

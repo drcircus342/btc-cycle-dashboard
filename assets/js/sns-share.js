@@ -51,6 +51,7 @@
     lblTarget: "예상 고점",
     lblVsAth: "ATH 대비",
     lblProgress: "5차 반감기 진행률",
+    lblDday: "남은 날짜",
     lblEst: "예상 시점",
     lblSince: "4차 반감기 경과",
     lblBlock: "현재 블록 높이",
@@ -76,12 +77,12 @@
         detail: "200주선 {ma} · 예상 고점 {target} · 지금 {price}"
       },
       halving: {
-        label: "5차 반감기까지 남은 블록",
+        label: "5차 반감기까지 남은 날",
         rowsTitle: "사이클 지표",
-        caveat: "블록 높이 기준 추정 · 날짜는 평균 블록 시간 가정",
+        caveat: "예상 날짜 기준 · 실제 날짜는 블록 생성 속도에 따라 달라집니다",
         hash: "#비트코인반감기 #비트코인 #비트사이클 #암호화폐",
-        head: "[비트사이클] 5차 반감기까지 {main} 블록 · 진행률 {progress}",
-        detail: "예상 {est} · 4차 반감기 경과 {since} · 지금 {phase}"
+        head: "[비트사이클] 5차 반감기까지 D-{main} · 진행률 {progress}",
+        detail: "예상일 {est} · 4차 반감기 경과 {since} · 지금 {phase}"
       },
       strategies: {
         label: "전략 백테스트 최고 수익률",
@@ -242,30 +243,28 @@
   }
 
   function cardHalving() {
-    var remain = txt("hvRemain");
+    var days = txt("hvDaysNum");
     var progress = txt("hvProgress");
-    if (!remain || !progress || progress.indexOf("%") < 0) return null;
+    if (!days || !progress || progress.indexOf("%") < 0) return null;
     var est = txt("hvEstDate");
-    var days = txt("hvDays");
     var since = txt("hvSinceDays");
     var months = txt("hvSinceMonths");
     var phase = txt("hvPhaseNow");
-    var block = txt("hvBlock");
     var prog = numOf(progress);
     return finish({
       title: TX.kinds.halving.label,
-      main: remain,
-      unit: "블록",
+      main: days,
+      unit: "일",
       band: phase,
       tone: "#f7931a",
       gauge: { pct: isNum(prog) ? clamp(prog, 0, 100) : 0, kind: "bar" },
       rows: [
+        { label: TX.lblDday, value: "D-" + days + " · " + est },
         { label: TX.lblProgress, value: progress },
-        { label: TX.lblEst, value: est + (days ? " · " + days : "") },
         { label: TX.lblSince, value: since + (months ? " · " + months : "") },
-        { label: TX.lblBlock, value: block }
+        { label: TX.lblEst, value: est }
       ],
-      map: { main: remain, progress: progress, est: est, since: since + (months ? " (" + months + ")" : ""), phase: phase }
+      map: { main: days, progress: progress, est: est, since: since + (months ? " (" + months + ")" : ""), phase: phase }
     }, "halving");
   }
 

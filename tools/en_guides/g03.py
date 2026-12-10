@@ -21,7 +21,7 @@ BODY = """
 
           <div class="guide-cta">
             <a class="btn btn-sm" href="/en/#bottom-score">See this cycle's on-chain readings →</a>
-            <a class="btn btn-sm btn-ghost" href="/en/#checklist-section">Open the bottom checklist →</a>
+            <a class="btn btn-sm btn-ghost" href="/en/#bottom-score">Open the bottom similarity score →</a>
           </div>
 
           <h2 id="what">1. What the Puell Multiple measures</h2>
@@ -136,7 +136,7 @@ BODY = """
             Its value is that it reads the situation of a seller you cannot see on a price chart.
             But after two structural changes — halvings and ETFs — the old reference lines (0.5 and 4.0) cannot be
             applied unchanged. Check the Puell Multiple alongside the other indicators in the
-            <a href="/en/#checklist-section">bottom checklist</a> and note the value and its source: you build your own
+            <a href="/en/#bottom-score">bottom similarity score</a> and note the value and its source: you build your own
             reference points cycle by cycle.
           </p>
 
@@ -156,5 +156,5 @@ RELATED = [
 ASIDE = """<div class="cta-box">
           <strong>Check it with the other bottom indicators</strong>
           <p class="small muted mt-1 mb-0">Drawdown, fear and greed and the 200-week line on one screen.</p>
-          <p class="mt-1 mb-0"><a href="/en/#checklist-section">Open the bottom checklist →</a></p>
+          <p class="mt-1 mb-0"><a href="/en/#bottom-score">Open the bottom similarity score →</a></p>
         </div>"""

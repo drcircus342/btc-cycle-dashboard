@@ -1,7 +1,7 @@
 /* ==========================================================================
    dashboard.js — main dashboard
    1) live price   2) drawdown calculator   3) Fibonacci calculator
-   4) bottom checklist (localStorage)   5) current-cycle row in the history table
+   4) 역대 사이클 표의 현재 행 갱신
    ========================================================================== */
 (function () {
   "use strict";
@@ -201,110 +201,7 @@
     renderFib();
   });
 
-  /* guide link for each indicator (the English guides live under /en/guides/) */
-  var GUIDE_BASE = "/en/guides/";
-  var GUIDE_LABEL = "Guide";
-
-  /* ------------------------------------------------------- 4. bottom checklist */
-  var CHECK_KEY = "btccycle.checklist.v1";
-  var ITEMS = [
-    { id: "mdd", title: "Drawdown from ATH at -70% or deeper", desc: "Past bear-market lows mostly formed between -75% and -87%. Check the current drawdown with the calculator above.", guide: "bitcoin-mdd-bear-market.html" },
-    { id: "puell", title: "Puell Multiple at 0.5 or below", desc: "Miner revenue falls below half of its one-year average — a capitulation zone often seen near past lows.", guide: "puell-multiple.html" },
-    { id: "pi", title: "Pi Cycle Bottom signal fires", desc: "The 150-day EMA crosses below 0.745 × the 471-day SMA. A past-data indicator: a deeper decline can still follow the signal.", guide: "pi-cycle-bottom.html" },
-    { id: "ma200w", title: "Price at or below the 200-week moving average", desc: "Trading below the long-term trend line has often been observed near past lows — but price has also undercut it further.", guide: "200-week-moving-average.html" },
-    { id: "fear", title: "Fear & Greed Index at 10 or below (extreme fear)", desc: "Crowd sentiment is frozen. Commonly used as a contrarian reference.", guide: "fear-greed-index.html" },
-    { id: "mvrv", title: "MVRV Z-Score at 0 or below", desc: "Market cap sits below realized cap — a reading observed at past on-chain lows.", guide: "mvrv-z-score.html" },
-    { id: "cycle", title: "12–14 months since the cycle peak", desc: "In halving cycles, lows have often formed 12–14 months after the high.", guide: "halving-cycle-timing.html" }
-  ];
-  var checkState = loadCheck();
-
-  function loadCheck() {
-    try {
-      var raw = localStorage.getItem(CHECK_KEY);
-      var obj = raw ? JSON.parse(raw) : null;
-      return obj && typeof obj === "object" ? obj : {};
-    } catch (e) { return {}; }
-  }
-
-  function saveCheck() {
-    try { localStorage.setItem(CHECK_KEY, JSON.stringify(checkState)); } catch (e) {}
-  }
-
-  function buildChecklist() {
-    var host = $("checklist");
-    if (!host) return;
-    var html = "";
-    ITEMS.forEach(function (item) {
-      var st = checkState[item.id] || {};
-      html += '<div class="check-item' + (st.done ? " is-done" : "") + '" data-item="' + item.id + '">' +
-        '<label class="check-head">' +
-        '<input type="checkbox" data-check="' + item.id + '"' + (st.done ? " checked" : "") + ">" +
-        '<span><span class="check-title">' + item.title + '</span>' +
-        '<span class="check-desc">' + item.desc + '</span></span>' +
-        "</label>" +
-        '<a class="check-guide" href="' + GUIDE_BASE + item.guide + '">' + GUIDE_LABEL + ' →</a>' +
-        '<div class="check-body"><textarea class="input" data-memo="' + item.id + '" rows="2" ' +
-        'placeholder="Add the current reading, source and your call (saved in this browser only)">' +
-        escapeHtml(st.memo || "") + "</textarea></div>" +
-        "</div>";
-    });
-    host.innerHTML = html;
-
-    host.addEventListener("change", function (e) {
-      var id = e.target.getAttribute("data-check");
-      if (!id) return;
-      checkState[id] = checkState[id] || {};
-      checkState[id].done = e.target.checked;
-      e.target.closest(".check-item").classList.toggle("is-done", e.target.checked);
-      saveCheck();
-      updateScore();
-    });
-
-    host.addEventListener("input", function (e) {
-      var id = e.target.getAttribute("data-memo");
-      if (!id) return;
-      checkState[id] = checkState[id] || {};
-      checkState[id].memo = e.target.value;
-      saveCheck();
-    });
-
-    updateScore();
-  }
-
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-
-  function updateScore() {
-    var done = 0;
-    ITEMS.forEach(function (i) { if (checkState[i.id] && checkState[i.id].done) done++; });
-    var total = ITEMS.length;
-    var pct = Math.round((done / total) * 100);
-    var score = $("checkScore");
-    var ring = $("checkRing");
-    var verdict = $("checkVerdict");
-    if (score) score.textContent = done + " / " + total;
-    if (ring) ring.style.setProperty("--p", pct);
-    if (verdict) {
-      var msg;
-      if (done === 0) msg = "Nothing checked yet. Work through the indicators one at a time.";
-      else if (done <= 2) msg = "Few conditions met. Still hard to call these past-bottom-like conditions.";
-      else if (done <= 4) msg = "Some indicators overlap the range seen at past lows. Check whether others fire too.";
-      else msg = "A combination often seen near past lows — but no indicator set guarantees the future.";
-      verdict.textContent = msg;
-    }
-  }
-
-  on($("checkReset"), "click", function () {
-    if (!window.confirm("Clear all checkmarks and notes? (Stored only in this browser.)")) return;
-    checkState = {};
-    saveCheck();
-    buildChecklist();
-  });
-
-  /* --------------------------------------------------- 5. current-cycle table row */
+  /* --------------------------------------------------- 4. 역대 사이클 표 갱신 */
   function updateCycleRow(state) {
     var d = state.data;
     var low = Math.min(CYCLE.lowUsd, d.usd, d.low24h || d.usd);
@@ -374,7 +271,7 @@
   });
 
   /* start */
-  buildChecklist();  calcMdd();
+  calcMdd();
   renderFib();
   D.on(renderPrice);
 

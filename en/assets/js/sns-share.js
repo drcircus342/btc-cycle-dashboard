@@ -51,6 +51,7 @@
     lblTarget: "Projected peak",
     lblVsAth: "From ATH",
     lblProgress: "Halving progress",
+    lblDday: "Days left",
     lblEst: "Est. date",
     lblSince: "4th halving",
     lblBlock: "Block height",
@@ -76,11 +77,11 @@
         detail: "200W MA {ma} · projected peak {target} · now {price}"
       },
       halving: {
-        label: "Blocks to the 5th halving",
+        label: "Days to the 5th halving",
         rowsTitle: "Cycle metrics",
-        caveat: "Estimated from block height · dates assume 10-minute blocks",
+        caveat: "Based on the estimated date; the real date moves with block times",
         hash: "#Bitcoin #Halving #BTC #Crypto",
-        head: "[BT Cycle] {main} blocks to the 5th halving · {progress}",
+        head: "[BT Cycle] D-{main} to the 5th halving · {progress}",
         detail: "Est. {est} · 4th halving {since} · {phase}"
       },
       strategies: {
@@ -242,30 +243,28 @@
   }
 
   function cardHalving() {
-    var remain = txt("hvRemain");
+    var days = txt("hvDaysNum");
     var progress = txt("hvProgress");
-    if (!remain || !progress || progress.indexOf("%") < 0) return null;
+    if (!days || !progress || progress.indexOf("%") < 0) return null;
     var est = txt("hvEstDate");
-    var days = txt("hvDays");
     var since = txt("hvSinceDays");
     var months = txt("hvSinceMonths");
     var phase = txt("hvPhaseNow");
-    var block = txt("hvBlock");
     var prog = numOf(progress);
     return finish({
       title: TX.kinds.halving.label,
-      main: remain,
-      unit: "blocks",
+      main: days,
+      unit: "일",
       band: phase,
       tone: "#f7931a",
       gauge: { pct: isNum(prog) ? clamp(prog, 0, 100) : 0, kind: "bar" },
       rows: [
+        { label: TX.lblDday, value: "D-" + days + " · " + est },
         { label: TX.lblProgress, value: progress },
-        { label: TX.lblEst, value: est + (days ? " · " + days : "") },
         { label: TX.lblSince, value: since + (months ? " · " + months : "") },
-        { label: TX.lblBlock, value: block }
+        { label: TX.lblEst, value: est }
       ],
-      map: { main: remain, progress: progress, est: est, since: since + (months ? " (" + months + ")" : ""), phase: phase }
+      map: { main: days, progress: progress, est: est, since: since + (months ? " (" + months + ")" : ""), phase: phase }
     }, "halving");
   }
 

@@ -158,13 +158,21 @@
     var progress = clamp((sinceBlock / (HALVING_BLOCK_TO - HALVING_BLOCK_FROM)) * 100, 0, 100);
     var remainMs = remainBlock * avgMin * 60000;
     var estDate = new Date(now + remainMs);
-    var estDays = Math.round(remainMs / DAY_MS);
+    /* 남은 날짜는 '오늘(KST) 0시 → 예상 날짜'로 세어 D-day 표기와 맞춘다. */
+    var estKst = new Date(estDate.getTime() + 9 * 3600000);
+    var estDays = Math.max(0, Math.round((Date.UTC(estKst.getUTCFullYear(), estKst.getUTCMonth(), estKst.getUTCDate()) - kstToday) / DAY_MS));
 
-    setText("hvBlock", fmtInt(height));
-    setText("hvRemain", fmtInt(remainBlock));
-    setText("hvDays", fmtInt(estDays) + " days");
-    setText("hvEstDate", estDate.getUTCFullYear() + "." + pad2(estDate.getUTCMonth() + 1) + "." + pad2(estDate.getUTCDate()));
-    setText("hvSinceBlock", fmtInt(sinceBlock));
+    var estY = estDate.getUTCFullYear(), estM = estDate.getUTCMonth() + 1, estD = estDate.getUTCDate();
+    var estYmd = estY + "." + pad2(estM) + "." + pad2(estD);
+    var lvEn = String(document.documentElement.lang || "ko").toLowerCase().indexOf("en") === 0;
+    var monthName = ["", "1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"][estM];
+    var enMonth = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][estM];
+    setText("hvDaysNum", fmtInt(estDays));
+    setText("hvEstDate", estYmd);
+    setText("hvChipDate", estY + "." + pad2(estM) + (lvEn ? " (est.)" : " (예상)"));
+    setText("hvEstMonth", lvEn ? ("mid " + enMonth + " " + estY) : (estY + "년 " + monthName + " 중순"));
+    setText("hvExDate", estYmd);
+    setText("hvExDday", "D-" + fmtInt(estDays));
     setText("hvProgress", progress.toFixed(1) + "%");
     var bar = $("hvBar");
     if (bar) bar.style.width = progress.toFixed(2) + "%";
@@ -173,7 +181,6 @@
     setText("hvSinceMonths", monthsSince.toFixed(1) + " months");
     setText("hvRewardNow", "3.125 BTC");
     setText("hvRewardNext", NEXT_REWARD.toFixed(4).replace(/0+$/, "").replace(/\.$/, "") + " BTC");
-    setText("hvAvgBlock", (live ? avgMin.toFixed(2) : "10.00") + " min");
     setText("hvNowMonth", monthsSince.toFixed(1) + " months");
 
     var ph = phaseOf(monthsSince);
@@ -201,9 +208,9 @@
       st.className = "hv-status " + (live ? "is-live" : "is-stale");
       var lv = String(document.documentElement.lang || "ko").toLowerCase().indexOf("en") === 0;
       setText("hvStatusText", live
-        ? (lv ? "Live · mempool.space block height · " : "실시간 · mempool.space 블록 높이 · ") + timeLabel(now)
-        : (lv ? "Reference data (estimated, not a last successful value) · clock-based 10-minute blocks · "
-              : "기준 데이터(추정) · 블록 높이 미확인 · 시계 기준 10분 블록 · ") + timeLabel(now));
+        ? (lv ? "Live · estimated date via mempool.space · " : "실시간 · mempool.space로 예상 날짜 보정 · ") + timeLabel(now)
+        : (lv ? "Reference data (estimate on 10-minute blocks) · "
+              : "기준 데이터(추정) · 평균 10분 블록 가정 · ") + timeLabel(now));
     }
   }
 

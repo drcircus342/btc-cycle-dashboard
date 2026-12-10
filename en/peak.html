@@ -352,7 +352,7 @@
     </div>
   </section>
 
-  <section class="section" id="multiple">
+  <section class="section section-fun" id="multiple">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -481,6 +481,35 @@
       </div>
     </div>
   </section>
+
+      <div class="card comic-card" id="comic-share">
+        <div class="comic-head">
+          <div>
+            <span class="eyebrow">Time capsule, just for fun</span>
+            <h3>Keep this prediction as a comic</h3>
+            <p class="small muted mb-0" id="comicHint">Change the multiple and the scene and speech bubble change with it.</p>
+          </div>
+          <span class="comic-tier" id="comicTier">Hopeful zone · 3.0×</span>
+        </div>
+        <div class="comic-tiers" id="comicTiers">
+          <span data-tier="1">1.5× or less · calm</span>
+          <span data-tier="2">1.5–2.5× · hopeful</span>
+          <span data-tier="3">2.5–4× · strong</span>
+          <span data-tier="4">above 4× · moonshot</span>
+        </div>
+        <div class="comic-stage">
+          <canvas id="comicCanvas" width="1080" height="1080" aria-label="Comic preview that changes with the predicted multiple"></canvas>
+        </div>
+        <div class="comic-actions" id="comicActions">
+          <button class="btn btn-sm btn-primary" type="button" data-comic="share">Share image</button>
+          <button class="btn btn-sm" type="button" data-comic="square">Save 1:1 for Instagram</button>
+          <button class="btn btn-sm" type="button" data-comic="wide">Save wide</button>
+          <button class="btn btn-sm" type="button" data-comic="threads">Post to Threads</button>
+          <button class="btn btn-sm" type="button" data-comic="facebook">Share on Facebook</button>
+          <button class="btn btn-sm btn-ghost" type="button" data-comic="caption">Copy caption</button>
+        </div>
+        <p class="comic-note" id="comicNote" role="status" aria-live="polite"></p>
+      </div>
 
   <section class="section" id="extension">
     <div class="wrap">
@@ -857,5 +886,6 @@
 <script src="assets/js/btc-data.js" defer></script>
 <script src="assets/js/peak.js" defer></script>
 <script src="assets/js/sns-share.js" defer></script>
+<script src="assets/js/peak-comic.js" defer></script>
 </body>
 </html>

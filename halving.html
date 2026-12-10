@@ -13,8 +13,8 @@
 <meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
 <meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
 <title>비트코인 반감기 카운트다운 | 4년 사이클·과거 상승률 비교 | 비트사이클</title>
-<meta name="description" content="5차 비트코인 반감기(블록 1,050,000)까지 남은 블록과 예상 시점을 계산하고, 역대 1~4차 반감기 이후 가격을 1.0배로 겹쳐 비교합니다. 2015~2026년 주봉으로 저점 매수·고점 매도 규칙을 백테스트하는 무료 도구.">
-<meta name="keywords" content="비트코인 반감기, 반감기 카운트다운, 4년 사이클, 5차 반감기, 반감기 투자 전략, 사이클 백테스팅, 비트코인 고점 저점, 블록 보상, 1050000">
+<meta name="description" content="5차 비트코인 반감기 예상 날짜(2028년 상반기)와 남은 날짜(D-day)를 계산하고, 역대 1~4차 반감기 이후 가격을 1.0배로 겹쳐 비교합니다. 2015~2026년 주봉으로 저점 매수·고점 매도 규칙을 백테스트하는 무료 도구.">
+<meta name="keywords" content="비트코인 반감기, 반감기 날짜, 반감기 D-day, 4년 사이클, 5차 반감기, 반감기 투자 전략, 사이클 백테스팅, 비트코인 고점 저점, 블록 보상">
 <meta name="author" content="김치용 | 비트사이클 운영자">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.bitcyclelab.com/halving.html">
@@ -66,9 +66,9 @@
         "price": "0",
         "priceCurrency": "KRW"
       },
-      "description": "5차 비트코인 반감기(블록 1,050,000)까지 남은 블록을 계산하고, 역대 1~4차 반감기 이후 가격을 1.0배로 정규화해 비교하며, 반감기 사이클 매수·매도 규칙을 2015~2026년 주봉 데이터로 백테스트하는 무료 웹 도구.",
+      "description": "5차 비트코인 반감기 예상 날짜와 남은 날짜(D-day)를 계산하고, 역대 1~4차 반감기 이후 가격을 1.0배로 정규화해 비교하며, 반감기 사이클 매수·매도 규칙을 2015~2026년 주봉 데이터로 백테스트하는 무료 웹 도구.",
       "featureList": [
-        "5차 반감기 남은 블록·예상 시점",
+        "5차 반감기 예상 날짜·남은 날짜(D-day)",
         "역대 1~4차 반감기 이후 가격 1.0배 정규화 비교",
         "반감기 사이클 4단계 시계",
         "저점 매수·고점 매도 규칙 백테스트"
@@ -197,37 +197,36 @@
       <span class="eyebrow">Halving Cycle</span>
       <h1>비트코인 <span class="hl">반감기</span> &amp; 4년 사이클 투자</h1>
       <p class="hero-lead">
-        5차 반감기(블록 1,050,000)까지 남은 블록을 실시간으로 세고, 역대 네 번의 반감기 이후 가격 흐름을
+        5차 반감기까지 <strong>남은 날짜와 예상 날짜</strong>를 세고, 역대 네 번의 반감기 이후 가격 흐름을
         <strong>반감기 당시 1.0배</strong>로 맞춰 겹쳐 봅니다. 저점 매수·고점 매도 규칙을 과거 주봉 데이터로
         직접 돌려볼 수도 있습니다. 회원가입도, 앱 설치도 필요 없습니다.
       </p>
       <div class="hv-facts">
-        <span class="hv-fact">다음 반감기 <strong>블록 1,050,000</strong></span>
-        <span class="hv-fact">블록 높이 <strong>mempool.space 실시간</strong></span>
+        <span class="hv-fact">5차 반감기 <strong id="hvChipDate">2028.05 (예상)</strong></span>
+        <span class="hv-fact">예상 날짜 <strong>mempool.space로 보정</strong></span>
         <span class="hv-fact">백테스트 <strong>주봉 624주</strong></span>
         <span class="hv-fact">입력값 <strong>브라우저 자동 저장</strong></span>
       </div>
 
       <div class="hv-panel">
-        <div class="card">
+        <div class="card hv-dday-card">
           <div class="tiny muted">5차 반감기까지</div>
-          <div class="hv-count">
-            <span class="num" id="hvRemain">70,654</span>
-            <span class="unit">블록 남음</span>
+          <div class="hv-dday">
+            <span class="dday-k">D-</span><span class="num" id="hvDaysNum">491</span><span class="unit">일</span>
           </div>
           <div class="hv-bar" role="progressbar" aria-label="4차에서 5차 반감기까지 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="66">
             <i id="hvBar" style="width:66%"></i>
           </div>
           <div class="hv-meta">
             <span>진행률 <strong id="hvProgress">66.4%</strong></span>
-            <span>예상 <strong id="hvEstDate">2028.04.13</strong> · <span id="hvDays">491일</span></span>
+            <span>예상일 <strong id="hvEstDate">2028.04.13</strong></span>
           </div>
-          <div class="kv mt-2"><span>현재 블록 높이</span><span id="hvBlock">979,346</span></div>
-          <div class="kv"><span>4차 반감기 이후</span><span id="hvSinceBlock">139,346 블록</span></div>
-          <div class="kv"><span>최근 평균 블록 시간</span><span id="hvAvgBlock">10.00분</span></div>
+          <div class="kv mt-2"><span>5차 반감기 예상</span><span id="hvEstMonth">2028년 5월 중순</span></div>
+          <div class="kv"><span>4차 반감기</span><span>2024.04.20</span></div>
+          <div class="kv"><span>4차 → 5차 간격</span><span>약 4년 (1,458일)</span></div>
           <div class="hv-status" id="hvStatus">
             <span class="dot" id="dataStatusDot"></span>
-            <span id="hvStatusText">블록 높이 확인 중…</span>
+            <span id="hvStatusText">예상 날짜 확인 중…</span>
           </div>
         </div>
 
@@ -469,6 +468,25 @@
     </div>
   </div>
 
+  <!-- ============================ 02-2 · 반감기 ±500일 ============================ -->
+  <section class="section" id="window">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02-2 · Halving Window</span>
+          <h2>반감기 전 500일 ~ 후 500일, 같은 창으로 겹쳐 보기</h2>
+          <p>반감기 당일을 <strong>1.0배</strong>로 두고 1,000일 창을 사이클마다 겹쳤습니다. 지난 사이클이 어디서 몇 배까지 올랐는지 지금 사이클과 나란히 비교해 보세요.</p>
+        </div>
+      </div>
+
+      <div class="card hw-card">
+        <div class="chart-legend" id="hwLegend"></div>
+        <div class="chart-box hw-box" id="hvWinChart" role="img" aria-label="반감기 전 500일부터 후 500일까지 사이클별 가격 변화를 겹쳐 비교하는 차트"></div>
+        <p class="small muted mb-0" id="hwNote"></p>
+      </div>
+    </div>
+  </section>
+
   <!-- ============================ 03 · 시뮬레이터 ============================ -->
   <section class="section" id="simulator">
     <div class="wrap">
@@ -638,17 +656,17 @@
         <div>
           <span class="eyebrow">Formula &amp; Reading</span>
           <h2>카운트다운과 정규화 차트의 계산식</h2>
-          <p>남은 블록과 예상 날짜, 1.0배 정규화, 백테스트 수익률이 각각 어떻게 계산되는지 적었습니다.</p>
+          <p>예상 날짜와 남은 날짜(D-day), 1.0배 정규화, 백테스트 수익률이 각각 어떻게 계산되는지 적었습니다.</p>
         </div>
       </div>
 
       <div class="grid grid-3">
         <div class="card">
           <h3>① 계산식</h3>
-          <p class="small muted mb-0">5차 반감기까지 남은 블록</p>
-          <p class="mono small">1,050,000 − 현재 블록 높이</p>
-          <p class="small muted mb-0">예상 시점</p>
-          <p class="mono small">남은 블록 × 평균 블록 시간</p>
+          <p class="small muted mb-0">5차 반감기 예상 날짜</p>
+          <p class="mono small">오늘 + 남은 기간(블록 높이 × 평균 블록 시간)</p>
+          <p class="small muted mb-0">남은 날짜(D-day)</p>
+          <p class="mono small">예상 날짜 − 오늘</p>
           <p class="small muted mb-0">반감기 기준 정규화</p>
           <p class="mono small">현재가 ÷ 반감기 직전 주봉 종가</p>
           <p class="small muted mb-0">연평균 수익률(CAGR)</p>
@@ -657,12 +675,11 @@
 
         <div class="card">
           <h3>② 실제 입력 예시</h3>
-          <div class="kv"><span>블록 높이 (2026.12.09)</span><span>약 979,000</span></div>
-          <div class="kv"><span>남은 블록 × 10분</span><span>71,000 × 10분 ≈ 493일</span></div>
-          <div class="kv"><span>예상 시점</span><span>2028년 상반기(4~5월경)</span></div>
+          <div class="kv"><span>예상 날짜</span><span id="hvExDate">2028.05.16</span></div>
+          <div class="kv"><span>남은 날짜</span><span id="hvExDday">D-523</span></div>
           <div class="kv"><span>4차 반감기 이후</span><span>963일 · 약 31.6개월 → ③ 구간</span></div>
           <div class="kv"><span>1.0배 기준</span><span>2024.04.20 직전 주봉 종가</span></div>
-          <p class="small muted mt-2 mb-0">블록 높이는 mempool.space에서 받아오며, API가 막히면 마지막 성공값과 시각을 표시합니다.</p>
+          <p class="small muted mt-2 mb-0">예상 날짜는 mempool.space 블록 높이와 최근 평균 블록 시간으로 보정하며, 조회가 막히면 평균 10분 블록을 가정한 값에 그 사실을 표시합니다.</p>
         </div>
 
         <div class="card">
@@ -777,8 +794,8 @@
         <div class="card">
           <h3>다음(5차) 반감기는 언제인가요?</h3>
           <p class="small muted mb-0">
-            블록 높이 1,050,000에서 발생합니다. 2026년 12월 9일 기준 블록 높이는 약 979,000으로 남은 블록은 7만 개 남짓이고,
-            최근 평균 블록 시간과 10분 기준을 적용하면 2028년 상반기(4~5월경)입니다. 실제 날짜는 블록 생성 속도에 따라 몇 주에서 몇 달 앞뒤로 움직입니다.
+            블록 높이 1,050,000에서 발생합니다. 2026년 12월 10일 기준 블록 생성 속도(평균 10분 전후)를 적용하면
+            <strong>2028년 상반기(4~5월경)</strong>으로 예상됩니다. 실제 날짜는 블록 생성 속도에 따라 몇 주에서 몇 달 앞뒤로 움직입니다.
           </p>
         </div>
         <div class="card">
@@ -870,5 +887,6 @@
 <script src="assets/js/analytics.js" defer></script>
 <script src="assets/js/halving.js" defer></script>
 <script src="assets/js/sns-share.js" defer></script>
+<script src="assets/js/halving-window.js" defer></script>
 </body>
 </html>

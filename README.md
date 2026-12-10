@@ -1,7 +1,8 @@
 # ₿ 비트사이클 (BTCYCLE) — 비트코인 저점·사이클 대시보드
 
-비트코인의 **현재가·MDD(최대 낙폭)·역대 약세장 비교·피보나치 목표가·저점 체크리스트**를
-한 화면에서 제공하는 무료 정적 웹사이트입니다. 서버·DB·빌드 도구가 필요 없습니다.
+비트코인의 **현재가·가격 흐름 그래프·MDD(최대 낙폭)·역대 저점과 겹쳐 보는 낙폭 차트·피보나치 목표가**를
+한 화면에서 제공하는 무료 정적 웹사이트입니다. 반감기 페이지에는 −500~+500일 사이클 겹치기 차트,
+고점 예측 페이지에는 예측 배수에 따라 장면이 바뀌는 **만화 공유 이미지**가 있습니다. 서버·DB·빌드 도구가 필요 없습니다.
 
 - 기술 구성: HTML5 + 순수 CSS + Vanilla JS (프레임워크·번들러 없음)
 - 시세: CoinGecko 공개 API (브라우저에서 직접 호출, 실패 시 캐시 → 내장 기준값 순으로 대체)
@@ -14,7 +15,7 @@
 
 ```
 btc-cycle-dashboard/
-├── index.html                      메인 대시보드 (시세·MDD·피보나치·체크리스트)
+├── index.html                      메인 대시보드 (가격 흐름 차트·저점 비교 차트·MDD·피보나치)
 ├── about.html                      소개·데이터 출처·면책 고지
 ├── privacy.html                    개인정보처리방침 (AdSense 쿠키 안내 포함)
 ├── contact.html                    문의 안내
@@ -58,24 +59,32 @@ btc-cycle-dashboard/
 │   ├── css/style.css               전체 스타일 (다크 테마, 반응형)
 │   ├── data/btc-history.json       백테스트용 비트코인 주봉 종가 + 파생 지표 (2015.01~)
 │   ├── data/altcoins-snapshot.json 알트코인 30+6개 시총·가격·10일 전 종가 (빌드 시 생성)
+│   ├── data/btc-dominance.json     비트코인 도미넌스 주간 표본 2013.04~ (빌드 시 생성)
 │   ├── js/fx.js                    원/달러 환율 공유 캐시 (localStorage 10분 TTL, 모든 페이지 동일 값)
 │   ├── js/analytics.js             GA4 이벤트 공통 연결 (tool_open·calculator_submit·guide_click 등, PII 없음)
 │   ├── js/btc-data.js              시세 로더 + 포맷터 (fallback/cache 처리, 데이터 상태 문구)
-│   ├── js/dashboard.js             계산기·체크리스트 로직
+│   ├── js/dashboard.js             계산기 로직 (MDD·피보나치·사이클 표)
 │   ├── js/cashflow.js              현금흐름 계산기 로직 (역산·시뮬레이션·SVG 차트)
 │   ├── js/peak.js                  고점 예측 로직 (과열 점수·자동 조회·배수·피보나치·분할 익절)
 │   ├── js/backtest.js              전략 백테스팅 시뮬레이터 (주봉 규칙·TWR 수익률·SVG 차트)
 │   ├── js/halving.js               반감기 카운트다운·사이클 시계·정규화 차트
 │   ├── js/altcoins.js              알트코인 TOP 30 (실시간 1회 호출 + 스냅샷 기준가)
-│   ├── js/common.js                공통 UI (모바일 메뉴 등)
+│   ├── js/common.js                공통 UI + 천단위 콤마 입력(BCNum) + 차트 도우미(BCChart)
+│   ├── js/price-chart.js           대시보드 상단 '가격 흐름 위의 지금 위치' 차트 (이번 사이클/전체 11년)
+│   ├── js/bottom-chart.js          역대 고점 이후 낙폭 궤적을 겹친 차트 (2014–15·2017–18·2021–22·지금)
+│   ├── js/dominance-chart.js       알트코인 페이지 비트코인 도미넌스 추이 차트 (주간 표본 + 실시간 연결)
+│   ├── js/halving-window.js        반감기 −500~+500일 사이클 겹치기 차트 (1차는 점선 주석)
+│   ├── js/peak-comic.js            고점 예측 만화 공유 이미지 (4구간 장면 · 1080/1200 PNG · 공유 버튼)
 │   └── img/ favicon.svg, og-cover.png
 ├── tools/build-btc-history.py      btc-history.json 재생성 스크립트 (Bitstamp·ECB 환율)
 ├── tools/build-en-js.py            영문 스크립트 생성 (한국어 원본 + 문자열 매핑)
 ├── tools/build-en-guides.py        영문 가이드·/en/guides/ 허브 생성 (공통 head·footer·목차·관련 글)
 ├── tools/en_guides/                영문 가이드 본문 모음 — 번역 1편당 모듈 1개(g03.py~g23.py)
 ├── tools/build-altcoins-snapshot.py  알트코인 스냅샷·10일 전 종가 갱신
+├── tools/build-btc-dominance.py    btc-dominance.json 재생성 (CoinMarketCap 주간 표본)
 ├── tools/add-altcoins-nav.py       알트코인 내비·푸터 링크 일괄 연결 (1회 실행)
 ├── qa/check_pages.py               콘솔·가로 넘침·기능 점검 (헤드리스 Chromium)
+├── qa/check_comic_2026_12_10.py    이번 개편 점검 (ko/en/차트/만화/콤마 입력, 샘플 PNG는 qa/comic/)
 ├── qa/check_en_guides.py           영문 가이드·API 실패 문구·광고 자리 숨김 점검
 ├── qa/check_en_full.py             영문 23편·도구 페이지 1440/390px 넘침·JS·링크·현금흐름 프리셋 점검
 ├── qa/check_2026_12_10.py          낙폭 기준·공통 환율·고점 경고·세금 안내·GA4·작성자/방침 점검 (ko/en/checks 3그룹)
@@ -106,6 +115,27 @@ LD_LIBRARY_PATH=/workspace/.qa-libs/ext/usr/lib/x86_64-linux-gnu python3 qa/chec
 
 를 실행합니다. 새 번역을 추가하려면 `tools/en_guides/gNN.py`를 하나 더 만들면 허브 카드까지 자동으로 붙습니다
 (`NUM`이 정렬 순서, `CATEGORY`가 허브 묶음).
+
+### 그래프·만화 공유·콤마 입력 (2026-12-10)
+
+- **가격 흐름 차트** — 대시보드 히어로와 저점 유사도 점수판 아래에 SVG 차트 두 개를 붙였습니다.
+  오른쪽 위 탭으로 *이번 사이클 / 전체 11년*을 바꾸며, 현재가는 파란 점선·마커·라벨로 강조합니다.
+  저점 비교 차트는 역대 고점 이후 낙폭 궤적을 겹쳐 그려 지금 위치를 과거 저점과 비교합니다.
+- **반감기** — 5차 반감기의 남은 블록 수 표시를 없애고 **D-day·예상 날짜·진행률**만 남겼습니다.
+  예상 날짜는 mempool.space 블록 높이와 평균 블록 시간으로 보정하며, 조회가 막히면 10분 블록 가정값을
+  쓰고 그 사실을 표시합니다. 같은 페이지에 **−500일~+500일 사이클 겹치기 차트**를 추가했습니다.
+- **알트코인** — 도미넌스 추이 차트(`assets/data/btc-dominance.json`, CoinMarketCap 주간 표본 2013.04~)를
+  추가하고 60% 이상(비트코인 독주)·45% 이하(알트 순환매) 구간을 띠로 표시했습니다. 페이지의 실시간
+  도미넌스는 CoinGecko/CoinPaprika라 산정 대상 차이가 있어 2~3%p 다를 수 있다고 문구에 적었습니다.
+- **고점 예측 만화** — `#multiple`의 예측 배수에 따라 4가지 장면(차분·로켓 헬멧·불꽃 로켓·우주복)과
+  말풍선이 바뀌는 만화를 Canvas로 그립니다. 1080×1080(인스타·스레드)과 1200×630(페북·링크) PNG로
+  저장하거나 OS 공유 시트로 바로 보낼 수 있고, 한국어·영어 말풍선을 각각 지원합니다.
+- **천단위 콤마** — `common.js`의 `BCNum`이 `input[type=number]`를 `text`로 바꿔 정수부에 콤마를 찍습니다
+  (소수점·커서 위치 유지). 계산은 모두 `BCNum.parse()`/콤마 제거 파서를 거칩니다.
+- **저점 체크리스트 폐지** — `#checklist-section`과 관련 스크립트·앵커를 지우고, 가이드에서 그 앵커를
+  가리키던 링크는 `/#bottom-score`로 바꿨습니다.
+- 점검: `LD_LIBRARY_PATH=/workspace/.qa-libs/ext/usr/lib/x86_64-linux-gnu python3 qa/check_comic_2026_12_10.py`
+  (`ko`·`en`·`comic` 그룹, 만화 샘플은 `qa/comic/`에 저장).
 
 ### 가이드 날짜·고지·FAQ (2026-12-10)
 

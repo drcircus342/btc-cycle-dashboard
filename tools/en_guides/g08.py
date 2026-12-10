@@ -234,7 +234,7 @@ BODY = """
             buying only when all three line up; until then, keep to the plan.
           </p>
           <div class="guide-cta">
-            <a class="btn btn-sm" href="/en/#checklist-section">Open the bottom checklist →</a>
+            <a class="btn btn-sm" href="/en/#bottom-score">Open the bottom similarity score →</a>
             <a class="btn btn-sm btn-ghost" href="/en/peak.html">Overheat score and staged selling →</a>
             <a class="btn btn-sm btn-ghost" href="/en/strategies.html">Compare eight strategies →</a>
           </div>
@@ -258,5 +258,5 @@ RELATED = [
 ASIDE = """<div class="cta-box">
           <strong>Sentiment plus numbers</strong>
           <p class="small muted mt-1 mb-0">The index sits beside drawdown, MVRV and the 200-week line in one checklist.</p>
-          <p class="mt-1 mb-0"><a href="/en/#checklist-section">Open the checklist →</a></p>
+          <p class="mt-1 mb-0"><a href="/en/#bottom-score">Open the similarity score →</a></p>
         </div>"""

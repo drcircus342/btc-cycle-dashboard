@@ -67,13 +67,13 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "A bottom similarity score (0–100, not a statistical probability), live price and drawdown from the all-time high, past bear markets side by side, a Fibonacci retracement calculator and a bottom checklist on one screen.",
+      "description": "A bottom similarity score (0–100, not a statistical probability), live price and drawdown from the all-time high, a price chart with the current position marked, past cycle bottoms overlaid as drawdown paths, and a Fibonacci retracement calculator on one screen.",
       "featureList": [
         "Bitcoin bottom similarity score (0–100)",
         "Drawdown from the all-time high (MDD) calculator",
         "Past Bitcoin bear markets compared",
         "Fibonacci retracement targets",
-        "Bottom checklist saved in the browser",
+        "Past cycle drawdown chart over the live price",
         "Eight indicators refreshed every 60 seconds"
       ],
       "author": {
@@ -132,10 +132,10 @@
         },
         {
           "@type": "Question",
-          "name": "Can the checklist tell me the bottom?",
+          "name": "How do I read the score together with the past-bottom chart?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. MDD, Puell Multiple, Pi Cycle and MVRV describe conditions that were often present near past lows; they do not guarantee the future. Use them as context, not as a signal to buy or sell."
+            "text": "The score turns eight indicators into a 0–100 number; the chart overlays this cycle's drawdown path on the paths after past cycle highs. Read them together: is the score high while the orange line is also reaching the depth where past bottoms formed? Neither guarantees the future."
           }
         }
       ]
@@ -186,7 +186,7 @@
         <a class="btn btn-sm btn-primary" href="#bottom-score">See current indicators →</a>
         <a class="btn btn-sm" href="#mdd">Calculate drawdown →</a>
         <a class="btn btn-sm btn-ghost" href="/en/guides/">Read the guides →</a>
-        <a class="btn btn-sm btn-ghost" href="#checklist-section">Bottom checklist →</a>
+        <a class="btn btn-sm btn-ghost" href="#bottom-breakdown">Compare with past lows →</a>
       </div>
 
       <div class="price-panel">
@@ -220,6 +220,22 @@
           <div class="kv"><span>24h low</span><span id="low24h">$46,205</span></div>
           <div class="kv"><span>24h volume</span><span id="volume24h">$30.4B</span></div>
         </div>
+      </div>
+
+      <div class="card pc-card" id="price-flow">
+        <div class="pc-head">
+          <div>
+            <h3>Where this price sits on the chart</h3>
+            <p class="small muted mb-0">Weekly closes up to today's price; the dashed line marks where we are now.</p>
+          </div>
+          <div class="pc-tabs" role="tablist" aria-label="Chart range">
+            <button class="pc-tab is-on" type="button" role="tab" aria-selected="true" data-pc-range="cycle">This cycle</button>
+            <button class="pc-tab" type="button" role="tab" aria-selected="false" data-pc-range="all">All 11 years</button>
+          </div>
+        </div>
+        <div class="pc-legend" id="pcLegend"></div>
+        <div class="chart-box pc-box" id="priceChart" role="img" aria-label="Bitcoin weekly closes with the current price marked"></div>
+        <p class="small muted mb-0 pc-note">Weekly closes from Bitstamp BTC/USD (2015.01–); the last point is the live price.</p>
       </div>
 
       <div class="ad-slot" aria-hidden="true">
@@ -298,6 +314,25 @@
         opens and refreshes every 60 seconds, and an indicator that cannot reach its feed is shown with its last confirmed value marked
         <span class="bs-stale-tag">last value</span>.
       </p>
+    </div>
+  </section>
+
+  <section class="section" id="bottom-breakdown">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01-2 · Cycle Drawdown</span>
+          <h2>How close is this drawdown to past bottoms?</h2>
+          <p>Drawdown paths after past cycle highs, overlaid. The orange line is this cycle — see how deep and how late past bottoms formed.</p>
+        </div>
+      </div>
+
+      <div class="card bc-card">
+        <div class="chart-legend" id="bcLegend"></div>
+        <div class="chart-box bc-box" id="bottomChart" role="img" aria-label="Drawdown paths after past cycle highs, overlaid"></div>
+        <div class="bc-stats" id="bcStats"></div>
+        <p class="small muted mb-0" id="bcNote"></p>
+      </div>
     </div>
   </section>
 
@@ -529,59 +564,6 @@
     </div>
   </section>
 
-  <section class="section" id="checklist-section">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">05 · Checklist</span>
-          <h2>Bottom checklist <span class="badge">saved in your browser</span></h2>
-          <p>The score above is calculated automatically; this list is a manual aid for noting what you verify. Nothing leaves this browser.</p>
-        </div>
-        <button class="btn btn-sm btn-ghost" id="checkReset" type="button">Reset all</button>
-      </div>
-
-      <div class="grid grid-2">
-        <div>
-          <div class="check-progress">
-            <div class="progress-ring" id="checkRing" style="--p:0"><span id="checkScore">0 / 7</span></div>
-            <div>
-              <strong>Conditions met</strong>
-              <p class="small muted mb-0">More checks mean conditions closer to past lows — not a guarantee.</p>
-            </div>
-          </div>
-          <div class="check-verdict" id="checkVerdict">Nothing checked yet. Work through the indicators one at a time.</div>
-          <div id="checklist"><div class="check-item" data-item="mdd"><label class="check-head"><input type="checkbox" data-check="mdd"><span><span class="check-title">Drawdown from ATH at -70% or deeper</span><span class="check-desc">Past bear-market lows mostly formed between -75% and -87%. Check the current drawdown with the calculator above.</span></span></label><a class="check-guide" href="/en/guides/bitcoin-mdd-bear-market.html">Guide →</a><div class="check-body"><textarea class="input" data-memo="mdd" rows="2" placeholder="Add the current reading, source and your call (saved in this browser only)"></textarea></div></div><div class="check-item" data-item="puell"><label class="check-head"><input type="checkbox" data-check="puell"><span><span class="check-title">Puell Multiple at 0.5 or below</span><span class="check-desc">Miner revenue falls below half of its one-year average — a capitulation zone often seen near past lows.</span></span></label><a class="check-guide" href="/en/guides/puell-multiple.html">Guide →</a><div class="check-body"><textarea class="input" data-memo="puell" rows="2" placeholder="Add the current reading, source and your call (saved in this browser only)"></textarea></div></div><div class="check-item" data-item="pi"><label class="check-head"><input type="checkbox" data-check="pi"><span><span class="check-title">Pi Cycle Bottom signal fires</span><span class="check-desc">The 150-day EMA crosses below 0.745 × the 471-day SMA. A past-data indicator: a deeper decline can still follow the signal.</span></span></label><a class="check-guide" href="/en/guides/pi-cycle-bottom.html">Guide →</a><div class="check-body"><textarea class="input" data-memo="pi" rows="2" placeholder="Add the current reading, source and your call (saved in this browser only)"></textarea></div></div><div class="check-item" data-item="ma200w"><label class="check-head"><input type="checkbox" data-check="ma200w"><span><span class="check-title">Price at or below the 200-week moving average</span><span class="check-desc">Trading below the long-term trend line has often been observed near past lows — but price has also undercut it further.</span></span></label><a class="check-guide" href="/en/guides/200-week-moving-average.html">Guide →</a><div class="check-body"><textarea class="input" data-memo="ma200w" rows="2" placeholder="Add the current reading, source and your call (saved in this browser only)"></textarea></div></div><div class="check-item" data-item="fear"><label class="check-head"><input type="checkbox" data-check="fear"><span><span class="check-title">Fear &amp; Greed Index at 10 or below (extreme fear)</span><span class="check-desc">Crowd sentiment is frozen. Commonly used as a contrarian reference.</span></span></label><a class="check-guide" href="/en/guides/fear-greed-index.html">Guide →</a><div class="check-body"><textarea class="input" data-memo="fear" rows="2" placeholder="Add the current reading, source and your call (saved in this browser only)"></textarea></div></div><div class="check-item" data-item="mvrv"><label class="check-head"><input type="checkbox" data-check="mvrv"><span><span class="check-title">MVRV Z-Score at 0 or below</span><span class="check-desc">Market cap sits below realized cap — a reading observed at past on-chain lows.</span></span></label><a class="check-guide" href="/en/guides/mvrv-z-score.html">Guide →</a><div class="check-body"><textarea class="input" data-memo="mvrv" rows="2" placeholder="Add the current reading, source and your call (saved in this browser only)"></textarea></div></div><div class="check-item" data-item="cycle"><label class="check-head"><input type="checkbox" data-check="cycle"><span><span class="check-title">12–14 months since the cycle peak</span><span class="check-desc">In halving cycles, lows have often formed 12–14 months after the high.</span></span></label><a class="check-guide" href="/en/guides/halving-cycle-timing.html">Guide →</a><div class="check-body"><textarea class="input" data-memo="cycle" rows="2" placeholder="Add the current reading, source and your call (saved in this browser only)"></textarea></div></div></div>
-        </div>
-
-        <div>
-          <div class="card card-quiet">
-            <h3>Where to find each indicator</h3>
-            <ul class="small">
-              <li><strong>MDD</strong> — the calculator on this page (instant)</li>
-              <li><strong>Fear &amp; Greed</strong> — alternative.me Crypto Fear &amp; Greed Index</li>
-              <li><strong>Puell Multiple</strong> — Glassnode, Newhedge, Bitcoin Magazine Pro</li>
-              <li><strong>Pi Cycle Bottom</strong> — public Pi Cycle charts, TradingView community scripts</li>
-              <li><strong>200-week MA</strong> — the 200 moving average on a weekly chart</li>
-              <li><strong>MVRV Z-Score</strong> — Glassnode, Bitcoin Magazine Pro</li>
-            </ul>
-            <p class="small muted mb-0">
-              Free public indicators can lag or be discontinued. Compare two sources on the same day.
-            </p>
-          </div>
-
-          <div class="card mt-2">
-            <h3>When to look again</h3>
-            <p class="small muted mb-0">
-              On a sharp sell-off, at month end, and 12 months after a cycle high. Your checks and notes
-              stay in this browser, so they carry over to the next visit. They are not visible on another
-              device or in private mode.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="section-sm" id="peak">
     <div class="wrap">
       <div class="card cf-promo">
@@ -730,7 +712,7 @@
           <li><a href="/en/#bottom-score">Bottom similarity score</a></li>
           <li><a href="/en/#mdd">Drawdown calculator</a></li>
           <li><a href="/en/#fibonacci">Fibonacci calculator</a></li>
-          <li><a href="/en/#checklist-section">Bottom checklist</a></li>
+          <li><a href="/en/#bottom-breakdown">Compare with past lows</a></li>
           <li><a href="/en/halving.html">Halving &amp; cycle</a></li>
           <li><a href="/en/altcoins.html">Altcoin top 30</a></li>
         </ul>
@@ -762,6 +744,8 @@
 <script src="/assets/js/analytics.js" defer></script>
 <script src="assets/js/btc-data.js" defer></script>
 <script src="assets/js/dashboard.js" defer></script>
+<script src="assets/js/price-chart.js" defer></script>
+<script src="assets/js/bottom-chart.js" defer></script>
 <script src="assets/js/bottom-score.js" defer></script>
 <script src="assets/js/sns-share.js" defer></script>
 </body>

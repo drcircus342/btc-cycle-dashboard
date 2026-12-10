@@ -66,9 +66,9 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "Counts the blocks left until the 5th Bitcoin halving (block 1,050,000), compares the last four halving cycles on a 1.0× normalized chart and backtests low-buy/high-sell rules on 2015–2026 weekly data.",
+      "description": "Shows the expected date of the 5th Bitcoin halving (first half of 2028) and the days left (D-day), compares the last four halving cycles on a 1.0× normalized chart and backtests low-buy/high-sell rules on 2015–2026 weekly data.",
       "featureList": [
-        "5th halving block countdown and expected date",
+        "5th halving expected date and D-day",
         "Four past halving cycles normalized to 1.0×",
         "Four-stage cycle clock",
         "Low-buy / high-sell rule backtest"
@@ -196,37 +196,36 @@
       <span class="eyebrow">Halving Cycle</span>
       <h1>Bitcoin <span class="hl">halving</span> &amp; the 4-year cycle</h1>
       <p class="hero-lead">
-        Count the blocks left until the 5th halving (block 1,050,000) in real time, then compare the last four halving
+        Track <strong>how many days are left</strong> until the 5th halving and its expected date, then compare the last four halving
         cycles on a chart where <strong>the halving price is 1.0×</strong>. You can also run low-buy, high-sell rules
         against the historical weekly data yourself. No sign-up, no app.
       </p>
       <div class="hv-facts">
-        <span class="hv-fact">Next halving <strong>block 1,050,000</strong></span>
-        <span class="hv-fact">Chain height <strong>mempool.space live</strong></span>
+        <span class="hv-fact">5th halving <strong id="hvChipDate">May 2028 (est.)</strong></span>
+        <span class="hv-fact">Est. date <strong>refined via mempool.space</strong></span>
         <span class="hv-fact">Backtest <strong>624 weekly closes</strong></span>
         <span class="hv-fact">Settings <strong>saved in this browser</strong></span>
       </div>
 
       <div class="hv-panel">
-        <div class="card">
-          <div class="tiny muted">Blocks to the 5th halving</div>
-          <div class="hv-count">
-            <span class="num" id="hvRemain">70,654</span>
-            <span class="unit">blocks left</span>
+        <div class="card hv-dday-card">
+          <div class="tiny muted">Until the 5th halving</div>
+          <div class="hv-dday">
+            <span class="dday-k">D-</span><span class="num" id="hvDaysNum">491</span><span class="unit">days</span>
           </div>
           <div class="hv-bar" role="progressbar" aria-label="Progress from the 4th to the 5th halving" aria-valuemin="0" aria-valuemax="100" aria-valuenow="66">
             <i id="hvBar" style="width:66%"></i>
           </div>
           <div class="hv-meta">
             <span>Progress <strong id="hvProgress">66.4%</strong></span>
-            <span>Est. <strong id="hvEstDate">2028.04.13</strong> · <span id="hvDays">491 days</span></span>
+            <span>Est. <strong id="hvEstDate">2028.05.16</strong></span>
           </div>
-          <div class="kv mt-2"><span>Current block height</span><span id="hvBlock">979,346</span></div>
-          <div class="kv"><span>Since the 4th halving</span><span id="hvSinceBlock">139,346 blocks</span></div>
-          <div class="kv"><span>Recent average block time</span><span id="hvAvgBlock">10.00 min</span></div>
+          <div class="kv mt-2"><span>5th halving (est.)</span><span id="hvEstMonth">mid May 2028</span></div>
+          <div class="kv"><span>4th halving</span><span>2024.04.20</span></div>
+          <div class="kv"><span>4th → 5th gap</span><span>about 4 years (1,458 days)</span></div>
           <div class="hv-status" id="hvStatus">
             <span class="dot" id="dataStatusDot"></span>
-            <span id="hvStatusText">Checking block height…</span>
+            <span id="hvStatusText">Checking the expected date…</span>
           </div>
         </div>
 
@@ -467,6 +466,24 @@
     </div>
   </div>
 
+  <section class="section" id="window">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02-2 · Halving Window</span>
+          <h2>500 days before to 500 days after, side by side</h2>
+          <p>Each halving day is pinned at <strong>1.0×</strong>, and the 1,000-day window is stacked for every cycle. See how far each past cycle ran against the one we are in now.</p>
+        </div>
+      </div>
+
+      <div class="card hw-card">
+        <div class="chart-legend" id="hwLegend"></div>
+        <div class="chart-box hw-box" id="hvWinChart" role="img" aria-label="Price across the 500 days before and after each halving, normalized to 1.0× at the halving"></div>
+        <p class="small muted mb-0" id="hwNote"></p>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="simulator">
     <div class="wrap">
       <div class="section-head">
@@ -641,10 +658,10 @@
       <div class="grid grid-3">
         <div class="card">
           <h3>① Formulas</h3>
-          <p class="small muted mb-0">Blocks to the 5th halving</p>
-          <p class="mono small">1,050,000 − current block height</p>
-          <p class="small muted mb-0">Expected date</p>
-          <p class="mono small">blocks left × average block time</p>
+          <p class="small muted mb-0">Expected date of the 5th halving</p>
+          <p class="mono small">today + time left (block height × average block time)</p>
+          <p class="small muted mb-0">Days left (D-day)</p>
+          <p class="mono small">expected date − today</p>
           <p class="small muted mb-0">Halving-normalized index</p>
           <p class="mono small">price ÷ weekly close before the halving</p>
           <p class="small muted mb-0">Compound annual growth (CAGR)</p>
@@ -653,9 +670,8 @@
 
         <div class="card">
           <h3>② Worked example</h3>
-          <div class="kv"><span>Block height (Dec 9, 2026)</span><span>about 979,000</span></div>
-          <div class="kv"><span>Blocks left × 10 min</span><span>71,000 × 10 min ≈ 493 days</span></div>
-          <div class="kv"><span>Expected date</span><span>first half of 2028 (April–May)</span></div>
+          <div class="kv"><span>Expected date</span><span id="hvExDate">2028.05.16</span></div>
+          <div class="kv"><span>Days left</span><span id="hvExDday">D-523</span></div>
           <div class="kv"><span>Since the 4th halving</span><span>963 days (31.6 months) → stage ③</span></div>
           <div class="kv"><span>1.0× baseline</span><span>weekly close before Apr 20, 2024</span></div>
           <p class="small muted mt-2 mb-0">Block height comes from mempool.space; if the API fails the page shows the last good value and its timestamp.</p>
@@ -771,9 +787,9 @@
         <div class="card">
           <h3>When is the next (5th) halving?</h3>
           <p class="small muted mb-0">
-            It happens at block height 1,050,000. On 9 December 2026 the chain height was about 979,000, leaving a little over
-            70,000 blocks. At recent average block times and the 10-minute target that points to the first half of 2028
-            (around April–May). The real date shifts by weeks or months with block production speed.
+            It happens at block height 1,050,000. At the block production speed seen around 10 December 2026 (roughly the
+            10-minute target) that points to <strong>first half of 2028 (April–May)</strong>. The real date shifts by weeks or months with
+            block production speed.
           </p>
         </div>
         <div class="card">
@@ -867,5 +883,6 @@
 <script src="/assets/js/analytics.js" defer></script>
 <script src="assets/js/halving.js" defer></script>
 <script src="assets/js/sns-share.js" defer></script>
+<script src="assets/js/halving-window.js" defer></script>
 </body>
 </html>

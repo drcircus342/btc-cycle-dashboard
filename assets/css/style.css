@@ -3083,3 +3083,137 @@ p.fx-note { display: inline; margin: 0; }
 
 /* 데이터 상태 점: 실시간(초록) / 기준 데이터(노랑) */
 .data-status .dot, .alt-status .dot, .hv-status .dot { flex: none; }
+
+/* ==========================================================================
+   2026-12-10 · 가격 흐름 차트(대시보드 히어로) · 과거 저점 비교 차트
+   ========================================================================== */
+.pc-card { padding: 20px 22px 14px; margin-top: 14px; }
+.pc-head { display: flex; gap: 14px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; }
+.pc-head h3 { margin: 0 0 2px; font-size: 1rem; }
+.pc-tabs { display: inline-flex; background: var(--bg-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+.pc-tab {
+  border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 0.76rem;
+  padding: 5px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+}
+.pc-tab:hover { color: var(--text); }
+.pc-tab.is-on { background: var(--btc); color: #17120a; font-weight: 700; }
+.pc-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.74rem; color: var(--muted); margin: 10px 0 4px; }
+.pc-legend .lg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.pc-legend .pc-i-line { background: var(--btc); }
+.pc-legend .pc-i-now { background: #38bdf8; border-radius: 50%; }
+.pc-legend .pc-i-ath { background: transparent; border: 1.5px solid #e8eef8; border-radius: 50%; }
+.pc-box { margin-top: 4px; }
+.pc-box svg { display: block; width: 100%; height: auto; }
+.pc-note { font-size: 0.72rem; }
+
+.bc-card { padding: 20px 22px 14px; }
+.bc-box svg { display: block; width: 100%; height: auto; }
+.bc-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 10px; margin: 6px 0 12px; }
+.bc-stat {
+  background: var(--bg-2); border: 1px solid var(--line-soft); border-radius: 12px;
+  padding: 9px 12px; display: flex; flex-direction: column; gap: 1px;
+}
+.bc-stat.is-now { border-color: rgba(247, 147, 26, 0.45); background: rgba(247, 147, 26, 0.07); }
+.bc-stat-k { font-size: 0.71rem; color: var(--muted); }
+.bc-stat-v { font-size: 1.12rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.bc-stat-s { font-size: 0.71rem; color: var(--muted-2); }
+
+@media (max-width: 560px) {
+  .pc-card, .bc-card { padding: 16px 14px 12px; }
+  .pc-head h3 { font-size: 0.94rem; }
+  .pc-legend { font-size: 0.68rem; gap: 10px; }
+}
+
+.pc-box { position: relative; }
+.pc-now-chip {
+  position: absolute;
+  width: max-content;
+  transform: translate(calc(-100% - 20px), calc(-100% - 14px));
+  display: flex; flex-direction: column; gap: 0;
+  background: rgba(9, 14, 24, 0.97); border: 1px solid #2b4b63; border-radius: 9px;
+  padding: 5px 10px; pointer-events: none; line-height: 1.35;
+}
+.pc-now-chip b, .pc-now-chip span { white-space: nowrap; }
+.pc-now-chip b { font-size: 0.79rem; color: #7dd3fc; font-variant-numeric: tabular-nums; }
+.pc-now-chip span { font-size: 0.72rem; color: #9fb6cc; }
+.pc-now-chip.is-below { transform: translate(calc(-100% - 20px), 16px); }
+@media (max-width: 560px) {
+  .pc-now-chip { transform: translate(calc(-100% - 8px), calc(-100% - 8px)); padding: 4px 8px; }
+  .pc-now-chip b, .pc-now-chip span { white-space: nowrap; }
+.pc-now-chip b { font-size: 0.72rem; }
+  .pc-now-chip span { font-size: 0.67rem; }
+}
+
+/* 도미넌스 추이 차트 */
+.dom-card { padding: 20px 22px 14px; }
+.dom-box { position: relative; }
+.dom-box svg { display: block; width: 100%; height: auto; }
+.dom-chip {
+  position: absolute; width: max-content;
+  transform: translate(calc(-100% - 16px), calc(-100% - 10px));
+  display: flex; flex-direction: column;
+  background: rgba(9, 14, 24, 0.97); border: 1px solid #43331c; border-radius: 9px;
+  padding: 4px 9px; pointer-events: none; line-height: 1.3;
+}
+.dom-chip b { font-size: 0.78rem; color: #f7931a; font-variant-numeric: tabular-nums; }
+.dom-chip span { font-size: 0.7rem; color: #9fb6cc; }
+.dom-chip.is-below { transform: translate(calc(-100% - 16px), 14px); }
+@media (max-width: 560px) {
+  .dom-card { padding: 16px 14px 12px; }
+  .dom-chip { transform: translate(calc(-100% - 10px), calc(-100% - 8px)); }
+  .dom-chip b { font-size: 0.72rem; }
+}
+
+/* 반감기 D-day 카드 · ±500일 차트 */
+.hv-dday { display: flex; align-items: baseline; gap: 2px; margin: 4px 0 10px; }
+.hv-dday .dday-k {
+  font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; color: var(--muted-2);
+  letter-spacing: -0.02em; margin-right: 2px;
+}
+.hv-dday .num {
+  font-size: clamp(2.6rem, 7vw, 3.6rem); font-weight: 800; color: var(--btc);
+  font-variant-numeric: tabular-nums; line-height: 1.05; letter-spacing: -0.03em;
+}
+.hv-dday .unit { font-size: 0.9rem; color: var(--muted); margin-left: 4px; }
+.hw-card { padding: 20px 22px 14px; }
+.hw-box svg { display: block; width: 100%; height: auto; }
+@media (max-width: 560px) {
+  .hw-card { padding: 16px 14px 12px; }
+}
+
+/* 고점 예측 — 만화 공유 카드 */
+.comic-card { padding: 22px 22px 16px; margin-top: 16px; border-color: rgba(247,147,26,0.35); }
+.comic-head { display: flex; gap: 14px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; }
+.comic-head h3 { margin: 2px 0 4px; font-size: 1.12rem; }
+.comic-tier {
+  display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+  color: #17120a; background: var(--btc); white-space: nowrap;
+}
+.comic-tiers { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }
+.comic-tiers span {
+  font-size: 0.71rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px;
+  padding: 3px 10px; background: var(--bg-2);
+}
+.comic-tiers span.is-on { color: #17120a; background: var(--btc); border-color: var(--btc); font-weight: 700; }
+.comic-stage { max-width: 540px; margin: 10px auto 14px; }
+.comic-stage canvas {
+  width: 100%; height: auto; display: block; border-radius: 14px;
+  box-shadow: 0 14px 34px rgba(0,0,0,0.45);
+}
+.comic-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.comic-note { text-align: center; font-size: 0.76rem; color: var(--muted); margin: 10px 0 0; min-height: 1.2em; }
+.comic-note.is-ok { color: var(--up); }
+.comic-note.is-err { color: var(--down); }
+@media (max-width: 560px) {
+  .comic-card { padding: 16px 14px 12px; }
+  .comic-actions .btn { flex: 1 1 46%; }
+}
+
+/* 고점 예측 — 사이클 상승 배수 섹션 강조 */
+.section-fun {
+  background: radial-gradient(900px 420px at 50% -30%, rgba(247, 147, 26, 0.13), transparent 70%);
+  border-top: 1px solid rgba(247, 147, 26, 0.16);
+  border-bottom: 1px solid rgba(247, 147, 26, 0.16);
+}
+.section-fun .section-head h2 { color: #ffd9a8; }
+.comic-stage { max-width: 620px; }

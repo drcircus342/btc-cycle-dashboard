@@ -146,7 +146,7 @@ BODY = """
           </ul>
           <p>
             The site's <a href="/en/">dashboard</a> calculates the time axis and the drawdown live, and the
-            <a href="/en/#checklist-section">bottom checklist</a> tracks five indicators together. Cycle theory is a map
+            <a href="/en/#bottom-score">bottom similarity score</a> tracks five indicators together. Cycle theory is a map
             for direction; the decisions are made by rules.
           </p>
 

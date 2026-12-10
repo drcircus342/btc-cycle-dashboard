@@ -19,7 +19,7 @@ BODY = """
           </p>
 
           <div class="guide-cta">
-            <a class="btn btn-sm" href="/en/#checklist-section">Check it in the bottom checklist →</a>
+            <a class="btn btn-sm" href="/en/#bottom-score">Check it on the bottom similarity score →</a>
             <a class="btn btn-sm btn-ghost" href="/en/guides/puell-multiple.html">Read the Puell Multiple guide →</a>
           </div>
 
@@ -130,7 +130,7 @@ BODY = """
             <a href="/en/guides/bitcoin-mdd-bear-market.html">MDD</a>,
             <a href="/en/guides/puell-multiple.html">the Puell Multiple</a>, the 200-week moving average and the fear
             and greed index. All of them sit in the dashboard's
-            <a href="/en/#checklist-section">bottom checklist</a>; write down the date the signal fired and the price
+            <a href="/en/#bottom-score">bottom similarity score</a>; write down the date the signal fired and the price
             at the time, and you will have good material for the next cycle.
           </p>
 
@@ -143,11 +143,11 @@ BODY = """
 RELATED = [
     ("GUIDE 03", "/en/guides/puell-multiple.html", "The Puell Multiple: miner revenue and the capitulation zone"),
     ("GUIDE 05", "/en/guides/halving-cycle-etf.html", "Does the four-year halving cycle still hold in the ETF era?"),
-    ("TOOL", "/en/#checklist-section", "Check it alongside the other bottom indicators"),
+    ("TOOL", "/en/#bottom-score", "Check it alongside the other bottom indicators"),
 ]
 
 ASIDE = """<div class="cta-box">
           <strong>Every bottom indicator on one screen</strong>
           <p class="small muted mt-1 mb-0">Drawdown, Puell, Pi Cycle and the 200-week line in one checklist.</p>
-          <p class="mt-1 mb-0"><a href="/en/#checklist-section">Open the checklist →</a></p>
+          <p class="mt-1 mb-0"><a href="/en/#bottom-score">Open the similarity score →</a></p>
         </div>"""

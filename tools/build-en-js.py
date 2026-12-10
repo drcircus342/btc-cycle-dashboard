@@ -1006,6 +1006,7 @@ SNS_TX = '''  /* @@SNS-TX@@ */
     lblTarget: "Projected peak",
     lblVsAth: "From ATH",
     lblProgress: "Halving progress",
+    lblDday: "Days left",
     lblEst: "Est. date",
     lblSince: "4th halving",
     lblBlock: "Block height",
@@ -1031,11 +1032,11 @@ SNS_TX = '''  /* @@SNS-TX@@ */
         detail: "200W MA {ma} · projected peak {target} · now {price}"
       },
       halving: {
-        label: "Blocks to the 5th halving",
+        label: "Days to the 5th halving",
         rowsTitle: "Cycle metrics",
-        caveat: "Estimated from block height · dates assume 10-minute blocks",
+        caveat: "Based on the estimated date; the real date moves with block times",
         hash: "#Bitcoin #Halving #BTC #Crypto",
-        head: "[BT Cycle] {main} blocks to the 5th halving · {progress}",
+        head: "[BT Cycle] D-{main} to the 5th halving · {progress}",
         detail: "Est. {est} · 4th halving {since} · {phase}"
       },
       strategies: {
@@ -1287,6 +1288,151 @@ def translate_comments_all():
         print(f"{name}: {len(left)} comment lines left in Korean")
 
 
+
+# ---------------------------------------------------------------- new chart modules (2026-12-10)
+# Each new script keeps its copy in one marker block; the English build swaps the whole block
+# and fixes the data paths for /en/ pages.
+def swap_block(src, marker, block):
+    pat = re.compile(r"/\* @@" + marker + r"@@ \*/.*?/\* @@" + marker + r"-END@@ \*/", re.S)
+    if not pat.search(src):
+        print(f"  ! [{marker}] block not found")
+        return src
+    return pat.sub(lambda _m: block.strip("\n"), src, count=1)
+
+
+PRICE_TX = """  /* @@TX1@@ */
+  var TX = {
+    tabCycle: "This cycle",
+    tabAll: "All 11 years",
+    legendNow: "Now",
+    legendAth: "All-time high",
+    legendArea: "Weekly close",
+    nowLabel: "Now",
+    athLabel: "All-time high",
+    fromAth: "From ATH",
+    fail: "Could not load the price data. Please reload.",
+    aria: "Bitcoin weekly closes with the current price marked by a dashed line"
+  };
+  /* @@TX1-END@@ */"""
+
+BOTTOM_CHART_TX = """  /* @@BC-TX@@ */
+  var TX = {
+    title: "How close is this drawdown to past bottoms?",
+    legendNow: "Now (from the Oct 2025 high)",
+    legendBand: "Past bottom window",
+    yLabel: "Drawdown from the high",
+    xLabel: "Days after the high",
+    bandLabel: "Past bottoms: days 360-410",
+    bandShort: "360-410 d",
+    days: "d",
+    bottom: "Low",
+    nowLabel: "Now",
+    lowSoFar: "Low so far",
+    current: "In progress",
+    fail: "Could not load the price data.",
+    note: "Horizontal axis: days after the high. Vertical axis: drawdown from that high, on weekly closes. The table's intraday lows (2018 -84.2%, 2022 -77.6%) can differ by a few tenths. The 2014-15 cycle is drawn only for the weeks around its low, because the weekly series here starts on 2015-01-04.",
+    aria: "Drawdown paths after past cycle highs, overlaid for comparison"
+  };
+  /* @@BC-TX-END@@ */"""
+
+DOM_TX = """  /* @@TX2@@ */
+  var TX = {
+    legendLine: "BTC dominance",
+    legendHot: "60%+ · Bitcoin dominance",
+    legendCold: "45%- · altcoin rotation",
+    hiLabel: "Bitcoin-dominant 60%+",
+    loLabel: "Altcoin rotation 45%-",
+    lowMark: "Record low",
+    now: "Now",
+    live: "Live dominance",
+    fail: "Could not load the dominance data.",
+    note: "Weekly sample from CoinMarketCap (Apr 2013 onward, every 7 days). The live figure above comes from CoinGecko (CoinPaprika as a fallback); the coin universe differs, so the two can be 2-3 points apart.",
+    aria: "Bitcoin dominance from 2013 to now"
+  };
+  /* @@TX2-END@@ */"""
+
+HALVING_WIN_TX = """  /* @@TX3@@ */
+  var TX = {
+    halving: "Halving",
+    before: "Before",
+    after: "After",
+    peak: "Peak",
+    h1: "1st (Nov 2012)",
+    legend1: "1st (Nov 2012) - no weekly data; halving $12.35 to peak $1,163",
+    tail: "+500 d",
+    cycleWord: "",
+    daysShort: " d",
+    fail: "Could not load the price data.",
+    note: "Every line starts at 1.0x on the weekly close before its halving. No weekly data exists for the 1st cycle, so only the halving price ($12.35) and the peak ($1,163, halving +371 days) are joined with a dashed line. The 4th line stops at +500 days (Sep 2025); the cycle table above carries it to today.",
+    aria: "Price across the 500 days before and after each halving, normalized to 1.0x at the halving"
+  };
+  /* @@TX3-END@@ */"""
+
+COMIC_TX = """  /* @@PCX-TX@@ */
+  var TX = {
+    brand: "BT Cycle",
+    brandSub: "BTCYCLE",
+    site: "bitcyclelab.com",
+    stampTag: "TIMECAPSULE - to future me",
+    stampDate: "{d} prediction",
+    title: "The next peak through cycle multiples",
+    lowLabel: "Cycle low",
+    multLabel: "Multiple",
+    targetLabel: "Projected peak",
+    nowLabel: "Price now",
+    unitTimes: "x",
+    caveat: "Just for fun - not investment advice, no guarantee",
+    previewHint: "Change the multiple and the scene and speech bubble change with it.",
+    bubble1: ["Take it easy.", "Seatbelt first.", "1.5x or less"],
+    bubble2: ["This cycle's target", "is here!", "1.5-2.5x zone"],
+    bubble3: ["To the moon!", "New high territory", "2.5-4x zone"],
+    bubble4: ["A time capsule", "for the pilgrimage", "above 4x"],
+    tierName1: "Calm zone",
+    tierName2: "Hopeful zone",
+    tierName3: "Strong zone",
+    tierName4: "Moonshot zone",
+    sfx1: "bump",
+    sfx2: "whoosh",
+    sfx3: "boom!",
+    sfx4: "space!",
+    captionTitle: "The next peak through cycle multiples",
+    captionBubble1: "Take it easy. Seatbelt first.",
+    captionBubble2: "This cycle's target is here!",
+    captionBubble3: "To the moon - new high territory",
+    captionBubble4: "A time capsule for the pilgrimage",
+    upLabel: "Upside",
+    hashtags: "#Bitcoin #BTC #BitcoinTop #TimeCapsule #BTCYCLE",
+    noteReady: "Wait for the numbers to load, then try again.",
+    noteFail: "Could not build the image. Please try again in a moment.",
+    noteSquare: "Saved the 1:1 comic (1080x1080).",
+    noteWide: "Saved the wide comic (1200x630).",
+    noteShareOk: "Share sheet opened - pick Instagram, Threads or Facebook.",
+    noteShareFallback: "Comic saved and caption copied. Paste both into Instagram or Threads.",
+    noteThreads: "1:1 comic saved. Attach it to the Threads post that just opened.",
+    noteThreadsBlocked: "The new window was blocked. The caption is copied - paste it in the Threads app.",
+    noteFacebook: "Facebook share window opened.",
+    noteFbBlocked: "The new window was blocked. The link is copied - paste it into Facebook.",
+    noteCopy: "Caption copied.",
+    noteCopyFail: "Copy was blocked. Select the numbers on screen and copy them manually."
+  };
+  /* @@PCX-TX-END@@ */"""
+
+NEW_MODULES = [
+    ("price-chart.js", "TX1", PRICE_TX),
+    ("bottom-chart.js", "BC-TX", BOTTOM_CHART_TX),
+    ("dominance-chart.js", "TX2", DOM_TX),
+    ("halving-window.js", "TX3", HALVING_WIN_TX),
+    ("peak-comic.js", "PCX-TX", COMIC_TX),
+]
+
+
+def build_new_modules():
+    for name, marker, block in NEW_MODULES:
+        with open(os.path.join(SRC, name), encoding="utf-8") as fh:
+            src = fh.read()
+        out = swap_block(src, marker, block)
+        write(name, out)
+
 if __name__ == "__main__":
     build_common()
     build_btc_data()
@@ -1298,4 +1444,5 @@ if __name__ == "__main__":
     build_sns()
     build_halving()
     build_altcoins()
+    build_new_modules()
     translate_comments_all()

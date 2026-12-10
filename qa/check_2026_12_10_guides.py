@@ -125,9 +125,9 @@ def check_faq_and_length():
             if len([l for l in links if l not in ("#",)]) < 4:
                 fail(f"{lang}/{slug}", f"related links {len(links)} < 4")
             tools = {"ko": ["/#mdd", "/peak.html", "/halving.html", "/strategies.html",
-                            "/#bottom-score", "/#checklist-section", "/#cycles", "/cashflow.html"],
+                            "/#bottom-score", "/#bottom-breakdown", "/#cycles", "/cashflow.html"],
                      "en": ["/en/#mdd", "/en/peak.html", "/en/halving.html", "/en/strategies.html",
-                            "/en/#bottom-score", "/en/#checklist-section", "/en/#cycles"]}[lang]
+                            "/en/#bottom-score", "/en/#bottom-breakdown", "/en/#cycles"]}[lang]
             if not any(t in links for t in tools):
                 fail(f"{lang}/{slug}", "no calculator link in related box")
 
