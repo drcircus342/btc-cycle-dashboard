@@ -1293,9 +1293,10 @@ BOTTOM_CHART_TX = """  /* @@BC-TX@@ */
     bandShort: "360–410 d",
     evTitle: "What formed the bottom",
     ev: {
-      gox: { name: "Mt. Gox collapse", date: "Feb 2014 filing" },
-      bch: { name: "BCH hash war", date: "Nov 2018 · Coincheck Jan 2018" },
-      ftx: { name: "FTX and Luna collapse", date: "May 2022 Luna · Nov 2022 FTX" }
+      gox: { name: "Mt. Gox collapse", meta: "Feb 2014 bankruptcy (+{d}d) · Bottom {b}d" },
+      bch: { name: "BCH hash war", meta: "Nov 2018 (+{d}d) · Coincheck Jan 2018 · Bottom {b}d" },
+      ftx: { name: "FTX and Luna collapse", meta: "Nov 2022 FTX (+{d}d) · May Luna · Bottom {b}d" },
+      aiq: { name: "AI·Quantum Crypto Fear", meta: "Dec 2026 NSA warning (+{d}d) · Ongoing" }
     },
     days: "d",
     bottom: "Low",
@@ -1303,7 +1304,7 @@ BOTTOM_CHART_TX = """  /* @@BC-TX@@ */
     lowSoFar: "Low so far",
     current: "In progress",
     fail: "Could not load the price data.",
-    note: "Horizontal axis: days after the high. Vertical axis: drawdown from that high, on weekly closes. The table's intraday lows (2018 -84.2%, 2022 -77.6%) can differ by a few tenths. The 2014-15 cycle is drawn only for the weeks around its low, because the weekly series here starts on 2015-01-04. The dotted vertical lines 1-3 mark the crisis events that formed each cycle's bottom.",
+    note: "Horizontal axis: days after the high. Vertical axis: drawdown from that high, on weekly closes. The table's intraday lows (2018 -84.2%, 2022 -77.6%) can differ by a few tenths. The 2014-15 cycle is drawn only for the weeks around its low, because the weekly series here starts on 2015-01-04. The dotted vertical lines 1-3 mark the crisis events that formed each cycle's bottom; line 4 marks the event that hit this cycle while it is still in progress.",
     aria: "Drawdown paths after past cycle highs, with the crisis events that formed each bottom marked"
   };
   /* @@BC-TX-END@@ */"""

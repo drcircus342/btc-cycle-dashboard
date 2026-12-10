@@ -3,7 +3,8 @@
    · 역대 고점 이후의 낙폭 궤적(주봉 종가)을 겹쳐 그린다.
    · 지금 사이클은 실시간 현재가까지 이어 붙인다.
    · 역대 저점이 만들어진 360~410일 구간을 띠와 배지로 강조하고,
-     그 바닥을 만든 위기 사건(마운트곡스·BCH 해시전쟁·FTX·루나)을 세로 점선 핀으로 표시한다.
+     그 바닥을 만든 위기 사건(마운트곡스·BCH 해시전쟁·FTX·루나)과 지금 사이클 진행 중에 닥친
+     사건(AI·양자 암호 공포)을 세로 점선 핀으로 표시한다.
    ========================================================================== */
 (function () {
   "use strict";
@@ -19,9 +20,10 @@
     bandShort: "360–410 d",
     evTitle: "What formed the bottom",
     ev: {
-      gox: { name: "Mt. Gox collapse", date: "Feb 2014 filing" },
-      bch: { name: "BCH hash war", date: "Nov 2018 · Coincheck Jan 2018" },
-      ftx: { name: "FTX and Luna collapse", date: "May 2022 Luna · Nov 2022 FTX" }
+      gox: { name: "Mt. Gox collapse", meta: "Feb 2014 bankruptcy (+{d}d) · Bottom {b}d" },
+      bch: { name: "BCH hash war", meta: "Nov 2018 (+{d}d) · Coincheck Jan 2018 · Bottom {b}d" },
+      ftx: { name: "FTX and Luna collapse", meta: "Nov 2022 FTX (+{d}d) · May Luna · Bottom {b}d" },
+      aiq: { name: "AI·Quantum Crypto Fear", meta: "Dec 2026 NSA warning (+{d}d) · Ongoing" }
     },
     days: "d",
     bottom: "Low",
@@ -29,7 +31,7 @@
     lowSoFar: "Low so far",
     current: "In progress",
     fail: "Could not load the price data.",
-    note: "Horizontal axis: days after the high. Vertical axis: drawdown from that high, on weekly closes. The table's intraday lows (2018 -84.2%, 2022 -77.6%) can differ by a few tenths. The 2014-15 cycle is drawn only for the weeks around its low, because the weekly series here starts on 2015-01-04. The dotted vertical lines 1-3 mark the crisis events that formed each cycle's bottom.",
+    note: "Horizontal axis: days after the high. Vertical axis: drawdown from that high, on weekly closes. The table's intraday lows (2018 -84.2%, 2022 -77.6%) can differ by a few tenths. The 2014-15 cycle is drawn only for the weeks around its low, because the weekly series here starts on 2015-01-04. The dotted vertical lines 1-3 mark the crisis events that formed each cycle's bottom; line 4 marks the event that hit this cycle while it is still in progress.",
     aria: "Drawdown paths after past cycle highs, with the crisis events that formed each bottom marked"
   };
   /* @@BC-TX-END@@ */
@@ -45,14 +47,17 @@
     { key: "c18", peak: "2017-12-17", peakUsd: 19783, label: "2017–18", color: "#38bdf8" },
     { key: "c22", peak: "2021-11-10", peakUsd: 69000, label: "2021–22", color: "#a78bfa" }
   ];
-  var CURRENT = { peak: "2025-10-06", peakUsd: 126080, label: "", color: "#f7931a" };
+  var CURRENT = { key: "now", peak: "2025-10-06", peakUsd: 126080, label: "", color: "#f7931a" };
   var MAX_DAY = 470;
 
-  /* 각 사이클의 바닥을 만든 위기 사건 (고점 이후 일수는 아래에서 계산) */
+  /* 각 사이클의 바닥을 만든 위기 사건 + 지금 사이클 진행 중 사건 (고점 이후 일수는 아래에서 계산) */
   var EVENTS = [
     { key: "gox", cyc: "c15", date: "2014-02-24" },
     { key: "bch", cyc: "c18", date: "2018-11-15" },
-    { key: "ftx", cyc: "c22", date: "2022-11-11" }
+    { key: "ftx", cyc: "c22", date: "2022-11-11" },
+    /* ④ 2026-12-03 NSA 양자내성암호 조기 전환 권고 + 빅테크 8사 공동성명·AI 암호 해독 루머로
+       사흘간 30% 넘게 급락(12/05 저점 약 $40,906). 지금 사이클(주황색 선) 위에 표시한다. */
+    { key: "aiq", cyc: "now", date: "2026-12-03" }
   ];
 
   var WEEKS = [];
@@ -161,6 +166,7 @@
     });
 
     /* ---------- 선 ---------- */
+    var nowText = null;
     series.forEach(function (o) {
       var isNow = o.c === CURRENT;
       var d = "";
@@ -169,14 +175,12 @@
       });
       s.push('<path d="' + d + '" fill="none" stroke="' + o.c.color + '" stroke-width="' + (isNow ? 2.8 : 1.9) +
         '" stroke-linejoin="round" stroke-linecap="round" opacity="' + (isNow ? 1 : 0.85) + '"/>');
-      /* 저점 표시 — 라벨은 지금 사이클에만 붙여 겹치지 않게 한다 */
+      /* 저점 표시 — 라벨은 지금 사이클에만 붙이고, 사건 점선에 가리지 않게 맨 나중에 그린다 */
       s.push('<circle cx="' + X(o.low.x).toFixed(1) + '" cy="' + Y(o.low.y).toFixed(1) + '" r="' + (isNow ? 4.2 : 3.2) +
         '" fill="' + o.c.color + '"/>');
       if (isNow) {
-        var ly = Y(o.low.y) - 12;
-        s.push('<text x="' + (X(o.low.x) - 4).toFixed(1) + '" y="' + ly.toFixed(1) + '" font-size="11" text-anchor="end" style="fill:' + o.c.color +
-          '" stroke="#0d121c" stroke-width="3" paint-order="stroke" stroke-linejoin="round">' +
-          C.esc(TX.nowLabel) + " " + o.low.y.toFixed(1) + "%</text>");
+        nowText = { x: X(o.low.x) - 12, y: Y(o.low.y) - 14, color: o.c.color,
+          s: TX.nowLabel + " " + o.low.y.toFixed(1) + "%" };
       }
     });
 
@@ -214,6 +218,13 @@
       '" rx="' + (pH / 2).toFixed(1) + '" fill="#12351f" stroke="#4ade80" stroke-width="1.3"/>');
     s.push('<text x="' + (pX + pW / 2).toFixed(1) + '" y="' + (pY + pH / 2 + pSize * 0.36).toFixed(1) +
       '" font-size="' + pSize + '" font-weight="700" text-anchor="middle" style="fill:#d9fbe6">' + C.esc(pTxt) + "</text>");
+
+    /* ---------- 지금 저점 라벨 (사건 점선·핀보다 위에 그려 글자가 가리지 않게) ---------- */
+    if (nowText) {
+      s.push('<text x="' + nowText.x.toFixed(1) + '" y="' + nowText.y.toFixed(1) + '" font-size="11" text-anchor="end" style="fill:' +
+        nowText.color + '" stroke="#0d121c" stroke-width="3" paint-order="stroke" stroke-linejoin="round">' +
+        C.esc(nowText.s) + "</text>");
+    }
 
     s.push("</svg>");
     host.innerHTML = s.join("");
@@ -255,10 +266,13 @@
       EVENTS.forEach(function (ev, i) {
         var o = byKey[ev.cyc];
         if (!o) return;
-        var meta = (TX.ev && TX.ev[ev.key]) || { name: ev.key, date: "" };
+        var meta = (TX.ev && TX.ev[ev.key]) || { name: ev.key, meta: "" };
+        /* 발생 시점(고점 후 +OO일)과 사이클 저점일(저점 OOO일)을 한 줄에서 구분해 보여 준다 */
+        var line = String(meta.meta || "")
+          .replace("{d}", Math.round(dayOf(ev.date) - dayOf(o.c.peak)))
+          .replace("{b}", Math.round(o.low.x));
         h3 += '<span class="bc-ev"><i style="background:' + o.c.color + '">' + (i + 1) + "</i><b>" +
-          C.esc(meta.name) + '</b><span class="bc-ev-m">' + C.esc(meta.date) + " · " + C.esc(TX.bottom) + " " +
-          Math.round(o.low.x) + C.esc(TX.days) + "</span></span>";
+          C.esc(meta.name) + '</b><span class="bc-ev-m">' + C.esc(line) + "</span></span>";
       });
       evWrap.innerHTML = h3;
     }
