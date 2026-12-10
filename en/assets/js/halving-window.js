@@ -24,7 +24,7 @@
     totalRow: "500 days before → 500 days after",
     h1: "1st (Nov 2012)",
     legend1: "1st (Nov 2012) - no weekly data, so not drawn; halving $12.35 → peak $1,163 (94x)",
-    cycleWord: "",
+    cycleName: function (n) { return ({ 2: "2nd", 3: "3rd", 4: "4th" })[n] || n + "th"; },
     daysShort: " d",
     fail: "Could not load the price data.",
     note: "The vertical axis is the multiple over the weekly close 500 days before each halving, set to 1.0x. The 500-day marks use the nearest weekly close (within 4 days), and the halving value is the weekly close just before the halving, as in the table above. The 4th line runs to +500 days (Sep 2025).",
@@ -204,7 +204,7 @@
     if (legend) {
       var html = "";
       series.forEach(function (o) {
-        html += '<span class="lg"><i style="background:' + o.c.color + '"></i>' + o.c.n + TX.cycleWord + " (" +
+        html += '<span class="lg"><i style="background:' + o.c.color + '"></i>' + TX.cycleName(o.c.n) + " (" +
           dstr(o.c.date) + ")</span>";
       });
       html += '<span class="lg"><i style="background:transparent;border:1.5px dashed #94a3b8"></i>' +
@@ -218,7 +218,7 @@
       var h = "";
       series.forEach(function (o) {
         h += '<div class="card hw-sum">' +
-          '<div class="hw-sum-h"><i style="background:' + o.c.color + '"></i><b>' + o.c.n + TX.cycleWord +
+          '<div class="hw-sum-h"><i style="background:' + o.c.color + '"></i><b>' + TX.cycleName(o.c.n) +
           '</b><span>' + dstr(o.c.date) + "</span></div>" +
           '<div class="hw-sum-row"><div class="l"><span class="k">' + C.esc(TX.from500) + '</span><span class="p">' +
           usd(o.start.c) + " → " + usd(o.mid.c) + '</span></div><span class="v">' + mult(o.m1) + "</span></div>" +

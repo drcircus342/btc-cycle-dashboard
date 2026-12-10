@@ -24,7 +24,7 @@
     totalRow: "전 500일 → 후 500일",
     h1: "1차 (2012.11)",
     legend1: "1차 (2012.11) — 주봉 없어 차트에 없음, 반감기 $12.35 → 고점 $1,163 (94배)",
-    cycleWord: "차",
+    cycleName: function (n) { return n + "차"; },
     daysShort: "일",
     fail: "가격 데이터를 불러오지 못했습니다.",
     note: "세로값은 반감기 500일 전 주봉 종가를 1.0배로 둔 배수입니다. 500일 전·후 가격은 그날에 가장 가까운 주봉 종가(최대 4일 차), 반감기 가격은 위 표와 같은 반감기 직전 주봉 종가입니다. 4차 선은 반감기 +500일(2025.09)까지 그렸습니다.",
@@ -204,7 +204,7 @@
     if (legend) {
       var html = "";
       series.forEach(function (o) {
-        html += '<span class="lg"><i style="background:' + o.c.color + '"></i>' + o.c.n + TX.cycleWord + " (" +
+        html += '<span class="lg"><i style="background:' + o.c.color + '"></i>' + TX.cycleName(o.c.n) + " (" +
           dstr(o.c.date) + ")</span>";
       });
       html += '<span class="lg"><i style="background:transparent;border:1.5px dashed #94a3b8"></i>' +
@@ -218,7 +218,7 @@
       var h = "";
       series.forEach(function (o) {
         h += '<div class="card hw-sum">' +
-          '<div class="hw-sum-h"><i style="background:' + o.c.color + '"></i><b>' + o.c.n + TX.cycleWord +
+          '<div class="hw-sum-h"><i style="background:' + o.c.color + '"></i><b>' + TX.cycleName(o.c.n) +
           '</b><span>' + dstr(o.c.date) + "</span></div>" +
           '<div class="hw-sum-row"><div class="l"><span class="k">' + C.esc(TX.from500) + '</span><span class="p">' +
           usd(o.start.c) + " → " + usd(o.mid.c) + '</span></div><span class="v">' + mult(o.m1) + "</span></div>" +
