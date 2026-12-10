@@ -3291,6 +3291,67 @@ p.fx-note { display: inline; margin: 0; }
   .gb-tl { padding: 14px 15px; }
   .gb-answer { padding: 12px 13px; }
 }
+
+/* ① 금 선행 → 비트코인 후행 시차: 요약 수치 띠 · 사이클 막대 · 진행 타임라인 */
+.gb-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 2px 0 14px; }
+.gb-stat {
+  border: 1px solid var(--line); border-radius: 12px; background: #0b1220;
+  padding: 10px 12px; min-width: 0;
+}
+.gb-stat span { display: block; font-size: 0.72rem; font-weight: 700; color: var(--muted-2); line-height: 1.4; }
+.gb-stat b {
+  display: block; margin-top: 2px; font-size: 1.22rem; line-height: 1.3;
+  font-variant-numeric: tabular-nums; color: var(--text);
+}
+.gb-stat small { display: block; margin-top: 1px; font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.gb-stat.is-key { border-color: rgba(245, 196, 81, 0.45); background: rgba(245, 196, 81, 0.07); }
+.gb-stat.is-key b { color: #f5c451; }
+.gb-stat.is-now { border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.06); }
+.gb-stat.is-now b { color: #7dd3fc; }
+.gb-graph-head { margin: 16px 0 6px; }
+.gb-graph-head h4 { margin: 0 0 2px; font-size: 0.95rem; font-weight: 700; }
+.gb-graph-head p { margin: 0; }
+.gb-lag-list {
+  list-style: none; margin: 12px 0 0; padding: 0;
+  display: grid; gap: 6px;
+}
+.gb-lag-list li {
+  display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 10px;
+  align-items: baseline; padding: 8px 11px;
+  border: 1px solid var(--line-soft); border-radius: 10px; background: #0b1220;
+  font-size: 0.82rem; line-height: 1.5;
+}
+.gb-lag-list .cy { font-weight: 800; color: #f5c451; font-variant-numeric: tabular-nums; }
+.gb-lag-list .dt { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 0; }
+.gb-lag-list .dt em { display: block; font-style: normal; color: var(--muted-2); }
+.gb-lag-list b { color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.gb-lag-list b small { display: block; font-size: 0.72rem; font-weight: 600; color: var(--muted-2); }
+.gb-prog-line {
+  margin: 10px 0 0; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.28); background: rgba(56, 189, 248, 0.07);
+  font-size: 0.86rem; font-weight: 700; color: #d9e6f5; font-variant-numeric: tabular-nums;
+}
+.gb-prog-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.gb-fact {
+  border: 1px solid var(--line-soft); border-radius: 10px; background: #0b1220;
+  padding: 8px 11px; min-width: 0;
+}
+.gb-fact span { display: block; font-size: 0.7rem; font-weight: 700; color: var(--muted-2); }
+.gb-fact b { display: block; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.gb-fact small { display: block; font-size: 0.7rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .gb-stats, .gb-prog-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .gb-stat { padding: 9px 10px; }
+  .gb-stat b { font-size: 1.06rem; }
+  .gb-stat span, .gb-stat small { font-size: 0.68rem; }
+  .gb-lag-list li { grid-template-columns: 58px minmax(0, 1fr) auto; gap: 8px; padding: 7px 9px; font-size: 0.76rem; }
+  .gb-lag-list b small { font-size: 0.68rem; }
+  .gb-prog-line { font-size: 0.78rem; padding: 9px 10px; }
+  .gb-fact { padding: 7px 9px; }
+  .gb-fact b { font-size: 0.94rem; }
+}
 #gbShareTable tr.is-picked { background: rgba(245, 196, 81, 0.08); }
 #gbShareTable tr.is-picked td { color: #f5c451; }
 

@@ -1407,7 +1407,25 @@ GOLD_TX = """  /* @@GB-TX@@ */
     shareHint: "Even at past peaks bitcoin held about 9-10% of gold's market value (about 10% in Nov 2021, about 9% in Oct 2025). Now it is {p}% of that.",
     shareVsNow: "{x} the current price of {n}",
     formula: "Ratio = {btc} ÷ {gold} = {r} oz",
-    supplyUnit: "M"
+    supplyUnit: "M",
+    lagAria: "Bar chart of the days from each cycle's gold high to bitcoin's high, with the median marked",
+    lagAxis: "days",
+    lagDays: "{d} days",
+    lagMonths: "about {m} months",
+    lagMoShort: "{m} mo",
+    lagUnderMonth: "under a month",
+    lagGold: "Gold {d}",
+    lagMedian: "median {d} days",
+    progAria: "Timeline of the days since gold's all-time high, on the same scale as the median past lag",
+    progNow: "now +{d} days",
+    progNowNew: "new high today",
+    progMedian: "median {d} days",
+    progLine: "{d} days since gold's high · {p}% of the {m}-day median",
+    progLeft: " · {r} days (about {x} months) left to the median",
+    progOver: " · {r} days past the median",
+    progCrossed: "The gold price you entered is above the record, so today is used as the starting point.",
+    progPct: "{p}% of the median",
+    goldVsHigh: "{p} vs the record"
   };
   /* @@GB-TX-END@@ */"""
 

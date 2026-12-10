@@ -10,6 +10,7 @@ import asyncio
 import os
 import sys
 import time
+from datetime import date
 
 from playwright.async_api import async_playwright
 
@@ -23,6 +24,9 @@ NOISE = ("Failed to load resource", "CORS policy", "net::ERR_", "Access to fetch
          "api.coingecko.com", "api.alternative.me", "mempool.space", "coinpaprika")
 
 PAGES = [("/peak.html", "ko"), ("/en/peak.html", "en")]
+GOLD_RECORD = date(2026, 1, 29)      # 금 사상 최고(종가) — ① 진행 막대의 기준일
+LAG_MEDIAN = 495                     # 네 사이클 시차(820·529·461·3일)의 중간값
+ELAPSED = (date.today() - GOLD_RECORD).days
 problems = []
 
 
@@ -92,7 +96,20 @@ async def audit(browser, path, width, lang):
         share: (document.getElementById('gbShareNow') || {}).textContent || '',
         sharePrice: (document.getElementById('gbSharePrice') || {}).textContent || '',
         rows: document.querySelectorAll('#gbShareTable tbody tr').length,
-        jsonld: document.querySelector('script[type="application/ld+json"]').textContent
+        jsonld: document.querySelector('script[type="application/ld+json"]').textContent,
+        lagBars: [].filter.call(document.querySelectorAll('#gbLagChart svg rect'), r => r.getAttribute('fill') === '#f5c451').length,
+        lagSvgW: (() => { const s = document.querySelector('#gbLagChart svg'); return s ? Math.round(s.getBoundingClientRect().width) : 0; })(),
+        progSvg: !!document.querySelector('#gbProgChart svg'),
+        progDots: document.querySelectorAll('#gbProgChart svg circle').length,
+        progMedianLine: [...document.querySelectorAll('#gbProgChart svg line')].filter(l => l.getAttribute('stroke-dasharray') === '5 4').length,
+        median: (document.getElementById('gbMedianDays') || {}).textContent || '',
+        medianMo: (document.getElementById('gbMedianMonths') || {}).textContent || '',
+        nowDays: (document.getElementById('gbNowDays') || {}).textContent || '',
+        nowPct: (document.getElementById('gbNowPct') || {}).textContent || '',
+        progLine: (document.getElementById('gbProgLine') || {}).textContent || '',
+        lagRows: [].map.call(document.querySelectorAll('#gbLagList li'), li => li.innerText.split(String.fromCharCode(10)).join(' ').trim()),
+        heads: [...document.querySelectorAll('#gold-btc h3')].map(h => h.textContent.trim().slice(0, 18)),
+        tlCards: document.querySelectorAll('#gold-btc .gb-tl').length
       };
     }""")
     where = f"{path}@{width}"
@@ -107,6 +124,25 @@ async def audit(browser, path, width, lang):
     expect(res["rows"] == 5, where, f"share table rows = {res['rows']}")
     expect("체크리스트" not in res["jsonld"] and "checklist" not in res["jsonld"], where, "JSON-LD still mentions the checklist")
     expect("gold" in res["jsonld"].lower() or "금" in res["jsonld"], where, "JSON-LD missing the gold feature")
+
+    # ① 시차 카드: 사이클 막대 4개 + 중간값 + 진행 타임라인
+    expect(res["lagBars"] == 4, where, f"lag chart bars = {res['lagBars']}, expected 4")
+    expect(res["lagSvgW"] > 200, where, f"lag chart width {res['lagSvgW']}px")
+    expect(res["progSvg"], where, "progress timeline svg missing")
+    expect(res["progDots"] == 1, where, f"progress marker circles = {res['progDots']}, expected 1")
+    expect(res["progMedianLine"] == 1, where, f"median line in progress chart = {res['progMedianLine']}")
+    expect("495" in res["median"], where, f"median tile {res['median']!r} is not 495")
+    expect("16.3" in res["medianMo"], where, f"median months {res['medianMo']!r} is not 16.3")
+    expect(str(ELAPSED) in res["nowDays"], where, f"days since gold high {res['nowDays']!r}, expected {ELAPSED}")
+    expect(str(round(ELAPSED / 495 * 100)) in res["nowPct"], where, f"progress pct {res['nowPct']!r}")
+    expect("495" in res["progLine"] and str(abs(495 - ELAPSED)) in res["progLine"], where, f"progress line {res['progLine']!r}")
+    expect(len(res["lagRows"]) == 4, where, f"lag list rows = {len(res['lagRows'])}")
+    for needle in ("820", "529", "461", "3"):
+        expect(any(needle in r for r in res["lagRows"]), where, f"lag list missing {needle}")
+    expect(res["tlCards"] == 0, where, "old timeline cards (.gb-tl) still present")
+    heads = " | ".join(res["heads"])
+    expect("①" in res["heads"][0] if res["heads"] else False, where, f"first card head is not ①: {heads}")
+    expect("②" in heads and "③" in heads and heads.index("②") < heads.index("③"), where, f"card numbering/order wrong: {heads}")
     if errs:
         fail(where, "; ".join(errs[:3]))
     # 초기 값이 숫자로 채워졌는지
@@ -241,6 +277,51 @@ async def calc(browser):
         await ctx.close()
 
 
+async def lag_progress(browser):
+    """금값 입력이 ① 진행 카드와 연동되는지, 신고가를 넘기면 기준일이 오늘로 바뀌는지 본다."""
+    for path, lang in PAGES:
+        ctx = await browser.new_context(viewport={"width": 1440, "height": 1000})
+        page = await ctx.new_page()
+        errs = page_errors(page)
+        await page.goto(BASE + path + "?t=" + str(int(time.time())), wait_until="domcontentloaded")
+        await page.wait_for_timeout(2400)
+        where = f"lag-link {path}"
+
+        async def facts():
+            return await page.evaluate("""() => ({
+              gold: document.getElementById('gbProgGold').textContent,
+              sub: document.getElementById('gbProgGoldSub').textContent,
+              now: document.getElementById('gbNowDays').textContent,
+              line: document.getElementById('gbProgLine').textContent,
+              marker: [].map.call(document.querySelectorAll('#gbProgChart svg text'), t => t.textContent).join('|')
+            })""")
+
+        # 1) 신고가 아래 값 — 고점 대비 하락률이 다시 계산된다
+        await page.click("#gbGoldOz")
+        await page.fill("#gbGoldOz", "")
+        await page.type("#gbGoldOz", "4000", delay=30)
+        await page.wait_for_timeout(320)
+        g = await facts()
+        expect("$4,000" in g["gold"], where, f"gold fact {g['gold']!r}")
+        expect("-27" in g["sub"], where, f"vs-high line {g['sub']!r}")
+        expect(str(ELAPSED) in g["now"], where, f"days since high {g['now']!r}")
+
+        # 2) 신고가 위 값 — 기준일이 오늘로 바뀌고 진행 막대가 0일이 된다
+        await page.fill("#gbGoldOz", "")
+        await page.type("#gbGoldOz", "6000", delay=30)
+        await page.wait_for_timeout(320)
+        g = await facts()
+        expect("$6,000" in g["gold"], where, f"gold fact {g['gold']!r}")
+        expect("+9" in g["sub"], where, f"record-beaten line {g['sub']!r}")
+        expect("신고가" in g["now"] or "new high" in g["now"].lower(), where, f"crossed state {g['now']!r}")
+        expect("넘어" in g["line"] or "above the record" in g["line"], where, f"crossed note {g['line']!r}")
+        expect("0" in g["marker"], where, f"progress labels {g['marker']!r}")
+        print("  lag linkage:", path, g["gold"], g["sub"], g["now"])
+        if errs:
+            fail(where, "; ".join(errs[:3]))
+        await ctx.close()
+
+
 async def shots(browser):
     os.makedirs(SHOTS, exist_ok=True)
     for path, lang in PAGES:
@@ -271,6 +352,8 @@ async def main():
         await live_quote(browser)
         print("[calculators]")
         await calc(browser)
+        print("[lag linkage]")
+        await lag_progress(browser)
         print("[screenshots]")
         await shots(browser)
         await browser.close()

@@ -67,12 +67,13 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "A weighted 0–100 overheating score from seven market and on-chain indicators (not a statistical probability), a cycle-multiple target simulator, Fibonacci extensions, a BTC/gold ratio and gold market-share peak simulator, and a staged profit-taking simulator.",
+      "description": "A weighted 0–100 overheating score from seven market and on-chain indicators (not a statistical probability), a cycle-multiple target simulator, Fibonacci extensions, a gold-to-bitcoin lag chart by cycle, a BTC/gold ratio and gold market-share peak simulator, and a staged profit-taking simulator.",
       "featureList": [
         "Seven-indicator weighted overheating score",
         "Coverage count and last-updated time",
         "Cycle multiple targets",
         "Fibonacci extension targets",
+        "Gold-to-bitcoin lag by cycle, with the median and where today sits",
         "BTC/gold ratio and gold market-share peak simulator",
         "Staged profit-taking simulator"
       ],
@@ -572,14 +573,56 @@
         <div>
           <span class="eyebrow">04 · Gold × BTC</span>
           <h2>Reading the next peak through gold and bitcoin</h2>
-          <p>How many ounces of gold one bitcoin buys, and how much of gold's market value bitcoin holds — two old gauges, turned into a price range for the next peak.</p>
+          <p>The lag between gold's high and bitcoin's high, how many ounces of gold one bitcoin buys, and how much of gold's market value bitcoin holds — three gauges for the next peak on one screen.</p>
         </div>
         <span class="badge" id="gbGoldBadge">Reference data</span>
       </div>
 
-      <div class="grid grid-2">
+      <div class="card mt-2" id="gbLag">
+        <div class="section-head">
+          <div>
+            <h3>① Gold moves first, bitcoin follows</h3>
+            <p class="small muted">Gold makes a new high → demand for safety and liquidity → risk appetite returns → bitcoin rallies. We measured the gap between gold's high and bitcoin's high in four past cycles, and marked where today sits against their median.</p>
+          </div>
+        </div>
+
+        <div class="gb-stats">
+          <div class="gb-stat is-key"><span>Median lag</span><b id="gbMedianDays">495 days</b><small id="gbMedianMonths">about 16.3 months</small></div>
+          <div class="gb-stat"><span>Shortest lag</span><b id="gbMinDays">3 days</b><small id="gbMinCycle">2024–25</small></div>
+          <div class="gb-stat"><span>Longest lag</span><b id="gbMaxDays">820 days</b><small id="gbMaxCycle">2011–13</small></div>
+          <div class="gb-stat is-now"><span>Since gold's high</span><b id="gbNowDays">—</b><small id="gbNowPct">—</small></div>
+        </div>
+
+        <div class="gb-flow" aria-hidden="true">
+          <span>Gold makes a new high</span><i>→</i><span>Safety and liquidity demand</span><i>→</i><span>Risk appetite returns</span><i>→</i><span>Bitcoin rally</span>
+        </div>
+
+        <div class="gb-graph-head">
+          <h4>Lag by cycle — gold's high to bitcoin's high</h4>
+          <p class="small muted">Each bar is one cycle. The dashed line is the median of the four.</p>
+        </div>
+        <div class="chart-box gb-chart" id="gbLagChart" role="img" aria-label="Bar chart of the days from each cycle's gold high to bitcoin's high"></div>
+        <ol class="gb-lag-list" id="gbLagList"></ol>
+        <p class="small muted mt-1 mb-0">In the 2024–25 cycle gold set a record three days before bitcoin's peak, then went on to a higher record of $5,478 on 29 Jan 2026, after that peak. The timeline below counts from this latest record.</p>
+
+        <div class="gb-graph-head">
+          <h4>Where are we now — since gold's record</h4>
+          <p class="small muted">The days since gold's all-time high are laid on the same scale as the past lags.</p>
+        </div>
+        <div class="chart-box gb-chart" id="gbProgChart" role="img" aria-label="Timeline of the days since gold's all-time high against the median past lag"></div>
+        <p class="gb-prog-line" id="gbProgLine">—</p>
+        <div class="gb-prog-facts">
+          <div class="gb-fact"><span>Gold record</span><b>$5,478</b><small>2026.01.29 · close</small></div>
+          <div class="gb-fact"><span>Gold now</span><b id="gbProgGold">—</b><small id="gbProgGoldSub">—</small></div>
+          <div class="gb-fact"><span>Bitcoin record</span><b>$126,080</b><small>2025.10.06</small></div>
+          <div class="gb-fact"><span>Bitcoin now</span><b id="gbProgBtc">—</b><small id="gbProgBtcSub">—</small></div>
+        </div>
+        <p class="small muted mt-2 mb-0">Past lags are a reference pattern, and they do not repeat the same way in every cycle.</p>
+      </div>
+
+      <div class="grid grid-2 mt-2">
         <div class="card">
-          <h3>① BTC / Gold — how many ounces is one bitcoin?</h3>
+          <h3>② BTC / Gold — how many ounces is one bitcoin?</h3>
           <p class="small muted">Line up the ratio at each past peak and you can read the next one in ounces of gold.</p>
 
           <div class="field mt-2">
@@ -643,7 +686,7 @@
 
       <div class="grid grid-2 mt-2">
         <div class="card">
-          <h3>② Bitcoin's share of gold's market value</h3>
+          <h3>③ Bitcoin's share of gold's market value</h3>
           <p class="small muted">All the gold above ground is about 216,000 tonnes, or 6.94 billion troy ounces. Set its value against bitcoin's market cap: as the share rises, money has moved from gold into bitcoin.</p>
 
           <div class="gb-kv">
@@ -698,43 +741,7 @@
         </div>
       </div>
 
-      <div class="card mt-2">
-        <div class="section-head">
-          <div>
-            <h3>③ Gold moves first, bitcoin follows</h3>
-            <p class="small muted">Gold breaks out → demand for safety and liquidity → risk appetite returns → bitcoin rallies. That is the order observed again and again.</p>
-          </div>
-        </div>
-
-        <div class="gb-flow" aria-hidden="true">
-          <span>Gold makes a new high</span><i>→</i><span>Safety and liquidity demand</span><i>→</i><span>Risk appetite returns</span><i>→</i><span>Bitcoin rally</span>
-        </div>
-
-        <div class="grid grid-2 gb-tl-grid">
-          <div class="card card-quiet gb-tl">
-            <span class="d">Jun 2019</span>
-            <h4>Gold breaks $1,400 for the first time in six years</h4>
-            <p>The same month bitcoin reached $13,800, up from $3,800 at the start of the year — the first time the two moved together.</p>
-          </div>
-          <div class="card card-quiet gb-tl">
-            <span class="d">Aug 2020</span>
-            <h4>Gold's all-time high of $2,075</h4>
-            <p>Eight months later, in April 2021, bitcoin hit $64,800 and the BTC/gold ratio peaked at 36.3 oz in November 2021.</p>
-          </div>
-          <div class="card card-quiet gb-tl">
-            <span class="d">Apr 2024 – Oct 2025</span>
-            <h4>Gold runs from $2,400 to $3,961</h4>
-            <p>Gold went first, then bitcoin set its all-time high of $126,080 on 6 Oct 2025. The ratio reached 31.8 oz — below the 2021 peak.</p>
-          </div>
-          <div class="card card-quiet gb-tl">
-            <span class="d">Oct 2025 – Dec 2026</span>
-            <h4>Gold holds, bitcoin alone corrects</h4>
-            <p>Gold is holding near its high while bitcoin is about 60% below its record, and the ratio has fallen to around 13 oz — the case where gold moved first and bitcoin stayed behind.</p>
-          </div>
-        </div>
-
-        <p class="small muted mt-2 mb-0">Past ratios and market-value comparisons are reference scenarios. They do not guarantee a future peak.</p>
-      </div>
+      <p class="small muted mt-2 mb-0">Past ratios and market-value comparisons are reference scenarios. They do not guarantee a future peak.</p>
     </div>
   </section>
 

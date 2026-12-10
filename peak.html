@@ -67,12 +67,13 @@
         "price": "0",
         "priceCurrency": "KRW"
       },
-      "description": "온체인·시장 지표 7종을 가중 합산한 과열 점수(0~100, 통계적 확률 아님), 사이클 상승 배수 시뮬레이터, 피보나치 확장 목표가, 금 대비 비트코인 비율과 금 시총 점유율로 보는 고점 시뮬레이터, 분할 익절 계산기를 제공하는 무료 웹 도구.",
+      "description": "온체인·시장 지표 7종을 가중 합산한 과열 점수(0~100, 통계적 확률 아님), 사이클 상승 배수 시뮬레이터, 피보나치 확장 목표가, 금 선행·비트코인 후행 시차 그래프, 금 대비 비트코인 비율과 금 시총 점유율로 보는 고점 시뮬레이터, 분할 익절 계산기를 제공하는 무료 웹 도구.",
       "featureList": [
         "지표 7종 가중 합산 과열 점수",
         "반영 지표 수·마지막 갱신 시각 표시",
         "사이클 상승 배수 목표가 시뮬레이터",
         "피보나치 확장 목표가 계산기",
+        "금 고점 → BTC 고점 시차 그래프와 중간값 대비 진행도",
         "BTC/Gold 비율·금 시총 점유율 고점 시뮬레이터",
         "분할 익절 시뮬레이터"
       ],
@@ -579,14 +580,56 @@
         <div>
           <span class="eyebrow">04 · Gold × BTC</span>
           <h2>금 × 비트코인 관계로 보는 고점 예측</h2>
-          <p>비트코인 1개가 금 몇 온스인지, 금 시가총액의 몇 %인지로 다음 고점의 가격대를 시뮬레이션합니다.</p>
+          <p>금이 먼저 오르고 비트코인이 뒤따르는 시차부터, 비트코인 1개가 금 몇 온스인지, 금 시가총액의 몇 %인지까지 한 화면에서 시뮬레이션합니다.</p>
         </div>
         <span class="badge" id="gbGoldBadge">기준 데이터</span>
       </div>
 
-      <div class="grid grid-2">
+      <div class="card mt-2" id="gbLag">
+        <div class="section-head">
+          <div>
+            <h3>① 금이 먼저 오르고, 비트코인이 뒤따르는 시차</h3>
+            <p class="small muted">금 신고가 → 안전자산·유동성 수요 → 위험선호 회복 → 비트코인 랠리. 과거 네 사이클에서 금 고점과 BTC 고점 사이의 간격을 재고, 그 중간값 위에 지금이 어디쯤인지 표시했습니다.</p>
+          </div>
+        </div>
+
+        <div class="gb-stats">
+          <div class="gb-stat is-key"><span>과거 시차 중간값</span><b id="gbMedianDays">495일</b><small id="gbMedianMonths">약 16.3개월</small></div>
+          <div class="gb-stat"><span>가장 짧은 시차</span><b id="gbMinDays">3일</b><small id="gbMinCycle">2024–25</small></div>
+          <div class="gb-stat"><span>가장 긴 시차</span><b id="gbMaxDays">820일</b><small id="gbMaxCycle">2011–13</small></div>
+          <div class="gb-stat is-now"><span>금 신고가 이후 지금</span><b id="gbNowDays">—</b><small id="gbNowPct">—</small></div>
+        </div>
+
+        <div class="gb-flow" aria-hidden="true">
+          <span>금 신고가 돌파</span><i>→</i><span>유동성·안전자산 수요</span><i>→</i><span>위험선호 회복</span><i>→</i><span>비트코인 랠리</span>
+        </div>
+
+        <div class="gb-graph-head">
+          <h4>사이클별 시차 — 금 고점에서 BTC 고점까지</h4>
+          <p class="small muted">막대 하나가 한 사이클입니다. 점선은 네 사이클 시차의 중간값입니다.</p>
+        </div>
+        <div class="chart-box gb-chart" id="gbLagChart" role="img" aria-label="사이클별로 금 고점에서 비트코인 고점까지 걸린 일수 막대 차트"></div>
+        <ol class="gb-lag-list" id="gbLagList"></ol>
+        <p class="small muted mt-1 mb-0">2024–25 사이클에서는 금이 BTC 고점 사흘 전에 그때까지의 사상 최고를 찍었고, BTC 고점 뒤인 2026.01.29에 더 높은 사상 최고($5,478)를 세웠습니다. 아래 진행 막대는 이 마지막 사상 최고를 기준일로 씁니다.</p>
+
+        <div class="gb-graph-head">
+          <h4>지금은 어디쯤 — 금 신고가 이후 진행</h4>
+          <p class="small muted">금 사상 최고일부터 오늘까지 지난 일수를 과거 중간값과 같은 눈금 위에 올렸습니다.</p>
+        </div>
+        <div class="chart-box gb-chart" id="gbProgChart" role="img" aria-label="금 사상 최고일부터 오늘까지 지난 일수와 과거 시차 중간값을 같은 눈금에 놓은 진행 막대"></div>
+        <p class="gb-prog-line" id="gbProgLine">—</p>
+        <div class="gb-prog-facts">
+          <div class="gb-fact"><span>금 사상 최고</span><b>$5,478</b><small>2026.01.29 · 종가</small></div>
+          <div class="gb-fact"><span>지금 금값</span><b id="gbProgGold">—</b><small id="gbProgGoldSub">—</small></div>
+          <div class="gb-fact"><span>BTC 사상 최고</span><b>$126,080</b><small>2025.10.06</small></div>
+          <div class="gb-fact"><span>지금 BTC</span><b id="gbProgBtc">—</b><small id="gbProgBtcSub">—</small></div>
+        </div>
+        <p class="small muted mt-2 mb-0">과거 시차는 참고용 패턴이며, 매 사이클 동일하게 반복되지는 않습니다.</p>
+      </div>
+
+      <div class="grid grid-2 mt-2">
         <div class="card">
-          <h3>① BTC / Gold — 비트코인 1개는 금 몇 온스?</h3>
+          <h3>② BTC / Gold — 비트코인 1개는 금 몇 온스?</h3>
           <p class="small muted">역대 고점마다 이 비율이 어디까지 올랐는지 나란히 놓으면, 이번 고점을 온스 수로 가늠할 수 있습니다.</p>
 
           <div class="field mt-2">
@@ -650,7 +693,7 @@
 
       <div class="grid grid-2 mt-2">
         <div class="card">
-          <h3>② 금 시가총액 대비 비트코인 점유율</h3>
+          <h3>③ 금 시가총액 대비 비트코인 점유율</h3>
           <p class="small muted">지상의 금 전체(약 216,000톤 = 69.4억 온스) 가치와 비트코인 시가총액을 비교합니다. 점유율이 올라가는 만큼 자금이 금에서 비트코인으로 옮겨 온 것으로 볼 수 있습니다.</p>
 
           <div class="gb-kv">
@@ -705,43 +748,7 @@
         </div>
       </div>
 
-      <div class="card mt-2">
-        <div class="section-head">
-          <div>
-            <h3>③ 금이 먼저 오르고, 비트코인이 뒤따르는 시차</h3>
-            <p class="small muted">금 신고가 → 안전자산·유동성 수요 → 위험선호 회복 → 비트코인 랠리. 과거에 반복해서 관측된 순서입니다.</p>
-          </div>
-        </div>
-
-        <div class="gb-flow" aria-hidden="true">
-          <span>금 신고가 돌파</span><i>→</i><span>유동성·안전자산 수요</span><i>→</i><span>위험선호 회복</span><i>→</i><span>비트코인 랠리</span>
-        </div>
-
-        <div class="grid grid-2 gb-tl-grid">
-          <div class="card card-quiet gb-tl">
-            <span class="d">2019.06</span>
-            <h4>금, 6년 만에 $1,400 돌파</h4>
-            <p>같은 달 비트코인은 $13,800까지 올랐습니다(연초 $3,800). 금과 비트코인이 함께 움직인 첫 사례입니다.</p>
-          </div>
-          <div class="card card-quiet gb-tl">
-            <span class="d">2020.08</span>
-            <h4>금 사상 최고 $2,075</h4>
-            <p>8개월 뒤인 2021.04 비트코인이 $64,800을 찍고, 2021.11에 BTC/Gold 비율이 36.3 oz로 정점을 기록했습니다.</p>
-          </div>
-          <div class="card card-quiet gb-tl">
-            <span class="d">2024.04 ~ 2025.10</span>
-            <h4>금 $2,400 → $3,961 신고가 행진</h4>
-            <p>금이 먼저 달린 뒤 2025.10.06 비트코인이 $126,080로 사상 최고를 찍었습니다. 비율은 31.8 oz로, 2021년 고점보다 낮았습니다.</p>
-          </div>
-          <div class="card card-quiet gb-tl">
-            <span class="d">2025.10 ~ 2026.12</span>
-            <h4>금은 버티고, 비트코인만 조정</h4>
-            <p>금은 고점 근처를 지키는데 비트코인은 사상 최고가 대비 -60% 조정받아 비율이 13 oz 안팎까지 내려왔습니다. 금만 먼저 간 반대 사례입니다.</p>
-          </div>
-        </div>
-
-        <p class="small muted mt-2 mb-0">과거 비율과 시가총액 비교는 참고용 시나리오이며 미래 고점을 보장하지 않습니다.</p>
-      </div>
+      <p class="small muted mt-2 mb-0">과거 비율과 시가총액 비교는 참고용 시나리오이며 미래 고점을 보장하지 않습니다.</p>
     </div>
   </section>
 
