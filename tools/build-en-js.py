@@ -273,37 +273,6 @@ PEAK = [
       ")입니다. 확장 목표는 추세가 이어질 때 참고하는 값이고, 도달을 보장하지 않습니다.");''',
      '''    setText("fibNote", "The 1.618 (golden ratio) level is " + usd(goldenPrice) +
       ". Extension targets are reference levels when a trend continues; they are not guaranteed to be reached.");'''),
-    # checklist
-    ('{ id: "pi", title: "Pi Cycle Top 신호 (111DMA > 350DMA×2)", desc: "111일 이동평균이 350일 이동평균의 2배를 넘는 순간. 2013·2017·2021 고점 직전에 발생했고, 2025년 고점에서는 끝내 발생하지 않았습니다." }',
-     '{ id: "pi", title: "Pi Cycle Top signal (111DMA > 350DMA×2)", desc: "The 111-day average crosses above 2× the 350-day average. It fired before the 2013, 2017 and 2021 tops — and never fired in 2025." }'),
-    ('{ id: "mvrv", title: "MVRV Z-Score 7 이상", desc: "시가총액이 실현시가총액을 크게 웃도는 과열 구간. 2017년 12월 9대, 2021년 11월 7대였습니다(근사)." }',
-     '{ id: "mvrv", title: "MVRV Z-Score at 7 or above", desc: "Market cap far above realized cap. Roughly 9 in Dec 2017 and 7 in Nov 2021." }'),
-    ('{ id: "puell", title: "Puell Multiple 4 이상", desc: "채굴자의 일일 수익이 1년 평균의 4배를 넘는 상태. 채굴자 대량 매도가 나오는 구간입니다." }',
-     '{ id: "puell", title: "Puell Multiple at 4 or above", desc: "Daily miner revenue above 4× its one-year average — a zone where miners tend to sell heavily." }'),
-    ('{ id: "ma200w", title: "200주선 대비 3배 이상", desc: "장기 추세선에서 3배 이상 벌어진 상태. 2017년 고점 약 15배, 2021년 약 3.8배, 2025년 약 2.3배였습니다(주봉 종가 기준)." }',
-     '{ id: "ma200w", title: "3× or more above the 200-week MA", desc: "Price stretched 3× from the long-term trend. About 15× at the 2017 peak, 3.8× at the 2021 peak and 2.3× at the 2025 peak (weekly closes)." }'),
-    ('{ id: "fng", title: "공포·탐욕지수 80 이상", desc: "극단적 탐욕. 신규 참여자가 몰리고 커뮤니티가 들뜨는 구간입니다." }',
-     '{ id: "fng", title: "Fear & Greed Index at 80 or above", desc: "Extreme greed — new buyers pile in and communities get euphoric." }'),
-    ('{ id: "funding", title: "펀딩비 0.05%/8시간 이상", desc: "롱 포지션 과열. 연환산 50%를 넘는 수준이 며칠 이어지면 청산 연쇄 위험이 커집니다." }',
-     '{ id: "funding", title: "Funding at 0.05% per 8h or above", desc: "Longs are crowded. Annualised 50%+ for several days raises the risk of a liquidation cascade." }'),
-    ('{ id: "halving", title: "반감기 후 12~18개월 경과", desc: "2024.04.20 반감기 기준 2025.04~2025.10. 실제 고점은 2025.10.06으로 17.6개월이었습니다." }',
-     '{ id: "halving", title: "12–18 months after the halving", desc: "The Apr 2024 halving pointed to Apr–Oct 2025. The actual peak came on 6 Oct 2025, 17.6 months later." }'),
-    ('{ id: "attention", title: "대중 관심·앱 순위 급등", desc: "앱스토어 금융 카테고리 1위, 검색량 최고치, 신규 지갑 급증처럼 처음 사는 사람이 몰리는 신호입니다." }',
-     '{ id: "attention", title: "Mainstream attention spikes", desc: "Top finance app ranking, record search volume, a surge in new wallets — first-time buyers arriving at once." }'),
-    ('placeholder="현재 수치·출처·판단을 메모하세요 (이 브라우저에만 저장)"',
-     'placeholder="Add the current reading, source and your call (saved in this browser only)"'),
-    ('if (done === 0) msg = "아직 체크한 항목이 없습니다. 지표를 확인하며 하나씩 표시해 보세요.";',
-     'if (done === 0) msg = "Nothing checked yet. Work through the indicators one at a time.";'),
-    ('else if (done <= 2) msg = "충족 항목이 적습니다. 과열보다는 축적에 가까운 상태입니다.";',
-     'else if (done <= 2) msg = "Few conditions met — closer to accumulation than overheating.";'),
-    ('else if (done <= 4) msg = "일부 신호가 켜졌습니다. 분할 매도 계획을 점검할 구간입니다.";',
-     'else if (done <= 4) msg = "Some signals are on. Time to review your staged selling plan.";'),
-    ('else if (done <= 6) msg = "과거 고점 부근에서 자주 나온 조합입니다. 남은 물량 계획을 정해 두세요.";',
-     'else if (done <= 6) msg = "A combination often seen near past tops. Decide what to do with the rest of your position.";'),
-    ('else msg = "역대 고점과 매우 비슷한 조합입니다. 다만 지표는 미래를 보장하지 않습니다.";',
-     'else msg = "Very close to the combination seen at past peaks — though no indicator set guarantees the future.";'),
-    ('if (!window.confirm("체크 표시와 메모를 모두 지울까요? (이 브라우저에만 저장된 내용입니다)")) return;',
-     'if (!window.confirm("Clear all checkmarks and notes? (Stored only in this browser.)")) return;'),
     # exit simulator
     ('{ no: "1차", price:', '{ no: "T1", price:'),
     ('{ no: "2차", price:', '{ no: "T2", price:'),
@@ -653,6 +622,7 @@ BOTTOM = [
      "3) refreshes every 60 seconds, plus a refresh button and the last update time"),
     ("4) 실패한 지표는 마지막 확인값(캐시)으로 대체하고 화면에 표시",
      "4) a failed indicator falls back to its last confirmed value and says so on screen"),
+    ("4) 분할 익절 시뮬레이터", "4) staged profit-taking simulator"),
     ("외부 라이브러리 없이 동작합니다.", "No external libraries."),
     ("· CoinGecko  — 시세·사상 최고가·도미넌스", "· CoinGecko  — price, all-time high, dominance"),
     ("· alternative.me — 공포·탐욕지수", "· alternative.me — Fear & Greed Index"),
@@ -1197,8 +1167,6 @@ COMMENTS = [
     ("· MVRV·Puell·Pi Cycle·NUPL·펀딩비: 무료 API가 없어 직접 입력", "· MVRV, Puell, Pi Cycle, NUPL, funding: no free API, so enter them yourself"),
     ("2) 사이클 상승 배수 시뮬레이터", "2) cycle multiple simulator"),
     ("3) 피보나치 확장 목표가", "3) Fibonacci extension targets"),
-    ("4) 과열 체크리스트(localStorage)", "4) overheating checklist (localStorage)"),
-    ("5) 분할 익절 시뮬레이터", "5) staged profit-taking simulator"),
     ("외부 라이브러리 없이 동작합니다.", "No external libraries."),
     ("// 2026-12-08 Coinbase 일봉으로 계산한 200주선(주봉 종가 평균)", "// 200-week MA from Coinbase daily candles as of 2026-12-08 (average of weekly closes)"),
     ("/* ---------- 유틸 ---------- */", "/* ---------- utilities ---------- */"),
@@ -1220,8 +1188,7 @@ COMMENTS = [
     ("/* ---------- 시세 반영 ---------- */", "/* ---------- price updates ---------- */"),
     ("/* ---------- 2. 사이클 상승 배수 ---------- */", "/* ---------- 2. cycle multiple ---------- */"),
     ("/* ---------- 3. 피보나치 확장 ---------- */", "/* ---------- 3. Fibonacci extension ---------- */"),
-    ("/* ---------- 4. 과열 체크리스트 ---------- */", "/* ---------- 4. overheating checklist ---------- */"),
-    ("/* ---------- 5. 분할 익절 ---------- */", "/* ---------- 5. staged exits ---------- */"),
+    ("/* ---------- 4. 분할 익절 ---------- */", "/* ---------- 4. staged exits ---------- */"),
     ("/* ---------- 이벤트 연결 ---------- */", "/* ---------- wiring ---------- */"),
     ("backtest.js — 전략 백테스팅 시뮬레이터 (strategies.html)", "backtest.js — strategy backtester (strategies.html)"),
     ("· 데이터: assets/data/btc-history.json", "· data: assets/data/btc-history.json"),
@@ -1417,12 +1384,40 @@ COMIC_TX = """  /* @@PCX-TX@@ */
   };
   /* @@PCX-TX-END@@ */"""
 
+GOLD_TX = """  /* @@GB-TX@@ */
+  var TX = {
+    badgeLive: "Live",
+    badgeRef: "Reference data",
+    badgeManual: "Manual",
+    srcLive: "Live CoinGecko PAX Gold quote · {t}. Edit it if you like.",
+    srcRef: "No live quote, so the last checked value {p} (2026.12.10) is used. Edit it if you like.",
+    srcManual: "Calculated from the gold price you entered. Reload to try the live quote again.",
+    nowBar: "Now",
+    legendPeak: "Past peaks",
+    legendNow: "Now",
+    legendTarget: "Target ratio",
+    targetLine: "Target {n} oz",
+    aria: "Bar chart of the BTC/gold ratio at the 2017, 2021 and 2025 peaks and now, in ounces",
+    hintBelow: "The ratio now is {p}% of the November 2021 peak (36.3 oz).",
+    hintBelow2017: "The ratio now is even lower than at the 2017 peak (15.6 oz).",
+    hintAbove: "The ratio now is above the November 2021 peak of 36.3 oz — more expensive against gold than at any past peak.",
+    vsNow: "{p} vs now",
+    vsAth: "{p} vs the all-time high of {n}",
+    goldWord: "gold",
+    shareHint: "Even at past peaks bitcoin held about 9-10% of gold's market value (about 10% in Nov 2021, about 9% in Oct 2025). Now it is {p}% of that.",
+    shareVsNow: "{x} the current price of {n}",
+    formula: "Ratio = {btc} ÷ {gold} = {r} oz",
+    supplyUnit: "M"
+  };
+  /* @@GB-TX-END@@ */"""
+
 NEW_MODULES = [
     ("price-chart.js", "TX1", PRICE_TX),
     ("bottom-chart.js", "BC-TX", BOTTOM_CHART_TX),
     ("dominance-chart.js", "TX2", DOM_TX),
     ("halving-window.js", "TX3", HALVING_WIN_TX),
     ("peak-comic.js", "PCX-TX", COMIC_TX),
+    ("gold-btc.js", "GB-TX", GOLD_TX),
 ]
 
 

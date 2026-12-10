@@ -3222,3 +3222,87 @@ p.fx-note { display: inline; margin: 0; }
 .bc-inline { margin-top: 24px; }
 .bc-inline-head { margin-bottom: 10px; }
 .bc-inline-head h3 { font-size: 1.02rem; margin: 0 0 4px; }
+
+/* ==========================================================================
+   고점 예측 — 금 × 비트코인 고점 예측 (#gold-btc)
+   ========================================================================== */
+.gb-chart { position: relative; }
+.gb-chart svg { display: block; width: 100%; height: auto; }
+.gb-answer {
+  margin-top: 16px; padding: 14px 16px; border: 1px solid var(--line);
+  border-radius: 12px; background: var(--bg-2);
+}
+.gb-answer-k { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+.gb-answer-k b { color: var(--text); }
+.gb-answer .big-money { margin-top: 2px; }
+.gb-kv { display: grid; gap: 2px; margin: 10px 0 0; }
+.gb-kv > div {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  padding: 6px 0; border-bottom: 1px dashed var(--line-soft); font-size: 0.88rem;
+}
+.gb-kv > div:last-child { border-bottom: none; }
+.gb-kv span { color: var(--muted); }
+.gb-kv b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gb-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.gb-chip {
+  font-family: inherit; font-size: 0.84rem; font-weight: 700; color: var(--muted);
+  background: #0b1220; border: 1px solid var(--line); border-radius: 999px;
+  padding: 7px 13px; cursor: pointer; transition: color .15s, border-color .15s, background .15s;
+}
+.gb-chip:hover { color: var(--text); border-color: #2c3d5a; }
+.gb-chip.is-active {
+  color: #f5c451; border-color: rgba(245, 196, 81, 0.5); background: rgba(245, 196, 81, 0.1);
+}
+.gb-meter { margin-top: 12px; }
+.gb-meter-bar {
+  position: relative; height: 12px; border-radius: 999px; background: #0b1220;
+  border: 1px solid var(--line); overflow: hidden;
+}
+.gb-meter-bar i {
+  display: block; height: 100%; min-width: 3px;
+  background: linear-gradient(90deg, #b98a1f, #f5c451);
+  transition: width .25s ease;
+}
+.gb-meter-scale {
+  display: flex; justify-content: space-between; margin-top: 4px;
+  font-size: 0.7rem; color: var(--muted-2); font-variant-numeric: tabular-nums;
+}
+.gb-custom-row {
+  display: grid; grid-template-columns: auto minmax(0, 120px) auto;
+  gap: 8px; align-items: center;
+}
+.gb-custom-row .input { padding: 8px 10px; text-align: right; }
+.gb-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 16px; }
+.gb-flow span {
+  font-size: 0.8rem; font-weight: 700; color: var(--muted);
+  border: 1px solid var(--line); background: #0b1220; border-radius: 8px; padding: 5px 10px;
+}
+.gb-flow i { color: var(--muted-2); font-style: normal; }
+.gb-tl-grid { margin-top: 2px; }
+.gb-tl { padding: 16px 18px; }
+.gb-tl .d {
+  font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; color: #f5c451;
+  font-variant-numeric: tabular-nums;
+}
+.gb-tl h4 { margin: 3px 0 5px; font-size: 0.95rem; }
+.gb-tl p { margin: 0; font-size: 0.84rem; color: var(--muted); line-height: 1.65; }
+@media (max-width: 560px) {
+  .gb-chip { font-size: 0.8rem; padding: 6px 11px; }
+  .gb-tl { padding: 14px 15px; }
+  .gb-answer { padding: 12px 13px; }
+}
+#gbShareTable tr.is-picked { background: rgba(245, 196, 81, 0.08); }
+#gbShareTable tr.is-picked td { color: #f5c451; }
+
+/* 금 × 비트코인 표: 카드 폭에 맞춰 가로 스크롤 없이 3열을 모두 보여 준다 */
+table.data.gb-table { min-width: 0; }
+table.data.gb-table th,
+table.data.gb-table td { padding: 9px 8px; font-size: 0.84rem; white-space: normal; }
+table.data.gb-table th:last-child,
+table.data.gb-table td:last-child { text-align: left; }
+table.data.gb-table th:nth-child(2),
+table.data.gb-table td:nth-child(2) { text-align: right; }
+@media (max-width: 560px) {
+  table.data.gb-table th,
+  table.data.gb-table td { padding: 8px 6px; font-size: 0.8rem; }
+}

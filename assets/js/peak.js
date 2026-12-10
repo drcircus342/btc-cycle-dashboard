@@ -7,8 +7,7 @@
       · 입력되지 않은 지표는 계산에서 빼고, 남은 지표 가중치로 100점 만점 환산
    2) 사이클 상승 배수 시뮬레이터
    3) 피보나치 확장 목표가
-   4) 과열 체크리스트(localStorage)
-   5) 분할 익절 시뮬레이터
+   4) 분할 익절 시뮬레이터
    외부 라이브러리 없이 동작합니다.
    ========================================================================== */
 (function () {
@@ -25,7 +24,6 @@
   var FNG_FALLBACK = 5;             // 2026-12-09 18:13 KST alternative.me
 
   var STORE = "btcycle.peak.v1";
-  var STORE_CHECK = "btcycle.peakcheck.v1";
   var STORE_MA = "btcycle.ma200w.v1";
   var MA_TTL = 1000 * 60 * 60 * 24 * 3;
 
@@ -798,94 +796,7 @@
       ")입니다. 확장 목표는 추세가 이어질 때 참고하는 값이고, 도달을 보장하지 않습니다.");
   }
 
-  /* ---------- 4. 과열 체크리스트 ---------- */
-  var CHECK_ITEMS = [
-    { id: "pi", title: "Pi Cycle Top 신호 (111DMA > 350DMA×2)", desc: "111일 이동평균이 350일 이동평균의 2배를 넘는 순간. 2013·2017·2021 고점 직전에 발생했고, 2025년 고점에서는 끝내 발생하지 않았습니다." },
-    { id: "mvrv", title: "MVRV Z-Score 7 이상", desc: "시가총액이 실현시가총액을 크게 웃도는 과열 구간. 2017년 12월 9대, 2021년 11월 7대였습니다(근사)." },
-    { id: "puell", title: "Puell Multiple 4 이상", desc: "채굴자의 일일 수익이 1년 평균의 4배를 넘는 상태. 채굴자 대량 매도가 나오는 구간입니다." },
-    { id: "ma200w", title: "200주선 대비 3배 이상", desc: "장기 추세선에서 3배 이상 벌어진 상태. 2017년 고점 약 15배, 2021년 약 3.8배, 2025년 약 2.3배였습니다(주봉 종가 기준)." },
-    { id: "fng", title: "공포·탐욕지수 80 이상", desc: "극단적 탐욕. 신규 참여자가 몰리고 커뮤니티가 들뜨는 구간입니다." },
-    { id: "funding", title: "펀딩비 0.05%/8시간 이상", desc: "롱 포지션 과열. 연환산 50%를 넘는 수준이 며칠 이어지면 청산 연쇄 위험이 커집니다." },
-    { id: "halving", title: "반감기 후 12~18개월 경과", desc: "2024.04.20 반감기 기준 2025.04~2025.10. 실제 고점은 2025.10.06으로 17.6개월이었습니다." },
-    { id: "attention", title: "대중 관심·앱 순위 급등", desc: "앱스토어 금융 카테고리 1위, 검색량 최고치, 신규 지갑 급증처럼 처음 사는 사람이 몰리는 신호입니다." }
-  ];
-
-  var checkState = loadCheck();
-
-  function loadCheck() {
-    try {
-      var raw = localStorage.getItem(STORE_CHECK);
-      var o = raw ? JSON.parse(raw) : null;
-      return o && typeof o === "object" ? o : {};
-    } catch (e) { return {}; }
-  }
-  function saveCheck() {
-    try { localStorage.setItem(STORE_CHECK, JSON.stringify(checkState)); } catch (e) {}
-  }
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-
-  function buildChecklist() {
-    var host = $("pkChecklist");
-    if (!host) return;
-    var html = "";
-    CHECK_ITEMS.forEach(function (item) {
-      var st = checkState[item.id] || {};
-      html += '<div class="check-item' + (st.done ? " is-done" : "") + '" data-item="' + item.id + '">' +
-        '<label class="check-head">' +
-          '<input type="checkbox" data-check="' + item.id + '"' + (st.done ? " checked" : "") + ">" +
-          "<span><span class=\"check-title\">" + item.title + "</span>" +
-          '<span class="check-desc">' + item.desc + "</span></span>" +
-        "</label>" +
-        '<div class="check-body"><textarea class="input" data-memo="' + item.id + '" rows="2" ' +
-          'placeholder="현재 수치·출처·판단을 메모하세요 (이 브라우저에만 저장)">' +
-          escapeHtml(st.memo || "") + "</textarea></div>" +
-        "</div>";
-    });
-    host.innerHTML = html;
-
-    host.addEventListener("change", function (e) {
-      var id = e.target.getAttribute("data-check");
-      if (!id) return;
-      checkState[id] = checkState[id] || {};
-      checkState[id].done = e.target.checked;
-      var item = e.target.closest(".check-item");
-      if (item) item.classList.toggle("is-done", e.target.checked);
-      saveCheck();
-      updateCheckScore();
-    });
-    host.addEventListener("input", function (e) {
-      var id = e.target.getAttribute("data-memo");
-      if (!id) return;
-      checkState[id] = checkState[id] || {};
-      checkState[id].memo = e.target.value;
-      saveCheck();
-    });
-
-    updateCheckScore();
-  }
-
-  function updateCheckScore() {
-    var done = 0;
-    CHECK_ITEMS.forEach(function (i) { if (checkState[i.id] && checkState[i.id].done) done++; });
-    var total = CHECK_ITEMS.length;
-    var p = Math.round(done / total * 100);
-    setText("pkCheckScore", done + " / " + total);
-    var ring = $("pkRing");
-    if (ring) ring.style.setProperty("--p", p);
-    var msg;
-    if (done === 0) msg = "아직 체크한 항목이 없습니다. 지표를 확인하며 하나씩 표시해 보세요.";
-    else if (done <= 2) msg = "충족 항목이 적습니다. 과열보다는 축적에 가까운 상태입니다.";
-    else if (done <= 4) msg = "일부 신호가 켜졌습니다. 분할 매도 계획을 점검할 구간입니다.";
-    else if (done <= 6) msg = "과거 고점 부근에서 자주 나온 조합입니다. 남은 물량 계획을 정해 두세요.";
-    else msg = "역대 고점과 매우 비슷한 조합입니다. 다만 지표는 미래를 보장하지 않습니다.";
-    setText("pkCheckVerdict", msg);
-  }
-
-  /* ---------- 5. 분할 익절 ---------- */
+  /* ---------- 4. 분할 익절 ---------- */
   function calcExit() {
     var qty = num($("exitQty").value, 1);
     if (qty < 0) qty = 0;
@@ -1034,12 +945,6 @@
       saveStore();
     });
 
-    on($("pkCheckReset"), "click", function () {
-      if (!window.confirm("체크 표시와 메모를 모두 지울까요? (이 브라우저에만 저장된 내용입니다)")) return;
-      checkState = {};
-      saveCheck();
-      buildChecklist();
-    });
   }
 
   /* ---------- GA4 이벤트 (계산 실행 → 결과 확인) ---------- */
@@ -1098,7 +1003,6 @@
   buildIndicators();
   renderRefTable();
   recalcScore();
-  buildChecklist();
   wire();
   updatePrice();
 

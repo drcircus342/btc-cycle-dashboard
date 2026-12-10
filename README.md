@@ -75,6 +75,7 @@ btc-cycle-dashboard/
 │   ├── js/dominance-chart.js       알트코인 페이지 비트코인 도미넌스 추이 차트 (주간 표본 + 실시간 연결)
 │   ├── js/halving-window.js        반감기 −500~+500일 사이클 겹치기 차트 (1차는 점선 주석)
 │   ├── js/peak-comic.js            고점 예측 만화 공유 이미지 (4구간 장면 · 1080/1200 PNG · 공유 버튼)
+│   ├── js/gold-btc.js              금 × 비트코인 고점 예측 (BTC/Gold 비율·금 시총 점유율 시뮬레이터, PAX Gold 시세)
 │   └── img/ favicon.svg, og-cover.png
 ├── tools/build-btc-history.py      btc-history.json 재생성 스크립트 (Bitstamp·ECB 환율)
 ├── tools/build-en-js.py            영문 스크립트 생성 (한국어 원본 + 문자열 매핑)
@@ -94,6 +95,7 @@ btc-cycle-dashboard/
 ├── qa/apply_en_guides.py           영문 손글 4편 본문·PAGES 날짜/FAQ 교체 (1회 실행 후 삭제 가능)
 ├── qa/cls_probe.py                 외부 API를 늦춰 CLS(레이아웃 이동)를 재는 실측 도구
 ├── qa/check_nav_live.py            내비 768/900px·실시간 시세 경로 점검
+├── qa/check_gold_btc_2026_12_10.py 금 × 비트코인 섹션 점검 (레이아웃·실시간 금값·콤마 입력·계산, 샘플 PNG는 qa/gold-btc/)
 ├── qa/check_altcoins.py            알트코인 페이지 데이터·렌더·상호작용 점검
 ├── sitemap.xml / robots.txt / ads.txt
 └── README.md
@@ -136,6 +138,29 @@ LD_LIBRARY_PATH=/workspace/.qa-libs/ext/usr/lib/x86_64-linux-gnu python3 qa/chec
   가리키던 링크는 `/#bottom-score`로 바꿨습니다.
 - 점검: `LD_LIBRARY_PATH=/workspace/.qa-libs/ext/usr/lib/x86_64-linux-gnu python3 qa/check_comic_2026_12_10.py`
   (`ko`·`en`·`comic` 그룹, 만화 샘플은 `qa/comic/`에 저장).
+
+### 금 × 비트코인 고점 예측 (2026-12-10)
+
+고점 예측 페이지의 **고점 과열 체크리스트(`#checklist`)를 폐지**하고, 그 자리에 `#gold-btc` 섹션을 넣었습니다
+(한국어·영문 동일 구성, 계산 로직은 `assets/js/gold-btc.js` 하나).
+
+- **① BTC/Gold 비율** — 비트코인 1개로 바꿀 수 있는 금의 온스 수. 금 1온스 가격을 CoinGecko의
+  `pax-gold`(실패 시 `tether-gold`)로 불러오고, 실패하면 최근 확인값($3,752, 2026-12-10)으로 계산하며
+  배지로 *실시간 연동 / 기준 데이터 / 직접 입력*을 구분합니다. 금 가격은 직접 고칠 수 있습니다(천단위 콤마).
+  사이클 고점 비율은 2017.12 **15.6 oz**, 2021.11 **36.3 oz**, 2025.10 **31.8 oz**(BTC $126,080 ÷ 금 $3,961)이고,
+  지금 비율은 실시간 시세로 매번 다시 계산합니다. 목표 비율(30·36·45·50 oz 또는 직접 입력)을 고르면
+  현재 금 가격 기준 예상 고점 가격이 바로 나옵니다.
+- **② 금 시가총액 대비 점유율** — 지상의 금 216,000톤(69.4억 트로이온스) 가치와 비트코인 시가총액
+  (유통량 약 2,012만 개)을 비교합니다. 10·15·25·50·100% 프리셋과 직접 입력으로 예상 가격과 현재가 대비
+  배수를 보여 주고, 표에서 다섯 구간을 한눈에 비교할 수 있습니다.
+- **③ 선행·후행 타임라인** — 금 신고가 → 안전자산·유동성 수요 → 위험선호 회복 → 비트코인 랠리 흐름과
+  2019·2020·2024~25·2025.10 이후 사례를 카드로 정리했습니다. 과거 비율·시가총액 비교가 참고용
+  시나리오일 뿐이라는 1줄 고지를 붙였습니다.
+- 같은 페이지의 JSON-LD 설명·featureList와 히어로 요약 칩에서 체크리스트 문구를 새 섹션으로 바꿨고,
+  `peak.js`·`en/assets/js/peak.js`·`tools/build-en-js.py`에서 체크리스트 코드와 번역 항목을 지웠습니다.
+  `privacy.html`·`en/privacy.html`의 로컬 저장소 설명도 체크리스트 대신 계산기 입력값 기준으로 고쳤습니다.
+- 점검: `LD_LIBRARY_PATH=/workspace/.qa-libs/ext/usr/lib/x86_64-linux-gnu python3 qa/check_gold_btc_2026_12_10.py`
+  (1440/390 넘침·콘솔, 금값 실시간/기준값 경로, 콤마 입력, 목표 비율·점유율 계산, 섹션 스크린샷 `qa/gold-btc/`).
 
 ### 가이드 날짜·고지·FAQ (2026-12-10)
 

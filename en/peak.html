@@ -67,13 +67,13 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "A weighted 0–100 overheating score from seven market and on-chain indicators (not a statistical probability), a cycle-multiple target simulator, Fibonacci extensions, an overheating checklist and a staged profit-taking simulator.",
+      "description": "A weighted 0–100 overheating score from seven market and on-chain indicators (not a statistical probability), a cycle-multiple target simulator, Fibonacci extensions, a BTC/gold ratio and gold market-share peak simulator, and a staged profit-taking simulator.",
       "featureList": [
         "Seven-indicator weighted overheating score",
         "Coverage count and last-updated time",
         "Cycle multiple targets",
         "Fibonacci extension targets",
-        "Overheating checklist",
+        "BTC/gold ratio and gold market-share peak simulator",
         "Staged profit-taking simulator"
       ],
       "author": {
@@ -208,6 +208,7 @@
         <span class="cf-fact">Fear &amp; Greed + 200W MA <strong>auto</strong></span>
         <span class="cf-fact">MVRV · Puell <strong>manual input</strong></span>
         <span class="cf-fact">Inputs <strong>saved locally</strong></span>
+        <span class="cf-fact">Gold × BTC <strong>peak simulator</strong></span>
       </div>
     </div>
   </section>
@@ -564,50 +565,175 @@
     </div>
   </section>
 
-  <section class="section" id="checklist">
+  <!-- ============================ 04 · Gold × BTC ============================ -->
+  <section class="section" id="gold-btc">
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">04 · Checklist</span>
-          <h2>Peak overheating checklist <span class="badge">saved in your browser</span></h2>
-          <p>Check the signals the score does not include. Notes stay in this browser.</p>
+          <span class="eyebrow">04 · Gold × BTC</span>
+          <h2>Reading the next peak through gold and bitcoin</h2>
+          <p>How many ounces of gold one bitcoin buys, and how much of gold's market value bitcoin holds — two old gauges, turned into a price range for the next peak.</p>
         </div>
-        <button class="btn btn-sm btn-ghost" id="pkCheckReset" type="button">Reset all</button>
+        <span class="badge" id="gbGoldBadge">Reference data</span>
       </div>
 
-      <div class="check-progress">
-        <div class="progress-ring" id="pkRing" style="--p:0"><span id="pkCheckScore">0 / 8</span></div>
-        <div>
-          <strong>Conditions met</strong>
-          <p class="small muted mb-0">More checks mean conditions closer to past peaks. It does not guarantee a top.</p>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>① BTC / Gold — how many ounces is one bitcoin?</h3>
+          <p class="small muted">Line up the ratio at each past peak and you can read the next one in ounces of gold.</p>
+
+          <div class="field mt-2">
+            <label for="gbGoldOz">Gold price per ounce (USD)</label>
+            <input class="input" id="gbGoldOz" type="number" inputmode="decimal" min="100" max="20000" step="0.01" value="3752" aria-label="Gold price per ounce in USD">
+            <p class="help" id="gbGoldSrc">Loading the CoinGecko PAX Gold quote.</p>
+          </div>
+
+          <div class="gb-kv">
+            <div><span>Ratio now</span><b><span id="gbRatioNow">—</span> oz</b></div>
+            <div><span>Nov 2021 peak</span><b>36.3 oz</b></div>
+            <div><span>Oct 2025 peak</span><b>31.8 oz</b></div>
+          </div>
+          <p class="small muted mt-1 mb-0" id="gbRatioHint">—</p>
+
+          <div class="field mt-2">
+            <label>Target ratio (ounces of gold per bitcoin)</label>
+            <div class="seg" role="radiogroup" aria-label="Target ratio">
+              <label><input type="radio" name="gbRatio" value="30" checked><span>30 oz</span></label>
+              <label><input type="radio" name="gbRatio" value="36"><span>36 oz · 2021 peak</span></label>
+              <label><input type="radio" name="gbRatio" value="45"><span>45 oz</span></label>
+              <label><input type="radio" name="gbRatio" value="50"><span>50 oz</span></label>
+              <label><input type="radio" name="gbRatio" value="custom"><span>Custom</span></label>
+            </div>
+            <input class="input mt-1" id="gbRatioCustom" type="number" inputmode="decimal" min="1" max="200" step="0.1" value="36.3" aria-label="Custom target ratio in ounces" hidden>
+          </div>
+
+          <div class="gb-answer">
+            <div class="gb-answer-k">Bitcoin price at a target of <b id="gbRatioTarget">30</b> oz</div>
+            <div class="big-money" id="gbTargetPrice">$—</div>
+            <div class="big-money-sub" id="gbTargetSub">—</div>
+          </div>
+          <p class="small muted mt-2 mb-0" id="gbFormula">Ratio = bitcoin price ÷ gold price per ounce</p>
+        </div>
+
+        <div class="card chart-card">
+          <div class="section-head">
+            <div>
+              <h3>The ratio at past cycle peaks</h3>
+              <p class="small muted">Each bar is how many ounces of gold one bitcoin bought at that peak.</p>
+            </div>
+          </div>
+          <div class="chart-legend" id="gbLegend"></div>
+          <div class="chart-box gb-chart" id="gbChart" role="img" aria-label="Bar chart of the BTC/gold ratio at the 2017, 2021 and 2025 peaks and now"></div>
+          <div class="table-wrap mt-1">
+            <table class="data gb-table">
+              <thead>
+                <tr><th scope="col">When</th><th scope="col">BTC/Gold</th><th scope="col">Context</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2017.12</td><td class="mono">15.6 oz</td><td>First mainstream peak</td></tr>
+                <tr><td>2021.11</td><td class="mono">36.3 oz</td><td>Most expensive against gold</td></tr>
+                <tr><td>2025.10</td><td class="mono">31.8 oz</td><td>BTC $126,080 · gold $3,961</td></tr>
+                <tr><td>Now</td><td class="mono" id="gbRowNow">—</td><td id="gbRowNowSub">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small muted mt-1 mb-0">The 2017 and 2021 ratios are approximations from the bitcoin and gold prices at those peaks; October 2025 uses the all-time high of $126,080 and gold at $3,961. The ratio now is recalculated from the gold price above and the live bitcoin price.</p>
         </div>
       </div>
-      <div class="check-verdict" id="pkCheckVerdict">Nothing checked yet. Work through the indicators one at a time.</div>
 
-      <div class="grid grid-2" id="pkChecklist"><div class="check-item" data-item="pi"><label class="check-head"><input type="checkbox" data-check="pi"><span><span class="check-title">Pi Cycle Top signal (111DMA &gt; 350DMA×2)</span><span class="check-desc">The 111-day average crosses above 2× the 350-day average. It fired before the 2013, 2017 and 2021 tops — and never fired in 2025.</span></span></label><div class="check-body"><textarea class="input" data-memo="pi" rows="2" placeholder="Add the current reading, source and your call (saved in this browser only)"></textarea></div></div><div class="check-item" data-item="mvrv"><label class="check-head"><input type="checkbox" data-check="mvrv"><span><span class="check-title">MVRV Z-Score at 7 or above</span><span class="check-desc">Market cap far above realized cap. Roughly 9 in Dec 2017 and 7 in Nov 2021.</span></span></label><div class="check-body"><textarea class="input" data-memo="mvrv" rows="2" placeholder="Add the current reading, source and your call (saved in this browser only)"></textarea></div></div><div class="check-item" data-item="puell"><label class="check-head"><input type="checkbox" data-check="puell"><span><span class="check-title">Puell Multiple at 4 or above</span><span class="check-desc">Daily miner revenue above 4× its one-year average — a zone where miners tend to sell heavily.</span></span></label><div class="check-body"><textarea class="input" data-memo="puell" rows="2" placeholder="Add the current reading, source and your call (saved in this browser only)"></textarea></div></div><div class="check-item" data-item="ma200w"><label class="check-head"><input type="checkbox" data-check="ma200w"><span><span class="check-title">3× or more above the 200-week MA</span><span class="check-desc">Price stretched 3× from the long-term trend. About 15× at the 2017 peak, 3.8× at the 2021 peak and 2.3× at the 2025 peak (weekly closes).</span></span></label><div class="check-body"><textarea class="input" data-memo="ma200w" rows="2" placeholder="Add the current reading, source and your call (saved in this browser only)"></textarea></div></div><div class="check-item" data-item="fng"><label class="check-head"><input type="checkbox" data-check="fng"><span><span class="check-title">Fear &amp; Greed Index at 80 or above</span><span class="check-desc">Extreme greed — new buyers pile in and communities get euphoric.</span></span></label><div class="check-body"><textarea class="input" data-memo="fng" rows="2" placeholder="Add the current reading, source and your call (saved in this browser only)"></textarea></div></div><div class="check-item" data-item="funding"><label class="check-head"><input type="checkbox" data-check="funding"><span><span class="check-title">Funding at 0.05% per 8h or above</span><span class="check-desc">Longs are crowded. Annualised 50%+ for several days raises the risk of a liquidation cascade.</span></span></label><div class="check-body"><textarea class="input" data-memo="funding" rows="2" placeholder="Add the current reading, source and your call (saved in this browser only)"></textarea></div></div><div class="check-item" data-item="halving"><label class="check-head"><input type="checkbox" data-check="halving"><span><span class="check-title">12–18 months after the halving</span><span class="check-desc">The Apr 2024 halving pointed to Apr–Oct 2025. The actual peak came on 6 Oct 2025, 17.6 months later.</span></span></label><div class="check-body"><textarea class="input" data-memo="halving" rows="2" placeholder="Add the current reading, source and your call (saved in this browser only)"></textarea></div></div><div class="check-item" data-item="attention"><label class="check-head"><input type="checkbox" data-check="attention"><span><span class="check-title">Mainstream attention spikes</span><span class="check-desc">Top finance app ranking, record search volume, a surge in new wallets — first-time buyers arriving at once.</span></span></label><div class="check-body"><textarea class="input" data-memo="attention" rows="2" placeholder="Add the current reading, source and your call (saved in this browser only)"></textarea></div></div></div>
+      <div class="grid grid-2 mt-2">
+        <div class="card">
+          <h3>② Bitcoin's share of gold's market value</h3>
+          <p class="small muted">All the gold above ground is about 216,000 tonnes, or 6.94 billion troy ounces. Set its value against bitcoin's market cap: as the share rises, money has moved from gold into bitcoin.</p>
 
-      <div class="grid grid-2 mt-2 pk-check-info">
-        <div class="card card-quiet">
-          <h3>Where to find each indicator</h3>
-          <ul class="small">
-            <li><strong>Fear &amp; Greed</strong> — loaded here (<a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer">alternative.me</a>)</li>
-            <li><strong>200-week MA</strong> — computed here from 1,400 Coinbase daily candles</li>
-            <li><strong>MVRV Z-Score</strong> — <a href="https://www.bitcoinmagazinepro.com/charts/mvrv-zscore/" target="_blank" rel="noopener noreferrer">Bitcoin Magazine Pro</a>, Glassnode</li>
-            <li><strong>Puell Multiple</strong> — <a href="https://www.bitcoinmagazinepro.com/charts/puell-multiple/" target="_blank" rel="noopener noreferrer">Bitcoin Magazine Pro</a></li>
-            <li><strong>Pi Cycle Top</strong> — <a href="https://www.bitcoinmagazinepro.com/charts/pi-cycle-top-indicator/" target="_blank" rel="noopener noreferrer">Bitcoin Magazine Pro</a>, TradingView</li>
-            <li><strong>NUPL</strong> — <a href="https://www.bitcoinmagazinepro.com/charts/relative-unrealized-profit--loss/" target="_blank" rel="noopener noreferrer">Bitcoin Magazine Pro</a>, Glassnode</li>
-            <li><strong>Funding</strong> — <a href="https://www.coinglass.com/FundingRate" target="_blank" rel="noopener noreferrer">Coinglass</a>, exchange futures pages</li>
-          </ul>
-          <p class="small muted mb-0">Free indicators can lag or be discontinued. Compare two sources on the same day.</p>
+          <div class="gb-kv">
+            <div><span>Gold market value</span><b id="gbGoldCap">—</b></div>
+            <div><span>Bitcoin market value</span><b id="gbBtcCap">—</b></div>
+            <div><span>Bitcoin share</span><b id="gbShareNow">—</b></div>
+          </div>
+
+          <div class="gb-meter" aria-hidden="true">
+            <div class="gb-meter-bar"><i id="gbShareBar" style="width:0%"></i></div>
+            <div class="gb-meter-scale"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+          </div>
+          <p class="small muted mb-0" id="gbShareHint">—</p>
+
+          <div class="field mt-2">
+            <label>Target share</label>
+            <div class="gb-chips" id="gbSharePresets">
+              <button class="gb-chip is-active" type="button" data-share="10">10% · peak level</button>
+              <button class="gb-chip" type="button" data-share="15">15%</button>
+              <button class="gb-chip" type="button" data-share="25">25%</button>
+              <button class="gb-chip" type="button" data-share="50">50%</button>
+              <button class="gb-chip" type="button" data-share="100">Overtake gold 100%</button>
+            </div>
+            <div class="gb-custom-row mt-1">
+              <label class="small muted" for="gbShareCustom">Custom</label>
+              <input class="input" id="gbShareCustom" type="number" inputmode="decimal" min="0.1" max="500" step="0.1" placeholder="e.g. 7.5" aria-label="Custom target share in percent">
+              <span class="unit">%</span>
+            </div>
+          </div>
+
+          <div class="gb-answer">
+            <div class="gb-answer-k">Bitcoin price at <b id="gbShareTarget">10</b>% of gold's market value</div>
+            <div class="big-money" id="gbSharePrice">$—</div>
+            <div class="big-money-sub" id="gbShareSub">—</div>
+          </div>
         </div>
 
         <div class="card">
-          <h3>When to look again</h3>
-          <p class="small muted mb-0">
-            On a sharp rally, when funding spikes, and at month end. Inputs and checks are stored in this browser,
-            so they carry over to your next visit. They are not visible on another device or in private mode.
-          </p>
+          <h3>Price by share of gold</h3>
+          <p class="small muted">Gold's market value uses the gold price above; bitcoin supply is taken as about <span id="gbSupply">20.12M</span> coins.</p>
+          <div class="table-wrap">
+            <table class="data gb-table" id="gbShareTable">
+              <thead>
+                <tr><th scope="col">Share of gold</th><th scope="col">Bitcoin price</th><th scope="col">vs now</th></tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="3">Calculating…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small muted mt-1 mb-0">A higher gold price raises gold's market value too, so the same share gives a different bitcoin price.</p>
         </div>
+      </div>
+
+      <div class="card mt-2">
+        <div class="section-head">
+          <div>
+            <h3>③ Gold moves first, bitcoin follows</h3>
+            <p class="small muted">Gold breaks out → demand for safety and liquidity → risk appetite returns → bitcoin rallies. That is the order observed again and again.</p>
+          </div>
+        </div>
+
+        <div class="gb-flow" aria-hidden="true">
+          <span>Gold makes a new high</span><i>→</i><span>Safety and liquidity demand</span><i>→</i><span>Risk appetite returns</span><i>→</i><span>Bitcoin rally</span>
+        </div>
+
+        <div class="grid grid-2 gb-tl-grid">
+          <div class="card card-quiet gb-tl">
+            <span class="d">Jun 2019</span>
+            <h4>Gold breaks $1,400 for the first time in six years</h4>
+            <p>The same month bitcoin reached $13,800, up from $3,800 at the start of the year — the first time the two moved together.</p>
+          </div>
+          <div class="card card-quiet gb-tl">
+            <span class="d">Aug 2020</span>
+            <h4>Gold's all-time high of $2,075</h4>
+            <p>Eight months later, in April 2021, bitcoin hit $64,800 and the BTC/gold ratio peaked at 36.3 oz in November 2021.</p>
+          </div>
+          <div class="card card-quiet gb-tl">
+            <span class="d">Apr 2024 – Oct 2025</span>
+            <h4>Gold runs from $2,400 to $3,961</h4>
+            <p>Gold went first, then bitcoin set its all-time high of $126,080 on 6 Oct 2025. The ratio reached 31.8 oz — below the 2021 peak.</p>
+          </div>
+          <div class="card card-quiet gb-tl">
+            <span class="d">Oct 2025 – Dec 2026</span>
+            <h4>Gold holds, bitcoin alone corrects</h4>
+            <p>Gold is holding near its high while bitcoin is about 60% below its record, and the ratio has fallen to around 13 oz — the case where gold moved first and bitcoin stayed behind.</p>
+          </div>
+        </div>
+
+        <p class="small muted mt-2 mb-0">Past ratios and market-value comparisons are reference scenarios. They do not guarantee a future peak.</p>
       </div>
     </div>
   </section>
@@ -885,6 +1011,7 @@
 <script src="/assets/js/analytics.js" defer></script>
 <script src="assets/js/btc-data.js" defer></script>
 <script src="assets/js/peak.js" defer></script>
+<script src="assets/js/gold-btc.js" defer></script>
 <script src="assets/js/sns-share.js" defer></script>
 <script src="assets/js/peak-comic.js" defer></script>
 </body>

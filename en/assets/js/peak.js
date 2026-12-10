@@ -7,8 +7,7 @@
       · indicators left empty are excluded; remaining weights are rescaled to 100
    2) cycle multiple simulator
    3) Fibonacci extension targets
-   4) overheating checklist (localStorage)
-   5) staged profit-taking simulator
+   4) 분할 익절 시뮬레이터
    No external libraries.
    ========================================================================== */
 (function () {
@@ -25,7 +24,6 @@
   var FNG_FALLBACK = 5;             // 2026-12-09 18:13 KST alternative.me
 
   var STORE = "btcycle.peak.v1";
-  var STORE_CHECK = "btcycle.peakcheck.v1";
   var STORE_MA = "btcycle.ma200w.v1";
   var MA_TTL = 1000 * 60 * 60 * 24 * 3;
 
@@ -791,94 +789,7 @@
       ". Extension targets are reference levels when a trend continues; they are not guaranteed to be reached.");
   }
 
-  /* ---------- 4. overheating checklist ---------- */
-  var CHECK_ITEMS = [
-    { id: "pi", title: "Pi Cycle Top signal (111DMA > 350DMA×2)", desc: "The 111-day average crosses above 2× the 350-day average. It fired before the 2013, 2017 and 2021 tops — and never fired in 2025." },
-    { id: "mvrv", title: "MVRV Z-Score at 7 or above", desc: "Market cap far above realized cap. Roughly 9 in Dec 2017 and 7 in Nov 2021." },
-    { id: "puell", title: "Puell Multiple at 4 or above", desc: "Daily miner revenue above 4× its one-year average — a zone where miners tend to sell heavily." },
-    { id: "ma200w", title: "3× or more above the 200-week MA", desc: "Price stretched 3× from the long-term trend. About 15× at the 2017 peak, 3.8× at the 2021 peak and 2.3× at the 2025 peak (weekly closes)." },
-    { id: "fng", title: "Fear & Greed Index at 80 or above", desc: "Extreme greed — new buyers pile in and communities get euphoric." },
-    { id: "funding", title: "Funding at 0.05% per 8h or above", desc: "Longs are crowded. Annualised 50%+ for several days raises the risk of a liquidation cascade." },
-    { id: "halving", title: "12–18 months after the halving", desc: "The Apr 2024 halving pointed to Apr–Oct 2025. The actual peak came on 6 Oct 2025, 17.6 months later." },
-    { id: "attention", title: "Mainstream attention spikes", desc: "Top finance app ranking, record search volume, a surge in new wallets — first-time buyers arriving at once." }
-  ];
-
-  var checkState = loadCheck();
-
-  function loadCheck() {
-    try {
-      var raw = localStorage.getItem(STORE_CHECK);
-      var o = raw ? JSON.parse(raw) : null;
-      return o && typeof o === "object" ? o : {};
-    } catch (e) { return {}; }
-  }
-  function saveCheck() {
-    try { localStorage.setItem(STORE_CHECK, JSON.stringify(checkState)); } catch (e) {}
-  }
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-
-  function buildChecklist() {
-    var host = $("pkChecklist");
-    if (!host) return;
-    var html = "";
-    CHECK_ITEMS.forEach(function (item) {
-      var st = checkState[item.id] || {};
-      html += '<div class="check-item' + (st.done ? " is-done" : "") + '" data-item="' + item.id + '">' +
-        '<label class="check-head">' +
-          '<input type="checkbox" data-check="' + item.id + '"' + (st.done ? " checked" : "") + ">" +
-          "<span><span class=\"check-title\">" + item.title + "</span>" +
-          '<span class="check-desc">' + item.desc + "</span></span>" +
-        "</label>" +
-        '<div class="check-body"><textarea class="input" data-memo="' + item.id + '" rows="2" ' +
-          'placeholder="Add the current reading, source and your call (saved in this browser only)">' +
-          escapeHtml(st.memo || "") + "</textarea></div>" +
-        "</div>";
-    });
-    host.innerHTML = html;
-
-    host.addEventListener("change", function (e) {
-      var id = e.target.getAttribute("data-check");
-      if (!id) return;
-      checkState[id] = checkState[id] || {};
-      checkState[id].done = e.target.checked;
-      var item = e.target.closest(".check-item");
-      if (item) item.classList.toggle("is-done", e.target.checked);
-      saveCheck();
-      updateCheckScore();
-    });
-    host.addEventListener("input", function (e) {
-      var id = e.target.getAttribute("data-memo");
-      if (!id) return;
-      checkState[id] = checkState[id] || {};
-      checkState[id].memo = e.target.value;
-      saveCheck();
-    });
-
-    updateCheckScore();
-  }
-
-  function updateCheckScore() {
-    var done = 0;
-    CHECK_ITEMS.forEach(function (i) { if (checkState[i.id] && checkState[i.id].done) done++; });
-    var total = CHECK_ITEMS.length;
-    var p = Math.round(done / total * 100);
-    setText("pkCheckScore", done + " / " + total);
-    var ring = $("pkRing");
-    if (ring) ring.style.setProperty("--p", p);
-    var msg;
-    if (done === 0) msg = "Nothing checked yet. Work through the indicators one at a time.";
-    else if (done <= 2) msg = "Few conditions met — closer to accumulation than overheating.";
-    else if (done <= 4) msg = "Some signals are on. Time to review your staged selling plan.";
-    else if (done <= 6) msg = "A combination often seen near past tops. Decide what to do with the rest of your position.";
-    else msg = "Very close to the combination seen at past peaks — though no indicator set guarantees the future.";
-    setText("pkCheckVerdict", msg);
-  }
-
-  /* ---------- 5. staged exits ---------- */
+  /* ---------- 4. staged exits ---------- */
   function calcExit() {
     var qty = num($("exitQty").value, 1);
     if (qty < 0) qty = 0;
@@ -1026,12 +937,6 @@
       saveStore();
     });
 
-    on($("pkCheckReset"), "click", function () {
-      if (!window.confirm("Clear all checkmarks and notes? (Stored only in this browser.)")) return;
-      checkState = {};
-      saveCheck();
-      buildChecklist();
-    });
   }
 
   /* ---------- GA4 events (계산 실행 → 결과 확인) ---------- */
@@ -1090,7 +995,6 @@
   buildIndicators();
   renderRefTable();
   recalcScore();
-  buildChecklist();
   wire();
   updatePrice();
 
