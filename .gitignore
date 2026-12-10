@@ -37,5 +37,8 @@ qa/seo2026/
 qa/bottom-compare/
 qa/qa-pages.log
 
+# QA 산출물 (2026-12 반감기 ±500일 상승 배수 점검)
+qa/halving-window/
+
 # 데이터 빌드 캐시 (tools/build-gold-btc-cycles.py)
 tools/.cache/

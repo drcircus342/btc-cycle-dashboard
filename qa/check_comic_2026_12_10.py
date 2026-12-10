@@ -109,7 +109,8 @@ async def group_pages(browser, pages, label):
         if "halving" in path:
             checks["dday"] = lambda r, p, w: expect(r["dday"] and r["dday"].strip().isdigit(), p, "D-day missing")
             checks["noBlocks"] = lambda r, p, w: expect(not r["hvRemain"], p, "block countdown still present")
-            checks["window"] = lambda r, p, w: expect(r["winPaths"] >= 4, p, f"halving window chart missing ({r['winPaths']})")
+            # 02-2 반감기 ±500일 차트: 주봉이 있는 2·3·4차 세 사이클 경로
+            checks["window"] = lambda r, p, w: expect(r["winPaths"] >= 3, p, f"halving window chart missing ({r['winPaths']})")
         if "altcoins" in path:
             checks["dom"] = lambda r, p, w: expect(r["domPaths"] >= 2, p, f"dominance chart missing ({r['domPaths']})")
         if "peak" in path:

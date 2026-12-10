@@ -249,6 +249,7 @@ async def main():
             for href in re.findall(r'href="([^"#:]+?)(?:#[^"]*)?"', html):
                 if href.startswith(("http", "mailto", "//")):
                     continue
+                href = href.split("?")[0]  # 쿼리스트링(?preset=…)은 같은 파일
                 if href.startswith("/"):
                     target = href.lstrip("/")
                 else:
@@ -263,17 +264,17 @@ async def main():
 
         # sitemap
         sm = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
-        for u in ["https://bitcyclelab.com/halving.html", "https://bitcyclelab.com/en/halving.html"]:
+        for u in ["https://www.bitcyclelab.com/halving.html", "https://www.bitcyclelab.com/en/halving.html"]:
             if f"<loc>{u}</loc>" not in sm:
                 failures.append(("sitemap", u))
-        if 'hreflang="en" href="https://bitcyclelab.com/en/halving.html"' not in sm:
+        if 'hreflang="en" href="https://www.bitcyclelab.com/en/halving.html"' not in sm:
             failures.append(("sitemap-hreflang", "en"))
 
         # hreflang 상호 연결
         ko = open(os.path.join(ROOT, "halving.html"), encoding="utf-8").read()
         en = open(os.path.join(ROOT, "en", "halving.html"), encoding="utf-8").read()
-        for html, other in ((ko, "https://bitcyclelab.com/en/halving.html"),
-                            (en, "https://bitcyclelab.com/halving.html")):
+        for html, other in ((ko, "https://www.bitcyclelab.com/en/halving.html"),
+                            (en, "https://www.bitcyclelab.com/halving.html")):
             if other not in html:
                 failures.append(("hreflang", other))
 

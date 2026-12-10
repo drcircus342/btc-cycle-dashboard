@@ -474,15 +474,16 @@
       <div class="section-head">
         <div>
           <span class="eyebrow">02-2 · Halving Window</span>
-          <h2>반감기 전 500일 ~ 후 500일, 같은 창으로 겹쳐 보기</h2>
-          <p>반감기 당일을 <strong>1.0배</strong>로 두고 1,000일 창을 사이클마다 겹쳤습니다. 지난 사이클이 어디서 몇 배까지 올랐는지 지금 사이클과 나란히 비교해 보세요.</p>
+          <h2>반감기 전 500일 ~ 후 500일, 500일 전 가격을 1.0배로</h2>
+          <p>반감기 500일 전 주봉 종가를 <strong>1.0배</strong>로 맞추고 1,000일 창을 사이클마다 겹쳤습니다. 선이 반감기 지점에서 닿는 값이 <strong>500일 전 → 반감기</strong> 상승 배수, 오른쪽 끝 값이 <strong>500일 전 → 500일 후 전체</strong> 상승 배수입니다.</p>
         </div>
       </div>
 
       <div class="card hw-card">
         <div class="chart-legend" id="hwLegend"></div>
-        <div class="chart-box hw-box" id="hvWinChart" role="img" aria-label="반감기 전 500일부터 후 500일까지 사이클별 가격 변화를 겹쳐 비교하는 차트"></div>
-        <p class="small muted mb-0" id="hwNote"></p>
+        <div class="chart-box hw-box" id="hvWinChart" role="img" aria-label="반감기 500일 전 가격을 1.0배로 두고, 반감기 전 500일부터 후 500일까지 사이클별 가격 변화를 겹쳐 비교하는 차트"></div>
+        <div class="grid grid-3 hw-sums" id="hwSums"></div>
+        <p class="small muted mb-0 mt-2" id="hwNote"></p>
       </div>
     </div>
   </section>

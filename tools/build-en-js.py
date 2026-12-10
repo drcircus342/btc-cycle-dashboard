@@ -1330,17 +1330,17 @@ DOM_TX = """  /* @@TX2@@ */
 HALVING_WIN_TX = """  /* @@TX3@@ */
   var TX = {
     halving: "Halving",
-    before: "Before",
-    after: "After",
-    peak: "Peak",
+    axisNote: "500 days before = 1.0x",
+    from500: "500 days before → halving",
+    toAfter: "Halving → 500 days after",
+    totalRow: "500 days before → 500 days after",
     h1: "1st (Nov 2012)",
-    legend1: "1st (Nov 2012) - no weekly data; halving $12.35 to peak $1,163",
-    tail: "+500 d",
+    legend1: "1st (Nov 2012) - no weekly data, so not drawn; halving $12.35 → peak $1,163 (94x)",
     cycleWord: "",
     daysShort: " d",
     fail: "Could not load the price data.",
-    note: "Every line starts at 1.0x on the weekly close before its halving. No weekly data exists for the 1st cycle, so only the halving price ($12.35) and the peak ($1,163, halving +371 days) are joined with a dashed line. The 4th line stops at +500 days (Sep 2025); the cycle table above carries it to today.",
-    aria: "Price across the 500 days before and after each halving, normalized to 1.0x at the halving"
+    note: "The vertical axis is the multiple over the weekly close 500 days before each halving, set to 1.0x. The 500-day marks use the nearest weekly close (within 4 days), and the halving value is the weekly close just before the halving, as in the table above. The 4th line runs to +500 days (Sep 2025).",
+    aria: "Price across the 500 days before and after each halving, rebased to 1.0x 500 days before"
   };
   /* @@TX3-END@@ */"""
 

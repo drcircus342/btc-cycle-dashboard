@@ -471,15 +471,16 @@
       <div class="section-head">
         <div>
           <span class="eyebrow">02-2 · Halving Window</span>
-          <h2>500 days before to 500 days after, side by side</h2>
-          <p>Each halving day is pinned at <strong>1.0×</strong>, and the 1,000-day window is stacked for every cycle. See how far each past cycle ran against the one we are in now.</p>
+          <h2>From 500 days before to 500 days after, measured from the 500-day mark</h2>
+          <p>Each cycle's weekly close 500 days before its halving is pinned at <strong>1.0×</strong>, and the 1,000-day window is stacked for every cycle. The value where a line meets the halving is the <strong>500 days before → halving</strong> multiple; the value at the right edge is the full <strong>500 days before → 500 days after</strong> multiple.</p>
         </div>
       </div>
 
       <div class="card hw-card">
         <div class="chart-legend" id="hwLegend"></div>
-        <div class="chart-box hw-box" id="hvWinChart" role="img" aria-label="Price across the 500 days before and after each halving, normalized to 1.0× at the halving"></div>
-        <p class="small muted mb-0" id="hwNote"></p>
+        <div class="chart-box hw-box" id="hvWinChart" role="img" aria-label="Price across the 500 days before and after each halving, rebased to 1.0× 500 days before"></div>
+        <div class="grid grid-3 hw-sums" id="hwSums"></div>
+        <p class="small muted mb-0 mt-2" id="hwNote"></p>
       </div>
     </div>
   </section>
