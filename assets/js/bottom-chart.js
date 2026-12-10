@@ -2,6 +2,8 @@
    bottom-chart.js — '지금 낙폭은 과거 저점과 얼마나 닮았나' 차트
    · 역대 고점 이후의 낙폭 궤적(주봉 종가)을 겹쳐 그린다.
    · 지금 사이클은 실시간 현재가까지 이어 붙인다.
+   · 역대 저점이 만들어진 360~410일 구간을 띠와 배지로 강조하고,
+     그 바닥을 만든 위기 사건(마운트곡스·BCH 해시전쟁·FTX·루나)을 세로 점선 핀으로 표시한다.
    ========================================================================== */
 (function () {
   "use strict";
@@ -15,14 +17,20 @@
     xLabel: "고점 이후 일수",
     bandLabel: "역대 저점 360~410일",
     bandShort: "360~410일",
+    evTitle: "바닥을 만든 사건",
+    ev: {
+      gox: { name: "마운트곡스 파산", date: "2014.02 파산 신청" },
+      bch: { name: "BCH 해시전쟁", date: "2018.11 · 코인체크 2018.01" },
+      ftx: { name: "FTX·루나 파산", date: "2022.05 루나 · 11월 FTX" }
+    },
     days: "일",
     bottom: "저점",
     nowLabel: "지금",
     lowSoFar: "진행 중 최저",
     current: "진행 중",
     fail: "가격 데이터를 불러오지 못했습니다.",
-    note: "가로축은 고점 이후 일수, 세로축은 고점 대비 낙폭입니다. 주봉 종가 기준이며, 표의 장중 저점(2018년 -84.2%, 2022년 -77.6%)과는 소수점이 조금 다를 수 있습니다. 2014–15년 사이클은 주봉 데이터가 2015-01-04부터라 저점 직전 구간만 그려집니다.",
-    aria: "역대 고점 이후 낙폭 궤적을 겹쳐 비교하는 차트"
+    note: "가로축은 고점 이후 일수, 세로축은 고점 대비 낙폭입니다. 주봉 종가 기준이며, 표의 장중 저점(2018년 -84.2%, 2022년 -77.6%)과는 소수점이 조금 다를 수 있습니다. 2014–15년 사이클은 주봉 데이터가 2015-01-04부터라 저점 직전 구간만 그려집니다. ①~③ 세로 점선은 그 사이클의 바닥을 만든 위기 사건 시점입니다.",
+    aria: "역대 고점 이후 낙폭 궤적과 역대 바닥을 만든 위기 사건 시점을 겹쳐 비교하는 차트"
   };
   /* @@BC-TX-END@@ */
 
@@ -40,9 +48,30 @@
   var CURRENT = { peak: "2025-10-06", peakUsd: 126080, label: "", color: "#f7931a" };
   var MAX_DAY = 470;
 
+  /* 각 사이클의 바닥을 만든 위기 사건 (고점 이후 일수는 아래에서 계산) */
+  var EVENTS = [
+    { key: "gox", cyc: "c15", date: "2014-02-24" },
+    { key: "bch", cyc: "c18", date: "2018-11-15" },
+    { key: "ftx", cyc: "c22", date: "2022-11-11" }
+  ];
+
   var WEEKS = [];
 
   function dayOf(s) { return Date.parse(s + "T00:00:00Z") / 86400000; }
+
+  /* SVG 문자열 폭 추정 — 한글은 글자폭 ≈ 글자크기, 숫자·기호는 그보다 좁다. */
+  function textWidth(str, size) {
+    var w = 0;
+    for (var i = 0; i < str.length; i++) {
+      var ch = str.charAt(i);
+      if (ch.charCodeAt(0) < 128) {
+        w += ch === " " ? size * 0.3 : (/[0-9]/.test(ch) ? size * 0.56 : size * 0.52);
+      } else {
+        w += size * 1.0;
+      }
+    }
+    return w;
+  }
 
   function build() {
     var out = [];
@@ -73,14 +102,25 @@
     return out;
   }
 
+  /* 그 날짜와 가장 가까운 궤적 점 (10일 넘게 떨어져 있으면 표시하지 않는다) */
+  function nearPoint(pts, d) {
+    var best = null, gap = 11;
+    pts.forEach(function (p) {
+      var g = Math.abs(p.x - d);
+      if (g < gap) { gap = g; best = p; }
+    });
+    return best;
+  }
+
   function render(width) {
     if (!WEEKS.length) return;
     var series = build();
     if (!series.length) return;
 
     var W = Math.max(280, width);
-    var H = W < 560 ? 260 : 340;
-    var pad = { l: W < 560 ? 42 : 50, r: W < 560 ? 10 : 16, t: 18, b: 34 };
+    var narrow = W < 560;
+    var H = narrow ? 300 : 380;
+    var pad = { l: narrow ? 42 : 50, r: narrow ? 12 : 18, t: narrow ? 50 : 56, b: 30 };
 
     var minY = 0;
     series.forEach(function (s) { if (s.low.y < minY) minY = s.low.y; });
@@ -93,14 +133,17 @@
     var s = [];
     s.push('<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + C.esc(TX.aria) + '">');
 
-    /* 역대 저점 형성 구간 */
+    /* ---------- 역대 저점 360~410일 띠 (음영 + 좌우 경계 점선) ---------- */
+    var bTop = pad.t, bBot = H - pad.b;
     var bx0 = X(360), bx1 = X(410);
-    s.push('<rect x="' + bx0.toFixed(1) + '" y="' + pad.t + '" width="' + (bx1 - bx0).toFixed(1) + '" height="' +
-      (H - pad.t - pad.b) + '" fill="#22c55e" opacity="0.08"/>');
-    s.push('<text x="' + ((bx0 + bx1) / 2).toFixed(1) + '" y="' + (pad.t + 12) + '" font-size="10.5" text-anchor="middle" style="fill:#4ade80" opacity="0.85">' +
-      C.esc(W < 560 ? TX.bandShort : TX.bandLabel) + "</text>");
+    s.push('<rect x="' + bx0.toFixed(1) + '" y="' + bTop + '" width="' + (bx1 - bx0).toFixed(1) +
+      '" height="' + (bBot - bTop) + '" fill="#22c55e" opacity="0.18"/>');
+    [bx0, bx1].forEach(function (bx) {
+      s.push('<line x1="' + bx.toFixed(1) + '" y1="' + bTop + '" x2="' + bx.toFixed(1) + '" y2="' + bBot +
+        '" stroke="#4ade80" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.85"/>');
+    });
 
-    /* y 눈금 */
+    /* ---------- y 눈금 ---------- */
     for (var yv = hiY; yv >= loY + 0.001; yv -= 25) {
       var y = Y(yv);
       s.push('<line x1="' + pad.l + '" y1="' + y.toFixed(1) + '" x2="' + (W - pad.r) + '" y2="' + y.toFixed(1) +
@@ -108,7 +151,7 @@
       s.push('<text x="' + (pad.l - 8) + '" y="' + (y + 4).toFixed(1) + '" font-size="11" text-anchor="end">' + yv + "%</text>");
     }
 
-    /* x 눈금 */
+    /* ---------- x 눈금 ---------- */
     [0, 90, 180, 270, 360, 450].forEach(function (d) {
       if (d > MAX_DAY) return;
       var x = X(d);
@@ -117,8 +160,7 @@
       s.push('<text x="' + x.toFixed(1) + '" y="' + (H - pad.b + 17) + '" font-size="11" text-anchor="middle">' + d + "</text>");
     });
 
-
-    /* 선 */
+    /* ---------- 선 ---------- */
     series.forEach(function (o) {
       var isNow = o.c === CURRENT;
       var d = "";
@@ -138,6 +180,41 @@
       }
     });
 
+    /* ---------- 위기 사건 마커 (세로 점선 + 번호 핀) ---------- */
+    var byKey = {};
+    series.forEach(function (o) { byKey[o.c.key] = o; });
+    EVENTS.forEach(function (ev, i) {
+      var o = byKey[ev.cyc];
+      if (!o) return;
+      var d = dayOf(ev.date) - dayOf(o.c.peak);
+      if (d < 0 || d > MAX_DAY) return;
+      var x = X(d);
+      var hit = nearPoint(o.pts, d);
+      s.push('<line x1="' + x.toFixed(1) + '" y1="' + (pad.t + 20) + '" x2="' + x.toFixed(1) + '" y2="' + bBot +
+        '" stroke="' + o.c.color + '" stroke-width="1.2" stroke-dasharray="2 4" opacity="0.6"/>');
+      if (hit) {
+        s.push('<circle cx="' + x.toFixed(1) + '" cy="' + Y(hit.y).toFixed(1) + '" r="3.1" fill="' + o.c.color +
+          '" stroke="#0d121c" stroke-width="1.2"/>');
+      }
+      s.push('<circle cx="' + x.toFixed(1) + '" cy="' + (pad.t + 11) + '" r="' + (narrow ? 7 : 8.4) + '" fill="#0b1220" stroke="' + o.c.color +
+        '" stroke-width="1.8"/>');
+      s.push('<text x="' + x.toFixed(1) + '" y="' + (pad.t + (narrow ? 14.2 : 14.6)) + '" font-size="' + (narrow ? 9.2 : 9.8) + '" font-weight="700" text-anchor="middle" style="fill:' +
+        o.c.color + '">' + (i + 1) + "</text>");
+    });
+
+    /* ---------- 360~410일 배지 (띠 위, 마커와 겹치지 않게 띠 바로 위에 둔다) ---------- */
+    var pTxt = TX.bandLabel;
+    var pSize = narrow ? 10.5 : 12;
+    var pW = textWidth(pTxt, pSize) + (narrow ? 18 : 24);
+    var pH = narrow ? 19 : 23;
+    var pCx = (bx0 + bx1) / 2;
+    var pX = Math.min(Math.max(pad.l, pCx - pW / 2), W - pad.r - pW);
+    var pY = pad.t - pH - 7;
+    s.push('<rect x="' + pX.toFixed(1) + '" y="' + pY.toFixed(1) + '" width="' + pW.toFixed(1) + '" height="' + pH +
+      '" rx="' + (pH / 2).toFixed(1) + '" fill="#12351f" stroke="#4ade80" stroke-width="1.3"/>');
+    s.push('<text x="' + (pX + pW / 2).toFixed(1) + '" y="' + (pY + pH / 2 + pSize * 0.36).toFixed(1) +
+      '" font-size="' + pSize + '" font-weight="700" text-anchor="middle" style="fill:#d9fbe6">' + C.esc(pTxt) + "</text>");
+
     s.push("</svg>");
     host.innerHTML = s.join("");
 
@@ -151,7 +228,7 @@
           (isNow ? C.esc(TX.legendNow) : o.c.label) +
           ' <b>' + o.low.y.toFixed(1) + "% · " + Math.round(o.low.x) + C.esc(TX.days) + "</b></span>";
       });
-      html += '<span class="lg"><i style="background:rgba(34,197,94,0.35)"></i>' + C.esc(TX.legendBand) + "</span>";
+      html += '<span class="lg"><i style="background:rgba(74,222,128,0.55);border:1px dashed #4ade80"></i>' + C.esc(TX.legendBand) + "</span>";
       legend.innerHTML = html;
     }
 
@@ -170,6 +247,22 @@
       });
       stats.innerHTML = h2;
     }
+
+    /* 위기 사건 칩 (차트의 번호 핀과 같은 색·번호) */
+    var evWrap = document.getElementById("bcEvents");
+    if (evWrap) {
+      var h3 = '<span class="bc-ev-title">' + C.esc(TX.evTitle) + "</span>";
+      EVENTS.forEach(function (ev, i) {
+        var o = byKey[ev.cyc];
+        if (!o) return;
+        var meta = (TX.ev && TX.ev[ev.key]) || { name: ev.key, date: "" };
+        h3 += '<span class="bc-ev"><i style="background:' + o.c.color + '">' + (i + 1) + "</i><b>" +
+          C.esc(meta.name) + '</b><span class="bc-ev-m">' + C.esc(meta.date) + " · " + C.esc(TX.bottom) + " " +
+          Math.round(o.low.x) + C.esc(TX.days) + "</span></span>";
+      });
+      evWrap.innerHTML = h3;
+    }
+
     var note = document.getElementById("bcNote");
     if (note && !note.textContent.trim()) note.textContent = TX.note;
   }
