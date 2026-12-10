@@ -97,6 +97,7 @@ btc-cycle-dashboard/
 ├── qa/check_nav_live.py            내비 768/900px·실시간 시세 경로 점검
 ├── qa/check_gold_btc_2026_12_10.py 금 × 비트코인 섹션 점검 (레이아웃·실시간 금값·콤마 입력·계산, 샘플 PNG는 qa/gold-btc/)
 ├── qa/check_altcoins.py            알트코인 페이지 데이터·렌더·상호작용 점검
+├── qa/check_bottom_compare.py      저점 비교 차트 360~410일 띠·배지·위기 사건 마커 점검 (1440/390 샘플 PNG는 qa/bottom-compare/)
 ├── sitemap.xml / robots.txt / ads.txt
 └── README.md
 ```
@@ -138,6 +139,22 @@ LD_LIBRARY_PATH=/workspace/.qa-libs/ext/usr/lib/x86_64-linux-gnu python3 qa/chec
   가리키던 링크는 `/#bottom-score`로 바꿨습니다.
 - 점검: `LD_LIBRARY_PATH=/workspace/.qa-libs/ext/usr/lib/x86_64-linux-gnu python3 qa/check_comic_2026_12_10.py`
   (`ko`·`en`·`comic` 그룹, 만화 샘플은 `qa/comic/`에 저장).
+
+### 저점 비교 차트 360~410일 강조·위기 사건 마커 (2026-12-10)
+
+- **역대 저점 360~410일 띠** — 기존 저점 비교 차트의 흐린 표시를 에메랄드 음영(투명도 0.18)과
+  좌우 점선 경계로 바꾸고, 띠 바로 위에 **굵은 배지**를 올렸습니다(한 `역대 저점 360~410일`,
+  영 `Historic bottoms: 360–410d`). 배지는 띠 가운데를 따라가되 차트 폭을 넘지 않게 잘라 그리므로
+  390px에서도 글자가 잘리지 않습니다.
+- **위기 사건 마커** — 점수 모델(8종)은 그대로 두고, 그래프 위에 역대 바닥을 만든 사건을
+  세로 점선 + 번호 핀으로 표시합니다: ① 2014.02 마운트곡스 파산 → 2015.01 저점 410일,
+  ② 2018.11 BCH 해시전쟁(코인체크 2018.01 포함) → 2018.12 저점 364일,
+  ③ 2022.05 루나·11월 FTX 파산 → 2022.11 저점 375일. 핀 번호와 같은 색·번호의 칩을 차트 아래
+  (`#bcEvents`)에 두어 사건 이름·날짜·저점 일수를 글자 잘림 없이 읽을 수 있습니다.
+- 문구는 `bottom-chart.js`의 `@@BC-TX@@` 블록 하나에 모아 두었으므로, 영문은 `python3 tools/build-en-js.py`로
+  다시 만들면 됩니다.
+- 점검: `LD_LIBRARY_PATH=/workspace/.qa-libs/ext/usr/lib/x86_64-linux-gnu python3 qa/check_bottom_compare.py`
+  (1440/390 콘솔·넘침, 띠·경계선·배지·핀·칩 개수, 배지↔핀↔현재가 라벨 겹침, 글자 잘림, 스크린샷 `qa/bottom-compare/`).
 
 ### 금 × 비트코인 고점 예측 (2026-12-10)
 
