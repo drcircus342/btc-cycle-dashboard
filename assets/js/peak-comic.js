@@ -200,10 +200,10 @@
     ctx.stroke();
 
     ctx.textAlign = "center";
-    font(ctx, r * 0.5, 900);
+    font(ctx, r * 0.42, 900);
     ctx.fillStyle = "#B4480C";
     ctx.fillText(big, 0, r * 0.04);
-    font(ctx, r * 0.18, 900);
+    font(ctx, r * 0.19, 900);
     ctx.fillStyle = "#7A5B1E";
     ctx.fillText(small, 0, r * 0.42);
     ctx.restore();
@@ -325,9 +325,9 @@
     var apexX = bx + (tail.dx || -120), apexY = y + h + (tail.dy || 80);
     /* 꼬리: 밑동이 넓고 짧게 */
     ctx.beginPath();
-    ctx.moveTo(bx - s * 1.55, y + h - lw * 0.6);
+    ctx.moveTo(bx - s * 2.0, y + h - lw * 0.6);
     ctx.lineTo(apexX, apexY);
-    ctx.lineTo(bx + s * 0.62, y + h - lw * 0.6);
+    ctx.lineTo(bx + s * 2.0, y + h - lw * 0.6);
     ctx.closePath();
     ctx.fillStyle = "#FFFFFF";
     ctx.fill();
@@ -337,9 +337,9 @@
     ctx.stroke();
     /* 밑동 테두리를 덮어 말풍선과 이어 붙인다 */
     ctx.beginPath();
-    ctx.moveTo(bx - s * 1.42, y + h - lw * 0.15);
+    ctx.moveTo(bx - s * 1.86, y + h - lw * 0.15);
     ctx.lineTo(apexX, apexY - lw * 0.2);
-    ctx.lineTo(bx + s * 0.52, y + h - lw * 0.15);
+    ctx.lineTo(bx + s * 1.86, y + h - lw * 0.15);
     ctx.closePath();
     ctx.fillStyle = "#FFFFFF";
     ctx.fill();
@@ -708,7 +708,7 @@
     var panel = { x: 44, y: 160, w: W - 88, h: 600 };
     ctx.save();
     rr(ctx, panel.x, panel.y, panel.w, panel.h, 22);
-    ctx.fillStyle = "#F9F2E4";
+    ctx.fillStyle = "#F3E7D3";
     ctx.fill();
     ctx.strokeStyle = INK;
     ctx.lineWidth = 12;
@@ -727,7 +727,7 @@
     var rw = panel.w - (rx - panel.x) - 26;
     var lines = [TX.bubble1, TX.bubble2, TX.bubble3, TX.bubble4][D.tier - 1];
     bubble(ctx, rx + 8, panel.y + 32, rw - 16, lines, 29, {
-      fromX: rx + rw * 0.46, dx: -146, dy: 74
+      fromX: rx + rw * 0.46, dx: -74, dy: 62
     });
 
     var badgeCx = rx + rw * 0.5, badgeCy = panel.y + panel.h * 0.76;

@@ -124,6 +124,8 @@ async def group_comic(browser):
     os.makedirs(SHOTS, exist_ok=True)
     ctx = await browser.new_context(viewport={"width": 1440, "height": 1000})
     page = await ctx.new_page()
+    # 스크립트는 캐시하지 않는다(그리기 코드를 고친 뒤 옛 파일이 보이지 않도록)
+    await page.route("**/*.js", lambda route: route.continue_(headers={**route.request.headers, "cache-control": "no-store"}))
     errs = await page_errors(page)
     await page.goto(BASE + "/peak.html?t=" + str(int(time.time())), wait_until="domcontentloaded")
     await page.wait_for_timeout(2500)
