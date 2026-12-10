@@ -3217,3 +3217,8 @@ p.fx-note { display: inline; margin: 0; }
 }
 .section-fun .section-head h2 { color: #ffd9a8; }
 .comic-stage { max-width: 620px; }
+
+/* 저점 유사도 점수판 안의 과거 저점 비교 차트 */
+.bc-inline { margin-top: 24px; }
+.bc-inline-head { margin-bottom: 10px; }
+.bc-inline-head h3 { font-size: 1.02rem; margin: 0 0 4px; }
