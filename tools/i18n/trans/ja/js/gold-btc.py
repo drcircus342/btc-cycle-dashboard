@@ -52,4 +52,15 @@ LIT = {
     "Gold $": "金 $",
     "BTC $": "BTC $",
     "Could not load the price data. Please reload.": "価格データを読み込めませんでした。再読み込みしてください。",
+
+    'about {m} months': '約{m}か月',
+    'under a month': '1か月未満',
+    '{p} vs the record': '最高値比 {p}',
+    '{x} the current price of {n}': '現在価格 {n} の {x}',
+    'now ': '現在 ',
+    'gold $': '金 $',
+
+    'now': '現在',
+    'now {d} days': '現在 {d}日',
+    'median {d} days': '中央値 {d}日',
 }

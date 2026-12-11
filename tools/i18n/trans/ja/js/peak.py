@@ -100,4 +100,13 @@ LIT = {
 
     '<p class="small muted">The high must be greater than the low. Please check the values.</p>': '<p class="small muted">高値は安値より大きい必要があります。値をご確認ください。</p>',
     '">Use auto</button>': '">自動を使う</button>',
+
+    ' pts': '点',
+    ' close': ' 終値',
+    'excluded': '除外',
+    'not set': '未入力',
+    '% stays invested.': '% は保有を続けます。',
+    'avg ': '平均 ',
+    'Sell ': '売却 ',
+    'Contribution': '寄与',
 }

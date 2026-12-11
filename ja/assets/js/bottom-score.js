@@ -50,7 +50,7 @@
       countdown: "{s}",
       updatedLabel: "—",
       stale: "reference",
-      pts: "{p} / {w} pts",
+      pts: "{p} / {w}点",
       badge: "自動同期",
       mult: "×",
       hash: "{a} EH/s · 1年高値の {p}%",

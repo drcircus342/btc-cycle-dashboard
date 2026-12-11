@@ -50,7 +50,7 @@
       countdown: "{s}",
       updatedLabel: "—",
       stale: "reference",
-      pts: "{p} / {w} pts",
+      pts: "{p} / {w} Pkt.",
       badge: "Automatisch abgeglichen",
       mult: "×",
       hash: "{a} EH/s · {p}% des 1-Jahres-Hochs",

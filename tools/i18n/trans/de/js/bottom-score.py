@@ -55,4 +55,6 @@ LIT = {
     "moving averages · volume": "gleitende Durchschnitte · Volumen",
     "Fear & Greed": "Fear & Greed",
     "Live · {d} updated": "Live · {d} aktualisiert",
+
+    '{p} / {w} pts': '{p} / {w} Pkt.',
 }

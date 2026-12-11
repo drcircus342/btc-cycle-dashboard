@@ -55,4 +55,6 @@ LIT = {
     "moving averages · volume": "移動平均 · 出来高",
     "Fear & Greed": "恐怖強欲",
     "Live · {d} updated": "リアルタイム · {d} 更新",
+
+    '{p} / {w} pts': '{p} / {w}点',
 }

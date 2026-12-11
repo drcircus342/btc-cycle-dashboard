@@ -277,14 +277,14 @@
             '<div class="pk-ind-val">' +
               '<input class="input" id="ind-' + ind.id + '" type="number" inputmode="decimal" ' +
                 'min="' + ind.min + '" max="' + ind.max + '" step="' + ind.step + '" ' +
-                'value="' + (has ? v : "") + '" placeholder="' + (ind.auto ? "auto" : "not set") + '" ' +
+                'value="' + (has ? v : "") + '" placeholder="' + (ind.auto ? "auto" : "nicht gesetzt") + '" ' +
                 'aria-label="' + ind.name + ' value">' +
               (ind.unit ? '<span class="unit">' + ind.unit + '</span>' : "") +
             '</div>' +
           '</div>' +
           '<div class="pk-ind-range">' +
             '<input type="range" id="rng-' + ind.id + '" min="' + ind.min + '" max="' + ind.max + '" step="' + ind.step + '" value="' + (has ? v : ind.min) + '" aria-label="' + ind.name + ' adjust">' +
-            '<span class="pk-ind-pts" id="pts-' + ind.id + '">' + (has ? "0 / " + ind.w + " pts" : "excluded") + '</span>' +
+            '<span class="pk-ind-pts" id="pts-' + ind.id + '">' + (has ? "0 / " + ind.w + " Pkt." : "ausgeschlossen") + '</span>' +
           '</div>' +
           '<div class="pk-ind-track-row">' +
             '<span class="pk-ind-tr-label">Contribution</span>' +
@@ -436,7 +436,7 @@
       var has = isNum(state.values[ind.id]);
       var s = has ? indScore(ind, state.values[ind.id]) : 0;
       var pts = s * ind.w / 100;
-      setText("pts-" + ind.id, has ? pts.toFixed(1) + " / " + ind.w + " pts" : "excluded");
+      setText("pts-" + ind.id, has ? pts.toFixed(1) + " / " + ind.w + " Pkt." : "ausgeschlossen");
       var bar = $("bar-" + ind.id);
       if (bar) bar.style.width = s.toFixed(1) + "%";
       var box = document.querySelector('.pk-ind[data-ind="' + ind.id + '"]');
@@ -590,7 +590,7 @@
     var note;
     if (isLive) {
       note = "Auto " + Number(z).toFixed(2) + " (MVRV Z-Score)" +
-        (refDateLabel() ? " · " + refDateLabel() + " close" : "");
+        (refDateLabel() ? " · " + refDateLabel() + " Schluss" : "");
     } else {
       note = "Automatisch abgeglichene Referenz " + MVZ_FALLBACK + " · änderbar";
     }
@@ -602,7 +602,7 @@
     if (isLive) {
       note = "Auto " + Number(ratio).toFixed(2) +
         (isNum(spread) ? " · Pi-Spanne " + spread.toFixed(1) + "%" : "") +
-        (refDateLabel() ? " · " + refDateLabel() + " close" : "");
+        (refDateLabel() ? " · " + refDateLabel() + " Schluss" : "");
     } else {
       note = "Automatisch abgeglichene Referenz " + PI_RATIO_FALLBACK + " · änderbar";
     }
@@ -913,7 +913,7 @@
     var vsNow = totalUsd + remainValue - qty * state.usd;
 
     setText("exitTotalUsd", usd(totalUsd));
-    setText("exitTotalKrw", soldQty > 0 ? "avg " + usd(avg) : "—");
+    setText("exitTotalKrw", soldQty > 0 ? "Ø " + usd(avg) : "—");
     setText("exitAvg", soldQty > 0 ? usd(avg) : "—");
     setText("exitQtyOut", soldQty.toFixed(4) + " / " + remaining.toFixed(4) + " BTC");
     setText("exitRemainValue", usd(remainValue));
@@ -922,12 +922,12 @@
     var note = $("exitWeightNote");
     if (note) {
       note.innerHTML = "Die drei Gewichte ergeben zusammen <strong>" + sumW.toFixed(0) + "%</strong>. " +
-        (sumW < 100 ? "Der Rest von " + (100 - sumW).toFixed(0) + "% stays invested." :
+        (sumW < 100 ? "Der Rest von " + (100 - sumW).toFixed(0) + "% bleibt investiert." :
          sumW > 100 ? "Über 100% — das verkauft mehr, als Sie halten." : "Das verkauft die ganze Position.");
     }
 
     setText("exitBannerTitle", soldQty > 0
-      ? "Verkaufen " + (soldQty / (qty || 1) * 100).toFixed(0) + "% at an average of " + usd(avg)
+      ? "Verkauf " + (soldQty / (qty || 1) * 100).toFixed(0) + "% at an average of " + usd(avg)
       : "Geben Sie Ziele und Gewichte ein");
     setText("exitBannerDesc", over || sumW > 100
       ? "Die Gewichte übersteigen 100%; der Überschuss wurde auf Ihre Restmenge begrenzt."

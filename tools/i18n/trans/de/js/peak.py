@@ -100,4 +100,13 @@ LIT = {
 
     '<p class="small muted">The high must be greater than the low. Please check the values.</p>': '<p class="small muted">Das Hoch muss größer als das Tief sein. Bitte prüfen Sie die Werte.</p>',
     '">Use auto</button>': '">Auto verwenden</button>',
+
+    ' pts': ' Pkt.',
+    ' close': ' Schluss',
+    'excluded': 'ausgeschlossen',
+    'not set': 'nicht gesetzt',
+    '% stays invested.': '% bleibt investiert.',
+    'avg ': 'Ø ',
+    'Sell ': 'Verkauf ',
+    'Contribution': 'Beitrag',
 }

@@ -277,14 +277,14 @@
             '<div class="pk-ind-val">' +
               '<input class="input" id="ind-' + ind.id + '" type="number" inputmode="decimal" ' +
                 'min="' + ind.min + '" max="' + ind.max + '" step="' + ind.step + '" ' +
-                'value="' + (has ? v : "") + '" placeholder="' + (ind.auto ? "auto" : "not set") + '" ' +
+                'value="' + (has ? v : "") + '" placeholder="' + (ind.auto ? "auto" : "未入力") + '" ' +
                 'aria-label="' + ind.name + ' value">' +
               (ind.unit ? '<span class="unit">' + ind.unit + '</span>' : "") +
             '</div>' +
           '</div>' +
           '<div class="pk-ind-range">' +
             '<input type="range" id="rng-' + ind.id + '" min="' + ind.min + '" max="' + ind.max + '" step="' + ind.step + '" value="' + (has ? v : ind.min) + '" aria-label="' + ind.name + ' adjust">' +
-            '<span class="pk-ind-pts" id="pts-' + ind.id + '">' + (has ? "0 / " + ind.w + " pts" : "excluded") + '</span>' +
+            '<span class="pk-ind-pts" id="pts-' + ind.id + '">' + (has ? "0 / " + ind.w + "点" : "除外") + '</span>' +
           '</div>' +
           '<div class="pk-ind-track-row">' +
             '<span class="pk-ind-tr-label">Contribution</span>' +
@@ -436,7 +436,7 @@
       var has = isNum(state.values[ind.id]);
       var s = has ? indScore(ind, state.values[ind.id]) : 0;
       var pts = s * ind.w / 100;
-      setText("pts-" + ind.id, has ? pts.toFixed(1) + " / " + ind.w + " pts" : "excluded");
+      setText("pts-" + ind.id, has ? pts.toFixed(1) + " / " + ind.w + "点" : "除外");
       var bar = $("bar-" + ind.id);
       if (bar) bar.style.width = s.toFixed(1) + "%";
       var box = document.querySelector('.pk-ind[data-ind="' + ind.id + '"]');
@@ -590,7 +590,7 @@
     var note;
     if (isLive) {
       note = "自動 " + Number(z).toFixed(2) + "（MVRV Zスコア）" +
-        (refDateLabel() ? " · " + refDateLabel() + " close" : "");
+        (refDateLabel() ? " · " + refDateLabel() + " 終値" : "");
     } else {
       note = "自動同期の参照 " + MVZ_FALLBACK + " · 変更可";
     }
@@ -602,7 +602,7 @@
     if (isLive) {
       note = "自動 " + Number(ratio).toFixed(2) +
         (isNum(spread) ? " · パイ乖離 " + spread.toFixed(1) + "%" : "") +
-        (refDateLabel() ? " · " + refDateLabel() + " close" : "");
+        (refDateLabel() ? " · " + refDateLabel() + " 終値" : "");
     } else {
       note = "自動同期の参照 " + PI_RATIO_FALLBACK + " · 変更可";
     }
@@ -913,7 +913,7 @@
     var vsNow = totalUsd + remainValue - qty * state.usd;
 
     setText("exitTotalUsd", usd(totalUsd));
-    setText("exitTotalKrw", soldQty > 0 ? "avg " + usd(avg) : "—");
+    setText("exitTotalKrw", soldQty > 0 ? "平均 " + usd(avg) : "—");
     setText("exitAvg", soldQty > 0 ? usd(avg) : "—");
     setText("exitQtyOut", soldQty.toFixed(4) + " / " + remaining.toFixed(4) + " BTC");
     setText("exitRemainValue", usd(remainValue));
@@ -922,7 +922,7 @@
     var note = $("exitWeightNote");
     if (note) {
       note.innerHTML = "3つの比率の合計は<strong>" + sumW.toFixed(0) + "%</strong>. " +
-        (sumW < 100 ? "残りの " + (100 - sumW).toFixed(0) + "% stays invested." :
+        (sumW < 100 ? "残りの " + (100 - sumW).toFixed(0) + "% は保有を続けます。" :
          sumW > 100 ? "100%超 — 保有量より多く売ることになります。" : "これは全量の売却になります。");
     }
 
