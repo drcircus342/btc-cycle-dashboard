@@ -288,7 +288,7 @@
     var last = rows[rows.length - 1];
     var lastOff = rowsOff[rowsOff.length - 1];
 
-    setText("endAssetLabel", "予測ポートフォリオ（" + years + " years");
+    setText("endAssetLabel", "予測ポートフォリオ（" + years + "年");
     setText("endAsset", shortMoney(last.asset));
     setText("endAssetSub", money(last.asset));
     setText("endDivGross", money(last.divGross));
@@ -338,12 +338,12 @@
       banner.className = "goal-banner is-ok";
       title.textContent = "目標達成：" + reachYear;
       desc.textContent = "税引後の月次キャッシュフローが " + money(goalMonthly) +
-        " in year " + reachYear + ", inside your " + years + "-year window.";
+        " 年目に " + reachYear + ", inside your " + years + "-year window.";
     } else {
       banner.className = "goal-banner is-no";
-      title.textContent = "到達の目安：" + reachYear + " (outside the window)";
+      title.textContent = "到達の目安：" + reachYear + "（期間外）";
       desc.textContent = "期間内（" + years + " 年）には届きません。同じ前提で " +
-        money(goalMonthly) + " in year " + reachYear + " に達します。期間を延ばすと表に表示されます。";
+        money(goalMonthly) + " 年目に " + reachYear + " に達します。期間を延ばすと表に表示されます。";
     }
   }
 
@@ -503,7 +503,7 @@
     var unit = svgEl("text", {
       x: pad.l + pw, y: H - 2, "text-anchor": "end", "font-size": narrow ? 9 : 10, fill: "#6b7c93"
     });
-    unit.textContent = "year";
+    unit.textContent = "年";
     svg.appendChild(unit);
 
     box.appendChild(svg);

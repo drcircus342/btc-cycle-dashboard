@@ -288,7 +288,7 @@
     var last = rows[rows.length - 1];
     var lastOff = rowsOff[rowsOff.length - 1];
 
-    setText("endAssetLabel", "Prognostiziertes Portfolio nach " + years + " years");
+    setText("endAssetLabel", "Prognostiziertes Portfolio nach " + years + " Jahre");
     setText("endAsset", shortMoney(last.asset));
     setText("endAssetSub", money(last.asset));
     setText("endDivGross", money(last.divGross));
@@ -338,12 +338,12 @@
       banner.className = "goal-banner is-ok";
       title.textContent = "Ziel erreicht im Jahr " + reachYear;
       desc.textContent = "Der monatliche Cashflow nach Steuern übersteigt " + money(goalMonthly) +
-        " in year " + reachYear + ", inside your " + years + "-year window.";
+        " im Jahr " + reachYear + ", inside your " + years + "-year window.";
     } else {
       banner.className = "goal-banner is-no";
-      title.textContent = "Erreicht etwa im Jahr " + reachYear + " (outside the window)";
+      title.textContent = "Erreicht etwa im Jahr " + reachYear + " (außerhalb des Zeitraums)";
       desc.textContent = "Nicht innerhalb von " + years + " Jahren. Unter denselben Annahmen erreicht er " +
-        money(goalMonthly) + " in year " + reachYear + ". Verlängern Sie den Zeitraum, um es in der Tabelle zu sehen.";
+        money(goalMonthly) + " im Jahr " + reachYear + ". Verlängern Sie den Zeitraum, um es in der Tabelle zu sehen.";
     }
   }
 
@@ -503,7 +503,7 @@
     var unit = svgEl("text", {
       x: pad.l + pw, y: H - 2, "text-anchor": "end", "font-size": narrow ? 9 : 10, fill: "#6b7c93"
     });
-    unit.textContent = "year";
+    unit.textContent = "Jahr";
     svg.appendChild(unit);
 
     box.appendChild(svg);

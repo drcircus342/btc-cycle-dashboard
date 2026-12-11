@@ -3894,3 +3894,10 @@ table.data.gb-table td:nth-child(2) { text-align: right; }
   .cyc-tl-lb { font-size: .62rem; }
   .cyc-tl-lb em { font-size: .55rem; }
 }
+
+/* ==========================================================================
+   다국어 레이아웃 보정 (JA 등 공백 없는 언어)
+   · flex/grid 자식의 min-width:auto 때문에 긴 문장이 가로 스크롤을 만드는 것을 막는다.
+   ========================================================================== */
+.section-head > *, .sec-body > *, .grid > *, .split > *, .cards > *, .related > * { min-width: 0; }
+h1, h2, h3, h4 { overflow-wrap: anywhere; }

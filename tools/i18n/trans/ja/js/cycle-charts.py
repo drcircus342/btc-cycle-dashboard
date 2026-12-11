@@ -84,4 +84,10 @@ LIT = {
     'H5 (est.)': 'H5（推定）',
     'Sell-review zone': '売却検討ゾーン',
     'Overheated zone': '過熱ゾーン',
+
+    '1st': '第1',
+    '2nd': '第2',
+    '3rd': '第3',
+    '4th': '第4',
+    'Halving ': '半減期 ',
 }

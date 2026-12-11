@@ -92,7 +92,7 @@
 
   var EN = true;
 
-  var CYCLE_EN = ["1st", "2nd", "3rd", "4th"];
+  var CYCLE_EN = ["第1", "第2", "第3", "第4"];
 
   function cycleLabel(c, idx) {
     return EN && CYCLE_EN[idx] ? CYCLE_EN[idx] : c.label;

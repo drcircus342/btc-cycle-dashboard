@@ -84,4 +84,10 @@ LIT = {
     'H5 (est.)': 'H5 (gesch.)',
     'Sell-review zone': 'Verkauf-prüfen-Zone',
     'Overheated zone': 'Überhitzte Zone',
+
+    '1st': '1.',
+    '2nd': '2.',
+    '3rd': '3.',
+    '4th': '4.',
+    'Halving ': 'Halving ',
 }
