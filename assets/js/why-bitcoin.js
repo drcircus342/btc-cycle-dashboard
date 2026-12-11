@@ -305,7 +305,10 @@
 
     var sup = supplyBtc(NOW_MS);
     txt("wbCapValue", KRW ? "2,100만 개" : "21 million");
-    txt("wbCapSub", rep(TX.capS, { v: nf(sup / 1e6, 0), p: nf(sup / 21e6 * 100, 1) }));
+    txt("wbCapSub", rep(TX.capS, {
+      v: KRW ? nf(sup / 1e4, 0) : nf(sup / 1e6, 0),   /* 국문 '만 개', 영문 'M' */
+      p: nf(sup / 21e6 * 100, 1)
+    }));
 
     var cashHost = el("wbCashChart");
     var multHost = el("wbMultChart");
