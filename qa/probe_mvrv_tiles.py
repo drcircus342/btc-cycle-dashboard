@@ -27,7 +27,7 @@ async def main():
                 return handle
 
             await pg.route("**/assets/data/cycle-metrics.json", make_handler(z))
-            await pg.goto("http://localhost:8899/", wait_until="domcontentloaded")
+            await pg.goto("http://localhost:8899" + (os.environ.get("PATH_") or "/"), wait_until="domcontentloaded")
             await pg.wait_for_timeout(3000)
             info = await pg.evaluate("""() => {
               const t = document.getElementById('tile-mvrv');
@@ -37,7 +37,7 @@ async def main():
             }""")
             print(z, info)
             grid = await pg.query_selector(".cyc-sum-grid")
-            await grid.screenshot(path=os.path.join(OUT, f"tiles_z{z}.png"))
+            await grid.screenshot(path=os.path.join(OUT, f"tiles_{os.environ.get('PFX','')}z{z}.png"))
             await pg.close()
         await b.close()
 
