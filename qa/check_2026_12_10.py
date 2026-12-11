@@ -243,9 +243,9 @@ async def checks(browser):
         print(path, "byline:", info["byline"], "| ld:", (info["author"] or {}).get("name"))
 
     for path, needles in (
-        ("/privacy.html", ["GTM-583KMQKX", "G-XQ999EPR47", "ca-pub-5269886012356494",
+        ("/privacy.html", ["GTM-57Q9JVQK", "G-XQ999EPR47", "ca-pub-5269886012356494",
                            "네이버 서치어드바이저", "mempool.space", "Google Analytics 차단"]),
-        ("/en/privacy.html", ["GTM-583KMQKX", "G-XQ999EPR47", "ca-pub-5269886012356494",
+        ("/en/privacy.html", ["GTM-57Q9JVQK", "G-XQ999EPR47", "ca-pub-5269886012356494",
                               "mempool.space", "opt-out"]),
     ):
         ctx = await browser.new_context(viewport={"width": 1440, "height": 1000})
