@@ -59,7 +59,8 @@
     lblAsset: "Portfolio in 10y",
     lblMonthly: "Monthly that year",
     lblDominance: "BTC dominance",
-    peakLowCoverage: "Under 4 metrics · score hidden",
+    peakLowCoverage: "Enter 4+ metrics to show a score",
+    peakLowMain: "Not enough",
     kinds: {
       bottom: {
         label: "Bitcoin bottom similarity score",
@@ -223,20 +224,23 @@
     var card = document.querySelector(".pk-score-card");
     var lowCov = !!(card && card.classList.contains("is-lowcov"));
     if (lowCov) {
+      var maInp = $("ind-ma");
+      var maNow = maInp && maInp.value !== "" ? (parseFloat(maInp.value) || 0).toFixed(2) + "×" : "—";
+      var gapNow = txt("pkAthGap");
       return finish({
         title: TX.kinds.peak.label,
-        main: "—",
+        main: TX.peakLowMain,
         unit: "",
         band: TX.peakLowCoverage,
         tone: "#eab308",
         gauge: null,
         rows: [
-          { label: TX.lblMa, value: txt("ind-ma") ? (parseFloat($("ind-ma").value) || 0).toFixed(2) + "×" : "—" },
+          { label: TX.lblMa, value: maNow },
           { label: TX.lblTarget, value: txt("multTargetUsd") },
           { label: TX.lblProgress, value: txt("pkProgress") },
-          { label: TX.lblVsAth, value: txt("pkAthGap"), tone: (txt("pkAthGap").charAt(0) === "-" ? "neg" : "pos") }
+          { label: TX.lblVsAth, value: gapNow, tone: gapNow.charAt(0) === "-" ? "neg" : "pos" }
         ],
-        map: { main: "—", band: TX.peakLowCoverage, ma: $("ind-ma") ? (parseFloat($("ind-ma").value) || 0).toFixed(2) + "×" : "—",
+        map: { main: TX.peakLowMain, band: TX.peakLowCoverage, ma: maNow,
                target: txt("multTargetUsd"), price: txt("pkPriceUsd") }
       }, "peak");
     }

@@ -1004,7 +1004,8 @@ SNS_TX = '''  /* @@SNS-TX@@ */
     lblAsset: "Portfolio in 10y",
     lblMonthly: "Monthly that year",
     lblDominance: "BTC dominance",
-    peakLowCoverage: "Under 4 metrics · score hidden",
+    peakLowCoverage: "Enter 4+ metrics to show a score",
+    peakLowMain: "Not enough",
     kinds: {
       bottom: {
         label: "Bitcoin bottom similarity score",
