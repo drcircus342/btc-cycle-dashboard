@@ -2,6 +2,7 @@
 """strategies.js — テキスト部品（日本語）。"""
 
 LIT = {
+    " strategies": " 戦略",
     "Long-term growth": "長期成長",
     "Macro liquidity": "マクロ流動性",
     "On-chain cycle": "オンチェーン・サイクル",

@@ -381,7 +381,7 @@
         b.setAttribute("aria-pressed", on ? "true" : "false");
       });
     }
-    if (boardCount) boardCount.textContent = cards.length + " strategies";
+    if (boardCount) boardCount.textContent = cards.length + " 戦略";
     if (filterNote) {
       var label = f === "all" ? "すべて" : (TYPES[f] || "すべて");
       filterNote.innerHTML = "";

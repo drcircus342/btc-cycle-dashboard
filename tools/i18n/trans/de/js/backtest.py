@@ -2,6 +2,8 @@
 """backtest.js — Textbausteine (Deutsch)."""
 
 LIT = {
+    "vs cycle low": "vs. Zyklustief",
+    ": show on chart": ": im Chart zeigen",
     "buy every month": "jeden Monat kaufen",
     "buy at -": "Kauf bei -",
     "% or deeper from the ATH": "% oder tiefer vom ATH",

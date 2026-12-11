@@ -2,6 +2,7 @@
 """strategies.js — Textbausteine (Deutsch)."""
 
 LIT = {
+    " strategies": " Strategien",
     "Long-term growth": "Langfristiges Wachstum",
     "Macro liquidity": "Makro-Liquidität",
     "On-chain cycle": "On-Chain-Zyklus",

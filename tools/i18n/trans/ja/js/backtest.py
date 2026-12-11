@@ -2,6 +2,8 @@
 """backtest.js — テキスト部品（日本語）。"""
 
 LIT = {
+    "vs cycle low": "サイクル最安値比",
+    ": show on chart": ": チャートに表示",
     "My strategy": "自分の戦略",
     "Plain DCA & hold": "シンプルなDCAと保有",
     "Benchmark": "ベンチマーク",

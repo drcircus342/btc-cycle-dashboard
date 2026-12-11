@@ -761,7 +761,7 @@
       var cb = document.createElement("input");
       cb.type = "checkbox";
       cb.checked = state.visible[r.id] !== false;
-      cb.setAttribute("aria-label", r.name + ": show on chart");
+      cb.setAttribute("aria-label", r.name + ": im Chart zeigen");
       cb.addEventListener("change", function () {
         state.visible[r.id] = cb.checked;
         saveSettings();
@@ -791,7 +791,7 @@
       { k: "Vom ATH", v: fmtPct(w.d, 1), cls: w.d < 0 ? "bt-down" : "bt-up" },
       { k: "200-Wochen-MA", v: maPrice ? fmtMoneyFull(maPrice, cur) : "—" },
       { k: "ggü. 200-Wochen-MA", v: w.m200 ? (w.c / w.m200).toFixed(2) + "×" : "—" },
-      { k: "vs cycle low", v: w.l ? (w.c / w.l).toFixed(2) + "×" : "—" }
+      { k: "vs. Zyklustief", v: w.l ? (w.c / w.l).toFixed(2) + "×" : "—" }
     ];
     items.forEach(function (it) {
       var d = document.createElement("div");

@@ -381,7 +381,7 @@
         b.setAttribute("aria-pressed", on ? "true" : "false");
       });
     }
-    if (boardCount) boardCount.textContent = cards.length + " strategies";
+    if (boardCount) boardCount.textContent = cards.length + " Strategien";
     if (filterNote) {
       var label = f === "all" ? "Alle" : (TYPES[f] || "Alle");
       filterNote.innerHTML = "";
