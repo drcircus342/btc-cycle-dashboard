@@ -92,6 +92,8 @@ def main():
 
     # ---- cycle-bottom pins: the lowest daily Z inside each halving cycle ----
     # window = [halving day, next halving day) so the 2015 low belongs to the 2012 cycle
+    zd_dates = [x["d"] for i, x in enumerate(pts) if z[i] is not None]
+    z_contiguous = all((zd_dates[k + 1] - zd_dates[k]).days == 1 for k in range(len(zd_dates) - 1))
     z_lows = []
     for ci, (hdate, _label) in enumerate(HALVINGS):
         start = dt.date.fromisoformat(hdate)
@@ -248,8 +250,12 @@ def main():
         },
         "series": series,
         "zDaily": {
-            "d": [pts[i]["d"].isoformat() for i in range(n) if z[i] is not None],
-            "v": [round(z[i], 2) for i in range(n) if z[i] is not None]
+            # 날짜는 연속 일별이면 start + v로, 아니면 날짜 배열을 함께 싣는다.
+            "start": zd_dates[0].isoformat(),
+            "v": [round(z[i], 2) for i in range(n) if z[i] is not None],
+        } if z_contiguous else {
+            "d": [x.isoformat() for x in zd_dates],
+            "v": [round(z[i], 2) for i in range(n) if z[i] is not None],
         },
         "zLows": z_lows,
         "cycles": cycles,

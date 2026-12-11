@@ -377,9 +377,16 @@
 
   function zSeries() {
     var out = [];
-    if (DATA.zDaily && DATA.zDaily.d) {
-      for (var i = 0; i < DATA.zDaily.d.length; i++) out.push([parseD(DATA.zDaily.d[i]), DATA.zDaily.v[i]]);
-      return out;
+    var zd = DATA.zDaily;
+    if (zd && zd.v) {
+      if (zd.start) {
+        /* 연속 일별: 시작일 + i일 (JSON 크기를 줄이려고 날짜 배열을 생략) */
+        var t0z = parseD(zd.start);
+        for (var i = 0; i < zd.v.length; i++) out.push([t0z + i * 86400000, zd.v[i]]);
+      } else if (zd.d) {
+        for (var j = 0; j < zd.d.length; j++) out.push([parseD(zd.d[j]), zd.v[j]]);
+      }
+      if (out.length) return out;
     }
     return pts("z");
   }
