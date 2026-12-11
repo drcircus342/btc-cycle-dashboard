@@ -676,7 +676,11 @@
     jobs.forEach(function (j) {
       var host = document.getElementById(j[0]);
       if (!host) return;
-      C.watch(host, function (w) { j[1](host, w); });
+      C.watch(host, function (w) {
+        /* 레이아웃 전 0~수십 px 너비로 그리면 음수 rect가 생긴다 — 건너뛴다 */
+        if (!w || w < 140) return;
+        j[1](host, w);
+      });
     });
     var fng = document.getElementById("fngGauge");
     if (fng) {
