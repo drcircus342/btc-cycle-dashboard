@@ -49,4 +49,11 @@ LIT = {
     "This browser cannot run the simulator.": "Dieser Browser kann den Simulator nicht ausführen.",
     "Could not load the historical price data. Reload or try again in a moment.":
         "Die historischen Preisdaten konnten nicht geladen werden. Laden Sie neu oder versuchen Sie es gleich noch einmal.",
+
+    'Halving': 'Halving',
+    'Value ÷ money invested': 'Wert ÷ investiertes Geld',
+    'Price paths after the last three halvings, each normalized to 1.0× at the halving': 'Preisverläufe nach den letzten drei Halvings, jeweils am Halving auf 1.0× normiert',
+    'Portfolio value multiple of each strategy compared with the money invested': 'Wert-Multiple jeder Strategie im Vergleich zum investierten Geld',
+    '<p class="small muted">Could not load the price data.</p>': '<p class="small muted">Die Preisdaten konnten nicht geladen werden.</p>',
+    '<p class="small muted">Could not load the historical price data.</p>': '<p class="small muted">Die historischen Preisdaten konnten nicht geladen werden.</p>',
 }

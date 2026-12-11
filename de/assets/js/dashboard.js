@@ -70,7 +70,7 @@
     if (ui.athDate) ui.athDate.textContent = D.fmtDate(d.athDate) + " peak";
     if (ui.athDays) {
       var days = kstDaysSince(d.athDate);
-      ui.athDays.textContent = days !== null ? days + " days" : "—";
+      ui.athDays.textContent = days !== null ? days + " Tage" : "—";
     }
     if (ui.marketCap) ui.marketCap.textContent = "$" + (d.marketCapUsd / 1e9).toFixed(1) + "B";
     if (ui.volume24h) ui.volume24h.textContent = "$" + (d.volume24hUsd / 1e9).toFixed(1) + "B";
@@ -231,7 +231,7 @@
       elPct.className = signClass(pct);
     }
     if (elDays) {
-      elDays.textContent = LANG === "en" ? days + " days (ongoing)" : days + "일 (진행 중)";
+      elDays.textContent = LANG === "en" ? days + " Tage (laufend)" : days + "일 (진행 중)";
     }
     var elRef = $("cycleRefAt");
     if (elRef) elRef.textContent = D.fmtDate(d.fetchedAt, true);

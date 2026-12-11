@@ -293,7 +293,7 @@
           '<div class="pk-ind-foot">' +
             '<span id="hint-' + ind.id + '">' + ind.guide + '</span>' +
             '<span class="pk-ind-src">' + ind.src +
-              (ind.auto ? ' · <button class="pk-auto-btn" type="button" id="auto-' + ind.id + '">Use auto</button>' : "") +
+              (ind.auto ? ' · <button class="pk-auto-btn" type="button" id="auto-' + ind.id + '">Auto verwenden</button>' : "") +
             '</span>' +
           '</div>' +
         '</div>';
@@ -839,7 +839,7 @@
     var peak = num($("fibPeak").value, ATH.usd);
     var low = num($("fibLow").value, CYCLE_LOW);
     if (peak <= low) {
-      host.innerHTML = '<p class="small muted">The high must be greater than the low. Please check the values.</p>';
+      host.innerHTML = '<p class="small muted">Das Hoch muss größer als das Tief sein. Bitte prüfen Sie die Werte.</p>';
       setText("fibNote", "");
       return;
     }

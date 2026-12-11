@@ -53,9 +53,9 @@
     noteThreads: "1:1コミックを保存しました。開いたThreadsの投稿に添付してください。",
     noteThreadsBlocked: "新しいウィンドウがブロックされました。キャプションはコピー済みです - Threadsアプリに貼り付けてください。",
     noteFacebook: "Facebookの共有画面を開きました。",
-    noteFbBlocked: "The new window was blocked. The link is copied - paste it into Facebook.",
-    noteCopy: "Caption copied.",
-    noteCopyFail: "Copy was blocked. Select the numbers on screen and copy them manually."
+    noteFbBlocked: "新しいウィンドウがブロックされました。リンクはコピー済みです - Facebookに貼り付けてください。",
+    noteCopy: "キャプションをコピーしました。",
+    noteCopyFail: "コピーがブロックされました。画面の数字を選択して手動でコピーしてください。"
   };
   /* @@PCX-TX-END@@ */
 

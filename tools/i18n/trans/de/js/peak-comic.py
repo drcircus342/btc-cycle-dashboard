@@ -44,4 +44,8 @@ LIT = {
     "The new window was blocked. The caption is copied - paste it in the Threads app.":
         "Das neue Fenster wurde blockiert. Der Bildtext ist kopiert – fügen Sie ihn in der Threads-App ein.",
     "Facebook share window opened.": "Facebook-Teilen-Fenster geöffnet.",
+
+    'Caption copied.': 'Bildtext kopiert.',
+    'The new window was blocked. The link is copied - paste it into Facebook.': 'Das neue Fenster wurde blockiert. Der Link ist kopiert – fügen Sie ihn bei Facebook ein.',
+    'Copy was blocked. Select the numbers on screen and copy them manually.': 'Das Kopieren wurde blockiert. Markieren Sie die Zahlen auf dem Bildschirm und kopieren Sie sie von Hand.',
 }

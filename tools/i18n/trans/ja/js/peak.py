@@ -97,4 +97,7 @@ LIT = {
         "比率が100%を超えています。超過分は残りの数量までに抑えました。",
     "Assumes every target is hit. If they are not, actual proceeds will be lower.":
         "すべての目標に到達した場合の計算です。到達しなければ実際の売却額は下がります。",
+
+    '<p class="small muted">The high must be greater than the low. Please check the values.</p>': '<p class="small muted">高値は安値より大きい必要があります。値をご確認ください。</p>',
+    '">Use auto</button>': '">自動を使う</button>',
 }

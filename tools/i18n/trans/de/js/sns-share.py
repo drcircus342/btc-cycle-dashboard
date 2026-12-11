@@ -76,4 +76,6 @@ LIT = {
     "High risk · extreme volatility · not investment advice": "Hohes Risiko · extreme Schwankung · keine Anlageberatung",
     "[BT Cycle] BTC dominance {main} · top 10d {top}": "[BT Cycle] BTC-Dominanz {main} · Top 10 T {top}",
     "10d median {median} · 10d best {best}": "10-T-Median {median} · 10-T-Best {best}",
+
+    ' · MDD ': ' · MDD ',
 }

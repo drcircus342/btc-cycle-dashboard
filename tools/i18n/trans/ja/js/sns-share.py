@@ -76,4 +76,6 @@ LIT = {
     "High risk · extreme volatility · not investment advice": "高リスク · 極端な変動 · 投資助言ではありません",
     "[BT Cycle] BTC dominance {main} · top 10d {top}": "[BT Cycle] BTCドミナンス {main} · 10日間トップ {top}",
     "10d median {median} · 10d best {best}": "10日中央値 {median} · 10日最良 {best}",
+
+    ' · MDD ': ' · MDD ',
 }

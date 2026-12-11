@@ -317,7 +317,7 @@
     if (!host) return;
     var series = buildSeries();
     if (!series.length) {
-      host.innerHTML = '<p class="small muted">Could not load the price data.</p>';
+      host.innerHTML = '<p class="small muted">Die Preisdaten konnten nicht geladen werden.</p>';
       return;
     }
 
@@ -964,7 +964,7 @@
       .catch(function (err) {
         setText("hvSimRule", "Die historischen Preisdaten konnten nicht geladen werden. Laden Sie neu oder versuchen Sie es gleich noch einmal.");
         var host = $("cycChartBox");
-        if (host) host.innerHTML = '<p class="small muted">Could not load the historical price data.</p>';
+        if (host) host.innerHTML = '<p class="small muted">Die historischen Preisdaten konnten nicht geladen werden.</p>';
         if (window.console && console.warn) console.warn("[halving]", err);
       });
 

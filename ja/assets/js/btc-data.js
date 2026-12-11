@@ -241,8 +241,8 @@
     var live = state && state.status === "live" && d.source !== "fallback";
     if (lang === "en") {
       return live
-        ? { live: true, text: "Live · " + when }
-        : { live: false, text: "Reference data (last successful value) · " + when };
+        ? { live: true, text: "リアルタイム · " + when }
+        : { live: false, text: "参照データ（最後に取得できた値）· " + when };
     }
     return live
       ? { live: true, text: "실시간 · " + when + " 갱신" }
@@ -255,11 +255,11 @@
     if (isNaN(t)) return "—";
     var diff = Math.max(0, Date.now() - t);
     var min = Math.floor(diff / 60000);
-    if (min < 1) return "just now";
-    if (min < 60) return min + " min ago";
+    if (min < 1) return "たった今";
+    if (min < 60) return min + "分前";
     var hr = Math.floor(min / 60);
-    if (hr < 24) return hr + " hr ago";
-    return Math.floor(hr / 24) + " days ago";
+    if (hr < 24) return hr + "時間前";
+    return Math.floor(hr / 24) + "日前";
   }
 
   function daysBetween(fromIso, toDate) {

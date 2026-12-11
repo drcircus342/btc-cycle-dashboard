@@ -44,4 +44,8 @@ LIT = {
     "The new window was blocked. The caption is copied - paste it in the Threads app.":
         "新しいウィンドウがブロックされました。キャプションはコピー済みです - Threadsアプリに貼り付けてください。",
     "Facebook share window opened.": "Facebookの共有画面を開きました。",
+
+    'Caption copied.': 'キャプションをコピーしました。',
+    'The new window was blocked. The link is copied - paste it into Facebook.': '新しいウィンドウがブロックされました。リンクはコピー済みです - Facebookに貼り付けてください。',
+    'Copy was blocked. Select the numbers on screen and copy them manually.': 'コピーがブロックされました。画面の数字を選択して手動でコピーしてください。',
 }

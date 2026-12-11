@@ -15,4 +15,7 @@ LIT = {
     ", watch the <strong>0.382 support at ": " からは<strong>0.382の支持線 ",
     "</strong> and the <strong>0.618 support at ": "</strong> と <strong>0.618の支持線 ",
     "% vs now": "%（現在比）",
+
+    ' days': '日',
+    ' days (ongoing)': '日（進行中）',
 }

@@ -97,4 +97,7 @@ LIT = {
         "Die Gewichte übersteigen 100%; der Überschuss wurde auf Ihre Restmenge begrenzt.",
     "Assumes every target is hit. If they are not, actual proceeds will be lower.":
         "Setzt voraus, dass jedes Ziel erreicht wird. Sonst fällt der tatsächliche Erlös niedriger aus.",
+
+    '<p class="small muted">The high must be greater than the low. Please check the values.</p>': '<p class="small muted">Das Hoch muss größer als das Tief sein. Bitte prüfen Sie die Werte.</p>',
+    '">Use auto</button>': '">Auto verwenden</button>',
 }

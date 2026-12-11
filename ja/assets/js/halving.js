@@ -317,7 +317,7 @@
     if (!host) return;
     var series = buildSeries();
     if (!series.length) {
-      host.innerHTML = '<p class="small muted">Could not load the price data.</p>';
+      host.innerHTML = '<p class="small muted">価格データを読み込めませんでした。</p>';
       return;
     }
 
@@ -964,7 +964,7 @@
       .catch(function (err) {
         setText("hvSimRule", "過去の価格データを読み込めませんでした。再読み込みするか、少ししてからもう一度お試しください。");
         var host = $("cycChartBox");
-        if (host) host.innerHTML = '<p class="small muted">Could not load the historical price data.</p>';
+        if (host) host.innerHTML = '<p class="small muted">過去の価格データを読み込めませんでした。</p>';
         if (window.console && console.warn) console.warn("[halving]", err);
       });
 

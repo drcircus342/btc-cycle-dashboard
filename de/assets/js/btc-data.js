@@ -242,7 +242,7 @@
     if (lang === "en") {
       return live
         ? { live: true, text: "Live · " + when }
-        : { live: false, text: "Reference data (last successful value) · " + when };
+        : { live: false, text: "Referenzdaten (letzter erfolgreicher Wert) · " + when };
     }
     return live
       ? { live: true, text: "실시간 · " + when + " 갱신" }
@@ -255,11 +255,11 @@
     if (isNaN(t)) return "—";
     var diff = Math.max(0, Date.now() - t);
     var min = Math.floor(diff / 60000);
-    if (min < 1) return "just now";
-    if (min < 60) return min + " min ago";
+    if (min < 1) return "gerade eben";
+    if (min < 60) return min + " Min. her";
     var hr = Math.floor(min / 60);
-    if (hr < 24) return hr + " hr ago";
-    return Math.floor(hr / 24) + " days ago";
+    if (hr < 24) return hr + " Std. her";
+    return Math.floor(hr / 24) + " Tage her";
   }
 
   function daysBetween(fromIso, toDate) {

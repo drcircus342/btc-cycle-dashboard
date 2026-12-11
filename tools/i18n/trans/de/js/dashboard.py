@@ -15,4 +15,7 @@ LIT = {
     ", watch the <strong>0.382 support at ": ", achten Sie auf die <strong>0.382-Unterstützung bei ",
     "</strong> and the <strong>0.618 support at ": "</strong> und die <strong>0.618-Unterstützung bei ",
     "% vs now": "% ggü. jetzt",
+
+    ' days': ' Tage',
+    ' days (ongoing)': ' Tage (laufend)',
 }

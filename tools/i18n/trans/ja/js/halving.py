@@ -49,4 +49,11 @@ LIT = {
     "This browser cannot run the simulator.": "このブラウザではシミュレーターを実行できません。",
     "Could not load the historical price data. Reload or try again in a moment.":
         "過去の価格データを読み込めませんでした。再読み込みするか、少ししてからもう一度お試しください。",
+
+    'Halving': '半減期',
+    'Value ÷ money invested': '価値 ÷ 投資額',
+    'Price paths after the last three halvings, each normalized to 1.0× at the halving': '直近3回の半減期後の価格経路（各半減期を1.0×として基準化）',
+    'Portfolio value multiple of each strategy compared with the money invested': '投資額に対する各戦略のポートフォリオ価値倍率',
+    '<p class="small muted">Could not load the price data.</p>': '<p class="small muted">価格データを読み込めませんでした。</p>',
+    '<p class="small muted">Could not load the historical price data.</p>': '<p class="small muted">過去の価格データを読み込めませんでした。</p>',
 }

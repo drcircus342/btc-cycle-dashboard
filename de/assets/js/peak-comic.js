@@ -53,9 +53,9 @@
     noteThreads: "1:1-Comic gespeichert. Hängen Sie ihn an den gerade geöffneten Threads-Beitrag an.",
     noteThreadsBlocked: "Das neue Fenster wurde blockiert. Der Bildtext ist kopiert – fügen Sie ihn in der Threads-App ein.",
     noteFacebook: "Facebook-Teilen-Fenster geöffnet.",
-    noteFbBlocked: "The new window was blocked. The link is copied - paste it into Facebook.",
-    noteCopy: "Caption copied.",
-    noteCopyFail: "Copy was blocked. Select the numbers on screen and copy them manually."
+    noteFbBlocked: "Das neue Fenster wurde blockiert. Der Link ist kopiert – fügen Sie ihn bei Facebook ein.",
+    noteCopy: "Bildtext kopiert.",
+    noteCopyFail: "Das Kopieren wurde blockiert. Markieren Sie die Zahlen auf dem Bildschirm und kopieren Sie sie von Hand."
   };
   /* @@PCX-TX-END@@ */
 
