@@ -175,7 +175,7 @@
     var enMonth = ["", "Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"][estM];
     setText("hvDaysNum", fmtInt(estDays));
     setText("hvEstDate", estYmd);
-    setText("hvChipDate", estY + "." + pad2(estM) + (lvEn ? " (est.)" : " (예상)"));
+    setText("hvChipDate", estY + "." + pad2(estM) + (lvEn ? " (gesch.)" : " (예상)"));
     setText("hvEstMonth", lvEn ? ("mid " + enMonth + " " + estY) : (estY + "년 " + monthName + " 중순"));
     setText("hvExDate", estYmd);
     setText("hvExDday", "D-" + fmtInt(estDays));
@@ -510,7 +510,7 @@
       }
     },
     {
-      id: "bear", name: "Bären-Akkumulation", tag: "never sells",
+      id: "bear", name: "Bären-Akkumulation", tag: "verkauft nie",
       rule: "Kauft nur in den Monaten 18–36 nach dem Halving und verkauft nie. Einzahlungen außerhalb dieses Fensters sammeln sich als Bargeld.",
       step: function (s) { if (s.m.ms >= 18 && s.m.ms <= 36) s.buyAll(); }
     },
@@ -645,7 +645,7 @@
     setText("hvSimCagr", r.cagr === null ? "—" : fmtPct(r.cagr, 1));
     setText("hvSimMdd", r.mdd.toFixed(1) + "%");
     setText("hvSimCash", r.cashWeight.toFixed(0) + "%");
-    setText("hvSimTrades", r.buys + " Käufe · " + r.sells + " sells");
+    setText("hvSimTrades", r.buys + " Käufe · " + r.sells + " Verkäufe");
     setText("hvSimYears", SIM.years.toFixed(1) + " years (" + fmtDateKo(SIM.firstDate) + " – " + fmtDateKo(SIM.lastDate) + ")");
     var ruleEl = $("hvSimRule");
     if (ruleEl) ruleEl.innerHTML = "<strong>" + r.name + "</strong> · " + r.rule;

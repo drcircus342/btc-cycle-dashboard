@@ -1,0 +1,98 @@
+  24 | Now
+  25 | Could not load the data. Please reload.
+  26 | Source: CoinMetrics Community weekly closes · as of {d}
+  28 | Purchasing power of $1,000
+  29 | {r}% a year · {y} years
+  30 | Line chart of the real value of $1,000 falling to {v}% over {y} years at {r}% annual inflation
+  32 | −{p}% purchasing power
+  33 | Earn over {r}% a year
+  34 | after tax · assumption
+  35 | Bitcoin supply cap
+  37 | {v}M issued so far ({p}%)
+  38 | How much more supply after the same period?
+  39 | Supply multiple after {y} years · today = 1.0x
+  40 | Bar chart of supply growth over {y} years for cash at {r}%, gold at 1.7% and bitcoin
+  41 | Cash
+  42 | Gold
+  43 | Bitcoin
+  45 | ~1.7% mined a year (est.)
+  46 | fixed cap · issuance falling
+  49 | Radar chart comparing cash, gold, real estate and bitcoin on scarcity, portability, divisibility, verifiability and seizure resistance
+  50 | Scarcity
+  51 | Portability
+  52 | Divisibility
+  53 | Verifiability
+  54 | Seizure resistance
+  57 | Real estate
+  60 | The block reward halves every 4 years
+  61 | Bars = reward per block (BTC) · dashed = issuance rate (%)
+  62 | Step chart of the block reward falling from 50 to 0.78 BTC and the annual issuance rate falling from 12.5% to 0.2%
+  63 | BTC / block
+  64 | Issuance rate (%)
+  65 | Issuance converges on 21 million
+  66 | Started 2009 · cap reached around 2140
+  67 | Chart of cumulative bitcoin issuance from 2009 converging on 21 million by 2140
+  68 | Cumulative supply
+  70 | {v}M issued
+  73 | Principal vs value
+  74 | Weekly closes · {a} to {b}
+  75 | Chart of principal and value when {m} is contributed monthly from {a} to {b}
+  76 | Principal
+  77 | Value
+  78 | Return
+  79 | Bitcoin held
+  80 | Average cost
+  81 | Same money invested at the start
+  82 | DCA ahead by {v}
+  83 | Lump sum ahead by {v}
+  84 | Purchases
+  86 | Period
+  88 | Could not load price data, so the simulator cannot calculate. Please reload.
+  90 | Lump sum
+ 145 | <svg viewBox="0 0 
+ 145 | " width="100%" height="
+ 145 | " role="img" aria-label="
+ 146 | " style="display:block">
+ 150 | " stroke="
+ 150 | " stroke-width="1"
+ 151 |  stroke-dasharray="
+ 155 | " text-anchor="
+ 156 | " font-size="
+ 156 | " fill="
+ 157 |  font-weight="
+ 157 |  opacity="
+ 167 | <stop offset="0%" stop-color="
+ 167 | " stop-opacity="
+ 168 | <stop offset="100%" stop-color="
+ 168 | " stop-opacity="0"/></linearGradient></defs>
+ 242 |  Z" fill="url(#wbCashGrad)" stroke="none"/>
+ 243 | " fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+ 244 | " r="3.2" fill="#7dd3fc"/>
+ 247 | " r="3.6" fill="#38bdf8"/>
+ 283 | " width="
+ 283 | " height="
+ 284 | " rx="3" fill="rgba(148,163,184,.12)"/>
+ 286 | " rx="3" fill="
+ 286 | " opacity="0.9"/>
+ 395 | <polygon points="
+ 396 | " fill="none" stroke="rgba(148,163,184,
+ 396 | )" stroke-width="1"/>
+ 422 | " fill-opacity="0.13" stroke="
+ 423 | " stroke-width="2"/>
+ 427 | " r="2.6" fill="
+ 499 | " rx="2" fill="#f7931a" opacity="
+ 507 | " fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-dasharray="4 3"/>
+ 509 | " r="2.6" fill="#7dd3fc"/>
+ 517 | wbSupply2Chart
+ 549 |  Z" fill="url(#wbSupGrad)" stroke="none"/>
+ 550 | " fill="none" stroke="#f7931a" stroke-width="2.2"/>
+ 555 | " r="3.4" fill="#ffd9a8"/>
+ 565 | 3.125 BTC
+ 593 | input[name="wbPeriod"]:checked
+ 695 |  Z" fill="url(#wbSimGrad)" stroke="none"/>
+ 696 | " fill="none" stroke="#93a3b8" stroke-width="1.6" stroke-dasharray="4 3"/>
+ 697 | " fill="none" stroke="#f7931a" stroke-width="2.1"/>
+ 700 | " width="12" height="2.5" rx="1" fill="#f7931a"/>
+ 703 | " width="12" height="2.2" rx="1" fill="#93a3b8"/>
+ 714 | input[name="wbPeriod"]
+ 737 | DOMContentLoaded

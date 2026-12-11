@@ -2,6 +2,8 @@
 """cashflow.js — 文言（日本語）。"""
 
 LIT = {
+    "target ": "目標 ",
+    "/mo": "/月",
     "Long-term capital gains: 15% federal, the middle of the 0/15/20% range for assets held more than a year.":
         "長期キャピタルゲイン：連邦15%。1年超保有の資産に対する0/15/20%のレンジの中間です。",
     "Short-term capital gains: gains are ordinary income. 24% is an example of a middle bracket; your own marginal rate decides it.":

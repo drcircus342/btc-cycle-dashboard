@@ -485,7 +485,7 @@
         stroke: "#93a3b8", "stroke-width": 1.2, "stroke-dasharray": "5 4"
       }));
       var gt = svgEl("text", { x: pad.l + 6, y: gy - 6, "text-anchor": "start", "font-size": narrow ? 9 : 10, fill: "#93a3b8" });
-      gt.textContent = "target " + shortMoney(goalMonthly) + "/mo";
+      gt.textContent = "Ziel " + shortMoney(goalMonthly) + "/Mon.";
       svg.appendChild(gt);
     }
 

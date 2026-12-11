@@ -190,10 +190,15 @@ def apply_attrs(text, attrs):
         elif key.startswith("meta:"):
             name = key[5:]
             if ":" in name:
-                pat = r'(<meta\s+property="%s"\s+content=")[^"]*(")' % re.escape(name)
+                pats = [r'(<meta\s+property="%s"\s+content=")[^"]*(")' % re.escape(name),
+                        r'(<meta\s+name="%s"\s+content=")[^"]*(")' % re.escape(name)]
             else:
-                pat = r'(<meta\s+name="%s"\s+content=")[^"]*(")' % re.escape(name)
-            text = re.sub(pat, lambda m: m.group(1) + val + m.group(2), text, count=1)
+                pats = [r'(<meta\s+name="%s"\s+content=")[^"]*(")' % re.escape(name),
+                        r'(<meta\s+property="%s"\s+content=")[^"]*(")' % re.escape(name)]
+            for pat in pats:
+                if re.search(pat, text):
+                    text = re.sub(pat, lambda m: m.group(1) + val + m.group(2), text, count=1)
+                    break
     return text
 
 
@@ -201,7 +206,23 @@ def norm(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
-def apply_segments(text, page, shared, label, missing, page_str=None):
+DEFAULT_ALLOW = set("""
+btc eth usd krw fdv ath mcap etf defi dex tvl nvt sopr mvrv nupl puell cpi fomc ism gmi tga rrp
+jgb mnav usdt usdc dai usde pyusd rlusd xaut paxg buidl usyc l1 l2 irp isa cagr mdd hodl
+youtube google coinmetrics coingecko coinpaprika bitstamp bitmex nasdaq telegram lightning
+vercel adsense gtm ga4 seo url api json html css sns pdf cex sats satoshi lth sma ema
+""".split())
+
+
+def residual_english(inner, allow):
+    """Latin words left in a segment that are not covered by the allow list and are not
+    bare tickers/abbreviations (all caps)."""
+    txt = re.sub(r"<[^>]+>", " ", inner)
+    words = re.findall(r"[A-Za-z][A-Za-z'\-]{2,}", txt)
+    return sorted({w for w in words if w.lower() not in allow and not w.isupper()})
+
+
+def apply_segments(text, page, shared, label, missing, page_str=None, allow=None):
     segs = segments(text)
     shared = {norm(k): v for k, v in shared.items()}
     out = []
@@ -213,7 +234,7 @@ def apply_segments(text, page, shared, label, missing, page_str=None):
         if tr is None:
             tr = shared.get(norm(s["inner"]))
         if tr is None:
-            if re.search(r"[A-Za-z]{3,}", re.sub(r"<[^>]+>", " ", s["inner"])):
+            if residual_english(s["inner"], allow or DEFAULT_ALLOW):
                 missing.append(s["inner"])
             tr = s["inner"]
         out.append(text[prev:s["start"]])
@@ -288,7 +309,8 @@ def build_page(lang, rel):
     ld_tr = getattr(mod, "LD", {}) if mod else {}
 
     missing = []
-    text = apply_segments(text, page, shared, key, missing, page_str)
+    allow = DEFAULT_ALLOW | {w.lower() for w in (getattr(mod, "ALLOW", set()) or set())}
+    text = apply_segments(text, page, shared, key, missing, page_str, allow)
     text = apply_attrs(text, attrs_tr)
     text = apply_alts(text, alts_tr)
     text = apply_ld(text, ld_tr, lang)
@@ -296,6 +318,8 @@ def build_page(lang, rel):
     text = rewrite_head(text, lang, log, attrs_tr, current=lang)
     text = link_fallback(text, lang)
     text = apply_switch(text, lang, log)
+    for pat, rep in (getattr(mod, "POST", []) or []):
+        text = re.sub(pat, rep, text)
     dst = os.path.join(ROOT, rel_for(lang, log))
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     open(dst, "w", encoding="utf-8").write(text)

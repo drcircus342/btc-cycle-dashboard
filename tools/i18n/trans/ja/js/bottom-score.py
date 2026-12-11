@@ -2,6 +2,9 @@
 """bottom-score.js — 文言（日本語）。"""
 
 LIT = {
+    "{v}% (est.)": "{v}% (推計)",
+    "just now": "たった今",
+    "dominance": "ドミナンス",
     "Drawdown from ATH (MDD)": "ATHからのドローダウン（MDD）",
     "How far price sits below the peak. Past bottoms: -75% to -87%": "価格が高値からどれだけ下か。過去の底値は -75%〜-87%",
     "CoinGecko": "CoinGecko",

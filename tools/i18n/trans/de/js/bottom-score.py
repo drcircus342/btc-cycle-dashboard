@@ -2,6 +2,7 @@
 """bottom-score.js — Textbausteine (Deutsch)."""
 
 LIT = {
+    "{v}% (est.)": "{v} % (gesch.)",
     "Drawdown from ATH (MDD)": "Drawdown vom ATH (MDD)",
     "How far price sits below the peak. Past bottoms: -75% to -87%": "Wie weit der Preis unter dem Hoch liegt. Frühere Böden: -75% bis -87%",
     "CoinGecko": "CoinGecko",

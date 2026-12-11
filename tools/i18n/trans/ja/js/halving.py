@@ -2,6 +2,9 @@
 """halving.js — 文言（日本語）。"""
 
 LIT = {
+    " (est.)": "（推計）",
+    "never sells": "売却しない",
+    " sells": " 売却",
     "Accrual & advance": "積み上げと助走",
     "Right after the halving. The supply cut starts to show up in price and the market climbs slowly toward new highs.":
         "半減期の直後。供給減少が価格に表れ始め、市場はゆっくり新高値へ向かいます。",

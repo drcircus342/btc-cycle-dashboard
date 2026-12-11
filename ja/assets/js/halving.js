@@ -175,7 +175,7 @@
     var enMonth = ["", "1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"][estM];
     setText("hvDaysNum", fmtInt(estDays));
     setText("hvEstDate", estYmd);
-    setText("hvChipDate", estY + "." + pad2(estM) + (lvEn ? " (est.)" : " (예상)"));
+    setText("hvChipDate", estY + "." + pad2(estM) + (lvEn ? "（推計）" : " (예상)"));
     setText("hvEstMonth", lvEn ? ("mid " + enMonth + " " + estY) : (estY + "년 " + monthName + " 중순"));
     setText("hvExDate", estYmd);
     setText("hvExDday", "D-" + fmtInt(estDays));
@@ -510,7 +510,7 @@
       }
     },
     {
-      id: "bear", name: "弱気相場の積立", tag: "never sells",
+      id: "bear", name: "弱気相場の積立", tag: "売却しない",
       rule: "半減期後18〜36か月だけ買い、売却はしません。期間外の積立金は現金として積み上がります。",
       step: function (s) { if (s.m.ms >= 18 && s.m.ms <= 36) s.buyAll(); }
     },
@@ -645,7 +645,7 @@
     setText("hvSimCagr", r.cagr === null ? "—" : fmtPct(r.cagr, 1));
     setText("hvSimMdd", r.mdd.toFixed(1) + "%");
     setText("hvSimCash", r.cashWeight.toFixed(0) + "%");
-    setText("hvSimTrades", r.buys + " 買い · " + r.sells + " sells");
+    setText("hvSimTrades", r.buys + " 買い · " + r.sells + " 売却");
     setText("hvSimYears", SIM.years.toFixed(1) + " years (" + fmtDateKo(SIM.firstDate) + " – " + fmtDateKo(SIM.lastDate) + ")");
     var ruleEl = $("hvSimRule");
     if (ruleEl) ruleEl.innerHTML = "<strong>" + r.name + "</strong> · " + r.rule;

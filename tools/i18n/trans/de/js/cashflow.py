@@ -2,6 +2,8 @@
 """cashflow.js — Textbausteine (Deutsch)."""
 
 LIT = {
+    "target ": "Ziel ",
+    "/mo": "/Mon.",
     "Long-term capital gains: 15% federal, the middle of the 0/15/20% range for assets held more than a year.":
         "Langfristige Kapitalgewinne: 15% Bundessteuer, die Mitte der Spanne 0/15/20% für Assets, die länger als ein Jahr gehalten werden.",
     "Short-term capital gains: gains are ordinary income. 24% is an example of a middle bracket; your own marginal rate decides it.":

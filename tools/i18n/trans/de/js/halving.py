@@ -2,6 +2,9 @@
 """halving.js — Textbausteine (Deutsch)."""
 
 LIT = {
+    " (est.)": " (gesch.)",
+    "never sells": "verkauft nie",
+    " sells": " Verkäufe",
     "Accrual & advance": "Aufbau &amp; Vorlauf",
     "Right after the halving. The supply cut starts to show up in price and the market climbs slowly toward new highs.":
         "Direkt nach dem Halving. Die Angebotskürzung beginnt sich im Preis zu zeigen, und der Markt klettert langsam zu neuen Hochs.",

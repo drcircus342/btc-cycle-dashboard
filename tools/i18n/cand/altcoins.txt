@@ -1,0 +1,37 @@
+  12 | &per_page=250&page=1&price_change_percentage=24h,7d&sparkline=false
+  23 | Loading prices…
+  24 | Live
+  25 | Saved snapshot
+  27 | Close 10 days ago
+  29 | No coins match these filters
+  32 | Top gainer
+  36 | Rank
+  37 | Price
+  38 | Market cap
+  41 | vs ATH
+  43 | meme · high vol
+  54 | USDT USDC USDS USDE DAI FDUSD TUSD USDP GUSD FRAX LUSD PYUSD RLUSD USDG USD1 USDY USYC USDF USDD USDB USDX USD0 SUSDE SUSDS CRVUSD GHO EURC EURS EURSAFO USDT0 BFUSD U OUSD BUIDL FIGR_HELOC USTB USCC WUSD AUSD DOLA MIM ALUSD XUSD VAI USDH SUSD ZCHF AID YUSD MSUSD USR
+  55 | XAUT PAXG KAU XAU XAUM DGX GOLD
+  56 | WBTC CBBTC TBTC LBTC KBTC WETH WBETH STETH WSTETH RETH CBETH WEETH
+  87 | &amp;
+  87 | &quot;
+ 161 | <span class="alt-spark 
+ 161 | "><svg width="
+ 161 | " height="
+ 162 | " viewBox="0 0 
+ 162 | " role="img" aria-label="
+ 163 | <path class="ln" d="
+ 163 | "/><circle class="dot-end" cx="
+ 260 | Etc
+ 261 | Other
+ 327 | [altcoins] CoinGecko
+ 356 | Infra
+ 357 | DeFi
+ 359 | Meme
+ 384 | <span class="alt-badge
+ 422 | <td class="num 
+ 519 | input[name="altSort"]
+ 526 | input[name="altCur"]
+ 533 | input[name="altCat"]
+ 620 | Could not load the dataset. Please refresh in a moment.
+ 636 | DOMContentLoaded

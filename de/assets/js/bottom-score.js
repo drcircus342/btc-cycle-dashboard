@@ -54,7 +54,7 @@
       badge: "Automatisch abgeglichen",
       mult: "×",
       hash: "{a} EH/s · {p}% des 1-Jahres-Hochs",
-      diff: "{v}% (est.)",
+      diff: "{v} % (gesch.)",
       fngSep: " · ",
       justNow: "just now",
       minAgo: "{n} min ago",

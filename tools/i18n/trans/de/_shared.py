@@ -102,3 +102,56 @@ ALTS = {
     "Open menu": """Menü öffnen""",
     "Main menu": """Hauptmenü""",
 }
+
+# ---- Leitfaden-Metazeilen (Zuletzt aktualisiert, Autor, Lesezeit) — programmatisch erzeugt
+_DE_DATE = {
+    "2026-12-08": ("8. Dezember 2026", "08.12.2026"),
+    "2026-12-09": ("9. Dezember 2026", "09.12.2026"),
+    "2026-12-10": ("10. Dezember 2026", "10.12.2026"),
+    "2026-12-11": ("11. Dezember 2026", "11.12.2026"),
+}
+_DISCLAIMERS = {
+    "Educational reference only — not financial or investment advice.":
+        "Nur als Lernreferenz — keine Finanz- oder Anlageberatung.",
+    "For information only — not a solicitation to buy or sell any asset.":
+        "Nur zu Informationszwecken — keine Aufforderung, einen Vermögenswert zu kaufen oder zu verkaufen.",
+}
+for _d, (_long, _short) in _DE_DATE.items():
+    SHARED["Last updated: " + _d] = "Zuletzt aktualisiert: " + _short
+    for _en, _tr in _DISCLAIMERS.items():
+        SHARED['<span class="upd">Last updated: %s</span><span>%s</span>' % (_d, _en)] = (
+            '<span class="upd">Zuletzt aktualisiert: %s</span><span>%s</span>' % (_short, _tr))
+    for _min in range(4, 17):
+        SHARED["About %d min · %s" % (_min, _d.replace("-", "."))] = "Etwa %d Min. · %s" % (_min, _short)
+        for _author in ("Chiyong Kim | BitCycleLab", "Kim Chiyong | BT Cycle"):
+            SHARED[('<span><a class="article-author" href="/en/about.html">%s</a></span><span>·</span> '
+                    '<time datetime="%s">%s</time><span>·</span> <span>About %d minutes</span>')
+                   % (_author, _d, _long, _min)] = (
+                '<span><a class="article-author" href="/en/about.html">%s</a></span><span>·</span> '
+                '<time datetime="%s">%s</time><span>·</span> <span>Etwa %d Minuten</span>'
+                % (_author, _d, _long, _min))
+
+# ---- weitere Footer-/Navigationsbausteine
+SHARED.update({
+    '<a href="/en/strategies.html">Strategies</a>': """<a href="/en/strategies.html">Strategien</a>""",
+    '<a href="/en/bottom.html#mdd">MDD calculator</a>': """<a href="/en/bottom.html#mdd">MDD-Rechner</a>""",
+    '<a href="/en/bottom.html#cycles">Bear market comparison</a>': """<a href="/en/bottom.html#cycles">Bärenmarkt-Vergleich</a>""",
+    '<a href="/en/halving.html">Halving · cycle</a>': """<a href="/en/halving.html">Halving · Zyklus</a>""",
+    '<a href="/en/about.html">About · data sources</a>': """<a href="/en/about.html">Über · Datenquellen</a>""",
+    "This site is for information only and is not investment advice. Prices shown may be delayed or inaccurate. © <span data-year>2026</span> BT Cycle. All rights reserved.":
+        """Diese Seite dient nur der Information und ist keine Anlageberatung. Angezeigte Preise können verzögert oder ungenau sein. © <span data-year>2026</span> BT Cycle. Alle Rechte vorbehalten.""",
+    '<span>Data: CoinMetrics Community weekly closes · halving schedule is theoretical</span> <span><a href="/en/privacy.html">Privacy</a> · <a href="/en/terms.html">Terms</a> · <a href="/en/about.html">Operator</a></span>':
+        """<span>Daten: CoinMetrics Community, Wochenschlusskurse · Halving-Plan ist theoretisch</span> <span><a href="/en/privacy.html">Datenschutz</a> · <a href="/en/terms.html">AGB</a> · <a href="/en/about.html">Betreiber</a></span>""",
+})
+
+SHARED.update({
+    "For information only; not investment advice. Backtest results are not future returns. © <span data-year>2026</span> BT Cycle. All rights reserved.":
+        """Nur zu Informationszwecken; keine Anlageberatung. Backtest-Ergebnisse sind keine künftigen Renditen. © <span data-year>2026</span> BT Cycle. Alle Rechte vorbehalten.""",
+    '<span>Data: Bitstamp BTC/USD · 624 weekly closes from 2015</span> <span><a href="/en/privacy.html">Privacy</a> · <a href="/en/about.html">Operator</a></span>':
+        """<span>Daten: Bitstamp BTC/USD · 624 Wochenschlusskurse ab 2015</span> <span><a href="/en/privacy.html">Datenschutz</a> · <a href="/en/about.html">Betreiber</a></span>""",
+})
+
+SHARED.update({
+    '<span>Basis: Bitstamp weekly closes · ECB FX · fees and taxes excluded</span> <span><a href="/en/privacy.html">Privacy</a> · <a href="/en/about.html">Operator info</a></span>':
+        """<span>Basis: Bitstamp-Wochenschlusskurse · EZB-Wechselkurs · ohne Gebühren und Steuern</span> <span><a href="/en/privacy.html">Datenschutz</a> · <a href="/en/about.html">Betreiberinfo</a></span>""",
+})

@@ -1,0 +1,31 @@
+  18 | BTC dominance
+  19 | 60%+ · Bitcoin dominance
+  20 | 45%- · altcoin rotation
+  21 | Bitcoin-dominant 60%+
+  22 | Altcoin rotation 45%-
+  23 | Record low
+  24 | Now
+  25 | Live dominance
+  26 | Could not load the dominance data.
+  27 | Weekly sample from CoinMarketCap (Apr 2013 onward, every 7 days). The live figure above comes from CoinGecko (CoinPaprika as a fallback); the coin universe differs, so the two can be 2-3 points apart.
+  28 | Bitcoin dominance from 2013 to now
+  48 | <svg viewBox="0 0 
+  48 | " role="img" aria-label="
+  54 | " width="
+  54 | " height="
+  55 | " fill="#f7931a" opacity="0.07"/>
+  57 | " fill="#38bdf8" opacity="0.07"/>
+  63 | " stroke="#1a2436" stroke-width="1"/>
+  64 | " font-size="11" text-anchor="end">
+  70 | " stroke="
+  70 | " stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+  72 | " font-size="10.5" style="fill:#f7931a" opacity="0.85">
+  74 | " font-size="10.5" style="fill:#38bdf8" opacity="0.85">
+  85 | " stroke="#141d2d" stroke-width="1"/>
+  86 | " font-size="11" text-anchor="middle">
+  97 | " fill="url(#domArea)"/>
+  98 | " fill="none" stroke="#f7931a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+ 104 | " r="3.6" fill="#38bdf8"/>
+ 105 | " font-size="10.5" style="fill:#7dd3fc">
+ 111 | " r="9" fill="#f7931a" opacity="0.16"/>
+ 112 | " r="4" fill="#f7931a" stroke="#0b1220" stroke-width="1.3"/>

@@ -2,6 +2,7 @@
 """dashboard.js — Textbausteine (Deutsch)."""
 
 LIT = {
+    "% vs now</small></span>": " % ggü. jetzt</small></span>",
     "Loading…": "Wird geladen…",
     "↻ Refresh": "↻ Aktualisieren",
     '<p class="small muted">Enter a high and a low to calculate levels (high &gt; low).</p>':

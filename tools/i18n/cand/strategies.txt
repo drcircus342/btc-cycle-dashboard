@@ -1,0 +1,61 @@
+  14 | Long-term growth
+  15 | Macro liquidity
+  16 | On-chain cycle
+  17 | Chart & risk
+  19 | Long-term
+  78 | .st-card[data-id="
+  81 | .st-block[data-field="
+  92 | View details ▾
+  93 | Collapse ▴
+  94 | Expand all
+  95 | Collapse all
+  96 | Show the full strategy
+  97 | Hide the full strategy
+ 167 | buy at -{v}% from ATH
+ 167 | buy at {v}× 200W MA
+ 168 | sell 20% at +{v}%
+ 168 | sell 25% at {v}× MA
+ 208 | The simulator is not ready yet. Please try again in a moment.
+ 212 | Applied the \u2018
+ 212 | My strategy
+ 212 | \u2019 rules in the backtester.
+ 231 | Shared with you
+ 231 | Added by you
+ 234 | Shared
+ 247 | Backtest rules · 
+ 252 | Buy rule
+ 253 | Sell & risk rule
+ 254 | Indicators
+ 263 | Compare
+ 268 | Open in simulator
+ 274 | Save to my board
+ 288 | Saved the shared strategy to your board.
+ 293 | Delete
+ 304 | Strategy deleted.
+ 328 | .st-card[data-source="mine"]
+ 386 | All
+ 392 | \u00A0strategies shown
+ 415 | You can compare up to 
+ 453 | Sell & risk
+ 455 | Strengths
+ 456 | Weaknesses
+ 465 | Untitled
+ 478 | Strategies are stacked vertically.
+ 503 | Swipe sideways to see all 
+ 503 |  strategies →
+ 538 | The author left the buy rule blank.
+ 539 | The author left the sell rule blank.
+ 553 | Please enter a strategy name.
+ 554 | Please enter a buy rule.
+ 555 | Please enter a sell or stop rule.
+ 561 | ?shared=
+ 591 | Could not read the shared link. Check that it was not cut off.
+ 598 | Shared strategy shown at the top of the board. The same rules were applied in the backtester below.
+ 600 | Shared strategy shown at the top of the board.
+ 660 | You can save up to 
+ 660 |  strategies. Delete one and try again.
+ 676 | Added to the board. Press 'Copy share link' to create a link for this strategy.
+ 687 | Share link copied. Send the address below.
+ 689 | Link created. Please copy the address below manually.
+ 700 | Copied.
+ 702 | Copy was blocked. Press and hold the address to copy it.

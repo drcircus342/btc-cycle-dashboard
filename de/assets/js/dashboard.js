@@ -188,7 +188,7 @@
         '<span class="lvl' + (r === 0.618 ? " is-golden" : "") + '">' + r.toFixed(3) + "</span>" +
         '<span class="bar" style="width:' + Math.round(r * 100) + '%"></span>' +
         '<span class="price">' + D.fmtUsd(price) +
-        "<small>" + (diff > 0 ? "+" : "") + diff.toFixed(1) + "% vs now</small></span>" +
+        "<small>" + (diff > 0 ? "+" : "") + diff.toFixed(1) + " % ggü. jetzt</small></span>" +
         "</div>";
       if (golden) { /* the golden levels are distinguished by color only */ }
     });

@@ -21,7 +21,8 @@ TRANS = os.path.join(HERE, "trans")
 
 FILES = ["common.js", "btc-data.js", "dashboard.js", "price-chart.js", "bottom-chart.js",
          "bottom-score.js", "cashflow.js", "cycle-charts.js", "gold-btc.js", "halving-window.js",
-         "halving.js", "peak-comic.js", "peak.js", "sns-share.js"]
+         "halving.js", "peak-comic.js", "peak.js", "sns-share.js",
+         "strategies.js", "backtest.js", "altcoins.js", "dominance-chart.js", "why-bitcoin.js"]
 
 LIT = re.compile(r'"((?:[^"\\\n]|\\.)*)"|\'((?:[^\'\\\n]|\\.)*)\'')
 
@@ -58,7 +59,12 @@ def build(lang, fname):
         quote = '"' if m.group(1) is not None else "'"
         return quote + tr + quote
 
-    out = LIT.sub(rep, src)
+    pre = src
+    for a, b in (getattr(mod, "REPLACE", []) or []):
+        if a not in pre:
+            print("  ! %s: REPLACE pattern not found: %s" % (fname, a[:60]))
+        pre = pre.replace(a, b)
+    out = LIT.sub(rep, pre)
     dst_dir = os.path.join(ROOT, lang, "assets", "js")
     os.makedirs(dst_dir, exist_ok=True)
     open(os.path.join(dst_dir, fname), "w", encoding="utf-8").write(out)

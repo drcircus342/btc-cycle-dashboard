@@ -42,10 +42,10 @@ SHARED = {
         """<span>運営: Kim Chiyong · データ: CoinGecko, alternative.me, mempool.space, Coinbase</span> <span><a href="/en/privacy.html">プライバシー</a> · <a href="/en/terms.html">利用規約</a> · <a href="/en/about.html">このサイト</a></span>""",
     "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself.":
         """ビットコインのサイクルを数字で読むための無料ツールとガイド。買いシグナルではなく、ご自身で判断するための計算機です。""",
-    "For information only; not investment advice. Prices may be delayed or inaccurate. © <span data-year>2026</span> BT Cycle. 無断転載を禁じます。":
-        """情報提供のみを目的としており、投資勧誘ではありません。価格は遅延したり不正確な場合があります。© <span data-year>2026</span> BT Cycle. 無断転載を禁じます。""",
-    "For information only; not investment advice. Displayed prices may be delayed or inaccurate. © <span data-year>2026</span> BT Cycle. 無断転載を禁じます。":
-        """情報提供のみを目的としており、投資勧誘ではありません。表示価格は遅延したり不正確な場合があります。© <span data-year>2026</span> BT Cycle. 無断転載を禁じます。""",
+    "For information only; not investment advice. Prices may be delayed or inaccurate. © <span data-year>2026</span> BT Cycle. All rights reserved.":
+        """情報提供のみを目的としており、投資勧誘ではありません。価格は遅延したり不正確な場合があります。© <span data-year>2026</span> BT Cycle. All rights reserved.""",
+    "For information only; not investment advice. Displayed prices may be delayed or inaccurate. © <span data-year>2026</span> BT Cycle. All rights reserved.":
+        """情報提供のみを目的としており、投資勧誘ではありません。表示価格は遅延したり不正確な場合があります。© <span data-year>2026</span> BT Cycle. All rights reserved.""",
 
     # ---- ガイド共通の注記
     "Educational reference only — not financial or investment advice.":
@@ -102,3 +102,56 @@ ALTS = {
     "Open menu": """メニューを開く""",
     "Main menu": """メインメニュー""",
 }
+
+# ---- ガイドのメタ行（最終更新・著者・読了時間） — プログラムで生成
+_JA_DATE = {
+    "2026-12-08": ("2026年12月8日", "2026.12.08"),
+    "2026-12-09": ("2026年12月9日", "2026.12.09"),
+    "2026-12-10": ("2026年12月10日", "2026.12.10"),
+    "2026-12-11": ("2026年12月11日", "2026.12.11"),
+}
+_DISCLAIMERS = {
+    "Educational reference only — not financial or investment advice.":
+        "学習用の参考情報です — 金融・投資助言ではありません。",
+    "For information only — not a solicitation to buy or sell any asset.":
+        "情報提供のみを目的としており、いずれの資産の売買勧誘でもありません。",
+}
+for _d, (_long, _short) in _JA_DATE.items():
+    SHARED["Last updated: " + _d] = "最終更新: " + _long
+    for _en, _tr in _DISCLAIMERS.items():
+        SHARED['<span class="upd">Last updated: %s</span><span>%s</span>' % (_d, _en)] = (
+            '<span class="upd">最終更新: %s</span><span>%s</span>' % (_long, _tr))
+    for _min in range(4, 17):
+        SHARED["About %d min · %s" % (_min, _d.replace("-", "."))] = "約%d分 · %s" % (_min, _short)
+        for _author in ("Chiyong Kim | BitCycleLab", "Kim Chiyong | BT Cycle"):
+            SHARED[('<span><a class="article-author" href="/en/about.html">%s</a></span><span>·</span> '
+                    '<time datetime="%s">%s</time><span>·</span> <span>About %d minutes</span>')
+                   % (_author, _d, _long, _min)] = (
+                '<span><a class="article-author" href="/en/about.html">%s</a></span><span>·</span> '
+                '<time datetime="%s">%s</time><span>·</span> <span>約%d分</span>'
+                % (_author, _d, _long, _min))
+
+# ---- 追加のフッター・ナビゲーション部品
+SHARED.update({
+    '<a href="/en/strategies.html">Strategies</a>': """<a href="/en/strategies.html">戦略</a>""",
+    '<a href="/en/bottom.html#mdd">MDD calculator</a>': """<a href="/en/bottom.html#mdd">MDD計算機</a>""",
+    '<a href="/en/bottom.html#cycles">Bear market comparison</a>': """<a href="/en/bottom.html#cycles">弱気相場の比較</a>""",
+    '<a href="/en/halving.html">Halving · cycle</a>': """<a href="/en/halving.html">半減期・サイクル</a>""",
+    '<a href="/en/about.html">About · data sources</a>': """<a href="/en/about.html">このサイト・データ出典</a>""",
+    "This site is for information only and is not investment advice. Prices shown may be delayed or inaccurate. © <span data-year>2026</span> BT Cycle. All rights reserved.":
+        """このサイトは情報提供のみを目的としており、投資助言ではありません。表示価格は遅延したり不正確な場合があります。© <span data-year>2026</span> BT Cycle. All rights reserved.""",
+    '<span>Data: CoinMetrics Community weekly closes · halving schedule is theoretical</span> <span><a href="/en/privacy.html">Privacy</a> · <a href="/en/terms.html">Terms</a> · <a href="/en/about.html">Operator</a></span>':
+        """<span>データ: CoinMetrics Community 週次終値 · 半減期スケジュールは理論値</span> <span><a href="/en/privacy.html">プライバシー</a> · <a href="/en/terms.html">利用規約</a> · <a href="/en/about.html">運営</a></span>""",
+})
+
+SHARED.update({
+    "For information only; not investment advice. Backtest results are not future returns. © <span data-year>2026</span> BT Cycle. All rights reserved.":
+        """情報提供のみを目的としており、投資助言ではありません。バックテストの結果は将来のリターンではありません。© <span data-year>2026</span> BT Cycle. All rights reserved.""",
+    '<span>Data: Bitstamp BTC/USD · 624 weekly closes from 2015</span> <span><a href="/en/privacy.html">Privacy</a> · <a href="/en/about.html">Operator</a></span>':
+        """<span>データ: Bitstamp BTC/USD · 2015年以降の週次終値624本</span> <span><a href="/en/privacy.html">プライバシー</a> · <a href="/en/about.html">運営</a></span>""",
+})
+
+SHARED.update({
+    '<span>Basis: Bitstamp weekly closes · ECB FX · fees and taxes excluded</span> <span><a href="/en/privacy.html">Privacy</a> · <a href="/en/about.html">Operator info</a></span>':
+        """<span>基準: Bitstamp 週次終値 · ECB為替 · 手数料と税金は含まず</span> <span><a href="/en/privacy.html">プライバシー</a> · <a href="/en/about.html">運営情報</a></span>""",
+})

@@ -2,6 +2,7 @@
 """dashboard.js — 文言（日本語）。"""
 
 LIT = {
+    "% vs now": "% 現在比",
     "Loading…": "読み込み中…",
     "↻ Refresh": "↻ 更新",
     '<p class="small muted">Enter a high and a low to calculate levels (high &gt; low).</p>':

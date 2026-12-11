@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>ビットコイン戦略バックテスト：DCA・段階的利確・8人の専門家 | BT Cycle</title>
+<meta name="description" content="公開されている8つのビットコイン戦略を比較し、自分の売買ルールを624週間で検証できるバックテスター。戦略はリンクで共有できます。">
+<meta name="keywords" content="ビットコイン 戦略, バックテスト, マイケル・セイラー, アーサー・ヘイズ, ベンジャミン・コーウェン, ウィリー・ウー, キャシー・ウッド, ピーター・ブラント, ラウル・パル, PlanB">
+<meta name="author" content="Chiyong Kim | BT Cycle 運営">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/ja/strategies.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/strategies.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/strategies.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/strategies.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/strategies.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/strategies.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="ビットコイン戦略バックテスト：DCA・段階的利確・8人の専門家 | BT Cycle">
+<meta property="og:description" content="公開されている8つのビットコイン戦略を比較し、自分の売買ルールを624週間で検証できるバックテスター。戦略はリンクで共有できます。">
+<meta property="og:url" content="https://www.bitcyclelab.com/ja/strategies.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ビットコイン戦略比較とバックテスター">
+<meta name="twitter:description" content="公開されている8つのビットコイン戦略を比較し、自分の売買ルールを624週間で検証できるバックテスター。戦略はリンクで共有できます。">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.bitcyclelab.com/ja/#website",
+      "url": "https://www.bitcyclelab.com/ja/",
+      "name": "BT Cycle",
+      "inLanguage": "ja",
+      "description": "Free Bitcoin cycle dashboards and calculators"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.bitcyclelab.com/ja/strategies.html#app",
+      "name": "ビットコイン戦略の比較とバックテスター",
+      "url": "https://www.bitcyclelab.com/ja/strategies.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "公開されている8つのビットコイン投資戦略を比較し、DCAと段階的利確のルールを2015〜2026年の週次価格データで検証して、トータルリターン、CAGR、最大ドローダウンを示します。",
+      "featureList": [
+        "8人の専門家の戦略を並べて比較",
+        "DCAと段階的利確のバックテスト",
+        "トータルリターン、CAGR、最大ドローダウン",
+        "自分のルールを追加してリンクで共有"
+      ],
+      "author": {
+        "@id": "https://www.bitcyclelab.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.bitcyclelab.com/ja/#website"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.bitcyclelab.com/#person",
+      "name": "Chiyong Kim",
+      "alternateName": "김치용",
+      "url": "https://www.bitcyclelab.com/ja/about.html",
+      "jobTitle": "Operator, BT Cycle"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/ja/strategies.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bitcoin Strategy Backtest",
+          "item": "https://www.bitcyclelab.com/ja/strategies.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are these buy recommendations?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Each card summarises publicly documented philosophy and rules verified against public sources. The page does not say whose strategy performed best or what to buy now."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who had the best return?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Public data cannot compare them fairly: realized returns, holding periods, leverage, taxes and undisclosed positions all differ. This page compares reproducibility, data requirements and bear-market behavior instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I copy the Saylor structure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That is a corporate treasury structure funded by convertibles and preferred shares, where bitcoin per share only grows while the stock trades above net bitcoin value. In 2026 the company sold some bitcoin to fund dividends and interest. An individual borrowing to copy it turns interest cost into forced-liquidation risk."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is my strategy stored?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only in this browser's localStorage. It is not sent to a server and is not visible on another device. A share link encodes the strategy in the URL."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the backtest returns be trusted?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are the result of applying rules to past prices, not future returns. Fees, taxes and slippage are zero, and expert strategies are approximated with moving-average and drawdown rules. Use it for relative comparison."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ja/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="メインメニュー">
+      <a href="/ja/">ダッシュボード</a>
+      <a href="/ja/bottom.html">底値</a>
+      <a href="/ja/peak.html">天井</a>
+      <a href="/ja/halving.html">半減期</a>
+      <a href="/ja/strategies.html">戦略</a>
+      <a href="/ja/altcoins.html">アルトコイン</a>
+      <a href="/ja/cashflow.html">キャッシュフロー</a>
+      <a href="/ja/why-bitcoin.html">ビットコイン入門</a>
+      <a href="/ja/guides/">ガイド</a>
+      <a href="/ja/about.html">このサイト</a>
+      <a href="/contact.html">お問い合わせ</a>
+    </nav>
+    <div class="lang-switch" aria-label="言語"><a href="https://www.bitcyclelab.com/strategies.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/strategies.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/strategies.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="https://www.bitcyclelab.com/ja/strategies.html" hreflang="ja" lang="ja" aria-label="日本語" aria-current="true" class="is-active">JA</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">ビットコイン戦略</span>
+      <h1>8つの戦略、<span class="hl">1つのバックテスター</span></h1>
+      <p class="hero-lead">
+        有名な投資家8人が、買うこと・売ること・ドローダウンを生き延びることについて実際に何を言っているのか — 公開情報から、
+        弱点も含めてまとめました。そのうえで、彼らのルール、あるいは自分のルールを624週分の実際のビットコイン価格で動かせます。
+      </p>
+      <div class="cf-hero-facts">
+          <span class="cf-fact">専門家8人を<strong>比較</strong></span>
+          <span class="cf-fact">624週 <strong>Bitstamp USD</strong></span>
+          <span class="cf-fact">独自ルールも<strong>バックテスト</strong></span>
+          <span class="cf-fact">リンク共有 <strong>?shared=</strong></span>
+        </div>
+    </div>
+  </section>
+
+  <section class="section" id="board">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 · ボード</span>
+          <h2>戦略ボード</h2>
+          <p>タイプで絞り込み、最大3つまで選んで比較するか、カードを押すとルールの全文が読めます。どのカードも同じ順番です — 買いルール、売りとリスクのルール、指標、強み、弱み。</p>
+        </div>
+        <span class="badge" id="stBoardCount">8つの戦略</span>
+      </div>
+
+      <div class="st-toolbar">
+        <div class="st-filters" role="group" aria-label="戦略タイプの絞り込み">
+          <button class="st-filter is-active" type="button" data-filter="all" aria-pressed="true">すべて <span class="n">8</span></button>
+          <button class="st-filter" type="button" data-filter="hodl" aria-pressed="false">長期成長 <span class="n">2</span></button>
+          <button class="st-filter" type="button" data-filter="macro" aria-pressed="false">マクロ流動性 <span class="n">2</span></button>
+          <button class="st-filter" type="button" data-filter="onchain" aria-pressed="false">オンチェーン・サイクル <span class="n">3</span></button>
+          <button class="st-filter" type="button" data-filter="chart" aria-pressed="false">チャートとリスク <span class="n">1</span></button>
+        </div>
+        <div class="st-toolbar-right">
+          <span class="st-toolbar-note" id="stFilterNote"><strong>8</strong>つの戦略をすべて表示中</span>
+          <div class="st-acc-btns">
+            <button class="st-acc-btn" id="stExpandAll" type="button">すべて開く</button>
+            <button class="st-acc-btn" id="stCollapseAll" type="button">すべて閉じる</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="st-grid" id="stBoard">
+
+        <article class="st-card" id="saylor" data-source="expert" data-id="saylor" data-type="hodl" data-name="Michael Saylor" data-type-label="Long-term growth"
+                 data-freq="none" data-bear="holds a dollar reserve; sells small amounts if needed" data-level="low">
+          <header class="st-head">
+            <span class="st-avatar" aria-hidden="true">MS</span>
+            <div class="st-id">
+              <h3>マイケル・セイラー</h3>
+              <p class="st-org">Strategy（旧MicroStrategy）共同創業者・会長</p>
+              <div class="st-badges"><span class="badge">レバレッジによる資金調達</span></div>
+            </div>
+            <span class="st-type">長期成長</span>
+          </header>
+          <p class="st-line">売買戦略というより企業の財務戦略です。証券市場で資金を調達し、ビットコインを積み上げ続けます。</p>
+          <div class="st-block" data-field="buy">
+            <h4>中心となる買いルール</h4>
+            <ul>
+              <li><strong>ビットコインを主要な準備資産</strong>として扱い、余剰資金はすべてそこへ回します。</li>
+              <li>株価が1株あたりの純ビットコイン価値を上回っているとき（<strong>mNAV &gt; 1</strong>）、株式・転換社債・優先株を発行してビットコインを買うと、1株あたりのビットコインが増えます。2026年11月の投資家向け説明で、セイラーはMSTRからBTCへの交換の基準として<strong>mNAVおよそ1.3倍</strong>を挙げました。</li>
+              <li>購入規模は<strong>資本コストと希薄化</strong>で決まり、価格指標では決まりません。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="sell">
+            <h4>売却とリスク管理</h4>
+            <ul>
+              <li>「絶対に売らない」は正式な方針ではありませんでした。提出書類は以前から通常の企業目的での売却を認めており、2026年6月には取締役会が、ドル準備金と配当の原資、そして証券の買い戻しのための<strong>ビットコイン売却プログラム</strong>を承認しました（準備金最大12.5億ドル、自己株買い最大20億ドル）。</li>
+              <li>2026年5月から8月に約<strong>6,948 BTC（約4.3億ドル）</strong>を売却し、8月下旬には純買い越しに戻りました。2026年10月4日時点の保有量は<strong>848,000 BTC</strong>、取得総額639.7億ドル（平均約7万5,000ドル、計算値）。</li>
+              <li>弱気相場への対応は売却ではなく、12か月以上の配当と利息をカバーする<strong>ドル準備金</strong>です（2025年12月に14.4億ドル、2026年5月に9億ドル）。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="ind">
+            <h4>指標</h4>
+            <p>mNAV（株価 ÷ 1株あたり純ビットコイン価値）、1株あたりビットコイン、保有量と平均取得単価、転換社債の満期と転換価格、優先株の配当率（STRC 12%）、ドル準備金。</p>
+          </div>
+          <div class="st-block is-pro" data-field="pro">
+            <h4>強み</h4>
+            <p>大規模な資金調達によりサイクルの下落を耐えられ、株式という形でビットコインへのエクスポージャーを求める需要を取り込めます。判断は資本コストに従うため、感情の入る余地が小さい。</p>
+          </div>
+          <div class="st-block is-con" data-field="con">
+            <h4>注意したい弱み</h4>
+            <p>2026年の下落局面ではレバレッジと優先株配当が現金を圧迫し、実際の売却につながりました。mNAVが1を下回ると、株式を発行して買う行為は希薄化になり、買いのエンジンが止まります。個人が借りて真似すると、利息が強制決済リスクになります。</p>
+          </div>
+          <div class="st-foot">
+            <label class="st-pick"><input type="checkbox" data-compare="saylor" aria-label="マイケル・セイラーを比較に追加"><span>比較する</span></label>
+            <a class="st-src" href="https://www.satoshiinstitute.com/case-study/strategy" target="_blank" rel="noopener noreferrer">出典 · Satoshi Institute ケーススタディ（2026年10月）</a>
+          </div>
+        </article>
+
+        <article class="st-card" id="hayes" data-source="expert" data-id="hayes" data-type="macro" data-name="Arthur Hayes" data-type-label="Macro liquidity"
+                 data-freq="high (quarterly)" data-bear="cuts leveraged proxies first when liquidity shrinks" data-level="low">
+          <header class="st-head">
+            <span class="st-avatar" aria-hidden="true">AH</span>
+            <div class="st-id">
+              <h3>アーサー・ヘイズ</h3>
+              <p class="st-org">Maelstrom CIO · BitMEX 元CEO</p>
+              <div class="st-badges"><span class="badge">ドル流動性 · 円キャリー</span></div>
+            </div>
+            <span class="st-type">マクロ流動性</span>
+          </header>
+          <p class="st-line">ビットコインのチャートより先に、ドルの流動性の表を見ます。流動性が増えればリスクを増やし、減れば現金です。</p>
+          <div class="st-block" data-field="buy">
+            <h4>中心となる買いルール</h4>
+            <ul>
+              <li><strong>純ドル流動性</strong>が増えるときにリスクを増やします — FRBのバランスシート、逆レポ（RRP）、財務省一般勘定（TGA）、短期国債の発行。2022年第3四半期のビットコイン底値をRRPのピークと結びつけました。</li>
+              <li>円キャリーの巻き戻し（円高）はリスクオフのシグナルです。2026年1月の論考で、FRBが<strong>円とJGB市場に介入し</strong>外貨資産を拡大するのを見てからでないとビットコインを買い増さない、と書きました。</li>
+              <li>ポジションの大きさは価格ではなく<strong>流動性インパルスの規模</strong>（四半期に数千億ドル規模）に従います。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="sell">
+            <h4>売却とリスク管理</h4>
+            <ul>
+              <li>QT、TGAの増加、短期国債の償還などで流動性が抜けるとき、または円が急騰するときは、<strong>レバレッジの効いた代理銘柄（MSTR、Metaplanet）</strong>から先に削ります。2026年1月の円の動きの前に、両方のロングを閉じたと明かしました。</li>
+              <li>サイクルの後半は季節性に基づいて現金を増やします（第1四半期の後にリスクを減らす）。</li>
+              <li>個人なら、同じ方向で現物と小さなサイズのほうが代理銘柄より優れています。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="ind">
+            <h4>指標</h4>
+            <p>FRB資産、RRP、TGA、短期国債の発行、USD/JPY、JGB利回り、世界のドル流動性。</p>
+          </div>
+          <div class="st-block is-pro" data-field="pro">
+            <h4>強み</h4>
+            <p>大きな下落を早めに切るのが得意で、マクロの転換を素早く反映します。デリバティブと代理銘柄の市場での技能が高い。</p>
+          </div>
+          <div class="st-block is-con" data-field="con">
+            <h4>注意したい弱み</h4>
+            <p>流動性の解釈はよく変わり、本人も自説を修正します。RRPとTGAを毎週追う必要があり、レバレッジの効いた代理銘柄は大きく下落します。制御できない変数（人民元、日銀）が結論を覆すことがあります。</p>
+          </div>
+          <div class="st-foot">
+            <label class="st-pick"><input type="checkbox" data-compare="hayes" aria-label="アーサー・ヘイズを比較に追加"><span>比較する</span></label>
+            <a class="st-src" href="https://cryptohayes.substack.com/p/woomph" target="_blank" rel="noopener noreferrer">出典 · Crypto Trader Digest「Woomph」（2026年1月）ほか</a>
+          </div>
+        </article>
+
+        <article class="st-card" id="cowen" data-source="expert" data-id="cowen" data-type="onchain" data-name="Benjamin Cowen" data-type-label="On-chain cycle"
+                 data-freq="low (1–3 times a year)" data-bear="accumulates in stages below risk 0.2" data-level="high">
+          <header class="st-head">
+            <span class="st-avatar" aria-hidden="true">BC</span>
+            <div class="st-id">
+              <h3>ベンジャミン・コーウェン</h3>
+              <p class="st-org">Into The Cryptoverse</p>
+              <div class="st-badges"><span class="badge">リスク指標 0〜1</span></div>
+            </div>
+            <span class="st-type">オンチェーン・サイクル</span>
+          </header>
+          <p class="st-line">ビットコインのリスクを0から1で採点します。安ければ買い、高ければ売り、その間は何もしません。</p>
+          <div class="st-block" data-field="buy">
+            <h4>中心となる買いルール</h4>
+            <ul>
+              <li><strong>リスク 0〜0.2</strong>：積極的に積み上げる。一括投資でも段階買いでも機能します。</li>
+              <li><strong>0.4を下回ったら</strong>DCAを始め、0.2を下回るとサイズを増やします。</li>
+              <li>大きな上昇の後に参入した場合は、リスクが高くても小さなDCAから始め、時間をかけて買いの範囲を下げていきます。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="sell">
+            <h4>売却とリスク管理</h4>
+            <ul>
+              <li><strong>リスク 0.8〜1</strong>：段階的な利確。過去にはこのゾーンのあと6〜12か月で70〜90%のドローダウンが続きました。</li>
+              <li><strong>0.4〜0.6は「グレーゾーン」</strong>：売買の往復と税を避けるため、買いも売りもしません。</li>
+              <li>アルトコインは、BTCドミナンスが上がる局面でビットコインへ移します。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="ind">
+            <h4>指標</h4>
+            <p>ビットコインのリスク指標（適正価値の回帰バンドから0〜1）、BTCドミナンス、USDTドミナンス、金、200週移動平均。</p>
+          </div>
+          <div class="st-block is-pro" data-field="pro">
+            <h4>強み</h4>
+            <p>単純なルールは感情の入る余地を小さくし、弱気相場でいつ買うかをあらかじめ決めておけます。初心者が最も追いやすい構造です。</p>
+          </div>
+          <div class="st-block is-con" data-field="con">
+            <h4>注意したい弱み</h4>
+            <p>0.8を下回る水準で天井ができると（2025年10月のように）、売りシグナルは一度も出ません。0.2に届くタイミングはサイクルごとに違い、待つにはコストがかかります。計算式が非公開のため再現が難しい。</p>
+          </div>
+          <div class="st-foot">
+            <label class="st-pick"><input type="checkbox" data-compare="cowen" aria-label="ベンジャミン・コーウェンを比較に追加"><span>比較する</span></label>
+            <a class="st-src" href="https://help.intothecryptoverse.com/support/solutions/articles/69000702272-what-content-does-the-premium-list-provide-" target="_blank" rel="noopener noreferrer">出典 · Into The Cryptoverse リスク指標ガイド</a>
+          </div>
+        </article>
+
+        <article class="st-card" id="woo" data-source="expert" data-id="woo" data-type="onchain" data-name="Willy Woo" data-type-label="On-chain flows"
+                 data-freq="medium (monthly)" data-bear="reduces size after capital inflow slows" data-level="medium">
+          <header class="st-head">
+            <span class="st-avatar" aria-hidden="true">WW</span>
+            <div class="st-id">
+              <h3>ウィリー・ウー</h3>
+              <p class="st-org">オンチェーン分析者 · Woocharts</p>
+              <div class="st-badges"><span class="badge">NVT · SOPR · 資本フロー</span></div>
+            </div>
+            <span class="st-type">オンチェーン・サイクル</span>
+          </header>
+          <p class="st-line">価格は結果で、原因はオンチェーンに入ってくる資本です。流入が転じれば上昇も転じます。</p>
+          <div class="st-block" data-field="buy">
+            <h4>中心となる買いルール</h4>
+            <ul>
+              <li>オンチェーンの<strong>ネイティブ資本の流入</strong>が増え、ミクロ構造のシグナルが一致するとき強気。</li>
+              <li>強気相場の調整では、<strong>SOPRが1.0付近までリセット</strong>されるのが買い場です。</li>
+              <li><strong>NVTシグナルが45未満</strong>（売られすぎ）、CVDD、200週移動平均は底値候補です。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="sell">
+            <h4>売却とリスク管理</h4>
+            <ul>
+              <li><strong>SOPRの高値</strong>は利確が優勢で調整リスクが上がっていることを意味します。</li>
+              <li><strong>NVTシグナルが150超</strong>は過熱で、Top Capに近ければサイクル天井の候補です。</li>
+              <li>流入が止まる、またはミクロ構造と食い違うときは、価格がトレンドではなく清算で決まっている状態です — 減らします。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="ind">
+            <h4>指標</h4>
+            <p>NVTとNVTシグナル、SOPR、Investor VWAP、Speculation、Urgency、CVDD、Top Cap、Inflow Cap。</p>
+          </div>
+          <div class="st-block is-pro" data-field="pro">
+            <h4>強み</h4>
+            <p>価格ではなく資本フローを読むため、サイクルの転換点に強い。指標の多くが無料で公開されています。</p>
+          </div>
+          <div class="st-block is-con" data-field="con">
+            <h4>注意したい弱み</h4>
+            <p>取引所内の移動やETF・先物のフローはオンチェーンにきれいに現れません。ミクロ構造はノイズが多く、主要データの多くは有料プラットフォームへ移りました。</p>
+          </div>
+          <div class="st-foot">
+            <label class="st-pick"><input type="checkbox" data-compare="woo" aria-label="ウィリー・ウーを比較に追加"><span>比較する</span></label>
+            <a class="st-src" href="https://willywoo.substack.com/p/our-models" target="_blank" rel="noopener noreferrer">出典 · Willy Woo「Our Models」· woobull のNVT記事</a>
+          </div>
+        </article>
+
+        <article class="st-card" id="wood" data-source="expert" data-id="wood" data-type="hodl" data-name="Cathie Wood" data-type-label="Long-term growth"
+                 data-freq="none (quarterly review)" data-bear="re-checks the thesis and holds" data-level="high">
+          <header class="st-head">
+            <span class="st-avatar" aria-hidden="true">CW</span>
+            <div class="st-id">
+              <h3>キャシー・ウッド</h3>
+              <p class="st-org">ARK Invest CEO・CIO</p>
+              <div class="st-badges"><span class="badge">TAM · 普及曲線</span></div>
+            </div>
+            <span class="st-type">長期成長</span>
+          </header>
+          <p class="st-line">価格ではなく普及の予測です。2030年までに機関・企業・国家の資本がどれだけ入るか。</p>
+          <div class="st-block" data-field="buy">
+            <h4>中心となる買いルール</h4>
+            <ul>
+              <li><strong>5年以上の保有</strong>を前提に、四半期ごとに普及の指標（ETFと企業の保有量）が目標の軌道に乗っているかを確認します。</li>
+              <li>2025年4月時点の2030年目標：<strong>弱気30万ドル、基本71万ドル、強気150万ドル</strong>。6つの資本プール（機関のETF、デジタル金、新興国の価値貯蔵、国家準備、企業の財務、オンチェーン金融）×浸透率から作られています。</li>
+              <li>「Big Ideas 2026」（1月）でARKは2030年のビットコイン時価総額を約<strong>16兆ドル</strong>（1BTCあたり約76万ドル）としました。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="sell">
+            <h4>売却とリスク管理</h4>
+            <ul>
+              <li>短期・中期の目標はありません。代わりに<strong>前提が変われば目標を改定します</strong>。2025年11月には、新興国でのステーブルコイン競争を理由に強気シナリオを30万ドル引き下げました。</li>
+              <li>弱気相場への対応は売却ではなく<strong>仮説の再確認</strong>です。</li>
+              <li>ポートフォリオではビットコインの上限比率を決め、急騰のあとに部分的にリバランスします。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="ind">
+            <h4>指標</h4>
+            <p>現物ETFの純流入と保有量、企業のビットコイン保有、L2とライトニングの利用、デジタル金市場の規模、ボラティリティの傾向。</p>
+          </div>
+          <div class="st-block is-pro" data-field="pro">
+            <h4>強み</h4>
+            <p>構造的な普及をデータで追うため、この枠組みは下落局面でも揺らぎません。ビットコインを他のあらゆる資産クラスと比較できます。</p>
+          </div>
+          <div class="st-block is-con" data-field="con">
+            <h4>注意したい弱み</h4>
+            <p>市場規模と浸透率の前提に敏感で、1つの変更が目標を大きく動かします。5年の視野はサイクル売買には使えず、ステーブルコインによる侵食はすでに改定を強いました。</p>
+          </div>
+          <div class="st-foot">
+            <label class="st-pick"><input type="checkbox" data-compare="wood" aria-label="キャシー・ウッドを比較に追加"><span>比較する</span></label>
+            <a class="st-src" href="https://www.ark-invest.com/articles/valuation-models/arks-bitcoin-price-target-2030" target="_blank" rel="noopener noreferrer">出典 · ARK 2030年ビットコイン目標（2025年4月）· Big Ideas 2026</a>
+          </div>
+        </article>
+
+        <article class="st-card" id="brandt" data-source="expert" data-id="brandt" data-type="chart" data-name="Peter Brandt" data-type-label="Chart &amp; risk"
+                 data-freq="medium (weekly)" data-bear="cash on a parabolic break or stop hit" data-level="medium">
+          <header class="st-head">
+            <span class="st-avatar" aria-hidden="true">PB</span>
+            <div class="st-id">
+              <h3>ピーター・ブラント</h3>
+              <p class="st-org">Factor Trading · 40年以上のチャーティスト</p>
+              <div class="st-badges"><span class="badge">古典的チャート · ストップ</span></div>
+            </div>
+            <span class="st-type">チャートとリスク</span>
+          </header>
+          <p class="st-line">1世紀前からのルールでチャートを読み、入る前にどこで降りるかを決めます。</p>
+          <div class="st-block" data-field="buy">
+            <h4>中心となる買いルール</h4>
+            <ul>
+              <li>日足・週足の<strong>完成した古典的パターン</strong>で入ります：矩形やカップ・ウィズ・ハンドルのブレイクアウト、逆三尊、リテストに成功したトレンドラインのブレイク。</li>
+              <li><strong>放物線的な上昇</strong>が上側のトレンドラインを抜けると加速局面の合図です。2017年のビットコインのチャートを6つの局面に分けました。</li>
+              <li>確認できた時点で予定ポジションの<strong>20%</strong>から入り、形成に合わせて追加します。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="sell">
+            <h4>売却とリスク管理</h4>
+            <ul>
+              <li><strong>放物線の下側のラインのブレイク</strong>でトレンドが終わります。過去にはそうしたブレイクのあと80%±5%の調整が続きました。</li>
+              <li>ストップは<strong>直近のパターンの安値</strong>に置き、入る前に設定します。ストップなし、トレードなし。</li>
+              <li>1〜10分足は見ず、日足と週足の終値で判断します。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="ind">
+            <h4>指標</h4>
+            <p>放物線とトレンドライン、三尊と広がり型のパターン、矩形と三角、階段状の高値と安値、週次終値。</p>
+          </div>
+          <div class="st-block is-pro" data-field="pro">
+            <h4>強み</h4>
+            <p>明確なストップのルールが1回の大きな損失を避け、同じルールがどの市場でも使えます。</p>
+          </div>
+          <div class="st-block is-con" data-field="con">
+            <h4>注意したい弱み</h4>
+            <p>パターンの読みは主観的で、後から描けば何でも当てはまります。2026年には広がり天井と三尊のシナリオが無効になりました。オンチェーンやマクロを見ないと大きな転換を見逃します。</p>
+          </div>
+          <div class="st-foot">
+            <label class="st-pick"><input type="checkbox" data-compare="brandt" aria-label="ピーター・ブラントを比較に追加"><span>比較する</span></label>
+            <a class="st-src" href="https://brandtp.substack.com/p/the-parabolic-profile-of-the-current" target="_blank" rel="noopener noreferrer">出典 · Peter Brandt 放物線プロファイル（2024年11月）ほか</a>
+          </div>
+        </article>
+
+        <article class="st-card" id="pal" data-source="expert" data-id="pal" data-type="macro" data-name="Raoul Pal" data-type-label="Macro liquidity"
+                 data-freq="low (quarterly)" data-bear="rotates to cash and bonds as liquidity slows" data-level="low">
+          <header class="st-head">
+            <span class="st-avatar" aria-hidden="true">RP</span>
+            <div class="st-id">
+              <h3>ラウル・パル</h3>
+              <p class="st-org">Real Vision 共同創業者 · GMI</p>
+              <div class="st-badges"><span class="badge">Everything Code</span></div>
+            </div>
+            <span class="st-type">マクロ流動性</span>
+          </header>
+          <p class="st-line">金融環境 → 流動性 → ISM の順に、9か月先を見て資産の比率を決めます。</p>
+          <div class="st-block" data-field="buy">
+            <h4>中心となる買いルール</h4>
+            <ul>
+              <li><strong>金融環境が改善 → 世界の流動性が増える → ISMが上向く</strong>ときにリスク（ビットコイン、ナスダック）を増やします。「Everything Code」では金融環境が流動性に3か月、ISMに9か月先行し、流動性がISMに6か月先行します。</li>
+              <li><strong>債務の借り換えサイクル</strong>（2008年後は4年、2022年後は5.4年）でサイクル長を説明し、満期の壁から2026年末の流動性ピークを予想しました。</li>
+              <li>ビットコインと世界の流動性の相関を約<strong>90%</strong>としています。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="sell">
+            <h4>売却とリスク管理</h4>
+            <ul>
+              <li>流動性の伸びが失速し金融環境が引き締まるときは<strong>現金と債券</strong>へ移します。ISMが60に近づくのもリスクを減らす領域です。</li>
+              <li>弱気相場への対応は銘柄選択ではなく<strong>資産配分</strong>です。リスク予算の総量を減らします。</li>
+              <li>ビットコインは<strong>衛星</strong>として扱い、比率は流動性の局面とともに動かします。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="ind">
+            <h4>指標</h4>
+            <p>GMIの総流動性（世界のM2＋中央銀行の純流動性）、金融環境指数、ISM、ドル、金利、商品、債務の満期構成。</p>
+          </div>
+          <div class="st-block is-pro" data-field="pro">
+            <h4>強み</h4>
+            <p>株式・債券・金・ビットコインを1つの枠組みで扱い、そのまま配分判断につながります。大きなサイクルの高値と安値を先に捉えるのが得意です。</p>
+          </div>
+          <div class="st-block is-con" data-field="con">
+            <h4>注意したい弱み</h4>
+            <p>流動性の定義とピークの時期は動き続けています（2025年→2026年）。「もうすぐ爆発する」という繰り返しの呼びかけは、待つ側にコストがかかります。GMIのような主要データは有料購読です。</p>
+          </div>
+          <div class="st-foot">
+            <label class="st-pick"><input type="checkbox" data-compare="pal" aria-label="ラウル・パルを比較に追加"><span>比較する</span></label>
+            <a class="st-src" href="https://raoulpal.com/the-everything-code/" target="_blank" rel="noopener noreferrer">出典 · Raoul Pal「The Everything Code」（2026年11月）</a>
+          </div>
+        </article>
+
+        <article class="st-card" id="planb" data-source="expert" data-id="planb" data-type="onchain" data-name="PlanB" data-type-label="On-chain cycle"
+                 data-freq="low (1–2 times a year)" data-bear="buys in stages at the 200W MA and realized price" data-level="medium">
+          <header class="st-head">
+            <span class="st-avatar" aria-hidden="true">PB</span>
+            <div class="st-id">
+              <h3>PlanB</h3>
+              <p class="st-org">Stock-to-Flowモデルの作者 · 匿名の分析者</p>
+              <div class="st-badges"><span class="badge">Stock-to-Flow</span></div>
+            </div>
+            <span class="st-type">オンチェーン・サイクル</span>
+          </header>
+          <p class="st-line">縮小する半減期の供給に、200週移動平均と実現価格を下限として組み合わせます。</p>
+          <div class="st-block" data-field="buy">
+            <h4>中心となる買いルール</h4>
+            <ul>
+              <li><strong>実現価格と200週移動平均</strong>を段階的な買いゾーンとして扱います。2026年2月には典型的な底値を5万〜6万ドル（当時200週移動平均5万8,000ドル、実現価格5万5,000ドル）、最悪のケースを2万5,000ドルとしました。</li>
+              <li><strong>月足RSIの低さ</strong>と<strong>採掘難易度の反転上昇</strong>を確認材料にします。2026年9月には、難易度はS2Fやパワーローより信頼できると述べました。</li>
+              <li>2024〜2028年のS2Fによるサイクル平均約<strong>50万ドル</strong>は「価値のシグナル」で、価格目標ではありません。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="sell">
+            <h4>売却とリスク管理</h4>
+            <ul>
+              <li>価格がS2Fバンドを大きく上回るとき、月足RSIが過熱しているとき、サイクル平均へのプレミアムが大きいときに段階的に売ります。</li>
+              <li>自分の前提 — <strong>サイクル平均であり、タイミングの道具ではない</strong> — を守り、天井の日付を当てようとはしません。</li>
+              <li>2026年にはデレバレッジの局面だと述べ、難易度の上昇を待つよう語りました。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="ind">
+            <h4>指標</h4>
+            <p>S2FとS2FX、200週移動平均、2年実現価格、月足RSI、採掘難易度と生産コスト。</p>
+          </div>
+          <div class="st-block is-pro" data-field="pro">
+            <h4>強み</h4>
+            <p>供給ショックという明確な軸と長期のバンドがあり、単純なルールと目標レンジを与えます。</p>
+          </div>
+          <div class="st-block is-con" data-field="con">
+            <h4>注意したい弱み</h4>
+            <p>2021年と2025年の天井はモデルを大きく下回り、信頼性を傷つけました。時価総額を供給に回帰させるのは見せかけの相関だと批判され、本人も難易度や移動平均へ重心を移しています。</p>
+          </div>
+          <div class="st-foot">
+            <label class="st-pick"><input type="checkbox" data-compare="planb" aria-label="PlanBを比較に追加"><span>比較する</span></label>
+            <a class="st-src" href="https://charts.bitbo.io/sf-rsi-ma-rp/" target="_blank" rel="noopener noreferrer">出典 · PlanBのS2F / 200週MA / 実現価格チャート · 2026年シナリオ記事</a>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="st-acc-note">
+        <strong>ボードの読み方</strong> — 8人全員が、いつ買うかを決める前に<strong>いつ売るか、どこで間違っているか</strong>を決めています。
+        弱みは点数を競うためではなく、引き受けるリスクを示すために書いてあります。
+        出典は2026年12月時点で、その後の発言で変わり得ます。
+        <a href="/en/guides/profit-taking-playbook.html">3段階利確のプレイブック</a>と
+        <a href="/en/guides/dca-vs-dip-buying.html">DCAと暴落時の買い</a>も参照してください。
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="compare">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02 · 並べて比較</span>
+          <h2>並べて比較する</h2>
+          <p>カードを最大3つ選ぶと、同じ項目が下に並びます。</p>
+        </div>
+        <div class="pk-inline-btns">
+          <span class="badge" id="stCmpCount">0 / 3</span>
+          <button class="btn btn-sm btn-ghost" id="stCmpClear" type="button">比較をクリア</button>
+        </div>
+      </div>
+
+      <div class="st-cmp-empty" id="stCmpEmpty">
+        <strong>まだ戦略が選ばれていません。</strong><br>
+        2つか3つのカードで<strong>比較する</strong>を押すと、買いルールと売りルールが項目ごとにどう違うかがわかります。
+      </div>
+
+      <div class="st-cmp-scroll" id="stCmpWrap" hidden>
+        <div class="st-cmp" id="stCmp"><!-- rendered by strategies.js --></div>
+      </div>
+      <p class="st-hint" id="stCmpHint">横にスワイプすると3つとも見られます →</p>
+    </div>
+  </section>
+
+  <section class="section" id="backtest">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">03 · バックテスト・シミュレーター</span>
+          <h2>実際の価格でバックテスト</h2>
+          <p>2015年1月から今週まで、6つの戦略と自分の戦略が、<strong>同じ期間・同じ資金</strong>で実際のビットコイン週次終値の上を走ります。結果は過去の事実で、将来のリターンではありません。</p>
+          <p class="small muted mt-1 mb-0">8人のうち、価格や移動平均のルールに翻訳できるのはセイラー、ヘイズ、コーウェン、PlanB、ブラントの5人だけなので、シミュレーターに入っているのはこの5人です。ウッド、パル、ウーはボード上での比較のみです。</p>
+        </div>
+        <span class="badge badge-btc" id="btDataBadge">価格データを読み込み中</span>
+      </div>
+
+      <div class="bt-kpis" id="btKpis" aria-label="最終日時点の市場指標"><!-- backtest.js --></div>
+
+      <div class="card bt-setup">
+        <div class="bt-setup-grid">
+          <div class="field">
+            <label for="btPreset">期間</label>
+            <select class="select" id="btPreset">
+              <option value="all">全期間（2015.01〜）</option>
+              <option value="y1">直近12か月</option>
+              <option value="bear2022">2022年の弱気相場の底から（2022.11〜）</option>
+              <option value="cycle2020">2020年の半減期サイクルから（2020.05〜）</option>
+              <option value="peak2017">2017年の天井から（2017.12〜）</option>
+              <option value="custom">カスタム期間</option>
+            </select>
+          </div>
+          <div class="field bt-range" id="btRangeFields" hidden>
+            <label for="btStart">カスタム期間（月）</label>
+            <div class="bt-range-row">
+               <input class="input" id="btStart" type="month" aria-label="開始月">
+               <span class="bt-range-tilde" aria-hidden="true">–</span>
+               <input class="input" id="btEnd" type="month" aria-label="終了月">
+             </div>
+          </div>
+          <div class="field">
+            <label for="btInitial">初期の一括投資（USD）</label>
+            <input class="input" id="btInitial" type="text" inputmode="numeric" value="10,000">
+          </div>
+          <div class="field">
+            <label for="btMonthly">毎月の積立額（USD）</label>
+            <input class="input" id="btMonthly" type="text" inputmode="numeric" value="500">
+          </div>
+        </div>
+        <p class="help" id="btMoneyHelp">一括投資は最初の月に入り、毎月の積立はその翌月から始まります。シグナルを待つ資金は利息のつかない現金として置かれます。金額はすべてUSDです。</p>
+
+        <div class="bt-custom" id="btCustomBox">
+          <div class="bt-custom-head">
+            <label class="bt-check"><input type="checkbox" id="btCustomInclude" checked><span>自分の戦略を含める</span></label>
+            <span class="badge" id="btCustomName">自分の戦略</span>
+          </div>
+          <div class="bt-custom-grid">
+            <div class="field">
+              <label for="btBuyMode">買いルール</label>
+              <select class="select" id="btBuyMode">
+                <option value="always">常に積み立てる（毎月買う）</option>
+                <option value="dd" selected>過去最高値から-X%のときだけ</option>
+                <option value="ma">200週移動平均のX倍以下のときだけ</option>
+              </select>
+            </div>
+            <div class="field bt-val" id="btBuyValField">
+              <label for="btBuyVal">買いのしきい値</label>
+              <div class="slider-row">
+                <input type="range" id="btBuyRange" min="5" max="90" step="5" value="30" aria-label="買いしきい値のスライダー">
+                <input class="input" id="btBuyVal" type="number" min="5" max="90" step="5" value="30">
+              </div>
+              <p class="help" id="btBuyHelp">過去最高値から-30%以下のときだけ、現金をすべて使って買います。</p>
+            </div>
+            <div class="field">
+              <label for="btSellMode">売りとリスクのルール</label>
+              <select class="select" id="btSellMode">
+                <option value="none">絶対に売らない（HODL）</option>
+                <option value="target">トータルリターン+X%で毎月20%ずつ売る</option>
+                <option value="ma">200週移動平均のX倍で毎月25%ずつ売る</option>
+                <option value="trail" selected>高値から-X%のトレーリングストップ</option>
+              </select>
+            </div>
+            <div class="field bt-val" id="btSellValField">
+              <label for="btSellVal">売りのしきい値</label>
+              <div class="slider-row">
+                <input type="range" id="btSellRange" min="5" max="90" step="5" value="20" aria-label="売りしきい値のスライダー">
+                <input class="input" id="btSellVal" type="number" min="5" max="90" step="5" value="20">
+              </div>
+              <p class="help" id="btSellHelp">ポジションの高値から-20%で全売却し、買いルールを再び満たしたら入り直します。</p>
+            </div>
+          </div>
+          <p class="help" id="btCustomNote" hidden></p>
+        </div>
+      </div>
+
+      <div class="card bt-chart-card">
+        <div class="bt-chart-head">
+          <div>
+            <h3>累積リターン</h3>
+            <p class="small muted" id="btRangeSummary">期間を計算中…</p>
+          </div>
+          <div class="bt-chart-tools">
+            <div class="seg bt-scale" role="radiogroup" aria-label="チャートの縦軸スケール">
+              <label><input type="radio" name="btScale" value="linear" checked><span>リニア</span></label>
+              <label><input type="radio" name="btScale" value="log"><span>対数</span></label>
+            </div>
+            <div class="bt-legend" id="btLegend" aria-label="チャートに表示"><!-- backtest.js --></div>
+          </div>
+        </div>
+        <div class="bt-chart-wrap" id="btChartWrap">
+          <div class="chart-box bt-chart" id="btChartBox"><!-- SVG --></div>
+          <div class="bt-tip" id="btTip" hidden role="status" aria-live="polite"></div>
+        </div>
+        <p class="help">チェックボックスで表示する戦略を選べます。リターンの差が大きいときは<strong>対数</strong>スケールのほうが読みやすくなります。チャートにカーソルを合わせると、その月の各戦略のリターンが見られます。</p>
+      </div>
+
+      <div class="table-wrap bt-table-wrap">
+        <table class="data bt-table">
+          <caption class="visually-hidden">戦略ごとの投資額、最終評価額、利益、トータルリターン、CAGR、戦略のドローダウン、現金比率、取引回数</caption>
+          <thead>
+            <tr>
+              <th scope="col">戦略 · 近似したルール</th>
+              <th scope="col">投資額</th>
+              <th scope="col">最終評価額</th>
+              <th scope="col">利益</th>
+              <th scope="col">トータルリターン</th>
+              <th scope="col">CAGR</th>
+              <th scope="col">戦略のMDD</th>
+              <th scope="col">現金比率</th>
+              <th scope="col">取引（買い/売り）</th>
+            </tr>
+          </thead>
+          <tbody id="btRows"><tr><td colspan="9" class="bt-error">計算中…</td></tr></tbody>
+        </table>
+        <div class="table-note" id="btTableNote">価格データを読み込み中。</div>
+      </div>
+      <p class="table-hint">横にスワイプするとすべての列が見られます →</p>
+
+      <!-- SNS share bar (Instagram 1:1 · wide · Threads · Facebook) -->
+      <div class="sns-share" data-sns="strategies"></div>
+
+      <div class="grid grid-2 mt-2">
+        <div class="card card-quiet">
+          <h3>シミュレーションの前提</h3>
+          <ul class="bt-assume">
+            <li><strong>価格</strong> — Bitstamp BTC/USDの日足を週次終値（月〜日 UTC）にまとめたもの。<span id="btLastDate">—</span>までの実データ。</li>
+            <li><strong>通貨</strong> — このページはUSDのみ。為替換算はしません。</li>
+            <li><strong>タイミング</strong> — 1か月に1回の判断と注文で、その月の最初の週次終値の時点。日中や部分約定はありません。</li>
+            <li><strong>コスト</strong> — 取引所手数料、スリッページ、税はゼロ。実際のリターンはもっと低くなります。</li>
+            <li><strong>現金</strong> — 待機中の現金に利息はつかず、現金を多く持つ戦略に不利に働きます。</li>
+            <li><strong>CAGR</strong> — 短い期間でも年率換算するため、数か月の単位では大きく振れます。</li>
+          </ul>
+        </div>
+        <div class="card card-quiet">
+          <h3>専門家の戦略をどう近似したか</h3>
+          <ul class="bt-assume">
+            <li><strong>セイラー型</strong> — 増資は個人では再現できないため、「下落時に買い増し、絶対に売らない」だけを残しました。</li>
+            <li><strong>コーウェン型</strong> — 非公開のリスク指標を、200週移動平均とドローダウンの帯で近似しました。</li>
+            <li><strong>PlanB型</strong> — S2Fの目標の代わりに200週移動平均と半減期の時計を使います。</li>
+            <li><strong>ブラント型</strong> — パターンの読みは主観的なので、50週移動平均のブレイクアウトと-20%のトレーリングストップで代用します。</li>
+            <li><strong>ヘイズ/パル型</strong> — 流動性やISMのデータがないため、50週移動平均を上回るリスクオンだけが残ります。</li>
+          </ul>
+          <p class="small muted mt-2 mb-0">これらの数字は、<strong>公開された考え方を価格・移動平均・ドローダウンのルールで近似した参考シミュレーション</strong>です。どのファンドや個人の実際のリターンとも異なります。</p>
+        </div>
+      </div>
+
+      <p class="bt-src">
+        データ: <a href="https://www.bitstamp.net/api/v2/ohlc/btcusd/" target="_blank" rel="noopener noreferrer">Bitstamp BTC/USD 日足</a> ·
+        最終日 <strong id="btLastDate2">—</strong> · 200週移動平均は直近200本の週次終値の単純平均です。
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="formula">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">計算式と読み方</span>
+          <h2>リターン、CAGR、MDDの計算方法</h2>
+          <p>表の背後にある計算を、まず簡単な例で示します。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>① 計算式</h3>
+          <p class="small muted mb-0">トータルリターン</p>
+          <p class="mono small">（最終評価額 ÷ 投資総額 − 1）× 100</p>
+          <p class="small muted mb-0">年平均成長率（CAGR）</p>
+          <p class="mono small">（最終評価額 ÷ 投資総額）^(365 ÷ 日数) − 1</p>
+          <p class="small muted mb-0">戦略の最大ドローダウン</p>
+          <p class="mono small mb-0">（ユニット価値の最安値 ÷ 直前のピーク − 1）× 100</p>
+        </div>
+
+        <div class="card">
+          <h3>② 計算例（仮定）</h3>
+          <div class="kv"><span>初期資本</span><span>2015年1月に10,000ドル</span></div>
+          <div class="kv"><span>10年後の評価額</span><span>19,000ドル</span></div>
+          <div class="kv"><span>トータルリターン</span><span>+90%</span></div>
+          <div class="kv"><span>CAGR</span><span>1.9^(1/10) − 1 ≈ +6.6%</span></div>
+          <div class="kv"><span>MDDの例</span><span>ユニット価値 100 → 150 → 60 = −60%</span></div>
+          <p class="small muted mt-2 mb-0">上の実際の戦略は資金を追加し続けるので、「投資総額」はすべての入金の合計です。</p>
+        </div>
+
+        <div class="card">
+          <h3>③ 読み取りが崩れる場面</h3>
+          <ul class="small muted">
+            <li><strong>CAGRは年率換算した数字です。</strong>1年未満の期間では、1回の急騰で大きく振れます。</li>
+            <li><strong>DCAのドローダウンはあなたの損失ではありません。</strong>入金が続く状態でユニット価値に対して測っています。</li>
+            <li><strong>手数料・税・スリッページはゼロに設定しています。</strong>実際のリターンはもっと低くなります。</li>
+            <li><strong>専門家の戦略は近似です。</strong>S2Fや非公開のリスク指標は価格ルールで置き換えています。</li>
+            <li><strong>ひとつのサンプル：2015〜2026年。</strong>強い上昇トレンドであり、次の10年について確かなことは言えません。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout mt-2">
+        <h3>次のツールとガイド</h3>
+        <p>
+        ルールが決まったら、サイクルの位置を確認してください。<a href="/ja/bottom.html">底値類似度ダッシュボード</a>と
+        <a href="/ja/peak.html">天井の過熱度ダッシュボード</a>が同じ指標を採点します。
+        一括投資とDCAの比較は<a href="/en/guides/dca-vs-lump-sum.html">DCAガイド</a>、売却ルールは
+        <a href="/en/guides/profit-taking-playbook.html">段階的利確のガイド</a>にまとめています。
+      </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="summary">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">04 · ひと目で</span>
+          <h2>比較表</h2>
+          <p>取引頻度、弱気相場への対応、初心者への向き不向きを1つの尺度で。</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data st-summary">
+          <caption class="visually-hidden">8人の専門家の戦略を、性格、取引頻度、弱気相場への対応、主要指標、初心者への向き不向きで比較</caption>
+          <thead>
+            <tr>
+              <th scope="col">戦略</th>
+              <th scope="col">性格</th>
+              <th scope="col">取引頻度</th>
+              <th scope="col">弱気相場への対応</th>
+              <th scope="col">主要指標</th>
+              <th scope="col">初心者向きか</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>マイケル・セイラー</strong><span>Strategy</span></td><td>企業財務、レバレッジ</td><td>なし</td><td>ドル準備金を保持し、必要なら少額を売却</td><td>mNAV、1株あたりビットコイン</td><td><span class="st-lv is-lo">低い</span> — 個人には再現できない</td></tr>
+            <tr><td><strong>アーサー・ヘイズ</strong><span>Maelstrom</span></td><td>マクロ、流動性</td><td>高い（四半期ごと）</td><td>流動性が縮むと代理銘柄から先に削る</td><td>RRP、TGA、USD/JPY</td><td><span class="st-lv is-lo">低い</span> — デリバティブとデータが必要</td></tr>
+            <tr><td><strong>ベンジャミン・コーウェン</strong><span>Into The Cryptoverse</span></td><td>リスクスコア、サイクル</td><td>低い（年1〜3回）</td><td>リスク0.2未満で段階的に積み上げる</td><td>リスク指標 0〜1</td><td><span class="st-lv is-hi">高い</span> — ルールに従うだけ</td></tr>
+            <tr><td><strong>ウィリー・ウー</strong><span>Woocharts</span></td><td>オンチェーンの資本フロー</td><td>中程度（毎月）</td><td>流入が鈍ると減らす</td><td>SOPR、NVTシグナル</td><td><span class="st-lv is-mid">中程度</span> — 読み方の練習が必要</td></tr>
+            <tr><td><strong>キャシー・ウッド</strong><span>ARK Invest</span></td><td>長期的な普及</td><td>なし（四半期ごと）</td><td>仮説を再確認して保有を続ける</td><td>ETFと企業の保有量</td><td><span class="st-lv is-hi">高い</span> — 5年以上のお金</td></tr>
+            <tr><td><strong>ピーター・ブラント</strong><span>Factor Trading</span></td><td>古典的チャート</td><td>中程度（毎週）</td><td>放物線やストップのブレイクで現金化</td><td>放物線、パターン</td><td><span class="st-lv is-mid">中程度</span> — ストップの規律が必要</td></tr>
+            <tr><td><strong>ラウル・パル</strong><span>Real Vision · GMI</span></td><td>マクロ配分</td><td>低い（四半期ごと）</td><td>現金と債券へ移す</td><td>世界の流動性、ISM</td><td><span class="st-lv is-lo">低い</span> — 有料データ、長い視野</td></tr>
+            <tr><td><strong>PlanB</strong><span>S2F</span></td><td>供給モデル、サイクル</td><td>低い（年1〜2回）</td><td>200週移動平均で段階的に買う</td><td>S2F、200週MA、難易度</td><td><span class="st-lv is-mid">中程度</span> — モデルは外している</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-hint">横にスワイプすると表の全体が見られます →</p>
+    </div>
+  </section>
+
+  <section class="section" id="mine">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">05 · 自分のルール</span>
+          <h2>自分の戦略カードを作る</h2>
+          <p>カードはすぐにボードへ追加され、リンクを共有すると他の人の画面にも表示されます。</p>
+        </div>
+        <span class="badge">このブラウザにのみ保存されます</span>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <form id="stForm" novalidate>
+            <div class="st-form-grid">
+              <div class="field">
+                <label for="stName">戦略名 <strong class="muted">（必須）</strong></label>
+                <input class="input" id="stName" name="name" type="text" maxlength="40" placeholder="例：200週移動平均で3段階買い" required>
+              </div>
+              <div class="field">
+                <label for="stType">タイプ</label>
+                <select class="select" id="stType" name="type">
+                  <option value="hodl">長期成長</option>
+                  <option value="macro">マクロ流動性</option>
+                  <option value="onchain" selected>オンチェーン・サイクル</option>
+                  <option value="chart">チャートとリスク</option>
+                </select>
+              </div>
+              <div class="field is-wide">
+                <label for="stBuy">買いルール <strong class="muted">（必須）</strong></label>
+                <textarea class="input" id="stBuy" name="buy" rows="3" maxlength="400" placeholder="例：200週移動平均の-10%で資金の3分の1、-20%でさらに3分の1を買う" required></textarea>
+              </div>
+              <div class="field is-wide">
+                <label for="stSell">売り・ストップのルール <strong class="muted">（必須）</strong></label>
+                <textarea class="input" id="stSell" name="sell" rows="3" maxlength="400" placeholder="例：200週移動平均の+150%で30%を利確し、1年後から毎月5%ずつ売る" required></textarea>
+              </div>
+              <div class="field">
+                <label for="stInd">指標 <strong class="muted">（任意）</strong></label>
+                <input class="input" id="stInd" name="ind" type="text" maxlength="120" placeholder="例：200週移動平均、実現価格、Fear &amp; Greed">
+              </div>
+              <div class="field">
+                <label for="stLine">ひとこと要約 <strong class="muted">（任意）</strong></label>
+                <input class="input" id="stLine" name="line" type="text" maxlength="120" placeholder="例：底値は当てられないので、価格帯で買い分ける">
+              </div>
+              <div class="field is-wide">
+                <label>バックテストのルール <strong class="muted">（任意 · シミュレーターに反映）</strong></label>
+                <div class="st-bt-grid">
+                  <select class="select" id="stBtBuy" aria-label="バックテストの買いルール">
+                    <option value="always">買い · 常に積み立てる</option>
+                    <option value="dd" selected>買い · ATHから-X%のとき</option>
+                    <option value="ma">買い · 200週移動平均のX倍以下</option>
+                  </select>
+                  <input class="input" id="stBtBuyVal" type="number" min="0.1" max="900" step="1" value="30" aria-label="買いしきい値">
+                  <select class="select" id="stBtSell" aria-label="バックテストの売りルール">
+                    <option value="none">売り · しない（HODL）</option>
+                    <option value="target">売り · トータルリターン+X%で20%</option>
+                    <option value="ma">売り · 200週移動平均のX倍で25%</option>
+                    <option value="trail" selected>売り · -X%のトレーリングストップ</option>
+                  </select>
+                  <input class="input" id="stBtSellVal" type="number" min="0.1" max="900" step="1" value="20" aria-label="売りしきい値">
+                </div>
+                <p class="help">カードの<strong>シミュレーターで開く</strong>で、このルールを過去の価格で試せます。ドローダウンとリターンは%、200週移動平均のしきい値は倍率です。</p>
+              </div>
+            </div>
+
+            <div class="st-form-foot">
+              <button class="btn btn-primary" id="stAdd" type="submit">ボードに追加</button>
+              <button class="btn" id="stShare" type="button">共有リンクをコピー</button>
+              <button class="btn btn-ghost" id="stReset" type="button">フォームをクリア</button>
+              <span class="st-msg" id="stFormMsg" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <div class="st-share-box" id="stShareBox" hidden>
+            <input class="input" id="stShareUrl" type="text" readonly aria-label="共有リンク">
+            <button class="btn btn-sm" id="stCopy" type="button">コピー</button>
+          </div>
+          <p class="help">共有リンクには、この1つの戦略とそのバックテストのルールだけが入ります。氏名や連絡先は入れないでください。</p>
+        </div>
+
+        <div class="card">
+          <h3>自分の戦略 <span class="badge" id="stMineCount">0</span></h3>
+          <p class="small muted">このブラウザに保存されます。別の端末では表示されず、ブラウザのデータを消すと失われます。</p>
+          <div class="st-mine-list" id="stMineList"></div>
+          <p class="st-empty-mine" id="stMineEmpty">まだ戦略がありません。左側で最初の1つを作ってください。</p>
+
+          <div class="st-acc-note">
+            <strong>戦略を使う前の3つの質問</strong><br>
+            1. ルールがそう言うなら、<strong>何年も続けられるか</strong>？<br>
+            2. シグナルが間違っていたとき、<strong>どこで降りるかを決めたか</strong>？<br>
+            3. <strong>指標を自分で見られるか</strong>、有料購読なしで？
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guide">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">06 · 自分に合うものを選ぶ</span>
+          <h2>性格で選ぶ</h2>
+          <p>どの戦略が「勝つか」より、自分の時間・知識・資本に合うかが重要です。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="st-persona">
+          <span class="who">とにかく毎月積み立てたい</span>
+          <h3>給与所得者の長期積立</h3>
+          <p class="pick"><strong>コーウェンのリスク指標＋PlanBの200週移動平均</strong>が最も単純な組み合わせです。リスクが低いときに買い増し、0.8を超えたら新規買いを止めて段階的に売ります。</p>
+          <p>積立を自動化し、四半期に1回だけページを開いてポジションを確認します。</p>
+          <span class="caveat">注意 — 0.2を待つことは、結局一度も買わないことになりがちです。シグナルに関係なく積立は続けてください。</span>
+        </div>
+        <div class="st-persona">
+          <span class="who">サイクルの天井と底を売買したい</span>
+          <h3>サイクルトレーダー</h3>
+          <p class="pick"><strong>ウィリー・ウーのオンチェーン流出入＋コーウェンの出口ルール</strong>。資本流入とSOPRで入り、リスクの帯と段階的売却で出ます。</p>
+          <p>1回の取引で天井を当てようとせず、3回に分けて売ってください。2025年のようにより低い指標で天井が来ることもあります。</p>
+          <span class="caveat">注意 — オンチェーンデータはETFや先物の流れを遅れて反映します。</span>
+        </div>
+        <div class="st-persona">
+          <span class="who">マクロのサイクルを信じる</span>
+          <h3>マクロ配分型</h3>
+          <p class="pick"><strong>ヘイズの流動性＋パルのEverything Code</strong>で比率を決めます。流動性が増えればリスク資産、減れば現金と債券。</p>
+          <p>レバレッジの効いた代理銘柄（MSTR、Metaplanet）は個人向けではありません。同じ方向を現物と小さなサイズで取ってください。</p>
+          <span class="caveat">注意 — 主要データは有料で、想定される転換点は動き続けます。</span>
+        </div>
+        <div class="st-persona">
+          <span class="who">チャートを読めてストップを守れる</span>
+          <h3>チャート規律型</h3>
+          <p class="pick"><strong>ブラントの古典的パターン＋ストップ</strong>。入る前に無効化の価格を決め、そこに来たら降ります。</p>
+          <p>確認できた時点でポジションの20%から始めます。ストップがなければその戦略は存在しません。</p>
+          <span class="caveat">注意 — パターンは後から描けば必ず当てはまります。入る前に線を引いてください。</span>
+        </div>
+      </div>
+
+      <div class="grid grid-2 mt-2">
+        <div class="card">
+          <h3>戦略を真似るときの5つの誤り</h3>
+          <ol class="st-mistakes">
+            <li><strong>入口だけ真似して出口を真似しない。</strong>売りのルールがなければ、下落局面で何もできません。</li>
+            <li><strong>個人の借金で「絶対に売らない」を真似する。</strong>その構造は株式を発行できる企業のもので、利払いをする個人のものではありません。</li>
+            <li><strong>リスク0.8を待って天井をまるごと逃す。</strong>シグナルが出ないサイクルもあります。日付ではなく段階的売却を使ってください。</li>
+            <li><strong>マクロ指標を毎日見る。</strong>流動性とISMは毎月の確認で十分で、毎日見るのはノイズです。</li>
+            <li><strong>有料シグナルを丸ごと真似する。</strong>他人のリスク許容度は、あなたの資本状況ではありません。</li>
+          </ol>
+        </div>
+        <div class="card card-quiet">
+          <h3>8人全員に共通する3つ</h3>
+          <div class="kv"><span>① 段階</span><span>ひとつの価格で全部を買わない</span></div>
+          <div class="kv"><span>② 出口が先</span><span>買う前にいつ売るかを決める</span></div>
+          <div class="kv"><span>③ シグナルは少数</span><span>実際に自分が追える指標を1つ</span></div>
+          <p class="small muted mt-2 mb-0">
+            8人が<strong>共有していない</strong>のは、何を見ているかです。オンチェーン、チャート、マクロはそれぞれ違う時計で動いており、
+            2つを混ぜるとたいてい矛盾したシグナルになります。役割を分けてください：入口のシグナル1つ、リスクのルール1つ。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sources">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">07 · 出典</span>
+          <h2>確認した公開ソース</h2>
+          <p>カードの内容は、以下に挙げる公開の発言と文書を要約したものです。ご自身で読んでください。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card card-quiet">
+          <ul class="st-src-list">
+            <li><strong>マイケル・セイラー</strong> — Satoshi Institute ケーススタディ「Strategy Bitcoin Sales」（2026年10月）、Strategy 投資家向け資料「New Metrics」（2026年7月）、2026年11月19日の投資家向け通話。</li>
+            <li><strong>アーサー・ヘイズ</strong> — Crypto Trader Digest「Woomph」（2026年1月）、「Sasa」（2025年1月）、「Water, Water, Every Where」（2024年8月）。</li>
+            <li><strong>ベンジャミン・コーウェン</strong> — Into The Cryptoverse のリスク指標ガイド、動画「Bitcoin Risk Metric」、Binance インタビュー。</li>
+            <li><strong>ウィリー・ウー</strong> — 「Our Models」、woobull.com「NVT Ratio」（2017年）と「NVT Signal」（2018年）、woocharts.com。</li>
+          </ul>
+        </div>
+        <div class="card card-quiet">
+          <ul class="st-src-list">
+            <li><strong>キャシー・ウッド · ARK</strong> — 「ARK's Price Target For Bitcoin In 2030」（2025年4月）、「Big Ideas 2026」関連記事（2026年1月）。</li>
+            <li><strong>ピーター・ブラント</strong> — 「The History of Bitcoin Charts」（2017年12月）、「The parabolic profile of the current bull market cycle」（2024年11月）、2026年のインタビュー。</li>
+            <li><strong>ラウル・パル</strong> — 「The Everything Code」（2026年11月）、Breakpoint 2025 基調講演。</li>
+            <li><strong>PlanB</strong> — 「Modeling Bitcoin's Value with Scarcity」（2019年）、Bitbo のS2F / 200週MA / 実現価格チャート、2026年のシナリオ記事。</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small muted mt-2 mb-0">
+        発言は時間とともに変わります。このページには<strong>公開されて確認できた</strong>内容だけを載せ、
+        未確認の価格予測や引用は省いています。
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">よくある質問</span>
+          <h2>よくある質問</h2>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>これは買い推奨ですか？</h3>
+          <p class="small muted mb-0">いいえ。8人が公開している考え方とルールを要約したものです。誰の戦略がより儲かったか、いま何を買うべきかは示しません。出典を読んでご自身で判断してください。</p>
+        </div>
+        <div class="card">
+          <h3>最もリターンが大きかったのは誰ですか？</h3>
+          <p class="small muted mb-0">公開データでは公平に比べられません。実現リターン、保有期間、レバレッジ、税、非公開のポジションがすべて異なるからです。このページは代わりに、再現性、必要なデータ、弱気相場での振る舞いを比べています。</p>
+        </div>
+        <div class="card">
+          <h3>セイラーの構造を真似すべきですか？</h3>
+          <p class="small muted mb-0">おすすめしません。転換社債と優先株で資金を調達する企業の財務であり、1株あたりビットコインが増えるのは株価が純ビットコイン価値を上回っている間だけです。2026年には配当と利息の原資として一部を売却しました。真似するために借りると、利息の負担が強制決済リスクになります。</p>
+        </div>
+        <div class="card">
+          <h3>自分の戦略はどこに保存されますか？</h3>
+          <p class="small muted mb-0">このブラウザのlocalStorageのみで、サーバーには一切送りません。共有リンクはURLに戦略を符号化するので、受け取った人はカードとして見られます。</p>
+        </div>
+        <div class="card">
+          <h3>共有リンクには何が表示されますか？</h3>
+          <p class="small muted mb-0">ボードの一番上に<strong>共有</strong>の印が付いた1つの戦略が表示されます。<strong>ボードに保存</strong>を押さない限り、受け取った端末には保存されません。リンクに入るのは名前、タイプ、買い・売りルール、指標、ひとこと要約だけです。</p>
+        </div>
+        <div class="card">
+          <h3>戦略を混ぜてもいいですか？</h3>
+          <p class="small muted mb-0">構いませんが、シグナルは1つにしてください。指標が食い違うと、最後には感情的な判断に追い込まれます。共通の原則 — 段階、出口、ストップ — だけを借り、入口と出口のシグナルは1つの戦略で使ってください。</p>
+        </div>
+        <div class="card">
+          <h3>バックテストのリターンを信じていいですか？</h3>
+          <p class="small muted mb-0">ルールを過去の価格に当てはめたもので、将来のリターンではありません。手数料・税・スリッページはゼロで、専門家の戦略は公開された考え方の近似です。同じルールでも開始日と取引頻度で大きく変わるので、戦略の<strong>比較</strong>に使ってください。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-hidden="true"></div>
+
+    <div class="disclaimer-box">
+      <strong>投資助言ではありません</strong> — このページは公開されている投資哲学を情報提供のために要約したものです。
+      いずれの資産の売買を推奨するものでも、投資助言でもありません。発言は時間とともに変わり、この要約はその一部だけを扱っています。
+      どの戦略も将来のリターンを保証せず、過去に機能したルールが次のサイクルで機能するとは限りません。暗号資産はリスクが高く、元本をすべて失う可能性があります。
+      <a href="/ja/about.html#disclaimer">免責事項の全文</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/ja/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+        <p>ビットコインのサイクルを数字で読むための無料ツールとガイド。買いシグナルではなく、ご自身で判断するための計算機です。</p>
+      </div>
+      <div class="footer-col">
+        <h4>ツール</h4>
+        <ul>
+          <li><a href="/ja/bottom.html">底値ダッシュボード</a></li>
+          <li><a href="/ja/peak.html">天井予測</a></li>
+          <li><a href="/ja/cashflow.html">キャッシュフロー計算機</a></li>
+          <li><a href="/ja/why-bitcoin.html">ビットコイン入門</a></li>
+          <li><a href="/ja/bottom.html#mdd">ドローダウン計算機</a></li>
+          <li><a href="/ja/bottom.html#fibonacci">フィボナッチ計算機</a></li>
+          <li><a href="/ja/halving.html">半減期とサイクル</a></li>
+          <li><a href="/ja/altcoins.html">アルトコイン TOP30</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>サイト</h4>
+        <ul>
+          <li><a href="/ja/guides/">ガイド</a></li>
+          <li><a href="/ja/about.html">このサイトとデータ出典</a></li>
+          <li><a href="/contact.html">お問い合わせ</a></li>
+          <li><a href="/ja/privacy.html">プライバシーポリシー</a></li>
+          <li><a href="/ja/terms.html">利用規約</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">情報提供のみを目的としており、投資助言ではありません。バックテストの結果は将来のリターンではありません。© <span data-year>2026</span> BT Cycle. All rights reserved.</p>
+    <div class="footer-bottom"><span>データ: Bitstamp BTC/USD · 2015年以降の週次終値624本</span> <span><a href="/ja/privacy.html">プライバシー</a> · <a href="/ja/about.html">運営</a></span></div>
+  </div>
+</footer>
+
+<script src="assets/js/common.js" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
+<script src="assets/js/backtest.js" defer></script>
+<script src="assets/js/strategies.js" defer></script>
+<script src="assets/js/sns-share.js" defer></script>
+</body>
+</html>
