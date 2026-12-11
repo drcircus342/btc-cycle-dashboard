@@ -310,6 +310,7 @@
           state.manual[ind.id] = false;
           inp.setAttribute("value", "");
           rng.value = ind.min;
+          if (ind.auto) setTag(ind.id, "Not set · excluded", "pk-tag-empty");
           recalcScore();
           renderRefTable();
           saveStore();
@@ -320,6 +321,7 @@
         state.values[ind.id] = v;
         state.manual[ind.id] = true;
         rng.value = clamp(v, ind.min, ind.max);
+        if (ind.auto) setTag(ind.id, "Manual", "");
         recalcScore();
         renderRefTable();
         saveStore();
@@ -329,6 +331,7 @@
         inp.value = v;
         state.values[ind.id] = v;
         state.manual[ind.id] = true;
+        if (ind.auto) setTag(ind.id, "Manual", "");
         recalcScore();
         renderRefTable();
         saveStore();
@@ -341,6 +344,7 @@
         rng.value = clamp(v, ind.min, ind.max);
         state.values[ind.id] = v;
         state.manual[ind.id] = false;
+        setTag(ind.id, state.liveAuto[ind.id] ? "Auto" : "Reference", state.liveAuto[ind.id] ? "pk-tag-auto" : "");
         recalcScore();
         saveStore();
       });
@@ -507,7 +511,8 @@
     }
     var hint = $("hint-" + id);
     if (hint && note) hint.textContent = note;
-    setTag(id, state.liveAuto[id] ? "Auto" : "Reference", state.liveAuto[id] ? "pk-tag-auto" : "");
+    setTag(id, state.manual[id] ? "Manual" : (state.liveAuto[id] ? "Auto" : "Reference"),
+      state.manual[id] ? "" : (state.liveAuto[id] ? "pk-tag-auto" : ""));
     renderRefTable();
     updateBadge();
   }
