@@ -175,7 +175,7 @@ PEAK = [
     return "$" + Math.round(v);
   }'''),
     # indicator definitions
-    ('guide: "0 이하 저평가 · 4 이상 과열 · 7 이상 극단 과열",', 'guide: "Below 0 undervalued · 4+ overheated · 7+ extreme",'),
+    ('guide: "0 이하 저평가 · 2~3 분할 매도 검토 · 3 이상 강한 과열",', 'guide: "Below 0 undervalued · 2–3 consider staged selling · 3+ overheated",'),
     ('>원리</a> · <a href="https://www.bitcoinmagazinepro.com/charts/mvrv-zscore/"', '>How it works</a> · <a href="https://www.bitcoinmagazinepro.com/charts/mvrv-zscore/"'),
     ('<a href="guides/mvrv-z-score.html">', '<a href="guides/">'),
     ('guide: "0.5 이하 항복 · 4 이상 과열",', 'guide: "0.5 or below capitulation · 4+ overheated",'),
@@ -302,6 +302,9 @@ PEAK = [
       : "목표가에 모두 닿았을 때 기준입니다. 도달하지 못하면 실제 회수금은 줄어듭니다.");''',
      '''      ? "The weights exceed 100%; the excess was capped at your remaining quantity."
       : "Assumes every target is hit. If they are not, actual proceeds will be lower.");'''),
+    ("    /* 반영 지표가 4종 미만이면 점수 숫자를 숨기고 안내 문구를 보여 준다(오해 방지). */",
+     "    /* Below four filled indicators, hide the number and show guidance instead. */"),
+    ('n + "/" + IND.length + "종"', 'n + "/" + IND.length + " metrics"'),
 ]
 
 
@@ -824,6 +827,15 @@ HALVING = [
      'setText("hvSimRule", "This browser cannot run the simulator.");'),
     ('throw new Error("데이터 형식 오류")', 'throw new Error("unexpected data format")'),
     ('throw new Error("사용 가능한 주봉이 없습니다")', 'throw new Error("no usable weekly candles")'),
+    ("  /* 달력 기준 5차 반감기 예상일(4차 + 1,458일). 모든 페이지의 D-day·예상일 표기가 이 값을 쓴다.",
+     "  /* Calendar-based date of the 5th halving (4th + 1,458 days). Every page uses this for D-day and the estimate."),
+    ("     블록 높이로 보정한 추정일은 별도 줄(hvBlockEst)에 표기한다. */",
+     "     The block-height adjusted estimate is shown on a separate line (hvBlockEst). */"),
+    ("    /* 주 표기(D-day·예상일)는 달력 기준 2028-05-16 하나로 통일한다. */",
+     "    /* The headline D-day and date use the calendar date 2028-05-16. */"),
+    ("    /* 블록 높이·최근 평균 블록 시간으로 보정한 추정일은 별도 줄에 함께 적는다. */",
+     "    /* The block-height and average-block-time estimate is shown on its own line. */"),
+    ('" (블록 보정)"', '" (block-adjusted)"'),
     ("/* 구형 브라우저 */", "/* old browsers */"),
     ('setText("hvSimRule", "과거 가격 데이터를 불러오지 못했습니다. 새로고침하거나 잠시 뒤 다시 시도해 주세요.");',
      'setText("hvSimRule", "Could not load the historical price data. Reload or try again in a moment.");'),

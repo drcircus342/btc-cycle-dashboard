@@ -12,8 +12,8 @@
 <meta name="google-adsense-account" content="ca-pub-5269886012356494">
 <meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
 <meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
-<title>비트코인 사이클 대시보드 | 파워법칙 레인보우·200주선·MVRV Z·파이 사이클 | 비트사이클</title>
-<meta name="description" content="파워법칙 레인보우 차트(2030년까지 투영·반감기 선), 200주 이동평균과 4년선, Mayer Multiple, MVRV Z-Score, Pi Cycle, 공포·탐욕 지수를 신호등 색으로 한 화면에 모았습니다. CoinMetrics 일별 데이터로 직접 계산하는 무료 비트코인 사이클 대시보드.">
+<title>비트코인 사이클 대시보드 | 레인보우·200주 이동평균·MVRV Z·공포탐욕지수 | 비트사이클</title>
+<meta name="description" content="파워법칙 레인보우(2030년까지 투영)·200주 이동평균과 4년선·Mayer Multiple·MVRV Z-Score·Pi Cycle·공포탐욕지수를 신호등 색으로 한 화면에 모은 무료 비트코인 사이클 대시보드입니다. CoinMetrics 일별 데이터로 직접 계산합니다.">
 <meta name="keywords" content="비트코인 사이클, 파워법칙 레인보우, 파워 로우 차트, 레인보우 차트, 200주 이동평균, 4년선, Mayer Multiple, MVRV Z-Score, 파이 사이클, 공포탐욕지수, 반감기 사이클, 비트코인 대시보드">
 <meta name="author" content="김치용 | 비트사이클 운영자">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -24,7 +24,7 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="비트사이클">
-<meta property="og:title" content="비트코인 사이클 대시보드 | 파워법칙 레인보우·200주선·MVRV Z·파이 사이클 | 비트사이클">
+<meta property="og:title" content="비트코인 사이클 대시보드 | 레인보우·200주 이동평균·MVRV Z·공포탐욕지수 | 비트사이클">
 <meta property="og:description" content="파워법칙 레인보우(2030년까지)·200주선·Mayer·MVRV Z·Pi Cycle·공포탐욕을 신호등 색으로 한눈에 봅니다.">
 <meta property="og:url" content="https://www.bitcyclelab.com/">
 <meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
@@ -93,6 +93,11 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "공포탐욕지수는 오늘 몇 점인가요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "상단 요약 타일의 공포·탐욕지수는 alternative.me 값을 페이지를 열 때마다 조회합니다. 0~24 극단적 공포, 25~49 공포, 50~74 탐욕, 75~100 극단적 탐욕으로 읽고, 다른 지표와 방향이 같은지 함께 봅니다."}
+        },
         {
           "@type": "Question",
           "name": "파워법칙 레인보우 차트는 어떻게 읽나요?",
@@ -184,33 +189,33 @@
       <div class="price-panel">
         <div class="card price-main">
           <div class="price-label">비트코인(BTC) 현재가</div>
-          <div class="price-value" id="btcUsd">$46,872</div>
-          <div class="price-krw" id="btcKrw">₩62,254,787</div>
+          <div class="price-value" id="btcUsd">$47,010</div>
+          <div class="price-krw" id="btcKrw">₩62,314,583</div>
           <div class="price-meta">
-            <span class="badge badge-down" id="btcChange">-3.79% (24시간)</span>
+            <span class="badge badge-down" id="btcChange">— (24시간)</span>
             <button class="btn btn-sm btn-ghost" id="refreshBtn" type="button" data-refresh>↻ 새로고침</button>
           </div>
           <div class="data-status">
             <span class="dot stale" id="dataStatus"></span>
-            <span id="dataStatusText">기준 데이터(마지막 성공값)</span>
+            <span id="dataStatusText">기준 데이터(마지막 성공값) · 2026.12.10 종가 기준</span>
           </div>
         </div>
 
         <div class="card stat">
           <div class="stat-label">현재가 기준 ATH 대비 낙폭</div>
-          <div class="stat-value down" id="athMdd">-62.9%</div>
+          <div class="stat-value down" id="athMdd">-62.7%</div>
           <div class="kv"><span>최고가</span><span id="athUsd">$126,080</span></div>
           <div class="kv"><span>고점 시점</span><span id="athDate">2025.10.06 고점</span></div>
           <div class="kv"><span>경과</span><span id="athDays">431일</span></div>
-          <p class="stat-ref">현재가 기준 · <span id="athRefAt">2026.12.10</span> 시세</p>
+          <p class="stat-ref">현재가 기준 · <span id="athRefAt">2026.12.10 종가</span> 시세</p>
         </div>
 
         <div class="card stat">
           <div class="stat-label">4차 반감기 이후 경과</div>
-          <div class="stat-value" id="cycDays">964일</div>
+          <div class="stat-value" id="cycDays">965일</div>
           <div class="kv"><span>4년 사이클 진행</span><span id="cycHalvingPct">66%</span></div>
           <div class="kv"><span>다음 반감기</span><span>2028.05.16</span></div>
-          <div class="kv"><span>남은 기간</span><span id="cycToHalving">523일</span></div>
+          <div class="kv"><span>남은 기간</span><span id="cycToHalving">522일</span></div>
           <p class="stat-ref"><a href="/halving.html">반감기 사이클 자세히 보기 →</a></p>
         </div>
       </div>
@@ -255,10 +260,7 @@
         </a>
       </div>
 
-      <div class="ad-slot" aria-hidden="true">
-        <span class="ad-label">ADVERTISEMENT</span>
-        애드센스 승인 후 이 자리에 광고가 표시됩니다
-      </div>
+      <div class="ad-slot" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -502,15 +504,19 @@
           <h3>200주 이동평균 아래는 무슨 의미인가요?</h3>
           <p class="small muted mb-0">4년 사이클의 장기 비용선처럼 쓰이는 1,400일 평균입니다. 아래로 내려간 기간은 2015년, 2018~2019년, 2020년 3월, 2022년으로 길지 않았고 대부분 사이클 바닥 부근이었습니다. 이번처럼 오래 머무는 경우도 있어 시점을 단정할 수는 없습니다.</p>
         </div>
+      
+        <div class="card">
+          <h3>공포탐욕지수는 오늘 몇 점인가요?</h3>
+          <p class="small muted mb-0">
+            상단 요약 타일의 공포·탐욕지수는 alternative.me 값을 페이지를 열 때마다 조회합니다. 0~24 극단적 공포, 25~49 공포, 50~74 탐욕, 75~100 극단적 탐욕으로 읽고, 다른 지표와 방향이 같은지 함께 봅니다.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
   <div class="wrap">
-    <div class="ad-slot" aria-hidden="true">
-      <span class="ad-label">ADVERTISEMENT</span>
-      애드센스 승인 후 이 자리에 광고가 표시됩니다
-    </div>
+    <div class="ad-slot" aria-hidden="true"></div>
 
     <div class="disclaimer-box">
       <strong>투자 유의</strong> — 이 사이트의 모든 수치와 글은 정보 제공 목적이며, 특정 자산의 매수·매도 권유가 아닙니다.
@@ -552,7 +558,7 @@
           <li><a href="/guides/">가이드</a></li>
           <li><a href="/about.html">소개·데이터 출처</a></li>
           <li><a href="/contact.html">문의하기</a></li>
-          <li><a href="/privacy.html">개인정보처리방침</a> · <a href="/privacy.html#terms">이용약관</a></li>
+          <li><a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">이용약관</a></li>
         </ul>
       </div>
     </div>
@@ -562,7 +568,7 @@
     </p>
     <div class="footer-bottom">
       <span>데이터: CoinMetrics Community API · CoinGecko · alternative.me</span>
-      <span><a href="/privacy.html">개인정보처리방침</a> · <a href="/privacy.html#terms">이용약관</a> · <a href="/about.html">운영자 정보</a></span>
+      <span><a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">이용약관</a> · <a href="/about.html">운영자 정보</a></span>
     </div>
   </div>
 </footer>

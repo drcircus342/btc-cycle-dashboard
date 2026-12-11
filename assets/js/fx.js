@@ -14,8 +14,8 @@
   var TTL_MS = 1000 * 60 * 10;            /* 10분: 이 시간 안에는 페이지 사이에서 같은 값 */
   var MAX_AGE_MS = 1000 * 60 * 60 * 24 * 3;
 
-  /* 마지막 확인 기준값 (2026-12-09 18:13 KST, CoinGecko). btc-data.js의 FALLBACK과 같은 값. */
-  var FALLBACK = { rate: 1321, at: "2026-12-09T18:13:00+09:00" };
+  /* 마지막 확인 기준값 (2026-12-11 KST, CoinGecko). btc-data.js의 FALLBACK과 같은 값. */
+  var FALLBACK = { rate: 1326, at: "2026-12-11T17:30:00+09:00" };
 
   var listeners = [];
 

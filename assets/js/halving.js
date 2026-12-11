@@ -15,6 +15,9 @@
   var HALVING_BLOCK_FROM = 840000;      /* 4차 반감기 블록 */
   var HALVING_BLOCK_TO = 1050000;       /* 5차 반감기 블록 */
   var HALVING_DATE_FROM = "2024-04-20";
+  /* 달력 기준 5차 반감기 예상일(4차 + 1,458일). 모든 페이지의 D-day·예상일 표기가 이 값을 쓴다.
+     블록 높이로 보정한 추정일은 별도 줄(hvBlockEst)에 표기한다. */
+  var HALVING_DATE_TO = "2028-05-16";
   var NEXT_REWARD = 1.5625;             /* 5차 반감기 블록 보상 (BTC) */
   var BLOCK_MS = 600000;                /* 10분 */
   var DAY_MS = 86400000;
@@ -158,14 +161,17 @@
     var sinceBlock = height - HALVING_BLOCK_FROM;
     var remainBlock = HALVING_BLOCK_TO - height;
     var progress = clamp((sinceBlock / (HALVING_BLOCK_TO - HALVING_BLOCK_FROM)) * 100, 0, 100);
-    var remainMs = remainBlock * avgMin * 60000;
-    var estDate = new Date(now + remainMs);
-    /* 남은 날짜는 '오늘(KST) 0시 → 예상 날짜'로 세어 D-day 표기와 맞춘다. */
-    var estKst = new Date(estDate.getTime() + 9 * 3600000);
-    var estDays = Math.max(0, Math.round((Date.UTC(estKst.getUTCFullYear(), estKst.getUTCMonth(), estKst.getUTCDate()) - kstToday) / DAY_MS));
-
-    var estY = estDate.getUTCFullYear(), estM = estDate.getUTCMonth() + 1, estD = estDate.getUTCDate();
+    /* 주 표기(D-day·예상일)는 달력 기준 2028-05-16 하나로 통일한다. */
+    var target = dateOf(HALVING_DATE_TO);
+    var estDays = Math.max(0, Math.round((target.getTime() - kstToday) / DAY_MS));
+    var estY = target.getUTCFullYear(), estM = target.getUTCMonth() + 1, estD = target.getUTCDate();
     var estYmd = estY + "." + pad2(estM) + "." + pad2(estD);
+
+    /* 블록 높이·최근 평균 블록 시간으로 보정한 추정일은 별도 줄에 함께 적는다. */
+    var blkDate = new Date(now + remainBlock * avgMin * 60000);
+    var blkKst = new Date(blkDate.getTime() + 9 * 3600000);
+    var blkDays = Math.max(0, Math.round((Date.UTC(blkKst.getUTCFullYear(), blkKst.getUTCMonth(), blkKst.getUTCDate()) - kstToday) / DAY_MS));
+    var blkYmd = blkDate.getUTCFullYear() + "." + pad2(blkDate.getUTCMonth() + 1) + "." + pad2(blkDate.getUTCDate());
     var lvEn = String(document.documentElement.lang || "ko").toLowerCase().indexOf("en") === 0;
     var monthName = ["", "1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"][estM];
     var enMonth = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][estM];
@@ -175,6 +181,7 @@
     setText("hvEstMonth", lvEn ? ("mid " + enMonth + " " + estY) : (estY + "년 " + monthName + " 중순"));
     setText("hvExDate", estYmd);
     setText("hvExDday", "D-" + fmtInt(estDays));
+    setText("hvBlockEst", lvEn ? (blkYmd + " · D-" + fmtInt(blkDays) + " (block-adjusted)") : (blkYmd + " · D-" + fmtInt(blkDays) + " (블록 보정)"));
     setText("hvProgress", progress.toFixed(1) + "%");
     var bar = $("hvBar");
     if (bar) bar.style.width = progress.toFixed(2) + "%";

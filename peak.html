@@ -12,8 +12,8 @@
 <meta name="google-adsense-account" content="ca-pub-5269886012356494">
 <meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
 <meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
-<title>비트코인 꼭지 예측 | 과열 점수·MVRV·Puell·공포탐욕 | 비트사이클</title>
-<meta name="description" content="MVRV·Puell·Pi Cycle·200주선·공포탐욕·NUPL·펀딩비 7종을 가중 합산한 과열 점수(0~100)와 구간 판정, 사이클 상승 배수 목표가, 피보나치 확장, 분할 익절 계산기. 반영한 지표 수와 마지막 갱신 시각을 함께 보여 줍니다.">
+<title>비트코인 꼭지 예측 | 과열 점수 계산기·MVRV·공포탐욕지수 | 비트사이클</title>
+<meta name="description" content="MVRV·Puell·Pi Cycle·200주선·공포탐욕지수·NUPL·펀딩비 7종을 가중 합산한 과열 점수(0~100) 계산기입니다. 구간 판정, 사이클 상승 배수 목표가, 피보나치 확장, 분할 익절 계산기와 반영 지표 수·갱신 시각을 함께 보여 줍니다.">
 <meta name="keywords" content="비트코인 꼭지, 꼭지 예측, 비트코인 고점, MVRV Z-Score, Puell Multiple, Pi Cycle Top, 200주 이동평균, 공포탐욕지수, NUPL, 펀딩비, 피보나치 확장, 분할 익절, 사이클 상승 배수">
 <meta name="author" content="김치용 | 비트사이클 운영자">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -24,14 +24,14 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="비트사이클">
-<meta property="og:title" content="비트코인 꼭지 예측 | 과열 점수·MVRV·Puell·공포탐욕 | 비트사이클">
-<meta property="og:description" content="MVRV·Puell·Pi Cycle·200주선·공포탐욕·NUPL·펀딩비 7종을 가중 합산한 과열 점수(0~100)와 구간 판정, 사이클 상승 배수 목표가, 피보나치 확장, 분할 익절 계산기. 반영한 지표 수와 마지막 갱신 시각을 함께 보여 줍니다.">
+<meta property="og:title" content="비트코인 꼭지 예측 | 과열 점수 계산기·MVRV·공포탐욕지수 | 비트사이클">
+<meta property="og:description" content="MVRV·Puell·Pi Cycle·200주선·공포탐욕지수·NUPL·펀딩비 7종을 가중 합산한 과열 점수(0~100) 계산기입니다. 구간 판정, 사이클 상승 배수 목표가, 피보나치 확장, 분할 익절 계산기와 반영 지표 수·갱신 시각을 함께 보여 줍니다.">
 <meta property="og:url" content="https://www.bitcyclelab.com/peak.html">
 <meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="비트코인 꼭지 예측 대시보드">
-<meta name="twitter:description" content="MVRV·Puell·Pi Cycle·200주선·공포탐욕·NUPL·펀딩비 7종을 가중 합산한 과열 점수(0~100)와 구간 판정, 사이클 상승 배수 목표가, 피보나치 확장, 분할 익절 계산기. 반영한 지표 수와 마지막 갱신 시각을 함께 보여 줍니다.">
+<meta name="twitter:description" content="MVRV·Puell·Pi Cycle·200주선·공포탐욕지수·NUPL·펀딩비 7종을 가중 합산한 과열 점수(0~100) 계산기입니다. 구간 판정, 사이클 상승 배수 목표가, 피보나치 확장, 분할 익절 계산기와 반영 지표 수·갱신 시각을 함께 보여 줍니다.">
 <meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
 
 <meta name="theme-color" content="#080b12">
@@ -113,6 +113,11 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "공포탐욕지수는 오늘 값을 어떻게 확인하나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "지표 7종 가운데 공포·탐욕지수와 200주선 배수는 alternative.me와 시세 데이터에서 자동 조회합니다. 페이지를 열 때마다 갱신되며, 값이 늦게 반영되면 마지막 확인값과 시각을 함께 표시합니다."}
+        },
         {
           "@type": "Question",
           "name": "과열 점수는 어떻게 계산하나요?",
@@ -232,9 +237,10 @@
 
       <div class="grid grid-2">
         <!-- 종합 점수 -->
-        <div class="card pk-score-card">
+        <div class="card pk-score-card is-lowcov">
           <div class="result-label">과열 점수 · 0~100</div>
           <div class="pk-score-num"><span id="pkScore">3</span><small>/ 100</small><span class="badge pk-cov-badge" id="pkCoverageBadge" hidden>부분 반영</span></div>
+          <p class="pk-score-min" id="pkScoreMin">지표 4종 이상 입력 시 참고 점수를 표시합니다. 지금은 <b id="pkScoreMinN">2/7종</b>만 반영됐습니다. 아래에서 MVRV·Puell·Pi Cycle·NUPL·펀딩비를 입력해 보세요.</p>
           <div class="pk-verdict is-1" id="pkVerdict">저점·축적 구간</div>
           <p class="bs-caveat"><strong>통계적 확률·매수/매도 신호 아님</strong> — 역대 고점에서 관측된 과열 조건과 지금이 얼마나 비슷한지를 0~100으로 나타낸 점수입니다.</p>
           <p class="pk-coverage" id="pkCoverage">반영 2/7종 · 미입력 5종은 계산 제외</p>
@@ -272,14 +278,14 @@
         <div class="card pk-now">
           <div class="pk-now-row">
             <span class="pk-now-label">비트코인 현재가</span>
-            <span class="pk-now-value" id="pkPriceUsd">$48,406</span>
-            <span class="pk-now-sub" id="pkPriceKrw">₩63,949,594 · 1달러 1,321원</span>
+            <span class="pk-now-value" id="pkPriceUsd">$47,010</span>
+            <span class="pk-now-sub" id="pkPriceKrw">₩62,314,583 · 1달러 1,326원</span>
           </div>
 
           <div class="pk-now-row">
             <span class="pk-now-label">직전 사상 최고가 대비</span>
-            <span class="pk-now-value down" id="pkAthGap">-61.6%</span>
-            <span class="pk-now-sub">ATH $126,080 (2025.10.06) · 회복에 <strong id="pkRecover">+160.5%</strong></span>
+            <span class="pk-now-value down" id="pkAthGap">-62.7%</span>
+            <span class="pk-now-sub">ATH $126,080 (2025.10.06) · 회복에 <strong id="pkRecover">+168.2%</strong></span>
           </div>
 
           <div class="pk-now-row">
@@ -292,8 +298,8 @@
           </div>
 
           <div class="pk-now-foot">
-            <span class="data-status" id="pkStatus"><i class="dot stale"></i><span id="pkStatusText">기준 데이터(마지막 성공값) · 2026.12.09 18:13 기준</span></span>
-            <span class="tiny muted">고점 후 <span id="pkSinceAth">429</span>일</span>
+            <span class="data-status" id="pkStatus"><i class="dot stale"></i><span id="pkStatusText">기준 데이터(마지막 성공값) · 2026.12.10 종가 기준</span></span>
+            <span class="tiny muted">고점 후 <span id="pkSinceAth">431</span>일</span>
           </div>
           <p class="small muted mt-1 mb-0">
             예상 목표 고점은 아래 <a href="#multiple">사이클 상승 배수</a>에서 정한 값입니다.
@@ -314,7 +320,7 @@
           <span class="badge" id="pkSourceBadge">자동 2종 · 입력 0종 · 미입력 5종</span>
         </div>
 
-        <div id="pkIndicators"><div class="pk-ind is-empty" data-ind="mvrv"><div class="pk-ind-head"><div class="pk-ind-name">MVRV Z-Score<span class="pk-tag pk-tag-empty" data-tag="mvrv">미입력 · 계산 제외</span></div><div class="pk-ind-val"><input class="input" id="ind-mvrv" type="number" inputmode="decimal" min="-1.5" max="9" step="0.1" value="" placeholder="미입력" aria-label="MVRV Z-Score 값"><span class="unit">Z</span></div></div><div class="pk-ind-range"><input type="range" id="rng-mvrv" min="-1.5" max="9" step="0.1" value="-1.5" aria-label="MVRV Z-Score 조절"><span class="pk-ind-pts" id="pts-mvrv">계산 제외</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">기여도</span><div class="pk-ind-track"><i id="bar-mvrv" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-mvrv">0 이하 저평가 · 4 이상 과열 · 7 이상 극단 과열</span><span class="pk-ind-src"><a href="guides/mvrv-z-score.html">원리</a> · <a href="https://www.bitcoinmagazinepro.com/charts/mvrv-zscore/" target="_blank" rel="noopener noreferrer">값 확인</a></span></div></div><div class="pk-ind is-empty" data-ind="puell"><div class="pk-ind-head"><div class="pk-ind-name">Puell Multiple<span class="pk-tag pk-tag-empty" data-tag="puell">미입력 · 계산 제외</span></div><div class="pk-ind-val"><input class="input" id="ind-puell" type="number" inputmode="decimal" min="0.2" max="6" step="0.1" value="" placeholder="미입력" aria-label="Puell Multiple 값"><span class="unit">×</span></div></div><div class="pk-ind-range"><input type="range" id="rng-puell" min="0.2" max="6" step="0.1" value="0.2" aria-label="Puell Multiple 조절"><span class="pk-ind-pts" id="pts-puell">계산 제외</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">기여도</span><div class="pk-ind-track"><i id="bar-puell" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-puell">0.5 이하 항복 · 4 이상 과열</span><span class="pk-ind-src"><a href="guides/puell-multiple.html">원리</a> · <a href="https://www.bitcoinmagazinepro.com/charts/puell-multiple/" target="_blank" rel="noopener noreferrer">값 확인</a></span></div></div><div class="pk-ind is-empty" data-ind="pi"><div class="pk-ind-head"><div class="pk-ind-name">Pi Cycle Top 비율<span class="pk-tag pk-tag-empty" data-tag="pi">미입력 · 계산 제외</span></div><div class="pk-ind-val"><input class="input" id="ind-pi" type="number" inputmode="decimal" min="0.2" max="1.2" step="0.01" value="" placeholder="미입력" aria-label="Pi Cycle Top 비율 값"></div></div><div class="pk-ind-range"><input type="range" id="rng-pi" min="0.2" max="1.2" step="0.01" value="0.2" aria-label="Pi Cycle Top 비율 조절"><span class="pk-ind-pts" id="pts-pi">계산 제외</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">기여도</span><div class="pk-ind-track"><i id="bar-pi" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-pi">111일선 ÷ (350일선×2) · 1.0 이상이면 신호</span><span class="pk-ind-src"><a href="guides/pi-cycle-bottom.html">원리</a> · <a href="https://www.bitcoinmagazinepro.com/charts/pi-cycle-top-indicator/" target="_blank" rel="noopener noreferrer">값 확인</a></span></div></div><div class="pk-ind" data-ind="ma"><div class="pk-ind-head"><div class="pk-ind-name">200주선 대비 배수<span class="pk-tag pk-tag-auto" data-tag="ma">자동</span></div><div class="pk-ind-val"><input class="input" id="ind-ma" type="number" inputmode="decimal" min="0.3" max="6" step="0.05" value="0.71" placeholder="자동 조회" aria-label="200주선 대비 배수 값"><span class="unit">×</span></div></div><div class="pk-ind-range"><input type="range" id="rng-ma" min="0.3" max="6" step="0.05" value="0.71" aria-label="200주선 대비 배수 조절"><span class="pk-ind-pts" id="pts-ma">0.7 / 14점</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">기여도</span><div class="pk-ind-track"><i id="bar-ma" style="width: 5.2%;"></i></div></div><div class="pk-ind-foot"><span id="hint-ma">200주선 $68,467 · 자동 계산(저장값) · 3배 이상 과열</span><span class="pk-ind-src"><a href="guides/200-week-moving-average.html">원리</a> · <button class="pk-auto-btn" type="button" id="auto-ma">자동값 0.71배</button></span></div></div><div class="pk-ind" data-ind="fng"><div class="pk-ind-head"><div class="pk-ind-name">공포·탐욕지수<span class="pk-tag pk-tag-auto" data-tag="fng">자동</span></div><div class="pk-ind-val"><input class="input" id="ind-fng" type="number" inputmode="decimal" min="0" max="100" step="1" value="5" placeholder="자동 조회" aria-label="공포·탐욕지수 값"></div></div><div class="pk-ind-range"><input type="range" id="rng-fng" min="0" max="100" step="1" value="5" aria-label="공포·탐욕지수 조절"><span class="pk-ind-pts" id="pts-fng">0.0 / 12점</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">기여도</span><div class="pk-ind-track"><i id="bar-fng" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-fng">자동 조회 5 (극단적 공포) · 12월 9일 기준</span><span class="pk-ind-src"><a href="guides/fear-greed-index.html">원리</a> · <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer">값 확인</a> · <button class="pk-auto-btn" type="button" id="auto-fng">자동값 5</button></span></div></div><div class="pk-ind is-empty" data-ind="nupl"><div class="pk-ind-head"><div class="pk-ind-name">NUPL (장기보유자 수익성)<span class="pk-tag pk-tag-empty" data-tag="nupl">미입력 · 계산 제외</span></div><div class="pk-ind-val"><input class="input" id="ind-nupl" type="number" inputmode="decimal" min="-0.5" max="1" step="0.01" value="" placeholder="미입력" aria-label="NUPL (장기보유자 수익성) 값"></div></div><div class="pk-ind-range"><input type="range" id="rng-nupl" min="-0.5" max="1" step="0.01" value="-0.5" aria-label="NUPL (장기보유자 수익성) 조절"><span class="pk-ind-pts" id="pts-nupl">계산 제외</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">기여도</span><div class="pk-ind-track"><i id="bar-nupl" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-nupl">0 이하 항복 · 0.75 이상 과열 (LTH-SOPR도 같은 방향)</span><span class="pk-ind-src"><a href="https://www.bitcoinmagazinepro.com/charts/relative-unrealized-profit--loss/" target="_blank" rel="noopener noreferrer">값 확인</a></span></div></div><div class="pk-ind is-empty" data-ind="funding"><div class="pk-ind-head"><div class="pk-ind-name">선물 펀딩비 (8시간)<span class="pk-tag pk-tag-empty" data-tag="funding">미입력 · 계산 제외</span></div><div class="pk-ind-val"><input class="input" id="ind-funding" type="number" inputmode="decimal" min="-0.05" max="0.2" step="0.005" value="" placeholder="미입력" aria-label="선물 펀딩비 (8시간) 값"><span class="unit">%</span></div></div><div class="pk-ind-range"><input type="range" id="rng-funding" min="-0.05" max="0.2" step="0.005" value="-0.05" aria-label="선물 펀딩비 (8시간) 조절"><span class="pk-ind-pts" id="pts-funding">계산 제외</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">기여도</span><div class="pk-ind-track"><i id="bar-funding" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-funding">0.05% 이상이면 롱 과열 · 연환산 50% 수준</span><span class="pk-ind-src"><a href="https://www.coinglass.com/FundingRate" target="_blank" rel="noopener noreferrer">값 확인</a></span></div></div></div>
+        <div id="pkIndicators"><div class="pk-ind is-empty" data-ind="mvrv"><div class="pk-ind-head"><div class="pk-ind-name">MVRV Z-Score<span class="pk-tag pk-tag-empty" data-tag="mvrv">미입력 · 계산 제외</span></div><div class="pk-ind-val"><input class="input" id="ind-mvrv" type="number" inputmode="decimal" min="-1.5" max="9" step="0.1" value="" placeholder="미입력" aria-label="MVRV Z-Score 값"><span class="unit">Z</span></div></div><div class="pk-ind-range"><input type="range" id="rng-mvrv" min="-1.5" max="9" step="0.1" value="-1.5" aria-label="MVRV Z-Score 조절"><span class="pk-ind-pts" id="pts-mvrv">계산 제외</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">기여도</span><div class="pk-ind-track"><i id="bar-mvrv" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-mvrv">0 이하 저평가 · 2~3 분할 매도 검토 · 3 이상 강한 과열</span><span class="pk-ind-src"><a href="guides/mvrv-z-score.html">원리</a> · <a href="https://www.bitcoinmagazinepro.com/charts/mvrv-zscore/" target="_blank" rel="noopener noreferrer">값 확인</a></span></div></div><div class="pk-ind is-empty" data-ind="puell"><div class="pk-ind-head"><div class="pk-ind-name">Puell Multiple<span class="pk-tag pk-tag-empty" data-tag="puell">미입력 · 계산 제외</span></div><div class="pk-ind-val"><input class="input" id="ind-puell" type="number" inputmode="decimal" min="0.2" max="6" step="0.1" value="" placeholder="미입력" aria-label="Puell Multiple 값"><span class="unit">×</span></div></div><div class="pk-ind-range"><input type="range" id="rng-puell" min="0.2" max="6" step="0.1" value="0.2" aria-label="Puell Multiple 조절"><span class="pk-ind-pts" id="pts-puell">계산 제외</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">기여도</span><div class="pk-ind-track"><i id="bar-puell" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-puell">0.5 이하 항복 · 4 이상 과열</span><span class="pk-ind-src"><a href="guides/puell-multiple.html">원리</a> · <a href="https://www.bitcoinmagazinepro.com/charts/puell-multiple/" target="_blank" rel="noopener noreferrer">값 확인</a></span></div></div><div class="pk-ind is-empty" data-ind="pi"><div class="pk-ind-head"><div class="pk-ind-name">Pi Cycle Top 비율<span class="pk-tag pk-tag-empty" data-tag="pi">미입력 · 계산 제외</span></div><div class="pk-ind-val"><input class="input" id="ind-pi" type="number" inputmode="decimal" min="0.2" max="1.2" step="0.01" value="" placeholder="미입력" aria-label="Pi Cycle Top 비율 값"></div></div><div class="pk-ind-range"><input type="range" id="rng-pi" min="0.2" max="1.2" step="0.01" value="0.2" aria-label="Pi Cycle Top 비율 조절"><span class="pk-ind-pts" id="pts-pi">계산 제외</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">기여도</span><div class="pk-ind-track"><i id="bar-pi" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-pi">111일선 ÷ (350일선×2) · 1.0 이상이면 신호</span><span class="pk-ind-src"><a href="guides/pi-cycle-bottom.html">원리</a> · <a href="https://www.bitcoinmagazinepro.com/charts/pi-cycle-top-indicator/" target="_blank" rel="noopener noreferrer">값 확인</a></span></div></div><div class="pk-ind" data-ind="ma"><div class="pk-ind-head"><div class="pk-ind-name">200주선 대비 배수<span class="pk-tag pk-tag-auto" data-tag="ma">자동</span></div><div class="pk-ind-val"><input class="input" id="ind-ma" type="number" inputmode="decimal" min="0.3" max="6" step="0.05" value="0.69" placeholder="자동 조회" aria-label="200주선 대비 배수 값"><span class="unit">×</span></div></div><div class="pk-ind-range"><input type="range" id="rng-ma" min="0.3" max="6" step="0.05" value="0.69" aria-label="200주선 대비 배수 조절"><span class="pk-ind-pts" id="pts-ma">0.7 / 14점</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">기여도</span><div class="pk-ind-track"><i id="bar-ma" style="width: 5.2%;"></i></div></div><div class="pk-ind-foot"><span id="hint-ma">200주선 $68,544 · 자동 계산(저장값) · 3배 이상 과열</span><span class="pk-ind-src"><a href="guides/200-week-moving-average.html">원리</a> · <button class="pk-auto-btn" type="button" id="auto-ma">자동값 0.69배</button></span></div></div><div class="pk-ind" data-ind="fng"><div class="pk-ind-head"><div class="pk-ind-name">공포·탐욕지수<span class="pk-tag pk-tag-auto" data-tag="fng">자동</span></div><div class="pk-ind-val"><input class="input" id="ind-fng" type="number" inputmode="decimal" min="0" max="100" step="1" value="5" placeholder="자동 조회" aria-label="공포·탐욕지수 값"></div></div><div class="pk-ind-range"><input type="range" id="rng-fng" min="0" max="100" step="1" value="5" aria-label="공포·탐욕지수 조절"><span class="pk-ind-pts" id="pts-fng">0.0 / 12점</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">기여도</span><div class="pk-ind-track"><i id="bar-fng" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-fng">자동 조회 5 (극단적 공포) · 12월 9일 기준</span><span class="pk-ind-src"><a href="guides/fear-greed-index.html">원리</a> · <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer">값 확인</a> · <button class="pk-auto-btn" type="button" id="auto-fng">자동값 5</button></span></div></div><div class="pk-ind is-empty" data-ind="nupl"><div class="pk-ind-head"><div class="pk-ind-name">NUPL (장기보유자 수익성)<span class="pk-tag pk-tag-empty" data-tag="nupl">미입력 · 계산 제외</span></div><div class="pk-ind-val"><input class="input" id="ind-nupl" type="number" inputmode="decimal" min="-0.5" max="1" step="0.01" value="" placeholder="미입력" aria-label="NUPL (장기보유자 수익성) 값"></div></div><div class="pk-ind-range"><input type="range" id="rng-nupl" min="-0.5" max="1" step="0.01" value="-0.5" aria-label="NUPL (장기보유자 수익성) 조절"><span class="pk-ind-pts" id="pts-nupl">계산 제외</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">기여도</span><div class="pk-ind-track"><i id="bar-nupl" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-nupl">0 이하 항복 · 0.75 이상 과열 (LTH-SOPR도 같은 방향)</span><span class="pk-ind-src"><a href="https://www.bitcoinmagazinepro.com/charts/relative-unrealized-profit--loss/" target="_blank" rel="noopener noreferrer">값 확인</a></span></div></div><div class="pk-ind is-empty" data-ind="funding"><div class="pk-ind-head"><div class="pk-ind-name">선물 펀딩비 (8시간)<span class="pk-tag pk-tag-empty" data-tag="funding">미입력 · 계산 제외</span></div><div class="pk-ind-val"><input class="input" id="ind-funding" type="number" inputmode="decimal" min="-0.05" max="0.2" step="0.005" value="" placeholder="미입력" aria-label="선물 펀딩비 (8시간) 값"><span class="unit">%</span></div></div><div class="pk-ind-range"><input type="range" id="rng-funding" min="-0.05" max="0.2" step="0.005" value="-0.05" aria-label="선물 펀딩비 (8시간) 조절"><span class="pk-ind-pts" id="pts-funding">계산 제외</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">기여도</span><div class="pk-ind-track"><i id="bar-funding" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-funding">0.05% 이상이면 롱 과열 · 연환산 50% 수준</span><span class="pk-ind-src"><a href="https://www.coinglass.com/FundingRate" target="_blank" rel="noopener noreferrer">값 확인</a></span></div></div></div>
 
         <div class="pk-model-note">
           <strong>가중치</strong> — MVRV Z-Score 20 · Puell Multiple 14 · Pi Cycle Top 비율 14 ·
@@ -565,7 +571,7 @@
             <li><strong>2.618</strong> — 강한 상승 사이클에서 마지막 목표로 참고합니다.</li>
           </ul>
           <p class="small muted mt-2 mb-0">
-            원화는 공통 환율로 환산한 참고값입니다. <span class="fx-note" id="fxSource">1달러 = 1,321원 · CoinGecko 시세 기준 · 2026.12.09 18:13 기준</span>
+            원화는 공통 환율로 환산한 참고값입니다. <span class="fx-note" id="fxSource">1달러 = 1,326원 · CoinGecko 시세 기준 · 2026.12.10 종가 기준</span>
           </p>
         </div>
 
@@ -1013,15 +1019,19 @@
             지표 값은 제공처마다 다르고 갱신도 늦습니다. 판단과 책임은 투자자 본인에게 있습니다.
           </p>
         </div>
+      
+        <div class="card">
+          <h3>공포탐욕지수는 오늘 값을 어떻게 확인하나요?</h3>
+          <p class="small muted mb-0">
+            지표 7종 가운데 공포·탐욕지수와 200주선 배수는 alternative.me와 시세 데이터에서 자동 조회합니다. 페이지를 열 때마다 갱신되며, 값이 늦게 반영되면 마지막 확인값과 시각을 함께 표시합니다.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
   <div class="wrap">
-    <div class="ad-slot" aria-hidden="true">
-      <span class="ad-label">ADVERTISEMENT</span>
-      애드센스 승인 후 이 자리에 광고가 표시됩니다
-    </div>
+    <div class="ad-slot" aria-hidden="true"></div>
 
     <div class="disclaimer-box">
       <strong>투자 유의</strong> — 이 대시보드는 정보 제공 목적의 계산 도구이며, 특정 자산의 매수·매도 권유가 아닙니다.
@@ -1062,7 +1072,7 @@
           <li><a href="/guides/">가이드</a></li>
           <li><a href="/about.html">소개·데이터 출처</a></li>
           <li><a href="/contact.html">문의하기</a></li>
-          <li><a href="/privacy.html">개인정보처리방침</a> · <a href="/privacy.html#terms">이용약관</a></li>
+          <li><a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">이용약관</a></li>
         </ul>
       </div>
     </div>
@@ -1072,7 +1082,7 @@
     </p>
     <div class="footer-bottom">
       <span>데이터: CoinGecko · Coinbase 일봉 · alternative.me · 역대 값은 공개 자료 정리</span>
-      <span><a href="/privacy.html">개인정보처리방침</a> · <a href="/privacy.html#terms">이용약관</a> · <a href="/about.html">운영자 정보</a></span>
+      <span><a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">이용약관</a> · <a href="/about.html">운영자 정보</a></span>
     </div>
   </div>
 </footer>

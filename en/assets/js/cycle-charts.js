@@ -602,12 +602,21 @@
     setLight("tile-pi", "tagPi", lvPi, LEVEL_TEXT[lvPi]);
   }
 
+  /* D-day·경과일은 데이터 기준일이 아니라 오늘(KST)로 센다. halving.html 카운트다운과 같은 기준. */
+  function kstTodayMs() {
+    var d = new Date(Date.now() + 9 * 3600000);
+    return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  }
+  function daysTo(utcMs) { return Math.round((utcMs - kstTodayMs()) / 86400000); }
+
   function paintSummary() {
     var n = DATA.now;
+    var sinceDays = -daysTo(Date.UTC(2024, 3, 20));      /* 4차 반감기 2024-04-20 */
+    var toHalving = daysTo(Date.UTC(2028, 4, 16));       /* 5차 반감기 2028-05-16 */
 
-    setText("cycDays", n.daysSinceHalving.toLocaleString(EN ? "en-US" : "ko-KR") + TX.day);
-    setText("cycHalvingPct", Math.round(n.daysSinceHalving / 1458 * 100) + "%");
-    setText("cycToHalving", n.daysToHalving.toLocaleString(EN ? "en-US" : "ko-KR") + TX.day);
+    setText("cycDays", sinceDays.toLocaleString(EN ? "en-US" : "ko-KR") + TX.day);
+    setText("cycHalvingPct", Math.round(sinceDays / 1458 * 100) + "%");
+    setText("cycToHalving", toHalving.toLocaleString(EN ? "en-US" : "ko-KR") + TX.day);
 
     setText("sumBand", TX.band.replace("{b}", bandLabel(n.band)));
     setText("sumBandVal", n.ratioTrend.toFixed(2) + TX.x);

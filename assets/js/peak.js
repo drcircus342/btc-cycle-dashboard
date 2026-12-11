@@ -19,7 +19,7 @@
   var CYCLE_LOW = 40832;
   var LANG = String(document.documentElement.lang || "ko").toLowerCase().indexOf("en") === 0 ? "en" : "ko";
   /* 환율은 fx.js의 공유 캐시를 쓴다(메인·알트코인 페이지와 같은 값이 보이도록). */
-  var FX_FALLBACK = window.FX ? window.FX.FALLBACK.rate : 1321;
+  var FX_FALLBACK = window.FX ? window.FX.FALLBACK.rate : 1326;
   var MA_FALLBACK = 68467;          // 2026-12-09 Coinbase 일봉으로 계산한 200주선(주봉 종가 평균)
   var FNG_FALLBACK = 5;             // 2026-12-09 18:13 KST alternative.me
 
@@ -78,7 +78,7 @@
       def: 0,
       auto: false,
       score: function (v) { return clamp((v + 1) / 8 * 100, 0, 100); },
-      guide: "0 이하 저평가 · 4 이상 과열 · 7 이상 극단 과열",
+      guide: "0 이하 저평가 · 2~3 분할 매도 검토 · 3 이상 강한 과열",
       src: '<a href="guides/mvrv-z-score.html">원리</a> · <a href="https://www.bitcoinmagazinepro.com/charts/mvrv-zscore/" target="_blank" rel="noopener noreferrer">값 확인</a>',
       peaks: [9.5, 7.4, 3.9]
     },
@@ -392,6 +392,15 @@
     setText("pkRefScoreNow", total === null ? "—" : total.toFixed(0));
 
     var n = providedCount();
+
+    /* 반영 지표가 4종 미만이면 점수 숫자를 숨기고 안내 문구를 보여 준다(오해 방지). */
+    var lowCov = n < 4;
+    var card = $("pkScore") ? $("pkScore").closest(".pk-score-card") : null;
+    if (card) card.classList.toggle("is-lowcov", lowCov);
+    var minEl = $("pkScoreMin");
+    if (minEl) minEl.hidden = !lowCov;
+    if (lowCov) setText("pkScoreMinN", LANG === "en" ? n + "/" + IND.length + " metrics" : n + "/" + IND.length + "종");
+
     setText("pkCoverage", LANG === "en"
       ? "Using " + n + "/" + IND.length + " · " + (IND.length - n) + " not set, excluded"
       : "반영 " + n + "/" + IND.length + "종 · 미입력 " + (IND.length - n) + "종은 계산 제외");

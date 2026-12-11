@@ -194,7 +194,7 @@
           <p>
             The 200-week moving average is the plain average of the last 200 weekly closes. 200 weeks is 1,400 days,
             about three years and ten months — almost exactly one halving cycle. That is why it clears out short-term
-            noise and shows the centre price of the whole cycle. In December 2026 the line sits near <strong>$65,000</strong>
+            noise and shows the centre price of the whole cycle. In December 2026 the line sits near <strong>$68,500</strong>
             and is still rising slowly.
           </p>
           <blockquote>
@@ -211,7 +211,7 @@
             In December 2026 the close dropping out is from early 2023, around $25,000. If this week's close is $46,000,
             the line rises by (46,000 − 25,000) ÷ 200 = <strong>$105</strong> in a week, and by about
             <strong>$5,460</strong> over a year at the same rate. Check it the other way: price can sit still at $46,000
-            while the line climbs from $65,000 toward $70,000. Since 2020 the line has effectively never fallen.
+            while the line climbs from $68,500 toward $70,000. Since 2020 the line has effectively never fallen.
           </p>
           <div class="callout">
             <h3>The trap this creates</h3>
@@ -222,7 +222,7 @@
             </p>
           </div>
 
-          <h2 id="multiple">2. Reading it as a multiple: 0.63× and 2.31×</h2>
+          <h2 id="multiple">2. Reading it as a multiple: 0.69× and 2.31×</h2>
           <p>
             On a linear chart, fifteen years of a hundredfold rise flatten the recent range and distort the distance.
             So practitioners use <strong>price ÷ 200-week MA</strong>, the 200-week multiple.
@@ -231,8 +231,8 @@
             <p>200-week multiple = price ÷ 200-week moving average</p>
           </blockquote>
           <p>
-            Worked example: line $65,000, price $40,832 → 40,832 ÷ 65,000 = <strong>0.63×</strong>. The distance below the
-            line is 1 − 0.63 = <strong>-37%</strong>. If price were $150,000 the multiple would be 2.31×, and 2.31× is
+            Worked example: on 10 December 2026 the line is <strong>$68,544</strong> and the price is $47,010 → 47,010 ÷ 68,544 =
+            <strong>0.69×</strong>. The distance below the line is 1 − 0.69 = <strong>-31%</strong>. If price were $150,000 the multiple would be 2.31×, and 2.31× is
             exactly what it was at the October 2025 high of $126,080.
           </p>
           <div class="table-wrap">
@@ -245,7 +245,7 @@
                 <tr><td>December 2017 peak</td><td>$19,783</td><td>About 15×</td><td>-84% by December 2018</td></tr>
                 <tr><td>November 2021 peak</td><td>$69,000</td><td>About 3.8×</td><td>-78% by November 2022</td></tr>
                 <tr><td>October 2025 peak</td><td>$126,080</td><td>2.31×</td><td>-67.6% so far</td></tr>
-                <tr class="is-current"><td>December 2026</td><td>$40,832</td><td>0.63×</td><td>37% below the line</td></tr>
+                <tr class="is-current"><td>10 December 2026</td><td>$47,010</td><td>0.69×</td><td>31% below the line</td></tr>
               </tbody>
             </table>
             <div class="table-note">Multiples move with the line's own value and with the exchange and weekly cutoff you use; expect a few per cent of difference between sources.</div>
@@ -316,7 +316,7 @@
                 <tr><td>Averaging window</td><td>1,400 days</td><td>200 days</td></tr>
                 <tr><td>Overheated</td><td>3× and above (15× in 2017)</td><td>2.4× and above</td></tr>
                 <tr><td>Cheap</td><td>Below 1×</td><td>0.8× and below</td></tr>
-                <tr><td>December 2026</td><td>0.63×</td><td>0.61×</td></tr>
+                <tr><td>10 December 2026</td><td>0.69×</td><td>0.67×</td></tr>
                 <tr><td>Use</td><td>Position in the whole cycle</td><td>Short-term heat or freeze</td></tr>
               </tbody>
             </table>
@@ -355,8 +355,8 @@
           <h3>⑤ Keep a five-column log</h3>
           <p>
             Date / price / 200W MA / multiple / weeks below. Two rows make the point: 21 November 2026 (price $55,149,
-            0.86×, week 3) and 5 December 2026 (price $40,832, 0.63×, week 7). The multiple got worse while the line
-            itself rose about $900; a log makes that visible in a way a single number cannot.
+            0.81×, week 3) and 5 December 2026 (price $40,832, 0.60×, week 7). The multiple got worse while the line
+            itself rose about $280; a log makes that visible in a way a single number cannot.
           </p>
 
           <h2 id="limits">7. Limits and exceptions</h2>
@@ -392,7 +392,7 @@
           <h2 id="checklist">9. What to check in this cycle</h2>
           <p>
             After the October 2025 high ($126,080) price closed below the line several times, and the December 2026 low
-            ($40,832) sits 37% under it. Once again the line did not act as support. Four things to check now:
+            ($40,832) sits 40% under it (~$68,544 on 10 December 2026). Once again the line did not act as support. Four things to check now:
             ① the gap between price and the line (%), ② weeks spent below it, ③ whether the line is still rising,
             ④ whether <a href="/en/guides/mvrv-z-score.html">MVRV Z-Score</a> and the
             <a href="/en/guides/puell-multiple.html">Puell Multiple</a> point the same way.
@@ -407,6 +407,16 @@
             average</strong>; it does not tell you where the bottom is. Holding that distinction is enough to use it
             safely.
           </p>
+
+          <div class="card card-quiet" style="margin-top:18px">
+            <h3>Operator note — what we calculated ourselves</h3>
+            <p class="small muted mb-0">
+              Computing the 1,400-day simple moving average from daily CoinMetrics prices gives <strong>$68,544</strong> on
+              10 December 2026, about 5% above the ~$65,000 often quoted on other charts — a difference of window
+              (200 weeks vs 1,400 days) and weekly close timing. With the same-day price of $47,010 the multiple is 0.69×;
+              at the 5 December low of $40,832 it was 0.60×.
+            </p>
+          </div>
 
           <p class="article-foot-meta"><span class="upd">Last updated: 2026-12-10</span><span>Educational reference only — not financial or investment advice.</span></p>
 
@@ -493,7 +503,7 @@
     </p>
     <div class="footer-bottom">
       <span>Operator: Kim Chiyong · Data: CoinGecko, alternative.me, mempool.space, Coinbase</span>
-      <span><a href="/en/privacy.html">Privacy</a> · <a href="/en/privacy.html#terms">Terms</a> · <a href="/en/about.html">About</a></span>
+      <span><a href="/en/privacy.html">Privacy</a> · <a href="/en/terms.html">Terms</a> · <a href="/en/about.html">About</a></span>
     </div>
   </div>
 </footer>

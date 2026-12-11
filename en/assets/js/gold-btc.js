@@ -176,7 +176,7 @@
   }
   function krwLine(v) {
     if (LANG === "en" || !isNum(v)) return "";
-    var rate = window.FX && window.FX.get ? window.FX.get().rate : 1321;
+    var rate = window.FX && window.FX.get ? window.FX.get().rate : 1326;
     if (!isNum(rate) || rate <= 0) return "";
     return eokWords(v * rate);
   }

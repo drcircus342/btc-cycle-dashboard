@@ -24,7 +24,7 @@
   /* 환율은 fx.js의 공유 캐시에서 읽는다(고점·알트코인 페이지와 같은 값). */
   function fxRate() {
     var f = window.FX ? window.FX.get() : null;
-    return (f && f.rate) || D.state.data.usdKrw || 1321;
+    return (f && f.rate) || D.state.data.usdKrw || 1326;
   }
 
   /* ---------------------------------------------------------------- 1. price */

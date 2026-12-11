@@ -786,6 +786,23 @@ input[type="range"] { width: 100%; accent-color: var(--btc); }
   margin: 26px 0;
   letter-spacing: 0.04em;
 }
+/* ---------- 꼭지 점수: 반영 지표 4종 미만이면 점수를 숨기고 안내 ---------- */
+.pk-score-card.is-lowcov .pk-score-num,
+.pk-score-card.is-lowcov .pk-verdict,
+.pk-score-card.is-lowcov .pk-meter,
+.pk-score-card.is-lowcov .pk-meter-scale,
+.pk-score-card.is-lowcov #pkScoreDesc { display: none; }
+.pk-score-min {
+  margin: 10px 0 4px;
+  padding: 14px 16px;
+  border: 1px solid rgba(234, 179, 8, 0.35);
+  border-radius: var(--radius-sm);
+  background: rgba(234, 179, 8, 0.08);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.pk-score-min b { color: #facc15; }
+
 .ad-slot.is-live { display: block; border: none; background: transparent; padding: 0; }
 .ad-slot .ad-label {
   display: block;

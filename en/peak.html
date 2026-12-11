@@ -12,26 +12,26 @@
 <meta name="google-adsense-account" content="ca-pub-5269886012356494">
 <meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
 <meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
-<title>Bitcoin Peak Indicators: MVRV, Puell &amp; Fear-Greed Score | BT Cycle</title>
-<meta name="description" content="A 0–100 overheating score from MVRV, Puell, Pi Cycle, the 200W MA, Fear &amp; Greed and funding, with cycle targets and a staged profit-taking simulator.">
+<title>Bitcoin Peak Indicators: Overheat Score Calculator, MVRV &amp; Fear-Greed | BT Cycle</title>
+<meta name="description" content="A 0–100 overheat score from MVRV, Puell, Pi Cycle, the 200W MA, the Fear &amp; Greed Index, NUPL and funding, with cycle targets, Fibonacci extensions and a staged profit-taking calculator.">
 <meta name="keywords" content="bitcoin peak, cycle top, MVRV Z-Score, Puell Multiple, Pi Cycle Top, 200-week moving average, fear and greed, NUPL, funding rate, fibonacci extension, take profit">
 <meta name="author" content="Chiyong Kim | BT Cycle operator">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.bitcyclelab.com/en/peak.html">
 <link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/peak.html">
 <link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/peak.html">
-<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/en/peak.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/peak.html">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BT Cycle">
-<meta property="og:title" content="Bitcoin Peak Indicators: MVRV, Puell &amp; Fear-Greed Score | BT Cycle">
-<meta property="og:description" content="A 0–100 overheating score from MVRV, Puell, Pi Cycle, the 200W MA, Fear &amp; Greed and funding, with cycle targets and a staged profit-taking simulator.">
+<meta property="og:title" content="Bitcoin Peak Indicators: Overheat Score Calculator, MVRV &amp; Fear-Greed | BT Cycle">
+<meta property="og:description" content="A 0–100 overheat score from MVRV, Puell, Pi Cycle, the 200W MA, the Fear &amp; Greed Index, NUPL and funding, with cycle targets, Fibonacci extensions and a staged profit-taking calculator.">
 <meta property="og:url" content="https://www.bitcyclelab.com/en/peak.html">
 <meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bitcoin Peak Overheating Dashboard">
-<meta name="twitter:description" content="A 0–100 overheating score from MVRV, Puell, Pi Cycle, the 200W MA, Fear &amp; Greed and funding, with cycle targets and a staged profit-taking simulator.">
+<meta name="twitter:description" content="A 0–100 overheat score from MVRV, Puell, Pi Cycle, the 200W MA, the Fear &amp; Greed Index, NUPL and funding, with cycle targets, Fibonacci extensions and a staged profit-taking calculator.">
 <meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
 
 <meta name="theme-color" content="#080b12">
@@ -113,6 +113,11 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I check today's Fear & Greed reading?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Two of the seven indicators — the Fear & Greed Index and the 200-week MA multiple — load automatically from alternative.me and price data. They refresh when the page opens, and a stale value is shown with the time it was last confirmed."}
+        },
         {
           "@type": "Question",
           "name": "How is the overheating score calculated?",
@@ -230,9 +235,10 @@
       </div>
 
       <div class="grid grid-2">
-        <div class="card pk-score-card">
+        <div class="card pk-score-card is-lowcov">
           <div class="result-label">Overheat score · 0–100</div>
           <div class="pk-score-num"><span id="pkScore">3</span><small>/ 100</small><span class="badge pk-cov-badge" id="pkCoverageBadge" hidden>Partial data</span></div>
+          <p class="pk-score-min" id="pkScoreMin">Enter at least 4 indicators to show a reference score. Right now only <b id="pkScoreMinN">2/7 metrics</b> are filled in. Add MVRV, Puell, Pi Cycle, NUPL or funding below.</p>
           <div class="pk-verdict is-1" id="pkVerdict">Bottom / accumulation</div>
           <p class="bs-caveat"><strong>Not a statistical probability or a buy/sell signal</strong> — a 0–100 score for how closely today resembles the overheated conditions seen at past peaks.</p>
           <p class="pk-coverage" id="pkCoverage">Using 2/7 · 5 not set, excluded</p>
@@ -270,14 +276,14 @@
         <div class="card pk-now">
           <div class="pk-now-row">
             <span class="pk-now-label">Bitcoin price</span>
-            <span class="pk-now-value" id="pkPriceUsd">$48,406</span>
-            <span class="pk-now-sub" id="pkPriceKrw">24h range $46,205 – $48,520</span>
+            <span class="pk-now-value" id="pkPriceUsd">$47,010</span>
+            <span class="pk-now-sub" id="pkPriceKrw">₩62,314,583 · ₩1,326 per USD</span>
           </div>
 
           <div class="pk-now-row">
             <span class="pk-now-label">From the all-time high</span>
-            <span class="pk-now-value down" id="pkAthGap">-61.6%</span>
-            <span class="pk-now-sub">ATH $126,080 (2025.10.06) · needs <strong id="pkRecover">+160.5%</strong> to recover</span>
+            <span class="pk-now-value down" id="pkAthGap">-62.7%</span>
+            <span class="pk-now-sub">ATH $126,080 (2025.10.06) · needs <strong id="pkRecover">+168.2%</strong> to recover</span>
           </div>
 
           <div class="pk-now-row">
@@ -290,8 +296,8 @@
           </div>
 
           <div class="pk-now-foot">
-            <span class="data-status" id="pkStatus"><i class="dot stale"></i><span id="pkStatusText">Reference data (last successful value) · 2026.12.09 18:13</span></span>
-            <span class="tiny muted"><span id="pkSinceAth">429</span> days since the peak</span>
+            <span class="data-status" id="pkStatus"><i class="dot stale"></i><span id="pkStatusText">Reference data (last successful value) · Dec 10, 2026 close</span></span>
+            <span class="tiny muted"><span id="pkSinceAth">431</span> days since the peak</span>
           </div>
           <p class="small muted mt-1 mb-0">
             The projected peak comes from the <a href="#multiple">cycle multiple</a> below.
@@ -311,7 +317,7 @@
           <span class="badge" id="pkSourceBadge">Auto 2 · entered 0 · not set 5</span>
         </div>
 
-        <div id="pkIndicators"><div class="pk-ind is-empty" data-ind="mvrv"><div class="pk-ind-head"><div class="pk-ind-name">MVRV Z-Score<span class="pk-tag pk-tag-empty" data-tag="mvrv">Not set · excluded</span></div><div class="pk-ind-val"><input class="input" id="ind-mvrv" type="number" inputmode="decimal" min="-1.5" max="9" step="0.1" value="" placeholder="not set" aria-label="MVRV Z-Score value"><span class="unit">Z</span></div></div><div class="pk-ind-range"><input type="range" id="rng-mvrv" min="-1.5" max="9" step="0.1" value="-1.5" aria-label="MVRV Z-Score adjust"><span class="pk-ind-pts" id="pts-mvrv">excluded</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">Contribution</span><div class="pk-ind-track"><i id="bar-mvrv" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-mvrv">Below 0 undervalued · 4+ overheated · 7+ extreme</span><span class="pk-ind-src"><a href="/en/guides/mvrv-z-score.html">How it works</a> · <a href="https://www.bitcoinmagazinepro.com/charts/mvrv-zscore/" target="_blank" rel="noopener noreferrer">Check value</a></span></div></div><div class="pk-ind is-empty" data-ind="puell"><div class="pk-ind-head"><div class="pk-ind-name">Puell Multiple<span class="pk-tag pk-tag-empty" data-tag="puell">Not set · excluded</span></div><div class="pk-ind-val"><input class="input" id="ind-puell" type="number" inputmode="decimal" min="0.2" max="6" step="0.1" value="" placeholder="not set" aria-label="Puell Multiple value"><span class="unit">×</span></div></div><div class="pk-ind-range"><input type="range" id="rng-puell" min="0.2" max="6" step="0.1" value="0.2" aria-label="Puell Multiple adjust"><span class="pk-ind-pts" id="pts-puell">excluded</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">Contribution</span><div class="pk-ind-track"><i id="bar-puell" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-puell">0.5 or below capitulation · 4+ overheated</span><span class="pk-ind-src"><a href="/en/guides/puell-multiple.html">How it works</a> · <a href="https://www.bitcoinmagazinepro.com/charts/puell-multiple/" target="_blank" rel="noopener noreferrer">Check value</a></span></div></div><div class="pk-ind is-empty" data-ind="pi"><div class="pk-ind-head"><div class="pk-ind-name">Pi Cycle Top ratio<span class="pk-tag pk-tag-empty" data-tag="pi">Not set · excluded</span></div><div class="pk-ind-val"><input class="input" id="ind-pi" type="number" inputmode="decimal" min="0.2" max="1.2" step="0.01" value="" placeholder="not set" aria-label="Pi Cycle Top ratio value"></div></div><div class="pk-ind-range"><input type="range" id="rng-pi" min="0.2" max="1.2" step="0.01" value="0.2" aria-label="Pi Cycle Top ratio adjust"><span class="pk-ind-pts" id="pts-pi">excluded</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">Contribution</span><div class="pk-ind-track"><i id="bar-pi" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-pi">111-day ÷ (350-day × 2) · 1.0 or above = signal</span><span class="pk-ind-src"><a href="/en/guides/pi-cycle-bottom.html">How it works</a> · <a href="https://www.bitcoinmagazinepro.com/charts/pi-cycle-top-indicator/" target="_blank" rel="noopener noreferrer">Check value</a></span></div></div><div class="pk-ind" data-ind="ma"><div class="pk-ind-head"><div class="pk-ind-name">Price vs 200-week MA<span class="pk-tag pk-tag-auto" data-tag="ma">Auto</span></div><div class="pk-ind-val"><input class="input" id="ind-ma" type="number" inputmode="decimal" min="0.3" max="6" step="0.05" value="0.71" placeholder="auto" aria-label="Price vs 200-week MA value"><span class="unit">×</span></div></div><div class="pk-ind-range"><input type="range" id="rng-ma" min="0.3" max="6" step="0.05" value="0.71" aria-label="Price vs 200-week MA adjust"><span class="pk-ind-pts" id="pts-ma">0.7 / 14 pts</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">Contribution</span><div class="pk-ind-track"><i id="bar-ma" style="width: 5.2%;"></i></div></div><div class="pk-ind-foot"><span id="hint-ma">200-week MA $68,467 · computed (cached) · 3× or more = overheated</span><span class="pk-ind-src"><a href="/en/guides/200-week-moving-average.html">How it works</a> · <button class="pk-auto-btn" type="button" id="auto-ma">Auto 0.71×</button></span></div></div><div class="pk-ind" data-ind="fng"><div class="pk-ind-head"><div class="pk-ind-name">Fear &amp; Greed Index<span class="pk-tag pk-tag-auto" data-tag="fng">Auto</span></div><div class="pk-ind-val"><input class="input" id="ind-fng" type="number" inputmode="decimal" min="0" max="100" step="1" value="5" placeholder="auto" aria-label="Fear &amp; Greed Index value"></div></div><div class="pk-ind-range"><input type="range" id="rng-fng" min="0" max="100" step="1" value="5" aria-label="Fear &amp; Greed Index adjust"><span class="pk-ind-pts" id="pts-fng">0.0 / 12 pts</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">Contribution</span><div class="pk-ind-track"><i id="bar-fng" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-fng">Auto · 5 (Extreme Fear) · 12/9</span><span class="pk-ind-src"><a href="/en/guides/fear-greed-index.html">How it works</a> · <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer">Check value</a> · <button class="pk-auto-btn" type="button" id="auto-fng">Auto 5</button></span></div></div><div class="pk-ind is-empty" data-ind="nupl"><div class="pk-ind-head"><div class="pk-ind-name">NUPL (long-term holder profit)<span class="pk-tag pk-tag-empty" data-tag="nupl">Not set · excluded</span></div><div class="pk-ind-val"><input class="input" id="ind-nupl" type="number" inputmode="decimal" min="-0.5" max="1" step="0.01" value="" placeholder="not set" aria-label="NUPL (long-term holder profit) value"></div></div><div class="pk-ind-range"><input type="range" id="rng-nupl" min="-0.5" max="1" step="0.01" value="-0.5" aria-label="NUPL (long-term holder profit) adjust"><span class="pk-ind-pts" id="pts-nupl">excluded</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">Contribution</span><div class="pk-ind-track"><i id="bar-nupl" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-nupl">0 or below capitulation · 0.75+ overheated (LTH-SOPR tends to agree)</span><span class="pk-ind-src"><a href="https://www.bitcoinmagazinepro.com/charts/relative-unrealized-profit--loss/" target="_blank" rel="noopener noreferrer">Check value</a></span></div></div><div class="pk-ind is-empty" data-ind="funding"><div class="pk-ind-head"><div class="pk-ind-name">Futures funding (8h)<span class="pk-tag pk-tag-empty" data-tag="funding">Not set · excluded</span></div><div class="pk-ind-val"><input class="input" id="ind-funding" type="number" inputmode="decimal" min="-0.05" max="0.2" step="0.005" value="" placeholder="not set" aria-label="Futures funding (8h) value"><span class="unit">%</span></div></div><div class="pk-ind-range"><input type="range" id="rng-funding" min="-0.05" max="0.2" step="0.005" value="-0.05" aria-label="Futures funding (8h) adjust"><span class="pk-ind-pts" id="pts-funding">excluded</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">Contribution</span><div class="pk-ind-track"><i id="bar-funding" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-funding">0.05%+ means long overheating · ~50% annualized</span><span class="pk-ind-src"><a href="https://www.coinglass.com/FundingRate" target="_blank" rel="noopener noreferrer">Check value</a></span></div></div></div>
+        <div id="pkIndicators"><div class="pk-ind is-empty" data-ind="mvrv"><div class="pk-ind-head"><div class="pk-ind-name">MVRV Z-Score<span class="pk-tag pk-tag-empty" data-tag="mvrv">Not set · excluded</span></div><div class="pk-ind-val"><input class="input" id="ind-mvrv" type="number" inputmode="decimal" min="-1.5" max="9" step="0.1" value="" placeholder="not set" aria-label="MVRV Z-Score value"><span class="unit">Z</span></div></div><div class="pk-ind-range"><input type="range" id="rng-mvrv" min="-1.5" max="9" step="0.1" value="-1.5" aria-label="MVRV Z-Score adjust"><span class="pk-ind-pts" id="pts-mvrv">excluded</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">Contribution</span><div class="pk-ind-track"><i id="bar-mvrv" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-mvrv">Below 0 undervalued · 2–3 consider staged selling · 3+ strongly overheated</span><span class="pk-ind-src"><a href="/en/guides/mvrv-z-score.html">How it works</a> · <a href="https://www.bitcoinmagazinepro.com/charts/mvrv-zscore/" target="_blank" rel="noopener noreferrer">Check value</a></span></div></div><div class="pk-ind is-empty" data-ind="puell"><div class="pk-ind-head"><div class="pk-ind-name">Puell Multiple<span class="pk-tag pk-tag-empty" data-tag="puell">Not set · excluded</span></div><div class="pk-ind-val"><input class="input" id="ind-puell" type="number" inputmode="decimal" min="0.2" max="6" step="0.1" value="" placeholder="not set" aria-label="Puell Multiple value"><span class="unit">×</span></div></div><div class="pk-ind-range"><input type="range" id="rng-puell" min="0.2" max="6" step="0.1" value="0.2" aria-label="Puell Multiple adjust"><span class="pk-ind-pts" id="pts-puell">excluded</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">Contribution</span><div class="pk-ind-track"><i id="bar-puell" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-puell">0.5 or below capitulation · 4+ overheated</span><span class="pk-ind-src"><a href="/en/guides/puell-multiple.html">How it works</a> · <a href="https://www.bitcoinmagazinepro.com/charts/puell-multiple/" target="_blank" rel="noopener noreferrer">Check value</a></span></div></div><div class="pk-ind is-empty" data-ind="pi"><div class="pk-ind-head"><div class="pk-ind-name">Pi Cycle Top ratio<span class="pk-tag pk-tag-empty" data-tag="pi">Not set · excluded</span></div><div class="pk-ind-val"><input class="input" id="ind-pi" type="number" inputmode="decimal" min="0.2" max="1.2" step="0.01" value="" placeholder="not set" aria-label="Pi Cycle Top ratio value"></div></div><div class="pk-ind-range"><input type="range" id="rng-pi" min="0.2" max="1.2" step="0.01" value="0.2" aria-label="Pi Cycle Top ratio adjust"><span class="pk-ind-pts" id="pts-pi">excluded</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">Contribution</span><div class="pk-ind-track"><i id="bar-pi" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-pi">111-day ÷ (350-day × 2) · 1.0 or above = signal</span><span class="pk-ind-src"><a href="/en/guides/pi-cycle-bottom.html">How it works</a> · <a href="https://www.bitcoinmagazinepro.com/charts/pi-cycle-top-indicator/" target="_blank" rel="noopener noreferrer">Check value</a></span></div></div><div class="pk-ind" data-ind="ma"><div class="pk-ind-head"><div class="pk-ind-name">Price vs 200-week MA<span class="pk-tag pk-tag-auto" data-tag="ma">Auto</span></div><div class="pk-ind-val"><input class="input" id="ind-ma" type="number" inputmode="decimal" min="0.3" max="6" step="0.05" value="0.69" placeholder="auto" aria-label="Price vs 200-week MA value"><span class="unit">×</span></div></div><div class="pk-ind-range"><input type="range" id="rng-ma" min="0.3" max="6" step="0.05" value="0.69" aria-label="Price vs 200-week MA adjust"><span class="pk-ind-pts" id="pts-ma">0.7 / 14 pts</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">Contribution</span><div class="pk-ind-track"><i id="bar-ma" style="width: 5.2%;"></i></div></div><div class="pk-ind-foot"><span id="hint-ma">200-week MA $68,544 · computed (cached) · 3× or more = overheated</span><span class="pk-ind-src"><a href="/en/guides/200-week-moving-average.html">How it works</a> · <button class="pk-auto-btn" type="button" id="auto-ma">Auto 0.69×</button></span></div></div><div class="pk-ind" data-ind="fng"><div class="pk-ind-head"><div class="pk-ind-name">Fear &amp; Greed Index<span class="pk-tag pk-tag-auto" data-tag="fng">Auto</span></div><div class="pk-ind-val"><input class="input" id="ind-fng" type="number" inputmode="decimal" min="0" max="100" step="1" value="5" placeholder="auto" aria-label="Fear &amp; Greed Index value"></div></div><div class="pk-ind-range"><input type="range" id="rng-fng" min="0" max="100" step="1" value="5" aria-label="Fear &amp; Greed Index adjust"><span class="pk-ind-pts" id="pts-fng">0.0 / 12 pts</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">Contribution</span><div class="pk-ind-track"><i id="bar-fng" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-fng">Auto · 5 (Extreme Fear) · 12/9</span><span class="pk-ind-src"><a href="/en/guides/fear-greed-index.html">How it works</a> · <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer">Check value</a> · <button class="pk-auto-btn" type="button" id="auto-fng">Auto 5</button></span></div></div><div class="pk-ind is-empty" data-ind="nupl"><div class="pk-ind-head"><div class="pk-ind-name">NUPL (long-term holder profit)<span class="pk-tag pk-tag-empty" data-tag="nupl">Not set · excluded</span></div><div class="pk-ind-val"><input class="input" id="ind-nupl" type="number" inputmode="decimal" min="-0.5" max="1" step="0.01" value="" placeholder="not set" aria-label="NUPL (long-term holder profit) value"></div></div><div class="pk-ind-range"><input type="range" id="rng-nupl" min="-0.5" max="1" step="0.01" value="-0.5" aria-label="NUPL (long-term holder profit) adjust"><span class="pk-ind-pts" id="pts-nupl">excluded</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">Contribution</span><div class="pk-ind-track"><i id="bar-nupl" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-nupl">0 or below capitulation · 0.75+ overheated (LTH-SOPR tends to agree)</span><span class="pk-ind-src"><a href="https://www.bitcoinmagazinepro.com/charts/relative-unrealized-profit--loss/" target="_blank" rel="noopener noreferrer">Check value</a></span></div></div><div class="pk-ind is-empty" data-ind="funding"><div class="pk-ind-head"><div class="pk-ind-name">Futures funding (8h)<span class="pk-tag pk-tag-empty" data-tag="funding">Not set · excluded</span></div><div class="pk-ind-val"><input class="input" id="ind-funding" type="number" inputmode="decimal" min="-0.05" max="0.2" step="0.005" value="" placeholder="not set" aria-label="Futures funding (8h) value"><span class="unit">%</span></div></div><div class="pk-ind-range"><input type="range" id="rng-funding" min="-0.05" max="0.2" step="0.005" value="-0.05" aria-label="Futures funding (8h) adjust"><span class="pk-ind-pts" id="pts-funding">excluded</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">Contribution</span><div class="pk-ind-track"><i id="bar-funding" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-funding">0.05%+ means long overheating · ~50% annualized</span><span class="pk-ind-src"><a href="https://www.coinglass.com/FundingRate" target="_blank" rel="noopener noreferrer">Check value</a></span></div></div></div>
 
         <div class="pk-model-note">
           <strong>Weights</strong> — MVRV Z-Score 20 · Puell Multiple 14 · Pi Cycle Top ratio 14 ·
@@ -952,15 +958,19 @@
             Indicator values differ by provider and update slowly. The decision and the risk are yours.
           </p>
         </div>
+      
+        <div class="card">
+          <h3>How do I check today's Fear & Greed reading?</h3>
+          <p class="small muted mb-0">
+            Two of the seven indicators — the Fear & Greed Index and the 200-week MA multiple — load automatically from alternative.me and price data. They refresh when the page opens, and a stale value is shown with the time it was last confirmed.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
   <div class="wrap">
-    <div class="ad-slot" aria-hidden="true">
-      <span class="ad-label">ADVERTISEMENT</span>
-      Ad slot — enabled after AdSense approval
-    </div>
+    <div class="ad-slot" aria-hidden="true"></div>
 
     <div class="disclaimer-box">
       <strong>Not investment advice</strong> — This dashboard is a calculator for information only and is not a
@@ -1003,7 +1013,7 @@
           <li><a href="/en/about.html">About &amp; data sources</a></li>
           <li><a href="/contact.html">Contact</a></li>
           <li><a href="/en/privacy.html">Privacy policy</a></li>
-          <li><a href="/en/privacy.html#terms">Terms of use</a></li>
+          <li><a href="/en/terms.html">Terms of use</a></li>
         </ul>
       </div>
     </div>

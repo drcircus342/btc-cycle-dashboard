@@ -12,8 +12,8 @@
 <meta name="google-adsense-account" content="ca-pub-5269886012356494">
 <meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
 <meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
-<title>Bitcoin Cycle Dashboard: Power Law Rainbow, 200W MA, MVRV Z, Pi Cycle | BT Cycle</title>
-<meta name="description" content="Power law rainbow chart projected to 2030 with halving markers, plus the 200-week moving average and 4-year SMA, Mayer Multiple, MVRV Z-Score, Pi Cycle and Fear &amp; Greed — each with a traffic-light read. Computed from daily CoinMetrics data. Free.">
+<title>Bitcoin Cycle Dashboard: Rainbow, 200-Week MA, MVRV Z, Fear &amp; Greed | BT Cycle</title>
+<meta name="description" content="Power-law rainbow projected to 2030, the 200-week moving average and 4-year SMA, Mayer Multiple, MVRV Z-Score, Pi Cycle and the Fear &amp; Greed Index in one traffic-light view. Free, computed from daily CoinMetrics data.">
 <meta name="keywords" content="bitcoin cycle, power law rainbow, power law chart, rainbow chart, 200 week moving average, 4 year SMA, Mayer Multiple, MVRV Z-Score, Pi Cycle Top, fear and greed index, halving cycle, bitcoin dashboard">
 <meta name="author" content="Chiyong Kim | BT Cycle operator">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -24,7 +24,7 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BT Cycle">
-<meta property="og:title" content="Bitcoin Cycle Dashboard: Power Law Rainbow, 200W MA, MVRV Z, Pi Cycle | BT Cycle">
+<meta property="og:title" content="Bitcoin Cycle Dashboard: Rainbow, 200-Week MA, MVRV Z, Fear &amp; Greed | BT Cycle">
 <meta property="og:description" content="Power law rainbow projected to 2030, 200-week MA, Mayer Multiple, MVRV Z-Score, Pi Cycle and Fear &amp; Greed — each with a traffic-light read.">
 <meta property="og:url" content="https://www.bitcyclelab.com/en/">
 <meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
@@ -93,6 +93,11 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the Fear & Greed Index today?",
+          "acceptedAnswer": {"@type": "Answer", "text": "The tile at the top reads the Fear & Greed Index from alternative.me each time the page opens. 0–24 extreme fear, 25–49 fear, 50–74 greed, 75–100 extreme greed — read it together with whether the other indicators point the same way."}
+        },
         {
           "@type": "Question",
           "name": "How do I read the power law rainbow chart?",
@@ -182,33 +187,33 @@
       <div class="price-panel">
         <div class="card price-main">
           <div class="price-label">Bitcoin (BTC) price</div>
-          <div class="price-value" id="btcUsd">$46,872</div>
-          <div class="price-krw" id="btcKrw">24h range</div>
+          <div class="price-value" id="btcUsd">$47,010</div>
+          <div class="price-krw" id="btcKrw">₩62,314,583</div>
           <div class="price-meta">
-            <span class="badge badge-down" id="btcChange">-3.79% (24h)</span>
+            <span class="badge badge-down" id="btcChange">— (24h)</span>
             <button class="btn btn-sm btn-ghost" id="refreshBtn" type="button" data-refresh>↻ Refresh</button>
           </div>
           <div class="data-status">
             <span class="dot stale" id="dataStatus"></span>
-            <span id="dataStatusText">Reference data (last successful value)</span>
+            <span id="dataStatusText">Reference data (last successful value) · Dec 10, 2026 close</span>
           </div>
         </div>
 
         <div class="card stat">
           <div class="stat-label">Current drawdown vs ATH</div>
-          <div class="stat-value down" id="athMdd">-62.9%</div>
+          <div class="stat-value down" id="athMdd">-62.7%</div>
           <div class="kv"><span>ATH</span><span id="athUsd">$126,080</span></div>
           <div class="kv"><span>Peak date</span><span id="athDate">2025.10.06 peak</span></div>
           <div class="kv"><span>Elapsed</span><span id="athDays">431 days</span></div>
-          <p class="stat-ref">From the current price · <span id="athRefAt">2026.12.10</span></p>
+          <p class="stat-ref">From the current price · <span id="athRefAt">Dec 10, 2026 close</span></p>
         </div>
 
         <div class="card stat">
           <div class="stat-label">Since the 4th halving</div>
-          <div class="stat-value" id="cycDays">964 days</div>
+          <div class="stat-value" id="cycDays">965 days</div>
           <div class="kv"><span>4-year cycle</span><span id="cycHalvingPct">66%</span></div>
           <div class="kv"><span>Next halving</span><span>2028.05.16</span></div>
-          <div class="kv"><span>Remaining</span><span id="cycToHalving">523 days</span></div>
+          <div class="kv"><span>Remaining</span><span id="cycToHalving">522 days</span></div>
           <p class="stat-ref"><a href="/en/halving.html">Halving cycle details →</a></p>
         </div>
       </div>
@@ -227,12 +232,12 @@
         </a>
         <a class="cyc-sum" id="tile-ma200w" href="#ma-heat">
           <span class="cyc-sum-k"><i class="cyc-dot"></i>vs 200-week MA<em class="cyc-tag" id="tagMa200w">Cheap</em></span>
-          <span class="cyc-sum-v" id="sumMa200w">0.69x</span>
+          <span class="cyc-sum-v" id="sumMa200w">0.69×</span>
           <span class="cyc-sum-n">Price ÷ 200-week average</span>
         </a>
         <a class="cyc-sum" id="tile-mayer" href="#mayer">
           <span class="cyc-sum-k"><i class="cyc-dot"></i>Mayer Multiple<em class="cyc-tag" id="tagMayer">Cheap</em></span>
-          <span class="cyc-sum-v" id="sumMayer">0.67x</span>
+          <span class="cyc-sum-v" id="sumMayer">0.67×</span>
           <span class="cyc-sum-n">Price ÷ 200-day MA</span>
         </a>
         <a class="cyc-sum" id="tile-mvrv" href="#mvrv">
@@ -252,10 +257,7 @@
         </a>
       </div>
 
-      <div class="ad-slot" aria-hidden="true">
-        <span class="ad-label">ADVERTISEMENT</span>
-        Ads appear here once AdSense approves the site
-      </div>
+      <div class="ad-slot" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -276,7 +278,7 @@
         <div class="chart-box cyc-box" id="rainbowChart" role="img" aria-label="Bitcoin power law rainbow chart with six time-shifted bands, halving lines and the projection to 2030"></div>
         <div class="cyc-legend" id="rainbowLegend"></div>
         <p class="small muted mb-0 mt-2">
-          The bands are not copied from another site: we fit the power law regression to daily closes from 2010-07-18 to <span id="cycSrcDate">2026.12.10</span>
+          The bands are not copied from another site: we fit the power law regression to daily closes from 2010-07-18 to <span id="cycSrcDate">Dec 10, 2026</span>
           and move that same line <strong>9 · 27 · 45 · 63 · 81 months</strong> forward and back along the time axis. Low is the model moved 27 months back, and every band runs to the end of 2030.
           The dashed vertical lines are halvings (2016.07.09 · 2020.05.11 · 2024.04.20 · 2028.05.16 est.). Current position: <strong id="sumBandPct">—</strong>.
         </p>
@@ -295,13 +297,13 @@
       </div>
       <div class="grid grid-2">
         <div class="card">
-          <h3 class="cyc-h3">Price · 200-week MA · 4-year SMA <span class="badge" data-cyc-badge="ma200w">0.69x</span></h3>
+          <h3 class="cyc-h3">Price · 200-week MA · 4-year SMA <span class="badge" data-cyc-badge="ma200w">0.69×</span></h3>
           <div class="chart-box cyc-box" id="maHeatChart" role="img" aria-label="Bitcoin price with the 200-week and 1,458-day moving averages and a heat strip of the price/200-week ratio"></div>
           <div class="cyc-legend" id="maHeatLegend"></div>
           <p class="small muted mb-0 mt-2">The strip colours each month by <strong>price ÷ 200-week MA</strong>. Blue and green cells are months spent below the line.</p>
         </div>
         <div class="card" id="mayer">
-          <h3 class="cyc-h3">Mayer Multiple <span class="badge" data-cyc-badge="mayer">0.67x</span></h3>
+          <h3 class="cyc-h3">Mayer Multiple <span class="badge" data-cyc-badge="mayer">0.67×</span></h3>
           <div class="chart-box cyc-box" id="mayerChart" role="img" aria-label="Bitcoin Mayer Multiple with 0.8 cheap and 2.4 overheated bands"></div>
           <p class="small muted mb-0 mt-2">Price ÷ 200-day MA. Below 0.8 has marked cheap conditions, above 2.4 overheating. The chart runs from 2012 and the axis reaches 6x; early 2011 peaked at 12x outside the range.</p>
         </div>
@@ -491,15 +493,19 @@
           <h3>What does trading below the 200-week MA mean?</h3>
           <p class="small muted mb-0">Price is below the 1,400-day cost line. Past breaks were brief and mostly near cycle lows, but this cycle has stayed below longer, so it cannot time a bottom.</p>
         </div>
+      
+        <div class="card">
+          <h3>What is the Fear & Greed Index today?</h3>
+          <p class="small muted mb-0">
+            The tile at the top reads the Fear & Greed Index from alternative.me each time the page opens. 0–24 extreme fear, 25–49 fear, 50–74 greed, 75–100 extreme greed — read it together with whether the other indicators point the same way.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
   <div class="wrap">
-    <div class="ad-slot" aria-hidden="true">
-      <span class="ad-label">ADVERTISEMENT</span>
-      Ads appear here once AdSense approves the site
-    </div>
+    <div class="ad-slot" aria-hidden="true"></div>
 
     <div class="disclaimer-box">
       <strong>Not investment advice</strong> — every figure and article on this site is for information only and is not a recommendation to buy or sell.
@@ -541,7 +547,7 @@
           <li><a href="/en/guides/">Guides</a></li>
           <li><a href="/en/about.html">About &amp; data sources</a></li>
           <li><a href="/contact.html">Contact</a></li>
-          <li><a href="/en/privacy.html">Privacy</a> · <a href="/en/privacy.html#terms">Terms</a></li>
+          <li><a href="/en/privacy.html">Privacy</a> · <a href="/en/terms.html">Terms</a></li>
         </ul>
       </div>
     </div>
@@ -551,7 +557,7 @@
     </p>
     <div class="footer-bottom">
       <span>Data: CoinMetrics Community API · CoinGecko · alternative.me</span>
-      <span><a href="/en/privacy.html">Privacy</a> · <a href="/en/privacy.html#terms">Terms</a> · <a href="/en/about.html">About</a></span>
+      <span><a href="/en/privacy.html">Privacy</a> · <a href="/en/terms.html">Terms</a> · <a href="/en/about.html">About</a></span>
     </div>
   </div>
 </footer>

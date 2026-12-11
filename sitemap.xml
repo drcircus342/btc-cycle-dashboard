@@ -182,9 +182,21 @@
   </url>
   <url>
     <loc>https://www.bitcyclelab.com/privacy.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/terms.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/terms.html"/>
   </url>
   <url>
     <loc>https://www.bitcyclelab.com/contact.html</loc>
@@ -275,12 +287,21 @@
   </url>
   <url>
     <loc>https://www.bitcyclelab.com/en/privacy.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/terms.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/terms.html"/>
   </url>
   <url>
     <loc>https://www.bitcyclelab.com/en/guides/</loc>
@@ -497,5 +518,41 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/pension-isa-sp500-vs-btc-etf.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/pension-isa-sp500-vs-btc-etf.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/pension-isa-sp500-vs-btc-etf.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/guides/2027-fomc-cpi-calendar.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/2027-fomc-cpi-calendar.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/2027-fomc-cpi-calendar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/2027-fomc-cpi-calendar.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/guides/2027-fomc-cpi-calendar.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/2027-fomc-cpi-calendar.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/2027-fomc-cpi-calendar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/2027-fomc-cpi-calendar.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/guides/isa-pension-year-end-checklist.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/isa-pension-year-end-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/isa-pension-year-end-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/isa-pension-year-end-checklist.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/guides/isa-pension-year-end-checklist.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/isa-pension-year-end-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/isa-pension-year-end-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/isa-pension-year-end-checklist.html"/>
   </url>
 </urlset>

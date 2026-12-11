@@ -19,7 +19,7 @@
   var CYCLE_LOW = 40832;
   var LANG = String(document.documentElement.lang || "ko").toLowerCase().indexOf("en") === 0 ? "en" : "ko";
   /* 환율은 fx.js의 공유 캐시를 쓴다(메인·알트코인 페이지와 같은 값이 보이도록). */
-  var FX_FALLBACK = window.FX ? window.FX.FALLBACK.rate : 1321;
+  var FX_FALLBACK = window.FX ? window.FX.FALLBACK.rate : 1326;
   var MA_FALLBACK = 68467;          // 200-week MA from Coinbase daily candles (weekly closes), as of 2026-12-09
   var FNG_FALLBACK = 5;             // 2026-12-09 18:13 KST alternative.me
 
@@ -78,7 +78,7 @@
       def: 0,
       auto: false,
       score: function (v) { return clamp((v + 1) / 8 * 100, 0, 100); },
-      guide: "Below 0 undervalued · 4+ overheated · 7+ extreme",
+      guide: "Below 0 undervalued · 2–3 consider staged selling · 3+ overheated",
       src: '<a href="guides/">How it works</a> · <a href="https://www.bitcoinmagazinepro.com/charts/mvrv-zscore/" target="_blank" rel="noopener noreferrer">Check value</a>',
       peaks: [9.5, 7.4, 3.9]
     },
@@ -392,6 +392,15 @@
     setText("pkRefScoreNow", total === null ? "—" : total.toFixed(0));
 
     var n = providedCount();
+
+    /* Below four filled indicators, hide the number and show guidance instead. */
+    var lowCov = n < 4;
+    var card = $("pkScore") ? $("pkScore").closest(".pk-score-card") : null;
+    if (card) card.classList.toggle("is-lowcov", lowCov);
+    var minEl = $("pkScoreMin");
+    if (minEl) minEl.hidden = !lowCov;
+    if (lowCov) setText("pkScoreMinN", LANG === "en" ? n + "/" + IND.length + " metrics" : n + "/" + IND.length + " metrics");
+
     setText("pkCoverage", LANG === "en"
       ? "Using " + n + "/" + IND.length + " · " + (IND.length - n) + " not set, excluded"
       : "반영 " + n + "/" + IND.length + "종 · 미입력 " + (IND.length - n) + "종은 계산 제외");

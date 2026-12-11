@@ -12,15 +12,18 @@
 <meta name="google-adsense-account" content="ca-pub-5269886012356494">
 <meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
 <meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
-<title>MVRV Z-Score 계산법과 해석 — 0과 7이 의미하는 것 | 비트사이클</title>
-<meta name="description" content="시가총액과 실현시가총액의 차이를 표준편차로 나눈 MVRV Z-Score의 계산 원리, 역대 사이클에서 0과 7이 의미한 것, 이번 사이클에 상단 신호가 약해진 이유와 한계를 정리했습니다.">
+<title>MVRV Z-Score 계산법과 해석 — 0과 3이 의미하는 것 | 비트사이클</title>
+<meta name="description" content="시가총액과 실현시가총액의 차이를 표준편차로 나눈 MVRV Z-Score의 계산 원리, 역대 사이클에서 0과 3이 의미한 것, 대시보드가 쓰는 세 경계(0 이하·2~3·3 이상), 이번 사이클에 상단 신호가 약해진 이유와 한계를 정리했습니다.">
 <meta name="author" content="김치용 | 비트사이클 운영자">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.bitcyclelab.com/guides/mvrv-z-score.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/mvrv-z-score.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/mvrv-z-score.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/mvrv-z-score.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="비트사이클">
-<meta property="og:title" content="MVRV Z-Score 계산법과 해석 — 0과 7이 의미하는 것">
-<meta property="og:description" content="시가총액과 실현시가총액의 차이를 표준편차로 나눈 MVRV Z-Score의 계산 원리, 역대 사이클에서 0과 7이 의미한 것, 이번 사이클에 상단 신호가 약해진 이유와 한계를 정리했습니다.">
+<meta property="og:title" content="MVRV Z-Score 계산법과 해석 — 0과 3이 의미하는 것">
+<meta property="og:description" content="시가총액과 실현시가총액의 차이를 표준편차로 나눈 MVRV Z-Score의 계산 원리, 역대 사이클에서 0과 3이 의미한 것, 대시보드가 쓰는 세 경계(0 이하·2~3·3 이상), 이번 사이클에 상단 신호가 약해진 이유와 한계를 정리했습니다.">
 <meta property="og:url" content="https://www.bitcyclelab.com/guides/mvrv-z-score.html">
 <meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
 <meta property="og:locale" content="ko_KR">
@@ -31,8 +34,8 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "MVRV Z-Score 계산법과 해석 — 0과 7이 의미하는 것",
-  "description": "시가총액과 실현시가총액의 차이를 표준편차로 나눈 MVRV Z-Score의 계산 원리, 역대 사이클에서 0과 7이 의미한 것, 이번 사이클에 상단 신호가 약해진 이유와 한계를 정리했습니다.",
+  "headline": "MVRV Z-Score 계산법과 해석 — 0과 3이 의미하는 것",
+  "description": "시가총액과 실현시가총액의 차이를 표준편차로 나눈 MVRV Z-Score의 계산 원리, 역대 사이클에서 0과 3이 의미한 것, 대시보드가 쓰는 세 경계(0 이하·2~3·3 이상), 이번 사이클에 상단 신호가 약해진 이유와 한계를 정리했습니다.",
   "inLanguage": "ko-KR",
   "datePublished": "2026-12-08",
   "dateModified": "2026-12-08",
@@ -114,7 +117,7 @@
 
         <div class="article-body">
           <p>
-            MVRV Z-Score는 <strong>(시가총액 − 실현시가총액) ÷ 시가총액의 표준편차</strong>로 계산합니다. 0 아래는 시장 전체가 취득 원가 아래라는 뜻이고, 7 이상은 과거 고점에서 관측된 과열 구간입니다. 계산은 단순하지만 해석에서 실수가 잦습니다. 가장 흔한 실수는 "0 아래로 내려가면 바닥"이라는 규칙을 현재 사이클에 그대로 적용하는 것입니다. 이 글에서는 계산 원리와 역대 값, 이번 사이클에 상단 신호가 약해진 이유를 정리합니다.
+            MVRV Z-Score는 <strong>(시가총액 − 실현시가총액) ÷ 시가총액의 표준편차</strong>로 계산합니다. 0 아래는 시장 전체가 취득 원가 아래라는 뜻이고, 2~3은 분할 매도를 검토하는 구간, 3 이상은 과거 상승장 후반에서 관측된 강한 과열 구간입니다. 계산은 단순하지만 해석에서 실수가 잦습니다. 가장 흔한 실수는 "0 아래로 내려가면 바닥"이라는 규칙을 현재 사이클에 그대로 적용하는 것입니다. 이 글에서는 계산 원리와 역대 값, 이번 사이클에 상단 신호가 약해진 이유를 정리합니다.
           </p>
 
           <div class="guide-cta">
@@ -147,11 +150,16 @@
             오래 쓰였습니다.
           </p>
           <div class="callout callout-accent">
-            <h3>전통적으로 쓰인 두 경계</h3>
+            <h3>대시보드가 쓰는 세 경계</h3>
             <p>
-              <strong>7 이상</strong> — 과열 구간. 2013년과 2017년 고점에서 이 구간에 들어섰습니다.<br>
-              <strong>0 이하</strong> — 시가총액이 실현시가총액보다 낮아진 상태. 평균 보유자가 손실인 구간으로,
-              2015년·2018년·2020년 3월·2022년 저점에서 관측됐습니다.
+              <strong>0 이하</strong> — 저평가·바닥권. 시가총액이 실현시가총액보다 낮아진 상태로, 평균 보유자가 손실입니다.
+              2015년·2018년·2020년 3월·2022년 저점에서 관측됐습니다.<br>
+              <strong>2~3</strong> — 분할 매도 검토. 과거 상승장 후반부에서 자주 머물던 구간입니다.<br>
+              <strong>3 이상</strong> — 강한 과열. 2024년 12월(3.4)과 2025년 10월 고점(3.9)이 이 구간이었습니다.
+            </p>
+            <p class="small muted mb-0">
+              고정된 7은 2013·2017년 고점처럼 Z가 7을 넘던 시절의 기준입니다. 이번 사이클은 고점에서도 3~4에 그쳤으므로,
+              대시보드(<a href="/peak.html">꼭지 예측</a>)는 0·2~3·3을 경계로 쓰고 역대 값과 함께 비교합니다.
             </p>
           </div>
           <p>
@@ -293,10 +301,7 @@
           <p class="small muted mt-1 mb-0">온체인 지표는 가격 낙폭과 함께 볼 때 의미가 분명해집니다.</p>
           <p class="mt-1 mb-0"><a href="/bottom.html#mdd">MDD 계산기 열기 →</a></p>
         </div>
-        <div class="ad-slot" aria-hidden="true">
-          <span class="ad-label">ADVERTISEMENT</span>
-          광고 영역
-        </div>
+        <div class="ad-slot" aria-hidden="true"></div>
       </aside>
     </div>
   </div>
@@ -306,7 +311,7 @@
   <div class="wrap">
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> 비트사이클 · 정보 제공 목적, 투자 권유 아님</span>
-      <span><a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="/privacy.html#terms">이용약관</a> · <a href="/contact.html">문의</a> · <a href="/strategies.html">전략 비교</a> · <a href="/altcoins.html">알트코인</a></span>
+      <span><a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">이용약관</a> · <a href="/contact.html">문의</a> · <a href="/strategies.html">전략 비교</a> · <a href="/altcoins.html">알트코인</a></span>
     </div>
   </div>
 </footer>
