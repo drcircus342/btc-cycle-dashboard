@@ -608,8 +608,22 @@
   }
   function daysTo(utcMs) { return Math.round((utcMs - kstTodayMs()) / 86400000); }
 
+  /* 요약 타일의 가격 배수는 화면에 보이는 실시간 가격으로 다시 계산한다(데이터 종가와 어긋나지 않게). */
+  var LIVE = { usd: null };
+  function view(n) {
+    var p = LIVE.usd && LIVE.usd > 0 ? LIVE.usd : n.price;
+    var v = {};
+    for (var k in n) if (Object.prototype.hasOwnProperty.call(n, k)) v[k] = n[k];
+    v.price = p;
+    if (n.ma1400) v.ratio200w = p / n.ma1400;
+    if (n.ma200) v.mayer = p / n.ma200;
+    if (n.model) v.ratioTrend = p / n.model;
+    if (n.low) v.ratioLow = p / n.low;
+    return v;
+  }
+
   function paintSummary() {
-    var n = DATA.now;
+    var n = view(DATA.now);
     var sinceDays = -daysTo(Date.UTC(2024, 3, 20));      /* 4차 반감기 2024-04-20 */
     var toHalving = daysTo(Date.UTC(2028, 4, 16));       /* 5차 반감기 2028-05-16 */
 
@@ -704,15 +718,24 @@
     }
   }
 
+  var LAST_USD = null;
+  function LW_USD_CHANGED(usd) {
+    if (!usd || Math.abs((LAST_USD || 0) - usd) < 0.01) return false;
+    LAST_USD = usd;
+    return true;
+  }
+
   function boot() {
     paintSummary();
     draw();
     loadFng();
     if (D && D.on) {
       D.on(function () {
-        /* 실시간 가격이 오면 요약 타일의 가격 기준만 살짝 갱신 */
+        /* 실시간 가격이 오면 요약 타일의 배수·랭크도 같은 가격으로 다시 계산한다. */
         var d = D.state.data;
+        LIVE.usd = d && d.usd;
         setText("cycLiveMdd", d.athChange ? d.athChange.toFixed(1) + "%" : "—");
+        if (LW_USD_CHANGED(d.usd)) paintSummary();
       });
     }
     if (D && D.load) D.load();
