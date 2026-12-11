@@ -306,3 +306,8 @@ PAGE = {
     """,
     186: """Kostenlose Werkzeuge und Guides, um den Bitcoin-Zyklus in Zahlen zu lesen. Keine Kaufempfehlung — Rechner, damit Sie selbst entscheiden können.""",
 }
+
+# Spracheigene Grafik der "So funktioniert es"-Infografik (build überschreibt sonst den EN-Pfad)
+POST = [
+    (r'/assets/img/bitcoin-how-it-works-en\.(webp|png)', r'/assets/img/bitcoin-how-it-works-de.\1'),
+]

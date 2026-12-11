@@ -306,3 +306,8 @@ PAGE = {
     """,
     186: """ビットコインのサイクルを数字で読むための無料ツールとガイド。買いの推奨ではなく、ご自身で判断するための計算機です。""",
 }
+
+# 「仕組み」インフォグラフィックの日本語版（ビルドで英語パスに戻らないように）
+POST = [
+    (r'/assets/img/bitcoin-how-it-works-en\.(webp|png)', r'/assets/img/bitcoin-how-it-works-ja.\1'),
+]
