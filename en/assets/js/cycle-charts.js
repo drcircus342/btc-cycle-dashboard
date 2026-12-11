@@ -31,6 +31,9 @@
     mayerNote: "Price ÷ 200-day MA · below 0.8 cheap, above 2.4 overheated",
     z: "MVRV Z {v}",
     zNote: "Below 0 means market cap < realized cap (unrealized losses)",
+    zSellLine: "2.0 sell review",
+    zHotLine: "3.0 overheated",
+    lvSell: "Sell",
     pi: "111-day {v}",
     piNote: "{p} vs 350-day × 2",
     piSignal: "Peak signal",
@@ -44,7 +47,7 @@
     legendPi111: "111-day MA",
     legendPi350: "350-day × 2",
     legendBand: "vs 200-week",
-    over: "Overheated 7+",
+    over: "3+ · heavily overheated",
     cheap: "Cheap below 0.8",
     hot: "Hot above 2.4",
     now: "Now",
@@ -368,36 +371,74 @@
   }
 
   /* ------------------------------------------------------- 4. MVRV Z-Score */
+  /* 구간(합의 기준): 0 이하 초록(저평가·바닥권) · 0~2 중립
+     · 2~3 주황(매도 검토·분할 익절) · 3 이상 빨강(강한 과열)
+     점은 각 반감기 사이클에서 일별 Z가 가장 낮았던 날(zLows)이다. */
+  var Z_PIN = "#4ade80";
+
+  function zSeries() {
+    var out = [];
+    if (DATA.zDaily && DATA.zDaily.d) {
+      for (var i = 0; i < DATA.zDaily.d.length; i++) out.push([parseD(DATA.zDaily.d[i]), DATA.zDaily.v[i]]);
+      return out;
+    }
+    return pts("z");
+  }
+
+  function pinLabel(low) {
+    var t = parseD(low.d);
+    var d = new Date(t);
+    var yy = String(d.getUTCFullYear()).slice(2);
+    var sameYear = d.getUTCFullYear() === new Date(lastT()).getUTCFullYear();
+    return "'" + yy + (sameYear ? "." + ("0" + (d.getUTCMonth() + 1)).slice(-2) : "") + " " + Number(low.z).toFixed(2);
+  }
+
   function renderZ(host, w) {
     var h = w < 470 ? 240 : 320;
     var m = { l: w < 470 ? 34 : 44, r: 12, t: 12, b: 22 };
     var o = { w: w, h: h, m: m };
     var g = makeLin(parseD("2011-01-01"), lastT(), -1.5, 10.5, o);
     var s = svgOpen(w, h);
-    s += '<rect x="' + m.l + '" y="' + m.t + '" width="' + (w - m.l - m.r) + '" height="' + (g.Y(7) - m.t).toFixed(1) + '" fill="#ef4444" fill-opacity=".14"/>';
-    s += '<text x="' + (m.l + 6) + '" y="' + (m.t + 12) + '" fill="#f87171" font-size="9.5">' + C.esc(TX.over) + "</text>";
+    var x0 = m.l, x1 = w - m.r, yBot = h - m.b;
+    var fs = w < 470 ? 8.4 : 9.4;
+
+    /* 구간 음영: 3 이상 빨강 · 2~3 주황 · 0 이하 초록 */
+    s += '<rect x="' + x0 + '" y="' + m.t + '" width="' + (x1 - x0) + '" height="' + (g.Y(3) - m.t).toFixed(1) + '" fill="#ef4444" fill-opacity=".14"/>';
+    s += '<rect x="' + x0 + '" y="' + g.Y(3).toFixed(1) + '" width="' + (x1 - x0) + '" height="' + (g.Y(2) - g.Y(3)).toFixed(1) + '" fill="#f59e0b" fill-opacity=".15"/>';
+    s += '<rect x="' + x0 + '" y="' + g.Y(0).toFixed(1) + '" width="' + (x1 - x0) + '" height="' + (yBot - g.Y(0)).toFixed(1) + '" fill="#22c55e" fill-opacity=".13"/>';
+
+    /* 구간 라벨은 차트 아래 범례(#mvrvLegend)가 설명한다. 차트 안에는
+       2.0·3.0 기준선 라벨만 오른쪽에 둔다. */
     s += axes(g);
-    [-1, 0, 2, 4, 6, 8, 10].forEach(function (v) {
+    [-1, 0, 2, 3, 4, 6, 8, 10].forEach(function (v) {
       var y = g.Y(v);
-      s += '<line x1="' + m.l + '" y1="' + y.toFixed(1) + '" x2="' + (w - m.r) + '" y2="' + y.toFixed(1) + '" stroke="rgba(148,163,184,' + (v === 0 ? ".35" : ".12") + ')"' + (v === 0 ? ' stroke-dasharray="4 4"' : "") + "/>";
+      var hot = v === 2 || v === 3;
+      var stroke = v === 0 ? "rgba(226,232,240,.4)" : (v === 2 ? "rgba(251,191,36,.65)" : (v === 3 ? "rgba(248,113,113,.65)" : "rgba(148,163,184,.12)"));
+      s += '<line x1="' + x0 + '" y1="' + y.toFixed(1) + '" x2="' + x1 + '" y2="' + y.toFixed(1) + '" stroke="' + stroke + '"' + (v === 0 || hot ? ' stroke-dasharray="4 4"' : "") + "/>";
       s += '<text x="' + (m.l - 5) + '" y="' + (y + 3.5).toFixed(1) + '" fill="#8290a8" font-size="10.5" text-anchor="end">' + v + "</text>";
     });
-    /* 0선 기준 면 채우기 */
-    var zr = pts("z");
-    var area = "", pen = false;
-    for (var i = 0; i < zr.length; i++) {
-      var v = zr[i][1];
-      if (v === null || !isFinite(v)) { pen = false; continue; }
-      var x = g.X(zr[i][0]), y = g.Y(Math.min(v, 10.5));
-      area += (pen ? " L" : " M") + x.toFixed(1) + " " + y.toFixed(1);
-      pen = true;
-    }
-    var lastX = g.X(lastT());
-    s += '<path d="' + area + " L" + lastX.toFixed(1) + " " + g.Y(0).toFixed(1) + " L" + g.X(parseD("2011-01-01")).toFixed(1) + " " + g.Y(0).toFixed(1) + ' Z" fill="#60a5fa" fill-opacity=".16"/>';
-    s += '<path d="' + linePath(zr, g.X, function (v) { return g.Y(Math.min(v, 10.5)); }) + '" fill="none" stroke="#60a5fa" stroke-width="1.5"/>';
+    /* 2.0 · 3.0 기준선 라벨(오른쪽) */
+    var narrow = w < 470;
+    s += '<text x="' + (x1 - 3) + '" y="' + (g.Y(2) - 5).toFixed(1) + '" fill="#fbbf24" font-size="' + fs + '" text-anchor="end" stroke="#0b0f17" stroke-width="2.6" stroke-opacity=".85" paint-order="stroke">' + C.esc(narrow ? "2.0" : TX.zSellLine) + "</text>";
+    s += '<text x="' + (x1 - 3) + '" y="' + (g.Y(3) - 5).toFixed(1) + '" fill="#f87171" font-size="' + fs + '" text-anchor="end" stroke="#0b0f17" stroke-width="2.6" stroke-opacity=".85" paint-order="stroke">' + C.esc(narrow ? "3.0" : TX.zHotLine) + "</text>";
+
+    /* 곡선은 일별 값(주간 표본에서 빠지는 저점을 그대로 보여 준다) */
+    var zr = zSeries();
+    s += '<path d="' + linePath(zr, g.X, function (v) { return g.Y(Math.min(Math.max(v, -1.5), 10.5)); }) + '" fill="none" stroke="#60a5fa" stroke-width="1.5"/>';
+
+    /* 각 사이클 최저 Z 핀 */
+    (DATA.zLows || []).forEach(function (low) {
+      var t = parseD(low.d);
+      if (!isFinite(t) || t < g.t0 || t > g.t1) return;
+      var px = g.X(t), py = g.Y(Math.max(low.z, -1.5));
+      var right = px > x1 - 64;
+      s += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="3.7" fill="' + Z_PIN + '" stroke="#0b0f17" stroke-width="1.6"/>';
+      s += '<text x="' + (right ? px - 6 : px).toFixed(1) + '" y="' + (py + fs + 5).toFixed(1) + '" fill="' + Z_PIN + '" font-size="' + fs + '" font-weight="700" text-anchor="' + (right ? "end" : "middle") + '">' + C.esc(pinLabel(low)) + "</text>";
+    });
+
     var zn = S.z[S.z.length - 1];
-    s += '<circle cx="' + lastX.toFixed(1) + '" cy="' + g.Y(Math.min(zn, 10.5)).toFixed(1) + '" r="3.8" fill="#60a5fa" stroke="#0b0f17" stroke-width="1.6"/>';
-    s += '<text x="' + (w - m.r - 2) + '" y="' + (g.Y(Math.min(zn, 10.5)) - 8).toFixed(1) + '" fill="#93c5fd" font-size="11" font-weight="700" text-anchor="end">' + zn.toFixed(2) + "</text>";
+    s += '<circle cx="' + g.X(lastT()).toFixed(1) + '" cy="' + g.Y(Math.min(zn, 10.5)).toFixed(1) + '" r="3.8" fill="#60a5fa" stroke="#0b0f17" stroke-width="1.6"/>';
+    s += '<text x="' + (x1 - 2) + '" y="' + (g.Y(Math.min(zn, 10.5)) - 8).toFixed(1) + '" fill="#93c5fd" font-size="11" font-weight="700" text-anchor="end">' + zn.toFixed(2) + "</text>";
     s += "</svg>";
     host.innerHTML = s;
   }
@@ -522,15 +563,15 @@
      레인보우 파워법칙 밴드  지지선~블루 초록 · 그린·옐로 노랑 · 오렌지~레드 빨강
      200주선 대비           1.0배 미만 초록 · 1.0~2.0배 노랑 · 2.0배 이상 빨강
      Mayer Multiple         0.8배 이하 초록 · 0.8~2.4배 노랑 · 2.4배 이상 빨강
-     MVRV Z-Score           0.5 이하 초록 · 0.5~3.5 노랑 · 3.5 이상 빨강
+     MVRV Z-Score           0.5 이하 초록 · 0.5~2.0 노랑 · 2.0~3.0 주황(매도 검토) · 3.0 이상 빨강
      Pi Cycle 이격          0% 미만 초록 · 0~10% 노랑 · 10% 이상 빨강
      공포·탐욕 지수         25 이하 초록(극단적 공포) · 25~75 노랑 · 75 이상 빨강(극단적 탐욕) */
-  var LEVEL_TEXT = { green: "lvCheap", yellow: "lvNeutral", red: "lvHot" };
+  var LEVEL_TEXT = { green: "lvCheap", yellow: "lvNeutral", orange: "lvSell", red: "lvHot" };
 
   function setLight(tileId, tagId, lv, textKey) {
     var el = document.getElementById(tileId);
     if (el) {
-      el.classList.remove("is-green", "is-yellow", "is-red");
+      el.classList.remove("is-green", "is-yellow", "is-orange", "is-red");
       el.classList.add("is-" + lv);
       el.setAttribute("data-light", lv);
     }
@@ -548,7 +589,7 @@
     setLight("tile-ma200w", "tagMa200w", lvMa, LEVEL_TEXT[lvMa]);
     var lvMayer = n.mayer <= 0.8 ? "green" : (n.mayer < 2.4 ? "yellow" : "red");
     setLight("tile-mayer", "tagMayer", lvMayer, LEVEL_TEXT[lvMayer]);
-    var lvZ = n.z <= 0.5 ? "green" : (n.z < 3.5 ? "yellow" : "red");
+    var lvZ = n.z <= 0.5 ? "green" : (n.z < 2 ? "yellow" : (n.z < 3 ? "orange" : "red"));
     setLight("tile-mvrv", "tagZ", lvZ, LEVEL_TEXT[lvZ]);
     var lvPi = n.piSpread < 0 ? "green" : (n.piSpread < 10 ? "yellow" : "red");
     setLight("tile-pi", "tagPi", lvPi, LEVEL_TEXT[lvPi]);

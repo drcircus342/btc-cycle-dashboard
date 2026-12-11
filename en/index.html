@@ -106,7 +106,7 @@
           "name": "What does a negative MVRV Z-Score mean?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It means the market cap is below the realized cap, the value of each coin at the price it last moved. The market as a whole is valued below its average cost basis, an unrealized-loss zone. Past cycles printed negative values near their lows, though the time spent below zero differed each cycle."
+            "text": "It means the market cap is below the realized cap, the value of each coin at the price it last moved. The market as a whole is valued below its average cost basis, an unrealized-loss zone. Past cycles printed negative values near their lows, though the time spent below zero differed each cycle. On the upper side, 2 to 3 is the band where past cycles saw selling reviewed, and 3 and above marks strong overheating."
           }
         },
         {
@@ -216,6 +216,7 @@
       <p class="cyc-light-key">
         <i class="cyc-dot" style="background:#22c55e"></i>Cheap · buying zone
         <i class="cyc-dot" style="background:#eab308"></i>Neutral · watch
+        <i class="cyc-dot" style="background:#f97316"></i>Sell review · trim
         <i class="cyc-dot" style="background:#ef4444"></i>Overheated · caution
       </p>
       <div class="cyc-sum-grid">
@@ -320,10 +321,21 @@
       <div class="grid grid-2">
         <div class="card">
           <h3 class="cyc-h3">MVRV Z-Score <span class="badge" data-cyc-badge="z">-0.14</span></h3>
-          <div class="chart-box cyc-box" id="mvrvChart" role="img" aria-label="Bitcoin MVRV Z-Score history with the 7 overheated zone and the zero line"></div>
+          <div class="chart-box cyc-box" id="mvrvChart" role="img" aria-label="Bitcoin MVRV Z-Score history: the green below-zero cheap zone, the orange 2-3 sell-review band, the red 3-plus overheated zone, and a pin at each cycle's lowest reading"></div>
+          <div class="cyc-legend" id="mvrvLegend">
+            <span class="cyc-lg"><i style="background:rgba(34,197,94,.75)"></i>Below 0 · cheap (bottom zone)</span>
+            <span class="cyc-lg"><i style="background:rgba(245,158,11,.85)"></i>2-3 · sell review (trim)</span>
+            <span class="cyc-lg"><i style="background:rgba(239,68,68,.8)"></i>3+ · heavily overheated</span>
+            <span class="cyc-lg"><i style="background:#4ade80;border-radius:50%"></i>Lowest Z of each cycle</span>
+          </div>
           <p class="small muted mb-0 mt-2">
             Market cap is CoinMetrics <span class="mono">CapMrktCurUSD</span> and MVRV is <span class="mono">CapMVRVCur</span>, so realized cap = market cap ÷ MVRV.
             Z = (market cap − realized cap) ÷ the standard deviation of all daily market caps up to that day. Below 0 means the market trades under its average cost.
+          </p>
+          <p class="small muted mb-0 mt-2">
+            <strong>Below 0 (green)</strong> is the cheap, bottom-zone reading where market cap sits under realized cap; <strong>2 to 3 (orange)</strong> is the
+            <strong>sell-review</strong> band past cycles reached before their highs; <strong>3 and above (red)</strong> is strong overheating. Each green dot marks the day
+            with the lowest daily Z in that halving cycle (Jan 2015 -0.60 · Dec 2018 -0.49 · Nov 2022 -0.36 · Dec 2026 -0.29).
           </p>
         </div>
         <div class="card" id="pi">
@@ -469,7 +481,7 @@
         </div>
         <div class="card">
           <h3>What does a negative MVRV Z-Score mean?</h3>
-          <p class="small muted mb-0">Market cap is below realized cap, so the market trades under its average cost basis. Past cycles went negative near their lows, but the time spent there varied.</p>
+          <p class="small muted mb-0">Market cap is below realized cap, so the market trades under its average cost basis. Past cycles went negative near their lows, but the time spent there varied. On the upper side, 2 to 3 is the band where past cycles saw selling reviewed, and 3 and above marks strong overheating.</p>
         </div>
         <div class="card">
           <h3>What is the Pi Cycle top signal?</h3>

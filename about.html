@@ -132,6 +132,8 @@
           <a href="https://community-api.coinmetrics.io/v4/timeseries/asset-metrics" target="_blank" rel="noopener">CoinMetrics Community API</a>의
           일별 <span class="mono">PriceUSD</span>·<span class="mono">CapMrktCurUSD</span>·<span class="mono">CapMVRVCur</span>로 계산합니다.
           실현시총은 시총 ÷ MVRV로 산출하고, MVRV Z는 그날까지 전체 일별 시총의 표준편차로 나눕니다.
+          차트의 초록 음영은 Z가 0 이하인 저평가·바닥권, 주황 음영은 2~3 분할 매도 검토 구간,
+          빨강 음영은 3 이상 강한 과열 구간이고, 초록 점은 각 사이클의 최저 일별 Z 지점입니다.
           파워법칙 레인보우는 2009-01-03 제네시스부터의 경과일로 적합한 <span class="mono">log10(P) = a + b·log10(d)</span> 회귀선을
           ±9·27·45·63·81개월 시간축으로 옮긴 6개 밴드(지지선 Low는 −27개월)로 그립니다. 빌드 스크립트
           (<span class="mono">tools/build-cycle-metrics.py</span>)와 결과(<span class="mono">assets/data/cycle-metrics.json</span>)를 함께 공개합니다.

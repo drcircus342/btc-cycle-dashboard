@@ -133,6 +133,8 @@
           computed from daily <span class="mono">PriceUSD</span>, <span class="mono">CapMrktCurUSD</span> and <span class="mono">CapMVRVCur</span> in the
           <a href="https://community-api.coinmetrics.io/v4/timeseries/asset-metrics" target="_blank" rel="noopener">CoinMetrics Community API</a>.
           Realized cap is market cap ÷ MVRV; the MVRV Z-Score divides by the standard deviation of all daily market caps up to that day.
+          On the chart, green marks Z at or below 0 (the cheap, bottom zone), orange marks the 2-3 sell-review band, red marks 3 and above
+          (strong overheating), and green dots mark the lowest daily Z of each cycle.
           The power law rainbow fits <span class="mono">log10(P) = a + b·log10(d)</span> on days since the 2009-01-03 genesis and moves that same line
           9, 27, 45, 63 and 81 months along the time axis to draw six bands (the Low line is the model moved 27 months back).
           The builder (<span class="mono">tools/build-cycle-metrics.py</span>) and output (<span class="mono">assets/data/cycle-metrics.json</span>) are public.

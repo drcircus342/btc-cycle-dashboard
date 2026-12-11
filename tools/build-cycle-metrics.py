@@ -13,6 +13,8 @@ What is computed (all from daily CoinMetrics data, then sampled once a week):
   · MVRV Z-Score         (market cap − realized cap) / stdev(market cap up to that day)
                          — expanding-window stdev, the standard Glassnode definition, which
                          reproduces the well-known history (2015 −0.6, 2018 −0.5, 2022 −0.3)
+                         The chart gets the daily track (zDaily) so cycle-bottom dips are not
+                         lost between weekly samples, plus each cycle's lowest day (zLows).
   · Power-law rainbow    log10(price) = a + b·log10(days since 2009-01-03 genesis), fitted on
                          all daily closes; the seven band edges are the same model moved
                          ±9/27/45/63/81 months in time (band = time shift, not a price multiple)
@@ -87,6 +89,21 @@ def main():
         sd = st.pstdev(mcap[:i + 1])
         realized = x["mc"] / x["mv"]
         z.append((x["mc"] - realized) / sd if sd > 0 else None)
+
+    # ---- cycle-bottom pins: the lowest daily Z inside each halving cycle ----
+    # window = [halving day, next halving day) so the 2015 low belongs to the 2012 cycle
+    z_lows = []
+    for ci, (hdate, _label) in enumerate(HALVINGS):
+        start = dt.date.fromisoformat(hdate)
+        end = dt.date.fromisoformat(HALVINGS[ci + 1][0]) if ci + 1 < len(HALVINGS) else dt.date.max
+        best = None
+        for i, x in enumerate(pts):
+            if z[i] is None or not (start <= x["d"] < end):
+                continue
+            if best is None or z[i] < best[1]:
+                best = (x["d"], z[i])
+        if best:
+            z_lows.append({"d": best[0].isoformat(), "z": round(best[1], 2)})
 
     def days_from_genesis(day):
         return (day - GENESIS).days + 1
@@ -230,6 +247,11 @@ def main():
             "bandsEn": BAND_LABELS_EN
         },
         "series": series,
+        "zDaily": {
+            "d": [pts[i]["d"].isoformat() for i in range(n) if z[i] is not None],
+            "v": [round(z[i], 2) for i in range(n) if z[i] is not None]
+        },
+        "zLows": z_lows,
         "cycles": cycles,
         "piCross": crosses,
         "now": now,

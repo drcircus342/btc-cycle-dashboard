@@ -3505,7 +3505,7 @@ table.data.gb-table td:nth-child(2) { text-align: right; }
 }
 .cyc-sum-n { font-size: .72rem; color: var(--muted); line-height: 1.4; }
 
-/* 요약 타일 신호등: 초록 = 저평가·매수 유리, 노랑 = 중립·관찰, 빨강 = 과열·주의 */
+/* 요약 타일 신호등: 초록 = 저평가·매수 유리, 노랑 = 중립·관찰, 주황 = 매도 검토(2~3), 빨강 = 과열·주의 */
 .cyc-light-key {
   display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px;
   margin: 20px 0 0; font-size: .72rem; color: var(--muted);
@@ -3535,6 +3535,13 @@ table.data.gb-table td:nth-child(2) { text-align: right; }
 .cyc-sum.is-yellow .cyc-dot { background: #eab308; box-shadow: 0 0 8px rgba(234, 179, 8, .75); }
 .cyc-sum.is-yellow .cyc-sum-v { color: #facc15; }
 .cyc-sum.is-yellow .cyc-tag { color: #fde68a; background: rgba(234, 179, 8, .18); }
+.cyc-sum.is-orange {
+  border-color: rgba(249, 115, 22, .52);
+  background: linear-gradient(180deg, rgba(249, 115, 22, .11), rgba(13, 19, 31, .92));
+}
+.cyc-sum.is-orange .cyc-dot { background: #f97316; box-shadow: 0 0 8px rgba(249, 115, 22, .8); }
+.cyc-sum.is-orange .cyc-sum-v { color: #fdba74; }
+.cyc-sum.is-orange .cyc-tag { color: #fdba74; background: rgba(249, 115, 22, .2); }
 .cyc-sum.is-red {
   border-color: rgba(239, 68, 68, .52);
   background: linear-gradient(180deg, rgba(239, 68, 68, .11), rgba(13, 19, 31, .92));
@@ -3544,6 +3551,7 @@ table.data.gb-table td:nth-child(2) { text-align: right; }
 .cyc-sum.is-red .cyc-tag { color: #fca5a5; background: rgba(239, 68, 68, .18); }
 .cyc-sum.is-green:hover { border-color: rgba(34, 197, 94, .8); }
 .cyc-sum.is-yellow:hover { border-color: rgba(234, 179, 8, .8); }
+.cyc-sum.is-orange:hover { border-color: rgba(249, 115, 22, .8); }
 .cyc-sum.is-red:hover { border-color: rgba(239, 68, 68, .8); }
 .cyc-svg { display: block; width: 100%; height: auto; overflow: visible; }
 .cyc-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; }
