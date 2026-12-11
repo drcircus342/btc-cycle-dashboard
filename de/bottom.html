@@ -198,7 +198,7 @@
             <span class="badge badge-up" id="btcChange">(24h)</span>
             <button class="btn btn-sm btn-ghost" id="refreshBtn" type="button" data-refresh>↻ Aktualisieren</button>
           </div>
-          <div class="data-status"><span class="dot stale" id="dataStatus"></span> <span id="dataStatusText">Referenzdaten (letzter erfolgreicher Wert) · Schluss 10.12.2026</span></div>
+          <div class="data-status"><span class="dot stale" id="dataStatus"></span> <span id="dataStatusText">Referenzdaten (letzter bestätigter Wert) · Stand 10.12.2026 Schluss</span></div>
         </div>
 
         <div class="card stat">
@@ -206,8 +206,8 @@
           <div class="stat-value down" id="athMdd">-62.71%</div>
           <div class="kv"><span>ATH</span><span id="athUsd">$126,080</span></div>
           <div class="kv"><span>Hoch-Datum</span><span id="athDate">Hoch 06.10.2025</span></div>
-          <div class="kv"><span>Verstrichen</span><span id="athDays">431 Tage</span></div>
-          <p class="stat-ref">Gemessen am aktuellen Preis · <span id="athRefAt">Schluss 10.12.2026</span></p>
+          <div class="kv"><span>Verstrichen</span><span id="athDays">432 Tage</span></div>
+          <p class="stat-ref">Gemessen am aktuellen Preis · <span id="athRefAt">10.12.2026 Schluss</span></p>
         </div>
 
         <div class="card stat">
@@ -248,7 +248,7 @@
           <h2>Bodenähnlichkeits-Score <span class="badge">0 = rot · 100 = grün</span></h2>
           <p>Acht On-Chain- und Marktindikatoren, jeder auf 0–100 abgebildet und gewichtet zu einem Score. Je höher der Score und je grüner die Anzeige, desto näher liegt die Lage an der Kombination früherer Böden.</p>
         </div>
-        <div class="bs-clock"><span>Letzte Aktualisierung <strong id="bsUpdated">aktualisiert 11.12., 23:07</strong></span> <span class="bs-cd">Nächstes in <strong id="bsCountdown">60</strong>s</span></div>
+        <div class="bs-clock"><span>Letzte Aktualisierung <strong id="bsUpdated">aktualisiert 12.12., 05:00</strong></span> <span class="bs-cd">Nächstes in <strong id="bsCountdown">60</strong>s</span></div>
       </div>
 
       <div class="grid grid-2">
@@ -267,7 +267,7 @@
 
           <div class="bs-bands" id="bsBands"><div class="bs-band"><i style="background:#ef4444"></i><span class="r">0–20</span><span>Überhitzt · nahe einem Top</span></div><div class="bs-band"><i style="background:#f97316"></i><span class="r">20–40</span><span>Frühe Korrektur</span></div><div class="bs-band"><i style="background:#facc15"></i><span class="r">40–60</span><span>Neutral · beobachten</span></div><div class="bs-band"><i style="background:#84cc16"></i><span class="r">60–80</span><span>Nähert sich einem Boden</span></div><div class="bs-band is-on"><i style="background:#22c55e"></i><span class="r">80–100</span><span>Ähnlich früheren Bodenbedingungen</span></div></div>
 
-          <div class="bs-fresh is-off" id="bsFresh">Referenzdaten (letzter erfolgreicher Wert) · Schluss 10.12.2026</div>
+          <div class="bs-fresh is-off" id="bsFresh">Referenzdaten (letzter bestätigter Wert) · Stand 10.12.2026 Schluss</div>
 
           <div class="bs-actions">
             <button class="btn btn-sm btn-ghost" id="bsRefresh" type="button" data-refresh>↻ Jetzt aktualisieren</button>
@@ -421,7 +421,7 @@
             </tr>
           </tbody>
         </table>
-        <div class="table-note">Diese Spalte zeigt den <strong>maximalen Drawdown des Zyklustiefs</strong>; die Kachel oben misst den <strong>aktuellen Preis</strong>, daher weichen die beiden Zahlen ab. Die Zeile des laufenden Zyklus wird beim Laden neu berechnet (<span id="cycleRefAt">Schluss 10.12.2026</span>); ein tieferes Tief vertieft den Drawdown.</div>
+        <div class="table-note">Diese Spalte zeigt den <strong>maximalen Drawdown des Zyklustiefs</strong>; die Kachel oben misst den <strong>aktuellen Preis</strong>, daher weichen die beiden Zahlen ab. Die Zeile des laufenden Zyklus wird beim Laden neu berechnet (<span id="cycleRefAt">10.12.2026 Schluss</span>); ein tieferes Tief vertieft den Drawdown.</div>
       </div>
       <p class="table-hint">Seitlich wischen, um Drawdown und Dauer zu sehen →</p>
       <p class="small muted mt-2">Hinweis: Schlusskurse ergeben etwas kleinere Drawdowns (2017–2018 -83.8%, 2021–2022 -76.7%). Mischen Sie die beiden Konventionen nicht. Quellen stehen auf der Seite <a href="/de/about.html#sources">Datenquellen</a>.</p>

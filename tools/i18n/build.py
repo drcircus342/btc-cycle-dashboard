@@ -10,6 +10,8 @@ Translations live in tools/i18n/trans/<lang>/:
                LD     = {"English JSON-LD string": "..."}
 
 Usage:  python3 tools/i18n/build.py [--langs de,ja] [--dry]
+        After a build, run `python3 tools/prerender-static.py` — build rewrites de/ja pages from
+        templates and would otherwise leave their static figures at the previous data reference.
 """
 import argparse
 import importlib.util

@@ -57,6 +57,47 @@ KO_REF = f"{AS_OF:%Y.%m.%d} 종가"
 EN_REF = f"{AS_OF:%b} {AS_OF.day}, {AS_OF.year} close"
 KO_STAMP = f"기준 데이터(마지막 성공값) · {KO_REF} 기준"
 EN_STAMP = f"Reference data (last successful value) · {EN_REF}"
+DE_REF = f"{AS_OF:%d.%m.%Y} Schluss"
+JA_REF = f"{AS_OF.year}年{AS_OF.month}月{AS_OF.day}日 終値"
+REF = {"ko": KO_REF, "en": EN_REF, "de": DE_REF, "ja": JA_REF}
+STAMP = {"ko": KO_STAMP, "en": EN_STAMP,
+         "de": f"Referenzdaten (letzter bestätigter Wert) · Stand {DE_REF}",
+         "ja": f"基準データ（最後に取得できた値）・{JA_REF}時点"}
+L10N = {
+    "ko": {"marcap": "시가총액", "fdv": "FDV", "circ": "유통", "h24": "24시간", "d10": "10일",
+           "vsath": "고점 대비", "trend": "10일 흐름", "days": "일", "month": "개월",
+           "monthsuf": "개월차", "upof30": "30개 중", "domworse": "높을수록 알트에 불리"},
+    "en": {"marcap": "Market cap", "fdv": "FDV", "circ": "circ", "h24": "24h", "d10": "10d",
+           "vsath": "vs ATH", "trend": "10-day trend", "days": "days", "month": "months",
+           "monthsuf": "month", "upof30": "up out of 30", "domworse": "higher is worse for altcoins"},
+    "de": {"marcap": "Marktkapitalisierung", "fdv": "FDV", "circ": "Umlauf", "h24": "24 Std.", "d10": "10 Tage",
+           "vsath": "vs. ATH", "trend": "10-Tage-Trend", "days": "Tage", "month": "Monate",
+           "monthsuf": "Monat", "upof30": "im Plus von 30", "domworse": "höher ist schlechter für Altcoins"},
+    "ja": {"marcap": "時価総額", "fdv": "FDV", "circ": "流通", "h24": "24時間", "d10": "10日",
+           "vsath": "高値比", "trend": "10日の推移", "days": "日", "month": "か月",
+           "monthsuf": "か月目", "upof30": "30銘柄中", "domworse": "高いほどアルトに不利"},
+}
+
+
+def days_txt(n, lang):
+    if lang == "ko":
+        return f"{n:,}일"
+    if lang == "ja":
+        return f"{n:,}日"
+    return f"{n:,} " + LANG_DAYS[lang]
+
+
+LANG_DAYS = {"en": "days", "de": "Tage", "ja": "日"}
+
+
+def fx_line(lang):
+    if lang == "ko":
+        return f"1달러 = {FX:,.0f}원 · CoinGecko 시세 기준 · {KO_REF} 기준"
+    if lang == "de":
+        return f"1 USD = {FX:,.0f} ₩ · laut CoinGecko-Kursen · Stand {DE_REF}"
+    if lang == "ja":
+        return f"1ドル = {FX:,.0f}ウォン・CoinGeckoのレート・{JA_REF}時点"
+    return f"₩{FX:,.0f} per USD · from CoinGecko quotes · {EN_REF}"
 
 
 def won(n):
@@ -124,8 +165,9 @@ def spark_svg(series, label):
             % (lx_, ly_))
 
 
-RISK = {"meme": ("밈·고변동", "meme · high vol"), "low-liq": ("유동성 낮음", "thin liquidity"),
-        "high": ("고위험", "high risk")}
+RISK = {"meme": {"ko": "밈·고변동", "en": "meme · high vol", "de": "Meme · hohe Vola", "ja": "ミーム・高変動"},
+        "low-liq": {"ko": "유동성 낮음", "en": "thin liquidity", "de": "geringe Liquidität", "ja": "流動性が薄い"},
+        "high": {"ko": "고위험", "en": "high risk", "de": "hohes Risiko", "ja": "高リスク"}}
 
 
 def alt_rows(lang):
@@ -136,7 +178,7 @@ def alt_rows(lang):
         risk = c.get("risk")
         badge = ""
         if risk:
-            t = RISK.get(risk, RISK["high"])[0 if lang == "ko" else 1]
+            t = RISK.get(risk, RISK["high"])[lang]
             badge = '<span class="alt-badge%s">%s</span>' % (" is-meme" if risk == "meme" else "", t)
         price = c.get("price")
         cap = c.get("market_cap")
@@ -148,7 +190,7 @@ def alt_rows(lang):
         if fdv and cap:
             ratio = cap / fdv * 100
             cap_parts.append('<span class="alt-cap-sub">FDV ' + fmt_cap(fdv)
-                             + ("" if ratio >= 99.5 else (" · 유통 %d%%" if lang == "ko" else " · circ %d%%") % round(ratio))
+                             + ("" if ratio >= 99.5 else (" · " + L10N[lang]["circ"] + " %d%%") % round(ratio))
                              + "</span>")
         series = [p.get("p") for p in (c.get("spark") or [])]
         out.append(
@@ -163,21 +205,21 @@ def alt_rows(lang):
             + '<td class="num %s">%s</td>' % (cls(ch24), fmt_pct(ch24))
             + '<td class="num %s">%s</td>' % ("down" if ath_chg is not None and ath_chg < -80 else "",
                                                fmt_pct(ath_chg, 1))
-            + "<td>" + spark_svg(series, "10일 흐름" if lang == "ko" else "10-day trend") + "</td>"
+            + "<td>" + spark_svg(series, L10N[lang]["trend"]) + "</td>"
             + "</tr>")
     return "\n".join(out)
 
 
 def alt_cards(lang):
     out = []
-    t_cap, t_fdv, t_circ = ("시가총액", "FDV", "유통") if lang == "ko" else ("Market cap", "FDV", "circ")
+    t_cap, t_fdv, t_circ = L10N[lang]["marcap"], L10N[lang]["fdv"], L10N[lang]["circ"]
     for i, c in enumerate(ALT["coins"][:30]):
         rank = c.get("rank") or i + 1
         label = c["category_label"] if lang == "ko" else (c.get("category_label_en") or c["category_label"])
         risk = c.get("risk")
         badge = ""
         if risk:
-            t = RISK.get(risk, RISK["high"])[0 if lang == "ko" else 1]
+            t = RISK.get(risk, RISK["high"])[lang]
             badge = '<span class="alt-badge%s">%s</span>' % (" is-meme" if risk == "meme" else "", t)
         cap, fdv = c.get("market_cap"), c.get("fdv")
         series = [p.get("p") for p in (c.get("spark") or [])]
@@ -189,13 +231,13 @@ def alt_cards(lang):
             + '<span class="alt-card-price">%s</span></div>' % fmt_usd(c.get("price"))
             + '<div class="alt-card-mid"><span class="alt-cat-line">%s %s%s</span>%s</div>'
               % (t_cap, fmt_cap(cap), (" · " + t_fdv + " " + fmt_cap(fdv)) if fdv else "",
-                 spark_svg(series, "10일 흐름" if lang == "ko" else "10-day trend"))
+                 spark_svg(series, L10N[lang]["trend"]))
             + '<div class="alt-card-bot">'
-            + '<span>10일<b class="%s">%s</b></span>' % (cls(c.get("change_10d")), fmt_pct(c.get("change_10d")))
-            + '<span>24시간<b class="%s">%s</b></span>'.replace("24시간", "24h" if lang == "en" else "24시간")
+            + '<span>' + L10N[lang]["d10"] + '<b class="%s">%s</b></span>' % (cls(c.get("change_10d")), fmt_pct(c.get("change_10d")))
+            + '<span>' + L10N[lang]["h24"] + '<b class="%s">%s</b></span>' 
               % (cls(c.get("change_24h")), fmt_pct(c.get("change_24h")))
             + '<span>%s<b>%s</b></span>' % (t_cap, fmt_cap(cap))
-            + '<span>%s<b class="%s">%s</b></span>' % ("고점 대비" if lang == "ko" else "vs ATH",
+            + '<span>%s<b class="%s">%s</b></span>' % (L10N[lang]["vsath"],
                                                         "down" if ath_chg is not None and ath_chg < 0 else "",
                                                         fmt_pct(ath_chg, 0))
             + "</div></div>")
@@ -260,19 +302,24 @@ def patch_altcoins(path, lang):
     b = dt.date.fromisoformat(basis_iso) if basis_iso else None
     ko = lang == "ko"
     s = set_span(s, "altBasisNote", (f"{b:%Y-%m-%d}" if b else "—"), "span")
-    s = set_span(s, "altBasisFact", (f"{b:%Y-%m-%d} 일봉" if ko else f"{b:%b} {b.day}, {b.year} close") if b else "—")
+    basis_txt = "—"
+    if b:
+        basis_txt = {"ko": f"{b:%Y-%m-%d} 일봉", "en": f"{b:%b} {b.day}, {b.year} close",
+                     "de": f"{b.day}. {b.month}. {b.year} Schluss", "ja": f"{b.year}年{b.month}月{b.day}日 終値"}[lang]
+    s = set_span(s, "altBasisFact", basis_txt)
     s = set_span(s, "altKpiUp", k["up"])
-    s = set_span(s, "altKpiUpSub", "30개 중" if ko else "up out of 30")
+    s = set_span(s, "altKpiUpSub", L10N[lang]["upof30"])
     s = set_span(s, "altKpiMedian", k["median"])
     s = set_span(s, "altKpiBest", k["best"])
     s = set_span(s, "altKpiBestSub", k["best_sym"])
     s = set_span(s, "altKpiDom", k["dom"])
-    s = set_span(s, "altKpiDomSub", "높을수록 알트에 불리" if ko else "higher is worse for altcoins")
+    s = set_span(s, "altKpiDomSub", L10N[lang]["domworse"])
     s = set_span(s, "altDomValue", k["dom2"])
-    s = set_span(s, "altStatusText", (f"기준 데이터 · {ALT.get('as_of_utc')} 갱신 · 저장된 스냅샷"
-                                      if ko else f"Saved snapshot · updated {ALT.get('as_of_utc')}"))
-    s = set_span(s, "fxSource", (f"1달러 = {FX:,.0f}원 · CoinGecko 시세 기준 · {KO_REF} 기준" if ko
-                                 else f"₩{FX:,.0f} per USD · from CoinGecko quotes · {EN_REF}"))
+    s = set_span(s, "altStatusText", {"ko": f"기준 데이터 · {ALT.get('as_of_utc')} 갱신 · 저장된 스냅샷",
+                                      "en": f"Saved snapshot · updated {ALT.get('as_of_utc')}",
+                                      "de": f"Gespeicherter Snapshot · aktualisiert {ALT.get('as_of_utc')}",
+                                      "ja": f"保存されたスナップショット・{ALT.get('as_of_utc')} 更新"}[lang])
+    s = set_span(s, "fxSource", fx_line(lang))
     open(path, "w", encoding="utf-8").write(s)
     return len(ALT["coins"][:30])
 
@@ -307,8 +354,9 @@ def _logx(r):
     return max(2.0, min(97.0, v))
 
 
-def patch_cycle_top(s, ko):
-    """index.html·en/index.html 상단 3개 박스의 초기값을 최신 데이터로 다시 쓴다."""
+def patch_cycle_top(s, lang):
+    """index.html·en/de/ja index 상단 3개 박스의 초기값을 최신 데이터로 다시 쓴다."""
+    ko = lang == "ko"
     lv = [
         _lv_band(CYC_BAND),
         _lv_gt2(R200, 1, 2),
@@ -318,15 +366,32 @@ def patch_cycle_top(s, ko):
     ]
     avg = sum(lv) / len(lv)
     green = lv.count(0)
-    txt = ["바닥·저평가 구간", "저평가~중립 구간", "중립 구간", "매도 검토 구간", "과열 구간"] if ko else \
-          ["Bottom · cheap zone", "Cheap to neutral", "Neutral zone", "Sell-review zone", "Overheated zone"]
+    ZONE = {
+        "ko": ["바닥·저평가 구간", "저평가~중립 구간", "중립 구간", "매도 검토 구간", "과열 구간"],
+        "en": ["Bottom · cheap zone", "Cheap to neutral", "Neutral zone", "Sell-review zone", "Overheated zone"],
+        "de": ["Boden · günstige Zone", "Günstig bis neutral", "Neutral", "Verkauf prüfen", "Überhitzt"],
+        "ja": ["底値 · 割安ゾーン", "割安〜中立", "中立", "売却検討ゾーン", "過熱ゾーン"],
+    }
+    U6 = {"ko": f"6개 지표 중 초록 {0} · 공포·탐욕 확인 중", "en": "{0} of 6 green · loading Fear & Greed",
+          "de": "{0} von 6 grün · Fear &amp; Greed lädt", "ja": "6つ中{0}つが緑 · 恐怖強欲指数を読み込み中"}
+    NOWT = {"ko": "{0:,}일 · {1}%", "en": "{0:,} days · {1}%", "de": "{0:,} Tage · {1}%", "ja": "{0:,}日 · {1}%"}
+    MULT = {"ko": "배", "en": "x", "de": "×", "ja": "倍"}
+    WHERE = {
+        "ko": ("지지선 아래", "지지선~추세선 사이", "추세선 위", "과열권"),
+        "en": ("below the Low line", "between Low and trend", "above the trend line", "overheated"),
+        "de": ("unter der Low-Linie", "zwischen Low und Trend", "über der Trendlinie", "überhitzt"),
+        "ja": ("サポート線の下", "サポート線とトレンド線の間", "トレンド線の上", "過熱圏"),
+    }
+    LOWL = {"ko": "지지선 {0:.2f}배", "en": "Low {0:.2f}x", "de": "Low {0:.2f}×", "ja": "サポート線 {0:.2f}倍"}
+    MODL = {"ko": "추세선 1.00배", "en": "Trend 1.00x", "de": "Trend 1.00×", "ja": "トレンド線 1.00倍"}
+    LOWD = {"ko": "%Y.%m.%d", "en": "%b %-d, %Y", "de": "%d.%m.%Y", "ja": "%Y年%-m月%-d日"}
+    txt = ZONE[lang]
     css = ["green", "green", "yellow", "orange", "red"]
     i = 0 if avg < 0.5 else 1 if avg < 1.25 else 2 if avg < 1.75 else 3 if avg < 2.5 else 4
     s = re.sub(r'(<div class="cyc-pos-badge)( is-[a-z]+)?"?( id="posBadge")',
                lambda m: m.group(1) + " is-" + css[i] + '"' + m.group(3), s, count=1)
     s = set_span(s, "posBadge", txt[i])
-    s = set_span(s, "posBadgeSub", (f"6개 지표 중 초록 {green} · 공포·탐욕 확인 중" if ko
-                                    else f"{green} of 6 green · loading Fear & Greed"))
+    s = set_span(s, "posBadgeSub", U6[lang].format(green))
     s = set_left(s, "posPin", 12.5 + avg * 25)
 
     since_x = DAYS_H4 / CYC_SPAN * 100
@@ -336,23 +401,21 @@ def patch_cycle_top(s, ko):
     s = set_left(s, "tlNowLb", since_x)
     s = set_left(s, "tlPeakTick", peak_x)
     s = set_left(s, "tlPeakLb", peak_x)
-    s = set_span(s, "tlNowText", f"{DAYS_H4:,}일 · {PROGRESS}%" if ko else f"{DAYS_H4:,} days · {PROGRESS}%")
+    s = set_span(s, "tlNowText", NOWT[lang].format(DAYS_H4, PROGRESS))
 
     low_mult = CYC_LOW / CYC_MODEL
     s = set_left(s, "plPin", _logx(CYC_RTREND))
     s = set_left(s, "plLowMark", _logx(low_mult))
     s = set_left(s, "plModelMark", _logx(1))
-    s = set_span(s, "plRatio", f"{CYC_RTREND:.2f}배" if ko else f"{CYC_RTREND:.2f}x")
-    where = ("지지선 아래" if ko else "below the Low line") if CYC_RLOW < 1 else \
-            (("지지선~추세선 사이" if ko else "between Low and trend") if CYC_RTREND < 1 else
-             (("추세선 위" if ko else "above the trend line") if CYC_RTREND < 1.6 else
-              ("과열권" if ko else "overheated")))
+    s = set_span(s, "plRatio", f"{CYC_RTREND:.2f}" + MULT[lang])
+    w = WHERE[lang]
+    where = w[0] if CYC_RLOW < 1 else (w[1] if CYC_RTREND < 1 else (w[2] if CYC_RTREND < 1.6 else w[3]))
     s = set_span(s, "plWhere", where)
-    s = set_span(s, "plLowMark", f"지지선 {low_mult:.2f}배" if ko else f"Low {low_mult:.2f}x")
-    s = set_span(s, "plModelMark", "추세선 1.00배" if ko else "Trend 1.00x")
+    s = set_span(s, "plLowMark", LOWL[lang].format(low_mult))
+    s = set_span(s, "plModelMark", MODL[lang])
     s = set_span(s, "plModel", fmt_usd(CYC_MODEL))
     s = set_span(s, "plLow", fmt_usd(CYC_LOW))
-    s = set_span(s, "posMa200w", f"{R200:.2f}배" if ko else f"{R200:.2f}x")
+    s = set_span(s, "posMa200w", f"{R200:.2f}" + MULT[lang])
 
     # 지지선·추세선까지 남은 거리
     if PRICE > 0:
@@ -367,7 +430,8 @@ def patch_cycle_top(s, ko):
     low_iso = f"{TODAY:%Y-%m-%d}" if low_p < CYC_LOW_USD else CYC_LOW_ISO
     low_dt = dt.date.fromisoformat(low_iso)
     s = set_span(s, "tlLow", usd(low_p))
-    s = set_span(s, "tlLowDate", f"{low_dt:%Y.%m.%d}" if ko else f"{low_dt:%b} {low_dt.day}, {low_dt.year}")
+    s = set_span(s, "tlLowDate", {"ko": f"{low_dt:%Y.%m.%d}", "en": f"{low_dt:%b} {low_dt.day}, {low_dt.year}",
+                                  "de": f"{low_dt:%d.%m.%Y}", "ja": f"{low_dt.year}年{low_dt.month}月{low_dt.day}日"}[lang])
     s = set_span(s, "tlLowMdd", f"{(low_p / ATH - 1) * 100:+.1f}%".replace("-", "−"))
     return s
 
@@ -378,9 +442,9 @@ def patch_index(path, lang):
     s = set_span(s, "btcUsd", usd(PRICE))
     s = set_span(s, "btcKrw", won(KRW))
     s = set_span(s, "athMdd", f"{MDD:.1f}%")
-    s = set_span(s, "athDays", f"{DAYS_ATH}일" if ko else f"{DAYS_ATH} days")
-    s = set_span(s, "cycDays", f"{DAYS_H4:,}일" if ko else f"{DAYS_H4:,} days")
-    s = set_span(s, "cycToHalving", f"{DAYS_H5:,}일" if ko else f"{DAYS_H5:,} days")
+    s = set_span(s, "athDays", days_txt(DAYS_ATH, lang))
+    s = set_span(s, "cycDays", days_txt(DAYS_H4, lang))
+    s = set_span(s, "cycToHalving", days_txt(DAYS_H5, lang))
     s = set_span(s, "cycHalvingPct", f"{PROGRESS}%")
     s = set_span(s, "sumMa200w", f"{R200:.2f}배" if ko else f"{R200:.2f}×")
     s = set_span(s, "sumMayer", f"{MAYER:.2f}배" if ko else f"{MAYER:.2f}×")
@@ -388,9 +452,11 @@ def patch_index(path, lang):
     s = set_span(s, "sumMvrv", f"{MVRV:.2f}")
     s = set_span(s, "sumPi", f"{PI:.0f}%")
     s = set_span(s, "athUsd", usd(ATH))
-    s = set_span(s, "dataStatusText", KO_STAMP if ko else EN_STAMP)
-    s = set_span(s, "cycSrcDate", f"{AS_OF:%Y.%m.%d}" if ko else f"{AS_OF:%b} {AS_OF.day}, {AS_OF.year}")
-    s = patch_cycle_top(s, ko)
+    s = set_span(s, "dataStatusText", STAMP[lang])
+    s = set_span(s, "cycSrcDate", {"ko": f"{AS_OF:%Y.%m.%d}", "en": f"{AS_OF:%b} {AS_OF.day}, {AS_OF.year}",
+                                   "de": f"{AS_OF.day}. {AS_OF.month}. {AS_OF.year}",
+                                   "ja": f"{AS_OF.year}年{AS_OF.month}月{AS_OF.day}日"}[lang])
+    s = patch_cycle_top(s, lang)
     s = re.sub(r'(data-cyc-badge="ma200w">).*?(</)', lambda m: m.group(1) + (f"{R200:.2f}배" if ko else f"{R200:.2f}×") + m.group(2), s)
     s = re.sub(r'(data-cyc-badge="mayer">).*?(</)', lambda m: m.group(1) + (f"{MAYER:.2f}배" if ko else f"{MAYER:.2f}×") + m.group(2), s)
     s = re.sub(r'(data-cyc-badge="z">).*?(</)', lambda m: m.group(1) + f"{Z:.2f}" + m.group(2), s)
@@ -403,14 +469,15 @@ def patch_bottom(path, lang):
     s = set_span(s, "btcUsd", usd(PRICE))
     s = set_span(s, "btcKrw", won(KRW))
     s = set_span(s, "athMdd", f"{MDD:.2f}%")
-    s = set_span(s, "athDays", f"{DAYS_ATH}일" if ko else f"{DAYS_ATH} days")
-    s = set_span(s, "dataStatusText", KO_STAMP if ko else EN_STAMP)
-    s = set_span(s, "athRefAt", KO_REF if ko else EN_REF)
-    s = set_span(s, "bsUpdated", f"{NOW:%Y.%m.%d %H:%M} 갱신" if ko else "updated " + NOW.strftime("%b %d, %H:%M"))
-    s = set_span(s, "bsFresh", KO_STAMP if ko else EN_STAMP)
-    s = set_span(s, "cycleRefAt", KO_REF if ko else EN_REF)
-    s = set_span(s, "fxSource", (f"1달러 = {FX:,.0f}원 · CoinGecko 시세 기준 · {KO_REF} 기준" if ko
-                                 else f"₩{FX:,.0f} per USD · from CoinGecko quotes · {EN_REF}"))
+    s = set_span(s, "athDays", days_txt(DAYS_ATH, lang))
+    s = set_span(s, "dataStatusText", STAMP[lang])
+    s = set_span(s, "athRefAt", REF[lang])
+    s = set_span(s, "bsUpdated", {"ko": f"{NOW:%Y.%m.%d %H:%M} 갱신", "en": "updated " + NOW.strftime("%b %d, %H:%M"),
+                                  "de": "aktualisiert " + NOW.strftime("%d.%m., %H:%M"),
+                                  "ja": NOW.strftime("%m/%d %H:%M") + " 更新"}[lang])
+    s = set_span(s, "bsFresh", STAMP[lang])
+    s = set_span(s, "cycleRefAt", REF[lang])
+    s = set_span(s, "fxSource", fx_line(lang))
     s = set_span(s, "mddRecover", f"+{RECOVER:.1f}%")
     s = s.replace("$48,406", usd(PRICE)).replace("₩63,949,594", won(KRW))
     s = s.replace("$48,406 → −61.6%", f"{usd(PRICE)} → {MDD:.1f}%".replace("-", "−"))
@@ -423,12 +490,23 @@ def patch_bottom(path, lang):
             print("  ! indicator card not found:", label)
         return out
 
-    if ko:
-        s = card_val(s, "200주 이동평균 배수", f"{R200:.2f}배")
-        s = card_val(s, "Mayer Multiple (200일선 배수)", f"{MAYER:.2f}배")
-    else:
-        s = card_val(s, "200-week moving average multiple", f"{R200:.2f}×")
-        s = card_val(s, "Mayer Multiple (200-day MA)", f"{MAYER:.2f}×")
+    LBL = {
+        "ko": (["200주 이동평균 배수"], f"{R200:.2f}배", ["Mayer Multiple (200일선 배수)"], f"{MAYER:.2f}배"),
+        "en": (["200-week moving average multiple"], f"{R200:.2f}×", ["Mayer Multiple (200-day MA)"], f"{MAYER:.2f}×"),
+        "de": (["Vielfaches des 200-Wochen-Durchschnitts", "200-Wochen-Durchschnitt"], f"{R200:.2f}×",
+               ["Mayer Multiple (200-Tage-MA)"], f"{MAYER:.2f}×"),
+        "ja": (["200週移動平均の倍率", "200週移動平均"], f"{R200:.2f}倍",
+               ["マイヤー・マルチプル（200日MA）", "マイヤー・マルチプル"], f"{MAYER:.2f}倍"),
+    }
+    m1, v1, m2, v2 = LBL[lang]
+    for cand in m1:
+        if cand in s:
+            s = card_val(s, cand, v1)
+            break
+    for cand in m2:
+        if cand in s:
+            s = card_val(s, cand, v2)
+            break
     s = s.replace("-61.6%", f"{MDD:.1f}%").replace("-61.61%", f"{MDD:.2f}%")
     open(path, "w", encoding="utf-8").write(s)
 
@@ -441,9 +519,8 @@ def patch_peak(path, lang):
     s = set_span(s, "pkPriceKrw", (f"{won(KRW)} · 1달러 {FX:,.0f}원" if ko else f"{won(KRW)} · ₩{FX:,.0f} per USD"))
     s = set_span(s, "pkAthGap", f"{MDD:.1f}%")
     s = set_span(s, "pkRecover", f"+{RECOVER:.1f}%")
-    s = set_span(s, "pkStatusText", KO_STAMP if ko else EN_STAMP)
-    s = set_span(s, "fxSource", (f"1달러 = {FX:,.0f}원 · CoinGecko 시세 기준 · {KO_REF} 기준" if ko
-                                 else f"₩{FX:,.0f} per USD · from CoinGecko quotes · {EN_REF}"))
+    s = set_span(s, "pkStatusText", STAMP[lang])
+    s = set_span(s, "fxSource", fx_line(lang))
     s = patch_peak_indicators(s, ko)
     s = s.replace("0 이하 저평가 · 4 이상 과열 · 7 이상 극단 과열", "0 이하 저평가 · 2~3 분할 매도 검토 · 3 이상 강한 과열")
     s = s.replace("Below 0 undervalued · 4+ overheated · 7+ extreme", "Below 0 undervalued · 2–3 consider staged selling · 3+ strongly overheated")
@@ -549,11 +626,15 @@ def patch_halving(path, lang):
     s = set_span(s, "hvEstDate", f"{H5:%Y.%m.%d}")
     s = set_span(s, "hvExDate", f"{H5:%Y.%m.%d}")
     s = set_span(s, "hvExDday", f"D-{DAYS_H5:,}")
-    s = set_span(s, "hvSinceDays", f"{DAYS_H4:,}일" if ko else f"{DAYS_H4:,} days")
-    s = set_span(s, "hvSinceMonths", f"{MONTHS_H4:.1f}개월차" if ko else f"month {MONTHS_H4:.1f}")
-    s = set_span(s, "hvNowMonth", f"{MONTHS_H4:.1f}개월" if ko else f"{MONTHS_H4:.1f} months")
-    s = set_span(s, "cycNow", f"{MONTHS_H4:.1f}개월차" if ko else f"{MONTHS_H4:.1f} months")
-    s = set_span(s, "hvBlockEst", (f"2028.04.13 · D-491 (블록 보정)" if ko else "2028.04.13 · D-491 (block-adjusted)"))
+    s = set_span(s, "hvSinceDays", days_txt(DAYS_H4, lang))
+    s = set_span(s, "hvSinceMonths", {"ko": f"{MONTHS_H4:.1f}개월차", "en": f"month {MONTHS_H4:.1f}",
+                                      "de": f"Monat {MONTHS_H4:.1f}", "ja": f"{MONTHS_H4:.1f}か月目"}[lang])
+    s = set_span(s, "hvNowMonth", {"ko": f"{MONTHS_H4:.1f}개월", "en": f"{MONTHS_H4:.1f} months",
+                                   "de": f"{MONTHS_H4:.1f} Monate", "ja": f"{MONTHS_H4:.1f}か月"}[lang])
+    s = set_span(s, "cycNow", {"ko": f"{MONTHS_H4:.1f}개월차", "en": f"{MONTHS_H4:.1f} months",
+                               "de": f"{MONTHS_H4:.1f} Monate", "ja": f"{MONTHS_H4:.1f}か月"}[lang])
+    s = set_span(s, "hvBlockEst", {"ko": "2028.04.13 · D-491 (블록 보정)", "en": "2028.04.13 · D-491 (block-adjusted)",
+                                   "de": "13.04.2028 · D-491 (blockkorrigiert)", "ja": "2028.04.13 · D-491（ブロック補正）"}[lang])
     s = s.replace("현재 낙폭</span><span class=\"down\">-67.6%", "사이클 최저가 기준 낙폭</span><span class=\"down\">-67.6%")
     s = s.replace(">Current drawdown<", ">Drawdown at cycle low<")
     s = s.replace("963일 · 약 31.6개월", f"{DAYS_H4:,}일 · 약 {MONTHS_H4:.1f}개월")
@@ -576,6 +657,12 @@ def main():
     patch_peak(os.path.join(ROOT, "en/peak.html"), "en")
     patch_halving(os.path.join(ROOT, "halving.html"), "ko")
     patch_halving(os.path.join(ROOT, "en/halving.html"), "en")
+    for code in ("de", "ja"):
+        patch_altcoins(os.path.join(ROOT, code, "altcoins.html"), code)
+        patch_index(os.path.join(ROOT, code, "index.html"), code)
+        patch_bottom(os.path.join(ROOT, code, "bottom.html"), code)
+        patch_peak(os.path.join(ROOT, code, "peak.html"), code)
+        patch_halving(os.path.join(ROOT, code, "halving.html"), code)
     print("done")
 
 

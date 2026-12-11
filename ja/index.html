@@ -208,7 +208,7 @@
             <span class="badge badge-down" id="btcChange">（24時間）</span>
             <button class="btn btn-ghost" id="refreshBtn" type="button" data-refresh>↻ 更新</button>
           </div>
-          <div class="data-status"><span class="dot stale" id="dataStatus"></span> <span id="dataStatusText">参照データ（最後に取得できた値）· 2026.12.10 終値</span></div>
+          <div class="data-status"><span class="dot stale" id="dataStatus"></span> <span id="dataStatusText">基準データ（最後に取得できた値）・2026年12月10日 終値時点</span></div>
         </div>
 
         <!-- 2 · Four-year halving cycle timeline -->
@@ -219,23 +219,23 @@
             <div class="cyc-tl-track"><span class="cyc-tl-fill" id="tlFill" style="width:66.3%"></span> <span class="cyc-tl-tick" style="left:0"></span> <span class="cyc-tl-tick is-peak" id="tlPeakTick" style="left:36.6%"></span> <span class="cyc-tl-now" id="tlNow" style="left:66.3%"><b>現在</b></span> <span class="cyc-tl-tick is-end"></span></div>
             <div class="cyc-tl-labels"><span class="cyc-tl-lb is-start">第4半減期<em>2024.04.20</em></span> <span class="cyc-tl-lb is-peak" id="tlPeakLb" style="left:36.6%">前回の高値<em>2025.10.06</em></span> <span class="cyc-tl-lb is-now" id="tlNowLb" style="left:66.3%">現在<em id="tlNowText">966日 · 66%</em></span> <span class="cyc-tl-lb is-end">第5半減期<em>2028.05.16</em></span></div>
           </div>
-          <div class="cyc-pl-sub cyc-pl-auto"><span>サイクル最安値 <b id="tlLow">$40,832</b> · <span id="tlLowDate">2026.12.05</span></span> <span>高値比 <b id="tlLowMdd">−67.6%</b></span></div>
+          <div class="cyc-pl-sub cyc-pl-auto"><span>サイクル最安値 <b id="tlLow">$40,832</b> · <span id="tlLowDate">2026年12月5日</span></span> <span>高値比 <b id="tlLowMdd">−67.6%</b></span></div>
           <div class="cyc-pl-ref"><span>高値から <b id="athDays">432日</b></span> <span>次の半減期 <b>2028.05.16</b></span> <span>残り <b id="cycToHalving">521日</b></span></div>
         </div>
 
         <!-- 3 · Price vs the power law trend line -->
         <div class="card cyc-panel" id="trendPosition">
           <div class="cyc-pl-head"><span class="cyc-pl-label">長期パワーローとの比較</span> <a class="cyc-pl-link" href="#rainbow">レインボー →</a></div>
-          <div class="cyc-pl-big is-stack"><span id="plRatio">0.32x</span><em id="plWhere">Low線を下回る</em></div>
+          <div class="cyc-pl-big is-stack"><span id="plRatio">0.32倍</span><em id="plWhere">サポート線の下</em></div>
           <div class="cyc-gauge has-marks" role="img" aria-label="現在価格がパワーローのトレンド線とLow支持線に対してどこにあるか">
             <span class="cyc-gauge-pin" id="plPin" style="left:18.4%"><b>現在</b><i></i></span>
             <div class="cyc-gauge-track pl-bar"></div>
-            <span class="cyc-gauge-mark" id="plLowMark" style="left:33.9%">Low 0.47x</span>
-            <span class="cyc-gauge-mark is-on" id="plModelMark" style="left:63.7%">トレンド 1.00x</span>
+            <span class="cyc-gauge-mark" id="plLowMark" style="left:33.9%">サポート線 0.47倍</span>
+            <span class="cyc-gauge-mark is-on" id="plModelMark" style="left:63.7%">トレンド線 1.00倍</span>
           </div>
           <div class="cyc-pl-sub cyc-pl-auto"><span>Lowまで <b id="plUpLow">+48%</b></span> <span>トレンドまで <b id="plUpModel">+214%</b></span></div>
           <div class="cyc-pl-ref"><span>トレンド線 <b id="plModel">$147,727</b></span> <span>Low線 <b id="plLow">$69,474</b></span></div>
-          <div class="cyc-pl-sub"><span>ATH <b id="athUsd">$126,080</b> · <b id="athMdd">-62.7%</b></span> <span>200週 <b id="posMa200w">0.69x</b></span></div>
+          <div class="cyc-pl-sub"><span>ATH <b id="athUsd">$126,080</b> · <b id="athMdd">-62.7%</b></span> <span>200週 <b id="posMa200w">0.69倍</b></span></div>
         </div>
       </div>
 
@@ -288,7 +288,7 @@
         <div class="cyc-band-line"><span class="cyc-band-chip" id="bandChip">帯: Low 未満</span> <span class="cyc-band-sub" id="bandChipSub">モデルの 0.32× · Low線の 0.68×</span></div>
         <div class="chart-box cyc-box" id="rainbowChart" role="img" aria-label="6本の時間シフトした帯、半減期ライン、2030年までの予測を描いたビットコイン・パワーロー・レインボー"></div>
         <div class="cyc-legend" id="rainbowLegend"></div>
-        <p class="small muted mb-0 mt-2">この帯は他サイトからの転用ではありません。2010-07-18から<span id="cycSrcDate">2026.12.10</span>までの終値にパワーロー回帰を当てはめ、同じ線を<strong>9 · 27 · 45 · 63 · 81か月</strong>ずつ時間軸で前後に動かしています。Lowはモデルを27か月前に戻した線で、すべての帯は2030年末まで続きます。点線の縦線は半減期（2016.07.09 · 2020.05.11 · 2024.04.20 · 2028.05.16 推定）です。現在位置：<strong id="sumBandPct">—</strong>。</p>
+        <p class="small muted mb-0 mt-2">この帯は他サイトからの転用ではありません。2010-07-18から<span id="cycSrcDate">2026年12月10日</span>までの終値にパワーロー回帰を当てはめ、同じ線を<strong>9 · 27 · 45 · 63 · 81か月</strong>ずつ時間軸で前後に動かしています。Lowはモデルを27か月前に戻した線で、すべての帯は2030年末まで続きます。点線の縦線は半減期（2016.07.09 · 2020.05.11 · 2024.04.20 · 2028.05.16 推定）です。現在位置：<strong id="sumBandPct">—</strong>。</p>
       </div>
     </div>
   </section>
