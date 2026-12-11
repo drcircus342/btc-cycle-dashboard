@@ -2,8 +2,9 @@
    peak.js — 비트코인 고점 예측 대시보드
    1) 과열 지표 7종 가중 합산 → 과열 점수(0~100) + 구간 판정
       · 공포·탐욕지수: alternative.me 공개 API 자동 조회
-      · 200주선 배수: Coinbase 일봉 1,400일로 200주 이동평균 자동 계산
-      · MVRV·Puell·Pi Cycle·NUPL·펀딩비: 무료 API가 없어 직접 입력
+      · 200주선 배수·MVRV Z-Score·Pi Cycle 비율: 사이트 공통 데이터
+        (assets/data/cycle-metrics.json, CoinMetrics 일봉·실현시총 기준) 자동 반영
+      · Puell·NUPL·펀딩비: 무료 API가 없어 직접 입력
       · 입력되지 않은 지표는 계산에서 빼고, 남은 지표 가중치로 100점 만점 환산
    2) 사이클 상승 배수 시뮬레이터
    3) 피보나치 확장 목표가
@@ -22,6 +23,8 @@
   var FX_FALLBACK = window.FX ? window.FX.FALLBACK.rate : 1326;
   var MA_FALLBACK = 68467;          // 2026-12-09 Coinbase 일봉으로 계산한 200주선(주봉 종가 평균)
   var FNG_FALLBACK = 5;             // 2026-12-09 18:13 KST alternative.me
+  var MVZ_FALLBACK = -0.14;         // 2026-12-10 cycle-metrics.json (MVRV Z-Score)
+  var PI_RATIO_FALLBACK = 0.51;     // 2026-12-10 Pi 스프레드 -49.0% → 111일선 ÷ (350일선×2)
 
   var STORE = "btcycle.peak.v1";
   var STORE_MA = "btcycle.ma200w.v1";
@@ -74,9 +77,9 @@
       name: "MVRV Z-Score",
       unit: "Z",
       w: 20,
-      min: -1.5, max: 9, step: 0.1, dec: 1,
+      min: -1.5, max: 9, step: 0.01, dec: 2,
       def: 0,
-      auto: false,
+      auto: true,
       score: function (v) { return clamp((v + 1) / 8 * 100, 0, 100); },
       guide: "0 이하 저평가 · 2~3 분할 매도 검토 · 3 이상 강한 과열",
       src: '<a href="guides/mvrv-z-score.html">원리</a> · <a href="https://www.bitcoinmagazinepro.com/charts/mvrv-zscore/" target="_blank" rel="noopener noreferrer">값 확인</a>',
@@ -102,7 +105,7 @@
       w: 14,
       min: 0.2, max: 1.2, step: 0.01, dec: 2,
       def: 0.45,
-      auto: false,
+      auto: true,
       score: function (v) { return clamp((v - 0.4) / 0.6 * 100, 0, 100); },
       guide: "111일선 ÷ (350일선×2) · 1.0 이상이면 신호",
       src: '<a href="guides/pi-cycle-bottom.html">원리</a> · <a href="https://www.bitcoinmagazinepro.com/charts/pi-cycle-top-indicator/" target="_blank" rel="noopener noreferrer">값 확인</a>',
@@ -495,14 +498,15 @@
     tag.className = "pk-tag" + (cls ? " " + cls : "");
   }
 
-  function applyAuto(id, value, note) {
+  function applyAuto(id, value, note, isLive) {
+    var ind = findInd(id);
+    if (!ind) return;
     state.autoValues[id] = value;
-    state.liveAuto[id] = true;
+    state.liveAuto[id] = isLive === undefined ? true : !!isLive;
     var btn = $("auto-" + id);
-    if (btn) btn.textContent = "자동값 " + formatInd(findInd(id), value);
+    if (btn) btn.textContent = "자동값 " + formatInd(ind, value);
     if (!state.manual[id]) {
       var inp = $("ind-" + id), rng = $("rng-" + id);
-      var ind = findInd(id);
       if (inp) inp.value = value;
       if (rng) rng.value = clamp(value, ind.min, ind.max);
       state.values[id] = value;
@@ -510,7 +514,7 @@
     }
     var hint = $("hint-" + id);
     if (hint && note) hint.textContent = note;
-    setTag(id, "자동", "pk-tag-auto");
+    setTag(id, state.liveAuto[id] ? "자동" : "기준값", state.liveAuto[id] ? "pk-tag-auto" : "");
     renderRefTable();
     updateBadge();
   }
@@ -521,12 +525,12 @@
   }
 
   function updateBadge() {
-    var autoOk = 0;
-    ["ma", "fng"].forEach(function (id) {
-      if (isNum(state.values[id])) autoOk++;
+    var autoOk = 0, manual = 0;
+    IND.forEach(function (ind) {
+      if (!isNum(state.values[ind.id])) return;
+      if (ind.auto) autoOk++; else manual++;
     });
-    var total = providedCount();
-    var manual = total - autoOk;
+    var total = autoOk + manual;
     setText("pkSourceBadge", "자동 " + autoOk + "종 · 입력 " + manual + "종 · 미입력 " + (IND.length - total) + "종");
   }
 
@@ -574,20 +578,68 @@
     try { localStorage.setItem(STORE_MA, JSON.stringify({ ma: ma, at: Date.now() })); } catch (e) {}
   }
 
-  /* 200주 이동평균은 사이트 공통 데이터(cycle-metrics.json, CoinMetrics 1,400일선)를 먼저 쓴다.
-     대시보드·바닥 페이지와 같은 값이 되고, 실패하면 Coinbase 일봉으로 직접 계산한다. */
+  /* 200주 이동평균·MVRV Z-Score·Pi Cycle 비율은 사이트 공통 데이터
+     (cycle-metrics.json, CoinMetrics 일봉·실현시총 기준)를 먼저 쓴다.
+     대시보드·바닥 페이지와 같은 값이 되고, 200주선만 실패하면 Coinbase 일봉으로 직접 계산한다. */
   var CYCLE_URL = "assets/data/cycle-metrics.json";
+  var cycleDate = "";   // cycle-metrics.json의 최신 일봉 날짜 (YYYY-MM-DD)
 
-  function loadMa() {
-    if (!window.fetch) { applyMa(MA_FALLBACK, "기준 데이터 반영 (자동 동기화)", false); return; }
+  function refDateLabel() {
+    return cycleDate ? cycleDate.replace(/-/g, ".") : "";
+  }
+
+  function applyMvrv(z, isLive) {
+    var note;
+    if (isLive) {
+      note = "자동 조회 " + Number(z).toFixed(2) + " (MVRV Z-Score)" +
+        (refDateLabel() ? " · " + refDateLabel() + " 종가 기준" : "");
+    } else {
+      note = "자동 동기화 기준값 " + MVZ_FALLBACK + " · 직접 고칠 수 있습니다";
+    }
+    applyAuto("mvrv", round(z, 2), note, isLive);
+  }
+
+  function applyPi(ratio, spread, isLive) {
+    var note;
+    if (isLive) {
+      note = "자동 조회 " + Number(ratio).toFixed(2) +
+        (isNum(spread) ? " · Pi 스프레드 " + spread.toFixed(1) + "%" : "") +
+        (refDateLabel() ? " · " + refDateLabel() + " 종가 기준" : "");
+    } else {
+      note = "자동 동기화 기준값 " + PI_RATIO_FALLBACK + " · 직접 고칠 수 있습니다";
+    }
+    applyAuto("pi", round(ratio, 2), note, isLive);
+  }
+
+  function loadCycleMetrics() {
+    if (!window.fetch) {
+      applyMa(MA_FALLBACK, "기준 데이터 반영 (자동 동기화)", false);
+      applyMvrv(MVZ_FALLBACK, false);
+      applyPi(PI_RATIO_FALLBACK, null, false);
+      return;
+    }
     fetch(CYCLE_URL, { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (j) {
-        var ma = j && j.now && j.now.ma1400;
-        if (!isNum(ma) || ma <= 0) throw new Error("no ma1400");
-        applyMa(ma, "자동 계산(CoinMetrics 1,400일선)", true);
+        var now = j && j.now;
+        if (!now) throw new Error("no now");
+        if (now.date) cycleDate = String(now.date);
+        var ma = now.ma1400;
+        if (isNum(ma) && ma > 0) {
+          applyMa(ma, "자동 계산(CoinMetrics 1,400일선)", true);
+        } else {
+          loadMaFromCoinbase();
+        }
+        if (isNum(now.z)) applyMvrv(now.z, true);
+        else applyMvrv(MVZ_FALLBACK, false);
+        if (isNum(now.piSpread)) applyPi(1 + now.piSpread / 100, now.piSpread, true);
+        else applyPi(PI_RATIO_FALLBACK, null, false);
       })
-      .catch(function () { loadMaFromCoinbase(); });
+      .catch(function () {
+        applyMvrv(MVZ_FALLBACK, false);
+        applyPi(PI_RATIO_FALLBACK, null, false);
+        loadMaFromCoinbase();
+      });
   }
 
   function loadMaFromCoinbase() {
@@ -1016,12 +1068,15 @@
   /* ---------- 시작 ---------- */
   IND.forEach(function (ind) { if (!ind.auto) delete state.values[ind.id]; });
   restoreStore();
-  /* 자동 조회 지표는 마지막으로 확인된 값(2026-12-08)을 먼저 채우고, 조회가 끝나면 덮어쓴다. */
+  /* 자동 조회 지표는 마지막으로 확인된 값(2026-12-10 기준)을 먼저 채우고, 조회가 끝나면 덮어쓴다.
+     4종이 바로 채워져 첫 화면에서도 4/7종 점수가 보인다. */
   if (!isNum(state.values.fng)) { state.values.fng = FNG_FALLBACK; state.autoValues.fng = FNG_FALLBACK; }
   if (!isNum(state.values.ma)) {
     state.values.ma = round(state.usd / MA_FALLBACK, 2);
     state.autoValues.ma = state.values.ma;
   }
+  if (!isNum(state.values.mvrv)) { state.values.mvrv = MVZ_FALLBACK; state.autoValues.mvrv = MVZ_FALLBACK; }
+  if (!isNum(state.values.pi)) { state.values.pi = PI_RATIO_FALLBACK; state.autoValues.pi = PI_RATIO_FALLBACK; }
   buildIndicators();
   renderRefTable();
   recalcScore();
@@ -1031,5 +1086,5 @@
   if (D && D.on) D.on(onData);
   if (D && D.load) D.load();
   loadFng();
-  loadMa();
+  loadCycleMetrics();
 })();

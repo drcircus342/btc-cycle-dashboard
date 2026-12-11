@@ -338,16 +338,102 @@ def patch_peak(path, lang):
     s = set_span(s, "pkStatusText", KO_STAMP if ko else EN_STAMP)
     s = set_span(s, "fxSource", (f"1달러 = {FX:,.0f}원 · CoinGecko 시세 기준 · {KO_REF} 기준" if ko
                                  else f"₩{FX:,.0f} per USD · from CoinGecko quotes · {EN_REF}"))
-    s = s.replace('id="ind-ma" type="number" inputmode="decimal" min="0.3" max="6" step="0.05" value="0.71"',
-                  'id="ind-ma" type="number" inputmode="decimal" min="0.3" max="6" step="0.05" value="%.2f"' % R200)
-    s = s.replace('id="rng-ma" min="0.3" max="6" step="0.05" value="0.71"',
-                  'id="rng-ma" min="0.3" max="6" step="0.05" value="%.2f"' % R200)
-    s = s.replace("200주선 $68,467", f"200주선 ${MA200W:,.0f}")
-    s = s.replace("200-week MA $68,467", f"200-week MA ${MA200W:,.0f}")
-    s = s.replace("자동값 0.71배", f"자동값 {R200:.2f}배").replace("Auto 0.71×", f"Auto {R200:.2f}×")
+    s = patch_peak_indicators(s, ko)
     s = s.replace("0 이하 저평가 · 4 이상 과열 · 7 이상 극단 과열", "0 이하 저평가 · 2~3 분할 매도 검토 · 3 이상 강한 과열")
     s = s.replace("Below 0 undervalued · 4+ overheated · 7+ extreme", "Below 0 undervalued · 2–3 consider staged selling · 3+ strongly overheated")
     open(path, "w", encoding="utf-8").write(s)
+
+
+# ---------------------------------------------------------------- peak 과열 점수(자동 4종)
+# peak.js와 같은 식으로 4종(MVRV Z · Pi Cycle · 200주선 · 공포·탐욕 기준값)을 계산해
+# 자바스크립트가 없어도 4/7종 점수가 보이게 한다. FNG_REF는 peak.js의 FNG_FALLBACK과 같은 값.
+FNG_REF = 5
+PI_RATIO = 1 + PI / 100.0
+PEAK_W = {"mvrv": 20, "pi": 14, "ma": 14, "fng": 12}
+PEAK_BANDS = [
+    (25, "is-1", "저점·축적 구간", "과열 신호가 거의 없습니다. 지금은 고점보다 바닥을 논의하는 구간에 가깝습니다.",
+     "Bottom / accumulation", "Almost no overheating signals. This looks closer to a bottom debate than a top."),
+    (45, "is-2", "중립·상승 구간", "일부 지표가 데워지고 있습니다. 아직 고점 신호라고 보기는 이릅니다.",
+     "Neutral / advancing", "Some indicators are warming up. Too early to call it a top signal."),
+    (65, "is-3", "과열 진입", "과열 조합이 만들어지는 중입니다. 분할 매도 계획을 점검할 구간입니다.",
+     "Overheating begins", "An overheated combination is forming. Time to review your staged selling plan."),
+    (101, "is-4", "고점 경계", "역대 고점에서 관측된 과열 조합과 비슷합니다. 다만 고점을 확정하는 신호는 아닙니다.",
+     "Top warning zone", "Similar to the overheated combinations seen at past peaks — but not a confirmation of a top."),
+]
+
+
+def clampv(n, a, b):
+    return a if n < a else b if n > b else n
+
+
+def peak_score():
+    sc = {
+        "mvrv": clampv((Z + 1) / 8 * 100, 0, 100),
+        "pi": clampv((PI_RATIO - 0.4) / 0.6 * 100, 0, 100),
+        "ma": clampv((R200 - 0.5) / 4 * 100, 0, 100),
+        "fng": clampv((FNG_REF - 10) / 80 * 100, 0, 100),
+    }
+    total = round(sum(sc[k] * PEAK_W[k] / 100 for k in PEAK_W) * 100 / sum(PEAK_W.values()), 1)
+    return sc, total
+
+
+def set_attr(s, elem_id, attr, value):
+    return re.sub(r'(id="%s"[^>]*?%s=")[^"]*(")' % (re.escape(elem_id), attr),
+                  lambda m: m.group(1) + value + m.group(2), s, count=1)
+
+
+def set_text(s, elem_id, text):
+    return re.sub(r'(id="%s"[^>]*>)[^<]*' % re.escape(elem_id),
+                  lambda m: m.group(1) + text, s, count=1)
+
+
+def patch_peak_indicators(s, ko):
+    sc, total = peak_score()
+    score = str(int(round(total)))
+    n = 4
+    band = next(b for b in PEAK_BANDS if total < b[0])
+    band_name, band_desc = (band[2], band[3]) if ko else (band[4], band[5])
+    dot = f"{AS_OF:%Y.%m.%d}"
+
+    vals = {
+        "mvrv": (f"{Z:.2f}", f"자동 조회 {Z:.2f} (MVRV Z-Score) · {dot} 종가 기준" if ko else
+                 f"Auto {Z:.2f} (MVRV Z-Score) · {dot} close"),
+        "pi": (f"{PI_RATIO:.2f}", f"자동 조회 {PI_RATIO:.2f} · Pi 스프레드 {PI:.1f}% · {dot} 종가 기준" if ko else
+               f"Auto {PI_RATIO:.2f} · Pi spread {PI:.1f}% · {dot} close"),
+        "ma": (f"{R200:.2f}", f"200주선 ${MA200W:,.0f} · 자동 계산(CoinMetrics 1,400일선) · 3배 이상 과열" if ko else
+               f"200-week MA ${MA200W:,.0f} · computed (CoinMetrics 1,400-day) · 3× or more = overheated"),
+    }
+    for ind_id, (val, hint) in vals.items():
+        pts = f"{sc[ind_id] * PEAK_W[ind_id] / 100:.1f} / {PEAK_W[ind_id]}" + ("점" if ko else " pts")
+        s = set_attr(s, f"ind-{ind_id}", "value", val)
+        s = set_attr(s, f"rng-{ind_id}", "value", val)
+        s = set_text(s, f"pts-{ind_id}", pts)
+        s = set_attr(s, f"bar-{ind_id}", "style", f"width:{sc[ind_id]:.1f}%")
+        s = set_text(s, f"hint-{ind_id}", hint)
+    s = set_text(s, "auto-ma", (f"자동값 {R200:.2f}배" if ko else f"Auto {R200:.2f}×"))
+
+    # 점수 카드(정적 값)
+    s = set_text(s, "pkScore", score)
+    s = set_attr(s, "pkMeterPin", "style", f"left:{score}%")
+    s = set_text(s, "pkCoverage", (f"반영 {n}/7종 · 미입력 {7 - n}종은 계산 제외" if ko else
+                                   f"Using {n}/7 · {7 - n} not set, excluded"))
+    s = re.sub(r'<p class="pk-coverage-warn[^"]*" id="pkCoverageWarn"',
+               '<p class="pk-coverage-warn%s" id="pkCoverageWarn"' % ("" if n > 3 else " is-strong"), s, count=1)
+    s = set_text(s, "pkCoverageWarn", (f"{n}/7 지표 반영 — 과거 7개 지표 점수와 직접 비교 불가" if ko else
+                                       f"Partial: {n}/7 metrics — not directly comparable to historical 7-metric peaks"))
+    s = set_text(s, "pkSourceBadge", (f"자동 {n}종 · 입력 0종 · 미입력 {7 - n}종" if ko else
+                                      f"Auto {n} · entered 0 · not set {7 - n}"))
+    s = re.sub(r'<div class="pk-verdict [^"]*" id="pkVerdict">[^<]*</div>',
+               '<div class="pk-verdict %s" id="pkVerdict">%s</div>' % (band[1], band_name), s, count=1)
+    s = set_text(s, "pkScoreDesc", band_desc)
+    s = set_text(s, "pkRefScoreNow", score)
+    s = set_text(s, "pkScoreMinN", f"{n}/7종" if ko else f"{n}/7 metrics")
+
+    # 기준 표(현재 열)도 같은 값으로
+    s = re.sub(r'(<tr><td>(?:MVRV Z-Score|Pi Cycle Top \S+(?: ratio)?)</td>(?:<td class="muted">[^<]*</td>){3})<td>.*?</td></tr>',
+               lambda m: m.group(1) + '<td><strong>%s</strong></td></tr>' % (
+                   f"{Z:.2f}" if "MVRV" in m.group(1) else f"{PI_RATIO:.2f}"), s)
+    return s
 
 
 def patch_halving(path, lang):

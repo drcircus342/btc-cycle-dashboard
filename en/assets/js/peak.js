@@ -1,9 +1,10 @@
 /* ==========================================================================
    peak.js — Bitcoin peak dashboard
-   1) 과열 지표 7종 가중 합산 → 과열 점수(0~100) + 구간 판정
+   1) Seven overheat indicators → weighted overheat score (0~100) and band
       · Fear & Greed: fetched from the public alternative.me API
-      · 200-week MA multiple: computed from 1,400 Coinbase daily candles
-      · MVRV, Puell, Pi Cycle, NUPL, funding: no free API, so enter them yourself
+      · 200W MA multiple, MVRV Z-Score, Pi Cycle ratio: site data
+        (assets/data/cycle-metrics.json, CoinMetrics daily closes / realised cap) applied automatically
+      · Puell, NUPL, funding: no free API, entered by hand
       · indicators left empty are excluded; remaining weights are rescaled to 100
    2) cycle multiple simulator
    3) Fibonacci extension targets
@@ -22,6 +23,8 @@
   var FX_FALLBACK = window.FX ? window.FX.FALLBACK.rate : 1326;
   var MA_FALLBACK = 68467;          // 200-week MA from Coinbase daily candles (weekly closes), as of 2026-12-09
   var FNG_FALLBACK = 5;             // 2026-12-09 18:13 KST alternative.me
+  var MVZ_FALLBACK = -0.14;         // 2026-12-10 cycle-metrics.json (MVRV Z-Score)
+  var PI_RATIO_FALLBACK = 0.51;     // 2026-12-10 Pi 스프레드 -49.0% → 111일선 ÷ (350일선×2)
 
   var STORE = "btcycle.peak.v1";
   var STORE_MA = "btcycle.ma200w.v1";
@@ -74,9 +77,9 @@
       name: "MVRV Z-Score",
       unit: "Z",
       w: 20,
-      min: -1.5, max: 9, step: 0.1, dec: 1,
+      min: -1.5, max: 9, step: 0.01, dec: 2,
       def: 0,
-      auto: false,
+      auto: true,
       score: function (v) { return clamp((v + 1) / 8 * 100, 0, 100); },
       guide: "Below 0 undervalued · 2–3 consider staged selling · 3+ overheated",
       src: '<a href="guides/">How it works</a> · <a href="https://www.bitcoinmagazinepro.com/charts/mvrv-zscore/" target="_blank" rel="noopener noreferrer">Check value</a>',
@@ -102,7 +105,7 @@
       w: 14,
       min: 0.2, max: 1.2, step: 0.01, dec: 2,
       def: 0.45,
-      auto: false,
+      auto: true,
       score: function (v) { return clamp((v - 0.4) / 0.6 * 100, 0, 100); },
       guide: "111-day ÷ (350-day × 2) · 1.0 or above = signal",
       src: '<a href="guides/">How it works</a> · <a href="https://www.bitcoinmagazinepro.com/charts/pi-cycle-top-indicator/" target="_blank" rel="noopener noreferrer">Check value</a>',
@@ -488,14 +491,15 @@
     tag.className = "pk-tag" + (cls ? " " + cls : "");
   }
 
-  function applyAuto(id, value, note) {
+  function applyAuto(id, value, note, isLive) {
+    var ind = findInd(id);
+    if (!ind) return;
     state.autoValues[id] = value;
-    state.liveAuto[id] = true;
+    state.liveAuto[id] = isLive === undefined ? true : !!isLive;
     var btn = $("auto-" + id);
-    if (btn) btn.textContent = "Auto " + formatInd(findInd(id), value);
+    if (btn) btn.textContent = "Auto " + formatInd(ind, value);
     if (!state.manual[id]) {
       var inp = $("ind-" + id), rng = $("rng-" + id);
-      var ind = findInd(id);
       if (inp) inp.value = value;
       if (rng) rng.value = clamp(value, ind.min, ind.max);
       state.values[id] = value;
@@ -503,7 +507,7 @@
     }
     var hint = $("hint-" + id);
     if (hint && note) hint.textContent = note;
-    setTag(id, "Auto", "pk-tag-auto");
+    setTag(id, state.liveAuto[id] ? "Auto" : "Reference", state.liveAuto[id] ? "pk-tag-auto" : "");
     renderRefTable();
     updateBadge();
   }
@@ -514,12 +518,12 @@
   }
 
   function updateBadge() {
-    var autoOk = 0;
-    ["ma", "fng"].forEach(function (id) {
-      if (isNum(state.values[id])) autoOk++;
+    var autoOk = 0, manual = 0;
+    IND.forEach(function (ind) {
+      if (!isNum(state.values[ind.id])) return;
+      if (ind.auto) autoOk++; else manual++;
     });
-    var total = providedCount();
-    var manual = total - autoOk;
+    var total = autoOk + manual;
     setText("pkSourceBadge", "Auto " + autoOk + " · entered " + manual + " · not set " + (IND.length - total));
   }
 
@@ -567,20 +571,68 @@
     try { localStorage.setItem(STORE_MA, JSON.stringify({ ma: ma, at: Date.now() })); } catch (e) {}
   }
 
-  /* The 200-week MA uses the site's shared data first (cycle-metrics.json, CoinMetrics 1,400-day),
-     which keeps it equal to the dashboard and bottom pages; on failure it computes from Coinbase daily candles. */
+  /* The 200-week MA, MVRV Z-Score and Pi Cycle ratio use the site data
+     (cycle-metrics.json, CoinMetrics daily closes / realised cap) first.
+     This keeps it equal to the dashboard and bottom pages; if the 200-week MA is missing it computes from Coinbase daily candles. */
   var CYCLE_URL = "../assets/data/cycle-metrics.json";
+  var cycleDate = "";   // latest daily close date in cycle-metrics.json (YYYY-MM-DD)
 
-  function loadMa() {
-    if (!window.fetch) { applyMa(MA_FALLBACK, "Reference data synced", false); return; }
+  function refDateLabel() {
+    return cycleDate ? cycleDate.replace(/-/g, ".") : "";
+  }
+
+  function applyMvrv(z, isLive) {
+    var note;
+    if (isLive) {
+      note = "Auto " + Number(z).toFixed(2) + " (MVRV Z-Score)" +
+        (refDateLabel() ? " · " + refDateLabel() + " close" : "");
+    } else {
+      note = "Auto-synced reference " + MVZ_FALLBACK + " · editable";
+    }
+    applyAuto("mvrv", round(z, 2), note, isLive);
+  }
+
+  function applyPi(ratio, spread, isLive) {
+    var note;
+    if (isLive) {
+      note = "Auto " + Number(ratio).toFixed(2) +
+        (isNum(spread) ? " · Pi spread " + spread.toFixed(1) + "%" : "") +
+        (refDateLabel() ? " · " + refDateLabel() + " close" : "");
+    } else {
+      note = "Auto-synced reference " + PI_RATIO_FALLBACK + " · editable";
+    }
+    applyAuto("pi", round(ratio, 2), note, isLive);
+  }
+
+  function loadCycleMetrics() {
+    if (!window.fetch) {
+      applyMa(MA_FALLBACK, "Reference data synced", false);
+      applyMvrv(MVZ_FALLBACK, false);
+      applyPi(PI_RATIO_FALLBACK, null, false);
+      return;
+    }
     fetch(CYCLE_URL, { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (j) {
-        var ma = j && j.now && j.now.ma1400;
-        if (!isNum(ma) || ma <= 0) throw new Error("no ma1400");
-        applyMa(ma, "computed (CoinMetrics 1,400-day)", true);
+        var now = j && j.now;
+        if (!now) throw new Error("no now");
+        if (now.date) cycleDate = String(now.date);
+        var ma = now.ma1400;
+        if (isNum(ma) && ma > 0) {
+          applyMa(ma, "computed (CoinMetrics 1,400-day)", true);
+        } else {
+          loadMaFromCoinbase();
+        }
+        if (isNum(now.z)) applyMvrv(now.z, true);
+        else applyMvrv(MVZ_FALLBACK, false);
+        if (isNum(now.piSpread)) applyPi(1 + now.piSpread / 100, now.piSpread, true);
+        else applyPi(PI_RATIO_FALLBACK, null, false);
       })
-      .catch(function () { loadMaFromCoinbase(); });
+      .catch(function () {
+        applyMvrv(MVZ_FALLBACK, false);
+        applyPi(PI_RATIO_FALLBACK, null, false);
+        loadMaFromCoinbase();
+      });
   }
 
   function loadMaFromCoinbase() {
@@ -1008,12 +1060,15 @@
   /* ---------- start ---------- */
   IND.forEach(function (ind) { if (!ind.auto) delete state.values[ind.id]; });
   restoreStore();
-  /* auto indicators start from the last confirmed snapshot (2026-12-09) and are overwritten once the fetch returns. */
+  /* Auto indicators start from the last confirmed values (2026-12-10) and are overwritten once the fetch returns.
+     With four filled in, the first paint already shows the 4/7 score. */
   if (!isNum(state.values.fng)) { state.values.fng = FNG_FALLBACK; state.autoValues.fng = FNG_FALLBACK; }
   if (!isNum(state.values.ma)) {
     state.values.ma = round(state.usd / MA_FALLBACK, 2);
     state.autoValues.ma = state.values.ma;
   }
+  if (!isNum(state.values.mvrv)) { state.values.mvrv = MVZ_FALLBACK; state.autoValues.mvrv = MVZ_FALLBACK; }
+  if (!isNum(state.values.pi)) { state.values.pi = PI_RATIO_FALLBACK; state.autoValues.pi = PI_RATIO_FALLBACK; }
   buildIndicators();
   renderRefTable();
   recalcScore();
@@ -1023,5 +1078,5 @@
   if (D && D.on) D.on(onData);
   if (D && D.load) D.load();
   loadFng();
-  loadMa();
+  loadCycleMetrics();
 })();
