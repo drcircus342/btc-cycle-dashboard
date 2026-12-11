@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>Bitcoin-MDD: Rückgang vom Hoch und was die Erholung kostet | BT Cycle</title>
+<meta name="description" content="MDD-Formel und Erholungsrechnung mit durchgerechneten Beispielen, alle Bärenmärkte seit 2011 in einer Tabelle, und warum die Rückgänge immer flacher werden.">
+<meta name="author" content="Chiyong Kim | BitCycleLab">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/de/guides/bitcoin-mdd-bear-market.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/bitcoin-mdd-bear-market.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/bitcoin-mdd-bear-market.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/bitcoin-mdd-bear-market.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/bitcoin-mdd-bear-market.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/bitcoin-mdd-bear-market.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="Bitcoin-MDD — Rückgang vom Hoch und was die Erholung kostet">
+<meta property="og:description" content="MDD-Formel und Erholungsrechnung mit durchgerechneten Beispielen, alle Bärenmärkte seit 2011 in einer Tabelle, und warum die Rückgänge immer flacher werden.">
+<meta property="og:url" content="https://www.bitcyclelab.com/de/guides/bitcoin-mdd-bear-market.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bitcoin-MDD — Rückgang vom Hoch und was die Erholung kostet">
+<meta name="twitter:description" content="MDD-Formel und Erholungsrechnung mit durchgerechneten Beispielen, alle Bärenmärkte seit 2011 in einer Tabelle, und warum die Rückgänge immer flacher werden.">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Bitcoin MDD — drawdown from the high and what recovery takes",
+      "description": "A bear market drawdown comparison from 2011 to 2026: how Bitcoin's MDD is calculated, the gain needed to recover, and why this cycle is long but shallow.",
+      "inLanguage": "de",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-10",
+      "author": {
+        "@type": "Person",
+        "name": "Chiyong Kim",
+        "url": "https://www.bitcyclelab.com/de/about.html",
+        "jobTitle": "Betreiber von BitCycleLab"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BT Cycle"
+      },
+      "mainEntityOfPage": "https://www.bitcyclelab.com/de/guides/bitcoin-mdd-bear-market.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.bitcyclelab.com/de/#website",
+        "name": "BT Cycle",
+        "url": "https://www.bitcyclelab.com/de/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/de/guides/bitcoin-mdd-bear-market.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://www.bitcyclelab.com/de/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Bitcoin MDD — drawdown from the high and what recovery takes",
+          "item": "https://www.bitcyclelab.com/de/guides/bitcoin-mdd-bear-market.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.bitcyclelab.com/de/guides/bitcoin-mdd-bear-market.html#faq",
+      "inLanguage": "de",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does a -68% MDD mean we are at the bottom?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. An MDD only becomes final once the low is confirmed, and today's figure is in progress. Past lows formed at -75% to -87%, but if drawdowns are structurally getting shallower there is no guarantee that range repeats. A bottom claim needs drawdown, duration and on-chain readings together."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use intraday lows or daily closes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Closes are steadier for statements; intraday lows are better for risk. Closes filter out one-day wicks, while intraday prints show where liquidations actually happened. Quoting both — \"intraday -65%, close -63%\" — misleads least."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "If price falls 50%, how much does it take to recover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "+100%. $100 becomes $50, so it has to double to get back. -67.6% needs +209%, -84.2% needs +534% and -93.6% needs +1,461%. The required gain accelerates as the drawdown deepens."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "If drawdowns keep shrinking, will -80% ever happen again?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is a case for that view, but no guarantee. Four consecutive shallower drawdowns is a fact; regulation, a large exchange failure or a macro shock can still change the structure in one move. Sizing leverage on the assumption that -80% cannot happen is the most dangerous use of this table."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/de/"><span class="brand-mark" aria-hidden="true">₿</span>BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="Hauptmenü">
+      <a href="/de/">Dashboard</a>
+      <a href="/de/bottom.html">Boden</a>
+      <a href="/de/peak.html">Top</a>
+      <a href="/de/halving.html">Halving</a>
+      <a href="/de/strategies.html">Strategien</a>
+      <a href="/de/altcoins.html">Altcoins</a>
+      <a href="/de/cashflow.html">Cashflow</a>
+      <a href="/de/why-bitcoin.html">Warum Bitcoin</a>
+      <a href="/de/guides/">Guides</a>
+      <a href="/de/about.html">Über</a>
+      <a href="/contact.html">Kontakt</a>
+    </nav>
+    <div class="lang-switch" aria-label="Sprache"><a href="https://www.bitcyclelab.com/guides/bitcoin-mdd-bear-market.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/guides/bitcoin-mdd-bear-market.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/guides/bitcoin-mdd-bear-market.html" hreflang="de" lang="de" aria-label="Deutsch" aria-current="true" class="is-active">DE</a><a href="https://www.bitcyclelab.com/ja/guides/bitcoin-mdd-bear-market.html" hreflang="ja" lang="ja" aria-label="日本語">JA</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">Zyklusanalyse</span>
+          <h1>Bitcoin-MDD — Rückgang vom Hoch und was die Erholung kostet</h1>
+          <div class="article-meta"><span><a class="article-author" href="/de/about.html">Chiyong Kim | BitCycleLab</a></span><span>·</span> <time datetime="2026-12-09">9. Dezember 2026</time><span>·</span> <span>Etwa 11 Minuten</span></div>
+          <p class="article-updated">Zuletzt aktualisiert: 10.12.2026</p>
+          <p class="article-note-line">Nur als Lernreferenz — keine Finanz- oder Anlageberatung.</p>
+        </header>
+
+        <div class="article-body">
+          <p>
+            Bitcoins MDD (maximaler Drawdown) ist <strong>wie weit der Kurs vom vorigen Hoch bis zum tiefsten Punkt danach fiel</strong>,
+            in Prozent. Ein Fall von 100.000 $ auf 30.000 $ ist ein Drawdown von -70 %, und von dort zum alten Hoch zurück braucht es
+            +233 %. Dieser Guide legt zuerst die Drawdown-Formel und die Erholungsmathematik mit durchgerechneten Beispielen zum
+            Nachrechnen dar und stellt dann jeden bisherigen Bärenmarkt auf dieselbe Basis — ein Drawdown-Vergleich von 2011 bis 2026 in
+            einer Tabelle. Zum Schluss folgen die Bedingungen, die Sie anhängen müssen, bevor Sie diese Zahlen als Boden behandeln, und die
+            Fälle, in denen sie schlicht brechen.
+          </p>
+
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="/de/bottom.html#mdd">Den MDD-Rechner öffnen →</a>
+            <a class="btn btn-sm btn-ghost" href="/de/bottom.html#cycles">Die Bärenmarkt-Tabelle ansehen →</a>
+            <a class="btn btn-sm btn-ghost" href="/de/peak.html">Den Überhitzungs-Score prüfen →</a>
+          </div>
+
+          <h2 id="definition">1. Wie MDD berechnet und geprüft wird</h2>
+          <p>MDD ist der <strong>Rückgang vom vorigen Hoch zum tiefsten Preis danach</strong>. Die Formel ist eine Zeile.</p>
+          <blockquote>
+            <p>MDD (%) = (Tief ÷ Hoch − 1) × 100</p>
+          </blockquote>
+          <p>In zwei Schritten: Tief durch Hoch teilen, dann 1 abziehen und mit 100 multiplizieren. Drei Beispiele, jeweils mit Rechenschritten zum Nachprüfen.</p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">Drei MDD-Beispiele mit Rechenschritten</caption>
+              <thead>
+                <tr><th scope="col">Hoch</th><th scope="col">Tief</th><th scope="col">Rechenweg</th><th scope="col">MDD</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>$126,080</td><td>$40,832</td><td>40,832 ÷ 126,080 = 0.3239 → −1 = −0.6761</td><td><strong>−67.6%</strong></td></tr>
+                <tr><td>$69,000</td><td>$15,476</td><td>15,476 ÷ 69,000 = 0.2243 → −1 = −0.7757</td><td><strong>−77.6%</strong></td></tr>
+                <tr><td>$19,783</td><td>$3,122</td><td>3,122 ÷ 19,783 = 0.1578 → −1 = −0.8422</td><td><strong>−84.2%</strong></td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">Gegenprobe: 126.080 × (1 − 0,676) = 40.850, achtzehn Dollar neben dem Tief in der Tabelle — Rundung.</div>
+          </div>
+          <p>
+            Ein Tag mit -5 % und ein MDD von -68 % sind völlig verschiedene Dinge: Das erste ist die Bewegung eines Tages, das zweite
+            <em>der schlimmste Verlust jedes Käufers am Hoch</em>. Auch zwei gleich tiefe Rückgänge sind verschiedene Erfahrungen: Der
+            Crash vom Mai 2021 erholte sich in Wochen, der aktuelle läuft seit über 400 Tagen. Darum sollte ein MDD-Wert immer
+            <strong>mit seiner Dauer</strong> genannt werden.
+          </p>
+          <p>
+            Ein Vorbehalt zählt: Ein MDD ist erst endgültig, <strong>wenn das Tief bestätigt ist</strong>. Die heute berechenbaren -67,6 %
+            sind der bisherige Drawdown; ein tieferer Kurs nächste Woche macht daraus -70 % oder -75 %. Deshalb rechnet das Dashboard dieser
+            Seite die Zeile des laufenden Zyklus — Tief, Drawdown und Tage — live neu, statt eine feste Zahl zu drucken.
+          </p>
+
+          <h2 id="recovery">2. Die Erholung ist asymmetrisch</h2>
+          <p>
+            Der Gewinn, der einen Verlust aufhebt, ist nicht gleich dem Verlust. Ein Fall von 50 % wird nicht durch +50 % repariert; es
+            braucht <strong>+100 %</strong>. Die Formel:
+          </p>
+          <blockquote>
+            <p>Nötiger Gewinn (%) = (Hoch ÷ Tief − 1) × 100</p>
+          </blockquote>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">Nötiger Gewinn zur Erholung je Drawdown-Tiefe</caption>
+              <thead>
+                <tr><th scope="col">Drawdown</th><th scope="col">Verbleibender Preis</th><th scope="col">Gewinn zur Erholung</th><th scope="col">Fall</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>−30%</td><td>70 % des Hochs</td><td>+42.9%</td><td>—</td></tr>
+                <tr><td>−50%</td><td>50 % des Hochs</td><td>+100.0%</td><td>—</td></tr>
+                <tr><td>−67.6%</td><td>32,4 % des Hochs</td><td>+208.8%</td><td>2025–2026 (laufend)</td></tr>
+                <tr><td>−77.6%</td><td>22,4 % des Hochs</td><td>+345.9%</td><td>2021–2022</td></tr>
+                <tr><td>−84.2%</td><td>15,8 % des Hochs</td><td>+533.7%</td><td>2017–2018</td></tr>
+                <tr><td>−86.9%</td><td>13,1 % des Hochs</td><td>+665.1%</td><td>2013–2015</td></tr>
+                <tr><td>−93.6%</td><td>6,4 % des Hochs</td><td>+1,461.0%</td><td>2011</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">Rechnung: 1 ÷ (1 − Drawdown) − 1. Beispiel 1 ÷ 0,224 − 1 = 3,459, also +345,9 %.</div>
+          </div>
+          <p>
+            Diese Asymmetrie ist der praktische Punkt. Von -68 % auf -84 % sind etwa 17 Prozentpunkte tiefer, doch der nötige Gewinn steigt
+            von +209 % auf +534 % — etwa zweieinhalbmal. Darum ist „es muss ja nur wieder auf null“ spät im Bärenmarkt ein gefährlicher
+            Gedanke. Andererseits sind +209 % von hier für Bitcoins eigene Geschichte nicht außergewöhnlich: Nach dem Tief 2022 lief der
+            Kurs +346 %. Vom Hoch bis dahin vergingen 847 Tage — das ist der Teil, den man vergisst.
+          </p>
+
+          <h2 id="history">3. Jeder Bitcoin-Bärenmarkt auf einer Basis</h2>
+          <p>
+            Die großen Rückgänge, vom Intraday-Hoch zum Intraday-Tief, sehen so aus. Die Zahlen unterscheiden sich leicht je Börse und
+            Datenanbieter; hier stehen die breit zitierten repräsentativen Werte. Die Erholungsspalte zählt Tage vom Tief bis zum erneuten
+            Überschreiten des alten Hochs.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="visually-hidden">Hoch, Tief, maximaler Drawdown, Dauer und Erholung früherer Bitcoin-Bärenmärkte</caption>
+              <thead>
+                <tr><th scope="col">Zyklus</th><th scope="col">Hoch</th><th scope="col">Tief</th><th scope="col">MDD</th><th scope="col">Hoch → Tief</th><th scope="col">Tief → altes Hoch</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2011</td><td>$32</td><td>$2.05</td><td>-93.6%</td><td>Etwa 160 Tage</td><td>—</td></tr>
+                <tr><td>2013–2015</td><td>$1,163</td><td>$152</td><td>-86.9%</td><td>406 Tage</td><td>Etwa 771 Tage</td></tr>
+                <tr><td>2017–2018</td><td>$19,783</td><td>$3,122</td><td>-84.2%</td><td>363 Tage</td><td>Etwa 717 Tage</td></tr>
+                <tr><td>2021–2022</td><td>$69,000</td><td>$15,476</td><td>-77.6%</td><td>376 Tage</td><td>Etwa 471 Tage</td></tr>
+                <tr class="is-current"><td>2025–heute</td><td>$126,080</td><td>40.832 $ (bisher)</td><td>-67,6 % (bisher)</td><td>425 Tage (bisher)</td><td>Nicht erholt</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">Intraday-Hoch und -Tief. Auf Tagesschlussbasis ist der Drawdown 1–3 Prozentpunkte kleiner. Die Erholung von 2011 fehlt, weil die Börsendaten dieser Zeit lückenhaft sind.</div>
+          </div>
+
+          <p>Drei Muster fallen auf.</p>
+          <ul>
+            <li><strong>Jeder Drawdown war flacher als der vorige.</strong> -93,6 % → -86,9 % → -84,2 % → -77,6 % → -67,6 % (laufend). Mit wachsender Marktkapitalisierung und breiterer Halterbasis fiel der Anteil des Marktes, der auf einmal kollabieren kann.</li>
+            <li><strong>Die Dauer änderte sich kaum.</strong> Alle drei großen Rückgänge seit 2013 bodeten 360–410 Tage nach dem Hoch. Dieser Zyklus bodete 425 Tage nach dem Hoch, außerhalb dieses Fensters.</li>
+            <li><strong>Die Erholung dauerte länger.</strong> Zum alten Hoch zurück brauchte es vom Hoch 2015 etwa 1.177 Tage, nach 2018 1.080 und nach 2022 847. Boden und Erholung sind getrennte Probleme.</li>
+          </ul>
+
+          <h2 id="why-shallow">4. Warum die Drawdowns immer flacher werden</h2>
+          <p>
+            Der erste Grund ist die <strong>Marktgröße</strong>. Bitcoins Marktkapitalisierung lag 2014 bei wenigen Milliarden Dollar; heute
+            handelt es nahe einer Billion. Eine Milliarde im Jahr 2014 zu verkaufen bedeutete, einen großen Teil des ganzen Marktes zu
+            absorbieren; heute ist es ein Bruchteil eines Tagesumsatzes, derselbe Prozentanteil abfließenden Geldes bewegt den Preis also
+            viel weniger.
+          </p>
+          <p>
+            Der zweite ist, <strong>wer hält</strong>. Bis zum Zyklus 2017 war der Markt überwiegend Privatanleger. Heute gehören ETFs,
+            Institutionen und Pensionsgelder zur Basis, und sie reduzieren Positionsgrößen, statt in einer Panik alles abzustoßen. Das
+            glättet den Rückgang — und dämpft auch den Rückprall. Das Hoch-Multiple über dem Halving-Preis lag 2024–2025 bei etwa 2×,
+            gegenüber 8× bis 94× in früheren Zyklen.
+          </p>
+          <p>
+            Der dritte ist der <strong>Hebel</strong>. Mit wachsenden Futures und Optionen wurden Crashes kürzer und tiefer, aber auch
+            schneller liquidiert und umgekehrt. Der Ausverkauf am 21. November 2026 drückte den Preis binnen eines Tages um fast 10.000 $,
+            dann schloss er weit über dem Tief. Diesen Intraday-Wert als Jahres-MDD zu lesen, überschätzt den Rückgang für jeden, der nicht
+            zwangsausgestiegen wurde.
+          </p>
+
+          <h2 id="this-cycle">5. Dieser Zyklus in Zahlen</h2>
+          <div class="callout callout-accent">
+            <h3>Die Geschichte dieses Zyklus: flacher, aber länger</h3>
+            <p>
+              Vom Hoch am 6. Oktober 2025 (126.080 $) bis zum Tief am 21. November 2026 (55.149 $) vergingen <strong>411 Tage</strong> —
+              länger als die 406 Tage von 2013–2015 und der <strong>längste Rückgang der Geschichte</strong>. Der Drawdown zu diesem
+              Zeitpunkt war 55.149 ÷ 126.080 − 1 = <strong>-56,3 %</strong>, flacher als die -87 %, -84 % und -78 % der drei früheren
+              Zyklen. Im Dezember fiel der Kurs weiter auf 40.832 $ am 5. Dezember, was den Drawdown auf <strong>-67,6 %</strong> und die
+              verstrichene Zeit auf <strong>425 Tage</strong> ausdehnte.
+            </p>
+          </div>
+          <p>
+            Gemessen an früheren Bärenmärkten beträgt der aktuelle Drawdown 67,6 ÷ 77,6 = <strong>87,1 %</strong> von 2021–2022, 80,3 %
+            von 2017–2018, 77,8 % von 2013–2015 und 72,2 % von 2011. Mit einem Maßstab von 80–90 % ist das „acht bis neun Zehntel des
+            Rückgangs des letzten Zyklus, im Preis“. In der Zeit liegt es bereits über 100 % (425 ÷ 376 = 113 %).
+          </p>
+          <p>
+            Kurz: <strong>flach im Preis, lang in der Zeit</strong>. Die drei früheren Tiefs kamen „tief, bei etwa 400 Tagen“; dieses kommt
+            „flach, bei 425 Tagen“. Niemand weiß, welche Form das nächste Tief hat, aber ein Plan, der auf -80 % wartet, weil die Tabelle es
+            sagt, tut in einem Zyklus nichts, in dem -80 % nie gedruckt werden. Umgekehrt ist es genauso teuer.
+          </p>
+
+          <h2 id="how-to-use">6. Drei Wege, MDD zur Bodenbeurteilung zu nutzen</h2>
+          <h3>① Den absoluten Drawdown ansehen</h3>
+          <p>
+            Frühere Tiefs bildeten sich meist zwischen -75 % und -87 %. Danach sind -68 % „weit unten, aber noch nicht in der historischen
+            Bodenzone“. Werden Drawdowns strukturell flacher, wird dieser Maßstab mit jedem Zyklus konservativer — nutzen Sie ihn als Grenze,
+            nicht als Kaufsignal.
+          </p>
+          <h3>② Mit dem vorigen Zyklus vergleichen</h3>
+          <p>
+            Fragen Sie, welcher Anteil des Rückgangs des letzten Bärenmarkts schon geliefert ist: 87,1 %, aus der Rechnung oben. Die Stärke
+            ist, dass der Maßstab mit dem Markt wandert; die Schwäche, dass er die Tiefe des vorigen Zyklus als richtige Referenz annimmt.
+            2018 als Referenz hätte 2022 acht Prozentpunkte zu früh mit dem Kaufen begonnen.
+          </p>
+          <h3>③ Die Zeitachse hinzufügen</h3>
+          <p>
+            Tiefe allein sagt „noch nicht tief genug“. Tiefe plus Zeit sagt etwas anderes: Über 400 Tage vom Hoch ist der äußere Rand des
+            Fensters, in dem frühere Tiefs entstanden. Fügen Sie die <strong>Geschwindigkeit neuer Tiefs</strong> hinzu. Wurde das Tief vom
+            21. November am 5. Dezember erneut gebrochen, ist der Rückgang nicht beendet. Zwei oder drei Wochen ohne neues Tief bei
+            schrumpfendem Volumen sind die Bestätigung allein über den Preis.
+          </p>
+          <p>
+            Ein durchgerechneter Plan: 10 Mio. Won in 400/300/300 teilen und drei Bedingungen notieren — ① Drawdown -70 % (etwa 37.800 $),
+            ② vier oder mehr Wochen unter dem 200-Wochen-Durchschnitt, ③ Fear &amp; Greed bei 10 oder darunter über zehn Tage. Bleibt der
+            Kurs bei -68 % stehen, lassen ② und ③ Sie handeln; fällt er auf -80 %, greift ① zuerst. Lassen Sie nie eine Bedingung die ganze
+            Position tragen.
+          </p>
+
+          <h2 id="limits">7. Wann Vorsicht gilt — Grenzen und Ausnahmen</h2>
+          <ul>
+            <li><strong>Er ändert sich, bis das Tief da ist.</strong> Die heutigen -67,6 % sind Fortschritt, kein Urteil. Ein Artikel, der sie als „den Boden“ zitiert, ist in einem Monat falsch.</li>
+            <li><strong>Das Referenzhoch ändert die Antwort.</strong> Intraday gegen Schluss und die eine oder andere Börse verschieben MDD um 1–3 Prozentpunkte. Derselbe Tag kann auf Coinbase -67,6 % und anderswo -69 % sein.</li>
+            <li><strong>Börsenausfälle stecken nicht in der Zahl.</strong> Beim FTX-Kollaps 2022 war der Kurs-Drawdown -77 %, doch wer auf der Börse hielt, verlor -100 %. Ein Kursindikator misst kein Verwahrrisiko.</li>
+            <li><strong>Er überträgt sich nicht.</strong> Bitcoins Zyklusmuster auf Altcoins oder Einzelaktien anzuwenden erzeugt Fehler; Altcoins fallen regelmäßig zwei- bis dreimal tiefer.</li>
+            <li><strong>Es ist ein Spot-Maß.</strong> Ein 3×-Produkt wird bei -33 % liquidiert, eine Zone von -30 % ist für es also kein überlebbarer Einstieg.</li>
+            <li><strong>Er enthält keine Zukunft.</strong> MDD misst die Tiefe der Vergangenheit; über das nächste Tief sagt er nichts.</li>
+          </ul>
+
+          <h2 id="faq">8. Häufige Fragen</h2>
+          <div class="faq-block">
+            <div class="faq-item">
+              <h3>Heißt ein MDD von -68 %, dass wir am Boden sind?</h3>
+              <p>Nein. Ein MDD wird erst endgültig, wenn das Tief bestätigt ist, und der heutige Wert läuft noch. Frühere Tiefs bildeten sich bei -75 % bis -87 %, aber wenn Drawdowns strukturell flacher werden, ist keine Garantie, dass diese Spanne sich wiederholt. Eine Bodenaussage braucht Drawdown, Dauer und On-Chain-Werte zusammen.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Intraday-Tiefs oder Tagesschlusskurse?</h3>
+              <p>Schlusskurse sind für Aussagen stabiler, Intraday-Tiefs besser für Risiko. Schlusskurse filtern Tagesdochte, Intraday-Werte zeigen, wo Liquidationen tatsächlich stattfanden. Beides zu nennen — „intraday -65 %, Schluss -63 %“ — führt am wenigsten in die Irre.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Wenn der Kurs 50 % fällt, wie viel braucht es zur Erholung?</h3>
+              <p>+100 %. Aus 100 $ werden 50 $, es muss sich also verdoppeln. -67,6 % braucht +209 %, -84,2 % braucht +534 % und -93,6 % braucht +1.461 %. Der nötige Gewinn beschleunigt sich mit der Tiefe.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Wenn die Drawdowns weiter schrumpfen, kommt -80 % je wieder?</h3>
+              <p>Für diese Sicht gibt es Argumente, aber keine Garantie. Vier aufeinanderfolgend flachere Drawdowns sind ein Fakt; Regulierung, ein großer Börsenausfall oder ein Makro-Schock können die Struktur in einem Zug ändern. Hebel auf der Annahme zu dimensionieren, -80 % könne nicht passieren, ist die gefährlichste Nutzung dieser Tabelle.</p>
+            </div>
+          </div>
+
+          <h2 id="checklist">9. Was Sie jetzt prüfen</h2>
+          <p>
+            MDD ist eine Linse. Viel sicherer ist, zu sehen, was der
+            <a href="/de/guides/200-week-moving-average.html">200-Wochen-Durchschnitt</a>, der
+            <a href="/de/guides/mvrv-z-score.html">MVRV Z-Score</a>, das
+            <a href="/de/guides/puell-multiple.html">Puell Multiple</a> und der
+            <a href="/de/guides/fear-greed-index.html">Fear-&-Greed-Index</a> im selben Moment sagen. Der
+            <a href="/de/bottom.html#bottom-score">Bodenähnlichkeits-Score</a> des Dashboards stellt diese Indikatoren auf einen Bildschirm.
+          </p>
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="/de/bottom.html#mdd">Eigenes Hoch und aktuellen Kurs eingeben →</a>
+            <a class="btn btn-sm btn-ghost" href="/de/peak.html">Überhitzungs-Score und gestaffelter Verkauf →</a>
+            <a class="btn btn-sm btn-ghost" href="/de/strategies.html">Acht öffentliche Strategien im Backtest →</a>
+          </div>
+          <p>
+            Nutzen Sie die Tabelle oben bitte nicht als Bodenprognose. Vergangene Drawdowns geben eine <strong>Referenzspanne</strong>, keinen
+            Haltepunkt. Legen Sie zuerst gestaffelten Kauf, Bargeldquote und Verlusttoleranz fest, dann nutzen Sie Indikatoren als begleitende
+            Prüfung.
+          </p>
+
+          <div class="card card-quiet" style="margin-top:18px">
+            <h3>Betreibernotiz — was wir selbst gerechnet haben</h3>
+            <p class="small muted mb-0">
+              Diese Seite misst Drawdowns auf Intraday-Hochs und -Tiefs. Mit dem Tief vom 5. Dezember 2026 von 40.832 $ ist der Drawdown
+              -67,6 %; mit dem Kurs vom 11. Dezember von 47.010 $ neu gerechnet sind es -62,7 %. Auf Tagesschlussbasis über dasselbe Fenster
+              fällt er 1–2 Prozentpunkte kleiner aus (etwa -53 % bei Schlusskursen vom 22. November gegen -56,3 % intraday). Prüfen Sie
+              diesen Unterschied, bevor Sie unsere Zahlen mit einer anderen Seite vergleichen.
+            </p>
+          </div>
+
+          <p class="article-foot-meta"><span class="upd">Zuletzt aktualisiert: 10.12.2026</span><span>Nur als Lernreferenz — keine Finanz- oder Anlageberatung.</span></p>
+
+          <div class="disclaimer-box">
+            <strong>Wichtig</strong> — Dieser Artikel ist eine Analyse nur zur Information, keine Empfehlung, einen Vermögenswert zu kaufen
+            oder zu verkaufen. Die Zahlen stammen aus öffentlichen Quellen und können von laufenden Kursen abweichen. Krypto-Werte können
+            ihren gesamten Wert verlieren; jede Entscheidung und ihre Folgen liegen bei Ihnen.
+          </div>
+        </div>
+
+        <div class="related">
+          <h2>Weiterlesen</h2>
+          <div class="related-list">
+            <a class="related-item" href="/de/guides/200-week-moving-average.html"><span>GUIDE 07</span><strong>Der 200-Wochen-Durchschnitt: Brüche, Multiples und Mayer</strong></a>
+            <a class="related-item" href="/en/guides/halving-cycle-timing.html"><span>GUIDE 18</span><strong>Wie viele Monate vom Halving zum Zyklus-Hoch?</strong></a>
+            <a class="related-item" href="/de/guides/dca-vs-dip-buying.html"><span>GUIDE 20</span><strong>DCA oder im Crash kaufen: 624 Wochen Daten</strong></a>
+            <a class="related-item" href="/en/guides/profit-taking-playbook.html"><span>GUIDE 19</span><strong>Gewinnmitnahme in drei Stufen</strong></a>
+            <a class="related-item" href="/de/bottom.html#mdd"><span>TOOL</span><strong>Eigenes Szenario im MDD-Rechner durchspielen</strong></a>
+          </div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="Contents">
+          <h4>Inhalt</h4>
+          <ul>
+            <li><a href="#definition">1. Berechnung und Prüfung</a></li>
+            <li><a href="#recovery">2. Die Erholung ist asymmetrisch</a></li>
+            <li><a href="#history">3. Frühere Bärenmärkte</a></li>
+            <li><a href="#why-shallow">4. Warum die Drawdowns schrumpfen</a></li>
+            <li><a href="#this-cycle">5. Dieser Zyklus in Zahlen</a></li>
+            <li><a href="#how-to-use">6. MDD nutzen</a></li>
+            <li><a href="#limits">7. Grenzen und Ausnahmen</a></li>
+            <li><a href="#faq">8. FAQ</a></li>
+            <li><a href="#checklist">9. Was jetzt zu prüfen ist</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>Run it with your own numbers</strong>
+          <p class="small muted mt-1 mb-0">Geben Sie ein Hoch und den aktuellen Kurs ein, um Drawdown und nötigen Erholungsgewinn zu erhalten.</p>
+          <p class="mt-1 mb-0"><a href="/de/bottom.html#mdd">Den MDD-Rechner öffnen →</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/de/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+        <p>Kostenlose Werkzeuge und Guides, um den Bitcoin-Zyklus in Zahlen zu lesen. Kein Kaufsignal — ein Rechner, damit Sie selbst entscheiden können.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Werkzeuge</h4>
+        <ul>
+          <li><a href="/de/peak.html">Top-Dashboard</a></li>
+          <li><a href="/de/cashflow.html">Cashflow-Rechner</a></li>
+          <li><a href="/de/why-bitcoin.html">Warum Bitcoin</a></li>
+          <li><a href="/de/strategies.html">Strategien &amp; Backtest</a></li>
+          <li><a href="/de/halving.html">Halving &amp; Zyklus</a></li>
+          <li><a href="/de/altcoins.html">Altcoins Top 30</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="/de/guides/">Alle Guides</a></li>
+          <li><a href="/de/guides/bitcoin-mdd-bear-market.html">Drawdown &amp; Bärenmärkte</a></li>
+          <li><a href="/de/guides/200-week-moving-average.html">200-Wochen-Durchschnitt</a></li>
+          <li><a href="/de/guides/fibonacci-retracement.html">Fibonacci-Retracement</a></li>
+          <li><a href="/en/guides/halving-cycle-timing.html">Halving-Zyklus-Timing</a></li>
+          <li><a href="/en/guides/profit-taking-playbook.html">Gewinnmitnahme in Stufen</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">Nur zu Informationszwecken, keine Anlageberatung. Preise können verzögert oder ungenau sein. © <span data-year>2026</span> BT Cycle. Alle Rechte vorbehalten.</p>
+    <div class="footer-bottom"><span>Betreiber: Kim Chiyong · Daten: CoinGecko, alternative.me, mempool.space, Coinbase</span> <span><a href="/de/privacy.html">Datenschutz</a> · <a href="/de/terms.html">AGB</a> · <a href="/de/about.html">Über</a></span></div>
+  </div>
+</footer>
+<script src="../assets/js/common.js" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>ビットコインMDD：高値からの下落と回復に必要なもの | BT Cycle</title>
+<meta name="description" content="MDDの計算式と回復の計算を例つきで解説し、2011年以降の弱気相場をすべて1つの表で比較。下落がなぜ浅くなり続けるのかも説明します。">
+<meta name="author" content="Chiyong Kim | BitCycleLab">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/ja/guides/bitcoin-mdd-bear-market.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/bitcoin-mdd-bear-market.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/bitcoin-mdd-bear-market.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/bitcoin-mdd-bear-market.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/bitcoin-mdd-bear-market.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/bitcoin-mdd-bear-market.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="ビットコインMDD — 高値からの下落と、回復に必要なもの">
+<meta property="og:description" content="MDDの計算式と回復の計算を例つきで解説し、2011年以降の弱気相場をすべて1つの表で比較。下落がなぜ浅くなり続けるのかも説明します。">
+<meta property="og:url" content="https://www.bitcyclelab.com/ja/guides/bitcoin-mdd-bear-market.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ビットコインMDD — 高値からの下落と、回復に必要なもの">
+<meta name="twitter:description" content="MDDの計算式と回復の計算を例つきで解説し、2011年以降の弱気相場をすべて1つの表で比較。下落がなぜ浅くなり続けるのかも説明します。">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Bitcoin MDD — drawdown from the high and what recovery takes",
+      "description": "2011年から2026年までの弱気相場のドローダウン比較：ビットコインMDDの計算方法、回復に必要な上昇率、このサイクルが長くても浅い理由。",
+      "inLanguage": "ja",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-10",
+      "author": {
+        "@type": "Person",
+        "name": "Chiyong Kim",
+        "url": "https://www.bitcyclelab.com/ja/about.html",
+        "jobTitle": "BitCycleLab 運営"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BT Cycle"
+      },
+      "mainEntityOfPage": "https://www.bitcyclelab.com/ja/guides/bitcoin-mdd-bear-market.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.bitcyclelab.com/ja/#website",
+        "name": "BT Cycle",
+        "url": "https://www.bitcyclelab.com/ja/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/ja/guides/bitcoin-mdd-bear-market.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://www.bitcyclelab.com/ja/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Bitcoin MDD — drawdown from the high and what recovery takes",
+          "item": "https://www.bitcyclelab.com/ja/guides/bitcoin-mdd-bear-market.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.bitcyclelab.com/ja/guides/bitcoin-mdd-bear-market.html#faq",
+      "inLanguage": "ja",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does a -68% MDD mean we are at the bottom?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. An MDD only becomes final once the low is confirmed, and today's figure is in progress. Past lows formed at -75% to -87%, but if drawdowns are structurally getting shallower there is no guarantee that range repeats. A bottom claim needs drawdown, duration and on-chain readings together."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use intraday lows or daily closes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Closes are steadier for statements; intraday lows are better for risk. Closes filter out one-day wicks, while intraday prints show where liquidations actually happened. Quoting both — \"intraday -65%, close -63%\" — misleads least."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "If price falls 50%, how much does it take to recover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "+100%. $100 becomes $50, so it has to double to get back. -67.6% needs +209%, -84.2% needs +534% and -93.6% needs +1,461%. The required gain accelerates as the drawdown deepens."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "If drawdowns keep shrinking, will -80% ever happen again?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is a case for that view, but no guarantee. Four consecutive shallower drawdowns is a fact; regulation, a large exchange failure or a macro shock can still change the structure in one move. Sizing leverage on the assumption that -80% cannot happen is the most dangerous use of this table."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ja/"><span class="brand-mark" aria-hidden="true">₿</span>BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="メインメニュー">
+      <a href="/ja/">ダッシュボード</a>
+      <a href="/ja/bottom.html">底値</a>
+      <a href="/ja/peak.html">天井</a>
+      <a href="/ja/halving.html">半減期</a>
+      <a href="/ja/strategies.html">戦略</a>
+      <a href="/ja/altcoins.html">アルトコイン</a>
+      <a href="/ja/cashflow.html">キャッシュフロー</a>
+      <a href="/ja/why-bitcoin.html">ビットコイン入門</a>
+      <a href="/ja/guides/">ガイド</a>
+      <a href="/ja/about.html">このサイト</a>
+      <a href="/contact.html">お問い合わせ</a>
+    </nav>
+    <div class="lang-switch" aria-label="言語"><a href="https://www.bitcyclelab.com/guides/bitcoin-mdd-bear-market.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/guides/bitcoin-mdd-bear-market.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/guides/bitcoin-mdd-bear-market.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="https://www.bitcyclelab.com/ja/guides/bitcoin-mdd-bear-market.html" hreflang="ja" lang="ja" aria-label="日本語" aria-current="true" class="is-active">JA</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">サイクル分析</span>
+          <h1>ビットコインMDD — 高値からの下落と、回復に必要なもの</h1>
+          <div class="article-meta"><span><a class="article-author" href="/ja/about.html">Chiyong Kim | BitCycleLab</a></span><span>·</span> <time datetime="2026-12-09">2026年12月9日</time><span>·</span> <span>約11分</span></div>
+          <p class="article-updated">最終更新: 2026年12月10日</p>
+          <p class="article-note-line">学習用の参考情報です。金融・投資助言ではありません。</p>
+        </header>
+
+        <div class="article-body">
+          <p>
+            ビットコインのMDD（最大ドローダウン）は、<strong>直前の高値からその後の最安値までどれだけ下がったか</strong>を%で示したものです。
+            100,000ドルから30,000ドルへの下落は-70%のドローダウンで、そこから元の高値に戻るには+233%が必要です。このガイドでは、
+            まずドローダウンの計算式と回復の計算を手計算で確かめられる例つきで示し、次に過去の弱気相場をすべて同じ基準で並べます —
+            2011年から2026年までの比較を1つの表にまとめています。最後に、これらの数字を底値として扱う前に付けるべき条件と、
+            そもそも成り立たない場合を示します。
+          </p>
+
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="/ja/bottom.html#mdd">MDD計算機を開く →</a>
+            <a class="btn btn-sm btn-ghost" href="/ja/bottom.html#cycles">弱気相場の表を見る →</a>
+            <a class="btn btn-sm btn-ghost" href="/ja/peak.html">過熱度スコアを確認 →</a>
+          </div>
+
+          <h2 id="definition">1. MDDの計算と確認方法</h2>
+          <p>MDDは<strong>直前の高値からその後の最安値までの下落</strong>です。計算式は1行です。</p>
+          <blockquote>
+            <p>MDD（%）=（安値 ÷ 高値 − 1）× 100</p>
+          </blockquote>
+          <p>2段階です。安値を高値で割り、1を引いて100を掛けます。3つの例を計算過程つきで示すので、電卓で確かめてください。</p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">計算過程つきのMDDの3例</caption>
+              <thead>
+                <tr><th scope="col">高値</th><th scope="col">安値</th><th scope="col">計算</th><th scope="col">MDD</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>$126,080</td><td>$40,832</td><td>40,832 ÷ 126,080 = 0.3239 → −1 = −0.6761</td><td><strong>−67.6%</strong></td></tr>
+                <tr><td>$69,000</td><td>$15,476</td><td>15,476 ÷ 69,000 = 0.2243 → −1 = −0.7757</td><td><strong>−77.6%</strong></td></tr>
+                <tr><td>$19,783</td><td>$3,122</td><td>3,122 ÷ 19,783 = 0.1578 → −1 = −0.8422</td><td><strong>−84.2%</strong></td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">逆算すると 126,080 ×（1 − 0.676）= 40,850 で、表の安値とは18ドルの差です — 丸めによるものです。</div>
+          </div>
+          <p>
+            1日に5%下がることと-68%のMDDはまったく別物です。前者はその日の値動き、後者は<em>高値で買った人が受けた最大の損失</em>です。
+            同じ深さの2つの下落も別の経験です。2021年5月の暴落は数週間で回復しましたが、今回の下落は400日を超えています。だからMDDの数字は
+            必ず<strong>期間と一緒に</strong>示すべきです。
+          </p>
+          <p>
+            注意が1つあります。MDDは<strong>安値が確認されて初めて</strong>確定します。今日計算できる-67.6%は現時点までの下落で、
+            来週さらに安くなれば-70%や-75%になります。このサイトのダッシュボードが今サイクルの行（安値・下落率・日数）を固定値ではなく
+            ライブで再計算しているのはそのためです。
+          </p>
+
+          <h2 id="recovery">2. 回復は非対称</h2>
+          <p>損失を取り消すのに必要な上昇率は、損失そのものと同じではありません。50%の下落は50%の上昇では戻らず、<strong>+100%</strong>が必要です。式は次のとおり。</p>
+          <blockquote>
+            <p>必要な上昇率（%）=（高値 ÷ 安値 − 1）× 100</p>
+          </blockquote>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">ドローダウンの深さごとに必要な上昇率</caption>
+              <thead>
+                <tr><th scope="col">ドローダウン</th><th scope="col">残る価格</th><th scope="col">回復に必要な上昇率</th><th scope="col">ケース</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>−30%</td><td>高値の70%</td><td>+42.9%</td><td>—</td></tr>
+                <tr><td>−50%</td><td>高値の50%</td><td>+100.0%</td><td>—</td></tr>
+                <tr><td>−67.6%</td><td>高値の32.4%</td><td>+208.8%</td><td>2025〜2026年（進行中）</td></tr>
+                <tr><td>−77.6%</td><td>高値の22.4%</td><td>+345.9%</td><td>2021–2022</td></tr>
+                <tr><td>−84.2%</td><td>高値の15.8%</td><td>+533.7%</td><td>2017–2018</td></tr>
+                <tr><td>−86.9%</td><td>高値の13.1%</td><td>+665.1%</td><td>2013–2015</td></tr>
+                <tr><td>−93.6%</td><td>高値の6.4%</td><td>+1,461.0%</td><td>2011</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">計算：1 ÷（1 − ドローダウン）− 1。例えば 1 ÷ 0.224 − 1 = 3.459 で +345.9%。</div>
+          </div>
+          <p>
+            この非対称性が実務的な要点です。-68%から-84%へは約17ポイント深くなるだけですが、必要な上昇率は+209%から+534%へ、
+            およそ2.5倍になります。弱気相場の終盤で「損益分岐まで戻ればいい」と考えるのが危険な理由です。一方、ここから+209%は
+            ビットコインの過去から見て異常ではありません。2022年の安値後は+346%上昇しました。ただし高値からそこまで847日かかっており、
+            忘れられがちなのはその部分です。
+          </p>
+
+          <h2 id="history">3. すべてのビットコイン弱気相場を同じ基準で</h2>
+          <p>
+            主な下落を、日中の高値から日中の安値で測ると次のとおりです。数字は取引所やデータ提供元で少し異なるため、広く引用される
+            代表値を載せています。回復の列は、安値から元の高値を再び超えるまでの日数です。
+          </p>
+
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="visually-hidden">過去のビットコイン弱気相場の高値・安値・最大ドローダウン・期間・回復</caption>
+              <thead>
+                <tr><th scope="col">サイクル</th><th scope="col">高値</th><th scope="col">安値</th><th scope="col">MDD</th><th scope="col">高値 → 安値</th><th scope="col">安値 → 元の高値</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2011</td><td>$32</td><td>$2.05</td><td>-93.6%</td><td>約160日</td><td>—</td></tr>
+                <tr><td>2013–2015</td><td>$1,163</td><td>$152</td><td>-86.9%</td><td>406日</td><td>約771日</td></tr>
+                <tr><td>2017–2018</td><td>$19,783</td><td>$3,122</td><td>-84.2%</td><td>363日</td><td>約717日</td></tr>
+                <tr><td>2021–2022</td><td>$69,000</td><td>$15,476</td><td>-77.6%</td><td>376日</td><td>約471日</td></tr>
+                <tr class="is-current"><td>2025年〜現在</td><td>$126,080</td><td>40,832ドル（暫定）</td><td>-67.6%（暫定）</td><td>425日（暫定）</td><td>未回復</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">日中の高値と安値。日足終値ベースではドローダウンは1〜3ポイント小さくなります。2011年の回復は当時の取引所データが不完全なため省いています。</div>
+          </div>
+
+          <p>3つのパターンが目立ちます。</p>
+          <ul>
+            <li><strong>どの下落も前回より浅かった。</strong>-93.6% → -86.9% → -84.2% → -77.6% → -67.6%（進行中）。時価総額が増え保有層が広がるにつれ、一度に崩れ得る市場の割合が下がりました。</li>
+            <li><strong>期間はほとんど変わらなかった。</strong>2013年以降の3つの大きな下落は、いずれも高値から360〜410日で底を打ちました。今回のサイクルは高値から425日で底を打ち、この範囲の外です。</li>
+            <li><strong>回復にはもっと時間がかかった。</strong>元の高値に戻るまで、2015年は高値から約1,177日、2018年後は1,080日、2022年後は847日でした。底を打つことと回復することは別の問題です。</li>
+          </ul>
+
+          <h2 id="why-shallow">4. なぜ下落が浅くなり続けるのか</h2>
+          <p>
+            第一の理由は<strong>市場規模</strong>です。2014年のビットコインの時価総額は数十億ドルでしたが、今は1兆ドル近くで取引されています。
+            2014年に10億ドルを売るのは市場全体の大きな部分を吸収することでしたが、今は1日の売買代金の一部にすぎず、同じ割合の資金が
+            抜けても価格ははるかに動きません。
+          </p>
+          <p>
+            第二は<strong>誰が持っているか</strong>です。2017年のサイクルまでは市場の大半が個人でした。今はETF、機関、年金資金が基盤の一部を
+            占め、パニックで全部投げるのではなくポジションを縮めます。それが下落を滑らかにし、戻りも弱めます。2024〜2025年サイクルの
+            半減期価格に対する高値倍率は約2倍で、以前の8倍〜94倍とは違います。
+          </p>
+          <p>
+            第三は<strong>レバレッジ</strong>です。先物とオプションが増えるにつれ、暴落は短く深くなりましたが、清算と反転も速くなりました。
+            2026年11月21日の売りは1日で価格を約1万ドル押し下げ、その後は安値よりずっと高い水準で引けました。その日中値を年間MDDとして
+            読むと、強制退場させられなかった人にとっては下落を過大評価します。
+          </p>
+
+          <h2 id="this-cycle">5. 今回のサイクルを数字で確認</h2>
+          <div class="callout callout-accent">
+            <h3>今回のサイクルの物語：より浅く、より長く</h3>
+            <p>
+              2025年10月6日の高値（126,080ドル）から2026年11月21日の安値（55,149ドル）まで<strong>411日</strong> —
+              2013〜2015年の406日より長く、<strong>記録上最長の下落</strong>でした。その時点のドローダウンは 55,149 ÷ 126,080 − 1 =
+              <strong>-56.3%</strong>で、以前の3サイクルの-87%、-84%、-78%より浅い。12月に入って価格は12月5日に40,832ドルまで下がり、
+              ドローダウンは<strong>-67.6%</strong>、経過日数は<strong>425日</strong>に延びました。
+            </p>
+          </div>
+          <p>
+            過去の弱気相場に対する割合では、今回の下落は 67.6 ÷ 77.6 = <strong>87.1%</strong>（2021〜2022年）、80.3%（2017〜2018年）、
+            77.8%（2013〜2015年）、72.2%（2011年）です。80〜90%のものさしを使えば「前サイクルの下落の8〜9割を価格で」ということに
+            なります。時間ではすでに100%を超えています（425 ÷ 376 = 113%）。
+          </p>
+          <p>
+            要するに<strong>価格では浅く、時間では長い</strong>。以前の3つの安値は「約400日で深く」訪れ、今回は「425日で浅く」訪れています。
+            次の安値がどの形になるかは誰にもわかりませんが、表がそう言うから-80%を待つ計画は、-80%が一度も出ないサイクルでは何もしません。
+            逆も同じくらい高くつきます。
+          </p>
+
+          <h2 id="how-to-use">6. 底値判断にMDDを使う3つの方法</h2>
+          <h3>① 絶対的な下落率を見る</h3>
+          <p>
+            過去の安値はおおむね-75%〜-87%で形成されました。その基準では-68%は「かなり下だが、まだ歴史的な底値ゾーンではない」。
+            下落が構造的に浅くなっているなら、この基準はサイクルごとに保守的になります。買いシグナルではなく境界として使ってください。
+          </p>
+          <h3>② 前のサイクルと比べる</h3>
+          <p>
+            前の弱気相場の下落のうち、どれだけがすでに実現したかを問います。上の計算で87.1%。強みはものさしが市場とともに動くこと、
+            弱みは前サイクルの深さが正しい基準だと仮定することです。2018年を基準にすると、2022年には8ポイント早く買い始めてしまいます。
+          </p>
+          <h3>③ 時間軸を加える</h3>
+          <p>
+            深さだけでは「まだ深くない」と言うだけです。深さと時間を合わせると別のことが言えます。高値から400日超は、過去の安値が
+            形成された窓の外側の端です。<strong>安値更新の速度</strong>を加えてください。11月21日の安値を12月5日に再び割ったなら、
+            下落は終わっていません。出来高が細る中で2〜3週間安値更新がなければ、価格だけでの確認になります。
+          </p>
+          <p>
+            計算例のプラン：1,000万ウォンを400/300/300に分け、条件を3つ書きます — ①ドローダウン-70%（約37,800ドル）、
+            ②200週移動平均を4週間以上下回る、③Fear &amp; Greedが10以下で10日続く。-68%で止まれば②と③で動け、
+            -80%まで下がれば①が先に充当されます。1つの条件に全ポジションを任せないでください。
+          </p>
+
+          <h2 id="limits">7. 注意すべきとき — 限界と例外</h2>
+          <ul>
+            <li><strong>安値が入るまで変わり続ける。</strong>今日の-67.6%は進捗であって判定ではありません。「底」として引用した記事は1か月で誤りになります。</li>
+            <li><strong>基準の高値で答えが変わる。</strong>日中か終値か、どの取引所かでMDDは1〜3ポイント動きます。同じ日でもCoinbaseでは-67.6%、他では-69%になり得ます。</li>
+            <li><strong>取引所の破綻は数字に入らない。</strong>2022年のFTX破綻では価格の下落は-77%でしたが、取引所に置いていた人は-100%を失いました。価格指標はカストディリスクを測りません。</li>
+            <li><strong>他資産には移せない。</strong>ビットコインのサイクルパターンをアルトコインや個別株に当てはめると誤ります。アルトコインは2〜3倍深く落ちるのが普通です。</li>
+            <li><strong>現物の尺度。</strong>3倍のレバレッジ商品は-33%で清算されるので、-30%のゾーンは生存可能な入口ではありません。</li>
+            <li><strong>未来は入っていない。</strong>MDDは過去の深さを測るもので、次の安値がどこかは語りません。</li>
+          </ul>
+
+          <h2 id="faq">8. よくある質問</h2>
+          <div class="faq-block">
+            <div class="faq-item">
+              <h3>MDDが-68%なら底ですか？</h3>
+              <p>いいえ。MDDは安値が確認されて初めて確定し、今日の数字は進行中です。過去の安値は-75%〜-87%で形成されましたが、下落が構造的に浅くなっているならその範囲が繰り返される保証はありません。底の主張には下落率・期間・オンチェーン値がそろって必要です。</p>
+            </div>
+            <div class="faq-item">
+              <h3>日中の安値と日足終値、どちらを使うべきですか？</h3>
+              <p>説明には終値が安定し、リスクには日中の安値が向いています。終値は1日のヒゲを除き、日中値は清算が実際に起きた場所を示します。「日中-65%、終値-63%」と両方示すのが最も誤解が少ない方法です。</p>
+            </div>
+            <div class="faq-item">
+              <h3>50%下落したら回復にどれだけ必要ですか？</h3>
+              <p>+100%です。100ドルが50ドルになるので2倍に戻す必要があります。-67.6%は+209%、-84.2%は+534%、-93.6%は+1,461%必要です。必要な上昇率は下落が深いほど加速します。</p>
+            </div>
+            <div class="faq-item">
+              <h3>下落が縮み続ければ、-80%はもう来ないのですか？</h3>
+              <p>そう見る根拠はありますが保証はありません。4回連続で浅くなったのは事実ですが、規制、大手取引所の破綻、マクロショックは1回で構造を変え得ます。-80%は起きないという前提でレバレッジを組むのが、この表の最も危険な使い方です。</p>
+            </div>
+          </div>
+
+          <h2 id="checklist">9. いま何を確認するか</h2>
+          <p>
+            MDDは1つのレンズです。<a href="/ja/guides/200-week-moving-average.html">200週移動平均</a>、
+            <a href="/ja/guides/mvrv-z-score.html">MVRV Zスコア</a>、
+            <a href="/ja/guides/puell-multiple.html">Puell Multiple</a>、
+            <a href="/ja/guides/fear-greed-index.html">Fear &amp; Greed指数</a>が同じ時点で何を言っているかを見るほうが安全です。
+            ダッシュボードの<a href="/ja/bottom.html#bottom-score">底値類似度スコア</a>がそれらを1画面に並べています。
+          </p>
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="/ja/bottom.html#mdd">自分の高値と現在価格で計算する →</a>
+            <a class="btn btn-sm btn-ghost" href="/ja/peak.html">過熱度スコアと段階的売却 →</a>
+            <a class="btn btn-sm btn-ghost" href="/ja/strategies.html">公開された8つの戦略をバックテスト →</a>
+          </div>
+          <p>
+            最後に、上の表を底値予測として使わないでください。過去のドローダウンは<strong>参照範囲</strong>を与えるもので、停止点では
+            ありません。まず段階的な買い方、現金比率、損失許容度を決め、指標は補助的な確認として使ってください。
+          </p>
+
+          <div class="card card-quiet" style="margin-top:18px">
+            <h3>運営者メモ — 私たち自身の計算</h3>
+            <p class="small muted mb-0">
+              このサイトは日中の高値と安値でドローダウンを測っています。2026年12月5日の安値40,832ドルでは-67.6%、12月11日の価格
+              47,010ドルで計算し直すと-62.7%です。同じ期間を日足終値で測ると1〜2ポイント小さくなります（11月22日終値で約-53%、
+              日中で-56.3%）。他のサイトと数字を比べる前に、この差を確認してください。
+            </p>
+          </div>
+
+          <p class="article-foot-meta"><span class="upd">最終更新: 2026年12月10日</span><span>学習用の参考情報です — 金融・投資助言ではありません。</span></p>
+
+          <div class="disclaimer-box">
+            <strong>重要</strong> — この記事は情報提供のみを目的とした分析であり、いずれの資産の売買を推奨するものではありません。
+            数字は公開ソースから取っており、実際の価格と異なることがあります。暗号資産は価値をすべて失うことがあります。
+            すべての判断とその結果はご自身のものです。
+          </div>
+        </div>
+
+        <div class="related">
+          <h2>次に読む</h2>
+          <div class="related-list">
+            <a class="related-item" href="/ja/guides/200-week-moving-average.html"><span>ガイド 07</span><strong>200週移動平均：下抜け、倍率、Mayer</strong></a>
+            <a class="related-item" href="/en/guides/halving-cycle-timing.html"><span>ガイド 18</span><strong>半減期からサイクル天井まで何か月か</strong></a>
+            <a class="related-item" href="/ja/guides/dca-vs-dip-buying.html"><span>ガイド 20</span><strong>DCAと暴落時の買い：624週のデータ</strong></a>
+            <a class="related-item" href="/en/guides/profit-taking-playbook.html"><span>ガイド 19</span><strong>3段階の利確</strong></a>
+            <a class="related-item" href="/ja/bottom.html#mdd"><span>ツール</span><strong>MDD計算機で自分のシナリオを試す</strong></a>
+          </div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="Contents">
+          <h4>目次</h4>
+          <ul>
+            <li><a href="#definition">1. 計算と確認</a></li>
+            <li><a href="#recovery">2. 回復は非対称</a></li>
+            <li><a href="#history">3. 過去の弱気相場</a></li>
+            <li><a href="#why-shallow">4. なぜ下落が浅くなるのか</a></li>
+            <li><a href="#this-cycle">5. 今回のサイクルを数字で</a></li>
+            <li><a href="#how-to-use">6. MDDの使い方</a></li>
+            <li><a href="#limits">7. 限界と例外</a></li>
+            <li><a href="#faq">8. FAQ</a></li>
+            <li><a href="#checklist">9. いま確認すること</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>Run it with your own numbers</strong>
+          <p class="small muted mt-1 mb-0">高値と現在価格を入れると、ドローダウンと回復に必要な上昇率が出ます。</p>
+          <p class="mt-1 mb-0"><a href="/ja/bottom.html#mdd">MDD計算機を開く →</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/ja/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+        <p>ビットコインのサイクルを数字で読むための無料ツールとガイド。買いシグナルではなく、ご自身で判断するための計算機です。</p>
+      </div>
+      <div class="footer-col">
+        <h4>ツール</h4>
+        <ul>
+          <li><a href="/ja/peak.html">天井ダッシュボード</a></li>
+          <li><a href="/ja/cashflow.html">キャッシュフロー計算機</a></li>
+          <li><a href="/ja/why-bitcoin.html">ビットコイン入門</a></li>
+          <li><a href="/ja/strategies.html">戦略比較とバックテスト</a></li>
+          <li><a href="/ja/halving.html">半減期とサイクル</a></li>
+          <li><a href="/ja/altcoins.html">アルトコイン TOP30</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>ガイド</h4>
+        <ul>
+          <li><a href="/ja/guides/">ガイド一覧</a></li>
+          <li><a href="/ja/guides/bitcoin-mdd-bear-market.html">ドローダウンと弱気相場</a></li>
+          <li><a href="/ja/guides/200-week-moving-average.html">200週移動平均</a></li>
+          <li><a href="/ja/guides/fibonacci-retracement.html">フィボナッチ・リトレースメント</a></li>
+          <li><a href="/en/guides/halving-cycle-timing.html">半減期サイクルのタイミング</a></li>
+          <li><a href="/en/guides/profit-taking-playbook.html">段階的な利確</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">情報提供のみを目的としており、投資勧誘ではありません。価格は遅延したり不正確な場合があります。© <span data-year>2026</span> BT Cycle. All rights reserved.</p>
+    <div class="footer-bottom"><span>運営: Kim Chiyong · データ: CoinGecko, alternative.me, mempool.space, Coinbase</span> <span><a href="/ja/privacy.html">プライバシー</a> · <a href="/ja/terms.html">利用規約</a> · <a href="/ja/about.html">このサイト</a></span></div>
+  </div>
+</footer>
+<script src="../assets/js/common.js" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
+</body>
+</html>
