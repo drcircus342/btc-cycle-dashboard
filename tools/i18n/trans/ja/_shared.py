@@ -155,3 +155,30 @@ SHARED.update({
     '<span>Basis: Bitstamp weekly closes · ECB FX · fees and taxes excluded</span> <span><a href="/en/privacy.html">Privacy</a> · <a href="/en/about.html">Operator info</a></span>':
         """<span>基準: Bitstamp 週次終値 · ECB為替 · 手数料と税金は含まず</span> <span><a href="/en/privacy.html">プライバシー</a> · <a href="/en/about.html">運営情報</a></span>""",
 })
+
+POST_GLOBAL = [
+    (r'<div class="cta-box">\s*<strong>Before\ the\ release</strong>', '<div class="cta-box">\n          <strong>発表の前に</strong>'),
+    (r'<div class="cta-box">\s*<strong>Test\ the\ weights\ first</strong>', '<div class="cta-box">\n          <strong>まず比率を試す</strong>'),
+    (r'<div class="cta-box">\s*<strong>Try\ your\ own\ high\ and\ low</strong>', '<div class="cta-box">\n          <strong>自分の高値と安値で試す</strong>'),
+    (r'<div class="cta-box">\s*<strong>Model\ the\ sale\ after\ tax</strong>', '<div class="cta-box">\n          <strong>売却を税引後で計算する</strong>'),
+    (r'<div class="cta-box">\s*<strong>Supply\ is\ only\ half\ the\ story</strong>', '<div class="cta-box">\n          <strong>供給は話の半分</strong>'),
+    (r'<div class="cta-box">\s*<strong>Work\ back\ from\ the\ after\-tax\ target</strong>', '<div class="cta-box">\n          <strong>税引後の目標から逆算する</strong>'),
+    (r'<div class="cta-box">\s*<strong>Sentiment\ plus\ numbers</strong>', '<div class="cta-box">\n          <strong>センチメントと数字</strong>'),
+    (r'<div class="cta-box">\s*<strong>Account\ type,\ then\ product</strong>', '<div class="cta-box">\n          <strong>まず口座、次に商品</strong>'),
+    (r'<div class="cta-box">\s*<strong>Change\ the\ target\ and\ the\ yield</strong>', '<div class="cta-box">\n          <strong>目標と利回りを変える</strong>'),
+    (r'<div class="cta-box">\s*<strong>Change\ the\ starting\ point\ yourself</strong>', '<div class="cta-box">\n          <strong>開始時点を自分で動かす</strong>'),
+    (r'<div class="cta-box">\s*<strong>Size\ the\ risk\ before\ the\ event</strong>', '<div class="cta-box">\n          <strong>イベント前にリスクを調整</strong>'),
+    (r'<div class="cta-box">\s*<strong>From\ yield\ to\ money\ in\ hand</strong>', '<div class="cta-box">\n          <strong>利回りから手取りへ</strong>'),
+    (r'<div class="cta-box">\s*<strong>Check\ it\ with\ the\ other\ bottom\ indicators</strong>', '<div class="cta-box">\n          <strong>他の底値指標と合わせて確認</strong>'),
+    (r'<div class="cta-box">\s*<strong>Test\ it\ on\ real\ history</strong>', '<div class="cta-box">\n          <strong>実際の履歴で試す</strong>'),
+    (r'<div class="cta-box">\s*<strong>Where\ are\ we\ in\ the\ cycle\?</strong>', '<div class="cta-box">\n          <strong>サイクルのどこにいるか</strong>'),
+    (r'<div class="cta-box">\s*<strong>Read\ it\ next\ to\ the\ others</strong>', '<div class="cta-box">\n          <strong>他の指標と並べて読む</strong>'),
+    (r'<div class="cta-box">\s*<strong>Tax\ changes\ the\ answer</strong>', '<div class="cta-box">\n          <strong>税が答えを変える</strong>'),
+    (r'<div class="cta-box">\s*<strong>Put\ a\ multiple\ against\ the\ live\ price</strong>', '<div class="cta-box">\n          <strong>倍率を現在価格に当てはめる</strong>'),
+    (r'<div class="cta-box">\s*<strong>Run\ it\ with\ your\ own\ numbers</strong>', '<div class="cta-box">\n          <strong>自分の数字で計算する</strong>'),
+    (r'<div class="cta-box">\s*<strong>Flows\ next\ to\ the\ price</strong>', '<div class="cta-box">\n          <strong>価格と並べてフローを見る</strong>'),
+    (r'<div class="cta-box">\s*<strong>Dollar\ moves,\ drawdown\ in\ your\ currency</strong>', '<div class="cta-box">\n          <strong>ドルの動き、自国通貨でのドローダウン</strong>'),
+    (r'<div class="cta-box">\s*<strong>How\ far\ from\ the\ average\?</strong>', '<div class="cta-box">\n          <strong>平均からどれだけ離れているか</strong>'),
+    (r'<div class="cta-box">\s*<strong>Every\ bottom\ indicator\ on\ one\ screen</strong>', '<div class="cta-box">\n          <strong>すべての底値指標を1画面で</strong>'),
+    (r'<div class="cta-box">\s*<strong>Dominance\ next\ to\ the\ altcoin\ tape</strong>', '<div class="cta-box">\n          <strong>ドミナンスとアルトコインの板</strong>'),
+]

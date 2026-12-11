@@ -68,7 +68,7 @@ PAGE = {
     48: """Steuer = (Einnahmen − notwendige Ausgaben − 2,5 Mio. ₩) × 22 %""",
     49: """
               ① Einnahmen = Erlös aus der Übertragung + Verleihgebühren<br>
-              ② Notwendige Ausgaben = Anschaffungskosten + Neben kosten der Anschaffung und Übertragung (Börsen-, Netzwerkgebühren)<br>
+              ② Notwendige Ausgaben = Anschaffungskosten + Nebenkosten der Anschaffung und Übertragung (Börsen-, Netzwerkgebühren)<br>
               ③ Den Freibetrag von 2,5 Mio. ₩ abziehen, um die Bemessungsgrundlage zu erhalten<br>
               ④ Bemessungsgrundlage × 22 % (20 % Einkommensteuer + 2 % lokale Steuer)
             """,

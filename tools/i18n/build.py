@@ -322,6 +322,10 @@ def build_page(lang, rel):
     text = apply_switch(text, lang, log)
     for pat, rep in (getattr(mod, "POST", []) or []):
         text = re.sub(pat, rep, text)
+    # page-independent replacements (e.g. sidebar CTA titles that sit outside segments)
+    for pair in (getattr(shared_mod, "POST_GLOBAL", []) or []):
+        pat, rep = pair
+        text = re.sub(pat, rep, text)
     dst = os.path.join(ROOT, rel_for(lang, log))
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     open(dst, "w", encoding="utf-8").write(text)

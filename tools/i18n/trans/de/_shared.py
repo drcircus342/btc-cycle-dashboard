@@ -155,3 +155,30 @@ SHARED.update({
     '<span>Basis: Bitstamp weekly closes · ECB FX · fees and taxes excluded</span> <span><a href="/en/privacy.html">Privacy</a> · <a href="/en/about.html">Operator info</a></span>':
         """<span>Basis: Bitstamp-Wochenschlusskurse · EZB-Wechselkurs · ohne Gebühren und Steuern</span> <span><a href="/en/privacy.html">Datenschutz</a> · <a href="/en/about.html">Betreiberinfo</a></span>""",
 })
+
+POST_GLOBAL = [
+    (r'<div class="cta-box">\s*<strong>Before\ the\ release</strong>', '<div class="cta-box">\n          <strong>Vor der Veröffentlichung</strong>'),
+    (r'<div class="cta-box">\s*<strong>Test\ the\ weights\ first</strong>', '<div class="cta-box">\n          <strong>Erst die Gewichte testen</strong>'),
+    (r'<div class="cta-box">\s*<strong>Try\ your\ own\ high\ and\ low</strong>', '<div class="cta-box">\n          <strong>Eigenes Hoch und Tief eingeben</strong>'),
+    (r'<div class="cta-box">\s*<strong>Model\ the\ sale\ after\ tax</strong>', '<div class="cta-box">\n          <strong>Den Verkauf nach Steuern durchrechnen</strong>'),
+    (r'<div class="cta-box">\s*<strong>Supply\ is\ only\ half\ the\ story</strong>', '<div class="cta-box">\n          <strong>Das Angebot ist nur die halbe Geschichte</strong>'),
+    (r'<div class="cta-box">\s*<strong>Work\ back\ from\ the\ after\-tax\ target</strong>', '<div class="cta-box">\n          <strong>Vom Nachsteuerziel rückwärts rechnen</strong>'),
+    (r'<div class="cta-box">\s*<strong>Sentiment\ plus\ numbers</strong>', '<div class="cta-box">\n          <strong>Stimmung plus Zahlen</strong>'),
+    (r'<div class="cta-box">\s*<strong>Account\ type,\ then\ product</strong>', '<div class="cta-box">\n          <strong>Erst die Kontoart, dann das Produkt</strong>'),
+    (r'<div class="cta-box">\s*<strong>Change\ the\ target\ and\ the\ yield</strong>', '<div class="cta-box">\n          <strong>Ziel und Rendite ändern</strong>'),
+    (r'<div class="cta-box">\s*<strong>Change\ the\ starting\ point\ yourself</strong>', '<div class="cta-box">\n          <strong>Den Startpunkt selbst verschieben</strong>'),
+    (r'<div class="cta-box">\s*<strong>Size\ the\ risk\ before\ the\ event</strong>', '<div class="cta-box">\n          <strong>Das Risiko vor dem Termin dosieren</strong>'),
+    (r'<div class="cta-box">\s*<strong>From\ yield\ to\ money\ in\ hand</strong>', '<div class="cta-box">\n          <strong>Von der Rendite zum Geld in der Hand</strong>'),
+    (r'<div class="cta-box">\s*<strong>Check\ it\ with\ the\ other\ bottom\ indicators</strong>', '<div class="cta-box">\n          <strong>Gegen die anderen Bodenindikatoren prüfen</strong>'),
+    (r'<div class="cta-box">\s*<strong>Test\ it\ on\ real\ history</strong>', '<div class="cta-box">\n          <strong>Auf echter Historie testen</strong>'),
+    (r'<div class="cta-box">\s*<strong>Where\ are\ we\ in\ the\ cycle\?</strong>', '<div class="cta-box">\n          <strong>Wo stehen wir im Zyklus?</strong>'),
+    (r'<div class="cta-box">\s*<strong>Read\ it\ next\ to\ the\ others</strong>', '<div class="cta-box">\n          <strong>Im Vergleich zu den anderen lesen</strong>'),
+    (r'<div class="cta-box">\s*<strong>Tax\ changes\ the\ answer</strong>', '<div class="cta-box">\n          <strong>Die Steuer ändert die Antwort</strong>'),
+    (r'<div class="cta-box">\s*<strong>Put\ a\ multiple\ against\ the\ live\ price</strong>', '<div class="cta-box">\n          <strong>Ein Multiple gegen den Live-Preis setzen</strong>'),
+    (r'<div class="cta-box">\s*<strong>Run\ it\ with\ your\ own\ numbers</strong>', '<div class="cta-box">\n          <strong>Mit eigenen Zahlen durchrechnen</strong>'),
+    (r'<div class="cta-box">\s*<strong>Flows\ next\ to\ the\ price</strong>', '<div class="cta-box">\n          <strong>Zuflüsse neben dem Preis</strong>'),
+    (r'<div class="cta-box">\s*<strong>Dollar\ moves,\ drawdown\ in\ your\ currency</strong>', '<div class="cta-box">\n          <strong>Dollar-Bewegung, Drawdown in Ihrer Währung</strong>'),
+    (r'<div class="cta-box">\s*<strong>How\ far\ from\ the\ average\?</strong>', '<div class="cta-box">\n          <strong>Wie weit vom Durchschnitt?</strong>'),
+    (r'<div class="cta-box">\s*<strong>Every\ bottom\ indicator\ on\ one\ screen</strong>', '<div class="cta-box">\n          <strong>Alle Bodenindikatoren auf einem Bildschirm</strong>'),
+    (r'<div class="cta-box">\s*<strong>Dominance\ next\ to\ the\ altcoin\ tape</strong>', '<div class="cta-box">\n          <strong>Dominanz neben dem Altcoin-Band</strong>'),
+]
