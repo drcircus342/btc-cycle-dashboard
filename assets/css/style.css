@@ -3475,3 +3475,69 @@ table.data.gb-table td:nth-child(2) { text-align: right; }
   table.data.gb-table th,
   table.data.gb-table td { padding: 8px 6px; font-size: 0.8rem; }
 }
+
+/* ==========================================================================
+   사이클 대시보드 (index.html · en/index.html)
+   ========================================================================== */
+.cyc-sum-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.cyc-sum {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(20, 28, 44, .9), rgba(13, 19, 31, .9));
+  text-decoration: none;
+  min-width: 0;
+}
+.cyc-sum:hover { border-color: rgba(247, 147, 26, .5); text-decoration: none; }
+.cyc-sum-k { font-size: .7rem; font-weight: 700; color: var(--muted-2); letter-spacing: .02em; }
+.cyc-sum-v {
+  font-size: 1.16rem; font-weight: 800; color: var(--text);
+  font-variant-numeric: tabular-nums; line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.cyc-sum-n { font-size: .72rem; color: var(--muted); line-height: 1.4; }
+.cyc-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cyc-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; }
+.cyc-lg { display: inline-flex; align-items: center; gap: 5px; font-size: .71rem; color: var(--muted); }
+.cyc-lg i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
+.cyc-lg.is-on { color: var(--text); font-weight: 700; }
+.cyc-h3 { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.cyc-h3 .badge { font-size: .72rem; }
+.cyc-sent-grid { grid-template-columns: minmax(0, 1.8fr) minmax(0, .9fr); }
+.cyc-fng-card { display: flex; flex-direction: column; }
+.cyc-fng { display: flex; justify-content: center; padding: 4px 0 0; }
+.cyc-fng .cyc-svg { max-width: 260px; }
+@media (max-width: 1020px) {
+  .cyc-sum-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .cyc-sent-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .cyc-sum-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cyc-sum-v { font-size: 1.04rem; }
+}
+
+.cyc-band-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.cyc-band-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: 999px;
+  background: rgba(247, 147, 26, .14); border: 1px solid rgba(247, 147, 26, .45);
+  color: #f8b04d; font-weight: 800; font-size: .82rem;
+}
+.cyc-band-sub { font-size: .78rem; color: var(--muted); }
+
+/* 네비게이션 한 줄 유지 — 10개 메뉴(대시보드~문의)가 960px 부근에서 넘치지 않도록 */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .header-inner { gap: 8px; }
+  .site-nav { gap: 0; }
+  .site-nav a { font-size: 0.8rem; padding: 6px 6px; }
+}

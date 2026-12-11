@@ -12,21 +12,21 @@
   /* 마지막 확인 기준값 (2026-12-08 13:55 KST, CoinGecko).
      API가 막히거나 첫 방문자가 오프라인이어도 계산기는 이 값으로 동작한다. */
   var FALLBACK = {
-    usd: 48406,
-    krw: 63949594,
-    change24h: 1.46828,
-    change7d: -19.3399,
-    change30d: -34.2958,
-    change1y: -48.21756,
+    usd: 46778,
+    krw: 62129883,
+    change24h: -4.02472,
+    change7d: -9.0046,
+    change30d: -36.5867,
+    change1y: -48.1186,
     athUsd: 126080,
     athDate: "2025-10-06T10:57:42.000Z",
-    athChange: -61.60682,
-    high24h: 48520,
-    low24h: 46205,
-    marketCapUsd: 974072180510,
-    volume24hUsd: 30369973726,
-    usdKrw: FXMOD ? FXMOD.FALLBACK.rate : 1321,
-    fetchedAt: "2026-12-09T18:13:00+09:00",
+    athChange: -62.85493,
+    high24h: 48590,
+    low24h: 46418,
+    marketCapUsd: 942413455319,
+    volume24hUsd: 31034125187,
+    usdKrw: FXMOD ? FXMOD.FALLBACK.rate : 1328,
+    fetchedAt: "2026-12-11T16:05:00+09:00",
     source: "fallback"
   };
 

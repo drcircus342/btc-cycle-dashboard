@@ -37,13 +37,14 @@
   <div class="wrap header-inner">
     <a class="brand" href="/en/"><span class="brand-mark" aria-hidden="true">₿</span>BT Cycle <span class="brand-sub">BTCYCLE</span></a>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
-    <nav class="site-nav" id="siteNav" aria-label="Main menu">
+        <nav class="site-nav" id="siteNav" aria-label="Main menu">
       <a href="/en/">Dashboard</a>
-      <a href="/en/halving.html">Halving</a>
-      <a href="/en/altcoins.html">Altcoins</a>
+      <a href="/en/bottom.html">Bottom</a>
       <a href="/en/peak.html">Peak</a>
-      <a href="/en/cashflow.html">Cashflow</a>
+      <a href="/en/halving.html">Halving</a>
       <a href="/en/strategies.html">Strategies</a>
+      <a href="/en/altcoins.html">Altcoins</a>
+      <a href="/en/cashflow.html">Cashflow</a>
       <a href="/en/guides/">Guides</a>
       <a href="/en/about.html">About</a>
       <a href="/contact.html">Contact</a>
@@ -126,6 +127,13 @@
         </li>
         <li>
           <strong>Network data</strong> — hashrate and difficulty adjustment from <a href="https://mempool.space/" target="_blank" rel="noopener">mempool.space</a>; Fear &amp; Greed from <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener">alternative.me</a>.
+        </li>
+        <li>
+          <strong>Cycle charts (rainbow, 200-week, Mayer, MVRV Z, Pi Cycle)</strong> —
+          computed from daily <span class="mono">PriceUSD</span>, <span class="mono">CapMrktCurUSD</span> and <span class="mono">CapMVRVCur</span> in the
+          <a href="https://community-api.coinmetrics.io/v4/timeseries/asset-metrics" target="_blank" rel="noopener">CoinMetrics Community API</a>.
+          Realized cap is market cap ÷ MVRV; the MVRV Z-Score divides by the standard deviation of all daily market caps up to that day.
+          The builder (<span class="mono">tools/build-cycle-metrics.py</span>) and output (<span class="mono">assets/data/cycle-metrics.json</span>) are public.
         </li>
         <li>
           <strong>On-chain indicators</strong> — MVRV Z-Score, Puell Multiple, Pi Cycle, NUPL and funding rates are checked on public dashboards (Glassnode, Bitcoin Magazine Pro, Coinglass). Values differ slightly by provider.

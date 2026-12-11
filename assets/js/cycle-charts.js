@@ -1,0 +1,575 @@
+/* ==========================================================================
+   cycle-charts.js — 사이클 대시보드(index.html / en/index.html) 차트 6종
+   1) 레인보우 차트        2) 200주선·4년선 히트맵   3) Mayer Multiple 밴드
+   4) MVRV Z-Score         5) Pi Cycle Top          6) 사이클 궤적 + 공포·탐욕
+   · 데이터: assets/data/cycle-metrics.json (CoinMetrics Community 일별 → 주간 표본)
+   · 실시간 가격은 btc-data.js 값을 마지막 점으로 덧붙인다.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var C = window.BCChart;
+  if (!C) return;
+
+  /* @@CYC-TX@@ */
+  var TX = {
+    band: "지금 밴드: {b}",
+    bandTag: "레인보우",
+    trendNote: "로그 추세선 대비 {r}배",
+    ma200w: "200주선의 {r}배",
+    ma200wNote: "가격 ÷ 200주(1,400일) 이동평균",
+    maHeatLegend: "200주선 대비 배수",
+    mayer: "Mayer {v}배",
+    mayerNote: "가격 ÷ 200일선 · 0.8 이하 저평가, 2.4 이상 과열",
+    z: "MVRV Z {v}",
+    zNote: "0 아래는 시총 < 실현시총(미실현 손실) 구간",
+    pi: "111일선 {v}",
+    piNote: "350일선×2 대비 {p}",
+    piSignal: "고점 신호",
+    fng: "공포·탐욕 {v}",
+    fngNote: "{l} · 0(극단적 공포)~100(극단적 탐욕)",
+    legendPrice: "BTC 가격",
+    legendMa200w: "200주선(1,400일)",
+    legendSma1458: "4년선(1,458일)",
+    legendMayer: "Mayer Multiple",
+    legendZ: "MVRV Z-Score",
+    legendPi111: "111일선",
+    legendPi350: "350일선 × 2",
+    legendBand: "200주선 대비",
+    over: "과열 7 이상",
+    cheap: "저평가 0.8 이하",
+    hot: "과열 2.4 이상",
+    now: "지금",
+    daysToHalving: "다음 반감기까지 {d}일",
+    pos: "{n}차 반감기 +{d}일 · 4년 사이클의 {p}%",
+    cycleLegend: "{l} 반감기",
+    cyclePeak: "최고 {m}배",
+    fail: "차트 데이터를 불러오지 못했습니다. 새로고침해 주세요.",
+    src: "출처 CoinMetrics Community · 기준 {d}",
+    redrawAria: "비트코인 사이클 차트",
+    day: "일",
+    years: "년",
+    year: "년",
+    rank: "역대 주간 종가 중 하위 {p}% 수준",
+    x: "배",
+    price: "가격"
+  };
+  /* @@CYC-TX-END@@ */
+
+  var DATA = null;
+  var S = null;
+  var T = null;          /* 날짜 타임스탬프 배열 */
+  var D = window.BTCData;
+
+  var BAND_COLORS = ["#1d4ed8", "#0ea5e9", "#22c55e", "#84cc16", "#eab308",
+    "#f59e0b", "#f97316", "#ef4444", "#b91c1c"];
+
+  var EN = String(document.documentElement.lang || "ko").toLowerCase().indexOf("en") === 0;
+
+  function bandName(i) {
+    var list = EN && DATA.rainbow.bandsEn ? DATA.rainbow.bandsEn : DATA.rainbow.bands;
+    return list[i] || "—";
+  }
+
+  var CYCLE_EN = ["1st", "2nd", "3rd", "4th"];
+
+  function cycleLabel(c, idx) {
+    return EN && CYCLE_EN[idx] ? CYCLE_EN[idx] : c.label;
+  }
+
+  function parseD(s) { return Date.parse(s + "T00:00:00Z"); }
+  function lastT() { return T[T.length - 1]; }
+
+  function fmtNum(v, d) {
+    if (!isFinite(v)) return "—";
+    return Number(v).toFixed(d === undefined ? 1 : d);
+  }
+
+  function svgOpen(w, h, label) {
+    return '<svg viewBox="0 0 ' + w + " " + h + '" width="100%" height="' + h +
+      '" role="img" aria-label="' + C.esc(label || TX.redrawAria) + '" class="cyc-svg">';
+  }
+
+  function axes(o) {
+    var s = "";
+    /* 가로 눈금: 연도 */
+    var y0 = new Date(o.t0).getUTCFullYear();
+    var y1 = new Date(o.t1).getUTCFullYear();
+    var step = o.w < 520 ? 4 : 2;
+    for (var y = y0; y <= y1; y++) {
+      if (y % step !== 0) continue;
+      var t = parseD(y + "-01-01");
+      if (t < o.t0 || t > o.t1) continue;
+      var x = o.X(t);
+      s += '<line x1="' + x.toFixed(1) + '" y1="' + o.m.t + '" x2="' + x.toFixed(1) + '" y2="' + (o.h - o.m.b) + '" stroke="rgba(148,163,184,.13)" stroke-width="1"/>';
+      s += '<text x="' + x.toFixed(1) + '" y="' + (o.h - o.m.b + 15) + '" fill="#8290a8" font-size="10.5" text-anchor="middle">' + y + "</text>";
+    }
+    return s;
+  }
+
+  function yTicksLog(o, ticks) {
+    var s = "";
+    ticks.forEach(function (v) {
+      if (v < o.vmin || v > o.vmax) return;
+      var y = o.Y(v);
+      s += '<line x1="' + o.m.l + '" y1="' + y.toFixed(1) + '" x2="' + (o.w - o.m.r) + '" y2="' + y.toFixed(1) + '" stroke="rgba(148,163,184,.12)" stroke-width="1"/>';
+      s += '<text x="' + (o.m.l - 6) + '" y="' + (y + 3.5).toFixed(1) + '" fill="#8290a8" font-size="10.5" text-anchor="end">' + C.usdShort(v) + "</text>";
+    });
+    return s;
+  }
+
+  function linePath(pts, X, Y) {
+    var d = "", pen = false;
+    for (var i = 0; i < pts.length; i++) {
+      var v = pts[i][1];
+      if (v === null || v === undefined || !isFinite(v)) { pen = false; continue; }
+      d += (pen ? " L" : " M") + X(pts[i][0]).toFixed(1) + " " + Y(v).toFixed(1);
+      pen = true;
+    }
+    return d;
+  }
+
+  function makeLog(t0, t1, vmin, vmax, o) {
+    var lmin = Math.log10(vmin), lmax = Math.log10(vmax);
+    return {
+      t0: t0, t1: t1, vmin: vmin, vmax: vmax, m: o.m, w: o.w, h: o.h,
+      X: function (t) { return o.m.l + (t - t0) / (t1 - t0) * (o.w - o.m.l - o.m.r); },
+      Y: function (v) { return o.m.t + (lmax - Math.log10(Math.max(v, vmin))) / (lmax - lmin) * (o.h - o.m.t - o.m.b); }
+    };
+  }
+
+  function makeLin(t0, t1, vmin, vmax, o) {
+    return {
+      t0: t0, t1: t1, vmin: vmin, vmax: vmax, m: o.m, w: o.w, h: o.h,
+      X: function (t) { return o.m.l + (t - t0) / (t1 - t0) * (o.w - o.m.l - o.m.r); },
+      Y: function (v) { return o.m.t + (vmax - v) / (vmax - vmin) * (o.h - o.m.t - o.m.b); }
+    };
+  }
+
+  function pts(key) {
+    var out = [];
+    for (var i = 0; i < T.length; i++) out.push([T[i], S[key][i]]);
+    return out;
+  }
+
+  /* ---------------------------------------------------------- 1. 레인보우 */
+  function trendAt(t) {
+    var days = (t - parseD(DATA.rainbow.t0)) / 86400000 + 1;
+    return Math.pow(10, DATA.rainbow.a + DATA.rainbow.b * Math.log10(days));
+  }
+
+  function renderRainbow(host, w) {
+    var h = w < 520 ? 250 : 360;
+    var m = { l: w < 520 ? 40 : 52, r: 12, t: 12, b: 22 };
+    var o = { w: w, h: h, m: m };
+    var g = makeLog(parseD(DATA.rainbow.t0), lastT(), 0.05, 200000, o);
+    var edges = DATA.rainbow.bandEdges;
+    var clip = "rbclip";
+    var s = svgOpen(w, h) + '<defs><clipPath id="' + clip + '"><rect x="' + m.l + '" y="' + m.t + '" width="' + (w - m.l - m.r) + '" height="' + (h - m.t - m.b) + '"/></clipPath></defs>';
+
+    s += '<g clip-path="url(#' + clip + ')">';
+    for (var b = 0; b < 9; b++) {
+      var lo = b === 0 ? 0.15 : edges[b - 1];
+      var hi = b === 8 ? 40 : edges[b];
+      var top = [], bot = [];
+      for (var t = g.t0; t <= g.t1 + 86400000; t += 7 * 86400000) {
+        var tr = trendAt(Math.min(t, g.t1));
+        var x = g.X(Math.min(t, g.t1));
+        top.push(x.toFixed(1) + " " + g.Y(tr * hi).toFixed(1));
+        bot.push(x.toFixed(1) + " " + g.Y(tr * lo).toFixed(1));
+      }
+      s += '<polygon points="' + top.join(",") + "," + bot.reverse().join(",") +
+        '" fill="' + BAND_COLORS[b] + '" fill-opacity="' + (b === 4 ? 0.55 : 0.72) + '"/>';
+    }
+    /* 추세선 */
+    var trPath = "";
+    for (var tt = g.t0; tt <= g.t1 + 86400000; tt += 7 * 86400000) {
+      var tx = Math.min(tt, g.t1);
+      trPath += (trPath ? " L" : "M") + g.X(tx).toFixed(1) + " " + g.Y(trendAt(tx)).toFixed(1);
+    }
+    s += '<path d="' + trPath + '" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-opacity=".55" stroke-dasharray="5 5"/>';
+    s += '<path d="' + linePath(pts("p"), g.X, g.Y) + '" fill="none" stroke="#0b0f17" stroke-width="3.4" stroke-opacity=".55"/>';
+    s += '<path d="' + linePath(pts("p"), g.X, g.Y) + '" fill="none" stroke="#ffffff" stroke-width="1.7"/>';
+    s += "</g>";
+
+    s += axes(g);
+    s += yTicksLog(g, [1, 10, 100, 1000, 10000, 100000]);
+
+    /* 현재 위치 */
+    var pn = DATA.now.price, tn = lastT();
+    var cx = g.X(tn), cy = g.Y(pn);
+    s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4.5" fill="#fff" stroke="#0b0f17" stroke-width="2"/>';
+    s += "</svg>";
+    host.innerHTML = s;
+
+    setText("bandChip", TX.band.replace("{b}", bandName(DATA.now.band)));
+    setText("bandChipSub", TX.trendNote.replace("{r}", DATA.now.ratioTrend.toFixed(2)).replace("{p}", "—"));
+    var lg = document.getElementById("rainbowLegend");
+    if (lg) {
+      var html = "";
+      for (var i = 8; i >= 0; i--) {
+        html += '<span class="cyc-lg' + (i === DATA.now.band ? " is-on" : "") + '"><i style="background:' + BAND_COLORS[i] + '"></i>' + C.esc(bandName(i)) + "</span>";
+      }
+      lg.innerHTML = html;
+    }
+  }
+
+  /* ----------------------------------------- 2. 200주선·4년선 히트맵 */
+  function ratioColor(r) {
+    if (r >= 2.0) return "#ef4444";
+    if (r >= 1.3) return "#f97316";
+    if (r >= 1.0) return "#facc15";
+    if (r >= 0.85) return "#a3e635";
+    if (r >= 0.7) return "#22c55e";
+    return "#0ea5e9";
+  }
+
+  function renderMaHeat(host, w) {
+    var h = w < 520 ? 250 : 330;
+    var m = { l: w < 520 ? 40 : 52, r: 12, t: 12, b: 40 };
+    var o = { w: w, h: h, m: m };
+    var g = makeLog(parseD("2011-06-01"), lastT(), 1, 200000, o);
+    var s = svgOpen(w, h);
+
+    /* 200주선 아래 구간 음영 */
+    var under = [];
+    for (var i = 0; i < T.length; i++) {
+      var p = S.p[i], q = S.ma1400[i];
+      under.push([T[i], (p && q && p < q) ? p : null]);
+    }
+    s += axes(g);
+    s += yTicksLog(g, [1, 10, 100, 1000, 10000, 100000]);
+    s += '<path d="' + linePath(under, g.X, g.Y) + '" fill="none" stroke="#0ea5e9" stroke-width="2.6" stroke-opacity=".35"/>';
+    s += '<path d="' + linePath(pts("ma1400"), g.X, g.Y) + '" fill="none" stroke="#e2e8f0" stroke-width="1.6"/>';
+    s += '<path d="' + linePath(pts("sma1458"), g.X, g.Y) + '" fill="none" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="5 4"/>';
+    s += '<path d="' + linePath(pts("p"), g.X, g.Y) + '" fill="none" stroke="#f7931a" stroke-width="1.15" stroke-opacity=".9"/>';
+
+    /* 월별 히트 스트립 */
+    var stripY = h - 11, stripH = 9;
+    var monthStart = null, lastP = null, lastQ = null;
+    var cells = [];
+    for (var j = 0; j < T.length; j++) {
+      var d = new Date(T[j]);
+      var key = d.getUTCFullYear() * 100 + d.getUTCMonth();
+      if (monthStart === null) monthStart = { x: T[j], key: key };
+      if (key !== monthStart.key) {
+        cells.push({ x0: monthStart.x, key: monthStart.key, p: lastP, q: lastQ });
+        monthStart = { x: T[j], key: key };
+      }
+      lastP = S.p[j]; lastQ = S.ma1400[j];
+    }
+    cells.push({ x0: monthStart.x, key: monthStart.key, p: lastP, q: lastQ });
+    for (var k = 0; k < cells.length - 1; k++) {
+      var c0 = cells[k], c1 = cells[k + 1];
+      if (!c0.p || !c0.q) continue;
+      var x0 = g.X(c0.x0), x1 = g.X(c1.x0);
+      s += '<rect x="' + x0.toFixed(1) + '" y="' + stripY + '" width="' + Math.max(x1 - x0 - 0.6, 0.7).toFixed(1) +
+        '" height="' + stripH + '" fill="' + ratioColor(c0.p / c0.q) + '" fill-opacity=".9"/>';
+    }
+
+    var cx = g.X(lastT()), cy = g.Y(S.p[S.p.length - 1]);
+    s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="3.6" fill="#f7931a"/>';
+    s += "</svg>";
+    host.innerHTML = s;
+
+    var lg = document.getElementById("maHeatLegend");
+    if (lg) {
+      var bands = [[0.7, "#0ea5e9", "~0.7"], [0.85, "#22c55e", "0.7~0.85"], [1.0, "#a3e635", "0.85~1.0"],
+        [1.3, "#facc15", "1.0~1.3"], [2.0, "#f97316", "1.3~2.0"], [99, "#ef4444", "2.0~"]];
+      lg.innerHTML = '<span class="cyc-lg"><b>' + C.esc(TX.maHeatLegend) + "</b></span>" + bands.map(function (b) {
+        return '<span class="cyc-lg"><i style="background:' + b[1] + '"></i>' + b[2] + "</span>";
+      }).join("");
+    }
+  }
+
+  /* --------------------------------------------------- 3. Mayer Multiple */
+  function renderMayer(host, w) {
+    var h = w < 520 ? 240 : 320;
+    var m = { l: w < 520 ? 34 : 44, r: 12, t: 12, b: 22 };
+    var o = { w: w, h: h, m: m };
+    var g = makeLin(parseD("2012-01-01"), lastT(), 0, 6, o);
+    var s = svgOpen(w, h);
+    s += '<rect x="' + m.l + '" y="' + g.Y(0.8).toFixed(1) + '" width="' + (w - m.l - m.r) + '" height="' + (g.Y(0) - g.Y(0.8)).toFixed(1) + '" fill="#22c55e" fill-opacity=".10"/>';
+    s += '<rect x="' + m.l + '" y="' + g.Y(2.4).toFixed(1) + '" width="' + (w - m.l - m.r) + '" height="' + (g.Y(1.5) - g.Y(2.4)).toFixed(1) + '" fill="#f59e0b" fill-opacity=".13"/>';
+    s += '<rect x="' + m.l + '" y="' + m.t + '" width="' + (w - m.l - m.r) + '" height="' + (g.Y(2.4) - m.t).toFixed(1) + '" fill="#ef4444" fill-opacity=".13"/>';
+    s += axes(g);
+    [0, 1, 2, 3, 4, 5, 6].forEach(function (v) {
+      var y = g.Y(v);
+      s += '<line x1="' + m.l + '" y1="' + y.toFixed(1) + '" x2="' + (w - m.r) + '" y2="' + y.toFixed(1) + '" stroke="rgba(148,163,184,.12)"/>';
+      s += '<text x="' + (m.l - 5) + '" y="' + (y + 3.5).toFixed(1) + '" fill="#8290a8" font-size="10.5" text-anchor="end">' + v.toFixed(1) + "</text>";
+    });
+    [[0.8, TX.cheap], [2.4, TX.hot]].forEach(function (b) {
+      var y = g.Y(b[0]);
+      s += '<line x1="' + m.l + '" y1="' + y.toFixed(1) + '" x2="' + (w - m.r) + '" y2="' + y.toFixed(1) + '" stroke="#cbd5e1" stroke-opacity=".45" stroke-dasharray="4 4"/>';
+      s += '<text x="' + (w - m.r - 2) + '" y="' + (y - 4).toFixed(1) + '" fill="#94a3b8" font-size="9.5" text-anchor="end">' + C.esc(b[1]) + "</text>";
+    });
+    s += '<path d="' + linePath(pts("mayer"), g.X, function (v) { return g.Y(Math.min(v, 6)); }) + '" fill="none" stroke="#f7931a" stroke-width="1.4"/>';
+    var vNow = S.mayer[S.mayer.length - 1];
+    s += '<circle cx="' + g.X(lastT()).toFixed(1) + '" cy="' + g.Y(Math.min(vNow, 6)).toFixed(1) + '" r="3.8" fill="#f7931a" stroke="#0b0f17" stroke-width="1.6"/>';
+    s += '<text x="' + (w - m.r - 2) + '" y="' + (g.Y(Math.min(vNow, 6)) + 14).toFixed(1) + '" fill="#f7931a" font-size="11" font-weight="700" text-anchor="end">' + vNow.toFixed(2) + "</text>";
+    s += "</svg>";
+    host.innerHTML = s;
+  }
+
+  /* ------------------------------------------------------- 4. MVRV Z-Score */
+  function renderZ(host, w) {
+    var h = w < 470 ? 240 : 320;
+    var m = { l: w < 470 ? 34 : 44, r: 12, t: 12, b: 22 };
+    var o = { w: w, h: h, m: m };
+    var g = makeLin(parseD("2011-01-01"), lastT(), -1.5, 10.5, o);
+    var s = svgOpen(w, h);
+    s += '<rect x="' + m.l + '" y="' + m.t + '" width="' + (w - m.l - m.r) + '" height="' + (g.Y(7) - m.t).toFixed(1) + '" fill="#ef4444" fill-opacity=".14"/>';
+    s += '<text x="' + (m.l + 6) + '" y="' + (m.t + 12) + '" fill="#f87171" font-size="9.5">' + C.esc(TX.over) + "</text>";
+    s += axes(g);
+    [-1, 0, 2, 4, 6, 8, 10].forEach(function (v) {
+      var y = g.Y(v);
+      s += '<line x1="' + m.l + '" y1="' + y.toFixed(1) + '" x2="' + (w - m.r) + '" y2="' + y.toFixed(1) + '" stroke="rgba(148,163,184,' + (v === 0 ? ".35" : ".12") + ')"' + (v === 0 ? ' stroke-dasharray="4 4"' : "") + "/>";
+      s += '<text x="' + (m.l - 5) + '" y="' + (y + 3.5).toFixed(1) + '" fill="#8290a8" font-size="10.5" text-anchor="end">' + v + "</text>";
+    });
+    /* 0선 기준 면 채우기 */
+    var zr = pts("z");
+    var area = "", pen = false;
+    for (var i = 0; i < zr.length; i++) {
+      var v = zr[i][1];
+      if (v === null || !isFinite(v)) { pen = false; continue; }
+      var x = g.X(zr[i][0]), y = g.Y(Math.min(v, 10.5));
+      area += (pen ? " L" : " M") + x.toFixed(1) + " " + y.toFixed(1);
+      pen = true;
+    }
+    var lastX = g.X(lastT());
+    s += '<path d="' + area + " L" + lastX.toFixed(1) + " " + g.Y(0).toFixed(1) + " L" + g.X(parseD("2011-01-01")).toFixed(1) + " " + g.Y(0).toFixed(1) + ' Z" fill="#60a5fa" fill-opacity=".16"/>';
+    s += '<path d="' + linePath(zr, g.X, function (v) { return g.Y(Math.min(v, 10.5)); }) + '" fill="none" stroke="#60a5fa" stroke-width="1.5"/>';
+    var zn = S.z[S.z.length - 1];
+    s += '<circle cx="' + lastX.toFixed(1) + '" cy="' + g.Y(Math.min(zn, 10.5)).toFixed(1) + '" r="3.8" fill="#60a5fa" stroke="#0b0f17" stroke-width="1.6"/>';
+    s += '<text x="' + (w - m.r - 2) + '" y="' + (g.Y(Math.min(zn, 10.5)) - 8).toFixed(1) + '" fill="#93c5fd" font-size="11" font-weight="700" text-anchor="end">' + zn.toFixed(2) + "</text>";
+    s += "</svg>";
+    host.innerHTML = s;
+  }
+
+  /* --------------------------------------------------------- 5. Pi Cycle */
+  function renderPi(host, w) {
+    var h = w < 520 ? 250 : 330;
+    var m = { l: w < 520 ? 40 : 52, r: 12, t: 12, b: 22 };
+    var o = { w: w, h: h, m: m };
+    var g = makeLog(parseD("2011-06-01"), lastT(), 1, 300000, o);
+    var s = svgOpen(w, h);
+    s += axes(g);
+    s += yTicksLog(g, [1, 10, 100, 1000, 10000, 100000]);
+    s += '<path d="' + linePath(pts("p"), g.X, g.Y) + '" fill="none" stroke="#94a3b8" stroke-width="1" stroke-opacity=".8"/>';
+    s += '<path d="' + linePath(pts("pi350x2"), g.X, g.Y) + '" fill="none" stroke="#ef4444" stroke-width="1.7"/>';
+    s += '<path d="' + linePath(pts("pi111"), g.X, g.Y) + '" fill="none" stroke="#f7931a" stroke-width="1.7"/>';
+
+    DATA.piCross.forEach(function (c, idx) {
+      if (c.type !== "up") return;
+      var t = parseD(c.d);
+      if (t < g.t0) return;
+      var x = g.X(t);
+      var yy = idx % 2 ? 26 : 46;
+      s += '<line x1="' + x.toFixed(1) + '" y1="' + m.t + '" x2="' + x.toFixed(1) + '" y2="' + (h - m.b) + '" stroke="#ef4444" stroke-width="1" stroke-dasharray="3 4" stroke-opacity=".55"/>';
+      s += '<g><rect x="' + (x - 30).toFixed(1) + '" y="' + yy + '" width="60" height="16" rx="8" fill="#7f1d1d" fill-opacity=".85"/>' +
+        '<text x="' + x.toFixed(1) + '" y="' + (yy + 11.5) + '" fill="#fecaca" font-size="9.5" text-anchor="middle">' + c.d.slice(0, 7) + "</text></g>";
+    });
+    s += "</svg>";
+    host.innerHTML = s;
+  }
+
+  /* ------------------------------------------------- 6. 사이클 궤적 비교 */
+  function renderCycles(host, w) {
+    var h = w < 520 ? 250 : 330;
+    var m = { l: w < 520 ? 38 : 48, r: 22, t: 12, b: 24 };
+    var o = { w: w, h: h, m: m };
+    var g = makeLog(0, 1458, 0.3, 200, { w: w, h: h, m: m });
+    var cycClip = "cycclip";
+    /* x는 '반감기 이후 일수'라 타임스탬프 대신 일수를 그대로 쓴다 */
+    g.X = function (d) { return m.l + d / 1458 * (w - m.l - m.r); };
+    var s = svgOpen(w, h) + '<defs><clipPath id="' + cycClip + '"><rect x="' + m.l + '" y="' + m.t + '" width="' + (w - m.l - m.r) + '" height="' + (h - m.t - m.b) + '"/></clipPath></defs>';
+    [0.5, 1, 2, 5, 10, 20, 50, 100].forEach(function (v) {
+      var y = g.Y(v);
+      s += '<line x1="' + m.l + '" y1="' + y.toFixed(1) + '" x2="' + (w - m.r) + '" y2="' + y.toFixed(1) + '" stroke="rgba(148,163,184,.12)"/>';
+      s += '<text x="' + (m.l - 5) + '" y="' + (y + 3.5).toFixed(1) + '" fill="#8290a8" font-size="10.5" text-anchor="end">' + v + "x</text>";
+    });
+    [0, 365, 730, 1095, 1458].forEach(function (d) {
+      var x = g.X(d);
+      s += '<line x1="' + x.toFixed(1) + '" y1="' + m.t + '" x2="' + x.toFixed(1) + '" y2="' + (h - m.b) + '" stroke="rgba(148,163,184,.10)"/>';
+      var yr = d === 0 ? "0" : (Math.abs(d - Math.round(d / 365) * 365) < 5 ? String(Math.round(d / 365)) : (d / 365).toFixed(1)) + TX.year;
+      s += '<text x="' + x.toFixed(1) + '" y="' + (h - m.b + 15) + '" fill="#8290a8" font-size="10.5" text-anchor="middle">' + yr + "</text>";
+    });
+    s += '<g clip-path="url(#' + cycClip + ')">';
+    var COLORS = ["#475569", "#64748b", "#38bdf8", "#f7931a"];
+    DATA.cycles.forEach(function (c, idx) {
+      var color = COLORS[idx] || "#94a3b8";
+      var last = idx === DATA.cycles.length - 1;
+      var d = "";
+      for (var i = 0; i < c.d.length; i++) d += (i ? " L" : " M") + g.X(c.d[i]).toFixed(1) + " " + g.Y(c.v[i]).toFixed(1);
+      s += '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' + (last ? 2.4 : 1.5) + '" stroke-opacity="' + (last ? 1 : 0.75) + '"/>';
+      if (last) {
+        var lx = g.X(c.d[c.d.length - 1]), ly = g.Y(c.v[c.v.length - 1]);
+        s += '<circle cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="4" fill="#f7931a" stroke="#0b0f17" stroke-width="1.6"/>';
+        s += '<text x="' + Math.min(lx + 7, w - 46).toFixed(1) + '" y="' + (ly + 13).toFixed(1) + '" fill="#f7931a" font-size="10.5" font-weight="700">' + c.v[c.v.length - 1].toFixed(2) + "x</text>";
+      }
+    });
+    s += "</g></svg>";
+    host.innerHTML = s;
+
+    var lg = document.getElementById("cycleLegend");
+    if (lg) {
+      lg.innerHTML = DATA.cycles.map(function (c, i) {
+        var peak = Math.max.apply(null, c.v);
+        return '<span class="cyc-lg' + (i === DATA.cycles.length - 1 ? " is-on" : "") + '"><i style="background:' + (COLORS[i] || "#94a3b8") + '"></i>' +
+          C.esc(TX.cycleLegend.replace("{l}", cycleLabel(c, i))) + " · " + C.esc(TX.cyclePeak.replace("{m}", peak >= 10 ? Math.round(peak) : peak.toFixed(1))) + "</span>";
+      }).join("");
+    }
+  }
+
+  /* ------------------------------------------------------ 공포·탐욕 게이지 */
+  function renderFng(host, value, label) {
+    var w = Math.max(Math.min(host.clientWidth || 220, 260), 180);
+    var h = 128;
+    var cx = w / 2, cy = h - 18, r = Math.min(w * 0.36, 92);
+    var colors = ["#ef4444", "#f97316", "#facc15", "#a3e635", "#22c55e"];
+    var s = svgOpen(w, h, TX.fng);
+    for (var i = 0; i < 5; i++) {
+      var a0 = Math.PI + i * Math.PI / 5, a1 = Math.PI + (i + 1) * Math.PI / 5 - 0.02;
+      var x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0);
+      var x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+      s += '<path d="M' + x0.toFixed(1) + " " + y0.toFixed(1) + " A" + r + " " + r + " 0 0 1 " + x1.toFixed(1) + " " + y1.toFixed(1) +
+        '" fill="none" stroke="' + colors[i] + '" stroke-width="10" stroke-opacity=".85"/>';
+    }
+    var val = isFinite(value) ? Math.max(0, Math.min(100, value)) : 0;
+    var ang = Math.PI + val / 100 * Math.PI;
+    var nx = cx + (r - 8) * Math.cos(ang), ny = cy + (r - 8) * Math.sin(ang);
+    s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + nx.toFixed(1) + '" y2="' + ny.toFixed(1) + '" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round"/>';
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="3.6" fill="#e2e8f0"/>';
+    s += '<text x="' + cx + '" y="' + (cy - 44) + '" fill="#fff" font-size="30" font-weight="800" text-anchor="middle">' + (isFinite(value) ? Math.round(value) : "—") + "</text>";
+    s += '<text x="' + cx + '" y="' + (cy - 24) + '" fill="#94a3b8" font-size="10.5" text-anchor="middle">' + C.esc(label || "") + "</text>";
+    s += '<text x="' + (cx - r - 2) + '" y="' + (cy + 12) + '" fill="#8290a8" font-size="9" text-anchor="middle">0</text>';
+    s += '<text x="' + (cx + r + 2) + '" y="' + (cy + 12) + '" fill="#8290a8" font-size="9" text-anchor="middle">100</text>';
+    s += "</svg>";
+    host.innerHTML = s;
+  }
+
+  /* -------------------------------------------------------------- 숫자 채우기 */
+  function setText(id, v) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = v;
+  }
+
+  function setBadge(name, v) {
+    var list = document.querySelectorAll('[data-cyc-badge="' + name + '"]');
+    for (var i = 0; i < list.length; i++) list[i].textContent = v;
+  }
+
+  function paintSummary() {
+    var n = DATA.now;
+
+    setText("cycDays", n.daysSinceHalving.toLocaleString(EN ? "en-US" : "ko-KR") + TX.day);
+    setText("cycHalvingPct", Math.round(n.daysSinceHalving / 1458 * 100) + "%");
+    setText("cycToHalving", n.daysToHalving.toLocaleString(EN ? "en-US" : "ko-KR") + TX.day);
+
+    setText("sumBand", TX.band.replace("{b}", bandName(n.band)));
+    setText("sumBandVal", n.ratioTrend.toFixed(2) + TX.x);
+    setText("sumMa200w", n.ratio200w.toFixed(2) + TX.x);
+    setText("sumMayer", n.mayer.toFixed(2) + TX.x);
+    setText("sumZ", n.z.toFixed(2));
+    setText("sumPi", n.piSpread.toFixed(0) + "%");
+    setBadge("ma200w", n.ratio200w.toFixed(2) + TX.x);
+    setBadge("mayer", n.mayer.toFixed(2) + TX.x);
+    setBadge("z", n.z.toFixed(2));
+    setBadge("pi", n.piSpread.toFixed(0) + "%");
+    setText("sumMvrv", n.mvrv.toFixed(2));
+    setText("cycSrcDate", DATA.meta.lastDate.replace(/-/g, "."));
+
+    var pct = 0, cnt = 0;
+    for (var i = 0; i < S.p.length; i++) {
+      if (S.p[i] <= n.price) pct++;
+      cnt++;
+    }
+    setText("sumBandPct", TX.rank.replace("{p}", String(100 - Math.round(pct / cnt * 100))));
+  }
+
+  /* --------------------------------------------------------------- 공포·탐욕 */
+  var FNG_LABEL = {
+    ko: {
+      "Extreme Fear": "극단적 공포", "Fear": "공포", "Neutral": "중립",
+      "Greed": "탐욕", "Extreme Greed": "극단적 탐욕"
+    },
+    en: {
+      "Extreme Fear": "Extreme fear", "Fear": "Fear", "Neutral": "Neutral",
+      "Greed": "Greed", "Extreme Greed": "Extreme greed"
+    }
+  };
+
+  var fngState = { v: NaN, label: "" };
+
+  function paintFng() {
+    var host = document.getElementById("fngGauge");
+    if (host) renderFng(host, fngState.v, fngState.label);
+  }
+
+  function loadFng() {
+    if (!document.getElementById("fngGauge")) return;
+    var lang = String(document.documentElement.lang || "ko").indexOf("en") === 0 ? "en" : "ko";
+    paintFng();
+    fetch("https://api.alternative.me/fng/?limit=1", { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var d = j && j.data && j.data[0];
+        if (!d) return;
+        fngState.v = Number(d.value);
+        fngState.label = (FNG_LABEL[lang] || FNG_LABEL.ko)[d.value_classification] || d.value_classification;
+        paintFng();
+        setText("sumFng", fngState.v + " · " + fngState.label);
+        setText("fngNote", TX.fngNote.replace("{l}", fngState.label));
+      })
+      .catch(function () { /* 게이지는 빈 상태로 둔다 */ });
+  }
+
+  /* ------------------------------------------------------------------ 시작 */
+  function draw() {
+    var jobs = [
+      ["rainbowChart", renderRainbow],
+      ["maHeatChart", renderMaHeat],
+      ["mayerChart", renderMayer],
+      ["mvrvChart", renderZ],
+      ["piChart", renderPi],
+      ["cycleChart", renderCycles]
+    ];
+    jobs.forEach(function (j) {
+      var host = document.getElementById(j[0]);
+      if (!host) return;
+      C.watch(host, function (w) { j[1](host, w); });
+    });
+    var fng = document.getElementById("fngGauge");
+    if (fng) {
+      C.watch(fng, function () { paintFng(); });
+    }
+  }
+
+  function boot() {
+    paintSummary();
+    draw();
+    loadFng();
+    if (D && D.on) {
+      D.on(function () {
+        /* 실시간 가격이 오면 요약 타일의 가격 기준만 살짝 갱신 */
+        var d = D.state.data;
+        setText("cycLiveMdd", d.athChange ? d.athChange.toFixed(1) + "%" : "—");
+      });
+    }
+    if (D && D.load) D.load();
+  }
+
+  C.fetchJson(C.dataUrl("assets/data/cycle-metrics.json"))
+    .then(function (j) {
+      DATA = j;
+      S = j.series;
+      T = S.d.map(parseD);
+      boot();
+    })
+    .catch(function () {
+      ["rainbowChart", "maHeatChart", "mayerChart", "mvrvChart", "piChart", "cycleChart"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.innerHTML = '<p class="small muted mb-0">' + C.esc(TX.fail) + "</p>";
+      });
+    });
+})();

@@ -1449,6 +1449,51 @@ GOLD_TX = """  /* @@GB-TX@@ */
   };
   /* @@GB-TX-END@@ */"""
 
+CYCLE_TX = """  /* @@CYC-TX@@ */
+  var TX = {
+    band: "Current band: {b}",
+    bandTag: "Rainbow",
+    trendNote: "{r}x the trend · {p}th percentile",
+    ma200w: "{r}x the 200-week MA",
+    ma200wNote: "Price ÷ 200-week (1,400-day) average",
+    maHeatLegend: "vs the 200-week MA",
+    mayer: "Mayer {v}x",
+    mayerNote: "Price ÷ 200-day MA · below 0.8 cheap, above 2.4 overheated",
+    z: "MVRV Z {v}",
+    zNote: "Below 0 means market cap < realized cap (unrealized losses)",
+    pi: "111-day {v}",
+    piNote: "{p} vs 350-day × 2",
+    piSignal: "Peak signal",
+    fng: "Fear & Greed {v}",
+    fngNote: "{l} · 0 (extreme fear) to 100 (extreme greed)",
+    legendPrice: "BTC price",
+    legendMa200w: "200-week MA (1,400d)",
+    legendSma1458: "4-year MA (1,458d)",
+    legendMayer: "Mayer Multiple",
+    legendZ: "MVRV Z-Score",
+    legendPi111: "111-day MA",
+    legendPi350: "350-day × 2",
+    legendBand: "vs 200-week",
+    over: "Overheated 7+",
+    cheap: "Cheap below 0.8",
+    hot: "Hot above 2.4",
+    now: "Now",
+    daysToHalving: "{d} days to the next halving",
+    pos: "Halving {n} +{d} days · {p}% of the 4-year cycle",
+    cycleLegend: "Halving {l}",
+    cyclePeak: "peak {m}x",
+    fail: "Could not load the chart data. Please reload.",
+    src: "Source CoinMetrics Community · as of {d}",
+    redrawAria: "Bitcoin cycle chart",
+    day: " days",
+    years: "yr",
+    year: "yr",
+    rank: "Lower {p}% of all weekly closes",
+    x: "x",
+    price: "Price"
+  };
+  /* @@CYC-TX-END@@ */"""
+
 NEW_MODULES = [
     ("price-chart.js", "TX1", PRICE_TX),
     ("bottom-chart.js", "BC-TX", BOTTOM_CHART_TX),
@@ -1456,6 +1501,7 @@ NEW_MODULES = [
     ("halving-window.js", "TX3", HALVING_WIN_TX),
     ("peak-comic.js", "PCX-TX", COMIC_TX),
     ("gold-btc.js", "GB-TX", GOLD_TX),
+    ("cycle-charts.js", "CYC-TX", CYCLE_TX),
 ]
 
 
