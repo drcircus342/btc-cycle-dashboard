@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>Puell Multiple: Miner-Erlöse und Kapitulations-Chart | BT Cycle</title>
+<meta name="description" content="Wie das Puell Multiple berechnet wird, was Kapitulation bei 0,5 und Überhitzung bei 4,0 bisher bedeuteten und warum Halvings und ETFs das Miner-Signal verwischen.">
+<meta name="author" content="Chiyong Kim | BitCycleLab">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/de/guides/puell-multiple.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/puell-multiple.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/puell-multiple.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/puell-multiple.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/puell-multiple.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/puell-multiple.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="Das Puell Multiple: Miner-Erlöse und die Kapitulationszone">
+<meta property="og:description" content="Wie das Puell Multiple berechnet wird, was Kapitulation bei 0,5 und Überhitzung bei 4,0 bisher bedeuteten und warum Halvings und ETFs das Miner-Signal verwischen.">
+<meta property="og:url" content="https://www.bitcyclelab.com/de/guides/puell-multiple.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Das Puell Multiple: Miner-Erlöse und die Kapitulationszone">
+<meta name="twitter:description" content="Wie das Puell Multiple berechnet wird, was Kapitulation bei 0,5 und Überhitzung bei 4,0 bisher bedeuteten und warum Halvings und ETFs das Miner-Signal verwischen.">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Das Puell Multiple: Miner-Erlöse und die Kapitulationszone",
+      "description": "Wie das Puell Multiple berechnet wird, was Kapitulation bei 0,5 und Überhitzung bei 4,0 bisher bedeuteten und warum Halvings und ETFs das Miner-Signal verwischen.",
+      "inLanguage": "de",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": {
+        "@type": "Person",
+        "name": "Chiyong Kim",
+        "url": "https://www.bitcyclelab.com/de/about.html",
+        "jobTitle": "Betreiber von BitCycleLab"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BT Cycle"
+      },
+      "mainEntityOfPage": "https://www.bitcyclelab.com/de/guides/puell-multiple.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.bitcyclelab.com/de/#website",
+        "name": "BT Cycle",
+        "url": "https://www.bitcyclelab.com/de/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/de/guides/puell-multiple.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://www.bitcyclelab.com/de/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Das Puell Multiple: Miner-Erlöse und die Kapitulationszone",
+          "item": "https://www.bitcyclelab.com/de/guides/puell-multiple.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/de/"><span class="brand-mark" aria-hidden="true">₿</span>BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="Hauptmenü">
+      <a href="/de/">Dashboard</a>
+      <a href="/de/bottom.html">Boden</a>
+      <a href="/de/peak.html">Top</a>
+      <a href="/de/halving.html">Halving</a>
+      <a href="/de/strategies.html">Strategien</a>
+      <a href="/de/altcoins.html">Altcoins</a>
+      <a href="/de/cashflow.html">Cashflow</a>
+      <a href="/de/why-bitcoin.html">Warum Bitcoin</a>
+      <a href="/de/guides/">Guides</a>
+      <a href="/de/about.html">Über</a>
+      <a href="/contact.html">Kontakt</a>
+    </nav>
+    <div class="lang-switch" aria-label="Sprache"><a href="https://www.bitcyclelab.com/guides/puell-multiple.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/guides/puell-multiple.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/guides/puell-multiple.html" hreflang="de" lang="de" aria-label="Deutsch" aria-current="true" class="is-active">DE</a><a href="https://www.bitcyclelab.com/ja/guides/puell-multiple.html" hreflang="ja" lang="ja" aria-label="日本語">JA</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">On-Chain-Indikator</span>
+          <h1>Das Puell Multiple: Miner-Erlöse und die Kapitulationszone</h1>
+          <div class="article-meta"><span><a class="article-author" href="/de/about.html">Chiyong Kim | BitCycleLab</a></span><span>·</span> <time datetime="2026-12-08">8. Dezember 2026</time><span>·</span> <span>Etwa 8 Minuten</span></div>
+          <p class="article-updated">Zuletzt aktualisiert: 08.12.2026</p>
+          <p class="article-note-line">Nur als Lernreferenz — keine Finanz- oder Anlageberatung.</p>
+        </header>
+
+        <div class="article-body">
+          <p>
+            Das Puell Multiple ist <strong>der Tagesumsatz eines Miners geteilt durch seinen eigenen gleitenden Ein-Jahres-Durchschnitt</strong>.
+            Über 1 verdienen die Miner mehr als üblich; unter 0,5 kann der ineffizienteste von ihnen seinen Strom nicht mehr bezahlen —
+            das ist die Kapitulationszone. Miner spüren einen fallenden Kurs zuerst, deshalb macht dieser Indikator den Verkaufsdruck
+            des Marktes zu einer einzigen Zahl.
+          </p>
+
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="/de/bottom.html#bottom-score">Die On-Chain-Werte dieses Zyklus ansehen →</a>
+            <a class="btn btn-sm btn-ghost" href="/de/bottom.html#bottom-score">Den Bodenähnlichkeits-Score öffnen →</a>
+          </div>
+
+          <h2 id="what">1. Was das Puell Multiple misst</h2>
+          <p>
+            Das Puell Multiple zeigt, <strong>wie der heutige Miner-Erlös zum Durchschnitt des vergangenen Jahres steht</strong>.
+          </p>
+          <blockquote>
+            <p>Puell Multiple = (tägliche Neuausgabe × Preis) ÷ gleitender 365-Tage-Durchschnitt dieses Werts</p>
+          </blockquote>
+          <p>
+            Der Zähler — Tagesausgabe × Preis — ist der Miner-<em>Erlös</em>: die in Blockbelohnungen und Gebühren gezahlten Bitcoin,
+            bewertet zum Tageskurs. Entspricht der Erlös seinem Ein-Jahres-Durchschnitt, ist das Multiple 1,0; verdoppelt er sich, 2,0.
+          </p>
+          <p>
+            Timothy Puell, der den Indikator entwickelte, ging von einer einfachen Beobachtung aus:
+            <strong>Miner sind ein strukturell verkaufender Teil des Marktes</strong>, also erreicht der Verkaufsdruck des Marktes
+            in dem Moment seinen Höhepunkt, in dem ihre Rentabilität einbricht.
+          </p>
+
+          <h2 id="reading">2. Wie man die Zahl liest</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="visually-hidden">Die Bänder des Puell Multiple lesen</caption>
+              <thead>
+                <tr><th scope="col">Band</th><th scope="col">Deutung</th><th scope="col">Wie es früher aussah</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>4,0 und mehr</td><td>Miner-Erlös beim Vierfachen des Ein-Jahres-Durchschnitts — überhitzt</td><td>Mehrfach nahe Zyklus-Hochs gesehen</td></tr>
+                <tr><td>1.0 – 2.0</td><td>Um den Durchschnitt — neutral</td><td>Mitte des Bullenmarkts, Seitwärtsphasen</td></tr>
+                <tr><td>0.5 – 1.0</td><td>Rentabilität verschlechtert sich — Miner unter Druck</td><td>Mitte eines Abschwungs</td></tr>
+                <tr><td><strong>0,5 und darunter</strong></td><td><strong>Kapitulation — Erlös unter der Hälfte des Ein-Jahres-Durchschnitts</strong></td><td>Rund um die Tiefs 2015, 2018, 2020 und 2022</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">Die Werte unterscheiden sich leicht je Anbieter und Berechnungsmethode. Vergleichen Sie mehrere Seiten am selben Tag.</div>
+          </div>
+          <p>
+            Bei früheren Böden ist das Multiple im Allgemeinen auf <strong>etwa 0,3 bis 0,5</strong> gefallen. Der genaue Tiefstwert
+            unterscheidet sich je Anbieter, das gemeinsame Verhalten aber ist ein Fall unter 0,5, der wochenlang dort bleibt.
+          </p>
+          <p>
+            Werte über 4 werden oft als Zyklus-Hoch-Signal zitiert. Der Wert <strong>hinkt dem Kursanstieg hinterher</strong>,
+            bestätigt Überhitzung also verlässlicher, als er einen Höhepunkt vorhersagt.
+          </p>
+
+          <h2 id="miner">3. Warum Miner immer verkaufen</h2>
+          <p>
+            Miner zahlen Strom, Abschreibungen auf Geräte und Löhne in Fiat, während sie Bitcoin produzieren. Ein höherer Kurs lässt
+            sie halten wollen, aber sie sind Unternehmen, die Cashflow brauchen, also erreicht ein stetiger Teil der Produktion den Markt.
+            Strukturell sind Miner deshalb <strong>Verkäufer unabhängig vom Kurs</strong>.
+          </p>
+          <p>Fällt der Kurs unter ihre Kosten, handeln sie in dieser Reihenfolge.</p>
+          <ol>
+            <li>Sie verkaufen mehr der gehaltenen Bitcoin (der Verkaufsdruck steigt)</li>
+            <li>Sie schalten ineffiziente Maschinen ab (die Hashrate fällt)</li>
+            <li>Sie restrukturieren Schulden oder verkaufen das Unternehmen bzw. wickeln es ab (Kapitulation)</li>
+          </ol>
+          <p>
+            In der dritten Stufe haben manche Miner nichts mehr zu verkaufen, und der Zwangsverkauf trocknet aus. Daher kommt
+            die Rede von der „Rally nach der Kapitulation“.
+          </p>
+
+          <h2 id="halving">4. Halvings, ETFs und warum das Signal wandert</h2>
+          <p>
+            Die Hauptschwäche des Indikators ist, dass <strong>sich sein Zähler bei jedem Halving halbiert</strong>. Nach dem Halving
+            im April 2024 fiel die Tagesausgabe von etwa 450 BTC auf etwa 225 BTC. Die Ausgabe halbiert sich sofort, während der
+            365-Tage-Durchschnitt ein Jahr braucht, um nachzuziehen — dazwischen zeigt das Multiple <strong>niedrige Werte, die
+            nichts mit der echten Rentabilität zu tun haben</strong>.
+          </p>
+          <p>
+            Zweitens sind <strong>Transaktionsgebühren</strong> seit 2024 zu einem größeren Anteil am Miner-Erlös geworden. Gebühren
+            bewegen sich unabhängig vom Preis, der Zähler ist also nicht mehr einfach „Ausgabe × Preis“ — ein Grund, warum die Werte
+            verschiedener Anbieter nicht übereinstimmen.
+          </p>
+          <p>
+            Drittens haben Spot-ETFs und institutionelles Geld <strong>den relativen Angebotsanteil der Miner verkleinert</strong>.
+            Die Neuausgabe war früher ein großer Teil des Marktangebots; heute sind ETF-Schöpfungen und -Rücknahmen viel größer.
+            Deshalb bezweifeln manche Analysten, dass Miner-Kapitulation noch mit der alten Kraft als Bodensignal wirkt.
+          </p>
+
+          <div class="callout callout-accent">
+            <h3>Worauf in diesem Zyklus zu achten ist</h3>
+            <p>
+              Im November 2026 verzeichneten US-Spot-Bitcoin-ETFs in einem einzigen Monat mehr als 6 Mrd. $ Nettoabflüsse — eine Größe,
+              die alles übersteigt, was Miner verkaufen. In diesem Zyklus könnte es wichtiger sein, zu beobachten, ob das Puell Multiple
+              unter 0,5 liegt <strong>und ob die ETF-Zuflüsse gleichzeitig wieder netto positiv werden</strong>.
+            </p>
+          </div>
+
+          <h2 id="where">5. Wo man es prüfen kann</h2>
+          <ul>
+            <li><strong>Glassnode</strong> — der ursprüngliche Anbieter; einige Kennzahlen frei, tiefere kostenpflichtig</li>
+            <li><strong>Bitcoin Magazine Pro</strong> — kostenlose On-Chain-Charts inklusive Puell Multiple</li>
+            <li><strong>Newhedge, Checkonchain</strong> — frei zugängliche Charts</li>
+            <li><strong>TradingView</strong> — von der Community geschriebene Indikator-Skripte</li>
+          </ul>
+          <p class="small muted">
+            Kostenlose Charts können verzögert aktualisieren oder verschwinden. Wenn Sie einen Wert zitieren, nennen Sie Datum und Quelle.
+          </p>
+
+          <h2 id="limits">6. Grenzen und Vorsicht</h2>
+          <ul>
+            <li><strong>Er hinkt hinterher.</strong> Der Miner-Erlös verschlechtert sich erst, nachdem der Kurs gefallen ist. Er ruft keinen Boden im Voraus aus.</li>
+            <li><strong>Er bleibt lange unter 0,5.</strong> Der Kurs ist nach dem Signal schon um weitere 30–40 % gefallen.</li>
+            <li><strong>Werte direkt nach einem Halving sind unzuverlässig.</strong> Die Änderung der Ausgabe verzerrt die Kennzahl monatelang.</li>
+            <li><strong>Die Miner haben sich verändert.</strong> Große börsennotierte Miner dominieren heute, also schlagen einzelne Unternehmensentscheidungen im Indikator durch.</li>
+          </ul>
+
+          <h2 id="summary">7. Zusammenfassung</h2>
+          <p>
+            Das Puell Multiple ist einer der wenigen Indikatoren, die zeigen, <strong>wo Miner nicht mehr durchhalten können</strong>.
+            Sein Wert liegt darin, die Lage eines Verkäufers zu lesen, den man im Kurschart nicht sieht.
+            Nach zwei strukturellen Veränderungen — Halvings und ETFs — lassen sich die alten Referenzlinien (0,5 und 4,0) aber nicht
+            unverändert anwenden. Prüfen Sie das Puell Multiple zusammen mit den anderen Indikatoren im
+            <a href="/de/bottom.html#bottom-score">Bodenähnlichkeits-Score</a> und notieren Sie Wert und Quelle: Ihre Referenzpunkte
+            bauen Sie Zyklus für Zyklus selbst.
+          </p>
+
+          <div class="disclaimer-box">
+            <strong>Wichtig</strong> — Dieser Artikel dient nur der Information und ist keine Anlageberatung.
+            On-Chain-Indikatoren sind Referenzwerte aus Vergangenheitsdaten und garantieren keine künftigen Kurse.
+            Jede Entscheidung und ihre Folgen liegen bei Ihnen.
+          </div>
+
+          <p class="article-foot-meta"><span class="upd">Zuletzt aktualisiert: 08.12.2026</span><span>Nur als Lernreferenz — keine Finanz- oder Anlageberatung.</span></p>
+        </div>
+
+        <div class="related">
+          <h2>Weiterlesen</h2>
+          <div class="related-list">
+            <a class="related-item" href="/en/guides/pi-cycle-bottom.html"><span>GUIDE 04</span><strong>Pi Cycle Bottom: die Berechnung und ihre Grenzen</strong></a>
+            <a class="related-item" href="/en/guides/bitcoin-mdd-bear-market.html"><span>GUIDE 01</span><strong>Bitcoin-MDD — Rückgang vom Hoch und was die Erholung kostet</strong></a>
+            <a class="related-item" href="/en/guides/halving-cycle-etf.html"><span>GUIDE 05</span><strong>Gilt der Vier-Jahres-Halving-Zyklus im ETF-Zeitalter noch?</strong></a>
+          </div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="Contents">
+          <h4>Inhalt</h4>
+          <ul>
+            <li><a href="#what">1. Was das Puell Multiple misst</a></li>
+            <li><a href="#reading">2. Wie man die Zahl liest</a></li>
+            <li><a href="#miner">3. Warum Miner immer verkaufen</a></li>
+            <li><a href="#halving">4. Halvings, ETFs und warum das Signal wandert</a></li>
+            <li><a href="#where">5. Wo man es prüft</a></li>
+            <li><a href="#limits">6. Grenzen und Vorsicht</a></li>
+            <li><a href="#summary">7. Zusammenfassung</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>Check it with the other bottom indicators</strong>
+          <p class="small muted mt-1 mb-0">Drawdown, Fear &amp; Greed und die 200-Wochen-Linie auf einem Bildschirm.</p>
+          <p class="mt-1 mb-0"><a href="/de/bottom.html#bottom-score">Den Bodenähnlichkeits-Score öffnen →</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/de/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+        <p>Kostenlose Werkzeuge und Guides, um den Bitcoin-Zyklus in Zahlen zu lesen. Kein Kaufsignal — ein Rechner, damit Sie selbst entscheiden können.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Werkzeuge</h4>
+        <ul>
+          <li><a href="/de/peak.html">Top-Dashboard</a></li>
+          <li><a href="/de/cashflow.html">Cashflow-Rechner</a></li>
+          <li><a href="/de/why-bitcoin.html">Warum Bitcoin</a></li>
+          <li><a href="/de/strategies.html">Strategien &amp; Backtest</a></li>
+          <li><a href="/de/halving.html">Halving &amp; Zyklus</a></li>
+          <li><a href="/de/altcoins.html">Altcoins Top 30</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="/de/guides/">Alle Guides</a></li>
+          <li><a href="/en/guides/bitcoin-mdd-bear-market.html">Drawdown &amp; Bärenmärkte</a></li>
+          <li><a href="/de/guides/200-week-moving-average.html">200-Wochen-Durchschnitt</a></li>
+          <li><a href="/en/guides/fibonacci-retracement.html">Fibonacci-Retracement</a></li>
+          <li><a href="/en/guides/halving-cycle-timing.html">Halving-Zyklus-Timing</a></li>
+          <li><a href="/en/guides/profit-taking-playbook.html">Gewinnmitnahme in Stufen</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">Nur zu Informationszwecken, keine Anlageberatung. Preise können verzögert oder ungenau sein. © <span data-year>2026</span> BT Cycle. Alle Rechte vorbehalten.</p>
+    <div class="footer-bottom"><span>Betreiber: Kim Chiyong · Daten: CoinGecko, alternative.me, mempool.space, Coinbase</span> <span><a href="/de/privacy.html">Datenschutz</a> · <a href="/de/terms.html">AGB</a> · <a href="/de/about.html">Über</a></span></div>
+  </div>
+</footer>
+<script src="../assets/js/common.js" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
+</body>
+</html>

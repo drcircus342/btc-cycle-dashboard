@@ -243,6 +243,8 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/200-week-moving-average.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/200-week-moving-average.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/200-week-moving-average.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/200-week-moving-average.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/200-week-moving-average.html"/>
   </url>
   <url>
@@ -252,6 +254,30 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/200-week-moving-average.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/200-week-moving-average.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/200-week-moving-average.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/200-week-moving-average.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/200-week-moving-average.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/de/guides/200-week-moving-average.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/200-week-moving-average.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/200-week-moving-average.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/200-week-moving-average.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/200-week-moving-average.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/200-week-moving-average.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/ja/guides/200-week-moving-average.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/200-week-moving-average.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/200-week-moving-average.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/200-week-moving-average.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/200-week-moving-average.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/200-week-moving-average.html"/>
   </url>
   <url>
@@ -701,6 +727,8 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/puell-multiple.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/puell-multiple.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/puell-multiple.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/puell-multiple.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/puell-multiple.html"/>
   </url>
   <url>
@@ -710,6 +738,30 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/puell-multiple.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/puell-multiple.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/puell-multiple.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/puell-multiple.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/puell-multiple.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/de/guides/puell-multiple.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/puell-multiple.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/puell-multiple.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/puell-multiple.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/puell-multiple.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/puell-multiple.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/ja/guides/puell-multiple.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/puell-multiple.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/puell-multiple.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/puell-multiple.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/puell-multiple.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/puell-multiple.html"/>
   </url>
   <url>

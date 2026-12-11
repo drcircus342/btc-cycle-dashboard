@@ -105,10 +105,10 @@ ALTS = {
 
 # ---- Leitfaden-Metazeilen (Zuletzt aktualisiert, Autor, Lesezeit) — programmatisch erzeugt
 _DE_DATE = {
-    "2026-12-08": ("8. Dezember 2026", "08.12.2026"),
-    "2026-12-09": ("9. Dezember 2026", "09.12.2026"),
-    "2026-12-10": ("10. Dezember 2026", "10.12.2026"),
-    "2026-12-11": ("11. Dezember 2026", "11.12.2026"),
+    "2026-12-08": ("8 December 2026", "8. Dezember 2026", "08.12.2026"),
+    "2026-12-09": ("9 December 2026", "9. Dezember 2026", "09.12.2026"),
+    "2026-12-10": ("10 December 2026", "10. Dezember 2026", "10.12.2026"),
+    "2026-12-11": ("11 December 2026", "11. Dezember 2026", "11.12.2026"),
 }
 _DISCLAIMERS = {
     "Educational reference only — not financial or investment advice.":
@@ -116,7 +116,7 @@ _DISCLAIMERS = {
     "For information only — not a solicitation to buy or sell any asset.":
         "Nur zu Informationszwecken — keine Aufforderung, einen Vermögenswert zu kaufen oder zu verkaufen.",
 }
-for _d, (_long, _short) in _DE_DATE.items():
+for _d, (_en_long, _long, _short) in _DE_DATE.items():
     SHARED["Last updated: " + _d] = "Zuletzt aktualisiert: " + _short
     for _en, _tr in _DISCLAIMERS.items():
         SHARED['<span class="upd">Last updated: %s</span><span>%s</span>' % (_d, _en)] = (
@@ -126,7 +126,7 @@ for _d, (_long, _short) in _DE_DATE.items():
         for _author in ("Chiyong Kim | BitCycleLab", "Kim Chiyong | BT Cycle"):
             SHARED[('<span><a class="article-author" href="/en/about.html">%s</a></span><span>·</span> '
                     '<time datetime="%s">%s</time><span>·</span> <span>About %d minutes</span>')
-                   % (_author, _d, _long, _min)] = (
+                   % (_author, _d, _en_long, _min)] = (
                 '<span><a class="article-author" href="/en/about.html">%s</a></span><span>·</span> '
                 '<time datetime="%s">%s</time><span>·</span> <span>Etwa %d Minuten</span>'
                 % (_author, _d, _long, _min))

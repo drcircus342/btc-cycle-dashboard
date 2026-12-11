@@ -105,10 +105,10 @@ ALTS = {
 
 # ---- ガイドのメタ行（最終更新・著者・読了時間） — プログラムで生成
 _JA_DATE = {
-    "2026-12-08": ("2026年12月8日", "2026.12.08"),
-    "2026-12-09": ("2026年12月9日", "2026.12.09"),
-    "2026-12-10": ("2026年12月10日", "2026.12.10"),
-    "2026-12-11": ("2026年12月11日", "2026.12.11"),
+    "2026-12-08": ("8 December 2026", "2026年12月8日", "2026.12.08"),
+    "2026-12-09": ("9 December 2026", "2026年12月9日", "2026.12.09"),
+    "2026-12-10": ("10 December 2026", "2026年12月10日", "2026.12.10"),
+    "2026-12-11": ("11 December 2026", "2026年12月11日", "2026.12.11"),
 }
 _DISCLAIMERS = {
     "Educational reference only — not financial or investment advice.":
@@ -116,7 +116,7 @@ _DISCLAIMERS = {
     "For information only — not a solicitation to buy or sell any asset.":
         "情報提供のみを目的としており、いずれの資産の売買勧誘でもありません。",
 }
-for _d, (_long, _short) in _JA_DATE.items():
+for _d, (_en_long, _long, _short) in _JA_DATE.items():
     SHARED["Last updated: " + _d] = "最終更新: " + _long
     for _en, _tr in _DISCLAIMERS.items():
         SHARED['<span class="upd">Last updated: %s</span><span>%s</span>' % (_d, _en)] = (
@@ -126,7 +126,7 @@ for _d, (_long, _short) in _JA_DATE.items():
         for _author in ("Chiyong Kim | BitCycleLab", "Kim Chiyong | BT Cycle"):
             SHARED[('<span><a class="article-author" href="/en/about.html">%s</a></span><span>·</span> '
                     '<time datetime="%s">%s</time><span>·</span> <span>About %d minutes</span>')
-                   % (_author, _d, _long, _min)] = (
+                   % (_author, _d, _en_long, _min)] = (
                 '<span><a class="article-author" href="/en/about.html">%s</a></span><span>·</span> '
                 '<time datetime="%s">%s</time><span>·</span> <span>約%d分</span>'
                 % (_author, _d, _long, _min))

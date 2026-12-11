@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>ビットコイン200週移動平均：ヒートマップとMayer Multiple | BT Cycle</title>
+<meta name="description" content="200週移動平均が何を平均しているのか、下抜けの全履歴ヒートマップ、Mayer Multipleとの違い、そしてこれがシグナルではなくゾーンの目印である理由。">
+<meta name="author" content="Chiyong Kim | BitCycleLab">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/ja/guides/200-week-moving-average.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/200-week-moving-average.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/200-week-moving-average.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/200-week-moving-average.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/200-week-moving-average.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/200-week-moving-average.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="ビットコインの200週移動平均を正しく読む">
+<meta property="og:description" content="200週移動平均が何を平均しているのか、下抜けの全履歴ヒートマップ、Mayer Multipleとの違い、そしてこれがシグナルではなくゾーンの目印である理由。">
+<meta property="og:url" content="https://www.bitcyclelab.com/ja/guides/200-week-moving-average.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ビットコインの200週移動平均を正しく読む">
+<meta name="twitter:description" content="200週移動平均が何を平均しているのか、下抜けの全履歴ヒートマップ、Mayer Multipleとの違い、そしてこれがシグナルではなくゾーンの目印である理由。">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ビットコインの200週移動平均を正しく読む",
+      "description": "200週移動平均が何を平均しているのか、下抜けの全履歴ヒートマップ、Mayer Multipleとの違い、そしてこれがシグナルではなくゾーンの目印である理由。",
+      "inLanguage": "ja",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-10",
+      "author": {
+        "@type": "Person",
+        "name": "Chiyong Kim",
+        "url": "https://www.bitcyclelab.com/ja/about.html",
+        "jobTitle": "BitCycleLab 運営"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BT Cycle"
+      },
+      "mainEntityOfPage": "https://www.bitcyclelab.com/ja/guides/200-week-moving-average.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.bitcyclelab.com/ja/#website",
+        "name": "BT Cycle",
+        "url": "https://www.bitcyclelab.com/ja/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/ja/guides/200-week-moving-average.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://www.bitcyclelab.com/ja/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ビットコインの200週移動平均を正しく読む",
+          "item": "https://www.bitcyclelab.com/ja/guides/200-week-moving-average.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.bitcyclelab.com/ja/guides/200-week-moving-average.html#faq",
+      "inLanguage": "ja",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the 200-week moving average support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a reference zone, not support. It held briefly in 2015 and 2020, but from August 2022 to March 2023 price stayed below it for about 30 weeks and went more than 30% below at the worst point. \"Buy on the touch\" lost heavily in 2022."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What multiple marks a top?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no fixed number. The peaks printed about 15× in 2017, 3.8× in 2021 and 2.31× in 2025. Higher means more stretched, but the ceiling has fallen each cycle, so a fixed \"sell at 3×\" rule did not work in the last two."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is this different from the Mayer Multiple?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The window: 1,400 days versus 200 days. The 200-week multiple places the price within the whole cycle, the Mayer Multiple measures six to seven months of heat. Their thresholds differ too — 3× versus 2.4× for overheated."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is buying below the 200-week line always profitable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It usually worked in the past, but the sample is about three episodes and the statistic counts overlapping weeks. In 2022 price fell another 30% below the line and took more than a year to recover. Buy in stages, with money you can leave alone."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ja/"><span class="brand-mark" aria-hidden="true">₿</span>BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="メインメニュー">
+      <a href="/ja/">ダッシュボード</a>
+      <a href="/ja/bottom.html">底値</a>
+      <a href="/ja/peak.html">天井</a>
+      <a href="/ja/halving.html">半減期</a>
+      <a href="/ja/strategies.html">戦略</a>
+      <a href="/ja/altcoins.html">アルトコイン</a>
+      <a href="/ja/cashflow.html">キャッシュフロー</a>
+      <a href="/ja/why-bitcoin.html">ビットコイン入門</a>
+      <a href="/ja/guides/">ガイド</a>
+      <a href="/ja/about.html">このサイト</a>
+      <a href="/contact.html">お問い合わせ</a>
+    </nav>
+    <div class="lang-switch" aria-label="言語"><a href="https://www.bitcyclelab.com/guides/200-week-moving-average.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/guides/200-week-moving-average.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/guides/200-week-moving-average.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="https://www.bitcyclelab.com/ja/guides/200-week-moving-average.html" hreflang="ja" lang="ja" aria-label="日本語" aria-current="true" class="is-active">JA</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">テクニカル分析</span>
+          <h1>ビットコインの200週移動平均を正しく読む</h1>
+          <div class="article-meta"><span><a class="article-author" href="/ja/about.html">Chiyong Kim | BitCycleLab</a></span><span>·</span> <time datetime="2026-12-09">2026年12月9日</time><span>·</span> <span>約11分</span></div>
+          <p class="article-updated">最終更新: 2026年12月10日</p>
+          <p class="article-note-line">学習用の参考情報です。金融・投資助言ではありません。</p>
+        </header>
+
+        <div class="article-body">
+          <p>
+            ビットコインの200週移動平均は、<strong>200本の週次終値の平均</strong>です。約3年10か月分の価格で、チャートで最も遅い線になります。
+            チャートを週足にし、移動平均を200にすれば表示できます。難しいのは解釈のほうです。線に触れると「サイクルに一度の買い」と
+            言われますが、実際の記録では価格は何度も線を下回り、数か月続いたことも、30%下まで行ったこともあります。このガイドでは
+            計算、距離を読むための倍率、過去のすべての下抜け、そしてこの線からは読めないことを扱います。
+          </p>
+
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="/ja/bottom.html#bottom-score">今日の倍率を見る →</a>
+            <a class="btn btn-sm btn-ghost" href="/ja/bottom.html#mdd">MDD計算機を開く →</a>
+            <a class="btn btn-sm btn-ghost" href="/ja/peak.html">過熱度スコア →</a>
+          </div>
+
+          <h2 id="what">1. この線が平均しているもの</h2>
+          <p>
+            200週移動平均は、直近200本の週次終値の単純平均です。200週は1,400日、約3年10か月で、ほぼ1回の半減期サイクルに当たります。
+            だから短期的なノイズを消し、サイクル全体の中心価格を示します。2026年12月時点で線は<strong>68,500ドル</strong>付近にあり、
+            まだゆっくり上昇しています。
+          </p>
+          <blockquote>
+            <p>200週MA = 直近200本の週次終値の合計 ÷ 200</p>
+          </blockquote>
+          <p>
+            ほかのどの性質よりも大事な点が1つあります。<strong>毎週、200週前の終値が抜け、その週の終値が入る</strong>ということです。
+            したがって週ごとの変化は次の式になります。
+          </p>
+          <blockquote>
+            <p>週ごとの変化 =（今週の終値 − 200週前の終値）÷ 200</p>
+          </blockquote>
+          <p>
+            2026年12月に抜ける終値は2023年初めのもので、約25,000ドルです。今週の終値が46,000ドルなら、線は1週間で
+            (46,000 − 25,000) ÷ 200 = <strong>105ドル</strong>上がり、同じペースなら1年で約<strong>5,460ドル</strong>上がります。
+            逆に確かめてください。価格が46,000ドルで止まっていても、線は68,500ドルから70,000ドルへ上がっていきます。
+            2020年以降、この線は実質的に一度も下がっていません。
+          </p>
+          <div class="callout">
+            <h3>そこから生まれる落とし穴</h3>
+            <p>
+              線が上がるため、<strong>価格は下がらなくても線を下回ることがあります。</strong>「線に触れたら買う」は、価格が横ばいのまま
+              発動し得ます。線がサポートに見える理由の半分はこの機械的な上昇で、同じ仕組みが上昇なしに「下抜け」を終わらせることもあります。
+            </p>
+          </div>
+
+          <h2 id="multiple">2. 倍率として読む：0.69倍と2.31倍</h2>
+          <p>
+            線形チャートでは、15年で100倍になった上昇が直近の値幅をつぶし、距離を歪めます。そこで<strong>価格 ÷ 200週移動平均</strong>、
+            つまり200週倍率を使います。
+          </p>
+          <blockquote>
+            <p>200週倍率 = 価格 ÷ 200週移動平均</p>
+          </blockquote>
+          <p>
+            計算例：2026年12月10日、線は<strong>68,544ドル</strong>、価格は47,010ドル → 47,010 ÷ 68,544 = <strong>0.69倍</strong>。
+            線からの下離れは 1 − 0.69 = <strong>-31%</strong>。価格が150,000ドルなら倍率は2.31倍で、2025年10月の高値126,080ドルでは
+            まさに2.31倍でした。
+          </p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">各サイクル天井での200週倍率</caption>
+              <thead>
+                <tr><th scope="col">時点</th><th scope="col">価格</th><th scope="col">200週倍率</th><th scope="col">その後</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2017年12月の天井</td><td>$19,783</td><td>約15倍</td><td>2018年12月までに-84%</td></tr>
+                <tr><td>2021年11月の天井</td><td>$69,000</td><td>約3.8倍</td><td>2022年11月までに-78%</td></tr>
+                <tr><td>2025年10月の天井</td><td>$126,080</td><td>2.31×</td><td>ここまで-67.6%</td></tr>
+                <tr class="is-current"><td>2026年12月10日</td><td>$47,010</td><td>0.69×</td><td>線の31%下</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">倍率は線そのものの値と、使う取引所や週の区切りによって動きます。出典間で数%の差は想定してください。</div>
+          </div>
+          <p>
+            この表の上端は3サイクル連続で下がりました：15倍 → 3.8倍 → 2.31倍。下端も同じくらい重要です。2018年12月には価格が
+            線に触れて（約1倍）反転し、2022年には30%以上下へ行きました。底は固定ではないので、「1倍未満が底」は2022年には
+            さらに30%の下落に耐えろというルールでした。
+          </p>
+
+          <h2 id="history">3. 線を下回ったすべての局面</h2>
+          <p>
+            週次終値ベースで、全週の約9%が200週平均を下回って引けています。そしてその週はいくつかの局面に固まっています。
+          </p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">ビットコインが200週移動平均を下回って引けた局面</caption>
+              <thead>
+                <tr><th scope="col">期間</th><th scope="col">期間</th><th scope="col">最深の下抜け</th><th scope="col">結果</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2015</td><td>2〜3週間が2回</td><td>-2%以内</td><td>弱気相場の終わり、その後上昇</td></tr>
+                <tr><td>2018年12月</td><td>実質的にタッチ</td><td>線と同水準</td><td>本格的な下抜けなしに安値を通過</td></tr>
+                <tr><td>2020年3月</td><td>1週間</td><td>約-3%</td><td>コロナ・クラッシュ、数週間で回復</td></tr>
+                <tr><td>2022年6〜7月</td><td>約6週間</td><td>-20%前後</td><td>さらなる下落の前触れ</td></tr>
+                <tr><td>2022年8月〜2023年3月</td><td>約30週間</td><td>-30%超</td><td>記録上最長・最深の下抜け</td></tr>
+                <tr><td>H2 2023</td><td>2〜6週間が3回</td><td>-7%以内</td><td>短い下抜けの繰り返し</td></tr>
+                <tr class="is-current"><td>2026</td><td>複数回</td><td>11月の安値では二桁の下離れ</td><td>進行中</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">週次終値ベース。線の位置と下抜けの深さは、使う取引所によって少し変わります。</div>
+          </div>
+          <p>ここから3つのことが言えます。</p>
+          <ul>
+            <li><strong>線は底を保証しません。</strong>2022年8月から2023年3月まで、価格は約30週間線の下にあり、最悪時には30%以上下でした。「線だから」買った人は数か月待つことになりました。</li>
+            <li><strong>短い下抜けはよくあります。</strong>2015年、2020年、2023年の下抜けは数週間で終わりました。問題は、この2種類を事前に見分ける方法がないことです。</li>
+            <li><strong>2018年の安値が、誰もが引用する唯一のサポート例</strong>です。わずかに触れて反転した例。1つの例がルールになり、ルールは「200週線は破られない」になりました。</li>
+          </ul>
+
+          <h2 id="why">4. なぜ有名になったか — そして統計の罠</h2>
+          <p>
+            後から見ると機能したからです。線の下で買って1年待つと、たいていは高い価格になっていました。中央値がほぼ2倍という分析もあります。
+            ただしその統計は、数日ずつ重なり合う週次終値を数えているのであって、独立した事象ではありません。実際に検証されているのは
+            3つの異なる時期の数回の局面 — 5件未満のサンプルです。
+          </p>
+          <p>
+            2つ目の罠は<strong>生存者バイアス</strong>です。この統計が成り立つのはビットコインが生き残ったからです。2014年には構造の似た
+            資産が数十存在し、そのほとんどが消えました。彼らの「200週線割れで買う」結果はサンプルに入っていません。
+          </p>
+
+          <h2 id="mayer">5. Mayer Multipleとは別物</h2>
+          <p>
+            <strong>Mayer Multiple</strong>は価格を200<em>日</em>平均で割ります。200週線は3年10か月、200日線は6〜7か月を覆います。
+            そのためMayer Multipleははるかに速く動き、しきい値も異なります。
+          </p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">200週倍率とMayer Multipleの比較</caption>
+              <thead>
+                <tr><th scope="col">指標</th><th scope="col">200週倍率</th><th scope="col">Mayer Multiple（200日）</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>平均の期間</td><td>1,400日</td><td>200日</td></tr>
+                <tr><td>過熱</td><td>3倍以上（2017年は15倍）</td><td>2.4倍以上</td></tr>
+                <tr><td>割安</td><td>1倍未満</td><td>0.8倍以下</td></tr>
+                <tr><td>2026年12月10日</td><td>0.69×</td><td>0.67×</td></tr>
+                <tr><td>用途</td><td>サイクル全体での位置</td><td>短期的な熱と冷え</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">Mayer MultipleはTrace Mayerの指標で、2.4倍が長く過熱のしきい値とされてきました。</div>
+          </div>
+          <p>
+            両方が同時に低い — 現在のように — ということは、長期と短期の平均がそろって価格がトレンドを下回っていると言っています。
+            珍しいことですが、転換のタイミングを示すものではありません。同じ組み合わせが2022年には数か月続きました。
+          </p>
+
+          <h2 id="how-to-use">6. 実践での使い方</h2>
+          <h3>① 買いシグナルではなく、ゾーンの目印</h3>
+          <p>
+            線の下にいることは「安い」ではなく「歴史的に珍しい」という意味です。そのゾーンが30週続くことを想定してください。
+            <strong>線の下にいた週数</strong>を数えるほうが、タッチそのものより役に立ちます。2週目と30週目は別の状況です。
+          </p>
+          <h3>② 深さと期間を一緒に記録する</h3>
+          <p>
+            下抜けが-5%なのか-30%なのか、2週目なのか30週目なのかを記録します。
+            <a href="/en/guides/bitcoin-mdd-bear-market.html">MDD</a>は高値からの深さを測り、200週線の下抜けはその下落が平均に対して
+            どれだけ珍しいかを測ります。両方そろえると「浅いが長い」と「短く激しい」を分けられます。
+          </p>
+          <h3>③ 現物とレバレッジを分ける</h3>
+          <p>
+            この線をレバレッジの理由にするのは危険です。2022年型の下抜けでは清算が先に来て、回復は後です。3倍の商品は-33%で
+            消えるので、-30%の下抜けはすでに生存範囲の外です。段階的な現物買いとレバレッジのエントリーは、同じシグナルを使って
+            正反対の場所に着きます。
+          </p>
+          <h3>④ 傾きを見る</h3>
+          <p>
+            線が上がっていれば、同じ価格でも来月の倍率は下がります。線が平坦になれば、倍率の回復は価格次第になります。
+            2026年も線は上がっていますが、2021年ほど急ではありません。
+          </p>
+          <h3>⑤ 5列のログをつける</h3>
+          <p>
+            日付 / 価格 / 200週MA / 倍率 / 下にいた週数。2行で要点が見えます：2026年11月21日（価格55,149ドル、0.81倍、3週目）と
+            2026年12月5日（価格40,832ドル、0.60倍、7週目）。線自体は約280ドル上がったのに倍率は悪化しました。ログは、
+            数字1つでは見えないそれを可視化します。
+          </p>
+
+          <h2 id="limits">7. 限界と例外</h2>
+          <ul>
+            <li><strong>サンプルは約5件。</strong>ビットコインはまだ15年ほどで、この線を試した弱気相場は3回だけです。</li>
+            <li><strong>定義が違います。</strong>取引所の終値と週の区切りで、線は数%動きます。</li>
+            <li><strong>遅行します。</strong>4年の平均は起きたことを描写するもので、転換を告げるものではありません。</li>
+            <li><strong>線自身の上昇がシグナルを作ります。</strong>横ばいの市場でも「下抜け」が起き得るので、「価格が線を割った」は誤った説明になり得ます。</li>
+            <li><strong>ETFが比較を変えるかもしれません。</strong>機関の資金流入は、昔のサンプルが示すより長く価格を平均の上に保ち得ます。</li>
+            <li><strong>他資産には移せません。</strong>この統計は成長資産の初期の価格構造から出たものです。</li>
+          </ul>
+
+          <h2 id="faq">8. よくある質問</h2>
+          <div class="faq-block">
+            <div class="faq-item">
+              <h3>200週移動平均はサポートですか？</h3>
+              <p>参照ゾーンであって、サポートではありません。2015年と2020年には短く保ちましたが、2022年8月から2023年3月までは約30週間下にとどまり、最悪時は30%以上下でした。「タッチで買う」は2022年に大きく損をしました。</p>
+            </div>
+            <div class="faq-item">
+              <h3>天井を示す倍率はありますか？</h3>
+              <p>決まった数字はありません。天井は2017年に約15倍、2021年に3.8倍、2025年に2.31倍でした。高いほど伸びていると言えますが、天井自体がサイクルごとに下がっており、「3倍で売る」という固定ルールは直近2回は機能しませんでした。</p>
+            </div>
+            <div class="faq-item">
+              <h3>Mayer Multipleとはどう違いますか？</h3>
+              <p>期間です。1,400日と200日。200週倍率はサイクル全体の中での価格の位置を、Mayer Multipleは6〜7か月の熱を測ります。しきい値も異なり、過熱は3倍と2.4倍です。</p>
+            </div>
+            <div class="faq-item">
+              <h3>200週線の下で買えば必ず利益が出ますか？</h3>
+              <p>いいえ。過去にはたいてい機能しましたが、サンプルは約3局面で、統計は重複する週を数えています。2022年には線のさらに30%下まで下落し、回復に1年以上かかりました。放置できる資金で、段階的に買ってください。</p>
+            </div>
+          </div>
+
+          <h2 id="checklist">9. このサイクルで確認すること</h2>
+          <p>
+            2025年10月の高値（126,080ドル）以降、価格は何度も線の下で引け、2026年12月の安値（40,832ドル）は線の40%下にあります
+            （2026年12月10日時点で約68,544ドル）。今回も線はサポートとして働きませんでした。いま確認するのは4つ：
+            ①価格と線の差（%）、②下にいた週数、③線がまだ上がっているか、④<a href="/en/guides/mvrv-z-score.html">MVRV Zスコア</a>と
+            <a href="/ja/guides/puell-multiple.html">Puell Multiple</a>が同じ方向を指しているか。
+          </p>
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="/ja/bottom.html#bottom-score">現在の倍率を見る →</a>
+            <a class="btn btn-sm btn-ghost" href="/ja/halving.html">半減期と4年の時計 →</a>
+            <a class="btn btn-sm btn-ghost" href="/ja/strategies.html">戦略のバックテスト →</a>
+          </div>
+          <p>
+            結論は単純です。200週線は<strong>市場が平均からどれだけ離れたか</strong>を教えます。底がどこかは教えません。
+            この区別さえ守れば、安全に使えます。
+          </p>
+
+          <div class="card card-quiet" style="margin-top:18px">
+            <h3>運営者メモ — 私たち自身の計算</h3>
+            <p class="small muted mb-0">
+             日次のCoinMetrics価格から1,400日の単純移動平均を計算すると、2026年12月10日は<strong>68,544ドル</strong>で、
+              他のチャートでよく見る約65,000ドルより5%ほど高い値になります。期間（200週と1,400日）と週次終値のタイミングの違いです。
+              同日の価格47,010ドルでは倍率0.69倍、12月5日の安値40,832ドルでは0.60倍でした。
+            </p>
+          </div>
+
+          <p class="article-foot-meta"><span class="upd">最終更新: 2026年12月10日</span><span>学習用の参考情報です — 金融・投資助言ではありません。</span></p>
+
+          <div class="disclaimer-box">
+            <strong>重要</strong> — この記事は情報提供のみを目的とした分析であり、いずれの資産の売買を推奨するものではありません。
+            移動平均と下抜けの深さは取引所やデータ提供元によって異なり、ここに載せた数字は公開ソースによる参考値です。
+            暗号資産は価値をすべて失うことがあります。すべての判断とその結果はご自身のものです。
+          </div>
+        </div>
+
+        <div class="related">
+          <h2>次に読む</h2>
+          <div class="related-list">
+            <a class="related-item" href="/en/guides/bitcoin-mdd-bear-market.html"><span>ガイド 01</span><strong>ビットコインMDD：ドローダウンと回復に必要な上昇率</strong></a>
+            <a class="related-item" href="/en/guides/mvrv-z-score.html"><span>ガイド 06</span><strong>MVRV Zスコア：計算式・読み方・今回のサイクル</strong></a>
+            <a class="related-item" href="/ja/guides/puell-multiple.html"><span>ガイド 03</span><strong>Puell Multipleとマイナーの投げ売り</strong></a>
+            <a class="related-item" href="/en/guides/dca-vs-dip-buying.html"><span>ガイド 20</span><strong>DCAと暴落時の買い：624週のデータ</strong></a>
+            <a class="related-item" href="/ja/bottom.html#bottom-score"><span>ツール</span><strong>底値スコアで倍率を見る</strong></a>
+          </div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="Contents">
+          <h4>目次</h4>
+          <ul>
+            <li><a href="#what">1. 何を平均しているか</a></li>
+            <li><a href="#multiple">2. 倍率で読む</a></li>
+            <li><a href="#history">3. すべての下抜け</a></li>
+            <li><a href="#why">4. 統計の罠</a></li>
+            <li><a href="#mayer">5. Mayer Multipleとの比較</a></li>
+            <li><a href="#how-to-use">6. 実践で使う</a></li>
+            <li><a href="#limits">7. 限界と例外</a></li>
+            <li><a href="#faq">8. FAQ</a></li>
+            <li><a href="#checklist">9. いま確認すること</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>How far from the average?</strong>
+          <p class="small muted mt-1 mb-0">底値スコアは、価格 ÷ 200週平均をドローダウン、MVRV、センチメントと並べて示します。</p>
+          <p class="mt-1 mb-0"><a href="/ja/bottom.html#bottom-score">底値スコアを開く →</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/ja/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+        <p>ビットコインのサイクルを数字で読むための無料ツールとガイド。買いシグナルではなく、ご自身で判断するための計算機です。</p>
+      </div>
+      <div class="footer-col">
+        <h4>ツール</h4>
+        <ul>
+          <li><a href="/ja/peak.html">天井ダッシュボード</a></li>
+          <li><a href="/ja/cashflow.html">キャッシュフロー計算機</a></li>
+          <li><a href="/ja/why-bitcoin.html">ビットコイン入門</a></li>
+          <li><a href="/ja/strategies.html">戦略比較とバックテスト</a></li>
+          <li><a href="/ja/halving.html">半減期とサイクル</a></li>
+          <li><a href="/ja/altcoins.html">アルトコイン TOP30</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>ガイド</h4>
+        <ul>
+          <li><a href="/ja/guides/">ガイド一覧</a></li>
+          <li><a href="/en/guides/bitcoin-mdd-bear-market.html">ドローダウンと弱気相場</a></li>
+          <li><a href="/ja/guides/200-week-moving-average.html">200週移動平均</a></li>
+          <li><a href="/en/guides/fibonacci-retracement.html">フィボナッチ・リトレースメント</a></li>
+          <li><a href="/en/guides/halving-cycle-timing.html">半減期サイクルのタイミング</a></li>
+          <li><a href="/en/guides/profit-taking-playbook.html">段階的な利確</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">情報提供のみを目的としており、投資勧誘ではありません。価格は遅延したり不正確な場合があります。© <span data-year>2026</span> BT Cycle. All rights reserved.</p>
+    <div class="footer-bottom"><span>運営: Kim Chiyong · データ: CoinGecko, alternative.me, mempool.space, Coinbase</span> <span><a href="/ja/privacy.html">プライバシー</a> · <a href="/ja/terms.html">利用規約</a> · <a href="/ja/about.html">このサイト</a></span></div>
+  </div>
+</footer>
+<script src="../assets/js/common.js" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
+</body>
+</html>
