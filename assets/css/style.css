@@ -3504,6 +3504,47 @@ table.data.gb-table td:nth-child(2) { text-align: right; }
   overflow-wrap: anywhere;
 }
 .cyc-sum-n { font-size: .72rem; color: var(--muted); line-height: 1.4; }
+
+/* 요약 타일 신호등: 초록 = 저평가·매수 유리, 노랑 = 중립·관찰, 빨강 = 과열·주의 */
+.cyc-light-key {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px;
+  margin: 20px 0 0; font-size: .72rem; color: var(--muted);
+}
+.cyc-light-key .cyc-dot { margin-right: 6px; }
+.cyc-dot {
+  width: 9px; height: 9px; border-radius: 50%; display: inline-block;
+  margin-right: 6px; flex: none; background: #475569; vertical-align: 1px;
+}
+.cyc-tag {
+  font-style: normal; font-size: .62rem; font-weight: 800; letter-spacing: .01em;
+  margin-left: 5px; padding: 1px 6px; border-radius: 999px;
+  color: #94a3b8; background: rgba(148, 163, 184, .14); vertical-align: 1px;
+  white-space: nowrap;
+}
+.cyc-sum.is-green {
+  border-color: rgba(34, 197, 94, .52);
+  background: linear-gradient(180deg, rgba(34, 197, 94, .11), rgba(13, 19, 31, .92));
+}
+.cyc-sum.is-green .cyc-dot { background: #22c55e; box-shadow: 0 0 8px rgba(34, 197, 94, .8); }
+.cyc-sum.is-green .cyc-sum-v { color: #4ade80; }
+.cyc-sum.is-green .cyc-tag { color: #86efac; background: rgba(34, 197, 94, .18); }
+.cyc-sum.is-yellow {
+  border-color: rgba(234, 179, 8, .5);
+  background: linear-gradient(180deg, rgba(234, 179, 8, .10), rgba(13, 19, 31, .92));
+}
+.cyc-sum.is-yellow .cyc-dot { background: #eab308; box-shadow: 0 0 8px rgba(234, 179, 8, .75); }
+.cyc-sum.is-yellow .cyc-sum-v { color: #facc15; }
+.cyc-sum.is-yellow .cyc-tag { color: #fde68a; background: rgba(234, 179, 8, .18); }
+.cyc-sum.is-red {
+  border-color: rgba(239, 68, 68, .52);
+  background: linear-gradient(180deg, rgba(239, 68, 68, .11), rgba(13, 19, 31, .92));
+}
+.cyc-sum.is-red .cyc-dot { background: #ef4444; box-shadow: 0 0 8px rgba(239, 68, 68, .8); }
+.cyc-sum.is-red .cyc-sum-v { color: #f87171; }
+.cyc-sum.is-red .cyc-tag { color: #fca5a5; background: rgba(239, 68, 68, .18); }
+.cyc-sum.is-green:hover { border-color: rgba(34, 197, 94, .8); }
+.cyc-sum.is-yellow:hover { border-color: rgba(234, 179, 8, .8); }
+.cyc-sum.is-red:hover { border-color: rgba(239, 68, 68, .8); }
 .cyc-svg { display: block; width: 100%; height: auto; overflow: visible; }
 .cyc-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; }
 .cyc-lg { display: inline-flex; align-items: center; gap: 5px; font-size: .71rem; color: var(--muted); }

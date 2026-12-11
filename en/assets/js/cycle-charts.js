@@ -13,9 +13,17 @@
 
     /* @@CYC-TX@@ */
   var TX = {
-    band: "Current band: {b}",
+    band: "Band: {b}",
+    bandBelow: "below the Low line",
+    bandAbove: "above the Red top",
+    bandSub: "{r}x the model · {l}x the Low line",
+    legendLow: "Low · support",
+    legendModel: "Power law regression",
+    h1: "H1", h2: "H2", h3: "H3", h4: "H4", h5: "H5 (est.)",
+    lvCheap: "Cheap", lvNeutral: "Neutral", lvHot: "Hot", lvFear: "Fear", lvGreed: "Greed",
     bandTag: "Rainbow",
-    trendNote: "{r}x the trend · {p}th percentile",
+    trendNote: "{r}x the power law model",
+    ma200wNote2: "Price ÷ 200-week (1,400-day) average",
     ma200w: "{r}x the 200-week MA",
     ma200wNote: "Price ÷ 200-week (1,400-day) average",
     maHeatLegend: "vs the 200-week MA",
@@ -65,11 +73,6 @@
     "#f59e0b", "#f97316", "#ef4444", "#b91c1c"];
 
   var EN = String(document.documentElement.lang || "ko").toLowerCase().indexOf("en") === 0;
-
-  function bandName(i) {
-    var list = EN && DATA.rainbow.bandsEn ? DATA.rainbow.bandsEn : DATA.rainbow.bands;
-    return list[i] || "—";
-  }
 
   var CYCLE_EN = ["1st", "2nd", "3rd", "4th"];
 
@@ -152,64 +155,117 @@
     return out;
   }
 
-  /* ---------------------------------------------------------- 1. 레인보우 */
-  function trendAt(t) {
-    var days = (t - parseD(DATA.rainbow.t0)) / 86400000 + 1;
-    return Math.pow(10, DATA.rainbow.a + DATA.rainbow.b * Math.log10(days));
+  /* -------------------------------------------------- 1. 파워법칙 레인보우 */
+  /* 모델: log10(P) = a + b·log10(제네시스부터 경과일). 밴드 경계는 같은 모델을
+     시간축에서 이동한 가격이다(Low = −27개월, 퍼플 상단 −9, 블루 +9, 그린 +27,
+     옐로 +45, 오렌지 +63, 레드 +81개월). 가격 배수를 곱한 고정 밴드가 아니다. */
+  var RC = ["#8b5cf6", "#2563eb", "#22c55e", "#eab308", "#f97316", "#ef4444"];
+
+  function plDays(t) {
+    return (t - parseD(DATA.rainbow.genesis)) / 86400000 + 1;
+  }
+  function plModel(t) {
+    return Math.pow(10, DATA.rainbow.a + DATA.rainbow.b * Math.log10(plDays(t)));
+  }
+  function plShift(t, months) {
+    return Math.pow(10, DATA.rainbow.a + DATA.rainbow.b * Math.log10(plDays(t) + months * DATA.rainbow.monthDays));
+  }
+  function plEdges() {
+    return [DATA.rainbow.lowMonths].concat(DATA.rainbow.bandMonths);
+  }
+
+  function bandLabel(i) {
+    if (i < 0) return TX.bandBelow;
+    var list = EN && DATA.rainbow.bandsEn ? DATA.rainbow.bandsEn : DATA.rainbow.bands;
+    return list[i] || TX.bandAbove;
   }
 
   function renderRainbow(host, w) {
-    var h = w < 520 ? 250 : 360;
-    var m = { l: w < 520 ? 40 : 52, r: 12, t: 12, b: 22 };
+    var h = w < 520 ? 300 : 420;
+    var m = { l: w < 520 ? 40 : 54, r: 12, t: w < 520 ? 20 : 24, b: 22 };
     var o = { w: w, h: h, m: m };
-    var g = makeLog(parseD(DATA.rainbow.t0), lastT(), 0.05, 200000, o);
-    var edges = DATA.rainbow.bandEdges;
+    var t0 = parseD(DATA.rainbow.xStart), t1 = parseD(DATA.rainbow.xEnd);
+    var edges = plEdges();
+    var vmin = 1;
+    var vmax = plShift(t1, edges[edges.length - 1]) * 1.3;
+    var g = makeLog(t0, t1, vmin, vmax, o);
     var clip = "rbclip";
-    var s = svgOpen(w, h) + '<defs><clipPath id="' + clip + '"><rect x="' + m.l + '" y="' + m.t + '" width="' + (w - m.l - m.r) + '" height="' + (h - m.t - m.b) + '"/></clipPath></defs>';
+    var s = svgOpen(w, h, TX.legendModel) + '<defs><clipPath id="' + clip + '"><rect x="' + m.l + '" y="' + m.t + '" width="' + (w - m.l - m.r) + '" height="' + (h - m.t - m.b) + '"/></clipPath></defs>';
 
     s += '<g clip-path="url(#' + clip + ')">';
-    for (var b = 0; b < 9; b++) {
-      var lo = b === 0 ? 0.15 : edges[b - 1];
-      var hi = b === 8 ? 40 : edges[b];
+    for (var b = 0; b < edges.length - 1; b++) {
       var top = [], bot = [];
-      for (var t = g.t0; t <= g.t1 + 86400000; t += 7 * 86400000) {
-        var tr = trendAt(Math.min(t, g.t1));
-        var x = g.X(Math.min(t, g.t1));
-        top.push(x.toFixed(1) + " " + g.Y(tr * hi).toFixed(1));
-        bot.push(x.toFixed(1) + " " + g.Y(tr * lo).toFixed(1));
+      for (var t = t0; t <= t1 + 86400000; t += 7 * 86400000) {
+        var tx = Math.min(t, t1);
+        var x = g.X(tx);
+        top.push(x.toFixed(1) + " " + g.Y(plShift(tx, edges[b + 1])).toFixed(1));
+        bot.push(x.toFixed(1) + " " + g.Y(plShift(tx, edges[b])).toFixed(1));
       }
       s += '<polygon points="' + top.join(",") + "," + bot.reverse().join(",") +
-        '" fill="' + BAND_COLORS[b] + '" fill-opacity="' + (b === 4 ? 0.55 : 0.72) + '"/>';
+        '" fill="' + RC[b] + '" fill-opacity="0.9"/>';
     }
-    /* 추세선 */
-    var trPath = "";
-    for (var tt = g.t0; tt <= g.t1 + 86400000; tt += 7 * 86400000) {
-      var tx = Math.min(tt, g.t1);
-      trPath += (trPath ? " L" : "M") + g.X(tx).toFixed(1) + " " + g.Y(trendAt(tx)).toFixed(1);
-    }
-    s += '<path d="' + trPath + '" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-opacity=".55" stroke-dasharray="5 5"/>';
-    s += '<path d="' + linePath(pts("p"), g.X, g.Y) + '" fill="none" stroke="#0b0f17" stroke-width="3.4" stroke-opacity=".55"/>';
-    s += '<path d="' + linePath(pts("p"), g.X, g.Y) + '" fill="none" stroke="#ffffff" stroke-width="1.7"/>';
-    s += "</g>";
 
+    /* 파워법칙 회귀선 */
+    var modelPath = "";
+    for (var tt = t0; tt <= t1 + 86400000; tt += 7 * 86400000) {
+      var mx = Math.min(tt, t1);
+      modelPath += (modelPath ? " L" : "M") + g.X(mx).toFixed(1) + " " + g.Y(plModel(mx)).toFixed(1);
+    }
+    s += '<path d="' + modelPath + '" fill="none" stroke="#ffe08a" stroke-width="1.2" stroke-opacity=".95"/>';
+
+    /* 지지선(Low) — 밴드 맨 아래 경계 */
+    var lowPath = "";
+    for (var lt = t0; lt <= t1 + 86400000; lt += 7 * 86400000) {
+      var lx = Math.min(lt, t1);
+      lowPath += (lowPath ? " L" : "M") + g.X(lx).toFixed(1) + " " + g.Y(plShift(lx, edges[0])).toFixed(1);
+    }
+    s += '<path d="' + lowPath + '" fill="none" stroke="#c4b5fd" stroke-width="1.5"/>';
+
+    /* 실제 가격 — 2013년 이후만 그린다 */
+    var pricePts = pts("p").filter(function (p) { return p[0] >= t0; });
+    s += '<path d="' + linePath(pricePts, g.X, g.Y) + '" fill="none" stroke="#0b0f17" stroke-width="3.4" stroke-opacity=".5"/>';
+    s += '<path d="' + linePath(pricePts, g.X, g.Y) + '" fill="none" stroke="#ffffff" stroke-width="1.7"/>';
+
+    /* 반감기 세로 점선 */
+    ["2012-11-28", "2016-07-09", "2020-05-11", "2024-04-20", "2028-05-16"].forEach(function (d, i) {
+      var ht = parseD(d);
+      if (ht < t0 || ht > t1) return;
+      var hx = g.X(ht);
+      s += '<line x1="' + hx.toFixed(1) + '" y1="' + m.t + '" x2="' + hx.toFixed(1) + '" y2="' + (h - m.b) + '" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 4" stroke-opacity=".5"/>';
+    });
+
+    s += "</g>";
     s += axes(g);
-    s += yTicksLog(g, [1, 10, 100, 1000, 10000, 100000]);
+    s += yTicksLog(g, [1, 10, 100, 1000, 10000, 100000, 1000000]);
+
+    /* 반감기 라벨 — 상단 여백에 배치해 가격선·Y축과 겹치지 않게 한다 */
+    [TX.h1, TX.h2, TX.h3, TX.h4, TX.h5].forEach(function (label, i) {
+      var ht = parseD(["2012-11-28", "2016-07-09", "2020-05-11", "2024-04-20", "2028-05-16"][i]);
+      if (ht < t0 || ht > t1) return;
+      var hx = g.X(ht);
+      var cw = Math.max(label.length * 8.2 + 10, 26);
+      var bx = Math.min(Math.max(hx - cw / 2, m.l - 6), w - m.r - cw + 6);
+      s += '<g><rect x="' + bx.toFixed(1) + '" y="2" width="' + cw.toFixed(1) + '" height="14" rx="7" fill="#1e293b" fill-opacity=".92" stroke="#94a3b8" stroke-opacity=".45"/>' +
+        '<text x="' + (bx + cw / 2).toFixed(1) + '" y="12.3" fill="#cbd5e1" font-size="9" font-weight="700" text-anchor="middle">' + C.esc(label) + "</text></g>";
+    });
 
     /* 현재 위치 */
     var pn = DATA.now.price, tn = lastT();
-    var cx = g.X(tn), cy = g.Y(pn);
-    s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4.5" fill="#fff" stroke="#0b0f17" stroke-width="2"/>';
+    s += '<circle cx="' + g.X(tn).toFixed(1) + '" cy="' + g.Y(pn).toFixed(1) + '" r="4.5" fill="#fff" stroke="#0b0f17" stroke-width="2"/>';
     s += "</svg>";
     host.innerHTML = s;
 
-    setText("bandChip", TX.band.replace("{b}", bandName(DATA.now.band)));
-    setText("bandChipSub", TX.trendNote.replace("{r}", DATA.now.ratioTrend.toFixed(2)).replace("{p}", "—"));
+    setText("bandChip", TX.band.replace("{b}", bandLabel(DATA.now.band)));
+    setText("bandChipSub", TX.bandSub.replace("{r}", DATA.now.ratioTrend.toFixed(2)).replace("{l}", DATA.now.ratioLow.toFixed(2)));
     var lg = document.getElementById("rainbowLegend");
     if (lg) {
       var html = "";
-      for (var i = 8; i >= 0; i--) {
-        html += '<span class="cyc-lg' + (i === DATA.now.band ? " is-on" : "") + '"><i style="background:' + BAND_COLORS[i] + '"></i>' + C.esc(bandName(i)) + "</span>";
+      for (var i = edges.length - 2; i >= 0; i--) {
+        html += '<span class="cyc-lg' + (i === DATA.now.band ? " is-on" : "") + '"><i style="background:' + RC[i] + '"></i>' + C.esc(bandLabel(i)) + "</span>";
       }
+      html += '<span class="cyc-lg' + (DATA.now.band < 0 ? " is-on" : "") + '"><i style="background:#c4b5fd;height:3px;border-radius:2px"></i>' + C.esc(TX.legendLow) + "</span>";
+      html += '<span class="cyc-lg"><i style="background:#ffe08a;height:3px;border-radius:2px"></i>' + C.esc(TX.legendModel) + "</span>";
+      html += '<span class="cyc-lg"><i style="background:#ffffff;height:3px;border-radius:2px"></i>' + C.esc(TX.legendPrice) + "</span>";
       lg.innerHTML = html;
     }
   }
@@ -461,6 +517,43 @@
     for (var i = 0; i < list.length; i++) list[i].textContent = v;
   }
 
+  /* ------------------------------------------------------------ 신호등 */
+  /* 기준(한·영 공통):
+     레인보우 파워법칙 밴드  지지선~블루 초록 · 그린·옐로 노랑 · 오렌지~레드 빨강
+     200주선 대비           1.0배 미만 초록 · 1.0~2.0배 노랑 · 2.0배 이상 빨강
+     Mayer Multiple         0.8배 이하 초록 · 0.8~2.4배 노랑 · 2.4배 이상 빨강
+     MVRV Z-Score           0.5 이하 초록 · 0.5~3.5 노랑 · 3.5 이상 빨강
+     Pi Cycle 이격          0% 미만 초록 · 0~10% 노랑 · 10% 이상 빨강
+     공포·탐욕 지수         25 이하 초록(극단적 공포) · 25~75 노랑 · 75 이상 빨강(극단적 탐욕) */
+  var LEVEL_TEXT = { green: "lvCheap", yellow: "lvNeutral", red: "lvHot" };
+
+  function setLight(tileId, tagId, lv, textKey) {
+    var el = document.getElementById(tileId);
+    if (el) {
+      el.classList.remove("is-green", "is-yellow", "is-red");
+      el.classList.add("is-" + lv);
+      el.setAttribute("data-light", lv);
+    }
+    setText(tagId, textKey ? TX[textKey] : "");
+  }
+
+  function bandLevel(band) {
+    if (band < 2) return "green";
+    return band < 4 ? "yellow" : "red";
+  }
+
+  function paintSignals(n) {
+    setLight("tile-rainbow", "tagRainbow", bandLevel(n.band), LEVEL_TEXT[bandLevel(n.band)]);
+    var lvMa = n.ratio200w < 1 ? "green" : (n.ratio200w < 2 ? "yellow" : "red");
+    setLight("tile-ma200w", "tagMa200w", lvMa, LEVEL_TEXT[lvMa]);
+    var lvMayer = n.mayer <= 0.8 ? "green" : (n.mayer < 2.4 ? "yellow" : "red");
+    setLight("tile-mayer", "tagMayer", lvMayer, LEVEL_TEXT[lvMayer]);
+    var lvZ = n.z <= 0.5 ? "green" : (n.z < 3.5 ? "yellow" : "red");
+    setLight("tile-mvrv", "tagZ", lvZ, LEVEL_TEXT[lvZ]);
+    var lvPi = n.piSpread < 0 ? "green" : (n.piSpread < 10 ? "yellow" : "red");
+    setLight("tile-pi", "tagPi", lvPi, LEVEL_TEXT[lvPi]);
+  }
+
   function paintSummary() {
     var n = DATA.now;
 
@@ -468,7 +561,7 @@
     setText("cycHalvingPct", Math.round(n.daysSinceHalving / 1458 * 100) + "%");
     setText("cycToHalving", n.daysToHalving.toLocaleString(EN ? "en-US" : "ko-KR") + TX.day);
 
-    setText("sumBand", TX.band.replace("{b}", bandName(n.band)));
+    setText("sumBand", TX.band.replace("{b}", bandLabel(n.band)));
     setText("sumBandVal", n.ratioTrend.toFixed(2) + TX.x);
     setText("sumMa200w", n.ratio200w.toFixed(2) + TX.x);
     setText("sumMayer", n.mayer.toFixed(2) + TX.x);
@@ -487,6 +580,8 @@
       cnt++;
     }
     setText("sumBandPct", TX.rank.replace("{p}", String(100 - Math.round(pct / cnt * 100))));
+
+    paintSignals(n);
   }
 
   /* --------------------------------------------------------------- 공포·탐욕 */
@@ -519,6 +614,8 @@
         if (!d) return;
         fngState.v = Number(d.value);
         fngState.label = (FNG_LABEL[lang] || FNG_LABEL.ko)[d.value_classification] || d.value_classification;
+        var lv = fngState.v <= 25 ? "green" : (fngState.v < 75 ? "yellow" : "red");
+        setLight("tile-fng", "tagFng", lv, lv === "green" ? "lvFear" : (lv === "yellow" ? "lvNeutral" : "lvGreed"));
         paintFng();
         setText("sumFng", fngState.v + " · " + fngState.label);
         setText("fngNote", TX.fngNote.replace("{l}", fngState.label));

@@ -1451,9 +1451,17 @@ GOLD_TX = """  /* @@GB-TX@@ */
 
 CYCLE_TX = """  /* @@CYC-TX@@ */
   var TX = {
-    band: "Current band: {b}",
+    band: "Band: {b}",
+    bandBelow: "below the Low line",
+    bandAbove: "above the Red top",
+    bandSub: "{r}x the model · {l}x the Low line",
+    legendLow: "Low · support",
+    legendModel: "Power law regression",
+    h1: "H1", h2: "H2", h3: "H3", h4: "H4", h5: "H5 (est.)",
+    lvCheap: "Cheap", lvNeutral: "Neutral", lvHot: "Hot", lvFear: "Fear", lvGreed: "Greed",
     bandTag: "Rainbow",
-    trendNote: "{r}x the trend · {p}th percentile",
+    trendNote: "{r}x the power law model",
+    ma200wNote2: "Price ÷ 200-week (1,400-day) average",
     ma200w: "{r}x the 200-week MA",
     ma200wNote: "Price ÷ 200-week (1,400-day) average",
     maHeatLegend: "vs the 200-week MA",

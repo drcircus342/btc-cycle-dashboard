@@ -13,8 +13,9 @@ What is computed (all from daily CoinMetrics data, then sampled once a week):
   · MVRV Z-Score         (market cap − realized cap) / stdev(market cap up to that day)
                          — expanding-window stdev, the standard Glassnode definition, which
                          reproduces the well-known history (2015 −0.6, 2018 −0.5, 2022 −0.3)
-  · Rainbow              log10(price) = a + b·log10(days since 2010-07-18), fitted on all
-                         daily closes; band edges are fixed price/trend ratios
+  · Power-law rainbow    log10(price) = a + b·log10(days since 2009-01-03 genesis), fitted on
+                         all daily closes; the seven band edges are the same model moved
+                         ±9/27/45/63/81 months in time (band = time shift, not a price multiple)
   · Cycle tracks         price divided by the price on each halving day, by days since it
 
 Usage: python3 tools/build-cycle-metrics.py
@@ -37,30 +38,21 @@ HALVINGS = [
 ]
 NEXT_HALVING = dt.date(2028, 5, 16)
 
-# price / log-trend ratio boundaries, low → high (9 bands)
-BAND_EDGES = [0.35, 0.50, 0.65, 0.85, 1.15, 1.60, 2.40, 3.60]
-BAND_LABELS = [
-    "사상 최저 (파이어 세일)",
-    "매수 구간",
-    "저렴",
-    "아직 저렴",
-    "적정",
-    "회복 국면",
-    "과열 (FOMO)",
-    "매도 고려",
-    "역대 최고 과열",
-]
-BAND_LABELS_EN = [
-    "Fire sale",
-    "BUY!",
-    "Accumulate",
-    "Still cheap",
-    "HODL",
-    "Recovery",
-    "FOMO",
-    "Sell, seriously",
-    "Maximum bubble",
-]
+GENESIS = dt.date(2009, 1, 3)
+
+# Power-law rainbow: every band edge is the model price moved in time.
+#   Low            = model(d − 27 months)
+#   Purple top     = model(d −  9 months)
+#   Blue top       = model(d +  9 months)
+#   Green top      = model(d + 27 months)
+#   Yellow top     = model(d + 45 months)
+#   Orange top     = model(d + 63 months)
+#   Red top        = model(d + 81 months)
+BAND_MONTHS = [-9, 9, 27, 45, 63, 81]
+LOW_MONTHS = -27
+MONTH_DAYS = 30.4375
+BAND_LABELS = ["퍼플", "블루", "그린", "옐로", "오렌지", "레드"]
+BAND_LABELS_EN = ["Purple", "Blue", "Green", "Yellow", "Orange", "Red"]
 
 
 def sma(src, k, i):
@@ -96,17 +88,25 @@ def main():
         realized = x["mc"] / x["mv"]
         z.append((x["mc"] - realized) / sd if sd > 0 else None)
 
-    # ---- rainbow regression ----
+    def days_from_genesis(day):
+        return (day - GENESIS).days + 1
+
+    def months_later(day, months):
+        """모델을 months개월만큼 시간 이동한 지점의 가격(일수 기준으로 환산)."""
+        return 10 ** (a + b * math.log10(days_from_genesis(day) + months * MONTH_DAYS))
+
+    # ---- power-law regression (x = log10 days since genesis, y = log10 price) ----
     t0 = pts[0]["d"]
-    X = [math.log10((x["d"] - t0).days + 1) for x in pts]
+    X = [math.log10(days_from_genesis(x["d"])) for x in pts]
     Y = [math.log10(x["p"]) for x in pts]
     mx, my = sum(X) / n, sum(Y) / n
     b = sum((a - mx) * (c - my) for a, c in zip(X, Y)) / sum((a - mx) ** 2 for a in X)
     a = my - b * mx
     resid_sd = st.pstdev([c - (a + b * d) for d, c in zip(X, Y)])
+    resid = [c - (a + b * d) for d, c in zip(X, Y)]
 
     def trend(day):
-        return 10 ** (a + b * math.log10((day - t0).days + 1))
+        return 10 ** (a + b * math.log10(days_from_genesis(day)))
 
     # ---- Pi cycle crosses ----
     crosses = []
@@ -179,8 +179,12 @@ def main():
         "mvrv": r(last["mv"], 3),
         "z": r(z[-1], 2),
         "trend": r(trend(last["d"]), 0),
+        "model": r(trend(last["d"]), 0),
+        "low": r(months_later(last["d"], LOW_MONTHS), 0),
         "ratioTrend": r(last["p"] / trend(last["d"]), 3),
-        "band": next((i for i, e in enumerate(BAND_EDGES) if last["p"] / trend(last["d"]) < e), len(BAND_EDGES)),
+        "ratioLow": r(last["p"] / months_later(last["d"], LOW_MONTHS), 3),
+        "band": (-1 if last["p"] < months_later(last["d"], LOW_MONTHS) else
+                 next((i for i, m in enumerate(BAND_MONTHS) if last["p"] < months_later(last["d"], m)), len(BAND_MONTHS))),
         "daysSinceHalving": (last["d"] - h4).days,
         "daysToHalving": (NEXT_HALVING - last["d"]).days,
         "mvrvPeak": r(max(x["mv"] for x in pts), 3),
@@ -203,17 +207,25 @@ def main():
                 "pi": "111일 단순이동평균과 350일 단순이동평균 × 2의 교차(위로 교차 = 고점 신호)",
                 "mvrv": "시가총액 ÷ 실현시가총액. 실현시총은 CoinMetrics CapMVRVCur에서 시총 ÷ MVRV로 산출",
                 "z": "(시가총액 − 실현시가총액) ÷ 해당일까지 전체 일별 시가총액의 표준편차(확장 창)",
-                "rainbow": "log10(가격) = a + b·log10(2010-07-18부터 경과일). 밴드는 추세 대비 가격 배수 구간",
+                "rainbow": "log10(가격) = a + b·log10(제네시스부터 경과일). 밴드 경계는 같은 모델을 시간축으로 ±9·27·45·63·81개월 옮긴 가격",
+                "rainbowBand": "Low = 모델(−27개월), 퍼플 상단 = 모델(−9개월), 블루 +9, 그린 +27, 옐로 +45, 오렌지 +63, 레드 +81개월",
                 "cycle": "각 반감기 당일 가격을 1.0으로 두고 경과일별 가격 배수"
             },
-            "notes": "MVRV·시가총액은 CoinMetrics Community API의 무료 제공 지표입니다. 레인보우 밴드는 블록체인센터 등 외부 차트의 고정 밴드가 아니라 이 사이트가 2010-07-18~현재 일별 종가로 직접 적합한 추세선과 배수 구간입니다."
+            "notes": "MVRV·시가총액은 CoinMetrics Community API의 무료 제공 지표입니다. 파워법칙 레인보우의 회귀선·밴드는 외부 차트를 옮겨 온 값이 아니라 이 사이트가 2009-01-03 제네시스부터의 경과일과 2010-07-18~현재 일별 종가로 직접 적합한 모델과 시간 이동 구간입니다."
         },
         "rainbow": {
+            "genesis": GENESIS.isoformat(),
             "t0": t0.isoformat(),
             "a": round(a, 6),
             "b": round(b, 6),
             "residSd": round(resid_sd, 4),
-            "bandEdges": BAND_EDGES,
+            "residMin": round(min(resid), 4),
+            "residMax": round(max(resid), 4),
+            "lowMonths": LOW_MONTHS,
+            "bandMonths": BAND_MONTHS,
+            "monthDays": MONTH_DAYS,
+            "xStart": "2013-01-01",
+            "xEnd": "2030-12-31",
             "bands": BAND_LABELS,
             "bandsEn": BAND_LABELS_EN
         },

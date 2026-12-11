@@ -12,9 +12,9 @@
 <meta name="google-adsense-account" content="ca-pub-5269886012356494">
 <meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
 <meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
-<title>Bitcoin Cycle Dashboard: Rainbow, 200W MA, MVRV Z, Pi Cycle | BT Cycle</title>
-<meta name="description" content="Rainbow chart, 200-week moving average and 4-year SMA, Mayer Multiple, MVRV Z-Score, Pi Cycle Top, past halving cycle tracks and the Fear &amp; Greed index on one screen. Computed from daily CoinMetrics data. Free.">
-<meta name="keywords" content="bitcoin cycle, rainbow chart, 200 week moving average, 4 year SMA, Mayer Multiple, MVRV Z-Score, Pi Cycle Top, fear and greed index, halving cycle, bitcoin dashboard">
+<title>Bitcoin Cycle Dashboard: Power Law Rainbow, 200W MA, MVRV Z, Pi Cycle | BT Cycle</title>
+<meta name="description" content="Power law rainbow chart projected to 2030 with halving markers, plus the 200-week moving average and 4-year SMA, Mayer Multiple, MVRV Z-Score, Pi Cycle and Fear &amp; Greed — each with a traffic-light read. Computed from daily CoinMetrics data. Free.">
+<meta name="keywords" content="bitcoin cycle, power law rainbow, power law chart, rainbow chart, 200 week moving average, 4 year SMA, Mayer Multiple, MVRV Z-Score, Pi Cycle Top, fear and greed index, halving cycle, bitcoin dashboard">
 <meta name="author" content="Chiyong Kim | BT Cycle operator">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.bitcyclelab.com/en/">
@@ -24,14 +24,14 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BT Cycle">
-<meta property="og:title" content="Bitcoin Cycle Dashboard: Rainbow, 200W MA, MVRV Z, Pi Cycle | BT Cycle">
-<meta property="og:description" content="Six cycle charts — rainbow, 200-week MA, Mayer Multiple, MVRV Z-Score, Pi Cycle and halving tracks — plus the Fear &amp; Greed index.">
+<meta property="og:title" content="Bitcoin Cycle Dashboard: Power Law Rainbow, 200W MA, MVRV Z, Pi Cycle | BT Cycle">
+<meta property="og:description" content="Power law rainbow projected to 2030, 200-week MA, Mayer Multiple, MVRV Z-Score, Pi Cycle and Fear &amp; Greed — each with a traffic-light read.">
 <meta property="og:url" content="https://www.bitcyclelab.com/en/">
 <meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bitcoin Cycle Dashboard | BT Cycle">
-<meta name="twitter:description" content="Rainbow, 200-week MA, MVRV Z, Pi Cycle and halving tracks plus the Fear &amp; Greed index in one free dashboard.">
+<meta name="twitter:description" content="Power law rainbow, 200-week MA, MVRV Z, Pi Cycle and Fear &amp; Greed with traffic-light signals in one free dashboard.">
 <meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
 
 <meta name="theme-color" content="#080b12">
@@ -63,9 +63,9 @@
       "inLanguage": "en-US",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "description": "Rainbow chart, 200-week moving average and 4-year SMA, Mayer Multiple, MVRV Z-Score, Pi Cycle Top, halving cycle tracks and the Fear & Greed index on one free dashboard.",
+      "description": "Power law rainbow projected to 2030, the 200-week moving average and 4-year SMA, Mayer Multiple, MVRV Z-Score, Pi Cycle Top and the Fear & Greed index on one free dashboard.",
       "featureList": [
-        "Rainbow chart with 9 bands and the current position",
+        "Power law rainbow with six time-shifted bands, halving markers and the projection to 2030",
         "200-week MA and 4-year SMA heat strip",
         "Mayer Multiple bands",
         "MVRV Z-Score history",
@@ -95,10 +95,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How do I read the rainbow chart?",
+          "name": "How do I read the power law rainbow chart?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The horizontal axis is time and the vertical axis is a log price scale. We fit a log trend to every daily close since 2010 and split the price/trend ratio into nine bands. When the price line sits in the lower blue and green bands, bitcoin trades below its long-term trend; the red bands at the top are where past cycles overheated. It is not a price forecast."
+            "text": "The horizontal axis is time and the vertical axis is a log price scale. We fit a power law (log10 price = a + b·log10 days since genesis) to every daily close, then move that same line 9, 27, 45, 63 and 81 months forward and back in time to draw the bands. Price in the lower purple band or below the Low line means bitcoin trades below its long-term model; the orange and red bands mark where past cycles ran ahead of it. The bands are projected to the end of 2030, and none of this is a price forecast."
           }
         },
         {
@@ -168,8 +168,8 @@
       <span class="eyebrow">Bitcoin Cycle Dashboard</span>
       <h1>Where the Bitcoin cycle <span class="hl">stands</span> right now</h1>
       <p class="hero-lead">
-        Rainbow chart, 200-week and 4-year moving averages, Mayer Multiple, MVRV Z-Score, Pi Cycle and the past halving tracks —
-        six charts used to judge the cycle, on one screen. Price and on-chain data are computed from daily CoinMetrics values.
+        Power law rainbow chart, 200-week and 4-year moving averages, Mayer Multiple, MVRV Z-Score and Pi Cycle —
+        six charts used to judge the cycle, on one screen, each summarised with a traffic-light read. Price and on-chain data are computed from daily CoinMetrics values.
       </p>
 
       <div class="hero-jump">
@@ -213,34 +213,39 @@
         </div>
       </div>
 
+      <p class="cyc-light-key">
+        <i class="cyc-dot" style="background:#22c55e"></i>Cheap · buying zone
+        <i class="cyc-dot" style="background:#eab308"></i>Neutral · watch
+        <i class="cyc-dot" style="background:#ef4444"></i>Overheated · caution
+      </p>
       <div class="cyc-sum-grid">
-        <a class="cyc-sum" href="#rainbow">
-          <span class="cyc-sum-k">Rainbow band</span>
-          <span class="cyc-sum-v" id="sumBandVal">0.81x</span>
-          <span class="cyc-sum-n" id="sumBand">Current band: Still cheap</span>
+        <a class="cyc-sum" id="tile-rainbow" href="#rainbow">
+          <span class="cyc-sum-k"><i class="cyc-dot"></i>Power law band<em class="cyc-tag" id="tagRainbow">Cheap</em></span>
+          <span class="cyc-sum-v" id="sumBandVal">0.32x</span>
+          <span class="cyc-sum-n" id="sumBand">Band: below Low</span>
         </a>
-        <a class="cyc-sum" href="#ma-heat">
-          <span class="cyc-sum-k">vs 200-week MA</span>
+        <a class="cyc-sum" id="tile-ma200w" href="#ma-heat">
+          <span class="cyc-sum-k"><i class="cyc-dot"></i>vs 200-week MA<em class="cyc-tag" id="tagMa200w">Cheap</em></span>
           <span class="cyc-sum-v" id="sumMa200w">0.69x</span>
           <span class="cyc-sum-n">Price ÷ 200-week average</span>
         </a>
-        <a class="cyc-sum" href="#mayer">
-          <span class="cyc-sum-k">Mayer Multiple</span>
+        <a class="cyc-sum" id="tile-mayer" href="#mayer">
+          <span class="cyc-sum-k"><i class="cyc-dot"></i>Mayer Multiple<em class="cyc-tag" id="tagMayer">Cheap</em></span>
           <span class="cyc-sum-v" id="sumMayer">0.67x</span>
           <span class="cyc-sum-n">Price ÷ 200-day MA</span>
         </a>
-        <a class="cyc-sum" href="#mvrv">
-          <span class="cyc-sum-k">MVRV Z-Score</span>
+        <a class="cyc-sum" id="tile-mvrv" href="#mvrv">
+          <span class="cyc-sum-k"><i class="cyc-dot"></i>MVRV Z-Score<em class="cyc-tag" id="tagZ">Cheap</em></span>
           <span class="cyc-sum-v" id="sumZ">-0.14</span>
           <span class="cyc-sum-n">MVRV <span id="sumMvrv">0.92</span> · below 0 = unrealized loss</span>
         </a>
-        <a class="cyc-sum" href="#pi">
-          <span class="cyc-sum-k">Pi Cycle gap</span>
+        <a class="cyc-sum" id="tile-pi" href="#pi">
+          <span class="cyc-sum-k"><i class="cyc-dot"></i>Pi Cycle gap<em class="cyc-tag" id="tagPi">Cheap</em></span>
           <span class="cyc-sum-v" id="sumPi">-49%</span>
           <span class="cyc-sum-n">111-day ÷ (350-day × 2)</span>
         </a>
-        <a class="cyc-sum" href="#sentiment">
-          <span class="cyc-sum-k">Fear &amp; Greed</span>
+        <a class="cyc-sum" id="tile-fng" href="#sentiment">
+          <span class="cyc-sum-k"><i class="cyc-dot"></i>Fear &amp; Greed<em class="cyc-tag" id="tagFng">—</em></span>
           <span class="cyc-sum-v" id="sumFng">5 · Extreme fear</span>
           <span class="cyc-sum-n">alternative.me</span>
         </a>
@@ -257,21 +262,22 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">01 · Rainbow Chart</span>
-          <h2>Rainbow chart — where price sits against its long-term trend</h2>
-          <p>We fit a log trend to every daily close since 2010 and colour nine bands of the price/trend ratio. Lower bands mean cheaper than trend; the top bands are where past cycles overheated.</p>
+          <span class="eyebrow">01 · Power Law Rainbow</span>
+          <h2>Power law rainbow — where price sits against its long-term model</h2>
+          <p>We fit a power law (a log-log regression on days since genesis) to every daily close, then move that same line forward and back in time to draw six bands, projected to the end of 2030 so you can see where the floor and the overheat line are heading.</p>
         </div>
       </div>
       <div class="card">
         <div class="cyc-band-line">
-          <span class="cyc-band-chip" id="bandChip">Current band: Still cheap</span>
-          <span class="cyc-band-sub" id="bandChipSub">0.81x the log trend</span>
+          <span class="cyc-band-chip" id="bandChip">Band: below Low</span>
+          <span class="cyc-band-sub" id="bandChipSub">0.32x the model · 0.68x the Low line</span>
         </div>
-        <div class="chart-box cyc-box" id="rainbowChart" role="img" aria-label="Bitcoin rainbow chart with nine price bands around a log trend and the current position"></div>
+        <div class="chart-box cyc-box" id="rainbowChart" role="img" aria-label="Bitcoin power law rainbow chart with six time-shifted bands, halving lines and the projection to 2030"></div>
         <div class="cyc-legend" id="rainbowLegend"></div>
         <p class="small muted mb-0 mt-2">
-          The bands are not copied from another site: we fit the log-log trend to daily closes from 2010-07-18 to <span id="cycSrcDate">2026.12.10</span>
-          and cut it at fixed price/trend ratios (0.35 · 0.5 · 0.65 · 0.85 · 1.15 · 1.6 · 2.4 · 3.6x). Current position: <strong id="sumBandPct">—</strong>.
+          The bands are not copied from another site: we fit the power law regression to daily closes from 2010-07-18 to <span id="cycSrcDate">2026.12.10</span>
+          and move that same line <strong>9 · 27 · 45 · 63 · 81 months</strong> forward and back along the time axis. Low is the model moved 27 months back, and every band runs to the end of 2030.
+          The dashed vertical lines are halvings (2016.07.09 · 2020.05.11 · 2024.04.20 · 2028.05.16 est.). Current position: <strong id="sumBandPct">—</strong>.
         </p>
       </div>
     </div>
@@ -368,7 +374,7 @@
       <div class="grid grid-3">
         <div class="card">
           <h3>① Price-based</h3>
-          <p class="small muted mb-0">Rainbow, 200-week, Mayer and Pi Cycle use only price and averages. They react fast, but go blunt when the same condition persists. <a href="/en/guides/200-week-moving-average.html">200-week guide →</a></p>
+          <p class="small muted mb-0">The power law rainbow, 200-week, Mayer and Pi Cycle use only price and averages. They react fast, but go blunt when the same condition persists. <a href="/en/guides/200-week-moving-average.html">200-week guide →</a></p>
         </div>
         <div class="card">
           <h3>② On-chain</h3>
@@ -458,8 +464,8 @@
       </div>
       <div class="grid grid-2">
         <div class="card">
-          <h3>How do I read the rainbow chart?</h3>
-          <p class="small muted mb-0">Time on the horizontal axis, log price on the vertical. The lower blue and green bands mean price is below its long-term trend; the red bands are where past cycles overheated. It does not forecast price.</p>
+          <h3>How do I read the power law rainbow chart?</h3>
+          <p class="small muted mb-0">Time on the horizontal axis, log price on the vertical. The power law regression runs through the middle, and each band is that same line moved 18 months further forward or back. The lower purple band and the Low line mean price is below the long-term model; the orange and red bands are where price ran ahead of it. The bands extend to 2030, but none of it forecasts price.</p>
         </div>
         <div class="card">
           <h3>What does a negative MVRV Z-Score mean?</h3>
