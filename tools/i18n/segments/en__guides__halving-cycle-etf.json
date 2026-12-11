@@ -1,0 +1,731 @@
+{
+ "page": "en/guides/halving-cycle-etf.html",
+ "attrs": {
+  "title": "Does Bitcoin's Four-Year Halving Cycle Survive ETFs? | BT Cycle",
+  "meta:description": "Every halving date and block reward, the peak and low that followed, why stock-to-flow went quiet, and what spot ETF flows changed about the cycle.",
+  "meta:author": "Chiyong Kim | BitCycleLab",
+  "meta:og:title": "Does the four-year halving cycle still hold in the ETF era?",
+  "meta:og:description": "Every halving date and block reward, the peak and low that followed, why stock-to-flow went quiet, and what spot ETF flows changed about the cycle.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "Does the four-year halving cycle still hold in the ETF era?",
+  "meta:twitter:description": "Every halving date and block reward, the peak and low that followed, why stock-to-flow went quiet, and what spot ETF flows changed about the cycle."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Contents"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "<span class=\"brand-mark\" aria-hidden=\"true\">₿</span>BT Cycle <span class=\"brand-sub\">BTCYCLE</span>"
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Cycle theory"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "Does the four-year halving cycle still hold in the ETF era?"
+  },
+  {
+   "id": 16,
+   "tag": "div",
+   "en": "\n            <span><a class=\"article-author\" href=\"/en/about.html\">Chiyong Kim | BitCycleLab</a></span><span>·</span>\n            <time datetime=\"2026-12-08\">8 December 2026</time><span>·</span>\n            <span>About 10 minutes</span>\n          "
+  },
+  {
+   "id": 17,
+   "tag": "p",
+   "en": "Last updated: 2026-12-08"
+  },
+  {
+   "id": 18,
+   "tag": "p",
+   "en": "Educational reference only — not financial or investment advice."
+  },
+  {
+   "id": 19,
+   "tag": "p",
+   "en": "\n            \"A peak a year after the halving, the low the year after that\" held broadly at the 2013, 2017, 2021 and\n            2025 tops. But since US spot ETFs arrived in 2024 and the decline after the 2025 peak became\n            <strong>the longest on record</strong>, people argue over whether the four-year cycle still means anything.\n            This guide puts the halving timeline and the post-ETF flows side by side and sets out both cases.\n          "
+  },
+  {
+   "id": 20,
+   "tag": "div",
+   "en": "\n            <a class=\"btn btn-sm\" href=\"/en/halving.html\">Open the halving &amp; cycle dashboard →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/guides/halving-cycle-timing.html\">Compare halving-to-peak dates →</a>\n          "
+  },
+  {
+   "id": 21,
+   "tag": "h2",
+   "en": "1. What a halving is, and why it makes a cycle"
+  },
+  {
+   "id": 22,
+   "tag": "p",
+   "en": "\n            Bitcoin produces a block about every ten minutes and pays the miner in new bitcoin. That reward\n            <strong>halves every 210,000 blocks, roughly four years</strong>. That is the halving.\n          "
+  },
+  {
+   "id": 23,
+   "tag": "caption",
+   "en": "Every halving, its date and its block reward"
+  },
+  {
+   "id": 24,
+   "tag": "th",
+   "en": "Halving"
+  },
+  {
+   "id": 25,
+   "tag": "th",
+   "en": "Date"
+  },
+  {
+   "id": 26,
+   "tag": "th",
+   "en": "Block reward"
+  },
+  {
+   "id": 27,
+   "tag": "th",
+   "en": "New supply per day (approx.)"
+  },
+  {
+   "id": 28,
+   "tag": "td",
+   "en": "1st"
+  },
+  {
+   "id": 29,
+   "tag": "td",
+   "en": "28 November 2012"
+  },
+  {
+   "id": 30,
+   "tag": "td",
+   "en": "50 → 25 BTC"
+  },
+  {
+   "id": 31,
+   "tag": "td",
+   "en": "7,200 → 3,600 BTC"
+  },
+  {
+   "id": 32,
+   "tag": "td",
+   "en": "2nd"
+  },
+  {
+   "id": 33,
+   "tag": "td",
+   "en": "9 July 2016"
+  },
+  {
+   "id": 34,
+   "tag": "td",
+   "en": "25 → 12.5 BTC"
+  },
+  {
+   "id": 35,
+   "tag": "td",
+   "en": "3,600 → 1,800 BTC"
+  },
+  {
+   "id": 36,
+   "tag": "td",
+   "en": "3rd"
+  },
+  {
+   "id": 37,
+   "tag": "td",
+   "en": "11 May 2020"
+  },
+  {
+   "id": 38,
+   "tag": "td",
+   "en": "12.5 → 6.25 BTC"
+  },
+  {
+   "id": 39,
+   "tag": "td",
+   "en": "1,800 → 900 BTC"
+  },
+  {
+   "id": 40,
+   "tag": "td",
+   "en": "4th"
+  },
+  {
+   "id": 41,
+   "tag": "td",
+   "en": "20 April 2024"
+  },
+  {
+   "id": 42,
+   "tag": "td",
+   "en": "6.25 → 3.125 BTC"
+  },
+  {
+   "id": 43,
+   "tag": "td",
+   "en": "900 → 450 BTC"
+  },
+  {
+   "id": 44,
+   "tag": "td",
+   "en": "5th (expected)"
+  },
+  {
+   "id": 45,
+   "tag": "td",
+   "en": "Around 2028"
+  },
+  {
+   "id": 46,
+   "tag": "td",
+   "en": "3.125 → 1.5625 BTC"
+  },
+  {
+   "id": 47,
+   "tag": "td",
+   "en": "450 → 225 BTC"
+  },
+  {
+   "id": 48,
+   "tag": "div",
+   "en": "Daily issuance assumes ten-minute blocks; hashrate and difficulty adjustment move it."
+  },
+  {
+   "id": 49,
+   "tag": "p",
+   "en": "\n            When new supply halves, demand unchanged, price should feel upward pressure. The traditional reading is that\n            the supply shock works through over the months after a halving and the cycle peak forms later.\n            Bear in mind, though, that <strong>450 bitcoin a day — roughly $20 million — is under 1% of daily turnover.</strong>\n            The supply shock alone is not a mechanism for a tenfold price move.\n          "
+  },
+  {
+   "id": 50,
+   "tag": "h2",
+   "en": "2. The cycle timeline so far"
+  },
+  {
+   "id": 51,
+   "tag": "caption",
+   "en": "Time from each halving to its peak and from that peak to the low"
+  },
+  {
+   "id": 52,
+   "tag": "th",
+   "en": "Halving"
+  },
+  {
+   "id": 53,
+   "tag": "th",
+   "en": "Peak"
+  },
+  {
+   "id": 54,
+   "tag": "th",
+   "en": "Halving → peak"
+  },
+  {
+   "id": 55,
+   "tag": "th",
+   "en": "Low"
+  },
+  {
+   "id": 56,
+   "tag": "th",
+   "en": "Peak → low"
+  },
+  {
+   "id": 57,
+   "tag": "td",
+   "en": "Nov 2012"
+  },
+  {
+   "id": 58,
+   "tag": "td",
+   "en": "4 Dec 2013 ($1,163)"
+  },
+  {
+   "id": 59,
+   "tag": "td",
+   "en": "About 371 days"
+  },
+  {
+   "id": 60,
+   "tag": "td",
+   "en": "14 Jan 2015 ($152)"
+  },
+  {
+   "id": 61,
+   "tag": "td",
+   "en": "406 days"
+  },
+  {
+   "id": 62,
+   "tag": "td",
+   "en": "Jul 2016"
+  },
+  {
+   "id": 63,
+   "tag": "td",
+   "en": "17 Dec 2017 ($19,783)"
+  },
+  {
+   "id": 64,
+   "tag": "td",
+   "en": "About 526 days"
+  },
+  {
+   "id": 65,
+   "tag": "td",
+   "en": "15 Dec 2018 ($3,122)"
+  },
+  {
+   "id": 66,
+   "tag": "td",
+   "en": "363 days"
+  },
+  {
+   "id": 67,
+   "tag": "td",
+   "en": "May 2020"
+  },
+  {
+   "id": 68,
+   "tag": "td",
+   "en": "10 Nov 2021 ($69,000)"
+  },
+  {
+   "id": 69,
+   "tag": "td",
+   "en": "About 548 days"
+  },
+  {
+   "id": 70,
+   "tag": "td",
+   "en": "21 Nov 2022 ($15,476)"
+  },
+  {
+   "id": 71,
+   "tag": "td",
+   "en": "376 days"
+  },
+  {
+   "id": 72,
+   "tag": "td",
+   "en": "Apr 2024"
+  },
+  {
+   "id": 73,
+   "tag": "td",
+   "en": "6 Oct 2025 ($126,080)"
+  },
+  {
+   "id": 74,
+   "tag": "td",
+   "en": "About 534 days"
+  },
+  {
+   "id": 75,
+   "tag": "td",
+   "en": "5 Dec 2026 ($40,832)"
+  },
+  {
+   "id": 76,
+   "tag": "td",
+   "en": "425 days"
+  },
+  {
+   "id": 77,
+   "tag": "div",
+   "en": "Representative intraday highs and lows; exchanges differ by a few hundred dollars."
+  },
+  {
+   "id": 78,
+   "tag": "p",
+   "en": "Three regularities stand out."
+  },
+  {
+   "id": 79,
+   "tag": "li",
+   "en": "<strong>The peak came 12 to 18 months after the halving</strong> (371 to 548 days). The 2025 peak at 534 days sits inside that range."
+  },
+  {
+   "id": 80,
+   "tag": "li",
+   "en": "<strong>The decline lasted 360 to 410 days</strong> each time. This one has passed 411 days and is the longest yet."
+  },
+  {
+   "id": 81,
+   "tag": "li",
+   "en": "<strong>The peak multiple shrank.</strong> Measured from the pre-halving low, the 2013 peak was about 90×, 2017 about 30×, 2021 about 7× and 2025 about 4×. Shrinking multiples are what a growing market cap should produce."
+  },
+  {
+   "id": 82,
+   "tag": "h2",
+   "en": "3. Why stock-to-flow went quiet"
+  },
+  {
+   "id": 83,
+   "tag": "p",
+   "en": "\n            Around 2020 the stock-to-flow (S2F) model was everywhere. It explained price by the ratio of existing stock\n            to new supply and projected $100,000 to $280,000 by 2021. In the 2022 bear market price fell into the\n            mid-teens of thousands, far off the path the model drew.\n          "
+  },
+  {
+   "id": 84,
+   "tag": "p",
+   "en": "\n            The reason is plain: <strong>S2F ignores demand.</strong> \"Less supply means a higher price\" only holds while\n            demand is constant. Rate rises, shrinking liquidity and the collapse of a large exchange cannot be explained\n            by a supply model. S2F is now treated as background reading, not a basis for decisions.\n          "
+  },
+  {
+   "id": 85,
+   "tag": "h2",
+   "en": "4. What spot ETFs changed"
+  },
+  {
+   "id": 86,
+   "tag": "p",
+   "en": "\n            Since US spot bitcoin ETFs were approved in January 2024, the market's flow structure has changed.\n          "
+  },
+  {
+   "id": 87,
+   "tag": "h3",
+   "en": "① Who is buying has changed"
+  },
+  {
+   "id": 88,
+   "tag": "p",
+   "en": "\n            Retail inflows used to make the cycle. Today institutional and adviser money via ETFs is one pillar, and it\n            moves on <strong>portfolio weights and rebalancing rules</strong> rather than emotion.\n          "
+  },
+  {
+   "id": 89,
+   "tag": "h3",
+   "en": "② Declines and rebounds both got gentler"
+  },
+  {
+   "id": 90,
+   "tag": "p",
+   "en": "\n            Institutional money does not sell everything in a panic; it trims and waits. That shallows the crash but also\n            weakens the bounce from the low. November 2026 brought a single day near −$10,000, yet the month as a whole\n            was a slow decline.\n          "
+  },
+  {
+   "id": 91,
+   "tag": "h3",
+   "en": "③ ETF flows became the new leading indicator"
+  },
+  {
+   "id": 92,
+   "tag": "p",
+   "en": "\n            November 2026 saw roughly $6 billion of net outflows from US spot ETFs — far more than miners sold in the same\n            period. Some analysis now argues that <strong>ETF flows turning positive</strong> may be a stronger bottom\n            signal than <a href=\"/en/guides/puell-multiple.html\">miner capitulation</a>.\n          "
+  },
+  {
+   "id": 93,
+   "tag": "h2",
+   "en": "5. \"The four-year cycle is over\" vs \"it still holds\""
+  },
+  {
+   "id": 94,
+   "tag": "h3",
+   "en": "The cycle is over"
+  },
+  {
+   "id": 95,
+   "tag": "li",
+   "en": "New issuance is a negligible share of total supply"
+  },
+  {
+   "id": 96,
+   "tag": "li",
+   "en": "ETF and institutional money react to rates and liquidity instead"
+  },
+  {
+   "id": 97,
+   "tag": "li",
+   "en": "Correlation with the Nasdaq has risen, so the macro cycle dominates"
+  },
+  {
+   "id": 98,
+   "tag": "li",
+   "en": "This decline is the longest on record — outside the old pattern"
+  },
+  {
+   "id": 99,
+   "tag": "h3",
+   "en": "The cycle still holds"
+  },
+  {
+   "id": 100,
+   "tag": "li",
+   "en": "The peak came 12–18 months after the halving in all four cycles"
+  },
+  {
+   "id": 101,
+   "tag": "li",
+   "en": "The 360–410 day decline held broadly too"
+  },
+  {
+   "id": 102,
+   "tag": "li",
+   "en": "Miner economics (cost, hashrate) still move with the cycle"
+  },
+  {
+   "id": 103,
+   "tag": "li",
+   "en": "The supply shock is smaller, but still works as a psychological catalyst"
+  },
+  {
+   "id": 104,
+   "tag": "p",
+   "en": "\n            Neither side can be settled today. What both accept is that <strong>the decline after a peak has now run more\n            than a year</strong>. If the cycle is gone, macro and flows matter more from here; if it holds, the time axis\n            does. Either way the one shared conclusion is <strong>not to bet everything on a single theory</strong>.\n          "
+  },
+  {
+   "id": 105,
+   "tag": "h2",
+   "en": "6. So what should an investor watch"
+  },
+  {
+   "id": 106,
+   "tag": "li",
+   "en": "<strong>Time</strong> — days since the peak. It took 425 days, past the 360–410 day window in which past lows formed."
+  },
+  {
+   "id": 107,
+   "tag": "li",
+   "en": "<strong>Drawdown</strong> — around -62% from the high, shallower than the -78% to -87% of past cycles. See the <a href=\"/en/guides/bitcoin-mdd-bear-market.html\">MDD guide</a>."
+  },
+  {
+   "id": 108,
+   "tag": "li",
+   "en": "<strong>Flows</strong> — ETF net creations and redemptions, and stablecoin supply."
+  },
+  {
+   "id": 109,
+   "tag": "li",
+   "en": "<strong>Macro</strong> — the direction of policy rates, liquidity measures, Nasdaq correlation."
+  },
+  {
+   "id": 110,
+   "tag": "li",
+   "en": "<strong>Rules</strong> — decide <em>your staged buying and cash weight</em> first, before any of the above."
+  },
+  {
+   "id": 111,
+   "tag": "p",
+   "en": "\n            The site's <a href=\"/en/\">dashboard</a> calculates the time axis and the drawdown live, and the\n            <a href=\"/en/bottom.html#bottom-score\">bottom similarity score</a> tracks five indicators together. Cycle theory is a map\n            for direction; the decisions are made by rules.\n          "
+  },
+  {
+   "id": 112,
+   "tag": "div",
+   "en": "\n            <strong>Important</strong> — This article is for information only and is not investment advice.\n            Past cycle patterns are not guaranteed to repeat, and the figures are reference values compiled from public\n            sources. Crypto assets can lose their entire value; every decision is yours.\n          "
+  },
+  {
+   "id": 113,
+   "tag": "p",
+   "en": "<span class=\"upd\">Last updated: 2026-12-08</span><span>Educational reference only — not financial or investment advice.</span>"
+  },
+  {
+   "id": 114,
+   "tag": "h2",
+   "en": "Read next"
+  },
+  {
+   "id": 115,
+   "tag": "div",
+   "en": "\n            <a class=\"related-item\" href=\"/en/guides/bitcoin-mdd-bear-market.html\"><span>GUIDE 01</span><strong>Bitcoin MDD — drawdown from the high and what recovery takes</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/puell-multiple.html\"><span>GUIDE 03</span><strong>The Puell Multiple: miner revenue and the capitulation zone</strong></a>\n            <a class=\"related-item\" href=\"/en/bottom.html#cycles\"><span>TOOL</span><strong>Compare every past bear market live</strong></a>\n          "
+  },
+  {
+   "id": 116,
+   "tag": "h4",
+   "en": "Contents"
+  },
+  {
+   "id": 117,
+   "tag": "li",
+   "en": "<a href=\"#halving\">1. What a halving is, and why it makes a cycle</a>"
+  },
+  {
+   "id": 118,
+   "tag": "li",
+   "en": "<a href=\"#timeline\">2. The cycle timeline so far</a>"
+  },
+  {
+   "id": 119,
+   "tag": "li",
+   "en": "<a href=\"#s2f\">3. Why stock-to-flow went quiet</a>"
+  },
+  {
+   "id": 120,
+   "tag": "li",
+   "en": "<a href=\"#etf\">4. What spot ETFs changed</a>"
+  },
+  {
+   "id": 121,
+   "tag": "li",
+   "en": "<a href=\"#debate\">5. \"The four-year cycle is over\" vs \"it still holds\"</a>"
+  },
+  {
+   "id": 122,
+   "tag": "li",
+   "en": "<a href=\"#practical\">6. So what should an investor watch</a>"
+  },
+  {
+   "id": 123,
+   "tag": "p",
+   "en": "Days since the peak, drawdown and the next halving countdown."
+  },
+  {
+   "id": 124,
+   "tag": "p",
+   "en": "<a href=\"/en/halving.html\">Open the halving dashboard →</a>"
+  },
+  {
+   "id": 125,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 126,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 127,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 128,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak dashboard</a>"
+  },
+  {
+   "id": 129,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 130,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 131,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 132,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 133,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 134,
+   "tag": "h4",
+   "en": "Guides"
+  },
+  {
+   "id": 135,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">All guides</a>"
+  },
+  {
+   "id": 136,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/bitcoin-mdd-bear-market.html\">Drawdown &amp; bear markets</a>"
+  },
+  {
+   "id": 137,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/200-week-moving-average.html\">200-week moving average</a>"
+  },
+  {
+   "id": 138,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/fibonacci-retracement.html\">Fibonacci retracement</a>"
+  },
+  {
+   "id": 139,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/halving-cycle-timing.html\">Halving cycle timing</a>"
+  },
+  {
+   "id": 140,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/profit-taking-playbook.html\">Staged profit taking</a>"
+  },
+  {
+   "id": 141,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 142,
+   "tag": "div",
+   "en": "\n      <span>Operator: Kim Chiyong · Data: CoinGecko, alternative.me, mempool.space, Coinbase</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">About</a></span>\n    "
+  }
+ ]
+}

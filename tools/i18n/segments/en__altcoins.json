@@ -1,0 +1,1613 @@
+{
+ "page": "en/altcoins.html",
+ "attrs": {
+  "title": "Top 30 Altcoins by Market Cap: 10-Day Returns &amp; Risk | BT Cycle",
+  "meta:description": "The 30 largest altcoins by market cap: live ranking, 10-day returns, drawdown from ATH, Bitcoin dominance and FDV dilution risk. USD and KRW.",
+  "meta:keywords": "altcoin ranking, top 30 altcoins, altcoin market cap, 10 day return, altcoin risk, FDV, token unlock, bitcoin dominance, altseason",
+  "meta:author": "Chiyong Kim | BT Cycle operator",
+  "meta:og:title": "Top 30 Altcoins by Market Cap: 10-Day Returns &amp; Risk | BT Cycle",
+  "meta:og:description": "The 30 largest altcoins by market cap: live ranking, 10-day returns, drawdown from ATH, Bitcoin dominance and FDV dilution risk. USD and KRW.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "Altcoin Market Cap Top 30",
+  "meta:twitter:description": "The 30 largest altcoins by market cap: live ranking, 10-day returns, drawdown from ATH, Bitcoin dominance and FDV dilution risk. USD and KRW."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Sort by",
+  "Currency",
+  "Category",
+  "Search coins",
+  "10-day trend",
+  "Bitcoin dominance from 2013 to now",
+  "Search name or ticker"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "\n      <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n      BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n    "
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Altcoin Top 30"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "Top <span class=\"hl\">30 altcoins</span> &amp; 10-day returns"
+  },
+  {
+   "id": 16,
+   "tag": "p",
+   "en": "\n        The <strong>30 largest altcoins by market cap</strong>, with Bitcoin and stablecoins removed, ranked live.\n        Compare price, market cap, the last 10 days of return and the drawdown from the all-time high in one table —\n        then read the <strong>risks you must check before buying any altcoin</strong>.\n      "
+  },
+  {
+   "id": 17,
+   "tag": "div",
+   "en": "\n        <span class=\"hv-fact\">Scope <strong>30 altcoins</strong></span>\n        <span class=\"hv-fact\">Baseline <strong id=\"altBasisFact\">Dec 1, 2026 close</strong></span>\n        <span class=\"hv-fact\">Refresh <strong>every 3 min</strong></span>\n        <span class=\"hv-fact\">Currency <strong>USD · KRW</strong></span>\n      "
+  },
+  {
+   "id": 18,
+   "tag": "div",
+   "en": "\n          <span class=\"k\">Up over 10 days</span>\n          <span class=\"v\" id=\"altKpiUp\">1 / 30</span>\n          <span class=\"s\" id=\"altKpiUpSub\">up out of 30</span>\n        "
+  },
+  {
+   "id": 19,
+   "tag": "div",
+   "en": "\n          <span class=\"k\">10-day median</span>\n          <span class=\"v\" id=\"altKpiMedian\">-14.04%</span>\n          <span class=\"s\">median of 30 returns</span>\n        "
+  },
+  {
+   "id": 20,
+   "tag": "div",
+   "en": "\n          <span class=\"k\">Top gainer (10d)</span>\n          <span class=\"v\" id=\"altKpiBest\">+79.72%</span>\n          <span class=\"s\" id=\"altKpiBestSub\">BTW</span>\n        "
+  },
+  {
+   "id": 21,
+   "tag": "div",
+   "en": "\n          <span class=\"k\">Bitcoin dominance</span>\n          <span class=\"v\" id=\"altKpiDom\">54.0%</span>\n          <span class=\"s\" id=\"altKpiDomSub\">higher is worse for altcoins</span>\n        "
+  },
+  {
+   "id": 22,
+   "tag": "span",
+   "en": "01 · Read this first"
+  },
+  {
+   "id": 23,
+   "tag": "h2",
+   "en": "Altcoins are far riskier than Bitcoin"
+  },
+  {
+   "id": 24,
+   "tag": "p",
+   "en": "Check these four points before you read the table. A good-looking number does not make the risk go away."
+  },
+  {
+   "id": 25,
+   "tag": "h2",
+   "en": "Warning — altcoin investing demands real caution"
+  },
+  {
+   "id": 26,
+   "tag": "p",
+   "en": "\n              Altcoins rise much more and collapse much harder than Bitcoin. <strong>Even top-30 coins are no exception</strong>,\n              and losing most of the principal has happened again and again.\n            "
+  },
+  {
+   "id": 27,
+   "tag": "li",
+   "en": "\n            <b>1. Volatility is different</b>\n            In past bear markets, large altcoins fell <strong>80% to 99%</strong> from their highs — deeper than Bitcoin's\n            70–85%, and slower to recover.\n          "
+  },
+  {
+   "id": 28,
+   "tag": "li",
+   "en": "\n            <b>2. Supply keeps unlocking — FDV dilution</b>\n            When circulating market cap is only a fraction of FDV, more supply is coming. Unlocks, foundation wallets and\n            early-investor allocations can dilute the price.\n          "
+  },
+  {
+   "id": 29,
+   "tag": "li",
+   "en": "\n            <b>3. Delisting and drained liquidity</b>\n            Thinner order books mean a modest sell moves the price hard, and a delisting can make it impossible to recover\n            your principal at all.\n          "
+  },
+  {
+   "id": 30,
+   "tag": "li",
+   "en": "\n            <b>4. Rising Bitcoin dominance drags altcoins down</b>\n            In risk-off phases capital moves into Bitcoin. When dominance climbs, altcoins usually fall harder than Bitcoin.\n          "
+  },
+  {
+   "id": 31,
+   "tag": "h3",
+   "en": "Five checks before you buy an altcoin"
+  },
+  {
+   "id": 32,
+   "tag": "h3",
+   "en": "Return vs Bitcoin"
+  },
+  {
+   "id": 33,
+   "tag": "p",
+   "en": "Compare the same period with Bitcoin. If the altcoin did worse, holding it is hard to justify."
+  },
+  {
+   "id": 34,
+   "tag": "h3",
+   "en": "Market cap vs FDV"
+  },
+  {
+   "id": 35,
+   "tag": "p",
+   "en": "Check what share of FDV is already circulating. The bigger the gap, the more supply is still to come. It is shown under the market cap."
+  },
+  {
+   "id": 36,
+   "tag": "h3",
+   "en": "Unlock schedule"
+  },
+  {
+   "id": 37,
+   "tag": "p",
+   "en": "Know the dates and size of token unlocks. Large unlocks can weigh on price."
+  },
+  {
+   "id": 38,
+   "tag": "h3",
+   "en": "Revenue and survival"
+  },
+  {
+   "id": 39,
+   "tag": "p",
+   "en": "Does the project earn fees? Can the foundation fund itself for years? A coin upheld only by price appreciation rarely lasts."
+  },
+  {
+   "id": 40,
+   "tag": "h3",
+   "en": "Small size, spread, stop-loss"
+  },
+  {
+   "id": 41,
+   "tag": "p",
+   "en": "Only put in money you can lose, spread across coins, and write down a stop-loss level before buying."
+  },
+  {
+   "id": 42,
+   "tag": "span",
+   "en": "02 · Live ranking"
+  },
+  {
+   "id": 43,
+   "tag": "h2",
+   "en": "Top 30 altcoins by market cap"
+  },
+  {
+   "id": 44,
+   "tag": "p",
+   "en": "\n            Ranked by market cap, with Bitcoin, stablecoins and gold tokens excluded.\n            The 10-day return is <strong>(current price / close 10 days ago - 1)</strong>.\n            KRW uses the same shared rate as the other pages. <span class=\"fx-note\" id=\"fxSource\">₩1,326 per USD · from CoinGecko quotes · Dec 10, 2026 close</span>\n          "
+  },
+  {
+   "id": 45,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"altSort\" value=\"cap\" checked><span>Market cap</span>"
+  },
+  {
+   "id": 46,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"altSort\" value=\"ret\"><span>10-day return</span>"
+  },
+  {
+   "id": 47,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"altSort\" value=\"dd\"><span>Drawdown</span>"
+  },
+  {
+   "id": 48,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"altCur\" value=\"usd\" checked><span>USD</span>"
+  },
+  {
+   "id": 49,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"altCur\" value=\"krw\"><span>KRW</span>"
+  },
+  {
+   "id": 50,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"altCat\" value=\"all\" checked><span>All</span>"
+  },
+  {
+   "id": 51,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"altCat\" value=\"l1\"><span>L1/Infra</span>"
+  },
+  {
+   "id": 52,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"altCat\" value=\"defi\"><span>DeFi</span>"
+  },
+  {
+   "id": 53,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"altCat\" value=\"ai\"><span>AI/Data</span>"
+  },
+  {
+   "id": 54,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"altCat\" value=\"risk\"><span>Meme/Risk</span>"
+  },
+  {
+   "id": 55,
+   "tag": "div",
+   "en": "\n        <span class=\"dot\" id=\"altStatusDot\"></span>\n        <span id=\"altStatusText\">Saved snapshot · updated 2026-12-11</span>\n      "
+  },
+  {
+   "id": 56,
+   "tag": "caption",
+   "en": "Rank, price, market cap, 10-day return, 24-hour change and drawdown from the all-time high for the 30 largest altcoins"
+  },
+  {
+   "id": 57,
+   "tag": "th",
+   "en": "Coin"
+  },
+  {
+   "id": 58,
+   "tag": "th",
+   "en": "Price"
+  },
+  {
+   "id": 59,
+   "tag": "th",
+   "en": "Market cap"
+  },
+  {
+   "id": 60,
+   "tag": "th",
+   "en": "10d"
+  },
+  {
+   "id": 61,
+   "tag": "th",
+   "en": "24h"
+  },
+  {
+   "id": 62,
+   "tag": "th",
+   "en": "vs ATH"
+  },
+  {
+   "id": 63,
+   "tag": "th",
+   "en": "10-day trend"
+  },
+  {
+   "id": 64,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">1</span>"
+  },
+  {
+   "id": 65,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">ETH</span><span><span class=\"alt-nm\">ETH </span><span class=\"alt-sub\">Ethereum · L1 · smart contracts</span></span>"
+  },
+  {
+   "id": 66,
+   "tag": "td",
+   "en": "<span class=\"num\">$176.3B</span><span class=\"alt-cap-sub\">FDV $176.3B</span>"
+  },
+  {
+   "id": 67,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">2</span>"
+  },
+  {
+   "id": 68,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">BNB</span><span><span class=\"alt-nm\">BNB </span><span class=\"alt-sub\">BNB · L1 · exchange chain</span></span>"
+  },
+  {
+   "id": 69,
+   "tag": "td",
+   "en": "<span class=\"num\">$58.0B</span><span class=\"alt-cap-sub\">FDV $58.0B</span>"
+  },
+  {
+   "id": 70,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">3</span>"
+  },
+  {
+   "id": 71,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">XRP</span><span><span class=\"alt-nm\">XRP </span><span class=\"alt-sub\">XRP · L1 · payments</span></span>"
+  },
+  {
+   "id": 72,
+   "tag": "td",
+   "en": "<span class=\"num\">$48.9B</span><span class=\"alt-cap-sub\">FDV $76.8B · circ 64%</span>"
+  },
+  {
+   "id": 73,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">4</span>"
+  },
+  {
+   "id": 74,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">SOL</span><span><span class=\"alt-nm\">SOL </span><span class=\"alt-sub\">Solana · L1 · high-throughput chain</span></span>"
+  },
+  {
+   "id": 75,
+   "tag": "td",
+   "en": "<span class=\"num\">$33.8B</span><span class=\"alt-cap-sub\">FDV $36.4B · circ 93%</span>"
+  },
+  {
+   "id": 76,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">5</span>"
+  },
+  {
+   "id": 77,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">TRX</span><span><span class=\"alt-nm\">TRX </span><span class=\"alt-sub\">TRON · L1 · TRON</span></span>"
+  },
+  {
+   "id": 78,
+   "tag": "td",
+   "en": "<span class=\"num\">$25.6B</span><span class=\"alt-cap-sub\">FDV $25.6B</span>"
+  },
+  {
+   "id": 79,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">6</span>"
+  },
+  {
+   "id": 80,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">HYPE</span><span><span class=\"alt-nm\">HYPE <span class=\"alt-badge\">high risk</span></span><span class=\"alt-sub\">Hyperliquid · L1 · on-chain exchange</span></span>"
+  },
+  {
+   "id": 81,
+   "tag": "td",
+   "en": "<span class=\"num\">$13.9B</span><span class=\"alt-cap-sub\">FDV $55.6B · circ 25%</span>"
+  },
+  {
+   "id": 82,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">7</span>"
+  },
+  {
+   "id": 83,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">ZEC</span><span><span class=\"alt-nm\">ZEC </span><span class=\"alt-sub\">Zcash · Privacy coin</span></span>"
+  },
+  {
+   "id": 84,
+   "tag": "td",
+   "en": "<span class=\"num\">$12.2B</span><span class=\"alt-cap-sub\">FDV $12.2B</span>"
+  },
+  {
+   "id": 85,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">8</span>"
+  },
+  {
+   "id": 86,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">LEO</span><span><span class=\"alt-nm\">LEO <span class=\"alt-badge\">thin liquidity</span></span><span class=\"alt-sub\">LEO Token · Exchange token</span></span>"
+  },
+  {
+   "id": 87,
+   "tag": "td",
+   "en": "<span class=\"num\">$8.5B</span><span class=\"alt-cap-sub\">FDV $9.1B · circ 93%</span>"
+  },
+  {
+   "id": 88,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">9</span>"
+  },
+  {
+   "id": 89,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">DOGE</span><span><span class=\"alt-nm\">DOGE <span class=\"alt-badge is-meme\">meme · high vol</span></span><span class=\"alt-sub\">Dogecoin · Meme · the original</span></span>"
+  },
+  {
+   "id": 90,
+   "tag": "td",
+   "en": "<span class=\"num\">$7.3B</span><span class=\"alt-cap-sub\">FDV $7.3B</span>"
+  },
+  {
+   "id": 91,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">10</span>"
+  },
+  {
+   "id": 92,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">XMR</span><span><span class=\"alt-nm\">XMR </span><span class=\"alt-sub\">Monero · Privacy · Monero</span></span>"
+  },
+  {
+   "id": 93,
+   "tag": "td",
+   "en": "<span class=\"num\">$6.1B</span><span class=\"alt-cap-sub\">FDV $6.1B</span>"
+  },
+  {
+   "id": 94,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">11</span>"
+  },
+  {
+   "id": 95,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">LINK</span><span><span class=\"alt-nm\">LINK </span><span class=\"alt-sub\">Chainlink · Oracle · data</span></span>"
+  },
+  {
+   "id": 96,
+   "tag": "td",
+   "en": "<span class=\"num\">$5.4B</span><span class=\"alt-cap-sub\">FDV $7.0B · circ 77%</span>"
+  },
+  {
+   "id": 97,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">12</span>"
+  },
+  {
+   "id": 98,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">ADA</span><span><span class=\"alt-nm\">ADA </span><span class=\"alt-sub\">Cardano · L1 · Cardano</span></span>"
+  },
+  {
+   "id": 99,
+   "tag": "td",
+   "en": "<span class=\"num\">$4.7B</span><span class=\"alt-cap-sub\">FDV $5.6B · circ 84%</span>"
+  },
+  {
+   "id": 100,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">13</span>"
+  },
+  {
+   "id": 101,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">XLM</span><span><span class=\"alt-nm\">XLM </span><span class=\"alt-sub\">Stellar · L1 · payments</span></span>"
+  },
+  {
+   "id": 102,
+   "tag": "td",
+   "en": "<span class=\"num\">$4.2B</span><span class=\"alt-cap-sub\">FDV $5.9B · circ 71%</span>"
+  },
+  {
+   "id": 103,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">14</span>"
+  },
+  {
+   "id": 104,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">BCH</span><span><span class=\"alt-nm\">BCH </span><span class=\"alt-sub\">Bitcoin Cash · L1 · Bitcoin fork</span></span>"
+  },
+  {
+   "id": 105,
+   "tag": "td",
+   "en": "<span class=\"num\">$3.7B</span><span class=\"alt-cap-sub\">FDV $3.7B</span>"
+  },
+  {
+   "id": 106,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">15</span>"
+  },
+  {
+   "id": 107,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">NEAR</span><span><span class=\"alt-nm\">NEAR </span><span class=\"alt-sub\">NEAR Protocol · L1 · AI-friendly chain</span></span>"
+  },
+  {
+   "id": 108,
+   "tag": "td",
+   "en": "<span class=\"num\">$3.4B</span><span class=\"alt-cap-sub\">FDV $3.4B</span>"
+  },
+  {
+   "id": 109,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">16</span>"
+  },
+  {
+   "id": 110,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">LTC</span><span><span class=\"alt-nm\">LTC </span><span class=\"alt-sub\">Litecoin · Payments · Bitcoin fork</span></span>"
+  },
+  {
+   "id": 111,
+   "tag": "td",
+   "en": "<span class=\"num\">$2.9B</span><span class=\"alt-cap-sub\">FDV $2.9B</span>"
+  },
+  {
+   "id": 112,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">17</span>"
+  },
+  {
+   "id": 113,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">BTW</span><span><span class=\"alt-nm\">BTW <span class=\"alt-badge\">high risk</span></span><span class=\"alt-sub\">Bitway · New listing · high dilution</span></span>"
+  },
+  {
+   "id": 114,
+   "tag": "td",
+   "en": "<span class=\"num\">$2.9B</span><span class=\"alt-cap-sub\">FDV $40.0B · circ 7%</span>"
+  },
+  {
+   "id": 115,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">18</span>"
+  },
+  {
+   "id": 116,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">CC</span><span><span class=\"alt-nm\">CC <span class=\"alt-badge\">thin liquidity</span></span><span class=\"alt-sub\">Canton · Institutional chain</span></span>"
+  },
+  {
+   "id": 117,
+   "tag": "td",
+   "en": "<span class=\"num\">$2.8B</span><span class=\"alt-cap-sub\">FDV $2.8B</span>"
+  },
+  {
+   "id": 118,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">19</span>"
+  },
+  {
+   "id": 119,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">AVAX</span><span><span class=\"alt-nm\">AVAX </span><span class=\"alt-sub\">Avalanche · L1 · subnets</span></span>"
+  },
+  {
+   "id": 120,
+   "tag": "td",
+   "en": "<span class=\"num\">$2.5B</span><span class=\"alt-cap-sub\">FDV $2.6B · circ 95%</span>"
+  },
+  {
+   "id": 121,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">20</span>"
+  },
+  {
+   "id": 122,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">SUI</span><span><span class=\"alt-nm\">SUI </span><span class=\"alt-sub\">Sui · L1 · Move language</span></span>"
+  },
+  {
+   "id": 123,
+   "tag": "td",
+   "en": "<span class=\"num\">$2.4B</span><span class=\"alt-cap-sub\">FDV $5.7B · circ 42%</span>"
+  },
+  {
+   "id": 124,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">21</span>"
+  },
+  {
+   "id": 125,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">UNI</span><span><span class=\"alt-nm\">UNI </span><span class=\"alt-sub\">Uniswap · DeFi · DEX</span></span>"
+  },
+  {
+   "id": 126,
+   "tag": "td",
+   "en": "<span class=\"num\">$2.3B</span><span class=\"alt-cap-sub\">FDV $3.3B · circ 69%</span>"
+  },
+  {
+   "id": 127,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">22</span>"
+  },
+  {
+   "id": 128,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">GRAM</span><span><span class=\"alt-nm\">GRAM <span class=\"alt-badge\">high risk</span></span><span class=\"alt-sub\">Gram (prev. Toncoin) · L1 · Telegram ecosystem</span></span>"
+  },
+  {
+   "id": 129,
+   "tag": "td",
+   "en": "<span class=\"num\">$2.2B</span><span class=\"alt-cap-sub\">FDV $4.1B · circ 55%</span>"
+  },
+  {
+   "id": 130,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">23</span>"
+  },
+  {
+   "id": 131,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">HBAR</span><span><span class=\"alt-nm\">HBAR </span><span class=\"alt-sub\">Hedera · L1 · enterprise hashgraph</span></span>"
+  },
+  {
+   "id": 132,
+   "tag": "td",
+   "en": "<span class=\"num\">$2.1B</span><span class=\"alt-cap-sub\">FDV $2.3B · circ 89%</span>"
+  },
+  {
+   "id": 133,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">24</span>"
+  },
+  {
+   "id": 134,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">SHIB</span><span><span class=\"alt-nm\">SHIB <span class=\"alt-badge is-meme\">meme · high vol</span></span><span class=\"alt-sub\">Shiba Inu · Meme · Shiba Inu</span></span>"
+  },
+  {
+   "id": 135,
+   "tag": "td",
+   "en": "<span class=\"num\">$1.9B</span><span class=\"alt-cap-sub\">FDV $1.9B</span>"
+  },
+  {
+   "id": 136,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">25</span>"
+  },
+  {
+   "id": 137,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">CRO</span><span><span class=\"alt-nm\">CRO </span><span class=\"alt-sub\">Cronos · L1 · Crypto.com chain</span></span>"
+  },
+  {
+   "id": 138,
+   "tag": "td",
+   "en": "<span class=\"num\">$1.8B</span><span class=\"alt-cap-sub\">FDV $3.4B · circ 52%</span>"
+  },
+  {
+   "id": 139,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">26</span>"
+  },
+  {
+   "id": 140,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">OKB</span><span><span class=\"alt-nm\">OKB </span><span class=\"alt-sub\">OKB · Exchange token · OKX</span></span>"
+  },
+  {
+   "id": 141,
+   "tag": "td",
+   "en": "<span class=\"num\">$1.7B</span><span class=\"alt-cap-sub\">FDV $1.7B</span>"
+  },
+  {
+   "id": 142,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">27</span>"
+  },
+  {
+   "id": 143,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">TAO</span><span><span class=\"alt-nm\">TAO </span><span class=\"alt-sub\">Bittensor · AI · decentralized training</span></span>"
+  },
+  {
+   "id": 144,
+   "tag": "td",
+   "en": "<span class=\"num\">$1.7B</span><span class=\"alt-cap-sub\">FDV $1.7B</span>"
+  },
+  {
+   "id": 145,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">28</span>"
+  },
+  {
+   "id": 146,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">QNT</span><span><span class=\"alt-nm\">QNT </span><span class=\"alt-sub\">Quant · Infra · interoperability</span></span>"
+  },
+  {
+   "id": 147,
+   "tag": "td",
+   "en": "<span class=\"num\">$1.7B</span><span class=\"alt-cap-sub\">FDV $1.7B</span>"
+  },
+  {
+   "id": 148,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">29</span>"
+  },
+  {
+   "id": 149,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">PEPE</span><span><span class=\"alt-nm\">PEPE <span class=\"alt-badge is-meme\">meme · high vol</span></span><span class=\"alt-sub\">Pepe · Meme · PEPE</span></span>"
+  },
+  {
+   "id": 150,
+   "tag": "td",
+   "en": "<span class=\"num\">$1.5B</span><span class=\"alt-cap-sub\">FDV $1.5B</span>"
+  },
+  {
+   "id": 151,
+   "tag": "td",
+   "en": "<span class=\"alt-rank\">30</span>"
+  },
+  {
+   "id": 152,
+   "tag": "div",
+   "en": "<span class=\"alt-tick\" aria-hidden=\"true\">AAVE</span><span><span class=\"alt-nm\">AAVE </span><span class=\"alt-sub\">Aave · DeFi · lending</span></span>"
+  },
+  {
+   "id": 153,
+   "tag": "td",
+   "en": "<span class=\"num\">$1.4B</span><span class=\"alt-cap-sub\">FDV $1.4B · circ 97%</span>"
+  },
+  {
+   "id": 154,
+   "tag": "p",
+   "en": "Scroll sideways for the ATH drawdown and trend →"
+  },
+  {
+   "id": 155,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">1</span><span class=\"alt-card-id\"><b>ETH</b><span>Ethereum · L1 · smart contracts</span></span><span class=\"alt-card-price\">$1,442</span>"
+  },
+  {
+   "id": 156,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $176.3B · FDV $176.3B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 3.0L12.0 3.1L21.0 4.2L30.0 6.2L39.0 19.5L48.0 25.0L57.0 18.3L66.0 17.5L75.0 18.4L84.0 13.1L93.0 17.6\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"17.6\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 157,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-13.33%</b></span><span>24h<b class=\"down\">-1.94%</b></span><span>Market cap<b>$176.3B</b></span><span>vs ATH<b class=\"down\">-71%</b></span>"
+  },
+  {
+   "id": 158,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">2</span><span class=\"alt-card-id\"><b>BNB</b><span>BNB · L1 · exchange chain</span></span><span class=\"alt-card-price\">$441.02</span>"
+  },
+  {
+   "id": 159,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $58.0B · FDV $58.0B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 4.8L12.0 3.0L21.0 4.1L30.0 10.2L39.0 24.2L48.0 25.0L57.0 19.8L66.0 21.0L75.0 21.6L84.0 19.8L93.0 22.4\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"22.4\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 160,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-20.42%</b></span><span>24h<b class=\"down\">-1.73%</b></span><span>Market cap<b>$58.0B</b></span><span>vs ATH<b class=\"down\">-68%</b></span>"
+  },
+  {
+   "id": 161,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">3</span><span class=\"alt-card-id\"><b>XRP</b><span>XRP · L1 · payments</span></span><span class=\"alt-card-price\">$0.768</span>"
+  },
+  {
+   "id": 162,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $48.9B · FDV $76.8B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 3.5L12.0 3.0L21.0 5.1L30.0 13.0L39.0 25.0L48.0 24.7L57.0 21.4L66.0 19.5L75.0 19.4L84.0 16.6L93.0 21.5\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"21.5\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 163,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-18.50%</b></span><span>24h<b class=\"down\">-4.78%</b></span><span>Market cap<b>$48.9B</b></span><span>vs ATH<b class=\"down\">-79%</b></span>"
+  },
+  {
+   "id": 164,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">4</span><span class=\"alt-card-id\"><b>SOL</b><span>Solana · L1 · high-throughput chain</span></span><span class=\"alt-card-price\">$56.96</span>"
+  },
+  {
+   "id": 165,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $33.8B · FDV $36.4B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 3.0L12.0 3.1L21.0 5.8L30.0 8.1L39.0 23.7L48.0 25.0L57.0 18.7L66.0 21.4L75.0 20.7L84.0 17.0L93.0 24.5\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"24.5\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 166,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-21.41%</b></span><span>24h<b class=\"down\">-5.39%</b></span><span>Market cap<b>$33.8B</b></span><span>vs ATH<b class=\"down\">-81%</b></span>"
+  },
+  {
+   "id": 167,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">5</span><span class=\"alt-card-id\"><b>TRX</b><span>TRON · L1 · TRON</span></span><span class=\"alt-card-price\">$0.269</span>"
+  },
+  {
+   "id": 168,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $25.6B · FDV $25.6B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 3.0L12.0 5.6L21.0 4.0L30.0 8.8L39.0 18.6L48.0 25.0L57.0 19.7L66.0 18.6L75.0 16.7L84.0 15.2L93.0 16.7\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"16.7\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 169,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-8.07%</b></span><span>24h<b class=\"down\">-0.66%</b></span><span>Market cap<b>$25.6B</b></span><span>vs ATH<b class=\"down\">-38%</b></span>"
+  },
+  {
+   "id": 170,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">6</span><span class=\"alt-card-id\"><b>HYPE</b><span>Hyperliquid · L1 · on-chain exchange<span class=\"alt-badge\">high risk</span></span></span><span class=\"alt-card-price\">$58.60</span>"
+  },
+  {
+   "id": 171,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $13.9B · FDV $55.6B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 3.0L13.0 5.5L23.0 12.6L33.0 25.0L43.0 13.8L53.0 18.6L63.0 22.2L73.0 8.9L83.0 12.4L93.0 20.9\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"20.9\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 172,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-12.10%</b></span><span>24h<b class=\"down\">-7.78%</b></span><span>Market cap<b>$13.9B</b></span><span>vs ATH<b class=\"down\">-40%</b></span>"
+  },
+  {
+   "id": 173,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">7</span><span class=\"alt-card-id\"><b>ZEC</b><span>Zcash · Privacy coin</span></span><span class=\"alt-card-price\">$712.51</span>"
+  },
+  {
+   "id": 174,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $12.2B · FDV $12.2B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 15.5L13.0 4.1L23.0 3.0L33.0 17.7L43.0 11.2L53.0 16.8L63.0 22.4L73.0 17.1L83.0 19.2L93.0 25.0\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"25.0\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 175,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-10.03%</b></span><span>24h<b class=\"down\">-9.54%</b></span><span>Market cap<b>$12.2B</b></span><span>vs ATH<b class=\"down\">-78%</b></span>"
+  },
+  {
+   "id": 176,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">8</span><span class=\"alt-card-id\"><b>LEO</b><span>LEO Token · Exchange token<span class=\"alt-badge\">thin liquidity</span></span></span><span class=\"alt-card-price\">$9.260</span>"
+  },
+  {
+   "id": 177,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $8.5B · FDV $9.1B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 3.0L13.0 15.6L23.0 9.8L33.0 25.0L43.0 18.8L53.0 16.6L63.0 11.1L73.0 16.0L83.0 11.1L93.0 6.4\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"6.4\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 178,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-0.68%</b></span><span>24h<b class=\"up\">+1.70%</b></span><span>Market cap<b>$8.5B</b></span><span>vs ATH<b class=\"down\">-13%</b></span>"
+  },
+  {
+   "id": 179,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">9</span><span class=\"alt-card-id\"><b>DOGE</b><span>Dogecoin · Meme · the original<span class=\"alt-badge is-meme\">meme · high vol</span></span></span><span class=\"alt-card-price\">$0.0466</span>"
+  },
+  {
+   "id": 180,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $7.3B · FDV $7.3B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 3.0L13.0 5.9L23.0 8.5L33.0 25.0L43.0 16.0L53.0 15.4L63.0 17.4L73.0 14.4L83.0 17.9L93.0 19.2\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"19.2\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 181,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-20.76%</b></span><span>24h<b class=\"down\">-3.81%</b></span><span>Market cap<b>$7.3B</b></span><span>vs ATH<b class=\"down\">-94%</b></span>"
+  },
+  {
+   "id": 182,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">10</span><span class=\"alt-card-id\"><b>XMR</b><span>Monero · Privacy · Monero</span></span><span class=\"alt-card-price\">$324.91</span>"
+  },
+  {
+   "id": 183,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $6.1B · FDV $6.1B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 3.1L12.0 3.0L21.0 7.9L30.0 19.7L39.0 25.0L48.0 17.2L57.0 14.2L66.0 9.3L75.0 7.9L84.0 10.3L93.0 13.3\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"13.3\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 184,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-16.02%</b></span><span>24h<b class=\"down\">-4.05%</b></span><span>Market cap<b>$6.1B</b></span><span>vs ATH<b class=\"down\">-59%</b></span>"
+  },
+  {
+   "id": 185,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">11</span><span class=\"alt-card-id\"><b>LINK</b><span>Chainlink · Oracle · data</span></span><span class=\"alt-card-price\">$7.040</span>"
+  },
+  {
+   "id": 186,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $5.4B · FDV $7.0B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 3.0L13.0 5.1L23.0 10.1L33.0 25.0L43.0 17.7L53.0 18.7L63.0 21.1L73.0 17.9L83.0 21.7L93.0 24.2\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"24.2\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 187,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-21.45%</b></span><span>24h<b class=\"down\">-5.02%</b></span><span>Market cap<b>$5.4B</b></span><span>vs ATH<b class=\"down\">-87%</b></span>"
+  },
+  {
+   "id": 188,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">12</span><span class=\"alt-card-id\"><b>ADA</b><span>Cardano · L1 · Cardano</span></span><span class=\"alt-card-price\">$0.124</span>"
+  },
+  {
+   "id": 189,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $4.7B · FDV $5.6B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 3.0L13.0 6.4L23.0 10.7L33.0 25.0L43.0 16.0L53.0 15.2L63.0 16.5L73.0 14.0L83.0 17.1L93.0 19.5\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"19.5\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 190,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-15.68%</b></span><span>24h<b class=\"down\">-3.71%</b></span><span>Market cap<b>$4.7B</b></span><span>vs ATH<b class=\"down\">-96%</b></span>"
+  },
+  {
+   "id": 191,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">13</span><span class=\"alt-card-id\"><b>XLM</b><span>Stellar · L1 · payments</span></span><span class=\"alt-card-price\">$0.118</span>"
+  },
+  {
+   "id": 192,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $4.2B · FDV $5.9B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 5.9L13.0 9.9L23.0 19.0L33.0 25.0L43.0 8.7L53.0 5.3L63.0 6.4L73.0 3.0L83.0 11.0L93.0 11.1\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"11.1\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 193,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-3.67%</b></span><span>24h<b class=\"down\">-0.71%</b></span><span>Market cap<b>$4.2B</b></span><span>vs ATH<b class=\"down\">-86%</b></span>"
+  },
+  {
+   "id": 194,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">14</span><span class=\"alt-card-id\"><b>BCH</b><span>Bitcoin Cash · L1 · Bitcoin fork</span></span><span class=\"alt-card-price\">$181.69</span>"
+  },
+  {
+   "id": 195,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $3.7B · FDV $3.7B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 3.3L12.0 3.5L21.0 3.0L30.0 5.3L39.0 19.1L48.0 25.0L57.0 16.1L66.0 14.1L75.0 13.4L84.0 13.4L93.0 15.6\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"15.6\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 196,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-14.60%</b></span><span>24h<b class=\"down\">-1.27%</b></span><span>Market cap<b>$3.7B</b></span><span>vs ATH<b class=\"down\">-95%</b></span>"
+  },
+  {
+   "id": 197,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">15</span><span class=\"alt-card-id\"><b>NEAR</b><span>NEAR Protocol · L1 · AI-friendly chain</span></span><span class=\"alt-card-price\">$2.600</span>"
+  },
+  {
+   "id": 198,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $3.4B · FDV $3.4B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 11.7L12.0 11.5L21.0 11.5L30.0 3.0L39.0 16.4L48.0 19.5L57.0 18.0L66.0 16.8L75.0 16.7L84.0 19.8L93.0 25.0\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"25.0\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 199,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-17.11%</b></span><span>24h<b class=\"down\">-5.54%</b></span><span>Market cap<b>$3.4B</b></span><span>vs ATH<b class=\"down\">-87%</b></span>"
+  },
+  {
+   "id": 200,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">16</span><span class=\"alt-card-id\"><b>LTC</b><span>Litecoin · Payments · Bitcoin fork</span></span><span class=\"alt-card-price\">$37.27</span>"
+  },
+  {
+   "id": 201,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $2.9B · FDV $2.9B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 3.0L12.0 4.9L21.0 7.2L30.0 10.1L39.0 22.4L48.0 25.0L57.0 20.3L66.0 19.7L75.0 19.9L84.0 18.1L93.0 15.6\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"15.6\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 202,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-15.01%</b></span><span>24h<b class=\"up\">+4.50%</b></span><span>Market cap<b>$2.9B</b></span><span>vs ATH<b class=\"down\">-91%</b></span>"
+  },
+  {
+   "id": 203,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">17</span><span class=\"alt-card-id\"><b>BTW</b><span>Bitway · New listing · high dilution<span class=\"alt-badge\">high risk</span></span></span><span class=\"alt-card-price\">$4.000</span>"
+  },
+  {
+   "id": 204,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $2.9B · FDV $40.0B</span><span class=\"alt-spark up\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 21.2L13.0 19.3L23.0 17.5L33.0 13.0L43.0 15.9L53.0 25.0L63.0 22.2L73.0 24.4L83.0 19.0L93.0 3.0\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"3.0\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 205,
+   "tag": "div",
+   "en": "<span>10일<b class=\"up\">+79.72%</b></span><span>24h<b class=\"up\">+60.91%</b></span><span>Market cap<b>$2.9B</b></span><span>vs ATH<b class=\"down\">-9%</b></span>"
+  },
+  {
+   "id": 206,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">18</span><span class=\"alt-card-id\"><b>CC</b><span>Canton · Institutional chain<span class=\"alt-badge\">thin liquidity</span></span></span><span class=\"alt-card-price\">$0.0693</span>"
+  },
+  {
+   "id": 207,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $2.8B · FDV $2.8B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 3.0L13.0 10.3L23.0 14.5L33.0 25.0L43.0 10.1L53.0 11.8L63.0 18.9L73.0 11.2L83.0 15.0L93.0 15.0\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"15.0\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 208,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-10.47%</b></span><span>24h<b class=\"down\">-0.56%</b></span><span>Market cap<b>$2.8B</b></span><span>vs ATH<b class=\"down\">-64%</b></span>"
+  },
+  {
+   "id": 209,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">19</span><span class=\"alt-card-id\"><b>AVAX</b><span>Avalanche · L1 · subnets</span></span><span class=\"alt-card-price\">$5.610</span>"
+  },
+  {
+   "id": 210,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $2.5B · FDV $2.6B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 3.0L13.0 5.8L23.0 11.2L33.0 25.0L43.0 15.7L53.0 16.3L63.0 16.8L73.0 12.6L83.0 17.0L93.0 17.4\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"17.4\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 211,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-13.49%</b></span><span>24h<b class=\"down\">-2.12%</b></span><span>Market cap<b>$2.5B</b></span><span>vs ATH<b class=\"down\">-96%</b></span>"
+  },
+  {
+   "id": 212,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">20</span><span class=\"alt-card-id\"><b>SUI</b><span>Sui · L1 · Move language</span></span><span class=\"alt-card-price\">$0.570</span>"
+  },
+  {
+   "id": 213,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $2.4B · FDV $5.7B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 3.0L13.0 5.4L23.0 11.2L33.0 25.0L43.0 14.2L53.0 15.7L63.0 16.4L73.0 12.6L83.0 15.5L93.0 18.7\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"18.7\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 214,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-14.92%</b></span><span>24h<b class=\"down\">-4.73%</b></span><span>Market cap<b>$2.4B</b></span><span>vs ATH<b class=\"down\">-89%</b></span>"
+  },
+  {
+   "id": 215,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">21</span><span class=\"alt-card-id\"><b>UNI</b><span>Uniswap · DeFi · DEX</span></span><span class=\"alt-card-price\">$3.750</span>"
+  },
+  {
+   "id": 216,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $2.3B · FDV $3.3B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 3.0L13.0 6.6L23.0 15.0L33.0 25.0L43.0 16.8L53.0 17.9L63.0 19.7L73.0 17.9L83.0 20.3L93.0 21.9\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"21.9\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 217,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-22.86%</b></span><span>24h<b class=\"down\">-3.98%</b></span><span>Market cap<b>$2.3B</b></span><span>vs ATH<b class=\"down\">-92%</b></span>"
+  },
+  {
+   "id": 218,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">22</span><span class=\"alt-card-id\"><b>GRAM</b><span>Gram (prev. Toncoin) · L1 · Telegram ecosystem<span class=\"alt-badge\">high risk</span></span></span><span class=\"alt-card-price\">$0.764</span>"
+  },
+  {
+   "id": 219,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $2.2B · FDV $4.1B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 3.0L13.0 8.3L23.0 15.1L33.0 25.0L43.0 17.4L53.0 18.8L63.0 20.9L73.0 18.6L83.0 23.3L93.0 20.9\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"20.9\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 220,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-19.25%</b></span><span>24h<b class=\"up\">+1.24%</b></span><span>Market cap<b>$2.2B</b></span><span>vs ATH<b class=\"down\">-91%</b></span>"
+  },
+  {
+   "id": 221,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">23</span><span class=\"alt-card-id\"><b>HBAR</b><span>Hedera · L1 · enterprise hashgraph</span></span><span class=\"alt-card-price\">$0.0465</span>"
+  },
+  {
+   "id": 222,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $2.1B · FDV $2.3B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 8.3L13.0 3.0L23.0 16.1L33.0 25.0L43.0 5.1L53.0 9.9L63.0 12.6L73.0 12.4L83.0 15.6L93.0 19.3\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"19.3\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 223,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-7.65%</b></span><span>24h<b class=\"down\">-4.12%</b></span><span>Market cap<b>$2.1B</b></span><span>vs ATH<b class=\"down\">-92%</b></span>"
+  },
+  {
+   "id": 224,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">24</span><span class=\"alt-card-id\"><b>SHIB</b><span>Shiba Inu · Meme · Shiba Inu<span class=\"alt-badge is-meme\">meme · high vol</span></span></span><span class=\"alt-card-price\">$0.00000321</span>"
+  },
+  {
+   "id": 225,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $1.9B · FDV $1.9B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 3.0L13.0 5.5L23.0 10.5L33.0 25.0L43.0 14.5L53.0 11.8L63.0 13.0L73.0 9.8L83.0 13.4L93.0 14.7\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"14.7\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 226,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-12.13%</b></span><span>24h<b class=\"down\">-2.64%</b></span><span>Market cap<b>$1.9B</b></span><span>vs ATH<b class=\"down\">-96%</b></span>"
+  },
+  {
+   "id": 227,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">25</span><span class=\"alt-card-id\"><b>CRO</b><span>Cronos · L1 · Crypto.com chain</span></span><span class=\"alt-card-price\">$0.0340</span>"
+  },
+  {
+   "id": 228,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $1.8B · FDV $3.4B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 3.0L13.0 9.5L23.0 9.9L33.0 25.0L43.0 14.6L53.0 10.2L63.0 12.8L73.0 9.1L83.0 10.4L93.0 14.5\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"14.5\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 229,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-9.66%</b></span><span>24h<b class=\"down\">-5.09%</b></span><span>Market cap<b>$1.8B</b></span><span>vs ATH<b class=\"down\">-96%</b></span>"
+  },
+  {
+   "id": 230,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">26</span><span class=\"alt-card-id\"><b>OKB</b><span>OKB · Exchange token · OKX</span></span><span class=\"alt-card-price\">$81.79</span>"
+  },
+  {
+   "id": 231,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $1.7B · FDV $1.7B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 3.0L13.0 6.8L23.0 10.3L33.0 25.0L43.0 17.2L53.0 13.6L63.0 12.7L73.0 8.5L83.0 9.9L93.0 8.2\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"8.2\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 232,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-5.42%</b></span><span>24h<b class=\"down\">-0.06%</b></span><span>Market cap<b>$1.7B</b></span><span>vs ATH<b class=\"down\">-64%</b></span>"
+  },
+  {
+   "id": 233,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">27</span><span class=\"alt-card-id\"><b>TAO</b><span>Bittensor · AI · decentralized training</span></span><span class=\"alt-card-price\">$143.27</span>"
+  },
+  {
+   "id": 234,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $1.7B · FDV $1.7B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 3.0L12.0 3.8L21.0 3.9L30.0 7.0L39.0 25.0L48.0 24.5L57.0 18.4L66.0 19.8L75.0 21.5L84.0 21.2L93.0 25.0\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"25.0\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 235,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-21.78%</b></span><span>24h<b class=\"down\">-4.65%</b></span><span>Market cap<b>$1.7B</b></span><span>vs ATH<b class=\"down\">-81%</b></span>"
+  },
+  {
+   "id": 236,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">28</span><span class=\"alt-card-id\"><b>QNT</b><span>Quant · Infra · interoperability</span></span><span class=\"alt-card-price\">$115.45</span>"
+  },
+  {
+   "id": 237,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $1.7B · FDV $1.7B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 5.4L12.0 3.0L21.0 4.0L30.0 7.8L39.0 21.3L48.0 25.0L57.0 19.4L66.0 20.6L75.0 20.1L84.0 18.7L93.0 22.7\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"22.7\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 238,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-17.50%</b></span><span>24h<b class=\"down\">-4.38%</b></span><span>Market cap<b>$1.7B</b></span><span>vs ATH<b class=\"down\">-73%</b></span>"
+  },
+  {
+   "id": 239,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">29</span><span class=\"alt-card-id\"><b>PEPE</b><span>Pepe · Meme · PEPE<span class=\"alt-badge is-meme\">meme · high vol</span></span></span><span class=\"alt-card-price\">$0.00000350</span>"
+  },
+  {
+   "id": 240,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $1.5B · FDV $1.5B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 5.7L12.0 9.0L21.0 11.5L30.0 12.4L39.0 25.0L48.0 19.5L57.0 7.5L66.0 5.6L75.0 3.0L84.0 3.9L93.0 8.0\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"8.0\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 241,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-2.56%</b></span><span>24h<b class=\"down\">-4.99%</b></span><span>Market cap<b>$1.5B</b></span><span>vs ATH<b class=\"down\">-87%</b></span>"
+  },
+  {
+   "id": 242,
+   "tag": "div",
+   "en": "<span class=\"alt-rank\">30</span><span class=\"alt-card-id\"><b>AAVE</b><span>Aave · DeFi · lending</span></span><span class=\"alt-card-price\">$89.41</span>"
+  },
+  {
+   "id": 243,
+   "tag": "div",
+   "en": "<span class=\"alt-cat-line\">Market cap $1.4B · FDV $1.4B</span><span class=\"alt-spark down\"><svg width=\"96\" height=\"28\" viewBox=\"0 0 96 28\" role=\"img\" aria-label=\"10-day trend\"><path class=\"ln\" d=\"M3.0 3.0L13.0 6.8L23.0 11.7L33.0 25.0L43.0 14.5L53.0 13.1L63.0 8.1L73.0 6.5L83.0 6.2L93.0 9.1\"/><circle class=\"dot-end\" cx=\"93.0\" cy=\"9.1\" r=\"1.9\"/></svg></span>"
+  },
+  {
+   "id": 244,
+   "tag": "div",
+   "en": "<span>10일<b class=\"down\">-7.30%</b></span><span>24h<b class=\"down\">-5.42%</b></span><span>Market cap<b>$1.4B</b></span><span>vs ATH<b class=\"down\">-86%</b></span>"
+  },
+  {
+   "id": 245,
+   "tag": "div",
+   "en": "\n        <strong>Baseline</strong> <span id=\"altBasisNote\">2026-12-01</span> close.\n        Excluded: Bitcoin, wrapped BTC and ETH, stablecoins (USDT, USDC, DAI, USDe, PYUSD, RLUSD and other tokens pegged near $1),\n        gold tokens (XAUT, PAXG), tokenized funds (BUIDL, USYC and similar) and liquid staking derivatives.\n        <em>FDV</em> under the market cap is the fully diluted valuation and <em>circulating</em> is the share of FDV already in circulation.\n      "
+  },
+  {
+   "id": 246,
+   "tag": "span",
+   "en": "03 · Cycle and flows"
+  },
+  {
+   "id": 247,
+   "tag": "h2",
+   "en": "Bitcoin dominance decides the altcoin tide"
+  },
+  {
+   "id": 248,
+   "tag": "p",
+   "en": "Altcoins do not move on their own. The same coin can double or halve depending on where Bitcoin is in its cycle and where dominance is going."
+  },
+  {
+   "id": 249,
+   "tag": "div",
+   "en": "Bitcoin dominance right now"
+  },
+  {
+   "id": 250,
+   "tag": "div",
+   "en": "\n          <span class=\"v\" id=\"altDomValue\">54.05%</span>\n          <span class=\"u\">share of total crypto market cap held by Bitcoin</span>\n        "
+  },
+  {
+   "id": 251,
+   "tag": "p",
+   "en": "\n          When dominance rises, capital is rotating into Bitcoin. Altcoin market caps shrink and, in the same sell-off,\n          altcoins usually fall harder. When dominance rolls over, capital spreads into altcoins and an \"alt season\"\n          sometimes follows. That is a pattern from past cycles, not a guarantee.\n        "
+  },
+  {
+   "id": 252,
+   "tag": "p",
+   "en": "Weekly sample from CoinMarketCap (Apr 2013 onward, every 7 days). The live figure above comes from CoinGecko (CoinPaprika as a fallback); the coin universe differs, so the two can be 2–3 points apart."
+  },
+  {
+   "id": 253,
+   "tag": "h3",
+   "en": "1. Bitcoin moves first"
+  },
+  {
+   "id": 254,
+   "tag": "p",
+   "en": "When liquidity returns, large capital enters the deepest market first. Altcoin rallies usually follow once the Bitcoin move is established."
+  },
+  {
+   "id": 255,
+   "tag": "h3",
+   "en": "2. Altcoins catch the spillover"
+  },
+  {
+   "id": 256,
+   "tag": "p",
+   "en": "When Bitcoin stalls, the remaining money rotates into cheaper altcoins. Rotation can be fast and violent, but often short-lived."
+  },
+  {
+   "id": 257,
+   "tag": "h3",
+   "en": "3. Altcoins are sold first in risk-off"
+  },
+  {
+   "id": 258,
+   "tag": "p",
+   "en": "When rates rise or the market shakes, money returns to Bitcoin and the thinnest altcoins are sold first. Size altcoin positions with money you can lose."
+  },
+  {
+   "id": 259,
+   "tag": "h3",
+   "en": "Useful together"
+  },
+  {
+   "id": 260,
+   "tag": "p",
+   "en": "\n          Read altcoins with Bitcoin's position in mind:\n          <a href=\"/en/bottom.html\">the bottom-probability dashboard</a> shows where the cycle sits,\n          <a href=\"/en/halving.html\">the halving and 4-year cycle page</a> shows the time to the next halving, and\n          <a href=\"/en/guides/btc-dominance.html\">the dominance guide</a> shows how BTC.D moves when money rotates into altcoins.\n        "
+  },
+  {
+   "id": 261,
+   "tag": "span",
+   "en": "04 · How to read the numbers"
+  },
+  {
+   "id": 262,
+   "tag": "h2",
+   "en": "Reading this table without fooling yourself"
+  },
+  {
+   "id": 263,
+   "tag": "h3",
+   "en": "10-day return"
+  },
+  {
+   "id": 264,
+   "tag": "p",
+   "en": "\n            Current price divided by the close 10 days ago. Ten days is short, so one spike can swing the number.\n            Compare it with the median across all 30 to read the direction of the market.\n          "
+  },
+  {
+   "id": 265,
+   "tag": "h3",
+   "en": "Drawdown from the all-time high"
+  },
+  {
+   "id": 266,
+   "tag": "p",
+   "en": "\n            How far the price is below its record high. -90% means a tenth of the peak — and a 10x is needed to get back.\n            A large drawdown does not by itself mean cheap.\n          "
+  },
+  {
+   "id": 267,
+   "tag": "h3",
+   "en": "Market cap and FDV"
+  },
+  {
+   "id": 268,
+   "tag": "p",
+   "en": "\n            Market cap values the coins already circulating; FDV values the maximum supply at today's price.\n            A low circulating share means more supply is coming.\n          "
+  },
+  {
+   "id": 269,
+   "tag": "h3",
+   "en": "Sources and refresh"
+  },
+  {
+   "id": 270,
+   "tag": "p",
+   "en": "\n            Prices and market caps come from the CoinGecko public API (CoinPaprika if that fails) in a single call,\n            refreshed every three minutes. The 10-day baseline is a daily close stored when the page was built.\n            If the API is blocked, the page falls back to the saved snapshot and says so above the table.\n          "
+  },
+  {
+   "id": 271,
+   "tag": "h3",
+   "en": "Formulas and a worked example"
+  },
+  {
+   "id": 272,
+   "tag": "p",
+   "en": "10-day return = (price ÷ close 10 days ago − 1) × 100"
+  },
+  {
+   "id": 273,
+   "tag": "p",
+   "en": "Drawdown from ATH = (price ÷ all-time high − 1) × 100"
+  },
+  {
+   "id": 274,
+   "tag": "p",
+   "en": "Circulating share = market cap ÷ FDV"
+  },
+  {
+   "id": 275,
+   "tag": "div",
+   "en": "<span>$1.60 ten days ago → $2.00 now</span><span>+25%</span>"
+  },
+  {
+   "id": 276,
+   "tag": "div",
+   "en": "<span>ATH $5.00 → $2.00 now</span><span>−60% (+150% to recover)</span>"
+  },
+  {
+   "id": 277,
+   "tag": "div",
+   "en": "<span>$200M cap, $1B FDV</span><span>20% circulating</span>"
+  },
+  {
+   "id": 278,
+   "tag": "h3",
+   "en": "Four ways the numbers mislead"
+  },
+  {
+   "id": 279,
+   "tag": "li",
+   "en": "<strong>A big drawdown does not mean cheap.</strong> Some coins recover from −90%; others keep going."
+  },
+  {
+   "id": 280,
+   "tag": "li",
+   "en": "<strong>Market cap alone hides supply.</strong> A low circulating share dilutes price at the next unlock."
+  },
+  {
+   "id": 281,
+   "tag": "li",
+   "en": "<strong>10-day returns measure heat, not direction.</strong> One spike reorders the table."
+  },
+  {
+   "id": 282,
+   "tag": "li",
+   "en": "<strong>Alt season needs dominance to roll over.</strong> While dominance rises, most altcoins fall together."
+  },
+  {
+   "id": 283,
+   "tag": "span",
+   "en": "FAQ"
+  },
+  {
+   "id": 284,
+   "tag": "h2",
+   "en": "Frequently asked questions"
+  },
+  {
+   "id": 285,
+   "tag": "h3",
+   "en": "What counts as an altcoin here?"
+  },
+  {
+   "id": 286,
+   "tag": "p",
+   "en": "\n            Everything except Bitcoin. This page ranks the 30 largest by market cap but leaves out stablecoins (USDT, USDC, DAI\n            and other tokens pegged near one dollar), gold tokens (XAUT, PAXG), wrapped Bitcoin and liquid staking derivatives.\n            A token pegged to the dollar has no meaningful return to compare, and Bitcoin is the benchmark the altcoins are\n            measured against.\n          "
+  },
+  {
+   "id": 287,
+   "tag": "h3",
+   "en": "How is the 10-day return calculated?"
+  },
+  {
+   "id": 288,
+   "tag": "p",
+   "en": "\n            (Current price / close 10 days ago - 1) x 100. The baseline close comes from daily candle data stored with the page\n            (the baseline date is printed under the table); the current price is refreshed every three minutes. Asking a free\n            API for 30 coins one by one hits the rate limit (429), so the page pulls 250 coins in a single call, re-ranks them\n            and compares each with its stored baseline close.\n          "
+  },
+  {
+   "id": 289,
+   "tag": "h3",
+   "en": "Why does FDV matter?"
+  },
+  {
+   "id": 290,
+   "tag": "p",
+   "en": "\n            FDV (fully diluted valuation) is the market value if the maximum supply were already circulating. When circulating\n            market cap is far below FDV, much of the supply is still to come. Unlocks and foundation or early-investor allocations\n            can dilute the price even if demand stays the same, so the gap between market cap and FDV is worth checking first.\n          "
+  },
+  {
+   "id": 291,
+   "tag": "h3",
+   "en": "Why are altcoins riskier than Bitcoin?"
+  },
+  {
+   "id": 292,
+   "tag": "p",
+   "en": "\n            First, they fall further: in past bear markets many large altcoins dropped 80% to 99% from their highs.\n            Second, token unlocks and FDV dilution increase supply. Third, delisting and liquidity drain are real risks.\n            Fourth, when Bitcoin dominance rises, capital rotates into Bitcoin and altcoins tend to weaken together.\n          "
+  },
+  {
+   "id": 293,
+   "tag": "h3",
+   "en": "What should I check before buying an altcoin?"
+  },
+  {
+   "id": 294,
+   "tag": "p",
+   "en": "\n            Five things: compare the return with Bitcoin over the same period, compare circulating market cap with FDV,\n            check the unlock schedule, check whether the project has real revenue and runway, and decide position size,\n            diversification and a stop-loss level before you buy.\n          "
+  },
+  {
+   "id": 295,
+   "tag": "h3",
+   "en": "Should I just buy the top of this list?"
+  },
+  {
+   "id": 296,
+   "tag": "p",
+   "en": "\n            No. This table is an information tool that shows market-cap rank and recent price movement; it is not a\n            recommendation or investment advice. A large market cap does not mean safe, and past returns do not guarantee\n            future returns.\n          "
+  },
+  {
+   "id": 297,
+   "tag": "div",
+   "en": "\n        <strong>Not investment advice</strong> — This page is for information only and is not a recommendation to buy or sell\n        any asset. Altcoins are more volatile than Bitcoin and a total loss of principal is possible. Prices shown may be\n        delayed or inaccurate, and a high market-cap rank does not imply safety. Every decision and its consequences are\n        the investor's own.\n      "
+  },
+  {
+   "id": 298,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 299,
+   "tag": "p",
+   "en": "Free tools and guides that read the Bitcoin cycle in numbers. Not buy calls — calculators that let you decide."
+  },
+  {
+   "id": 300,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 301,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html\">Bottom dashboard</a>"
+  },
+  {
+   "id": 302,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 303,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 304,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak predictor</a>"
+  },
+  {
+   "id": 305,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 306,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 307,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 308,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html#mdd\">Drawdown calculator</a>"
+  },
+  {
+   "id": 309,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html#fibonacci\">Fibonacci calculator</a>"
+  },
+  {
+   "id": 310,
+   "tag": "h4",
+   "en": "Site"
+  },
+  {
+   "id": 311,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">Guides</a>"
+  },
+  {
+   "id": 312,
+   "tag": "li",
+   "en": "<a href=\"/en/about.html\">About &amp; data sources</a>"
+  },
+  {
+   "id": 313,
+   "tag": "li",
+   "en": "<a href=\"/contact.html\">Contact</a>"
+  },
+  {
+   "id": 314,
+   "tag": "li",
+   "en": "<a href=\"/en/privacy.html\">Privacy policy</a>"
+  },
+  {
+   "id": 315,
+   "tag": "li",
+   "en": "<a href=\"/en/terms.html\">Terms of use</a>"
+  },
+  {
+   "id": 316,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 317,
+   "tag": "div",
+   "en": "\n      <span>Basis: Bitstamp weekly closes · ECB FX · fees and taxes excluded</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/about.html\">Operator info</a></span>\n    "
+  }
+ ]
+}

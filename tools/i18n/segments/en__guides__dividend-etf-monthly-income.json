@@ -1,0 +1,826 @@
+{
+ "page": "en/guides/dividend-etf-monthly-income.html",
+ "attrs": {
+  "title": "$3,000 a Month from Dividend ETFs, After Tax | BT Cycle",
+  "meta:description": "The capital SCHD or JEPI needs to pay $3,000 a month after tax, the table by yield, and why JEPI's 8% is not the same money as SCHD's 3%.",
+  "meta:author": "Chiyong Kim | BitCycleLab",
+  "meta:og:title": "$3,000 a month from dividend ETFs, after tax",
+  "meta:og:description": "The capital SCHD or JEPI needs to pay $3,000 a month after tax, the table by yield, and why JEPI's 8% is not the same money as SCHD's 3%.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "$3,000 a month from dividend ETFs, after tax",
+  "meta:twitter:description": "The capital SCHD or JEPI needs to pay $3,000 a month after tax, the table by yield, and why JEPI's 8% is not the same money as SCHD's 3%."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Contents"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "<span class=\"brand-mark\" aria-hidden=\"true\">₿</span>BT Cycle <span class=\"brand-sub\">BTCYCLE</span>"
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Dividend &amp; cashflow"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "$3,000 a month from dividend ETFs, after tax"
+  },
+  {
+   "id": 16,
+   "tag": "div",
+   "en": "\n            <span><a class=\"article-author\" href=\"/en/about.html\">Chiyong Kim | BitCycleLab</a></span><span>·</span>\n            <time datetime=\"2026-12-09\">9 December 2026</time><span>·</span>\n            <span>About 12 minutes</span>\n          "
+  },
+  {
+   "id": 17,
+   "tag": "p",
+   "en": "Last updated: 2026-12-09"
+  },
+  {
+   "id": 18,
+   "tag": "p",
+   "en": "Educational reference only — not financial or investment advice."
+  },
+  {
+   "id": 19,
+   "tag": "p",
+   "en": "\n            \"Three thousand dollars a month from dividends\" is a good target. The catch is that the $3,000 is\n            <strong>after tax</strong>. The dividend arrives already taxed, and a US-listed ETF has tax withheld before it\n            even leaves the fund. Using SCHD and JEPI yields as of 8 December 2026, this guide calculates the capital\n            needed and the tax structure behind it.\n          "
+  },
+  {
+   "id": 20,
+   "tag": "div",
+   "en": "\n            <a class=\"btn btn-sm\" href=\"/en/cashflow.html?preset=dividend\">Open the cashflow calculator →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/guides/dividend-tax-isa.html\">Dividend tax and the ISA →</a>\n          "
+  },
+  {
+   "id": 21,
+   "tag": "h2",
+   "en": "1. What principal does $3,000 a month need?"
+  },
+  {
+   "id": 22,
+   "tag": "p",
+   "en": "\n            Three steps: <strong>gross up the after-tax target</strong>, then divide by the yield. At a 15% tax rate,\n            $3,000 a month is $36,000 a year net, and $36,000 ÷ 0.85 = <strong>$42,353 of gross annual dividends</strong>.\n          "
+  },
+  {
+   "id": 23,
+   "tag": "h3",
+   "en": "The formula"
+  },
+  {
+   "id": 24,
+   "tag": "p",
+   "en": "\n              Capital needed = (target monthly after tax × 12) ÷ (1 − tax rate) ÷ dividend yield<br>\n              $3,000 a month · 3.0% yield → $36,000 ÷ 0.85 ÷ 0.03 ≈ <strong>$1,411,765</strong>\n            "
+  },
+  {
+   "id": 25,
+   "tag": "p",
+   "en": "\n            One point on the yield moves the answer by tens of thousands of dollars, so \"what yield do I assume\" is the\n            central variable. Broad dividend ETFs typically yield 2–4%; covered-call strategies 7–9%.\n          "
+  },
+  {
+   "id": 26,
+   "tag": "h2",
+   "en": "2. Capital needed by yield, and what a fixed principal pays"
+  },
+  {
+   "id": 27,
+   "tag": "p",
+   "en": "\n            For <strong>$3,000 a month after tax</strong>, at yields of 3.0%, 3.5%, 5.0% and 8.0%. The after-tax income is\n            the same in every row; only the capital changes.\n          "
+  },
+  {
+   "id": 28,
+   "tag": "caption",
+   "en": "Capital needed for $3,000 a month after a 15% tax rate"
+  },
+  {
+   "id": 29,
+   "tag": "th",
+   "en": "Yield"
+  },
+  {
+   "id": 30,
+   "tag": "th",
+   "en": "Capital needed"
+  },
+  {
+   "id": 31,
+   "tag": "th",
+   "en": "Annual gross dividend"
+  },
+  {
+   "id": 32,
+   "tag": "th",
+   "en": "Annual after tax"
+  },
+  {
+   "id": 33,
+   "tag": "th",
+   "en": "Monthly after tax"
+  },
+  {
+   "id": 34,
+   "tag": "td",
+   "en": "<strong>3.0%</strong> <span class=\"tiny muted\">near SCHD</span>"
+  },
+  {
+   "id": 35,
+   "tag": "td",
+   "en": "<strong>$1,411,765</strong>"
+  },
+  {
+   "id": 36,
+   "tag": "td",
+   "en": "<strong>3.5%</strong>"
+  },
+  {
+   "id": 37,
+   "tag": "td",
+   "en": "<strong>$1,210,084</strong>"
+  },
+  {
+   "id": 38,
+   "tag": "td",
+   "en": "<strong>5.0%</strong>"
+  },
+  {
+   "id": 39,
+   "tag": "td",
+   "en": "<strong>$847,059</strong>"
+  },
+  {
+   "id": 40,
+   "tag": "td",
+   "en": "<strong>8.0%</strong> <span class=\"tiny muted\">near JEPI</span>"
+  },
+  {
+   "id": 41,
+   "tag": "td",
+   "en": "<strong>$529,412</strong>"
+  },
+  {
+   "id": 42,
+   "tag": "div",
+   "en": "A taxable account at a 15% rate. The yield is set by the purchase price and the payout; if the dividend is cut, the same capital pays less."
+  },
+  {
+   "id": 43,
+   "tag": "p",
+   "en": "\n            Read the other way, here is what <strong>$500,000</strong> pays at each yield.\n          "
+  },
+  {
+   "id": 44,
+   "tag": "caption",
+   "en": "After-tax income on $500,000 by yield"
+  },
+  {
+   "id": 45,
+   "tag": "th",
+   "en": "Yield"
+  },
+  {
+   "id": 46,
+   "tag": "th",
+   "en": "Annual gross"
+  },
+  {
+   "id": 47,
+   "tag": "th",
+   "en": "Annual after tax"
+  },
+  {
+   "id": 48,
+   "tag": "th",
+   "en": "Monthly after tax"
+  },
+  {
+   "id": 49,
+   "tag": "div",
+   "en": "At a 4% yield $500,000 produces exactly $20,000 of gross dividends — the point at which Korea's comprehensive-taxation threshold begins."
+  },
+  {
+   "id": 50,
+   "tag": "h2",
+   "en": "3. Where the tax is taken"
+  },
+  {
+   "id": 51,
+   "tag": "p",
+   "en": "\n            A US-listed ETF's distribution is taxed where you live, at the rate your account and income dictate. The\n            default in this calculator is 15%, roughly the middle of the 0/15/20% qualified-dividend range. Three things\n            decide what you actually pay.\n          "
+  },
+  {
+   "id": 52,
+   "tag": "li",
+   "en": "<strong>The account</strong> — inside an IRA or 401(k), no tax leaves as the dividend arrives; in a Roth, the withdrawal is tax-free. In a taxable account, tax is due for the year."
+  },
+  {
+   "id": 53,
+   "tag": "li",
+   "en": "<strong>Qualified or ordinary</strong> — ordinary, \"qualified\" dividends are taxed at 0/15/20% depending on bracket, provided the holding period is met. Payouts from option income and interest-like sources are taxed at your marginal rate instead."
+  },
+  {
+   "id": 54,
+   "tag": "li",
+   "en": "<strong>Surtaxes and thresholds</strong> — the 3.8% net investment income tax applies above certain income levels, and state tax may come on top."
+  },
+  {
+   "id": 55,
+   "tag": "p",
+   "en": "\n            A 15% assumption is therefore a planning number, not a promise. In a Roth IRA the rate is 0% and the capital\n            needed for the same $3,000 falls to $1.2 million at a 3% yield.\n          "
+  },
+  {
+   "id": 56,
+   "tag": "h3",
+   "en": "If you file in South Korea"
+  },
+  {
+   "id": 57,
+   "tag": "p",
+   "en": "\n              Korean residents face 15.4% withholding (14% income tax plus local). US-listed ETF distributions are\n              withheld at 15% in the US under the treaty, and because that exceeds Korea's 14% income-tax rate, no further\n              Korean withholding applies below the ₩20 million financial-income threshold. Above it, comprehensive\n              taxation adds the excess to other income and settles the difference in the May return.\n            "
+  },
+  {
+   "id": 58,
+   "tag": "h2",
+   "en": "4. SCHD and JEPI do not pay the same kind of dividend"
+  },
+  {
+   "id": 59,
+   "tag": "p",
+   "en": "\n            As of 8 December 2026 the two funds look like this. JEPI's yield is more than twice SCHD's, and where that\n            difference comes from is the point.\n          "
+  },
+  {
+   "id": 60,
+   "tag": "caption",
+   "en": "SCHD and JEPI compared on yield, fee and total return"
+  },
+  {
+   "id": 61,
+   "tag": "th",
+   "en": "Item"
+  },
+  {
+   "id": 62,
+   "tag": "th",
+   "en": "SCHD"
+  },
+  {
+   "id": 63,
+   "tag": "th",
+   "en": "JEPI"
+  },
+  {
+   "id": 64,
+   "tag": "td",
+   "en": "Trailing 12-month yield"
+  },
+  {
+   "id": 65,
+   "tag": "td",
+   "en": "<strong>2.97%</strong>"
+  },
+  {
+   "id": 66,
+   "tag": "td",
+   "en": "<strong>8.16%</strong> (distribution rate 8.70%)"
+  },
+  {
+   "id": 67,
+   "tag": "td",
+   "en": "Distribution frequency"
+  },
+  {
+   "id": 68,
+   "tag": "td",
+   "en": "Quarterly"
+  },
+  {
+   "id": 69,
+   "tag": "td",
+   "en": "Monthly"
+  },
+  {
+   "id": 70,
+   "tag": "td",
+   "en": "Expense ratio"
+  },
+  {
+   "id": 71,
+   "tag": "td",
+   "en": "Trailing 1-year total return"
+  },
+  {
+   "id": 72,
+   "tag": "td",
+   "en": "Source of distribution"
+  },
+  {
+   "id": 73,
+   "tag": "td",
+   "en": "Company dividends"
+  },
+  {
+   "id": 74,
+   "tag": "td",
+   "en": "Dividends + option premium (may include return of capital)"
+  },
+  {
+   "id": 75,
+   "tag": "div",
+   "en": "Close on 8 December 2026: SCHD $35.57, JEPI $56.40. Yield and distribution rate move monthly with price and payout, and differ slightly by provider."
+  },
+  {
+   "id": 76,
+   "tag": "p",
+   "en": "\n            JEPI's 8% is not <strong>profit the companies earned and shared out</strong>: it mixes premium from selling\n            S&amp;P 500 call options with some return of capital. In a rising market the upside sold away never returns, so\n            total return is lower — indeed SCHD returned 33.49% over the past year against JEPI's 6.93%.\n            <strong>A high distribution rate is not the same as earning a lot.</strong>\n          "
+  },
+  {
+   "id": 77,
+   "tag": "p",
+   "en": "\n            Applying 8% to the $3,000 target cuts the required capital to $529,412. But you are accepting that the capital\n            itself may erode, through <strong>distribution cuts and price declines</strong>. A 3% dividend-growth ETF needs\n            $1.41 million, yet holds companies that raise their dividends each year, so the income itself grows over time.\n          "
+  },
+  {
+   "id": 78,
+   "tag": "h2",
+   "en": "5. The tax threshold changes the arithmetic"
+  },
+  {
+   "id": 79,
+   "tag": "p",
+   "en": "\n            $42,353 of gross dividends is well above the income level at which surtaxes and higher brackets begin for most\n            filers. Filling the whole target from dividends therefore <strong>always crosses a threshold</strong>, whichever\n            yield you assume — and the calculation changes again at that point.\n          "
+  },
+  {
+   "id": 80,
+   "tag": "li",
+   "en": "<strong>Below the threshold</strong> the 15% default is a fair estimate; <strong>above it</strong>, part of the income meets a higher marginal rate, or the 3.8% surtax."
+  },
+  {
+   "id": 81,
+   "tag": "li",
+   "en": "Tax already withheld is a prepayment, so only the <strong>difference</strong> is settled when you file."
+  },
+  {
+   "id": 82,
+   "tag": "li",
+   "en": "In Korea the line is ₩20 million of financial income; at a 4% yield that is ₩500 million of capital, and it turns the 15.4% rate into 20–40%."
+  },
+  {
+   "id": 83,
+   "tag": "li",
+   "en": "Because an IRA or Roth removes the annual tax entirely, the account decision often matters more than the fund choice."
+  },
+  {
+   "id": 84,
+   "tag": "p",
+   "en": "\n            For anyone living on dividends, crossing the threshold means \"the rate goes up\". With salary alongside, the\n            dividend is taxed at your <strong>marginal</strong> rate, so the real burden differs greatly by person. The\n            tables here apply one rate; above the threshold actual income will be lower than they show.\n          "
+  },
+  {
+   "id": 85,
+   "tag": "h2",
+   "en": "6. Putting it in the right account"
+  },
+  {
+   "id": 86,
+   "tag": "p",
+   "en": "\n            A tax-advantaged account reduces or defers the tax on the same dividend. Which account can hold the fund is the\n            constraint.\n          "
+  },
+  {
+   "id": 87,
+   "tag": "caption",
+   "en": "Account types and how their dividend tax works"
+  },
+  {
+   "id": 88,
+   "tag": "th",
+   "en": "Account"
+  },
+  {
+   "id": 89,
+   "tag": "th",
+   "en": "Tax on the dividend"
+  },
+  {
+   "id": 90,
+   "tag": "th",
+   "en": "Access"
+  },
+  {
+   "id": 91,
+   "tag": "td",
+   "en": "Taxable brokerage"
+  },
+  {
+   "id": 92,
+   "tag": "td",
+   "en": "Annual tax at your qualified or ordinary rate"
+  },
+  {
+   "id": 93,
+   "tag": "td",
+   "en": "Any time"
+  },
+  {
+   "id": 94,
+   "tag": "td",
+   "en": "Traditional IRA / 401(k)"
+  },
+  {
+   "id": 95,
+   "tag": "td",
+   "en": "Deferred; taxed as ordinary income on withdrawal"
+  },
+  {
+   "id": 96,
+   "tag": "td",
+   "en": "Penalty before 59½ except in specific cases"
+  },
+  {
+   "id": 97,
+   "tag": "td",
+   "en": "Roth IRA"
+  },
+  {
+   "id": 98,
+   "tag": "td",
+   "en": "<strong>None</strong> on qualified withdrawals"
+  },
+  {
+   "id": 99,
+   "tag": "td",
+   "en": "Contributions accessible; earnings after 59½"
+  },
+  {
+   "id": 100,
+   "tag": "td",
+   "en": "Korea pension savings / ISA"
+  },
+  {
+   "id": 101,
+   "tag": "td",
+   "en": "Deferred, or 9.9% separate taxation above a tax-free allowance"
+  },
+  {
+   "id": 102,
+   "tag": "td",
+   "en": "ISA three years; pension to age 55"
+  },
+  {
+   "id": 103,
+   "tag": "div",
+   "en": "Plan menus differ: many 401(k) plans do not offer these funds, while a self-directed IRA usually can."
+  },
+  {
+   "id": 104,
+   "tag": "p",
+   "en": "\n            The practical split is to hold the highest-yielding, most tax-inefficient payouts inside the tax-advantaged\n            account and the broad, low-turnover dividend fund in the taxable one. Both need money you will not spend\n            immediately.\n          "
+  },
+  {
+   "id": 105,
+   "tag": "h2",
+   "en": "7. Four risks in dividend ETFs"
+  },
+  {
+   "id": 106,
+   "tag": "li",
+   "en": "<strong>Distribution cuts</strong> — lower profits mean a lower dividend, and covered-call payouts swing more. JEPI's monthly distribution rose to $0.62 a share in 2022 and later fell back to $0.34–0.45."
+  },
+  {
+   "id": 107,
+   "tag": "li",
+   "en": "<strong>The exchange rate</strong> — a 5% move in your currency changes the income you receive by 5%, and in some years FX matters more than the yield."
+  },
+  {
+   "id": 108,
+   "tag": "li",
+   "en": "<strong>Price moves</strong> — a 3% dividend with a 10% price fall is a negative total return. A dividend does not protect capital."
+  },
+  {
+   "id": 109,
+   "tag": "li",
+   "en": "<strong>Return of capital</strong> — when part of a distribution is classified as ROC, tax is lower but the invested principal is smaller. An 8% distribution rate is not automatically an 8% return."
+  },
+  {
+   "id": 110,
+   "tag": "h2",
+   "en": "8. The order to do it in"
+  },
+  {
+   "id": 111,
+   "tag": "li",
+   "en": "<strong>Write the target after tax.</strong> If $3,000 is your living cost, it is $3,000 after tax — and that alone moves the capital figure by roughly 20%."
+  },
+  {
+   "id": 112,
+   "tag": "li",
+   "en": "<strong>Assume the yield conservatively.</strong> At a SCHD-like 3% you need $1.41 million; at 8% about $530,000. The higher the assumed yield, the smaller the capital looks and the larger the risk."
+  },
+  {
+   "id": 113,
+   "tag": "li",
+   "en": "<strong>Work out the threshold first.</strong> Know the income level at which your rate jumps, and what capital produces it."
+  },
+  {
+   "id": 114,
+   "tag": "li",
+   "en": "<strong>Fill the tax-advantaged accounts before the taxable one</strong> — and in Korea, pension savings then ISA then the ordinary account."
+  },
+  {
+   "id": 115,
+   "tag": "li",
+   "en": "<strong>Recompute the dividend.</strong> Yield and capital change every year; change the numbers in the calculator below."
+  },
+  {
+   "id": 116,
+   "tag": "h2",
+   "en": "9. Limits of this article"
+  },
+  {
+   "id": 117,
+   "tag": "li",
+   "en": "<strong>Yields are not fixed.</strong> The 2.97% and 8.16% are trailing twelve-month figures as of 8 December 2026 and will change."
+  },
+  {
+   "id": 118,
+   "tag": "li",
+   "en": "<strong>One tax rate is not the whole story.</strong> Above the thresholds the real burden depends on your other income, and qualified-versus-ordinary treatment decides a lot."
+  },
+  {
+   "id": 119,
+   "tag": "li",
+   "en": "<strong>Fees and FX are excluded.</strong> Real receipts are lower by the conversion spread and the expense ratio."
+  },
+  {
+   "id": 120,
+   "tag": "li",
+   "en": "<strong>Tax law changes.</strong> Rates, thresholds and account rules move with legislation; check before you subscribe."
+  },
+  {
+   "id": 121,
+   "tag": "div",
+   "en": "\n            <strong>Important</strong> — This article is for information only and is not investment or tax advice. The ETFs\n            and figures mentioned are reference values from public sources and may differ from live prices. Dividends are\n            not guaranteed and capital can be lost. Tax depends on individual circumstances, so check the tax authority's\n            guidance or a qualified accountant before filing. Every investment decision and its outcome is yours.\n          "
+  },
+  {
+   "id": 122,
+   "tag": "h3",
+   "en": "Primary sources and as-of date"
+  },
+  {
+   "id": 123,
+   "tag": "li",
+   "en": "<a href=\"https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=70819&mi=2298\" target=\"_blank\" rel=\"noopener\">National Tax Service — Financial (interest &amp; dividend) income</a>"
+  },
+  {
+   "id": 124,
+   "tag": "li",
+   "en": "<a href=\"https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7703&mi=2356\" target=\"_blank\" rel=\"noopener\">National Tax Service — withholding rates</a> (dividends 14%, 15.4% with local tax)"
+  },
+  {
+   "id": 125,
+   "tag": "li",
+   "en": "<a href=\"https://www.law.go.kr/LSW/lsLinkProc.do?joNo=009118&lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95&mode=11\" target=\"_blank\" rel=\"noopener\">Korean Law Information Center — Restriction of Special Taxation Act Art. 91-18 (ISA)</a>"
+  },
+  {
+   "id": 126,
+   "tag": "li",
+   "en": "<a href=\"https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95\" target=\"_blank\" rel=\"noopener\">Korean Law Information Center — Income Tax Act</a>"
+  },
+  {
+   "id": 127,
+   "tag": "li",
+   "en": "<a href=\"https://www.moef.go.kr/\" target=\"_blank\" rel=\"noopener\">Ministry of Economy and Finance</a> — tax amendment press releases"
+  },
+  {
+   "id": 128,
+   "tag": "p",
+   "en": "Rates and limits reflect the law and NTS guidance checked on <strong>11 December 2026</strong>. Tax law changes; verify the original text before filing or subscribing."
+  },
+  {
+   "id": 129,
+   "tag": "p",
+   "en": "<span class=\"upd\">Last updated: 2026-12-09</span><span>Educational reference only — not financial or investment advice.</span>"
+  },
+  {
+   "id": 130,
+   "tag": "h2",
+   "en": "Read next"
+  },
+  {
+   "id": 131,
+   "tag": "div",
+   "en": "\n            <a class=\"related-item\" href=\"/en/guides/dividend-tax-isa.html\"><span>GUIDE 17</span><strong>South Korea's 15.4% dividend tax, the ₩20m threshold, and ISA relief</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/pension-isa-sp500-vs-btc-etf.html\"><span>GUIDE 23</span><strong>Pension and ISA: S&amp;P 500 vs a bitcoin spot ETF, after tax</strong></a>\n            <a class=\"related-item\" href=\"/en/cashflow.html\"><span>TOOL</span><strong>Monthly dividend cashflow goal calculator</strong></a>\n          "
+  },
+  {
+   "id": 132,
+   "tag": "h4",
+   "en": "Contents"
+  },
+  {
+   "id": 133,
+   "tag": "li",
+   "en": "<a href=\"#calc\">1. What principal does $3,000 a month need?</a>"
+  },
+  {
+   "id": 134,
+   "tag": "li",
+   "en": "<a href=\"#table\">2. Capital needed by yield, and what a fixed principal pays</a>"
+  },
+  {
+   "id": 135,
+   "tag": "li",
+   "en": "<a href=\"#wh\">3. Where the tax is taken</a>"
+  },
+  {
+   "id": 136,
+   "tag": "li",
+   "en": "<a href=\"#yield\">4. SCHD and JEPI do not pay the same kind of dividend</a>"
+  },
+  {
+   "id": 137,
+   "tag": "li",
+   "en": "<a href=\"#limit\">5. The tax threshold changes the arithmetic</a>"
+  },
+  {
+   "id": 138,
+   "tag": "li",
+   "en": "<a href=\"#account\">6. Putting it in the right account</a>"
+  },
+  {
+   "id": 139,
+   "tag": "li",
+   "en": "<a href=\"#risk\">7. Four risks in dividend ETFs</a>"
+  },
+  {
+   "id": 140,
+   "tag": "li",
+   "en": "<a href=\"#order\">8. The order to do it in</a>"
+  },
+  {
+   "id": 141,
+   "tag": "li",
+   "en": "<a href=\"#limits\">9. Limits of this article</a>"
+  },
+  {
+   "id": 142,
+   "tag": "p",
+   "en": "The cashflow calculator adds contributions, DRIP and a year-by-year table."
+  },
+  {
+   "id": 143,
+   "tag": "p",
+   "en": "<a href=\"/en/cashflow.html?preset=dividend\">Open the calculator →</a>"
+  },
+  {
+   "id": 144,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 145,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 146,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 147,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak dashboard</a>"
+  },
+  {
+   "id": 148,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 149,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 150,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 151,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 152,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 153,
+   "tag": "h4",
+   "en": "Guides"
+  },
+  {
+   "id": 154,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">All guides</a>"
+  },
+  {
+   "id": 155,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/bitcoin-mdd-bear-market.html\">Drawdown &amp; bear markets</a>"
+  },
+  {
+   "id": 156,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/200-week-moving-average.html\">200-week moving average</a>"
+  },
+  {
+   "id": 157,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/fibonacci-retracement.html\">Fibonacci retracement</a>"
+  },
+  {
+   "id": 158,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/halving-cycle-timing.html\">Halving cycle timing</a>"
+  },
+  {
+   "id": 159,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/profit-taking-playbook.html\">Staged profit taking</a>"
+  },
+  {
+   "id": 160,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 161,
+   "tag": "div",
+   "en": "\n      <span>Operator: Kim Chiyong · Data: CoinGecko, alternative.me, mempool.space, Coinbase</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">About</a></span>\n    "
+  }
+ ]
+}

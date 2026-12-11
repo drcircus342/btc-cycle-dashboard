@@ -1,0 +1,1170 @@
+{
+ "page": "en/bottom.html",
+ "attrs": {
+  "title": "Bitcoin Bottom Dashboard: MDD Calculator, Fibonacci &amp; Similarity Score | BT Cycle",
+  "meta:description": "A Bitcoin MDD calculator and Fibonacci retracement targets, a bottom similarity score (not a probability), past bear-market comparison and overlaid past lows on one screen. Eight indicators refreshed every 60 seconds.",
+  "meta:keywords": "bitcoin bottom similarity, bitcoin drawdown, MDD, bitcoin cycle, fibonacci retracement, puell multiple, pi cycle, bear market",
+  "meta:author": "Chiyong Kim | BT Cycle operator",
+  "meta:og:title": "Bitcoin Bottom Dashboard: MDD Calculator, Fibonacci &amp; Similarity Score | BT Cycle",
+  "meta:og:description": "A Bitcoin MDD calculator and Fibonacci retracement targets, a bottom similarity score (not a probability), past bear-market comparison and overlaid past lows on one screen. Eight indicators refreshed every 60 seconds.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "Bitcoin Bottom Indicators Dashboard",
+  "meta:twitter:description": "A Bitcoin MDD calculator and Fibonacci retracement targets, a bottom similarity score (not a probability), past bear-market comparison and overlaid past lows on one screen. Eight indicators refreshed every 60 seconds."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Chart range",
+  "Bitcoin weekly closes with the current price marked",
+  "Bottom similarity gauge, red at 0 through green at 100",
+  "Drawdown paths after past cycle highs, with the crisis events that formed each bottom marked"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "\n      <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n      BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n    "
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Bitcoin Bottom Dashboard"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "Read the Bitcoin <span class=\"hl\">bottom</span> in numbers"
+  },
+  {
+   "id": 16,
+   "tag": "p",
+   "en": "\n        A <strong>0–100 Bottom Similarity Score</strong> built from eight market and on-chain indicators — not a statistical probability\n        or a buy signal — plus the live price, drawdown from the all-time high, every past bear market side by side and\n        Fibonacci targets on one screen. No sign-up, no app.\n      "
+  },
+  {
+   "id": 17,
+   "tag": "div",
+   "en": "\n        <a class=\"btn btn-sm btn-primary\" href=\"#bottom-score\">See the bottom score →</a>\n        <a class=\"btn btn-sm\" href=\"#bottom-breakdown\">Overlay past lows →</a>\n        <a class=\"btn btn-sm\" href=\"#mdd\">Calculate drawdown →</a>\n        <a class=\"btn btn-sm btn-ghost\" href=\"/en/#rainbow\">Six cycle charts →</a>\n      "
+  },
+  {
+   "id": 18,
+   "tag": "div",
+   "en": "Bitcoin (BTC) price"
+  },
+  {
+   "id": 19,
+   "tag": "span",
+   "en": "— (24h)"
+  },
+  {
+   "id": 20,
+   "tag": "button",
+   "en": "↻ Refresh"
+  },
+  {
+   "id": 21,
+   "tag": "div",
+   "en": "\n            <span class=\"dot stale\" id=\"dataStatus\"></span>\n            <span id=\"dataStatusText\">Reference data (last successful value) · Dec 10, 2026 close</span>\n          "
+  },
+  {
+   "id": 22,
+   "tag": "div",
+   "en": "Current drawdown vs ATH"
+  },
+  {
+   "id": 23,
+   "tag": "div",
+   "en": "<span>ATH</span><span id=\"athUsd\">$126,080</span>"
+  },
+  {
+   "id": 24,
+   "tag": "div",
+   "en": "<span>Peak date</span><span id=\"athDate\">2025.10.06 peak</span>"
+  },
+  {
+   "id": 25,
+   "tag": "div",
+   "en": "<span>Elapsed</span><span id=\"athDays\">431 days</span>"
+  },
+  {
+   "id": 26,
+   "tag": "p",
+   "en": "Measured from the current price · <span id=\"athRefAt\">Dec 10, 2026 close</span>"
+  },
+  {
+   "id": 27,
+   "tag": "div",
+   "en": "Market size"
+  },
+  {
+   "id": 28,
+   "tag": "div",
+   "en": "<span>24h high</span><span id=\"high24h\">—</span>"
+  },
+  {
+   "id": 29,
+   "tag": "div",
+   "en": "<span>24h low</span><span id=\"low24h\">—</span>"
+  },
+  {
+   "id": 30,
+   "tag": "div",
+   "en": "<span>24h volume</span><span id=\"volume24h\">—</span>"
+  },
+  {
+   "id": 31,
+   "tag": "h3",
+   "en": "Where this price sits on the chart"
+  },
+  {
+   "id": 32,
+   "tag": "p",
+   "en": "Weekly closes up to today's price; the dashed line marks where we are now."
+  },
+  {
+   "id": 33,
+   "tag": "button",
+   "en": "This cycle"
+  },
+  {
+   "id": 34,
+   "tag": "button",
+   "en": "All 11 years"
+  },
+  {
+   "id": 35,
+   "tag": "p",
+   "en": "Weekly closes from Bitstamp BTC/USD (2015.01–); the last point is the live price."
+  },
+  {
+   "id": 36,
+   "tag": "span",
+   "en": "01 · Bottom Similarity"
+  },
+  {
+   "id": 37,
+   "tag": "h2",
+   "en": "Bottom Similarity Score <span class=\"badge\">0 = red · 100 = green</span>"
+  },
+  {
+   "id": 38,
+   "tag": "p",
+   "en": "Eight on-chain and market indicators, each mapped to 0–100 and weighted into one score. The higher the score and the greener the gauge, the closer conditions sit to the combination seen at past bottoms."
+  },
+  {
+   "id": 39,
+   "tag": "div",
+   "en": "\n          <span>Last update <strong id=\"bsUpdated\">updated Dec 11, 23:07</strong></span>\n          <span class=\"bs-cd\">Next in <strong id=\"bsCountdown\">60</strong>s</span>\n        "
+  },
+  {
+   "id": 40,
+   "tag": "div",
+   "en": "Bottom Similarity Score · 0 (red) to 100 (green)"
+  },
+  {
+   "id": 41,
+   "tag": "div",
+   "en": "\n            <span class=\"bs-score-num\" id=\"bsScore\">82</span>\n            <span class=\"bs-score-max\">/ 100</span>\n          "
+  },
+  {
+   "id": 42,
+   "tag": "p",
+   "en": "<strong>Not a statistical probability or buy signal</strong> — a 0–100 measure of similarity to past bottom conditions."
+  },
+  {
+   "id": 43,
+   "tag": "div",
+   "en": "Similar to past bottom conditions"
+  },
+  {
+   "id": 44,
+   "tag": "div",
+   "en": "\n            <span><i class=\"bs-dot-r\"></i>0 · overheated</span>\n            <span><i class=\"bs-dot-y\"></i>50 · neutral</span>\n            <span><i class=\"bs-dot-g\"></i>100 · similar to past bottoms</span>\n          "
+  },
+  {
+   "id": 45,
+   "tag": "p",
+   "en": "Deep drawdown, extreme fear and a break below the moving averages overlap — though no signal set confirms a bottom."
+  },
+  {
+   "id": 46,
+   "tag": "div",
+   "en": "<i style=\"background:#ef4444\"></i><span class=\"r\">0–20</span><span>Overheated · near a top</span>"
+  },
+  {
+   "id": 47,
+   "tag": "div",
+   "en": "<i style=\"background:#f97316\"></i><span class=\"r\">20–40</span><span>Early correction</span>"
+  },
+  {
+   "id": 48,
+   "tag": "div",
+   "en": "<i style=\"background:#facc15\"></i><span class=\"r\">40–60</span><span>Neutral · watching</span>"
+  },
+  {
+   "id": 49,
+   "tag": "div",
+   "en": "<i style=\"background:#84cc16\"></i><span class=\"r\">60–80</span><span>Approaching a bottom</span>"
+  },
+  {
+   "id": 50,
+   "tag": "div",
+   "en": "<i style=\"background:#22c55e\"></i><span class=\"r\">80–100</span><span>Similar to past bottom conditions</span>"
+  },
+  {
+   "id": 51,
+   "tag": "div",
+   "en": "Reference data (last successful value) · Dec 10, 2026 close"
+  },
+  {
+   "id": 52,
+   "tag": "button",
+   "en": "↻ Refresh now"
+  },
+  {
+   "id": 53,
+   "tag": "span",
+   "en": "8 indicators auto-synced"
+  },
+  {
+   "id": 54,
+   "tag": "h3",
+   "en": "8 market &amp; on-chain indicators · weighted"
+  },
+  {
+   "id": 55,
+   "tag": "span",
+   "en": "8 indicators"
+  },
+  {
+   "id": 56,
+   "tag": "div",
+   "en": "<span class=\"bs-ind-nm\">Drawdown from ATH (MDD)<em class=\"bs-src\">CoinGecko · last value</em><a class=\"bs-ind-link\" href=\"/en/guides/bitcoin-mdd-bear-market.html\">Guide</a></span><span class=\"bs-ind-val\">-62.7%</span>"
+  },
+  {
+   "id": 57,
+   "tag": "div",
+   "en": "<span class=\"bs-ind-desc\">How far price sits below the peak. Past bottoms: -75% to -87%</span><span class=\"bs-ind-pts\">14.5 / 20 pts</span>"
+  },
+  {
+   "id": 58,
+   "tag": "div",
+   "en": "<span class=\"bs-ind-nm\">200-week moving average multiple<em class=\"bs-src\">Coinbase daily</em><a class=\"bs-ind-link\" href=\"/en/guides/200-week-moving-average.html\">Guide</a></span><span class=\"bs-ind-val\">0.69×</span>"
+  },
+  {
+   "id": 59,
+   "tag": "div",
+   "en": "<span class=\"bs-ind-desc\">Price ÷ 200W MA. Below 1× is a reading often seen near past lows</span><span class=\"bs-ind-pts\">14.4 / 16 pts</span>"
+  },
+  {
+   "id": 60,
+   "tag": "div",
+   "en": "<span class=\"bs-ind-nm\">Mayer Multiple (200-day MA)<em class=\"bs-src\">Coinbase daily</em><a class=\"bs-ind-link\" href=\"/en/guides/200-week-moving-average.html\">Guide</a></span><span class=\"bs-ind-val\">0.67×</span>"
+  },
+  {
+   "id": 61,
+   "tag": "div",
+   "en": "<span class=\"bs-ind-desc\">Price ÷ 200D MA. Above 2.4× overheated, below 0.8× undervalued</span><span class=\"bs-ind-pts\">11.4 / 12 pts</span>"
+  },
+  {
+   "id": 62,
+   "tag": "div",
+   "en": "<span class=\"bs-ind-nm\">Fear &amp; Greed Index<em class=\"bs-src\">alternative.me</em><a class=\"bs-ind-link\" href=\"/en/guides/fear-greed-index.html\">Guide</a></span><span class=\"bs-ind-val\">5 · Extreme fear</span>"
+  },
+  {
+   "id": 63,
+   "tag": "div",
+   "en": "<span class=\"bs-ind-desc\">Crowd sentiment. A higher score at extreme fear of 10 or below</span><span class=\"bs-ind-pts\">14.0 / 14 pts</span>"
+  },
+  {
+   "id": 64,
+   "tag": "div",
+   "en": "<span class=\"bs-ind-nm\">Mining hashrate (vs 1-year high)<em class=\"bs-src\">mempool.space</em><a class=\"bs-ind-link\" href=\"/en/guides/puell-multiple.html\">Guide</a></span><span class=\"bs-ind-val\">985 EH/s · 79% of the 1-year high</span>"
+  },
+  {
+   "id": 65,
+   "tag": "div",
+   "en": "<span class=\"bs-ind-desc\">A shrinking network is a miner-capitulation signal</span><span class=\"bs-ind-pts\">7.1 / 12 pts</span>"
+  },
+  {
+   "id": 66,
+   "tag": "div",
+   "en": "<span class=\"bs-ind-nm\">Difficulty adjustment (estimated)<em class=\"bs-src\">mempool.space</em><a class=\"bs-ind-link\" href=\"/en/guides/puell-multiple.html\">Guide</a></span><span class=\"bs-ind-val\">-6.19% (est.)</span>"
+  },
+  {
+   "id": 67,
+   "tag": "div",
+   "en": "<span class=\"bs-ind-desc\">Negative means miners are leaving</span><span class=\"bs-ind-pts\">4.5 / 6 pts</span>"
+  },
+  {
+   "id": 68,
+   "tag": "div",
+   "en": "<span class=\"bs-ind-nm\">Capitulation volume (30d ÷ 1-year average)<em class=\"bs-src\">Coinbase daily</em><a class=\"bs-ind-link\" href=\"/en/guides/exchange-reserve-lth.html\">Guide</a></span><span class=\"bs-ind-val\">2.20×</span>"
+  },
+  {
+   "id": 69,
+   "tag": "div",
+   "en": "<span class=\"bs-ind-desc\">A surge above average marks forced selling</span><span class=\"bs-ind-pts\">12.0 / 12 pts</span>"
+  },
+  {
+   "id": 70,
+   "tag": "div",
+   "en": "<span class=\"bs-ind-nm\">BTC dominance<em class=\"bs-src\">CoinPaprika</em><a class=\"bs-ind-link\" href=\"/en/guides/btc-dominance.html\">Guide</a></span><span class=\"bs-ind-val\">53.3%</span>"
+  },
+  {
+   "id": 71,
+   "tag": "div",
+   "en": "<span class=\"bs-ind-desc\">Bitcoin's share of total market cap (reference weight)</span><span class=\"bs-ind-pts\">4.3 / 8 pts</span>"
+  },
+  {
+   "id": 72,
+   "tag": "p",
+   "en": "\n            <strong>Weights</strong> — MDD 20 · 200W MA 16 · Fear &amp; Greed 14 · Mayer Multiple 12 · hashrate 12 ·\n            capitulation volume 12 · dominance 8 · difficulty 6 = 100. Each indicator is mapped to 0–100 across its own range\n            and then weighted. This is a comparison score, not a statistically calibrated probability.\n          "
+  },
+  {
+   "id": 73,
+   "tag": "h3",
+   "en": "How close is this drawdown to past bottoms?"
+  },
+  {
+   "id": 74,
+   "tag": "p",
+   "en": "Drawdown paths after past cycle highs, overlaid. The orange line is this cycle — see how deep and how late past bottoms formed."
+  },
+  {
+   "id": 75,
+   "tag": "p",
+   "en": "\n        Price, all-time high and dominance come from CoinGecko (dominance falls back to CoinPaprika when CoinGecko is rate limited); the Fear &amp; Greed Index from alternative.me; hashrate and difficulty\n        from mempool.space; the 200-week MA, 200-day MA and volume are computed from 1,500 Coinbase daily candles. Everything loads as the page\n        opens and refreshes every 60 seconds, and an indicator that cannot reach its feed is shown with its last confirmed value marked\n        <span class=\"bs-stale-tag\">last value</span>.\n      "
+  },
+  {
+   "id": 76,
+   "tag": "span",
+   "en": "02 · Drawdown"
+  },
+  {
+   "id": 77,
+   "tag": "h2",
+   "en": "Maximum drawdown calculator"
+  },
+  {
+   "id": 78,
+   "tag": "p",
+   "en": "Enter a peak and the current price (or a low) to get the drawdown and the gain needed to recover."
+  },
+  {
+   "id": 79,
+   "tag": "label",
+   "en": "Peak price (USD)"
+  },
+  {
+   "id": 80,
+   "tag": "label",
+   "en": "Current price or low (USD)"
+  },
+  {
+   "id": 81,
+   "tag": "label",
+   "en": "Load a past cycle"
+  },
+  {
+   "id": 82,
+   "tag": "option",
+   "en": "Enter manually"
+  },
+  {
+   "id": 83,
+   "tag": "option",
+   "en": "2025–now ($126,080 → $40,832)"
+  },
+  {
+   "id": 84,
+   "tag": "p",
+   "en": "Choosing a cycle fills the inputs above."
+  },
+  {
+   "id": 85,
+   "tag": "button",
+   "en": "Use the live price"
+  },
+  {
+   "id": 86,
+   "tag": "div",
+   "en": "Drawdown from the peak"
+  },
+  {
+   "id": 87,
+   "tag": "div",
+   "en": "<span>Amount lost</span><span id=\"mddAbs\">$78,896</span>"
+  },
+  {
+   "id": 88,
+   "tag": "div",
+   "en": "<span>Gain needed to recover</span><span id=\"mddRecover\">+168.2%</span>"
+  },
+  {
+   "id": 89,
+   "tag": "div",
+   "en": "<span>Price / peak</span><span id=\"mddRatio\">0.374×</span>"
+  },
+  {
+   "id": 90,
+   "tag": "div",
+   "en": "\n              <span class=\"gauge-mark\" style=\"left:0%\">0%</span>\n              <span class=\"gauge-mark\" style=\"left:50%\">-50%</span>\n              <span class=\"gauge-mark\" style=\"left:70%\">-70%</span>\n              <span class=\"gauge-mark\" style=\"left:85%\">-85%</span>\n            "
+  },
+  {
+   "id": 91,
+   "tag": "p",
+   "en": "Past bear-market lows mostly formed between -75% and -87%."
+  },
+  {
+   "id": 92,
+   "tag": "span",
+   "en": "03 · History"
+  },
+  {
+   "id": 93,
+   "tag": "h2",
+   "en": "Every Bitcoin bear market compared"
+  },
+  {
+   "id": 94,
+   "tag": "p",
+   "en": "Intraday high and low. Exchanges and data providers differ by a few dollars."
+  },
+  {
+   "id": 95,
+   "tag": "a",
+   "en": "Read the analysis →"
+  },
+  {
+   "id": 96,
+   "tag": "caption",
+   "en": "Bitcoin bear markets from 2011 to today: peak, low, maximum drawdown and duration"
+  },
+  {
+   "id": 97,
+   "tag": "th",
+   "en": "Cycle"
+  },
+  {
+   "id": 98,
+   "tag": "th",
+   "en": "Peak"
+  },
+  {
+   "id": 99,
+   "tag": "th",
+   "en": "Low"
+  },
+  {
+   "id": 100,
+   "tag": "th",
+   "en": "Cycle low max drawdown"
+  },
+  {
+   "id": 101,
+   "tag": "th",
+   "en": "Peak → low"
+  },
+  {
+   "id": 102,
+   "tag": "td",
+   "en": "$32 <span class=\"tiny muted\">2011.06</span>"
+  },
+  {
+   "id": 103,
+   "tag": "td",
+   "en": "$2.05 <span class=\"tiny muted\">2011.11</span>"
+  },
+  {
+   "id": 104,
+   "tag": "td",
+   "en": "<span class=\"mdd-bar\" style=\"width:93px\"></span>-93.6%"
+  },
+  {
+   "id": 105,
+   "tag": "td",
+   "en": "~160 days"
+  },
+  {
+   "id": 106,
+   "tag": "td",
+   "en": "$1,163 <span class=\"tiny muted\">2013.12.04</span>"
+  },
+  {
+   "id": 107,
+   "tag": "td",
+   "en": "$152 <span class=\"tiny muted\">2015.01.14</span>"
+  },
+  {
+   "id": 108,
+   "tag": "td",
+   "en": "<span class=\"mdd-bar\" style=\"width:87px\"></span>-86.9%"
+  },
+  {
+   "id": 109,
+   "tag": "td",
+   "en": "406 days"
+  },
+  {
+   "id": 110,
+   "tag": "td",
+   "en": "$19,783 <span class=\"tiny muted\">2017.12.17</span>"
+  },
+  {
+   "id": 111,
+   "tag": "td",
+   "en": "$3,122 <span class=\"tiny muted\">2018.12.15</span>"
+  },
+  {
+   "id": 112,
+   "tag": "td",
+   "en": "<span class=\"mdd-bar\" style=\"width:84px\"></span>-84.2%"
+  },
+  {
+   "id": 113,
+   "tag": "td",
+   "en": "363 days"
+  },
+  {
+   "id": 114,
+   "tag": "td",
+   "en": "$69,000 <span class=\"tiny muted\">2021.11.10</span>"
+  },
+  {
+   "id": 115,
+   "tag": "td",
+   "en": "$15,476 <span class=\"tiny muted\">2022.11.21</span>"
+  },
+  {
+   "id": 116,
+   "tag": "td",
+   "en": "<span class=\"mdd-bar\" style=\"width:78px\"></span>-77.6%"
+  },
+  {
+   "id": 117,
+   "tag": "td",
+   "en": "376 days"
+  },
+  {
+   "id": 118,
+   "tag": "td",
+   "en": "<strong>2025–now</strong> <span class=\"badge badge-btc\">ongoing</span>"
+  },
+  {
+   "id": 119,
+   "tag": "td",
+   "en": "$126,080 <span class=\"tiny muted\">2025.10.06</span>"
+  },
+  {
+   "id": 120,
+   "tag": "td",
+   "en": "<span id=\"cycleLowPrice\">$40,832</span> <span class=\"tiny muted\" id=\"cycleLowDate\">2026.12.05</span>"
+  },
+  {
+   "id": 121,
+   "tag": "td",
+   "en": "<span class=\"mdd-bar\" style=\"width:68px\"></span><span class=\"down\" id=\"cycleMdd\">-67.6%</span>"
+  },
+  {
+   "id": 122,
+   "tag": "td",
+   "en": "425 days (ongoing)"
+  },
+  {
+   "id": 123,
+   "tag": "div",
+   "en": "\n          This column is the <strong>maximum drawdown of this cycle's low</strong>; the card at the top measures the <strong>current price</strong>, so the two numbers differ.\n          The current-cycle row is recalculated on load (<span id=\"cycleRefAt\">Dec 10, 2026 close</span>); a lower low deepens the drawdown.\n        "
+  },
+  {
+   "id": 124,
+   "tag": "p",
+   "en": "Swipe sideways to see the drawdown and duration →"
+  },
+  {
+   "id": 125,
+   "tag": "p",
+   "en": "\n        Note: closing prices give slightly smaller drawdowns (2017–2018 -83.8%, 2021–2022 -76.7%).\n        Do not mix the two conventions. Sources are listed on the <a href=\"/en/about.html#sources\">data sources page</a>.\n      "
+  },
+  {
+   "id": 126,
+   "tag": "span",
+   "en": "04 · Fibonacci"
+  },
+  {
+   "id": 127,
+   "tag": "h2",
+   "en": "Fibonacci retracement calculator"
+  },
+  {
+   "id": 128,
+   "tag": "p",
+   "en": "Enter a high and a low to get the 0.236 / 0.382 / 0.5 / 0.618 / 0.786 levels instantly."
+  },
+  {
+   "id": 129,
+   "tag": "a",
+   "en": "How it works →"
+  },
+  {
+   "id": 130,
+   "tag": "label",
+   "en": "High (USD)"
+  },
+  {
+   "id": 131,
+   "tag": "label",
+   "en": "Low (USD)"
+  },
+  {
+   "id": 132,
+   "tag": "label",
+   "en": "Direction"
+  },
+  {
+   "id": 133,
+   "tag": "option",
+   "en": "Rebound targets from the low"
+  },
+  {
+   "id": 134,
+   "tag": "option",
+   "en": "Support levels from the high"
+  },
+  {
+   "id": 135,
+   "tag": "button",
+   "en": "Switch direction ⇄"
+  },
+  {
+   "id": 136,
+   "tag": "p",
+   "en": "All levels in USD."
+  },
+  {
+   "id": 137,
+   "tag": "div",
+   "en": "<span class=\"lvl\">0.236</span><span class=\"bar\" style=\"width:24%\"></span><span class=\"price\">$60,951<small>+25.9% vs now</small></span>"
+  },
+  {
+   "id": 138,
+   "tag": "div",
+   "en": "<span class=\"lvl\">0.382</span><span class=\"bar\" style=\"width:38%\"></span><span class=\"price\">$73,397<small>+51.6% vs now</small></span>"
+  },
+  {
+   "id": 139,
+   "tag": "div",
+   "en": "<span class=\"lvl\">0.500</span><span class=\"bar\" style=\"width:50%\"></span><span class=\"price\">$83,456<small>+72.4% vs now</small></span>"
+  },
+  {
+   "id": 140,
+   "tag": "div",
+   "en": "<span class=\"lvl is-golden\">0.618</span><span class=\"bar\" style=\"width:62%\"></span><span class=\"price\">$93,515<small>+93.2% vs now</small></span>"
+  },
+  {
+   "id": 141,
+   "tag": "div",
+   "en": "<span class=\"lvl\">0.786</span><span class=\"bar\" style=\"width:79%\"></span><span class=\"price\">$107,837<small>+122.8% vs now</small></span>"
+  },
+  {
+   "id": 142,
+   "tag": "p",
+   "en": "From the low of $40,832, the 0.382 level at $73,397 and the 0.618 level at $93,515 are the commonly cited first and second upside targets."
+  },
+  {
+   "id": 143,
+   "tag": "span",
+   "en": "Formula &amp; reading"
+  },
+  {
+   "id": 144,
+   "tag": "h2",
+   "en": "How the numbers are calculated — with a worked example"
+  },
+  {
+   "id": 145,
+   "tag": "p",
+   "en": "Every result on this page can be checked by hand. Here are the formulas and the exact inputs behind the screen."
+  },
+  {
+   "id": 146,
+   "tag": "h3",
+   "en": "① Formulas"
+  },
+  {
+   "id": 147,
+   "tag": "p",
+   "en": "Drawdown from the high (current price)"
+  },
+  {
+   "id": 148,
+   "tag": "p",
+   "en": "(price ÷ ATH − 1) × 100"
+  },
+  {
+   "id": 149,
+   "tag": "p",
+   "en": "Gain needed to recover the old high"
+  },
+  {
+   "id": 150,
+   "tag": "p",
+   "en": "(ATH ÷ price − 1) × 100"
+  },
+  {
+   "id": 151,
+   "tag": "p",
+   "en": "Fibonacci target"
+  },
+  {
+   "id": 152,
+   "tag": "p",
+   "en": "low + (high − low) × level"
+  },
+  {
+   "id": 153,
+   "tag": "h3",
+   "en": "② Worked example (Dec 9, 2026)"
+  },
+  {
+   "id": 154,
+   "tag": "div",
+   "en": "<span>High (Oct 6, 2025)</span><span>$126,080</span>"
+  },
+  {
+   "id": 155,
+   "tag": "div",
+   "en": "<span>At the current price</span><span>$47,010 → -62.7%, recovery +168.2%</span>"
+  },
+  {
+   "id": 156,
+   "tag": "div",
+   "en": "<span>At the cycle low (Dec 5, 2026)</span><span>$47,010 → -62.7%, recovery +168.2%</span>"
+  },
+  {
+   "id": 157,
+   "tag": "div",
+   "en": "<span>0.618 target</span><span>40,832 + 85,248 × 0.618 = $93,515</span>"
+  },
+  {
+   "id": 158,
+   "tag": "p",
+   "en": "Enter the same numbers in the calculators above and you get the same results."
+  },
+  {
+   "id": 159,
+   "tag": "h3",
+   "en": "③ Where the reading goes wrong"
+  },
+  {
+   "id": 160,
+   "tag": "li",
+   "en": "<strong>−62.7% (current price) and −67.6% (cycle low) are different baselines.</strong> Mixing them in one table makes the decline look like it jumped."
+  },
+  {
+   "id": 161,
+   "tag": "li",
+   "en": "<strong>A drawdown and its recovery are not the same size.</strong> Undoing −68% takes +209%."
+  },
+  {
+   "id": 162,
+   "tag": "li",
+   "en": "<strong>The bottom similarity score is not a probability.</strong> A score of 100 still allows further declines."
+  },
+  {
+   "id": 163,
+   "tag": "li",
+   "en": "<strong>KRW values use the FX rate fetched when the page loads.</strong> The same dollar figure converts differently at another timestamp."
+  },
+  {
+   "id": 164,
+   "tag": "h3",
+   "en": "Next tool"
+  },
+  {
+   "id": 165,
+   "tag": "p",
+   "en": "\n          Once the bottom is in, the next question is when to sell. The <a href=\"/en/peak.html\">peak dashboard</a>\n          scores seven indicators the same way, and the <a href=\"/en/halving.html\">halving cycle</a> page shows the time\n          left to the next halving. For the reasoning behind the numbers, read the\n          <a href=\"/en/guides/bitcoin-mdd-bear-market.html\">MDD guide</a> and the\n          <a href=\"/en/guides/fibonacci-retracement.html\">Fibonacci guide</a>.\n        "
+  },
+  {
+   "id": 166,
+   "tag": "span",
+   "en": "Peak Dashboard"
+  },
+  {
+   "id": 167,
+   "tag": "h2",
+   "en": "Want to know whether this is a top?"
+  },
+  {
+   "id": 168,
+   "tag": "p",
+   "en": "\n            Seven weighted indicators (MVRV, Puell, Pi Cycle, 200-week MA, Fear &amp; Greed, NUPL, funding),\n            cycle multiples, Fibonacci extensions and a staged profit-taking simulator in one screen.\n          "
+  },
+  {
+   "id": 169,
+   "tag": "a",
+   "en": "Open the peak predictor →"
+  },
+  {
+   "id": 170,
+   "tag": "span",
+   "en": "Monthly Cash Flow"
+  },
+  {
+   "id": 171,
+   "tag": "h2",
+   "en": "Turn a portfolio into monthly income"
+  },
+  {
+   "id": 172,
+   "tag": "p",
+   "en": "\n            Work backwards from a target monthly cashflow to the principal you need at different yields,\n            project the years to reach it, and see the DRIP effect. USD with a configurable tax rate.\n          "
+  },
+  {
+   "id": 173,
+   "tag": "a",
+   "en": "Open the cashflow calculator →"
+  },
+  {
+   "id": 174,
+   "tag": "span",
+   "en": "06 · Guides"
+  },
+  {
+   "id": 175,
+   "tag": "h2",
+   "en": "Deep dives behind the numbers"
+  },
+  {
+   "id": 176,
+   "tag": "p",
+   "en": "All 23 long-form guides are now in English, with the same data and tables as the original analysis."
+  },
+  {
+   "id": 177,
+   "tag": "a",
+   "en": "All guides →"
+  },
+  {
+   "id": 178,
+   "tag": "span",
+   "en": "GUIDE 01"
+  },
+  {
+   "id": 179,
+   "tag": "h3",
+   "en": "Bitcoin drawdowns and the shape of past bottoms"
+  },
+  {
+   "id": 180,
+   "tag": "p",
+   "en": "2011 to 2026: where each decline stopped, and why the drawdowns are getting shallower."
+  },
+  {
+   "id": 181,
+   "tag": "span",
+   "en": "9 min · English"
+  },
+  {
+   "id": 182,
+   "tag": "span",
+   "en": "GUIDE 03"
+  },
+  {
+   "id": 183,
+   "tag": "h3",
+   "en": "Fibonacci 0.382 / 0.618 targets with real numbers"
+  },
+  {
+   "id": 184,
+   "tag": "p",
+   "en": "Why 0.618 is called the golden ratio, worked examples, and where the method breaks."
+  },
+  {
+   "id": 185,
+   "tag": "span",
+   "en": "8 min · English"
+  },
+  {
+   "id": 186,
+   "tag": "span",
+   "en": "GUIDE 02"
+  },
+  {
+   "id": 187,
+   "tag": "h3",
+   "en": "The 200-week moving average, read properly"
+  },
+  {
+   "id": 188,
+   "tag": "p",
+   "en": "Every break below the line, why it rises on its own, and why it marks a zone rather than a buy signal."
+  },
+  {
+   "id": 189,
+   "tag": "span",
+   "en": "9 min · English"
+  },
+  {
+   "id": 190,
+   "tag": "span",
+   "en": "GUIDE 05"
+  },
+  {
+   "id": 191,
+   "tag": "h3",
+   "en": "Taking profit in three stages"
+  },
+  {
+   "id": 192,
+   "tag": "p",
+   "en": "Indicator and price tests for each stage, tax timing, and what to do with the cash afterwards."
+  },
+  {
+   "id": 193,
+   "tag": "span",
+   "en": "12 min · English"
+  },
+  {
+   "id": 194,
+   "tag": "span",
+   "en": "FAQ"
+  },
+  {
+   "id": 195,
+   "tag": "h2",
+   "en": "Frequently asked"
+  },
+  {
+   "id": 196,
+   "tag": "h3",
+   "en": "What is maximum drawdown (MDD)?"
+  },
+  {
+   "id": 197,
+   "tag": "p",
+   "en": "\n            The deepest fall from a previous high to a later low as a percentage. Falling from $100,000\n            to $30,000 is a -70% drawdown. Unlike a daily change, it shows the depth of a decline.\n          "
+  },
+  {
+   "id": 198,
+   "tag": "h3",
+   "en": "How deep were past bear markets?"
+  },
+  {
+   "id": 199,
+   "tag": "p",
+   "en": "\n            About -87% (2013–2015), -84% (2017–2018) and -78% (2021–2022).\n            The decline since October 2025 is around -63% as of December 2026 — shallower, but already the longest.\n          "
+  },
+  {
+   "id": 200,
+   "tag": "h3",
+   "en": "How do I use the 0.618 level?"
+  },
+  {
+   "id": 201,
+   "tag": "p",
+   "en": "\n            When price rebounds, the level that retraces 61.8% of the decline is a common first target.\n            The formula is <span class=\"mono\">low + (high − low) × 0.618</span>, calculated above in USD.\n          "
+  },
+  {
+   "id": 202,
+   "tag": "h3",
+   "en": "Can indicators tell me the bottom?"
+  },
+  {
+   "id": 203,
+   "tag": "p",
+   "en": "\n            No. They describe conditions often seen near past lows. Watch how many fire together,\n            and remember that the decision — and the risk — is yours.\n          "
+  },
+  {
+   "id": 204,
+   "tag": "h3",
+   "en": "How is Bitcoin MDD calculated?"
+  },
+  {
+   "id": 205,
+   "tag": "p",
+   "en": "\n            MDD = (cycle low − all-time high) ÷ all-time high. The drawdown from the current price is shown separately as (current price ÷ ATH − 1). The MDD calculator below lets you change the high and the low.\n          "
+  },
+  {
+   "id": 206,
+   "tag": "div",
+   "en": "\n      <strong>Not investment advice</strong> — Every number and article on this site is for information only and is not\n      a recommendation to buy or sell any asset. Prices come from the public CoinGecko API and fall back to the last\n      confirmed value when the feed is unavailable. Crypto assets are high risk and you can lose your entire principal.\n      All decisions and their consequences are yours.\n      <a href=\"/en/about.html#disclaimer\">Full disclaimer</a>\n    "
+  },
+  {
+   "id": 207,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 208,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 209,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 210,
+   "tag": "li",
+   "en": "<a href=\"/en/\">Cycle dashboard</a>"
+  },
+  {
+   "id": 211,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html\">Bottom dashboard</a>"
+  },
+  {
+   "id": 212,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak predictor</a>"
+  },
+  {
+   "id": 213,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 214,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 215,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 216,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html#bottom-score\">Bottom similarity score</a>"
+  },
+  {
+   "id": 217,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html#mdd\">Drawdown calculator</a>"
+  },
+  {
+   "id": 218,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html#fibonacci\">Fibonacci calculator</a>"
+  },
+  {
+   "id": 219,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html#bottom-breakdown\">Compare with past lows</a>"
+  },
+  {
+   "id": 220,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 221,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 222,
+   "tag": "h4",
+   "en": "Site"
+  },
+  {
+   "id": 223,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">Guides</a>"
+  },
+  {
+   "id": 224,
+   "tag": "li",
+   "en": "<a href=\"/en/about.html\">About &amp; data sources</a>"
+  },
+  {
+   "id": 225,
+   "tag": "li",
+   "en": "<a href=\"/contact.html\">Contact</a>"
+  },
+  {
+   "id": 226,
+   "tag": "li",
+   "en": "<a href=\"/en/privacy.html\">Privacy policy</a>"
+  },
+  {
+   "id": 227,
+   "tag": "li",
+   "en": "<a href=\"/en/terms.html\">Terms of use</a>"
+  },
+  {
+   "id": 228,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 229,
+   "tag": "div",
+   "en": "\n      <span>Data: CoinGecko public API · past cycle values compiled from public reporting</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/about.html\">Operator</a></span>\n    "
+  }
+ ]
+}

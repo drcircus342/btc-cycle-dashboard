@@ -1,0 +1,761 @@
+{
+ "page": "en/guides/dca-vs-dip-buying.html",
+ "attrs": {
+  "title": "Bitcoin DCA vs Buying the Crash: 624 Weeks of Data | BT Cycle",
+  "meta:description": "Every week from 2015 to 2026, $100 a week: plain DCA returned +2,574% from 2015, yet crash buying won from every cycle top. Why, and a hybrid rule.",
+  "meta:author": "Chiyong Kim | BitCycleLab",
+  "meta:og:title": "DCA vs buying the crash: 624 weeks of Bitcoin data",
+  "meta:og:description": "Every week from 2015 to 2026, $100 a week: plain DCA returned +2,574% from 2015, yet crash buying won from every cycle top. Why, and a hybrid rule.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "DCA vs buying the crash: 624 weeks of Bitcoin data",
+  "meta:twitter:description": "Every week from 2015 to 2026, $100 a week: plain DCA returned +2,574% from 2015, yet crash buying won from every cycle top. Why, and a hybrid rule."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Contents"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "<span class=\"brand-mark\" aria-hidden=\"true\">₿</span>BT Cycle <span class=\"brand-sub\">BTCYCLE</span>"
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Strategy"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "DCA vs buying the crash: 624 weeks of Bitcoin data"
+  },
+  {
+   "id": 16,
+   "tag": "div",
+   "en": "\n            <span><a class=\"article-author\" href=\"/en/about.html\">Chiyong Kim | BitCycleLab</a></span><span>·</span>\n            <time datetime=\"2026-12-08\">8 December 2026</time><span>·</span>\n            <span>About 12 minutes</span>\n          "
+  },
+  {
+   "id": 17,
+   "tag": "p",
+   "en": "Last updated: 2026-12-08"
+  },
+  {
+   "id": 18,
+   "tag": "p",
+   "en": "Educational reference only — not financial or investment advice."
+  },
+  {
+   "id": 19,
+   "tag": "p",
+   "en": "\n            Arguing whether \"a little every month\" beats \"wait for the crash and buy in one go\" never settles anything.\n            So this site calculated it: <strong>Bitstamp BTC/USD weekly closes, January 2015 to December 2026, 624\n            weeks</strong>. The result flipped completely depending on the starting point. This guide explains why and\n            sets out a rule you can actually follow.\n          "
+  },
+  {
+   "id": 20,
+   "tag": "div",
+   "en": "\n            <a class=\"btn btn-sm\" href=\"/en/strategies.html#backtest\">Run the strategy backtester yourself →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/bottom.html#bottom-score\">Open the bottom similarity score →</a>\n          "
+  },
+  {
+   "id": 21,
+   "tag": "h2",
+   "en": "1. How it was calculated"
+  },
+  {
+   "id": 22,
+   "tag": "li",
+   "en": "<strong>DCA</strong> — buy $100 every week at that week's close. $62,400 invested over 624 weeks."
+  },
+  {
+   "id": 23,
+   "tag": "li",
+   "en": "<strong>Waiting for a crash</strong> — accumulate the same $100 in cash and, in any week where the drawdown from the previous high is -50% or deeper, buy with all the cash accumulated. Then start accumulating again."
+  },
+  {
+   "id": 24,
+   "tag": "li",
+   "en": "<strong>Lump sum at the start</strong> — buy the whole planned amount in the first week."
+  },
+  {
+   "id": 25,
+   "tag": "li",
+   "en": "Fees, taxes, slippage and FX are set to zero. Valuation is at the 8 December 2026 close ($47,537)."
+  },
+  {
+   "id": 26,
+   "tag": "p",
+   "en": "\n            Data: <span class=\"mono\">assets/data/btc-history.json</span> (Bitstamp public API daily candles → weekly\n            closes). The figures below are calculated from that data and differ slightly with other providers.\n          "
+  },
+  {
+   "id": 27,
+   "tag": "h2",
+   "en": "2. Starting in 2015: DCA wins decisively"
+  },
+  {
+   "id": 28,
+   "tag": "caption",
+   "en": "$100 a week from January 2015 to December 2026"
+  },
+  {
+   "id": 29,
+   "tag": "th",
+   "en": "Method"
+  },
+  {
+   "id": 30,
+   "tag": "th",
+   "en": "Invested"
+  },
+  {
+   "id": 31,
+   "tag": "th",
+   "en": "Final value"
+  },
+  {
+   "id": 32,
+   "tag": "th",
+   "en": "Return"
+  },
+  {
+   "id": 33,
+   "tag": "th",
+   "en": "Weeks bought"
+  },
+  {
+   "id": 34,
+   "tag": "td",
+   "en": "Weekly DCA"
+  },
+  {
+   "id": 35,
+   "tag": "td",
+   "en": "<strong>$1,668,855</strong>"
+  },
+  {
+   "id": 36,
+   "tag": "td",
+   "en": "All 624"
+  },
+  {
+   "id": 37,
+   "tag": "td",
+   "en": "Wait for -50%"
+  },
+  {
+   "id": 38,
+   "tag": "td",
+   "en": "All in at the first -50%"
+  },
+  {
+   "id": 39,
+   "tag": "td",
+   "en": "Once (Feb 2018)"
+  },
+  {
+   "id": 40,
+   "tag": "div",
+   "en": "Start 4 January 2015. The waiting plan bought only in weeks where the drawdown exceeded -50%, such as February 2018 and June 2022."
+  },
+  {
+   "id": 41,
+   "tag": "p",
+   "en": "\n            The gap is more than sevenfold. The reason is simple: bitcoin traded at $200–700 in 2015–2016, and the coins\n            bought then produced most of the final value. The crash-waiting plan <strong>spent the cheapest period in\n            cash</strong>. It is the classic result: \"I waited to buy cheap and missed the cheaper period.\"\n          "
+  },
+  {
+   "id": 42,
+   "tag": "h2",
+   "en": "3. Starting at a peak: waiting edges ahead"
+  },
+  {
+   "id": 43,
+   "tag": "p",
+   "en": "\n            Move the start to a cycle high and the result changes. Below, $100 a week from just after each peak.\n          "
+  },
+  {
+   "id": 44,
+   "tag": "caption",
+   "en": "DCA and crash buying started after each cycle peak"
+  },
+  {
+   "id": 45,
+   "tag": "th",
+   "en": "Start"
+  },
+  {
+   "id": 46,
+   "tag": "th",
+   "en": "Weeks"
+  },
+  {
+   "id": 47,
+   "tag": "th",
+   "en": "Invested"
+  },
+  {
+   "id": 48,
+   "tag": "th",
+   "en": "DCA"
+  },
+  {
+   "id": 49,
+   "tag": "th",
+   "en": "Wait for -50%"
+  },
+  {
+   "id": 50,
+   "tag": "th",
+   "en": "All in at start"
+  },
+  {
+   "id": 51,
+   "tag": "td",
+   "en": "17 Dec 2017 peak"
+  },
+  {
+   "id": 52,
+   "tag": "td",
+   "en": "<strong>$140,837 (+200%)</strong>"
+  },
+  {
+   "id": 53,
+   "tag": "td",
+   "en": "14 Nov 2021 peak"
+  },
+  {
+   "id": 54,
+   "tag": "td",
+   "en": "<strong>$32,574 (+22%)</strong>"
+  },
+  {
+   "id": 55,
+   "tag": "td",
+   "en": "5 Oct 2025 peak"
+  },
+  {
+   "id": 56,
+   "tag": "td",
+   "en": "<strong>$5,031 (−20%)</strong>"
+  },
+  {
+   "id": 57,
+   "tag": "div",
+   "en": "Brackets show the return on money invested. The waiting plan holds more cash the longer the wait."
+  },
+  {
+   "id": 58,
+   "tag": "p",
+   "en": "\n            Waiting won all three, but narrowly. Eight years after the 2017 peak it is +189% against +200% — eleven\n            points. Starting in 2015 produced a sevenfold gap.\n          "
+  },
+  {
+   "id": 59,
+   "tag": "p",
+   "en": "\n            In other words <strong>the waiting plan's result depends almost entirely on how expensive the starting point\n            was</strong>. Start at a peak and waiting wins; start near a low and DCA crushes it. The problem is that we do\n            not choose our starting point.\n          "
+  },
+  {
+   "id": 60,
+   "tag": "h2",
+   "en": "4. Why the difference appears"
+  },
+  {
+   "id": 61,
+   "tag": "li",
+   "en": "<strong>The cost of cash</strong> — waiting means no exposure, so the rally is missed. Bitcoin's gains arrive short and fast, which makes that cost large."
+  },
+  {
+   "id": 62,
+   "tag": "li",
+   "en": "<strong>The drawdown trap</strong> — -50% is measured from the previous high. As price rises, the same -50% is a far higher absolute price: the 2022 -50% was $34,000, the 2018 one $9,800."
+  },
+  {
+   "id": 63,
+   "tag": "li",
+   "en": "<strong>How often the chance comes</strong> — 185 of the 624 weeks, 30%, were deeper than -50%. The other 70% were spent in cash."
+  },
+  {
+   "id": 64,
+   "tag": "li",
+   "en": "<strong>Whether you can keep it up</strong> — a waiting plan faces constant pressure in a bull market (\"why didn't I buy?\"). Giving up late and buying at the top produces the worst outcome of all."
+  },
+  {
+   "id": 65,
+   "tag": "h2",
+   "en": "5. A rule that actually works"
+  },
+  {
+   "id": 66,
+   "tag": "p",
+   "en": "\n            The practical answer is to combine them: <strong>invest most of it automatically and keep a slice for\n            crashes</strong>.\n          "
+  },
+  {
+   "id": 67,
+   "tag": "li",
+   "en": "<strong>70% core</strong> — a fixed amount on a fixed day each week or month, executed regardless of price."
+  },
+  {
+   "id": 68,
+   "tag": "li",
+   "en": "<strong>30% dry powder</strong> — held in cash and deployed at -30% from the high (10%), -50% (10%) and -70% (10%)."
+  },
+  {
+   "id": 69,
+   "tag": "li",
+   "en": "<strong>Reload rule</strong> — once deployed, refill only after price recovers the old high. No further buying before then."
+  },
+  {
+   "id": 70,
+   "tag": "li",
+   "en": "<strong>Time limit</strong> — dry powder unused after 24 months goes into the core. Cash waiting forever is not a strategy but avoidance."
+  },
+  {
+   "id": 71,
+   "tag": "caption",
+   "en": "An example 70/30 core and dry-powder rule"
+  },
+  {
+   "id": 72,
+   "tag": "th",
+   "en": "Tranche"
+  },
+  {
+   "id": 73,
+   "tag": "th",
+   "en": "Weight"
+  },
+  {
+   "id": 74,
+   "tag": "th",
+   "en": "Condition"
+  },
+  {
+   "id": 75,
+   "tag": "td",
+   "en": "Core"
+  },
+  {
+   "id": 76,
+   "tag": "td",
+   "en": "Buy on a fixed day each month"
+  },
+  {
+   "id": 77,
+   "tag": "td",
+   "en": "First add"
+  },
+  {
+   "id": 78,
+   "tag": "td",
+   "en": "-30% from the all-time high"
+  },
+  {
+   "id": 79,
+   "tag": "td",
+   "en": "Second add"
+  },
+  {
+   "id": 80,
+   "tag": "td",
+   "en": "-50% from the all-time high"
+  },
+  {
+   "id": 81,
+   "tag": "td",
+   "en": "Third add"
+  },
+  {
+   "id": 82,
+   "tag": "td",
+   "en": "-70% from the all-time high"
+  },
+  {
+   "id": 83,
+   "tag": "div",
+   "en": "As of December 2026 this cycle's drawdown is in the mid -60s, past the first two tranches and near the third."
+  },
+  {
+   "id": 84,
+   "tag": "p",
+   "en": "\n            The advantage is <strong>less regret in a bull market and cash left in a bear market</strong>. The\n            disadvantage is that it produces the best result in neither. What it does do is lower the chance of giving up —\n            and in investing, lasting often matters more than the return.\n          "
+  },
+  {
+   "id": 85,
+   "tag": "h2",
+   "en": "6. How much, how often"
+  },
+  {
+   "id": 86,
+   "tag": "p",
+   "en": "\n            DCA's outcome is decided by <strong>the total invested</strong> and <strong>the period</strong>; the interval\n            matters less than people think. In the calculation above, switching from $100 a week to $433 a month leaves the\n            result within a few percent once the total and average cost are similar. What matters is whether you can keep\n            the amount up.\n          "
+  },
+  {
+   "id": 87,
+   "tag": "caption",
+   "en": "How amount and period change the result"
+  },
+  {
+   "id": 88,
+   "tag": "th",
+   "en": "Setting"
+  },
+  {
+   "id": 89,
+   "tag": "th",
+   "en": "Effect on average cost"
+  },
+  {
+   "id": 90,
+   "tag": "th",
+   "en": "Watch out for"
+  },
+  {
+   "id": 91,
+   "tag": "td",
+   "en": "Same amount weekly"
+  },
+  {
+   "id": 92,
+   "tag": "td",
+   "en": "Maximum spreading"
+  },
+  {
+   "id": 93,
+   "tag": "td",
+   "en": "More trades, more fees and records"
+  },
+  {
+   "id": 94,
+   "tag": "td",
+   "en": "Same amount monthly"
+  },
+  {
+   "id": 95,
+   "tag": "td",
+   "en": "Almost the same as weekly"
+  },
+  {
+   "id": 96,
+   "tag": "td",
+   "en": "Easier to automate"
+  },
+  {
+   "id": 97,
+   "tag": "td",
+   "en": "Buy more when price is low"
+  },
+  {
+   "id": 98,
+   "tag": "td",
+   "en": "Lowers average cost"
+  },
+  {
+   "id": 99,
+   "tag": "td",
+   "en": "Cash runs out sooner"
+  },
+  {
+   "id": 100,
+   "tag": "td",
+   "en": "Buy less when price is high"
+  },
+  {
+   "id": 101,
+   "tag": "td",
+   "en": "Risks a higher average"
+  },
+  {
+   "id": 102,
+   "tag": "td",
+   "en": "Feels like missing out in a rally"
+  },
+  {
+   "id": 103,
+   "tag": "div",
+   "en": "With the same total invested, the period matters more than the interval."
+  },
+  {
+   "id": 104,
+   "tag": "p",
+   "en": "\n            When setting the amount, avoid \"I'll add when I have spare cash\". Spare cash rarely appears, and when it does\n            the market is usually good. <strong>Fix the date</strong> — the day after payday, say — and let it leave your\n            account automatically.\n          "
+  },
+  {
+   "id": 105,
+   "tag": "h2",
+   "en": "7. Four things to settle before starting"
+  },
+  {
+   "id": 106,
+   "tag": "li",
+   "en": "<strong>Total amount</strong> — the total you can put in over 12–24 months, not what you could put in at once."
+  },
+  {
+   "id": 107,
+   "tag": "li",
+   "en": "<strong>Period</strong> — if you use a waiting plan, set the maximum wait. Waiting indefinitely is not a strategy."
+  },
+  {
+   "id": 108,
+   "tag": "li",
+   "en": "<strong>Drawdown reference</strong> — from the all-time high, or against the 200-week line? The two signal at different times."
+  },
+  {
+   "id": 109,
+   "tag": "li",
+   "en": "<strong>Fees and tax</strong> — frequent buying adds fees and affects tax when you sell. Korea's crypto tax is scheduled for 2029 (not yet promulgated)."
+  },
+  {
+   "id": 110,
+   "tag": "h2",
+   "en": "8. Limits of this comparison"
+  },
+  {
+   "id": 111,
+   "tag": "li",
+   "en": "<strong>Start-point dependence</strong> — 2015 and 2021 give opposite answers. Neither should be quoted as \"the answer\"."
+  },
+  {
+   "id": 112,
+   "tag": "li",
+   "en": "<strong>The sample is short.</strong> Eleven years, roughly three cycles."
+  },
+  {
+   "id": 113,
+   "tag": "li",
+   "en": "<strong>Costs are set to zero.</strong> In practice fees, taxes and FX change the result."
+  },
+  {
+   "id": 114,
+   "tag": "li",
+   "en": "<strong>Weekly closes only.</strong> Intraday crashes are not captured."
+  },
+  {
+   "id": 115,
+   "tag": "li",
+   "en": "<strong>No guarantee for the future.</strong> A rule that worked may not work next cycle."
+  },
+  {
+   "id": 116,
+   "tag": "div",
+   "en": "\n            <strong>Important</strong> — This article is analysis for information only, not a recommendation to buy or sell\n            any asset or investment advice. The figures apply simple rules to past prices; they are not actual returns and\n            exclude fees and taxes. Crypto assets can lose their entire value; every decision is yours.\n          "
+  },
+  {
+   "id": 117,
+   "tag": "p",
+   "en": "<span class=\"upd\">Last updated: 2026-12-08</span><span>Educational reference only — not financial or investment advice.</span>"
+  },
+  {
+   "id": 118,
+   "tag": "h2",
+   "en": "Read next"
+  },
+  {
+   "id": 119,
+   "tag": "div",
+   "en": "\n            <a class=\"related-item\" href=\"/en/guides/dca-vs-lump-sum.html\"><span>GUIDE 14</span><strong>DCA vs lump sum: which wins in a Bitcoin bear market?</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/profit-taking-playbook.html\"><span>GUIDE 19</span><strong>Taking profit in three stages: a manual for Bitcoin</strong></a>\n            <a class=\"related-item\" href=\"/en/strategies.html\"><span>TOOL</span><strong>Backtester — run it on the 624-week series yourself</strong></a>\n          "
+  },
+  {
+   "id": 120,
+   "tag": "h4",
+   "en": "Contents"
+  },
+  {
+   "id": 121,
+   "tag": "li",
+   "en": "<a href=\"#method\">1. How it was calculated</a>"
+  },
+  {
+   "id": 122,
+   "tag": "li",
+   "en": "<a href=\"#case2015\">2. Starting in 2015: DCA wins decisively</a>"
+  },
+  {
+   "id": 123,
+   "tag": "li",
+   "en": "<a href=\"#casepeak\">3. Starting at a peak: waiting edges ahead</a>"
+  },
+  {
+   "id": 124,
+   "tag": "li",
+   "en": "<a href=\"#why\">4. Why the difference appears</a>"
+  },
+  {
+   "id": 125,
+   "tag": "li",
+   "en": "<a href=\"#hybrid\">5. A rule that actually works</a>"
+  },
+  {
+   "id": 126,
+   "tag": "li",
+   "en": "<a href=\"#amount\">6. How much, how often</a>"
+  },
+  {
+   "id": 127,
+   "tag": "li",
+   "en": "<a href=\"#check\">7. Four things to settle before starting</a>"
+  },
+  {
+   "id": 128,
+   "tag": "li",
+   "en": "<a href=\"#limits\">8. Limits of this comparison</a>"
+  },
+  {
+   "id": 129,
+   "tag": "p",
+   "en": "The backtester runs DCA, risk bands and crash buying on every cycle window."
+  },
+  {
+   "id": 130,
+   "tag": "p",
+   "en": "<a href=\"/en/strategies.html#backtest\">Open the backtester →</a>"
+  },
+  {
+   "id": 131,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 132,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 133,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 134,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak dashboard</a>"
+  },
+  {
+   "id": 135,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 136,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 137,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 138,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 139,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 140,
+   "tag": "h4",
+   "en": "Guides"
+  },
+  {
+   "id": 141,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">All guides</a>"
+  },
+  {
+   "id": 142,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/bitcoin-mdd-bear-market.html\">Drawdown &amp; bear markets</a>"
+  },
+  {
+   "id": 143,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/200-week-moving-average.html\">200-week moving average</a>"
+  },
+  {
+   "id": 144,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/fibonacci-retracement.html\">Fibonacci retracement</a>"
+  },
+  {
+   "id": 145,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/halving-cycle-timing.html\">Halving cycle timing</a>"
+  },
+  {
+   "id": 146,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/profit-taking-playbook.html\">Staged profit taking</a>"
+  },
+  {
+   "id": 147,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 148,
+   "tag": "div",
+   "en": "\n      <span>Operator: Kim Chiyong · Data: CoinGecko, alternative.me, mempool.space, Coinbase</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">About</a></span>\n    "
+  }
+ ]
+}

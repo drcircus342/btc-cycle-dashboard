@@ -1,0 +1,757 @@
+{
+ "page": "en/privacy.html",
+ "attrs": {
+  "title": "Privacy Policy | BT Cycle",
+  "meta:description": "How BT Cycle handles data: hosting logs, cookies and Google AdSense third-party advertising, how Google uses data from partner sites, local storage, the privacy officer, your rights. ",
+  "meta:og:title": "Privacy Policy &amp; Terms | BT Cycle",
+  "meta:og:description": "Data we process, cookies and Google AdSense, partner-site data use, local storage and the privacy officer.",
+  "meta:og:site_name": "BT Cycle"
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "<span class=\"brand-mark\" aria-hidden=\"true\">₿</span>BT Cycle <span class=\"brand-sub\">BTCYCLE</span>"
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Privacy Policy"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "Privacy Policy &amp; Terms"
+  },
+  {
+   "id": 16,
+   "tag": "p",
+   "en": "\n        BT Cycle (\"the site\") is a free Bitcoin cycle dashboard. This page explains what information the site handles,\n        why, how you can control it, and the terms under which the calculators and articles are provided.\n      "
+  },
+  {
+   "id": 17,
+   "tag": "p",
+   "en": "Effective date: December 9, 2026 · Last updated: December 11, 2026 · <a href=\"/en/terms.html\">Terms of use</a>"
+  },
+  {
+   "id": 18,
+   "tag": "h2",
+   "en": "1. Information we process"
+  },
+  {
+   "id": 19,
+   "tag": "p",
+   "en": "\n        The site has <strong>no sign-up, login or payment</strong> and does not ask for names, phone numbers or\n        government identifiers. The following may still be processed automatically.\n      "
+  },
+  {
+   "id": 20,
+   "tag": "caption",
+   "en": "Information processed automatically and its purpose"
+  },
+  {
+   "id": 21,
+   "tag": "th",
+   "en": "Item"
+  },
+  {
+   "id": 22,
+   "tag": "th",
+   "en": "When"
+  },
+  {
+   "id": 23,
+   "tag": "th",
+   "en": "Purpose"
+  },
+  {
+   "id": 24,
+   "tag": "td",
+   "en": "IP address, browser and device information, visit time, requested page"
+  },
+  {
+   "id": 25,
+   "tag": "td",
+   "en": "On every visit (hosting server logs)"
+  },
+  {
+   "id": 26,
+   "tag": "td",
+   "en": "Delivering the site, security, error analysis"
+  },
+  {
+   "id": 27,
+   "tag": "td",
+   "en": "Cookies and similar technologies"
+  },
+  {
+   "id": 28,
+   "tag": "td",
+   "en": "When advertising or analytics tools set them"
+  },
+  {
+   "id": 29,
+   "tag": "td",
+   "en": "Ad delivery, frequency capping, performance measurement"
+  },
+  {
+   "id": 30,
+   "tag": "td",
+   "en": "Visit data (page path, device and browser type, referrer, on-page click and calculator events)"
+  },
+  {
+   "id": 31,
+   "tag": "td",
+   "en": "When Google Analytics 4 runs"
+  },
+  {
+   "id": 32,
+   "tag": "td",
+   "en": "Visit, engagement and tool-usage statistics (not for identifying you)"
+  },
+  {
+   "id": 33,
+   "tag": "td",
+   "en": "Calculator inputs and the last market values in browser local storage"
+  },
+  {
+   "id": 34,
+   "tag": "td",
+   "en": "When you use a calculator"
+  },
+  {
+   "id": 35,
+   "tag": "td",
+   "en": "Keeping your entries on your own device"
+  },
+  {
+   "id": 36,
+   "tag": "td",
+   "en": "Price and FX cache in browser local storage (btccycle.data.v1, btcycle.fx.v1)"
+  },
+  {
+   "id": 37,
+   "tag": "td",
+   "en": "When prices are fetched"
+  },
+  {
+   "id": 38,
+   "tag": "td",
+   "en": "Saving API calls and keeping the same value across pages"
+  },
+  {
+   "id": 39,
+   "tag": "td",
+   "en": "Request information sent with a price lookup"
+  },
+  {
+   "id": 40,
+   "tag": "td",
+   "en": "When the site calls a market data API"
+  },
+  {
+   "id": 41,
+   "tag": "td",
+   "en": "Receiving price data (sent to the external provider)"
+  },
+  {
+   "id": 42,
+   "tag": "div",
+   "en": "The site does not operate a member database."
+  },
+  {
+   "id": 43,
+   "tag": "h2",
+   "en": "2. Local storage"
+  },
+  {
+   "id": 44,
+   "tag": "p",
+   "en": "\n        Values you enter in the calculators and the last successfully fetched market values are stored in your browser's\n        <strong>localStorage</strong>. They are not sent to the server and the operator cannot read them.\n        You can delete them at any time by clearing site data in your browser, or with the\n        <strong>Reset</strong> button on a calculator.\n      "
+  },
+  {
+   "id": 45,
+   "tag": "h2",
+   "en": "3. Cookies and tracking tools (Google AdSense · GA4 · Vercel)"
+  },
+  {
+   "id": 46,
+   "tag": "p",
+   "en": "\n        The site <strong>currently uses</strong> the tools below for traffic statistics and advertising.\n        Each one's identifier and opt-out are listed with it.\n      "
+  },
+  {
+   "id": 47,
+   "tag": "caption",
+   "en": "Analytics and advertising tools in use and their identifiers"
+  },
+  {
+   "id": 48,
+   "tag": "th",
+   "en": "Tool"
+  },
+  {
+   "id": 49,
+   "tag": "th",
+   "en": "Identifier"
+  },
+  {
+   "id": 50,
+   "tag": "th",
+   "en": "Purpose"
+  },
+  {
+   "id": 51,
+   "tag": "td",
+   "en": "Google Tag Manager"
+  },
+  {
+   "id": 52,
+   "tag": "td",
+   "en": "<code>GTM-57Q9JVQK</code>"
+  },
+  {
+   "id": 53,
+   "tag": "td",
+   "en": "Loads the tags below from one container"
+  },
+  {
+   "id": 54,
+   "tag": "td",
+   "en": "Google Analytics 4"
+  },
+  {
+   "id": 55,
+   "tag": "td",
+   "en": "<code>G-XQ999EPR47</code>"
+  },
+  {
+   "id": 56,
+   "tag": "td",
+   "en": "Visits, referrers and tool-usage event statistics"
+  },
+  {
+   "id": 57,
+   "tag": "td",
+   "en": "Vercel Web Analytics"
+  },
+  {
+   "id": 58,
+   "tag": "td",
+   "en": "<code>/_vercel/insights</code>"
+  },
+  {
+   "id": 59,
+   "tag": "td",
+   "en": "Visitor and referrer statistics (no cookies, no personal data stored)"
+  },
+  {
+   "id": 60,
+   "tag": "td",
+   "en": "Google AdSense"
+  },
+  {
+   "id": 61,
+   "tag": "td",
+   "en": "<code>ca-pub-5269886012356494</code>"
+  },
+  {
+   "id": 62,
+   "tag": "td",
+   "en": "Ad serving and performance measurement (advertising cookies)"
+  },
+  {
+   "id": 63,
+   "tag": "td",
+   "en": "Google Search Console"
+  },
+  {
+   "id": 64,
+   "tag": "td",
+   "en": "Site-verification meta tag"
+  },
+  {
+   "id": 65,
+   "tag": "td",
+   "en": "Search impressions and indexing status (nothing is sent from your browser)"
+  },
+  {
+   "id": 66,
+   "tag": "td",
+   "en": "Naver Search Advisor"
+  },
+  {
+   "id": 67,
+   "tag": "td",
+   "en": "Site-verification meta tag"
+  },
+  {
+   "id": 68,
+   "tag": "td",
+   "en": "Naver search crawling status (nothing is sent from your browser)"
+  },
+  {
+   "id": 69,
+   "tag": "div",
+   "en": "\n          GA4 events only record whether a tool was opened (tool_open), a calculation was run (calculator_submit),\n          a result was viewed (calculator_result_view), a guide or another tool was opened (guide_click, related_tool_click),\n          and data was refreshed (data_refresh). Names, emails, phone numbers and the amounts you type are never sent.\n        "
+  },
+  {
+   "id": 70,
+   "tag": "p",
+   "en": "\n        The site may display advertising through Google AdSense. Google and other third-party vendors use cookies\n        to serve ads based on your visits to this site or other sites.\n      "
+  },
+  {
+   "id": 71,
+   "tag": "li",
+   "en": "Google uses advertising cookies to serve personalised ads to visitors."
+  },
+  {
+   "id": 72,
+   "tag": "li",
+   "en": "How Google uses data from sites that use its services is described at\n          <a href=\"https://policies.google.com/technologies/partner-sites\" target=\"_blank\" rel=\"noopener\">How Google uses information from sites or apps that use our services</a>."
+  },
+  {
+   "id": 73,
+   "tag": "li",
+   "en": "Details of Google's advertising cookies and how to control them are in\n          <a href=\"https://policies.google.com/technologies/ads\" target=\"_blank\" rel=\"noopener\">Google's advertising policies</a>."
+  },
+  {
+   "id": 74,
+   "tag": "li",
+   "en": "You can turn off personalised advertising in\n          <a href=\"https://adssettings.google.com/authenticated\" target=\"_blank\" rel=\"noopener\">Google Ads Settings</a>."
+  },
+  {
+   "id": 75,
+   "tag": "li",
+   "en": "To opt out of third-party vendors' cookies at once, use\n          <a href=\"https://www.aboutads.info/choices/\" target=\"_blank\" rel=\"noopener\">aboutads.info</a> or\n          <a href=\"https://www.youronlinechoices.com/\" target=\"_blank\" rel=\"noopener\">Your Online Choices</a>."
+  },
+  {
+   "id": 76,
+   "tag": "li",
+   "en": "You can also block cookies in your browser settings. Doing so may limit features such as saving inputs and price caching."
+  },
+  {
+   "id": 77,
+   "tag": "p",
+   "en": "\n        Third-party policies and technology are outside the operator's control and can change.\n        The site does not encourage ad clicks and does not place ads so that they can be mistaken for content.\n      "
+  },
+  {
+   "id": 78,
+   "tag": "h2",
+   "en": "4. External services"
+  },
+  {
+   "id": 79,
+   "tag": "p",
+   "en": "\n        To show live prices and indicators, your browser requests public APIs directly from\n        <strong>CoinGecko</strong> (prices, market cap, dominance), <strong>alternative.me</strong> (Fear &amp; Greed),\n        <strong>Coinbase</strong> (daily candles), <strong>mempool.space</strong> (block height, difficulty, hashrate) and\n        <strong>CoinPaprika</strong> (dominance fallback). Cycle chart source data (price, market cap, MVRV) comes from the\n        <strong>CoinMetrics</strong> Community API and is collected when the site is built, not from your browser.\n        Ordinary web request information, including your IP address,\n        may reach those providers, and their own privacy policies apply. Pages are served by <strong>Vercel</strong> with\n        DNS at <strong>Cloudflare</strong>, which keep access logs under their own policies.\n      "
+  },
+  {
+   "id": 80,
+   "tag": "p",
+   "en": "\n        The site does not sell or share visitor information with anyone else. The USD/KRW rate is calculated from the\n        same CoinGecko quotes (BTC/KRW ÷ BTC/USD) and shared by every page; nothing is sent to a separate FX service.\n      "
+  },
+  {
+   "id": 81,
+   "tag": "h2",
+   "en": "5. International transfers"
+  },
+  {
+   "id": 82,
+   "tag": "p",
+   "en": "\n        The site uses the services below for hosting, analytics and advertising, and access information is transferred abroad in the process.\n        Under Article 28-8 of the Korean Personal Information Protection Act we disclose the recipients, countries, items, purposes, method and retention.\n      "
+  },
+  {
+   "id": 83,
+   "tag": "caption",
+   "en": "Recipients of international transfers, items and purposes"
+  },
+  {
+   "id": 84,
+   "tag": "th",
+   "en": "Recipient"
+  },
+  {
+   "id": 85,
+   "tag": "th",
+   "en": "Country"
+  },
+  {
+   "id": 86,
+   "tag": "th",
+   "en": "Items"
+  },
+  {
+   "id": 87,
+   "tag": "th",
+   "en": "Purpose"
+  },
+  {
+   "id": 88,
+   "tag": "th",
+   "en": "Retention"
+  },
+  {
+   "id": 89,
+   "tag": "td",
+   "en": "Google LLC (Google Analytics 4 · Google Tag Manager · Google AdSense)"
+  },
+  {
+   "id": 90,
+   "tag": "td",
+   "en": "United States"
+  },
+  {
+   "id": 91,
+   "tag": "td",
+   "en": "IP address, cookie and advertising identifiers, browser and device information, pages and events"
+  },
+  {
+   "id": 92,
+   "tag": "td",
+   "en": "Visit statistics, ad serving, frequency capping and measurement"
+  },
+  {
+   "id": 93,
+   "tag": "td",
+   "en": "Per each provider's policy (GA4 events up to 14 months; advertising cookies per user settings)"
+  },
+  {
+   "id": 94,
+   "tag": "td",
+   "en": "Vercel Inc."
+  },
+  {
+   "id": 95,
+   "tag": "td",
+   "en": "United States"
+  },
+  {
+   "id": 96,
+   "tag": "td",
+   "en": "IP address, request headers and path, time of access"
+  },
+  {
+   "id": 97,
+   "tag": "td",
+   "en": "Hosting and delivery, access logs, Web Analytics"
+  },
+  {
+   "id": 98,
+   "tag": "td",
+   "en": "Per the provider's policy"
+  },
+  {
+   "id": 99,
+   "tag": "td",
+   "en": "Cloudflare, Inc."
+  },
+  {
+   "id": 100,
+   "tag": "td",
+   "en": "United States"
+  },
+  {
+   "id": 101,
+   "tag": "td",
+   "en": "IP address, DNS query records"
+  },
+  {
+   "id": 102,
+   "tag": "td",
+   "en": "Domain name resolution"
+  },
+  {
+   "id": 103,
+   "tag": "td",
+   "en": "Per the provider's policy"
+  },
+  {
+   "id": 104,
+   "tag": "td",
+   "en": "CoinGecko, Coinbase, alternative.me, mempool.space, CoinPaprika (price and indicator APIs)"
+  },
+  {
+   "id": 105,
+   "tag": "td",
+   "en": "United States, Singapore and other countries of the providers"
+  },
+  {
+   "id": 106,
+   "tag": "td",
+   "en": "IP address, browser information (when the browser requests directly)"
+  },
+  {
+   "id": 107,
+   "tag": "td",
+   "en": "Receiving price and indicator data"
+  },
+  {
+   "id": 108,
+   "tag": "td",
+   "en": "Per each provider's policy"
+  },
+  {
+   "id": 109,
+   "tag": "div",
+   "en": "\n          Transfers happen automatically over the network when you open the site or use a calculator. You can block cookies and tracking in your browser or install the\n          <a href=\"https://tools.google.com/dlpage/gaoptout\" target=\"_blank\" rel=\"noopener\">Google Analytics opt-out add-on</a>\n          to refuse transfers for analytics and advertising. Access logs through the host (Vercel) cannot be refused because they are required to serve the site.\n        "
+  },
+  {
+   "id": 110,
+   "tag": "p",
+   "en": "\n        To refuse the transfer, do not use the site. Questions about transfers can go to the\n        <a href=\"/contact.html\">contact page</a>.\n      "
+  },
+  {
+   "id": 111,
+   "tag": "h2",
+   "en": "6. Retention"
+  },
+  {
+   "id": 112,
+   "tag": "li",
+   "en": "<strong>Hosting logs</strong> — kept for the period set by the hosting provider (typically days to a few months), then deleted."
+  },
+  {
+   "id": 113,
+   "tag": "li",
+   "en": "<strong>Browser local storage</strong> — stays on your device until you delete it."
+  },
+  {
+   "id": 114,
+   "tag": "li",
+   "en": "<strong>Inquiry emails</strong> — deleted within one year after the inquiry is resolved."
+  },
+  {
+   "id": 115,
+   "tag": "h2",
+   "en": "7. Your rights"
+  },
+  {
+   "id": 116,
+   "tag": "p",
+   "en": "\n        You can delete or block cookies in your browser and clear local storage at any time.\n        To access, correct or delete an email you sent, please use the <a href=\"/contact.html\">contact page</a>.\n      "
+  },
+  {
+   "id": 117,
+   "tag": "li",
+   "en": "<strong>Opt out of GA4</strong> — install the <a href=\"https://tools.google.com/dlpage/gaoptout\" target=\"_blank\" rel=\"noopener\">Google Analytics opt-out browser add-on</a>, or block cookies in your browser."
+  },
+  {
+   "id": 118,
+   "tag": "li",
+   "en": "<strong>Opt out of personalised ads</strong> — <a href=\"https://adssettings.google.com/authenticated\" target=\"_blank\" rel=\"noopener\">Google Ads Settings</a> or <a href=\"https://www.aboutads.info/choices/\" target=\"_blank\" rel=\"noopener\">aboutads.info</a>."
+  },
+  {
+   "id": 119,
+   "tag": "li",
+   "en": "<strong>Mobile advertising ID</strong> — iOS: Settings → Privacy &amp; Security → Tracking; Android: Settings → Google → Ads."
+  },
+  {
+   "id": 120,
+   "tag": "li",
+   "en": "<strong>Local storage</strong> — clear site data in your browser or press <strong>Reset</strong> on a calculator."
+  },
+  {
+   "id": 121,
+   "tag": "h2",
+   "en": "8. Privacy officer"
+  },
+  {
+   "id": 122,
+   "tag": "li",
+   "en": "<strong>Privacy officer</strong> — Kim Chiyong (operator)"
+  },
+  {
+   "id": 123,
+   "tag": "li",
+   "en": "<strong>Contact</strong> — <a href=\"mailto:drcircus@gmail.com\">drcircus@gmail.com</a>"
+  },
+  {
+   "id": 124,
+   "tag": "p",
+   "en": "Inquiries are answered within three business days."
+  },
+  {
+   "id": 125,
+   "tag": "h2",
+   "en": "9. Children"
+  },
+  {
+   "id": 126,
+   "tag": "p",
+   "en": "\n        The site is not directed at children under 14 and does not knowingly collect their information.\n        If we learn that such information has been collected, we delete it.\n      "
+  },
+  {
+   "id": 127,
+   "tag": "h2",
+   "en": "10. Changes to this policy"
+  },
+  {
+   "id": 128,
+   "tag": "p",
+   "en": "\n        If advertising or analytics tools are added, or processing changes, the change and its effective date\n        are posted on this page. Material changes are announced at least seven days in advance.\n      "
+  },
+  {
+   "id": 129,
+   "tag": "h2",
+   "en": "11. Contact"
+  },
+  {
+   "id": 130,
+   "tag": "p",
+   "en": "\n        For privacy, data errors, or licensing and partnership questions, use the\n        <a href=\"/contact.html\">contact page</a> or write to\n        <a href=\"mailto:drcircus@gmail.com\">drcircus@gmail.com</a>.\n      "
+  },
+  {
+   "id": 131,
+   "tag": "div",
+   "en": "\n        <strong>Effective from</strong> — this policy applies from December 11, 2026.\n        If advertising or analytics tools are added, or processing changes, this page is updated first and the\n        effective date is revised with it.\n      "
+  },
+  {
+   "id": 132,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 133,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 134,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 135,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak dashboard</a>"
+  },
+  {
+   "id": 136,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 137,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 138,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 139,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 140,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 141,
+   "tag": "h4",
+   "en": "Site"
+  },
+  {
+   "id": 142,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">Guides</a>"
+  },
+  {
+   "id": 143,
+   "tag": "li",
+   "en": "<a href=\"/en/about.html\">About &amp; data sources</a>"
+  },
+  {
+   "id": 144,
+   "tag": "li",
+   "en": "<a href=\"/contact.html\">Contact</a>"
+  },
+  {
+   "id": 145,
+   "tag": "li",
+   "en": "<a href=\"/en/privacy.html\">Privacy policy</a>"
+  },
+  {
+   "id": 146,
+   "tag": "li",
+   "en": "<a href=\"/en/terms.html\">Terms of use</a>"
+  },
+  {
+   "id": 147,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 148,
+   "tag": "div",
+   "en": "\n      <span>Operator: Kim Chiyong · Data: CoinGecko, alternative.me, mempool.space, Coinbase</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">About</a></span>\n    "
+  }
+ ]
+}

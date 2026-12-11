@@ -9,7 +9,8 @@
 (function () {
   "use strict";
 
-  var LANG = String(document.documentElement.lang || "ko").toLowerCase().indexOf("en") === 0 ? "en" : "ko";
+  var _L = String(document.documentElement.lang || "ko").toLowerCase();
+  var LANG = _L.indexOf("en") === 0 ? "en" : _L.indexOf("de") === 0 ? "de" : _L.indexOf("ja") === 0 ? "ja" : "ko";
   var KEY = "btcycle.fx.v1";
   var TTL_MS = 1000 * 60 * 10;            /* 10분: 이 시간 안에는 페이지 사이에서 같은 값 */
   var MAX_AGE_MS = 1000 * 60 * 60 * 24 * 3;
@@ -110,10 +111,18 @@
   function label(opts) {
     var o = opts || {};
     var f = get();
-    var rateTxt = Math.round(f.rate).toLocaleString(LANG === "en" ? "en-US" : "ko-KR");    var when = f.at ? stamp(f.at) : "";
+    var rateTxt = Math.round(f.rate).toLocaleString(LANG === "ko" ? "ko-KR" : "en-US");    var when = f.at ? stamp(f.at) : "";
     if (LANG === "en") {
       var srcEn = f.source === "fallback" ? "built-in reference" : "from CoinGecko BTC quotes";
       return "₩" + rateTxt + " per USD · " + srcEn + (when ? " · " + when : "");
+    }
+    if (LANG === "de") {
+      var srcDe = f.source === "fallback" ? "eingebauter Referenzwert" : "aus CoinGecko-BTC-Kursen";
+      return "₩" + rateTxt + " je USD · " + srcDe + (when ? " · " + when : "");
+    }
+    if (LANG === "ja") {
+      var srcJa = f.source === "fallback" ? "内蔵の基準値" : "CoinGeckoのBTC価格から";
+      return "1USD = ₩" + rateTxt + " · " + srcJa + (when ? " · " + when : "");
     }
     var srcKo = f.source === "fallback" ? "내장 기준값" : "CoinGecko 시세 기준";
     return "1달러 = " + rateTxt + "원 · " + srcKo + (when ? " · " + when + " 기준" : "");

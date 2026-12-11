@@ -1,0 +1,931 @@
+{
+ "page": "en/guides/200-week-moving-average.html",
+ "attrs": {
+  "title": "Bitcoin 200-Week Moving Average Heatmap and Mayer Multiple | BT Cycle",
+  "meta:description": "What the 200-week moving average averages, a heatmap of every break below it, how the Mayer Multiple differs, and why it is a zone marker not a signal.",
+  "meta:author": "Chiyong Kim | BitCycleLab",
+  "meta:og:title": "The Bitcoin 200-week moving average, read properly",
+  "meta:og:description": "What the 200-week moving average averages, a heatmap of every break below it, how the Mayer Multiple differs, and why it is a zone marker not a signal.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "The Bitcoin 200-week moving average, read properly",
+  "meta:twitter:description": "What the 200-week moving average averages, a heatmap of every break below it, how the Mayer Multiple differs, and why it is a zone marker not a signal."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Contents"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "<span class=\"brand-mark\" aria-hidden=\"true\">₿</span>BT Cycle <span class=\"brand-sub\">BTCYCLE</span>"
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Technical analysis"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "The Bitcoin 200-week moving average, read properly"
+  },
+  {
+   "id": 16,
+   "tag": "div",
+   "en": "\n            <span><a class=\"article-author\" href=\"/en/about.html\">Chiyong Kim | BitCycleLab</a></span><span>·</span>\n            <time datetime=\"2026-12-09\">9 December 2026</time><span>·</span>\n            <span>About 11 minutes</span>\n          "
+  },
+  {
+   "id": 17,
+   "tag": "p",
+   "en": "Last updated: 2026-12-10"
+  },
+  {
+   "id": 18,
+   "tag": "p",
+   "en": "Educational reference only — not financial or investment advice."
+  },
+  {
+   "id": 19,
+   "tag": "p",
+   "en": "\n            Bitcoin's 200-week moving average is <strong>the mean of 200 weekly closes</strong> — roughly three years\n            and ten months of price, the slowest line on the chart. Set the chart to weekly and the average to 200 and\n            you can see it. Interpretation is the hard part. Touching the line is sold as a once-in-a-cycle buy, but in\n            the actual record price has crossed below it many times, sometimes for months, sometimes by 30%. This guide\n            covers the arithmetic, the multiples used to read distance, every past break, and the reading you cannot\n            take from it.\n          "
+  },
+  {
+   "id": 20,
+   "tag": "div",
+   "en": "\n            <a class=\"btn btn-sm\" href=\"/en/bottom.html#bottom-score\">See today's multiple →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/bottom.html#mdd\">Open the MDD calculator →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/peak.html\">Overheat score →</a>\n          "
+  },
+  {
+   "id": 21,
+   "tag": "h2",
+   "en": "1. What the line averages"
+  },
+  {
+   "id": 22,
+   "tag": "p",
+   "en": "\n            The 200-week moving average is the plain average of the last 200 weekly closes. 200 weeks is 1,400 days,\n            about three years and ten months — almost exactly one halving cycle. That is why it clears out short-term\n            noise and shows the centre price of the whole cycle. In December 2026 the line sits near <strong>$68,500</strong>\n            and is still rising slowly.\n          "
+  },
+  {
+   "id": 23,
+   "tag": "p",
+   "en": "200W MA = sum of the last 200 weekly closes ÷ 200"
+  },
+  {
+   "id": 24,
+   "tag": "p",
+   "en": "\n            One property matters more than any other: <strong>each week the close from 200 weeks ago drops out and this\n            week's close goes in.</strong> The weekly change is therefore:\n          "
+  },
+  {
+   "id": 25,
+   "tag": "p",
+   "en": "Weekly change = (this week's close − the close 200 weeks ago) ÷ 200"
+  },
+  {
+   "id": 26,
+   "tag": "p",
+   "en": "\n            In December 2026 the close dropping out is from early 2023, around $25,000. If this week's close is $46,000,\n            the line rises by (46,000 − 25,000) ÷ 200 = <strong>$105</strong> in a week, and by about\n            <strong>$5,460</strong> over a year at the same rate. Check it the other way: price can sit still at $46,000\n            while the line climbs from $68,500 toward $70,000. Since 2020 the line has effectively never fallen.\n          "
+  },
+  {
+   "id": 27,
+   "tag": "h3",
+   "en": "The trap this creates"
+  },
+  {
+   "id": 28,
+   "tag": "p",
+   "en": "\n              Because the line rises, <strong>price can fall below it without falling.</strong> \"Buy when price touches\n              the line\" can trigger while price is flat. Half of the reason the line looks like support is this\n              mechanical rise — and the same mechanism can end a \"break\" without any rally at all.\n            "
+  },
+  {
+   "id": 29,
+   "tag": "h2",
+   "en": "2. Reading it as a multiple: 0.69× and 2.31×"
+  },
+  {
+   "id": 30,
+   "tag": "p",
+   "en": "\n            On a linear chart, fifteen years of a hundredfold rise flatten the recent range and distort the distance.\n            So practitioners use <strong>price ÷ 200-week MA</strong>, the 200-week multiple.\n          "
+  },
+  {
+   "id": 31,
+   "tag": "p",
+   "en": "200-week multiple = price ÷ 200-week moving average"
+  },
+  {
+   "id": 32,
+   "tag": "p",
+   "en": "\n            Worked example: on 10 December 2026 the line is <strong>$68,544</strong> and the price is $47,010 → 47,010 ÷ 68,544 =\n            <strong>0.69×</strong>. The distance below the line is 1 − 0.69 = <strong>-31%</strong>. If price were $150,000 the multiple would be 2.31×, and 2.31× is\n            exactly what it was at the October 2025 high of $126,080.\n          "
+  },
+  {
+   "id": 33,
+   "tag": "caption",
+   "en": "200-week multiple at each cycle peak"
+  },
+  {
+   "id": 34,
+   "tag": "th",
+   "en": "Point"
+  },
+  {
+   "id": 35,
+   "tag": "th",
+   "en": "Price"
+  },
+  {
+   "id": 36,
+   "tag": "th",
+   "en": "200W multiple"
+  },
+  {
+   "id": 37,
+   "tag": "th",
+   "en": "What followed"
+  },
+  {
+   "id": 38,
+   "tag": "td",
+   "en": "December 2017 peak"
+  },
+  {
+   "id": 39,
+   "tag": "td",
+   "en": "About 15×"
+  },
+  {
+   "id": 40,
+   "tag": "td",
+   "en": "-84% by December 2018"
+  },
+  {
+   "id": 41,
+   "tag": "td",
+   "en": "November 2021 peak"
+  },
+  {
+   "id": 42,
+   "tag": "td",
+   "en": "About 3.8×"
+  },
+  {
+   "id": 43,
+   "tag": "td",
+   "en": "-78% by November 2022"
+  },
+  {
+   "id": 44,
+   "tag": "td",
+   "en": "October 2025 peak"
+  },
+  {
+   "id": 45,
+   "tag": "td",
+   "en": "2.31×"
+  },
+  {
+   "id": 46,
+   "tag": "td",
+   "en": "-67.6% so far"
+  },
+  {
+   "id": 47,
+   "tag": "td",
+   "en": "10 December 2026"
+  },
+  {
+   "id": 48,
+   "tag": "td",
+   "en": "0.69×"
+  },
+  {
+   "id": 49,
+   "tag": "td",
+   "en": "31% below the line"
+  },
+  {
+   "id": 50,
+   "tag": "div",
+   "en": "Multiples move with the line's own value and with the exchange and weekly cutoff you use; expect a few per cent of difference between sources."
+  },
+  {
+   "id": 51,
+   "tag": "p",
+   "en": "\n            The upper end of this table fell three cycles in a row: 15× → 3.8× → 2.31×. The lower end is just as\n            important. In December 2018 price touched the line (about 1×) and turned; in 2022 it went more than 30%\n            below. The floor is not fixed, so \"below 1× is the bottom\" was, in 2022, a rule that asked you to sit\n            through another 30% decline.\n          "
+  },
+  {
+   "id": 52,
+   "tag": "h2",
+   "en": "3. Every break below the line"
+  },
+  {
+   "id": 53,
+   "tag": "p",
+   "en": "\n            On weekly closes, about 9% of all weeks have closed below the 200-week average, and those weeks clump into\n            a few episodes.\n          "
+  },
+  {
+   "id": 54,
+   "tag": "caption",
+   "en": "Episodes when Bitcoin closed below its 200-week moving average"
+  },
+  {
+   "id": 55,
+   "tag": "th",
+   "en": "Period"
+  },
+  {
+   "id": 56,
+   "tag": "th",
+   "en": "Duration"
+  },
+  {
+   "id": 57,
+   "tag": "th",
+   "en": "Deepest break"
+  },
+  {
+   "id": 58,
+   "tag": "th",
+   "en": "Result"
+  },
+  {
+   "id": 59,
+   "tag": "td",
+   "en": "Two 2–3 week spells"
+  },
+  {
+   "id": 60,
+   "tag": "td",
+   "en": "Within -2%"
+  },
+  {
+   "id": 61,
+   "tag": "td",
+   "en": "End of the bear market, then a rally"
+  },
+  {
+   "id": 62,
+   "tag": "td",
+   "en": "December 2018"
+  },
+  {
+   "id": 63,
+   "tag": "td",
+   "en": "Effectively a touch"
+  },
+  {
+   "id": 64,
+   "tag": "td",
+   "en": "Level with the line"
+  },
+  {
+   "id": 65,
+   "tag": "td",
+   "en": "The low passed without a real break"
+  },
+  {
+   "id": 66,
+   "tag": "td",
+   "en": "March 2020"
+  },
+  {
+   "id": 67,
+   "tag": "td",
+   "en": "1 week"
+  },
+  {
+   "id": 68,
+   "tag": "td",
+   "en": "About -3%"
+  },
+  {
+   "id": 69,
+   "tag": "td",
+   "en": "COVID crash, recovered in weeks"
+  },
+  {
+   "id": 70,
+   "tag": "td",
+   "en": "June–July 2022"
+  },
+  {
+   "id": 71,
+   "tag": "td",
+   "en": "About 6 weeks"
+  },
+  {
+   "id": 72,
+   "tag": "td",
+   "en": "-20% area"
+  },
+  {
+   "id": 73,
+   "tag": "td",
+   "en": "Prelude to further decline"
+  },
+  {
+   "id": 74,
+   "tag": "td",
+   "en": "Aug 2022 – Mar 2023"
+  },
+  {
+   "id": 75,
+   "tag": "td",
+   "en": "About 30 weeks"
+  },
+  {
+   "id": 76,
+   "tag": "td",
+   "en": "More than -30%"
+  },
+  {
+   "id": 77,
+   "tag": "td",
+   "en": "Longest and deepest break on record"
+  },
+  {
+   "id": 78,
+   "tag": "td",
+   "en": "H2 2023"
+  },
+  {
+   "id": 79,
+   "tag": "td",
+   "en": "Three spells of 2–6 weeks"
+  },
+  {
+   "id": 80,
+   "tag": "td",
+   "en": "Within -7%"
+  },
+  {
+   "id": 81,
+   "tag": "td",
+   "en": "Repeated short breaks"
+  },
+  {
+   "id": 82,
+   "tag": "td",
+   "en": "Several"
+  },
+  {
+   "id": 83,
+   "tag": "td",
+   "en": "Double digits below at the November low"
+  },
+  {
+   "id": 84,
+   "tag": "td",
+   "en": "In progress"
+  },
+  {
+   "id": 85,
+   "tag": "div",
+   "en": "Weekly closes. The line's position and the size of any break move a little with the exchange used."
+  },
+  {
+   "id": 86,
+   "tag": "p",
+   "en": "Three things follow."
+  },
+  {
+   "id": 87,
+   "tag": "li",
+   "en": "<strong>The line does not guarantee a bottom.</strong> From August 2022 to March 2023 price stayed below it for about 30 weeks and went more than 30% below at the worst point. Anyone who bought \"because it is the line\" waited months."
+  },
+  {
+   "id": 88,
+   "tag": "li",
+   "en": "<strong>Short breaks are common.</strong> 2015, 2020 and 2023 breaks ended within weeks. The problem is that there is no way to tell the two kinds apart in advance."
+  },
+  {
+   "id": 89,
+   "tag": "li",
+   "en": "<strong>The 2018 low is the one support case everyone quotes</strong> — a marginal touch and turn. One example became a rule, and the rule became \"the 200-week never breaks\"."
+  },
+  {
+   "id": 90,
+   "tag": "h2",
+   "en": "4. Why it became famous — and the statistics trap"
+  },
+  {
+   "id": 91,
+   "tag": "p",
+   "en": "\n            Because it worked, in hindsight. Buying below the line and waiting a year usually produced a higher price,\n            and some analyses put the median outcome near a double. But that statistic counts weekly closes that overlap\n            by days, not independent events. What has actually been tested is a handful of episodes in three different\n            periods — a sample of fewer than five.\n          "
+  },
+  {
+   "id": 92,
+   "tag": "p",
+   "en": "\n            A second trap is <strong>survivorship</strong>. The statistic only holds because Bitcoin survived. Dozens of\n            structurally similar assets existed in 2014 and most of them disappeared. Their \"buy below the 200-week\"\n            outcomes are not in the sample.\n          "
+  },
+  {
+   "id": 93,
+   "tag": "h2",
+   "en": "5. Not the same as the Mayer Multiple"
+  },
+  {
+   "id": 94,
+   "tag": "p",
+   "en": "\n            The <strong>Mayer Multiple</strong> divides price by the 200-<em>day</em> average. The 200-week line covers\n            three years and ten months; the 200-day covers six to seven months. The Mayer Multiple therefore moves far\n            faster and uses different thresholds.\n          "
+  },
+  {
+   "id": 95,
+   "tag": "caption",
+   "en": "200-week multiple compared with the Mayer Multiple"
+  },
+  {
+   "id": 96,
+   "tag": "th",
+   "en": "Measure"
+  },
+  {
+   "id": 97,
+   "tag": "th",
+   "en": "200-week multiple"
+  },
+  {
+   "id": 98,
+   "tag": "th",
+   "en": "Mayer Multiple (200-day)"
+  },
+  {
+   "id": 99,
+   "tag": "td",
+   "en": "Averaging window"
+  },
+  {
+   "id": 100,
+   "tag": "td",
+   "en": "1,400 days"
+  },
+  {
+   "id": 101,
+   "tag": "td",
+   "en": "200 days"
+  },
+  {
+   "id": 102,
+   "tag": "td",
+   "en": "Overheated"
+  },
+  {
+   "id": 103,
+   "tag": "td",
+   "en": "3× and above (15× in 2017)"
+  },
+  {
+   "id": 104,
+   "tag": "td",
+   "en": "2.4× and above"
+  },
+  {
+   "id": 105,
+   "tag": "td",
+   "en": "Cheap"
+  },
+  {
+   "id": 106,
+   "tag": "td",
+   "en": "Below 1×"
+  },
+  {
+   "id": 107,
+   "tag": "td",
+   "en": "0.8× and below"
+  },
+  {
+   "id": 108,
+   "tag": "td",
+   "en": "10 December 2026"
+  },
+  {
+   "id": 109,
+   "tag": "td",
+   "en": "0.69×"
+  },
+  {
+   "id": 110,
+   "tag": "td",
+   "en": "0.67×"
+  },
+  {
+   "id": 111,
+   "tag": "td",
+   "en": "Use"
+  },
+  {
+   "id": 112,
+   "tag": "td",
+   "en": "Position in the whole cycle"
+  },
+  {
+   "id": 113,
+   "tag": "td",
+   "en": "Short-term heat or freeze"
+  },
+  {
+   "id": 114,
+   "tag": "div",
+   "en": "The Mayer Multiple is Trace Mayer's measure, with 2.4× as its long-standing overheated threshold."
+  },
+  {
+   "id": 115,
+   "tag": "p",
+   "en": "\n            Both readings being low at once — as now — means long and short averages agree that price is below trend.\n            That is unusual, but it does not time a turn: the same combination held for months in 2022.\n          "
+  },
+  {
+   "id": 116,
+   "tag": "h2",
+   "en": "6. Using it in practice"
+  },
+  {
+   "id": 117,
+   "tag": "h3",
+   "en": "① A zone marker, not a buy signal"
+  },
+  {
+   "id": 118,
+   "tag": "p",
+   "en": "\n            Being below the line does not mean \"cheap\"; it means \"historically unusual\". Plan for the zone to last\n            30 weeks. Counting <strong>weeks below the line</strong> is more useful than the touch itself: week two and\n            week thirty are different situations.\n          "
+  },
+  {
+   "id": 119,
+   "tag": "h3",
+   "en": "② Record depth and duration together"
+  },
+  {
+   "id": 120,
+   "tag": "p",
+   "en": "\n            Note whether the break is -5% or -30%, and whether it is week two or week thirty. The\n            <a href=\"/en/guides/bitcoin-mdd-bear-market.html\">MDD</a> measures the depth from the high; the 200-week\n            break measures how unusual that decline is against the average. Together they separate \"shallow but long\"\n            from \"short and violent\".\n          "
+  },
+  {
+   "id": 121,
+   "tag": "h3",
+   "en": "③ Keep spot and leverage apart"
+  },
+  {
+   "id": 122,
+   "tag": "p",
+   "en": "\n            Using this line as a reason to lever up is dangerous. In a 2022-type break liquidation arrives first and\n            recovery comes after. A 3× product is wiped out at -33%, so a -30% break is already outside its survival\n            range. Staged spot buying and leveraged entries can use the same signal and end in opposite places.\n          "
+  },
+  {
+   "id": 123,
+   "tag": "h3",
+   "en": "④ Watch the slope"
+  },
+  {
+   "id": 124,
+   "tag": "p",
+   "en": "\n            If the line is rising, the same price gives a lower multiple next month. If it flattens, recovering the\n            multiple depends entirely on price. The line is still rising in 2026, but less steeply than in 2021.\n          "
+  },
+  {
+   "id": 125,
+   "tag": "h3",
+   "en": "⑤ Keep a five-column log"
+  },
+  {
+   "id": 126,
+   "tag": "p",
+   "en": "\n            Date / price / 200W MA / multiple / weeks below. Two rows make the point: 21 November 2026 (price $55,149,\n            0.81×, week 3) and 5 December 2026 (price $40,832, 0.60×, week 7). The multiple got worse while the line\n            itself rose about $280; a log makes that visible in a way a single number cannot.\n          "
+  },
+  {
+   "id": 127,
+   "tag": "h2",
+   "en": "7. Limits and exceptions"
+  },
+  {
+   "id": 128,
+   "tag": "li",
+   "en": "<strong>The sample is about five.</strong> Bitcoin is barely fifteen years old, so only three bear markets have tested this line."
+  },
+  {
+   "id": 129,
+   "tag": "li",
+   "en": "<strong>Definitions differ.</strong> Exchange closes and weekly cutoffs move the line by a few per cent."
+  },
+  {
+   "id": 130,
+   "tag": "li",
+   "en": "<strong>It lags.</strong> A four-year average describes what already happened; it does not announce a turn."
+  },
+  {
+   "id": 131,
+   "tag": "li",
+   "en": "<strong>Its own rise creates signals.</strong> A flat market can produce a \"break\", so \"price fell through the line\" can be the wrong description."
+  },
+  {
+   "id": 132,
+   "tag": "li",
+   "en": "<strong>ETFs may change the comparison.</strong> Institutional inflows can keep price above the average for longer than the old sample suggests."
+  },
+  {
+   "id": 133,
+   "tag": "li",
+   "en": "<strong>It does not transfer.</strong> The statistics come from the early price structure of a growth asset."
+  },
+  {
+   "id": 134,
+   "tag": "h2",
+   "en": "8. Frequently asked questions"
+  },
+  {
+   "id": 135,
+   "tag": "h3",
+   "en": "Is the 200-week moving average support?"
+  },
+  {
+   "id": 136,
+   "tag": "p",
+   "en": "It is a reference zone, not support. It held briefly in 2015 and 2020, but from August 2022 to March 2023 price stayed below it for about 30 weeks and went more than 30% below at the worst point. \"Buy on the touch\" lost heavily in 2022."
+  },
+  {
+   "id": 137,
+   "tag": "h3",
+   "en": "What multiple marks a top?"
+  },
+  {
+   "id": 138,
+   "tag": "p",
+   "en": "There is no fixed number. The peaks printed about 15× in 2017, 3.8× in 2021 and 2.31× in 2025. Higher means more stretched, but the ceiling has fallen each cycle, so a fixed \"sell at 3×\" rule did not work in the last two."
+  },
+  {
+   "id": 139,
+   "tag": "h3",
+   "en": "How is this different from the Mayer Multiple?"
+  },
+  {
+   "id": 140,
+   "tag": "p",
+   "en": "The window: 1,400 days versus 200 days. The 200-week multiple places the price within the whole cycle, the Mayer Multiple measures six to seven months of heat. Their thresholds differ too — 3× versus 2.4× for overheated."
+  },
+  {
+   "id": 141,
+   "tag": "h3",
+   "en": "Is buying below the 200-week line always profitable?"
+  },
+  {
+   "id": 142,
+   "tag": "p",
+   "en": "No. It usually worked in the past, but the sample is about three episodes and the statistic counts overlapping weeks. In 2022 price fell another 30% below the line and took more than a year to recover. Buy in stages, with money you can leave alone."
+  },
+  {
+   "id": 143,
+   "tag": "h2",
+   "en": "9. What to check in this cycle"
+  },
+  {
+   "id": 144,
+   "tag": "p",
+   "en": "\n            After the October 2025 high ($126,080) price closed below the line several times, and the December 2026 low\n            ($40,832) sits 40% under it (~$68,544 on 10 December 2026). Once again the line did not act as support. Four things to check now:\n            ① the gap between price and the line (%), ② weeks spent below it, ③ whether the line is still rising,\n            ④ whether <a href=\"/en/guides/mvrv-z-score.html\">MVRV Z-Score</a> and the\n            <a href=\"/en/guides/puell-multiple.html\">Puell Multiple</a> point the same way.\n          "
+  },
+  {
+   "id": 145,
+   "tag": "div",
+   "en": "\n            <a class=\"btn btn-sm\" href=\"/en/bottom.html#bottom-score\">See the live multiple →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/halving.html\">Halving and four-year clock →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/strategies.html\">Strategy backtests →</a>\n          "
+  },
+  {
+   "id": 146,
+   "tag": "p",
+   "en": "\n            The conclusion is simple. The 200-week line tells you <strong>how far the market has stretched from its\n            average</strong>; it does not tell you where the bottom is. Holding that distinction is enough to use it\n            safely.\n          "
+  },
+  {
+   "id": 147,
+   "tag": "h3",
+   "en": "Operator note — what we calculated ourselves"
+  },
+  {
+   "id": 148,
+   "tag": "p",
+   "en": "\n              Computing the 1,400-day simple moving average from daily CoinMetrics prices gives <strong>$68,544</strong> on\n              10 December 2026, about 5% above the ~$65,000 often quoted on other charts — a difference of window\n              (200 weeks vs 1,400 days) and weekly close timing. With the same-day price of $47,010 the multiple is 0.69×;\n              at the 5 December low of $40,832 it was 0.60×.\n            "
+  },
+  {
+   "id": 149,
+   "tag": "p",
+   "en": "<span class=\"upd\">Last updated: 2026-12-10</span><span>Educational reference only — not financial or investment advice.</span>"
+  },
+  {
+   "id": 150,
+   "tag": "div",
+   "en": "\n            <strong>Important</strong> — This article is analysis for information only, not a recommendation to buy or\n            sell any asset. Moving averages and break depths differ by exchange and data provider; figures here are\n            reference values from public sources. Crypto assets can lose their entire value; every decision and its\n            consequences are yours.\n          "
+  },
+  {
+   "id": 151,
+   "tag": "h2",
+   "en": "Read next"
+  },
+  {
+   "id": 152,
+   "tag": "div",
+   "en": "\n            <a class=\"related-item\" href=\"/en/guides/bitcoin-mdd-bear-market.html\"><span>GUIDE 01</span><strong>Bitcoin MDD: drawdown and the gain recovery takes</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/mvrv-z-score.html\"><span>GUIDE 06</span><strong>MVRV Z-Score: formula, readings and this cycle</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/puell-multiple.html\"><span>GUIDE 03</span><strong>Puell Multiple and miner capitulation</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/dca-vs-dip-buying.html\"><span>GUIDE 20</span><strong>DCA vs buying the crash: 624 weeks of data</strong></a>\n            <a class=\"related-item\" href=\"/en/bottom.html#bottom-score\"><span>TOOL</span><strong>See the multiple in the bottom score</strong></a>\n          "
+  },
+  {
+   "id": 153,
+   "tag": "h4",
+   "en": "Contents"
+  },
+  {
+   "id": 154,
+   "tag": "li",
+   "en": "<a href=\"#what\">1. What it averages</a>"
+  },
+  {
+   "id": 155,
+   "tag": "li",
+   "en": "<a href=\"#multiple\">2. Reading the multiple</a>"
+  },
+  {
+   "id": 156,
+   "tag": "li",
+   "en": "<a href=\"#history\">3. Every break below</a>"
+  },
+  {
+   "id": 157,
+   "tag": "li",
+   "en": "<a href=\"#why\">4. The statistics trap</a>"
+  },
+  {
+   "id": 158,
+   "tag": "li",
+   "en": "<a href=\"#mayer\">5. Versus the Mayer Multiple</a>"
+  },
+  {
+   "id": 159,
+   "tag": "li",
+   "en": "<a href=\"#how-to-use\">6. In practice</a>"
+  },
+  {
+   "id": 160,
+   "tag": "li",
+   "en": "<a href=\"#limits\">7. Limits and exceptions</a>"
+  },
+  {
+   "id": 161,
+   "tag": "li",
+   "en": "<a href=\"#faq\">8. FAQ</a>"
+  },
+  {
+   "id": 162,
+   "tag": "li",
+   "en": "<a href=\"#checklist\">9. What to check now</a>"
+  },
+  {
+   "id": 163,
+   "tag": "p",
+   "en": "The bottom score shows price ÷ 200-week average next to drawdown, MVRV and sentiment."
+  },
+  {
+   "id": 164,
+   "tag": "p",
+   "en": "<a href=\"/en/bottom.html#bottom-score\">Open the bottom score →</a>"
+  },
+  {
+   "id": 165,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 166,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 167,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 168,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak dashboard</a>"
+  },
+  {
+   "id": 169,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 170,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 171,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 172,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 173,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 174,
+   "tag": "h4",
+   "en": "Guides"
+  },
+  {
+   "id": 175,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">All guides</a>"
+  },
+  {
+   "id": 176,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/bitcoin-mdd-bear-market.html\">Drawdown &amp; bear markets</a>"
+  },
+  {
+   "id": 177,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/200-week-moving-average.html\">200-week moving average</a>"
+  },
+  {
+   "id": 178,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/fibonacci-retracement.html\">Fibonacci retracement</a>"
+  },
+  {
+   "id": 179,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/halving-cycle-timing.html\">Halving cycle timing</a>"
+  },
+  {
+   "id": 180,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/profit-taking-playbook.html\">Staged profit taking</a>"
+  },
+  {
+   "id": 181,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 182,
+   "tag": "div",
+   "en": "\n      <span>Operator: Kim Chiyong · Data: CoinGecko, alternative.me, mempool.space, Coinbase</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">About</a></span>\n    "
+  }
+ ]
+}

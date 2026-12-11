@@ -1,0 +1,916 @@
+{
+ "page": "en/guides/crypto-tax-22-percent-guide.html",
+ "attrs": {
+  "title": "South Korea's 22% Crypto Tax: Formula and Checklist | BT Cycle",
+  "meta:description": "Korea's crypto tax from 1 January 2029: 22% after a 2.5 million won allowance, loss netting, three-year carry-forward and the 2028 valuation rule.",
+  "meta:author": "Chiyong Kim | BitCycleLab",
+  "meta:og:title": "South Korea's 22% crypto tax: the formula, the allowance and the checklist",
+  "meta:og:description": "Korea's crypto tax from 1 January 2029: 22% after a 2.5 million won allowance, loss netting, three-year carry-forward and the 2028 valuation rule.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "South Korea's 22% crypto tax: the formula, the allowance and the checklist",
+  "meta:twitter:description": "Korea's crypto tax from 1 January 2029: 22% after a 2.5 million won allowance, loss netting, three-year carry-forward and the 2028 valuation rule."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Contents"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "<span class=\"brand-mark\" aria-hidden=\"true\">₿</span>BT Cycle <span class=\"brand-sub\">BTCYCLE</span>"
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Tax &amp; accounts"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "South Korea's 22% crypto tax: the formula, the allowance and the checklist"
+  },
+  {
+   "id": 16,
+   "tag": "div",
+   "en": "\n            <span><a class=\"article-author\" href=\"/en/about.html\">Chiyong Kim | BitCycleLab</a></span><span>·</span>\n            <time datetime=\"2026-12-09\">9 December 2026</time><span>·</span>\n            <span>About 11 minutes</span>\n          "
+  },
+  {
+   "id": 17,
+   "tag": "p",
+   "en": "Last updated: 2026-12-09"
+  },
+  {
+   "id": 18,
+   "tag": "p",
+   "en": "Educational reference only — not financial or investment advice."
+  },
+  {
+   "id": 19,
+   "tag": "p",
+   "en": "\n            To start with the conclusion: <strong>as of December 2026 the crypto capital gains tax has not started, and\n            the start date has been moved to 1 January 2029.</strong> On 2 December 2026 the National Assembly passed an\n            income-tax amendment postponing the 2027 start by two years — the fourth postponement. This guide sets out the\n            22% structure that will apply from 2029 and the reliefs you can prepare for now. Because both the start date and\n            the loss rules changed recently, check the promulgation status and the effective date before you sell.\n          "
+  },
+  {
+   "id": 20,
+   "tag": "p",
+   "en": "\n            This article describes <strong>South Korean</strong> tax law. A note at the end covers how the United States\n            treats the same gains.\n          "
+  },
+  {
+   "id": 21,
+   "tag": "div",
+   "en": "\n            <a class=\"btn btn-sm\" href=\"/en/cashflow.html?preset=btc\">Bitcoin cash-out simulator →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/guides/btc-etf-vs-spot.html\">Spot versus ETF tax →</a>\n          "
+  },
+  {
+   "id": 22,
+   "tag": "h2",
+   "en": "1. The start date and the first filing"
+  },
+  {
+   "id": 23,
+   "tag": "caption",
+   "en": "South Korea's crypto tax timetable"
+  },
+  {
+   "id": 24,
+   "tag": "th",
+   "en": "Item"
+  },
+  {
+   "id": 25,
+   "tag": "th",
+   "en": "Detail"
+  },
+  {
+   "id": 26,
+   "tag": "td",
+   "en": "Start date"
+  },
+  {
+   "id": 27,
+   "tag": "td",
+   "en": "<strong>1 January 2029</strong> — passed by the National Assembly on 2 December 2026 (two-year postponement), not yet promulgated"
+  },
+  {
+   "id": 28,
+   "tag": "td",
+   "en": "Taxable period"
+  },
+  {
+   "id": 29,
+   "tag": "td",
+   "en": "Transfers and lending from 1 January to 31 December 2029"
+  },
+  {
+   "id": 30,
+   "tag": "td",
+   "en": "First filing"
+  },
+  {
+   "id": 31,
+   "tag": "td",
+   "en": "<strong>May 2030</strong>, reported as other income within the comprehensive income tax window"
+  },
+  {
+   "id": 32,
+   "tag": "td",
+   "en": "Method"
+  },
+  {
+   "id": 33,
+   "tag": "td",
+   "en": "Other income, <strong>separately taxed</strong> — not added to other income"
+  },
+  {
+   "id": 34,
+   "tag": "td",
+   "en": "Rate"
+  },
+  {
+   "id": 35,
+   "tag": "td",
+   "en": "20% income tax + 2% local income tax = <strong>22%</strong>"
+  },
+  {
+   "id": 36,
+   "tag": "td",
+   "en": "Basic allowance"
+  },
+  {
+   "id": 37,
+   "tag": "td",
+   "en": "<strong>₩2.5 million</strong> a year (retained)"
+  },
+  {
+   "id": 38,
+   "tag": "td",
+   "en": "Losses"
+  },
+  {
+   "id": 39,
+   "tag": "td",
+   "en": "Same-year netting, plus a new <strong>three-year carry-forward</strong> of net losses"
+  },
+  {
+   "id": 40,
+   "tag": "div",
+   "en": "\n              Until the amendment is promulgated the statute's effective date remains 1 January 2027. As of 9 December 2026 it is\n              not yet promulgated, so re-check both at the moment you sell.\n            "
+  },
+  {
+   "id": 41,
+   "tag": "p",
+   "en": "\n            A common misunderstanding is \"tax starts next year\". It does not. Only transfers and lending\n            <strong>on or after 1 January 2029</strong> are taxed, and the first filing is in May 2030. Gains realised before\n            then are outside this tax. Coins already held when the tax starts get a special rule for their acquisition\n            value (section 6).\n          "
+  },
+  {
+   "id": 42,
+   "tag": "h2",
+   "en": "2. What is taxed"
+  },
+  {
+   "id": 43,
+   "tag": "li",
+   "en": "<strong>Transfers</strong> — not just selling bitcoin for won, but also <strong>swapping bitcoin for ether, USDT or any other crypto</strong>."
+  },
+  {
+   "id": 44,
+   "tag": "li",
+   "en": "<strong>Lending</strong> — the fee received for lending crypto. Return of the principal is not income."
+  },
+  {
+   "id": 45,
+   "tag": "li",
+   "en": "<strong>Not taxed</strong> — simply holding. If the price rises and you neither sell nor swap, no tax arises; it applies to <strong>realised</strong> gains, not paper ones."
+  },
+  {
+   "id": 46,
+   "tag": "li",
+   "en": "<strong>Income of a different character</strong> — staking, airdrops and mining may be classified differently depending on how they are paid; check the authority's guidance."
+  },
+  {
+   "id": 47,
+   "tag": "h2",
+   "en": "3. The four-step 22% calculation"
+  },
+  {
+   "id": 48,
+   "tag": "h3",
+   "en": "Tax = (revenue − necessary expenses − ₩2.5 million) × 22%"
+  },
+  {
+   "id": 49,
+   "tag": "p",
+   "en": "\n              ① Revenue = proceeds from the transfer + lending fees<br>\n              ② Necessary expenses = acquisition cost + incidental costs of acquisition and transfer (exchange fees, network fees)<br>\n              ③ Subtract the ₩2.5 million allowance to get the tax base<br>\n              ④ Tax base × 22% (20% income tax + 2% local income tax)\n            "
+  },
+  {
+   "id": 50,
+   "tag": "p",
+   "en": "\n            What matters is that <strong>the tax falls on the remaining gain, not on the whole transaction</strong>. Buy at\n            ₩10 million, sell at ₩30 million, and you do not pay 22% of ₩30 million (₩6.6 million); you pay 22% of the gain\n            after costs and the ₩2.5 million allowance.\n          "
+  },
+  {
+   "id": 51,
+   "tag": "h2",
+   "en": "4. What the ₩2.5 million allowance is worth"
+  },
+  {
+   "id": 52,
+   "tag": "p",
+   "en": "\n            The allowance means \"the first ₩2.5 million of gain a year is tax free\". For small gains that one line is the\n            whole story. Here is the same ₩10 million investment sold at different prices.\n          "
+  },
+  {
+   "id": 53,
+   "tag": "caption",
+   "en": "Gain, tax base, tax and after-tax profit by sale price"
+  },
+  {
+   "id": 54,
+   "tag": "th",
+   "en": "Buy → sell"
+  },
+  {
+   "id": 55,
+   "tag": "th",
+   "en": "Gain"
+  },
+  {
+   "id": 56,
+   "tag": "th",
+   "en": "Tax base"
+  },
+  {
+   "id": 57,
+   "tag": "th",
+   "en": "Tax (22%)"
+  },
+  {
+   "id": 58,
+   "tag": "th",
+   "en": "After-tax profit"
+  },
+  {
+   "id": 59,
+   "tag": "td",
+   "en": "₩10m → ₩14m"
+  },
+  {
+   "id": 60,
+   "tag": "td",
+   "en": "₩3.9m"
+  },
+  {
+   "id": 61,
+   "tag": "td",
+   "en": "₩1.4m"
+  },
+  {
+   "id": 62,
+   "tag": "td",
+   "en": "₩0.31m"
+  },
+  {
+   "id": 63,
+   "tag": "td",
+   "en": "<strong>₩3.59m</strong>"
+  },
+  {
+   "id": 64,
+   "tag": "td",
+   "en": "₩10m → ₩20m"
+  },
+  {
+   "id": 65,
+   "tag": "td",
+   "en": "₩9.9m"
+  },
+  {
+   "id": 66,
+   "tag": "td",
+   "en": "₩7.4m"
+  },
+  {
+   "id": 67,
+   "tag": "td",
+   "en": "₩1.63m"
+  },
+  {
+   "id": 68,
+   "tag": "td",
+   "en": "<strong>₩8.27m</strong>"
+  },
+  {
+   "id": 69,
+   "tag": "td",
+   "en": "₩10m → ₩30m"
+  },
+  {
+   "id": 70,
+   "tag": "td",
+   "en": "₩19.9m"
+  },
+  {
+   "id": 71,
+   "tag": "td",
+   "en": "₩17.4m"
+  },
+  {
+   "id": 72,
+   "tag": "td",
+   "en": "₩3.83m"
+  },
+  {
+   "id": 73,
+   "tag": "td",
+   "en": "<strong>₩16.07m</strong>"
+  },
+  {
+   "id": 74,
+   "tag": "td",
+   "en": "₩10m → ₩8m"
+  },
+  {
+   "id": 75,
+   "tag": "td",
+   "en": "−₩2.1m"
+  },
+  {
+   "id": 76,
+   "tag": "td",
+   "en": "<strong>−₩2.1m</strong>"
+  },
+  {
+   "id": 77,
+   "tag": "div",
+   "en": "Assumes ₩100,000 of fees, one person, one tax year. If the gain is ₩2.5 million or less the tax base is zero and no tax arises."
+  },
+  {
+   "id": 78,
+   "tag": "p",
+   "en": "\n            With a ₩20 million gain and ₩3.83 million of tax the effective rate is 19.2% of the gain — the allowance lowers\n            it by that much. The larger the gain, the closer the effective rate comes to 22%.\n          "
+  },
+  {
+   "id": 79,
+   "tag": "h2",
+   "en": "5. Netting works only between crypto assets"
+  },
+  {
+   "id": 80,
+   "tag": "p",
+   "en": "\n            If you traded several coins in a year, <strong>gains and losses are netted</strong>. Earn ₩10 million on bitcoin\n            and lose ₩6 million on ether, and income is ₩4 million, with tax only on ₩1.5 million after the allowance.\n          "
+  },
+  {
+   "id": 81,
+   "tag": "li",
+   "en": "<strong>Netted</strong> — crypto-to-crypto gains and losses in the same year."
+  },
+  {
+   "id": 82,
+   "tag": "li",
+   "en": "<strong>Carried forward</strong> — a net loss from 2029 onward can be deducted from crypto income for <strong>three following years</strong> if reported. This rule is new in the amendment."
+  },
+  {
+   "id": 83,
+   "tag": "li",
+   "en": "<strong>Not netted</strong> — stock, fund or property losses, or employment and business income. Crypto losses cannot be set against share gains either."
+  },
+  {
+   "id": 84,
+   "tag": "h2",
+   "en": "6. How the acquisition value is set"
+  },
+  {
+   "id": 85,
+   "tag": "p",
+   "en": "\n            The higher the acquisition value, the lower the tax. Crypto records are scattered across exchanges and wallets\n            in a way shares are not, and this is where most mistakes happen.\n          "
+  },
+  {
+   "id": 86,
+   "tag": "caption",
+   "en": "Methods of determining acquisition value"
+  },
+  {
+   "id": 87,
+   "tag": "th",
+   "en": "Situation"
+  },
+  {
+   "id": 88,
+   "tag": "th",
+   "en": "Acquisition value"
+  },
+  {
+   "id": 89,
+   "tag": "td",
+   "en": "Normal (records available)"
+  },
+  {
+   "id": 90,
+   "tag": "td",
+   "en": "Cost plus incidental costs, using the <strong>weighted-average</strong> method"
+  },
+  {
+   "id": 91,
+   "tag": "td",
+   "en": "Held before the start date"
+  },
+  {
+   "id": 92,
+   "tag": "td",
+   "en": "The <strong>higher</strong> of the market price on <strong>31 December 2028</strong> and the actual cost"
+  },
+  {
+   "id": 93,
+   "tag": "td",
+   "en": "Cost cannot be established"
+  },
+  {
+   "id": 94,
+   "tag": "td",
+   "en": "A fixed percentage of the sale price (up to 50%) is accepted as expense, with no separate incidental costs"
+  },
+  {
+   "id": 95,
+   "tag": "div",
+   "en": "The market price is the average of prices published by each exchange at 00:00 on 1 January 2029. The tests and percentages are set in the enforcement decree."
+  },
+  {
+   "id": 96,
+   "tag": "p",
+   "en": "\n            The pre-start rule effectively <strong>resets the paper gain</strong>. If bitcoin bought at ₩8 million is worth\n            ₩20 million at the end of 2028, the acquisition value is accepted as ₩20 million; selling at ₩30 million in 2029\n            leaves only ₩10 million of taxable gain.\n          "
+  },
+  {
+   "id": 97,
+   "tag": "p",
+   "en": "\n            So the one thing to do now is <strong>record the quantity you hold and the price on 31 December 2028, with\n            evidence</strong>. Keep exchange screenshots, trade CSVs and wallet balances. It cannot be reconstructed later.\n            And if the start date moves again the reference date moves with it, so repeat the exercise at the end of every\n            year.\n          "
+  },
+  {
+   "id": 98,
+   "tag": "h2",
+   "en": "7. In terms of after-tax return"
+  },
+  {
+   "id": 99,
+   "tag": "p",
+   "en": "\n            22% means \"22% of the gain\", not \"22% of the principal\". Below, starting with ₩10 million, at different exit\n            prices.\n          "
+  },
+  {
+   "id": 100,
+   "tag": "caption",
+   "en": "Pre-tax and after-tax returns by exit price"
+  },
+  {
+   "id": 101,
+   "tag": "th",
+   "en": "Sale price"
+  },
+  {
+   "id": 102,
+   "tag": "th",
+   "en": "Pre-tax return"
+  },
+  {
+   "id": 103,
+   "tag": "th",
+   "en": "Tax"
+  },
+  {
+   "id": 104,
+   "tag": "th",
+   "en": "After-tax profit"
+  },
+  {
+   "id": 105,
+   "tag": "th",
+   "en": "After-tax return"
+  },
+  {
+   "id": 106,
+   "tag": "td",
+   "en": "₩14 million"
+  },
+  {
+   "id": 107,
+   "tag": "td",
+   "en": "₩0.31m"
+  },
+  {
+   "id": 108,
+   "tag": "td",
+   "en": "₩3.59m"
+  },
+  {
+   "id": 109,
+   "tag": "td",
+   "en": "<strong>+35.9%</strong>"
+  },
+  {
+   "id": 110,
+   "tag": "td",
+   "en": "₩20 million"
+  },
+  {
+   "id": 111,
+   "tag": "td",
+   "en": "₩1.63m"
+  },
+  {
+   "id": 112,
+   "tag": "td",
+   "en": "₩8.27m"
+  },
+  {
+   "id": 113,
+   "tag": "td",
+   "en": "<strong>+82.7%</strong>"
+  },
+  {
+   "id": 114,
+   "tag": "td",
+   "en": "₩30 million"
+  },
+  {
+   "id": 115,
+   "tag": "td",
+   "en": "₩3.83m"
+  },
+  {
+   "id": 116,
+   "tag": "td",
+   "en": "₩16.07m"
+  },
+  {
+   "id": 117,
+   "tag": "td",
+   "en": "<strong>+160.7%</strong>"
+  },
+  {
+   "id": 118,
+   "tag": "div",
+   "en": "Assumes ₩100,000 of fees, sales after 2029. Tax takes 3 to 40 percentage points off the return, and no tax arises on a loss."
+  },
+  {
+   "id": 119,
+   "tag": "h2",
+   "en": "8. The tax-saving checklist"
+  },
+  {
+   "id": 120,
+   "tag": "li",
+   "en": "<strong>Realise losses before year end</strong> — in a profitable year, close the losing coins too and net them. A reported net loss carries forward three years; unreported, it is lost."
+  },
+  {
+   "id": 121,
+   "tag": "li",
+   "en": "<strong>Use the ₩2.5 million allowance every year</strong> — selling across several years claims it each year, though the price risk of waiting grows."
+  },
+  {
+   "id": 122,
+   "tag": "li",
+   "en": "<strong>Keep evidence of holdings and prices on the reference date</strong> — the basis for the pre-start acquisition rule. Record it by exchange and by wallet at the end of 2028."
+  },
+  {
+   "id": 123,
+   "tag": "li",
+   "en": "<strong>Keep fee receipts</strong> — exchange, network and conversion fees are necessary expenses. Keep them five years."
+  },
+  {
+   "id": 124,
+   "tag": "li",
+   "en": "<strong>Do not mistake a swap for a non-event</strong> — converting to USDT or swapping into another coin is a transfer, and the gain enters that year's income."
+  },
+  {
+   "id": 125,
+   "tag": "li",
+   "en": "<strong>Assemble overseas exchange and private wallet records</strong> — Korean exchange data alone will not produce the full acquisition value; wallet movements must be added."
+  },
+  {
+   "id": 126,
+   "tag": "li",
+   "en": "<strong>Gifts are a separate regime</strong> — gift tax is not capital gains tax. After a gift, check whether the acquisition value carries over from the donor."
+  },
+  {
+   "id": 127,
+   "tag": "h2",
+   "en": "9. Five common misunderstandings"
+  },
+  {
+   "id": 128,
+   "tag": "li",
+   "en": "<strong>\"22% of the whole gain\"</strong> — No: it applies to the tax base after the ₩2.5 million allowance."
+  },
+  {
+   "id": 129,
+   "tag": "li",
+   "en": "<strong>\"I'm paying it from next year\"</strong> — As of December 2026 it has not started. The 2 December 2026 vote makes it apply to <strong>2029 transfers</strong> (not yet promulgated)."
+  },
+  {
+   "id": 130,
+   "tag": "li",
+   "en": "<strong>\"I can net it against share losses\"</strong> — Only crypto against crypto, and the three-year carry-forward stays inside crypto income."
+  },
+  {
+   "id": 131,
+   "tag": "li",
+   "en": "<strong>\"A pension account or ISA can shelter it\"</strong> — Neither can hold crypto directly, and no bitcoin spot ETF is listed in Korea."
+  },
+  {
+   "id": 132,
+   "tag": "li",
+   "en": "<strong>\"Overseas exchanges are invisible\"</strong> — A resident's overseas trades are reportable; failing to report brings penalties."
+  },
+  {
+   "id": 133,
+   "tag": "h2",
+   "en": "10. Limits of this article"
+  },
+  {
+   "id": 134,
+   "tag": "li",
+   "en": "<strong>The start date may move again.</strong> A law due in 2027 was postponed to 2029 by the 2 December 2026 vote and is not yet promulgated; repeal and further delay are still argued. Do not treat it as final — check the tax authority's guidance."
+  },
+  {
+   "id": 135,
+   "tag": "li",
+   "en": "<strong>Detail depends on the enforcement decree.</strong> The \"cost cannot be established\" test, the scope of expenses, the carry-forward filing method and staking or airdrop treatment are set in subordinate legislation. The government has said it will publish detailed rules in the first half of 2028."
+  },
+  {
+   "id": 136,
+   "tag": "li",
+   "en": "<strong>Health-insurance and other systems are separate</strong> — dependent status and premium assessments can change with reported income."
+  },
+  {
+   "id": 137,
+   "tag": "li",
+   "en": "<strong>This reflects 9 December 2026.</strong> Tax law changes every year."
+  },
+  {
+   "id": 138,
+   "tag": "h3",
+   "en": "If you file in the United States"
+  },
+  {
+   "id": 139,
+   "tag": "p",
+   "en": "\n              The US already taxes crypto: it is treated as property, so a sale or a swap is a taxable event and gains are\n              capital gains — short-term at your ordinary rate, long-term at 0/15/20% with the 3.8% net investment income\n              tax above the thresholds. There is no annual allowance, and unlike securities there is currently no wash-sale\n              rule for crypto, so realising losses and rebuying is a recognised planning step. Keep cost basis for every\n              purchase; reporting is per-wallet and per-exchange.\n            "
+  },
+  {
+   "id": 140,
+   "tag": "div",
+   "en": "\n            <strong>Important</strong> — This article is for information only and is not tax advice. The crypto tax regime\n            can change through legislation and enforcement decrees; check the tax authority's guidance and a qualified\n            accountant before filing. Crypto assets can lose their entire value; every investment decision and its outcome\n            is yours.\n          "
+  },
+  {
+   "id": 141,
+   "tag": "h3",
+   "en": "Primary sources and as-of date"
+  },
+  {
+   "id": 142,
+   "tag": "li",
+   "en": "<a href=\"https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95\" target=\"_blank\" rel=\"noopener\">Korean Law Information Center — Income Tax Act</a> (virtual-asset income provisions)"
+  },
+  {
+   "id": 143,
+   "tag": "li",
+   "en": "<a href=\"https://www.moef.go.kr/\" target=\"_blank\" rel=\"noopener\">Ministry of Economy and Finance</a> — virtual-asset taxation schedule and deferral notices"
+  },
+  {
+   "id": 144,
+   "tag": "li",
+   "en": "<a href=\"https://www.nts.go.kr/\" target=\"_blank\" rel=\"noopener\">National Tax Service</a> — virtual-asset tax guidance and forms"
+  },
+  {
+   "id": 145,
+   "tag": "p",
+   "en": "Effective dates and allowances reflect what was checked on <strong>11 December 2026</strong> and can change with legislation. Verify with the NTS before filing."
+  },
+  {
+   "id": 146,
+   "tag": "p",
+   "en": "<span class=\"upd\">Last updated: 2026-12-09</span><span>Educational reference only — not financial or investment advice.</span>"
+  },
+  {
+   "id": 147,
+   "tag": "h2",
+   "en": "Read next"
+  },
+  {
+   "id": 148,
+   "tag": "div",
+   "en": "\n            <a class=\"related-item\" href=\"/en/guides/btc-etf-vs-spot.html\"><span>GUIDE 16</span><strong>Bitcoin spot vs a US spot ETF: fees, tax and custody</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/pension-isa-sp500-vs-btc-etf.html\"><span>GUIDE 23</span><strong>Pension and ISA: S&amp;P 500 vs a bitcoin spot ETF, after tax</strong></a>\n            <a class=\"related-item\" href=\"/en/cashflow.html?preset=btc\"><span>TOOL</span><strong>Bitcoin long-term cash-out simulator</strong></a>\n          "
+  },
+  {
+   "id": 149,
+   "tag": "h4",
+   "en": "Contents"
+  },
+  {
+   "id": 150,
+   "tag": "li",
+   "en": "<a href=\"#when\">1. The start date and the first filing</a>"
+  },
+  {
+   "id": 151,
+   "tag": "li",
+   "en": "<a href=\"#what\">2. What is taxed</a>"
+  },
+  {
+   "id": 152,
+   "tag": "li",
+   "en": "<a href=\"#formula\">3. The four-step 22% calculation</a>"
+  },
+  {
+   "id": 153,
+   "tag": "li",
+   "en": "<a href=\"#deduct\">4. What the ₩2.5 million allowance is worth</a>"
+  },
+  {
+   "id": 154,
+   "tag": "li",
+   "en": "<a href=\"#netting\">5. Netting works only between crypto assets</a>"
+  },
+  {
+   "id": 155,
+   "tag": "li",
+   "en": "<a href=\"#cost\">6. How the acquisition value is set</a>"
+  },
+  {
+   "id": 156,
+   "tag": "li",
+   "en": "<a href=\"#rate\">7. In terms of after-tax return</a>"
+  },
+  {
+   "id": 157,
+   "tag": "li",
+   "en": "<a href=\"#checklist\">8. The tax-saving checklist</a>"
+  },
+  {
+   "id": 158,
+   "tag": "li",
+   "en": "<a href=\"#myth\">9. Five common misunderstandings</a>"
+  },
+  {
+   "id": 159,
+   "tag": "li",
+   "en": "<a href=\"#limits\">10. Limits of this article</a>"
+  },
+  {
+   "id": 160,
+   "tag": "p",
+   "en": "The bitcoin preset in the cashflow calculator runs a staged cash-out."
+  },
+  {
+   "id": 161,
+   "tag": "p",
+   "en": "<a href=\"/en/cashflow.html?preset=btc\">Open the simulator →</a>"
+  },
+  {
+   "id": 162,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 163,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 164,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 165,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak dashboard</a>"
+  },
+  {
+   "id": 166,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 167,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 168,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 169,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 170,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 171,
+   "tag": "h4",
+   "en": "Guides"
+  },
+  {
+   "id": 172,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">All guides</a>"
+  },
+  {
+   "id": 173,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/bitcoin-mdd-bear-market.html\">Drawdown &amp; bear markets</a>"
+  },
+  {
+   "id": 174,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/200-week-moving-average.html\">200-week moving average</a>"
+  },
+  {
+   "id": 175,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/fibonacci-retracement.html\">Fibonacci retracement</a>"
+  },
+  {
+   "id": 176,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/halving-cycle-timing.html\">Halving cycle timing</a>"
+  },
+  {
+   "id": 177,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/profit-taking-playbook.html\">Staged profit taking</a>"
+  },
+  {
+   "id": 178,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 179,
+   "tag": "div",
+   "en": "\n      <span>Operator: Kim Chiyong · Data: CoinGecko, alternative.me, mempool.space, Coinbase</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">About</a></span>\n    "
+  }
+ ]
+}

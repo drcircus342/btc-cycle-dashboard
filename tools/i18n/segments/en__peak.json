@@ -1,0 +1,1820 @@
+{
+ "page": "en/peak.html",
+ "attrs": {
+  "title": "Bitcoin Peak Indicators: Overheat Score Calculator, MVRV &amp; Fear-Greed | BT Cycle",
+  "meta:description": "A 0–100 overheat score from MVRV, Puell, Pi Cycle, the 200W MA, the Fear &amp; Greed Index, NUPL and funding, with cycle targets, Fibonacci extensions and a staged profit-taking calculator.",
+  "meta:keywords": "bitcoin peak, cycle top, MVRV Z-Score, Puell Multiple, Pi Cycle Top, 200-week moving average, fear and greed, NUPL, funding rate, fibonacci extension, take profit",
+  "meta:author": "Chiyong Kim | BT Cycle operator",
+  "meta:og:title": "Bitcoin Peak Indicators: Overheat Score Calculator, MVRV &amp; Fear-Greed | BT Cycle",
+  "meta:og:description": "A 0–100 overheat score from MVRV, Puell, Pi Cycle, the 200W MA, the Fear &amp; Greed Index, NUPL and funding, with cycle targets, Fibonacci extensions and a staged profit-taking calculator.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "Bitcoin Peak Overheating Dashboard",
+  "meta:twitter:description": "A 0–100 overheat score from MVRV, Puell, Pi Cycle, the 200W MA, the Fear &amp; Greed Index, NUPL and funding, with cycle targets, Fibonacci extensions and a staged profit-taking calculator."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Overheating score gauge",
+  "MVRV Z-Score value",
+  "MVRV Z-Score adjust",
+  "Puell Multiple value",
+  "Puell Multiple adjust",
+  "Pi Cycle Top ratio value",
+  "Pi Cycle Top ratio adjust",
+  "Price vs 200-week MA value",
+  "Price vs 200-week MA adjust",
+  "Fear &amp; Greed Index value",
+  "Fear &amp; Greed Index adjust",
+  "NUPL (long-term holder profit) value",
+  "NUPL (long-term holder profit) adjust",
+  "Futures funding (8h) value",
+  "Futures funding (8h) adjust",
+  "Multiple presets",
+  "Comic preview that changes with the predicted multiple",
+  "Extension set",
+  "Choose a cycle",
+  "Gold and bitcoin price curves for each cycle with the lag between the two highs",
+  "Gold price per ounce in USD",
+  "Target ratio",
+  "Custom target ratio in ounces",
+  "Bar chart of the BTC/gold ratio at the 2017, 2021 and 2025 peaks and now",
+  "Custom target share in percent",
+  "Adjust quantity",
+  "First target",
+  "First weight",
+  "Second target",
+  "Second weight",
+  "Third target",
+  "Third weight",
+  "auto",
+  "not set"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "\n      <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n      BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n    "
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Bitcoin Peak Dashboard"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "Measure how close Bitcoin is to a <span class=\"hl\">cycle top</span>"
+  },
+  {
+   "id": 16,
+   "tag": "p",
+   "en": "\n        Seven on-chain and market indicators are weighted into a single score, so you can see how hot the\n        market is right now. Cycle multiples, Fibonacci extension targets and a staged profit-taking\n        simulator sit on the same screen.\n      "
+  },
+  {
+   "id": 17,
+   "tag": "div",
+   "en": "\n        <span class=\"cf-fact\">7 indicators <strong>weighted</strong></span>\n        <span class=\"cf-fact\">Fear &amp; Greed · 200W MA · MVRV · Pi Cycle <strong>auto</strong></span>\n        <span class=\"cf-fact\">Puell · NUPL · funding <strong>manual input</strong></span>\n        <span class=\"cf-fact\">Inputs <strong>saved locally</strong></span>\n        <span class=\"cf-fact\">Gold × BTC <strong>peak simulator</strong></span>\n      "
+  },
+  {
+   "id": 18,
+   "tag": "span",
+   "en": "01 · Overheat Score"
+  },
+  {
+   "id": 19,
+   "tag": "h2",
+   "en": "Where are we on the way to a top?"
+  },
+  {
+   "id": 20,
+   "tag": "p",
+   "en": "The hotter the indicators, the higher the score and the closer the mix is to past peaks."
+  },
+  {
+   "id": 21,
+   "tag": "a",
+   "en": "Indicator primer →"
+  },
+  {
+   "id": 22,
+   "tag": "div",
+   "en": "Overheat score · 0–100"
+  },
+  {
+   "id": 23,
+   "tag": "div",
+   "en": "<span id=\"pkScore\">9</span><small>/ 100</small><span class=\"badge pk-cov-badge\" id=\"pkCoverageBadge\" hidden>Partial data</span>"
+  },
+  {
+   "id": 24,
+   "tag": "p",
+   "en": "Enter at least 4 indicators to show a reference score. Right now only <b id=\"pkScoreMinN\">4/7 metrics</b> are filled in. Add Puell, NUPL or funding below."
+  },
+  {
+   "id": 25,
+   "tag": "div",
+   "en": "Bottom / accumulation"
+  },
+  {
+   "id": 26,
+   "tag": "p",
+   "en": "<strong>Not a statistical probability or a buy/sell signal</strong> — a 0–100 score for how closely today resembles the overheated conditions seen at past peaks."
+  },
+  {
+   "id": 27,
+   "tag": "p",
+   "en": "Using 4/7 · 3 not set, excluded"
+  },
+  {
+   "id": 28,
+   "tag": "p",
+   "en": "Partial: 4/7 metrics — not directly comparable to historical 7-metric peaks"
+  },
+  {
+   "id": 29,
+   "tag": "div",
+   "en": "\n            <span>0 · bottom</span><span class=\"pk-ms-mid\">25</span><span>50</span><span class=\"pk-ms-mid\">75</span><span>100 · top</span>\n          "
+  },
+  {
+   "id": 30,
+   "tag": "p",
+   "en": "Almost no overheating signals. This looks closer to a bottom debate than a top."
+  },
+  {
+   "id": 31,
+   "tag": "p",
+   "en": "\n            Fear &amp; Greed, the 200-week MA multiple, MVRV Z-Score and the Pi Cycle ratio load automatically;\n            Puell, NUPL and funding have to be typed in. <strong>Indicators left empty are excluded from the score</strong>\n            and the remaining weights are rescaled to 100.\n          "
+  },
+  {
+   "id": 32,
+   "tag": "div",
+   "en": "Score at past peaks on the same model (all seven indicators)"
+  },
+  {
+   "id": 33,
+   "tag": "div",
+   "en": "\n              <span>2017.12 <strong id=\"pkRef2017\">100</strong></span>\n              <span>2021.11 <strong id=\"pkRef2021\">92</strong></span>\n              <span>2025.10 <strong id=\"pkRef2025\">65</strong></span>\n            "
+  },
+  {
+   "id": 34,
+   "tag": "p",
+   "en": "\n              All three peaks were scored with all seven indicators filled in. Today's score only uses the\n              indicators that are entered, so fill in Puell, NUPL and funding before comparing directly.\n              2025 also shows a top can form with cooler indicators, so one score cannot confirm a peak.\n            "
+  },
+  {
+   "id": 35,
+   "tag": "div",
+   "en": "\n            <span class=\"pk-now-label\">Bitcoin price</span>\n            <span class=\"pk-now-value\" id=\"pkPriceUsd\">$47,010</span>\n            <span class=\"pk-now-sub\" id=\"pkPriceKrw\">₩62,314,583 · ₩1,326 per USD</span>\n          "
+  },
+  {
+   "id": 36,
+   "tag": "div",
+   "en": "\n            <span class=\"pk-now-label\">From the all-time high</span>\n            <span class=\"pk-now-value down\" id=\"pkAthGap\">-62.7%</span>\n            <span class=\"pk-now-sub\">ATH $126,080 (2025.10.06) · needs <strong id=\"pkRecover\">+168.2%</strong> to recover</span>\n          "
+  },
+  {
+   "id": 37,
+   "tag": "span",
+   "en": "Progress toward the projected peak"
+  },
+  {
+   "id": 38,
+   "tag": "span",
+   "en": "Target $122,496 · upside +153%"
+  },
+  {
+   "id": 39,
+   "tag": "div",
+   "en": "\n            <span class=\"data-status\" id=\"pkStatus\"><i class=\"dot stale\"></i><span id=\"pkStatusText\">Reference data (last successful value) · Dec 10, 2026 close</span></span>\n            <span class=\"tiny muted\"><span id=\"pkSinceAth\">431</span> days since the peak</span>\n          "
+  },
+  {
+   "id": 40,
+   "tag": "p",
+   "en": "\n            The projected peak comes from the <a href=\"#multiple\">cycle multiple</a> below.\n          "
+  },
+  {
+   "id": 41,
+   "tag": "h3",
+   "en": "Adjust the seven indicators"
+  },
+  {
+   "id": 42,
+   "tag": "p",
+   "en": "Type a verified value or drag a slider — the score updates immediately. Leave a field empty and that indicator stays <strong>not set</strong> and is excluded from the score."
+  },
+  {
+   "id": 43,
+   "tag": "span",
+   "en": "Auto 4 · entered 0 · not set 3"
+  },
+  {
+   "id": 44,
+   "tag": "div",
+   "en": "MVRV Z-Score<span class=\"pk-tag pk-tag-auto\" data-tag=\"mvrv\">Auto</span>"
+  },
+  {
+   "id": 45,
+   "tag": "div",
+   "en": "<input class=\"input\" id=\"ind-mvrv\" type=\"number\" inputmode=\"decimal\" min=\"-1.5\" max=\"9\" step=\"0.01\" value=\"-0.14\" placeholder=\"auto\" aria-label=\"MVRV Z-Score value\"><span class=\"unit\">Z</span>"
+  },
+  {
+   "id": 46,
+   "tag": "div",
+   "en": "<input type=\"range\" id=\"rng-mvrv\" min=\"-1.5\" max=\"9\" step=\"0.01\" value=\"-0.14\" aria-label=\"MVRV Z-Score adjust\"><span class=\"pk-ind-pts\" id=\"pts-mvrv\">2.1 / 20 pts</span>"
+  },
+  {
+   "id": 47,
+   "tag": "span",
+   "en": "Contribution"
+  },
+  {
+   "id": 48,
+   "tag": "div",
+   "en": "<span id=\"hint-mvrv\">Auto -0.14 (MVRV Z-Score) · 2026.12.10 close</span><span class=\"pk-ind-src\"><a href=\"/en/guides/mvrv-z-score.html\">How it works</a> · <a href=\"https://www.bitcoinmagazinepro.com/charts/mvrv-zscore/\" target=\"_blank\" rel=\"noopener noreferrer\">Check value</a></span>"
+  },
+  {
+   "id": 49,
+   "tag": "div",
+   "en": "Puell Multiple<span class=\"pk-tag pk-tag-empty\" data-tag=\"puell\">Not set · excluded</span>"
+  },
+  {
+   "id": 50,
+   "tag": "div",
+   "en": "<input class=\"input\" id=\"ind-puell\" type=\"number\" inputmode=\"decimal\" min=\"0.2\" max=\"6\" step=\"0.1\" value=\"\" placeholder=\"not set\" aria-label=\"Puell Multiple value\"><span class=\"unit\">×</span>"
+  },
+  {
+   "id": 51,
+   "tag": "div",
+   "en": "<input type=\"range\" id=\"rng-puell\" min=\"0.2\" max=\"6\" step=\"0.1\" value=\"0.2\" aria-label=\"Puell Multiple adjust\"><span class=\"pk-ind-pts\" id=\"pts-puell\">excluded</span>"
+  },
+  {
+   "id": 52,
+   "tag": "span",
+   "en": "Contribution"
+  },
+  {
+   "id": 53,
+   "tag": "div",
+   "en": "<span id=\"hint-puell\">0.5 or below capitulation · 4+ overheated</span><span class=\"pk-ind-src\"><a href=\"/en/guides/puell-multiple.html\">How it works</a> · <a href=\"https://www.bitcoinmagazinepro.com/charts/puell-multiple/\" target=\"_blank\" rel=\"noopener noreferrer\">Check value</a></span>"
+  },
+  {
+   "id": 54,
+   "tag": "div",
+   "en": "Pi Cycle Top ratio<span class=\"pk-tag pk-tag-auto\" data-tag=\"pi\">Auto</span>"
+  },
+  {
+   "id": 55,
+   "tag": "div",
+   "en": "<input type=\"range\" id=\"rng-pi\" min=\"0.2\" max=\"1.2\" step=\"0.01\" value=\"0.51\" aria-label=\"Pi Cycle Top ratio adjust\"><span class=\"pk-ind-pts\" id=\"pts-pi\">2.6 / 14 pts</span>"
+  },
+  {
+   "id": 56,
+   "tag": "span",
+   "en": "Contribution"
+  },
+  {
+   "id": 57,
+   "tag": "div",
+   "en": "<span id=\"hint-pi\">Auto 0.51 · Pi spread -49.0% · 2026.12.10 close</span><span class=\"pk-ind-src\"><a href=\"/en/guides/pi-cycle-bottom.html\">How it works</a> · <a href=\"https://www.bitcoinmagazinepro.com/charts/pi-cycle-top-indicator/\" target=\"_blank\" rel=\"noopener noreferrer\">Check value</a></span>"
+  },
+  {
+   "id": 58,
+   "tag": "div",
+   "en": "Price vs 200-week MA<span class=\"pk-tag pk-tag-auto\" data-tag=\"ma\">Auto</span>"
+  },
+  {
+   "id": 59,
+   "tag": "div",
+   "en": "<input class=\"input\" id=\"ind-ma\" type=\"number\" inputmode=\"decimal\" min=\"0.3\" max=\"6\" step=\"0.05\" value=\"0.69\" placeholder=\"auto\" aria-label=\"Price vs 200-week MA value\"><span class=\"unit\">×</span>"
+  },
+  {
+   "id": 60,
+   "tag": "div",
+   "en": "<input type=\"range\" id=\"rng-ma\" min=\"0.3\" max=\"6\" step=\"0.05\" value=\"0.69\" aria-label=\"Price vs 200-week MA adjust\"><span class=\"pk-ind-pts\" id=\"pts-ma\">0.7 / 14 pts</span>"
+  },
+  {
+   "id": 61,
+   "tag": "span",
+   "en": "Contribution"
+  },
+  {
+   "id": 62,
+   "tag": "span",
+   "en": "200-week MA $68,544 · computed (CoinMetrics 1,400-day) · 3× or more = overheated"
+  },
+  {
+   "id": 63,
+   "tag": "a",
+   "en": "How it works"
+  },
+  {
+   "id": 64,
+   "tag": "button",
+   "en": "Auto 0.69×"
+  },
+  {
+   "id": 65,
+   "tag": "div",
+   "en": "Fear &amp; Greed Index<span class=\"pk-tag pk-tag-auto\" data-tag=\"fng\">Auto</span>"
+  },
+  {
+   "id": 66,
+   "tag": "div",
+   "en": "<input type=\"range\" id=\"rng-fng\" min=\"0\" max=\"100\" step=\"1\" value=\"5\" aria-label=\"Fear &amp; Greed Index adjust\"><span class=\"pk-ind-pts\" id=\"pts-fng\">0.0 / 12 pts</span>"
+  },
+  {
+   "id": 67,
+   "tag": "span",
+   "en": "Contribution"
+  },
+  {
+   "id": 68,
+   "tag": "span",
+   "en": "Auto · 5 (Extreme Fear) · 12/9"
+  },
+  {
+   "id": 69,
+   "tag": "a",
+   "en": "How it works"
+  },
+  {
+   "id": 70,
+   "tag": "a",
+   "en": "Check value"
+  },
+  {
+   "id": 71,
+   "tag": "button",
+   "en": "Auto 5"
+  },
+  {
+   "id": 72,
+   "tag": "div",
+   "en": "NUPL (long-term holder profit)<span class=\"pk-tag pk-tag-empty\" data-tag=\"nupl\">Not set · excluded</span>"
+  },
+  {
+   "id": 73,
+   "tag": "div",
+   "en": "<input type=\"range\" id=\"rng-nupl\" min=\"-0.5\" max=\"1\" step=\"0.01\" value=\"-0.5\" aria-label=\"NUPL (long-term holder profit) adjust\"><span class=\"pk-ind-pts\" id=\"pts-nupl\">excluded</span>"
+  },
+  {
+   "id": 74,
+   "tag": "span",
+   "en": "Contribution"
+  },
+  {
+   "id": 75,
+   "tag": "div",
+   "en": "<span id=\"hint-nupl\">0 or below capitulation · 0.75+ overheated (LTH-SOPR tends to agree)</span><span class=\"pk-ind-src\"><a href=\"https://www.bitcoinmagazinepro.com/charts/relative-unrealized-profit--loss/\" target=\"_blank\" rel=\"noopener noreferrer\">Check value</a></span>"
+  },
+  {
+   "id": 76,
+   "tag": "div",
+   "en": "Futures funding (8h)<span class=\"pk-tag pk-tag-empty\" data-tag=\"funding\">Not set · excluded</span>"
+  },
+  {
+   "id": 77,
+   "tag": "div",
+   "en": "<input class=\"input\" id=\"ind-funding\" type=\"number\" inputmode=\"decimal\" min=\"-0.05\" max=\"0.2\" step=\"0.005\" value=\"\" placeholder=\"not set\" aria-label=\"Futures funding (8h) value\"><span class=\"unit\">%</span>"
+  },
+  {
+   "id": 78,
+   "tag": "div",
+   "en": "<input type=\"range\" id=\"rng-funding\" min=\"-0.05\" max=\"0.2\" step=\"0.005\" value=\"-0.05\" aria-label=\"Futures funding (8h) adjust\"><span class=\"pk-ind-pts\" id=\"pts-funding\">excluded</span>"
+  },
+  {
+   "id": 79,
+   "tag": "span",
+   "en": "Contribution"
+  },
+  {
+   "id": 80,
+   "tag": "div",
+   "en": "<span id=\"hint-funding\">0.05%+ means long overheating · ~50% annualized</span><span class=\"pk-ind-src\"><a href=\"https://www.coinglass.com/FundingRate\" target=\"_blank\" rel=\"noopener noreferrer\">Check value</a></span>"
+  },
+  {
+   "id": 81,
+   "tag": "div",
+   "en": "\n          <strong>Weights</strong> — MVRV Z-Score 20 · Puell Multiple 14 · Pi Cycle Top ratio 14 ·\n          200-week MA multiple 14 · NUPL 14 · Fear &amp; Greed 12 · funding 12 = 100.\n          <span class=\"muted\">Each indicator is mapped to 0–100 over its own range before weighting. Indicators left empty are excluded and the remaining weights are rescaled to 100. This is a comparison score, not a probability.</span>\n        "
+  },
+  {
+   "id": 82,
+   "tag": "caption",
+   "en": "Indicator values at the 2017, 2021 and 2025 peaks and the score they produce"
+  },
+  {
+   "id": 83,
+   "tag": "th",
+   "en": "Indicator"
+  },
+  {
+   "id": 84,
+   "tag": "th",
+   "en": "Dec 2017"
+  },
+  {
+   "id": 85,
+   "tag": "th",
+   "en": "Nov 2021"
+  },
+  {
+   "id": 86,
+   "tag": "th",
+   "en": "Oct 2025"
+  },
+  {
+   "id": 87,
+   "tag": "th",
+   "en": "This page"
+  },
+  {
+   "id": 88,
+   "tag": "td",
+   "en": "MVRV Z-Score"
+  },
+  {
+   "id": 89,
+   "tag": "td",
+   "en": "<strong>-0.14</strong>"
+  },
+  {
+   "id": 90,
+   "tag": "td",
+   "en": "Puell Multiple"
+  },
+  {
+   "id": 91,
+   "tag": "td",
+   "en": "<span class=\"muted\">not set</span>"
+  },
+  {
+   "id": 92,
+   "tag": "td",
+   "en": "Pi Cycle Top ratio"
+  },
+  {
+   "id": 93,
+   "tag": "td",
+   "en": "<strong>0.51</strong>"
+  },
+  {
+   "id": 94,
+   "tag": "td",
+   "en": "Price vs 200-week MA"
+  },
+  {
+   "id": 95,
+   "tag": "td",
+   "en": "15.2×"
+  },
+  {
+   "id": 96,
+   "tag": "td",
+   "en": "3.8×"
+  },
+  {
+   "id": 97,
+   "tag": "td",
+   "en": "2.3×"
+  },
+  {
+   "id": 98,
+   "tag": "td",
+   "en": "<strong>0.7×</strong>"
+  },
+  {
+   "id": 99,
+   "tag": "td",
+   "en": "Fear &amp; Greed Index"
+  },
+  {
+   "id": 100,
+   "tag": "td",
+   "en": "<strong>5</strong>"
+  },
+  {
+   "id": 101,
+   "tag": "td",
+   "en": "NUPL (long-term holder profit)"
+  },
+  {
+   "id": 102,
+   "tag": "td",
+   "en": "<span class=\"muted\">not set</span>"
+  },
+  {
+   "id": 103,
+   "tag": "td",
+   "en": "Futures funding (8h)"
+  },
+  {
+   "id": 104,
+   "tag": "td",
+   "en": "<span class=\"muted\">not set</span>"
+  },
+  {
+   "id": 105,
+   "tag": "th",
+   "en": "Overheating score"
+  },
+  {
+   "id": 106,
+   "tag": "td",
+   "en": "<strong id=\"pkRefScore2017\">100</strong>"
+  },
+  {
+   "id": 107,
+   "tag": "td",
+   "en": "<strong id=\"pkRefScore2021\">92</strong>"
+  },
+  {
+   "id": 108,
+   "tag": "td",
+   "en": "<strong id=\"pkRefScore2025\">65</strong>"
+  },
+  {
+   "id": 109,
+   "tag": "div",
+   "en": "\n            Past peak values are approximate readings compiled from public sources. Providers differ slightly on\n            MVRV and Puell. The 200-week MA multiple is calculated directly from Bitstamp weekly closes\n            (15.2× in 2017, 3.8× in 2021, 2.31× in 2025). The Fear &amp; Greed series starts in February 2018,\n            so 2017 has no value and that row's score is rescaled over the remaining weights. The 2021 and 2025\n            readings are the highest daily values around the peak (75 and 71 on the peak day itself).\n            The score is meant for relative comparison — “is it hotter than then?”\n          "
+  },
+  {
+   "id": 110,
+   "tag": "p",
+   "en": "Swipe sideways to compare all three peaks →"
+  },
+  {
+   "id": 111,
+   "tag": "span",
+   "en": "02 · Cycle Multiple"
+  },
+  {
+   "id": 112,
+   "tag": "h2",
+   "en": "The next peak through cycle multiples"
+  },
+  {
+   "id": 113,
+   "tag": "p",
+   "en": "How far price rose from each cycle low has changed every cycle. Apply that multiple to the next one."
+  },
+  {
+   "id": 114,
+   "tag": "a",
+   "en": "Cycle timing primer →"
+  },
+  {
+   "id": 115,
+   "tag": "caption",
+   "en": "Cycle lows, peaks, multiples and time from low to peak"
+  },
+  {
+   "id": 116,
+   "tag": "th",
+   "en": "Cycle"
+  },
+  {
+   "id": 117,
+   "tag": "th",
+   "en": "Low"
+  },
+  {
+   "id": 118,
+   "tag": "th",
+   "en": "Peak"
+  },
+  {
+   "id": 119,
+   "tag": "th",
+   "en": "Low → peak"
+  },
+  {
+   "id": 120,
+   "tag": "th",
+   "en": "Multiple"
+  },
+  {
+   "id": 121,
+   "tag": "td",
+   "en": "$2.05 <span class=\"tiny muted\">2011.11</span>"
+  },
+  {
+   "id": 122,
+   "tag": "td",
+   "en": "$1,163 <span class=\"tiny muted\">2013.12</span>"
+  },
+  {
+   "id": 123,
+   "tag": "td",
+   "en": "~750 days"
+  },
+  {
+   "id": 124,
+   "tag": "td",
+   "en": "<span class=\"pk-mult-bar\" style=\"width:100%\"></span>567×"
+  },
+  {
+   "id": 125,
+   "tag": "td",
+   "en": "$152 <span class=\"tiny muted\">2015.01</span>"
+  },
+  {
+   "id": 126,
+   "tag": "td",
+   "en": "$19,783 <span class=\"tiny muted\">2017.12</span>"
+  },
+  {
+   "id": 127,
+   "tag": "td",
+   "en": "~1,070 days"
+  },
+  {
+   "id": 128,
+   "tag": "td",
+   "en": "<span class=\"pk-mult-bar\" style=\"width:82%\"></span>130×"
+  },
+  {
+   "id": 129,
+   "tag": "td",
+   "en": "$3,122 <span class=\"tiny muted\">2018.12</span>"
+  },
+  {
+   "id": 130,
+   "tag": "td",
+   "en": "$69,000 <span class=\"tiny muted\">2021.11</span>"
+  },
+  {
+   "id": 131,
+   "tag": "td",
+   "en": "~1,060 days"
+  },
+  {
+   "id": 132,
+   "tag": "td",
+   "en": "<span class=\"pk-mult-bar\" style=\"width:47%\"></span>22.1×"
+  },
+  {
+   "id": 133,
+   "tag": "td",
+   "en": "$15,476 <span class=\"tiny muted\">2022.11</span>"
+  },
+  {
+   "id": 134,
+   "tag": "td",
+   "en": "$126,080 <span class=\"tiny muted\">2025.10</span>"
+  },
+  {
+   "id": 135,
+   "tag": "td",
+   "en": "~1,050 days"
+  },
+  {
+   "id": 136,
+   "tag": "td",
+   "en": "<span class=\"pk-mult-bar\" style=\"width:35%\"></span>8.1×"
+  },
+  {
+   "id": 137,
+   "tag": "td",
+   "en": "<strong>2026 → ?</strong> <span class=\"badge badge-btc\">ongoing</span>"
+  },
+  {
+   "id": 138,
+   "tag": "td",
+   "en": "next peak"
+  },
+  {
+   "id": 139,
+   "tag": "div",
+   "en": "\n          Multiples are measured <strong>from the low to the peak</strong>. The fall from 567× to 130×, 22× and 8.1×\n          reflects how much more capital each additional multiple requires as the market grows.\n        "
+  },
+  {
+   "id": 140,
+   "tag": "p",
+   "en": "Swipe sideways to see the durations →"
+  },
+  {
+   "id": 141,
+   "tag": "label",
+   "en": "Reference low (USD)"
+  },
+  {
+   "id": 142,
+   "tag": "label",
+   "en": "Assumed multiple"
+  },
+  {
+   "id": 143,
+   "tag": "label",
+   "en": "Presets"
+  },
+  {
+   "id": 144,
+   "tag": "button",
+   "en": "Conservative 2.0×"
+  },
+  {
+   "id": 145,
+   "tag": "button",
+   "en": "Base 3.0×"
+  },
+  {
+   "id": 146,
+   "tag": "button",
+   "en": "Bull 4.0×"
+  },
+  {
+   "id": 147,
+   "tag": "p",
+   "en": "\n              These are far below the historical 8–567× because multiples keep shrinking.\n              To use the last cycle's 8.1×, type 8.1 in the field.\n            "
+  },
+  {
+   "id": 148,
+   "tag": "label",
+   "en": "Load a low"
+  },
+  {
+   "id": 149,
+   "tag": "button",
+   "en": "This cycle low ($40,832)"
+  },
+  {
+   "id": 150,
+   "tag": "button",
+   "en": "Live price"
+  },
+  {
+   "id": 151,
+   "tag": "p",
+   "en": "\n            A lower low means a lower peak price at the same multiple. Update the value if a new low forms.\n          "
+  },
+  {
+   "id": 152,
+   "tag": "div",
+   "en": "Projected peak price"
+  },
+  {
+   "id": 153,
+   "tag": "div",
+   "en": "3.0× the cycle low"
+  },
+  {
+   "id": 154,
+   "tag": "div",
+   "en": "<span>Multiple from the low</span><span id=\"multOutValue\">3.0×</span>"
+  },
+  {
+   "id": 155,
+   "tag": "div",
+   "en": "<span>Upside from the live price</span><span id=\"multUpside\">+153.1%</span>"
+  },
+  {
+   "id": 156,
+   "tag": "div",
+   "en": "<span>Gap to target (1 BTC)</span><span id=\"multGap\">$74,090</span>"
+  },
+  {
+   "id": 157,
+   "tag": "div",
+   "en": "<span>Progress to target</span><span id=\"multProgress\">39.5%</span>"
+  },
+  {
+   "id": 158,
+   "tag": "div",
+   "en": "\n              <strong id=\"multBannerTitle\">Base scenario</strong>\n              <span id=\"multBannerDesc\">3.0× the low — half or less of the last cycle's multiple.</span>\n            "
+  },
+  {
+   "id": 159,
+   "tag": "span",
+   "en": "Time capsule, just for fun"
+  },
+  {
+   "id": 160,
+   "tag": "h3",
+   "en": "Keep this prediction as a comic"
+  },
+  {
+   "id": 161,
+   "tag": "p",
+   "en": "Change the multiple and the scene and speech bubble change with it."
+  },
+  {
+   "id": 162,
+   "tag": "span",
+   "en": "Hopeful zone · 3.0×"
+  },
+  {
+   "id": 163,
+   "tag": "div",
+   "en": "\n          <span data-tier=\"1\">1.5× or less · calm</span>\n          <span data-tier=\"2\">1.5–2.5× · hopeful</span>\n          <span data-tier=\"3\">2.5–4× · strong</span>\n          <span data-tier=\"4\">above 4× · moonshot</span>\n        "
+  },
+  {
+   "id": 164,
+   "tag": "button",
+   "en": "Share image"
+  },
+  {
+   "id": 165,
+   "tag": "button",
+   "en": "Save 1:1 for Instagram"
+  },
+  {
+   "id": 166,
+   "tag": "button",
+   "en": "Save wide"
+  },
+  {
+   "id": 167,
+   "tag": "button",
+   "en": "Post to Threads"
+  },
+  {
+   "id": 168,
+   "tag": "button",
+   "en": "Share on Facebook"
+  },
+  {
+   "id": 169,
+   "tag": "button",
+   "en": "Copy caption"
+  },
+  {
+   "id": 170,
+   "tag": "span",
+   "en": "03 · Fibonacci Extension"
+  },
+  {
+   "id": 171,
+   "tag": "h2",
+   "en": "Fibonacci extension targets"
+  },
+  {
+   "id": 172,
+   "tag": "p",
+   "en": "Enter the previous peak and the cycle low to get 1.272–2.618 extensions in USD."
+  },
+  {
+   "id": 173,
+   "tag": "a",
+   "en": "Fibonacci primer →"
+  },
+  {
+   "id": 174,
+   "tag": "label",
+   "en": "Previous peak (USD)"
+  },
+  {
+   "id": 175,
+   "tag": "label",
+   "en": "Cycle low (USD)"
+  },
+  {
+   "id": 176,
+   "tag": "label",
+   "en": "Extension set"
+  },
+  {
+   "id": 177,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"fibSet\" value=\"main\" checked><span>1.272 – 2.618</span>"
+  },
+  {
+   "id": 178,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"fibSet\" value=\"wide\"><span>3.0 · 4.236</span>"
+  },
+  {
+   "id": 179,
+   "tag": "p",
+   "en": "Extension = low + (high − low) × ratio. 1.0 is the previous peak."
+  },
+  {
+   "id": 180,
+   "tag": "button",
+   "en": "Use this cycle's values"
+  },
+  {
+   "id": 181,
+   "tag": "button",
+   "en": "Reset"
+  },
+  {
+   "id": 182,
+   "tag": "li",
+   "en": "<strong>1.0</strong> — the previous peak, the baseline."
+  },
+  {
+   "id": 183,
+   "tag": "li",
+   "en": "<strong>1.618</strong> — the golden ratio; the most common first target in a trend."
+  },
+  {
+   "id": 184,
+   "tag": "li",
+   "en": "<strong>2.618</strong> — often the last reference in a strong cycle."
+  },
+  {
+   "id": 185,
+   "tag": "p",
+   "en": "All values in USD."
+  },
+  {
+   "id": 186,
+   "tag": "div",
+   "en": "<span class=\"lvl\">1.272×<small>+208.4%</small></span><span class=\"bar\" style=\"width:56.5%\"></span><span class=\"price\">$149,267<small>+208.4%</small></span>"
+  },
+  {
+   "id": 187,
+   "tag": "div",
+   "en": "<span class=\"lvl\">1.414×<small>+233.4%</small></span><span class=\"bar\" style=\"width:61.1%\"></span><span class=\"price\">$161,373<small>+233.4%</small></span>"
+  },
+  {
+   "id": 188,
+   "tag": "div",
+   "en": "<span class=\"lvl is-golden\">1.618×<small>+269.3%</small></span><span class=\"bar\" style=\"width:67.7%\"></span><span class=\"price\">$178,763<small>+269.3%</small></span>"
+  },
+  {
+   "id": 189,
+   "tag": "div",
+   "en": "<span class=\"lvl\">2×<small>+336.6%</small></span><span class=\"bar\" style=\"width:80.0%\"></span><span class=\"price\">$211,328<small>+336.6%</small></span>"
+  },
+  {
+   "id": 190,
+   "tag": "div",
+   "en": "<span class=\"lvl\">2.618×<small>+445.4%</small></span><span class=\"bar\" style=\"width:100.0%\"></span><span class=\"price\">$264,011<small>+445.4%</small></span>"
+  },
+  {
+   "id": 191,
+   "tag": "p",
+   "en": "The 1.618 (golden ratio) level is $178,763. Extension targets are reference levels when a trend continues; they are not guaranteed to be reached."
+  },
+  {
+   "id": 192,
+   "tag": "span",
+   "en": "04 · Gold × BTC"
+  },
+  {
+   "id": 193,
+   "tag": "h2",
+   "en": "Reading the next peak through gold and bitcoin"
+  },
+  {
+   "id": 194,
+   "tag": "p",
+   "en": "The lag between gold's high and bitcoin's high, how many ounces of gold one bitcoin buys, and how much of gold's market value bitcoin holds — three gauges for the next peak on one screen."
+  },
+  {
+   "id": 195,
+   "tag": "span",
+   "en": "Reference data"
+  },
+  {
+   "id": 196,
+   "tag": "h3",
+   "en": "① Gold moves first, bitcoin follows"
+  },
+  {
+   "id": 197,
+   "tag": "p",
+   "en": "Gold makes a new high → demand for safety and liquidity → risk appetite returns → bitcoin rallies. Gold and bitcoin prices are drawn on the same time axis, with the gap between their highs marked right on the chart."
+  },
+  {
+   "id": 198,
+   "tag": "div",
+   "en": "Where we are now"
+  },
+  {
+   "id": 199,
+   "tag": "div",
+   "en": "<span>Gold record · day 0</span><span id=\"gbProgMedianMark\">median 495 days</span>"
+  },
+  {
+   "id": 200,
+   "tag": "div",
+   "en": "<span>Gold now</span><b id=\"gbProgGold\">—</b><small id=\"gbProgGoldSub\">—</small>"
+  },
+  {
+   "id": 201,
+   "tag": "div",
+   "en": "<span>Bitcoin now</span><b id=\"gbProgBtc\">—</b><small id=\"gbProgBtcSub\">—</small>"
+  },
+  {
+   "id": 202,
+   "tag": "div",
+   "en": "<span>Gold record</span><b>$5,478</b><small>2026.01.29 close</small>"
+  },
+  {
+   "id": 203,
+   "tag": "div",
+   "en": "<span>Bitcoin record</span><b>$126,080</b><small>2025.10.06</small>"
+  },
+  {
+   "id": 204,
+   "tag": "div",
+   "en": "\n          <span>Gold makes a new high</span><i>→</i><span>Safety and liquidity demand</span><i>→</i><span>Risk appetite returns</span><i>→</i><span>Bitcoin rally</span>\n        "
+  },
+  {
+   "id": 205,
+   "tag": "h4",
+   "en": "Gold and bitcoin prices — each cycle overlaid"
+  },
+  {
+   "id": 206,
+   "tag": "p",
+   "en": "The gold line is gold, the blue line is bitcoin. Each circle marks that asset's high, and the shaded span between the two circles is the lag."
+  },
+  {
+   "id": 207,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"gbCycle\" value=\"c2011\"><span>2011–13 · 820 days</span>"
+  },
+  {
+   "id": 208,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"gbCycle\" value=\"c2016\"><span>2016–17 · 529 days</span>"
+  },
+  {
+   "id": 209,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"gbCycle\" value=\"c2020\"><span>2020–21 · 461 days</span>"
+  },
+  {
+   "id": 210,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"gbCycle\" value=\"c2024\" checked><span>2024–26 · now</span>"
+  },
+  {
+   "id": 211,
+   "tag": "p",
+   "en": "Chart prices are daily closes: COMEX gold futures (GC=F) and the average across major bitcoin exchanges. The lag is the number of days between the two highs. Past lags are a reference pattern and do not repeat the same way in every cycle."
+  },
+  {
+   "id": 212,
+   "tag": "h3",
+   "en": "② BTC / Gold — how many ounces is one bitcoin?"
+  },
+  {
+   "id": 213,
+   "tag": "p",
+   "en": "Line up the ratio at each past peak and you can read the next one in ounces of gold."
+  },
+  {
+   "id": 214,
+   "tag": "label",
+   "en": "Gold price per ounce (USD)"
+  },
+  {
+   "id": 215,
+   "tag": "p",
+   "en": "Loading the CoinGecko PAX Gold quote."
+  },
+  {
+   "id": 216,
+   "tag": "div",
+   "en": "<span>Ratio now</span><b><span id=\"gbRatioNow\">—</span> oz</b>"
+  },
+  {
+   "id": 217,
+   "tag": "div",
+   "en": "<span>Nov 2021 peak</span><b>36.3 oz</b>"
+  },
+  {
+   "id": 218,
+   "tag": "div",
+   "en": "<span>Oct 2025 peak</span><b>31.8 oz</b>"
+  },
+  {
+   "id": 219,
+   "tag": "label",
+   "en": "Target ratio (ounces of gold per bitcoin)"
+  },
+  {
+   "id": 220,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"gbRatio\" value=\"30\" checked><span>30 oz</span>"
+  },
+  {
+   "id": 221,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"gbRatio\" value=\"36\"><span>36 oz · 2021 peak</span>"
+  },
+  {
+   "id": 222,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"gbRatio\" value=\"45\"><span>45 oz</span>"
+  },
+  {
+   "id": 223,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"gbRatio\" value=\"50\"><span>50 oz</span>"
+  },
+  {
+   "id": 224,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"gbRatio\" value=\"custom\"><span>Custom</span>"
+  },
+  {
+   "id": 225,
+   "tag": "div",
+   "en": "Bitcoin price at a target of <b id=\"gbRatioTarget\">30</b> oz"
+  },
+  {
+   "id": 226,
+   "tag": "p",
+   "en": "Ratio = bitcoin price ÷ gold price per ounce"
+  },
+  {
+   "id": 227,
+   "tag": "h3",
+   "en": "The ratio at past cycle peaks"
+  },
+  {
+   "id": 228,
+   "tag": "p",
+   "en": "Each bar is how many ounces of gold one bitcoin bought at that peak."
+  },
+  {
+   "id": 229,
+   "tag": "th",
+   "en": "When"
+  },
+  {
+   "id": 230,
+   "tag": "th",
+   "en": "BTC/Gold"
+  },
+  {
+   "id": 231,
+   "tag": "th",
+   "en": "Context"
+  },
+  {
+   "id": 232,
+   "tag": "td",
+   "en": "15.6 oz"
+  },
+  {
+   "id": 233,
+   "tag": "td",
+   "en": "First mainstream peak"
+  },
+  {
+   "id": 234,
+   "tag": "td",
+   "en": "36.3 oz"
+  },
+  {
+   "id": 235,
+   "tag": "td",
+   "en": "Most expensive against gold"
+  },
+  {
+   "id": 236,
+   "tag": "td",
+   "en": "31.8 oz"
+  },
+  {
+   "id": 237,
+   "tag": "td",
+   "en": "BTC $126,080 · gold $3,961"
+  },
+  {
+   "id": 238,
+   "tag": "td",
+   "en": "Now"
+  },
+  {
+   "id": 239,
+   "tag": "p",
+   "en": "The 2017 and 2021 ratios are approximations from the bitcoin and gold prices at those peaks; October 2025 uses the all-time high of $126,080 and gold at $3,961. The ratio now is recalculated from the gold price above and the live bitcoin price."
+  },
+  {
+   "id": 240,
+   "tag": "h3",
+   "en": "③ Bitcoin's share of gold's market value"
+  },
+  {
+   "id": 241,
+   "tag": "p",
+   "en": "All the gold above ground is about 216,000 tonnes, or 6.94 billion troy ounces. Set its value against bitcoin's market cap: as the share rises, money has moved from gold into bitcoin."
+  },
+  {
+   "id": 242,
+   "tag": "div",
+   "en": "<span>Gold market value</span><b id=\"gbGoldCap\">—</b>"
+  },
+  {
+   "id": 243,
+   "tag": "div",
+   "en": "<span>Bitcoin market value</span><b id=\"gbBtcCap\">—</b>"
+  },
+  {
+   "id": 244,
+   "tag": "div",
+   "en": "<span>Bitcoin share</span><b id=\"gbShareNow\">—</b>"
+  },
+  {
+   "id": 245,
+   "tag": "div",
+   "en": "<span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>"
+  },
+  {
+   "id": 246,
+   "tag": "label",
+   "en": "Target share"
+  },
+  {
+   "id": 247,
+   "tag": "button",
+   "en": "10% · peak level"
+  },
+  {
+   "id": 248,
+   "tag": "button",
+   "en": "Overtake gold 100%"
+  },
+  {
+   "id": 249,
+   "tag": "label",
+   "en": "Custom"
+  },
+  {
+   "id": 250,
+   "tag": "div",
+   "en": "Bitcoin price at <b id=\"gbShareTarget\">10</b>% of gold's market value"
+  },
+  {
+   "id": 251,
+   "tag": "h3",
+   "en": "Price by share of gold"
+  },
+  {
+   "id": 252,
+   "tag": "p",
+   "en": "Gold's market value uses the gold price above; bitcoin supply is taken as about <span id=\"gbSupply\">20.12M</span> coins."
+  },
+  {
+   "id": 253,
+   "tag": "th",
+   "en": "Share of gold"
+  },
+  {
+   "id": 254,
+   "tag": "th",
+   "en": "Bitcoin price"
+  },
+  {
+   "id": 255,
+   "tag": "th",
+   "en": "vs now"
+  },
+  {
+   "id": 256,
+   "tag": "td",
+   "en": "Calculating…"
+  },
+  {
+   "id": 257,
+   "tag": "p",
+   "en": "A higher gold price raises gold's market value too, so the same share gives a different bitcoin price."
+  },
+  {
+   "id": 258,
+   "tag": "p",
+   "en": "Past ratios and market-value comparisons are reference scenarios. They do not guarantee a future peak."
+  },
+  {
+   "id": 259,
+   "tag": "span",
+   "en": "05 · Take Profit"
+  },
+  {
+   "id": 260,
+   "tag": "h2",
+   "en": "Staged profit-taking simulator"
+  },
+  {
+   "id": 261,
+   "tag": "p",
+   "en": "Enter your quantity and three targets to see the proceeds at each stage and the average sale price."
+  },
+  {
+   "id": 262,
+   "tag": "p",
+   "en": "<a href=\"/en/guides/profit-taking-playbook.html\">Read the 3-stage playbook →</a>"
+  },
+  {
+   "id": 263,
+   "tag": "label",
+   "en": "Quantity held (BTC)"
+  },
+  {
+   "id": 264,
+   "tag": "p",
+   "en": "Two decimals are allowed, e.g. 0.35 BTC."
+  },
+  {
+   "id": 265,
+   "tag": "div",
+   "en": "\n              <span>Stage</span><span>Target (USD)</span><span>Weight (%)</span>\n            "
+  },
+  {
+   "id": 266,
+   "tag": "div",
+   "en": "\n              <span class=\"pk-lot-no\">T1</span>\n              <input class=\"input\" id=\"exitP1\" type=\"number\" inputmode=\"decimal\" min=\"1\" step=\"100\" value=\"150000\" aria-label=\"First target\">\n              <input class=\"input\" id=\"exitW1\" type=\"number\" inputmode=\"numeric\" min=\"0\" max=\"100\" step=\"5\" value=\"30\" aria-label=\"First weight\">\n            "
+  },
+  {
+   "id": 267,
+   "tag": "div",
+   "en": "\n              <span class=\"pk-lot-no\">T2</span>\n              <input class=\"input\" id=\"exitP2\" type=\"number\" inputmode=\"decimal\" min=\"1\" step=\"100\" value=\"180000\" aria-label=\"Second target\">\n              <input class=\"input\" id=\"exitW2\" type=\"number\" inputmode=\"numeric\" min=\"0\" max=\"100\" step=\"5\" value=\"30\" aria-label=\"Second weight\">\n            "
+  },
+  {
+   "id": 268,
+   "tag": "div",
+   "en": "\n              <span class=\"pk-lot-no\">T3</span>\n              <input class=\"input\" id=\"exitP3\" type=\"number\" inputmode=\"decimal\" min=\"1\" step=\"100\" value=\"220000\" aria-label=\"Third target\">\n              <input class=\"input\" id=\"exitW3\" type=\"number\" inputmode=\"numeric\" min=\"0\" max=\"100\" step=\"5\" value=\"30\" aria-label=\"Third weight\">\n            "
+  },
+  {
+   "id": 269,
+   "tag": "p",
+   "en": "The three weights add up to <strong>90%</strong>. The rest stays invested."
+  },
+  {
+   "id": 270,
+   "tag": "button",
+   "en": "Fill with extensions (1.618 · 2.0 · 2.618)"
+  },
+  {
+   "id": 271,
+   "tag": "button",
+   "en": "Reset"
+  },
+  {
+   "id": 272,
+   "tag": "div",
+   "en": "Total proceeds from the staged sales"
+  },
+  {
+   "id": 273,
+   "tag": "div",
+   "en": "avg $183,333"
+  },
+  {
+   "id": 274,
+   "tag": "div",
+   "en": "<span>Average sale price</span><span id=\"exitAvg\">$183,333</span>"
+  },
+  {
+   "id": 275,
+   "tag": "div",
+   "en": "<span>Sold / remaining</span><span id=\"exitQtyOut\">0.9000 / 0.1000 BTC</span>"
+  },
+  {
+   "id": 276,
+   "tag": "div",
+   "en": "<span>Value of what remains (live)</span><span id=\"exitRemainValue\">$4,841</span>"
+  },
+  {
+   "id": 277,
+   "tag": "div",
+   "en": "<span>Versus selling everything now</span><span id=\"exitVsNow\">+$121,435</span>"
+  },
+  {
+   "id": 278,
+   "tag": "div",
+   "en": "\n              <strong id=\"exitBannerTitle\">Sell 90% at an average of $183,333</strong>\n              <span id=\"exitBannerDesc\">Assumes every target is hit. If they are not, actual proceeds will be lower.</span>\n            "
+  },
+  {
+   "id": 279,
+   "tag": "caption",
+   "en": "Staged sale: target, quantity sold, proceeds and share of total"
+  },
+  {
+   "id": 280,
+   "tag": "th",
+   "en": "Stage"
+  },
+  {
+   "id": 281,
+   "tag": "th",
+   "en": "Target"
+  },
+  {
+   "id": 282,
+   "tag": "th",
+   "en": "Quantity sold"
+  },
+  {
+   "id": 283,
+   "tag": "th",
+   "en": "Proceeds (USD)"
+  },
+  {
+   "id": 284,
+   "tag": "th",
+   "en": "Share of total"
+  },
+  {
+   "id": 285,
+   "tag": "td",
+   "en": "T1"
+  },
+  {
+   "id": 286,
+   "tag": "td",
+   "en": "0.3000 BTC"
+  },
+  {
+   "id": 287,
+   "tag": "td",
+   "en": "T2"
+  },
+  {
+   "id": 288,
+   "tag": "td",
+   "en": "0.3000 BTC"
+  },
+  {
+   "id": 289,
+   "tag": "td",
+   "en": "T3"
+  },
+  {
+   "id": 290,
+   "tag": "td",
+   "en": "0.3000 BTC"
+  },
+  {
+   "id": 291,
+   "tag": "div",
+   "en": "\n          Assumes every target is reached. Fees, taxes and FX are not included.\n        "
+  },
+  {
+   "id": 292,
+   "tag": "p",
+   "en": "Swipe sideways to see all columns →"
+  },
+  {
+   "id": 293,
+   "tag": "span",
+   "en": "Formula &amp; reading"
+  },
+  {
+   "id": 294,
+   "tag": "h2",
+   "en": "How the score and the targets are calculated"
+  },
+  {
+   "id": 295,
+   "tag": "p",
+   "en": "The weights, the multiple and the extension formula, written out so you can recompute the screen by hand."
+  },
+  {
+   "id": 296,
+   "tag": "h3",
+   "en": "① Formulas"
+  },
+  {
+   "id": 297,
+   "tag": "p",
+   "en": "Overheat score (entered indicators only)"
+  },
+  {
+   "id": 298,
+   "tag": "p",
+   "en": "Σ(indicator score × weight) ÷ Σweights"
+  },
+  {
+   "id": 299,
+   "tag": "p",
+   "en": "Weights"
+  },
+  {
+   "id": 300,
+   "tag": "p",
+   "en": "MVRV 20 · Puell 14 · Pi Cycle 14 ·<br>200W MA 14 · NUPL 14 · Fear &amp; Greed 12 · Funding 12"
+  },
+  {
+   "id": 301,
+   "tag": "p",
+   "en": "Cycle multiple target"
+  },
+  {
+   "id": 302,
+   "tag": "p",
+   "en": "cycle low × multiple"
+  },
+  {
+   "id": 303,
+   "tag": "p",
+   "en": "Fibonacci extension"
+  },
+  {
+   "id": 304,
+   "tag": "p",
+   "en": "low + (high − low) × 1.618"
+  },
+  {
+   "id": 305,
+   "tag": "h3",
+   "en": "② Worked example"
+  },
+  {
+   "id": 306,
+   "tag": "div",
+   "en": "<span>Cycle low (Dec 5, 2026)</span><span>$40,832</span>"
+  },
+  {
+   "id": 307,
+   "tag": "div",
+   "en": "<span>3× scenario</span><span>$40,832 × 3 = $122,496</span>"
+  },
+  {
+   "id": 308,
+   "tag": "div",
+   "en": "<span>1.618 extension</span><span>40,832 + 85,248 × 1.618 = $178,763</span>"
+  },
+  {
+   "id": 309,
+   "tag": "div",
+   "en": "<span>Fear &amp; Greed + 200W MA only</span><span>rescaled over 26 weight</span>"
+  },
+  {
+   "id": 310,
+   "tag": "p",
+   "en": "The fewer indicators are entered, the more the remaining weights are rescaled. Always read the score together with <strong>how many indicators it covers</strong>."
+  },
+  {
+   "id": 311,
+   "tag": "h3",
+   "en": "③ Where the reading goes wrong"
+  },
+  {
+   "id": 312,
+   "tag": "li",
+   "en": "<strong>A 2/7 score cannot be compared with a 7/7 past-peak score.</strong> Until the rest are entered, treat it as a partial reading."
+  },
+  {
+   "id": 313,
+   "tag": "li",
+   "en": "<strong>The cycle multiple keeps shrinking.</strong> 567 → 130 → 22 → 8.1×. A 3× is an assumption, not a target."
+  },
+  {
+   "id": 314,
+   "tag": "li",
+   "en": "<strong>An extension level is not a forecast.</strong> Nothing guarantees price stops there."
+  },
+  {
+   "id": 315,
+   "tag": "li",
+   "en": "<strong>Fetched and hand-entered values carry different timestamps.</strong> Check the updated-at line next to the score."
+  },
+  {
+   "id": 316,
+   "tag": "h3",
+   "en": "Next tool"
+  },
+  {
+   "id": 317,
+   "tag": "p",
+   "en": "\n          To see whether this is still a bottom, the <a href=\"/en/bottom.html\">bottom similarity dashboard</a> scores eight indicators\n          the same way. Time since the peak is on the <a href=\"/en/halving.html\">halving cycle</a> page, and the rules for\n          selling are in the <a href=\"/en/guides/profit-taking-playbook.html\">staged profit-taking guide</a> and the\n          <a href=\"/en/strategies.html\">strategy backtester</a>.\n        "
+  },
+  {
+   "id": 318,
+   "tag": "span",
+   "en": "FAQ"
+  },
+  {
+   "id": 319,
+   "tag": "h2",
+   "en": "Frequently asked"
+  },
+  {
+   "id": 320,
+   "tag": "h3",
+   "en": "How is the overheat score calculated?"
+  },
+  {
+   "id": 321,
+   "tag": "p",
+   "en": "\n            Seven indicators are mapped to 0–100 over their own ranges and weighted: MVRV 20, Puell 14,\n            Pi Cycle 14, 200-week MA 14, NUPL 14, Fear &amp; Greed 12, funding 12. Indicators left empty are\n            excluded and the remaining weights are rescaled to 100. Near 100 means conditions resemble past\n            peaks; it is not a statistical probability or a buy/sell signal.\n          "
+  },
+  {
+   "id": 322,
+   "tag": "h3",
+   "en": "What did the score read at past peaks?"
+  },
+  {
+   "id": 323,
+   "tag": "p",
+   "en": "\n            About 100 in December 2017, 92 in November 2021 and 65 in October 2025, each scored with all seven indicators filled in.\n            2025 shows a top can form with cooler indicators, so no single score can confirm a peak.\n          "
+  },
+  {
+   "id": 324,
+   "tag": "h3",
+   "en": "Are MVRV and Pi Cycle live?"
+  },
+  {
+   "id": 325,
+   "tag": "p",
+   "en": "\n            Not in real time. The MVRV Z-Score (market cap vs realised cap), the Pi Cycle ratio (111-day ÷ 350-day × 2)\n            and the 200-week MA multiple come from the site’s reference data, refreshed once a day from the latest\n            daily close. Fear &amp; Greed is fetched from a public API on page load.\n            <strong>Puell, NUPL and funding are typed in</strong> and stay out of the score until filled; the page shows\n            how many of the seven indicators the score used.\n          "
+  },
+  {
+   "id": 326,
+   "tag": "h3",
+   "en": "Where does the 3× multiple come from?"
+  },
+  {
+   "id": 327,
+   "tag": "p",
+   "en": "\n            Low-to-peak multiples were 567×, 130×, 22.1× and 8.1× — shrinking as the market grew.\n            The tool offers 2×, 3× and 4× scenarios. To use the last cycle's multiple, type 8.1.\n          "
+  },
+  {
+   "id": 328,
+   "tag": "h3",
+   "en": "How is the 1.618 extension calculated?"
+  },
+  {
+   "id": 329,
+   "tag": "p",
+   "en": "\n            Low + (high − low) × 1.618. With a high of $126,080 and a low of $40,832:\n            <span class=\"mono\">40,832 + 85,248 × 1.618 = $178,763</span>.\n          "
+  },
+  {
+   "id": 330,
+   "tag": "h3",
+   "en": "Should I trust the output?"
+  },
+  {
+   "id": 331,
+   "tag": "p",
+   "en": "\n            No. The tool calculates conditions seen at past peaks plus your assumptions; it does not forecast price.\n            Indicator values differ by provider and update slowly. The decision and the risk are yours.\n          "
+  },
+  {
+   "id": 332,
+   "tag": "h3",
+   "en": "How do I check today's Fear & Greed reading?"
+  },
+  {
+   "id": 333,
+   "tag": "p",
+   "en": "\n            Two of the seven indicators — the Fear & Greed Index and the 200-week MA multiple — load automatically from alternative.me and price data. They refresh when the page opens, and a stale value is shown with the time it was last confirmed.\n          "
+  },
+  {
+   "id": 334,
+   "tag": "div",
+   "en": "\n      <strong>Not investment advice</strong> — This dashboard is a calculator for information only and is not a\n      recommendation to buy or sell. The overheat score compares today with indicator conditions seen at past\n      peaks; it is not a statistical probability and does not forecast or guarantee price. The MVRV Z-Score,\n      Pi Cycle ratio and 200-week MA multiple come from the site’s daily reference data and Fear &amp; Greed is\n      fetched from a public API; Puell, NUPL and funding are manual, and indicators left empty are excluded.\n      Crypto assets are high risk and you can lose your entire principal.\n      <a href=\"/en/about.html#disclaimer\">Full disclaimer</a>\n    "
+  },
+  {
+   "id": 335,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 336,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 337,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 338,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html\">Bottom dashboard</a>"
+  },
+  {
+   "id": 339,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 340,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 341,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 342,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html#mdd\">Drawdown calculator</a>"
+  },
+  {
+   "id": 343,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html#fibonacci\">Fibonacci calculator</a>"
+  },
+  {
+   "id": 344,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 345,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 346,
+   "tag": "h4",
+   "en": "Site"
+  },
+  {
+   "id": 347,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">Guides</a>"
+  },
+  {
+   "id": 348,
+   "tag": "li",
+   "en": "<a href=\"/en/about.html\">About &amp; data sources</a>"
+  },
+  {
+   "id": 349,
+   "tag": "li",
+   "en": "<a href=\"/contact.html\">Contact</a>"
+  },
+  {
+   "id": 350,
+   "tag": "li",
+   "en": "<a href=\"/en/privacy.html\">Privacy policy</a>"
+  },
+  {
+   "id": 351,
+   "tag": "li",
+   "en": "<a href=\"/en/terms.html\">Terms of use</a>"
+  },
+  {
+   "id": 352,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 353,
+   "tag": "div",
+   "en": "\n      <span>Data: CoinGecko · Coinbase daily candles · alternative.me · past values compiled from public sources</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/about.html\">Operator</a></span>\n    "
+  }
+ ]
+}

@@ -1,0 +1,796 @@
+{
+ "page": "en/guides/bitcoin-mdd-bear-market.html",
+ "attrs": {
+  "title": "Bitcoin Bear Market Drawdown Comparison 2011-2026 | BT Cycle",
+  "meta:description": "A bear market drawdown comparison from 2011 to 2026: how Bitcoin's MDD is calculated, the gain needed to recover, and why this cycle is long but shallow.",
+  "meta:author": "Chiyong Kim | BitCycleLab",
+  "meta:og:title": "Bitcoin MDD — drawdown from the high and what recovery takes",
+  "meta:og:description": "A bear market drawdown comparison from 2011 to 2026: how Bitcoin's MDD is calculated, the gain needed to recover, and why this cycle is long but shallow.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "Bitcoin MDD — drawdown from the high and what recovery takes",
+  "meta:twitter:description": "A bear market drawdown comparison from 2011 to 2026: how Bitcoin's MDD is calculated, the gain needed to recover, and why this cycle is long but shallow."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Contents"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "<span class=\"brand-mark\" aria-hidden=\"true\">₿</span>BT Cycle <span class=\"brand-sub\">BTCYCLE</span>"
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Cycle analysis"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "Bitcoin MDD — drawdown from the high, and what recovery takes"
+  },
+  {
+   "id": 16,
+   "tag": "div",
+   "en": "\n            <span><a class=\"article-author\" href=\"/en/about.html\">Chiyong Kim | BitCycleLab</a></span><span>·</span>\n            <time datetime=\"2026-12-09\">9 December 2026</time><span>·</span>\n            <span>About 11 minutes</span>\n          "
+  },
+  {
+   "id": 17,
+   "tag": "p",
+   "en": "Last updated: 2026-12-10"
+  },
+  {
+   "id": 18,
+   "tag": "p",
+   "en": "Educational reference only — not financial or investment advice."
+  },
+  {
+   "id": 19,
+   "tag": "p",
+   "en": "\n            Bitcoin's MDD (maximum drawdown) is <strong>how far price fell from the previous high to the lowest\n            point afterwards</strong>, expressed as a percentage. A fall from $100,000 to $30,000 is a -70% drawdown,\n            and getting back to the old high from there takes a +233% move. This guide sets out the drawdown formula\n            and the recovery maths first, with worked examples you can check by hand, then lines up every past bear\n            market on the same basis — a drawdown comparison from 2011 to 2026 in one table. It closes with the\n            conditions you must attach before treating any of these numbers as a bottom, and the cases where they\n            simply break.\n          "
+  },
+  {
+   "id": 20,
+   "tag": "div",
+   "en": "\n            <a class=\"btn btn-sm\" href=\"/en/bottom.html#mdd\">Open the MDD calculator →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/bottom.html#cycles\">See the bear-market table →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/peak.html\">Check the overheat score →</a>\n          "
+  },
+  {
+   "id": 21,
+   "tag": "h2",
+   "en": "1. How MDD is calculated, and how to check it"
+  },
+  {
+   "id": 22,
+   "tag": "p",
+   "en": "\n            MDD is the <strong>decline from the previous high to the lowest price after it</strong>. The formula is one line.\n          "
+  },
+  {
+   "id": 23,
+   "tag": "p",
+   "en": "MDD (%) = (low ÷ high − 1) × 100"
+  },
+  {
+   "id": 24,
+   "tag": "p",
+   "en": "\n            In two steps: divide the low by the high, then subtract 1 and multiply by 100. Here are three examples,\n            each with the arithmetic shown so you can verify it.\n          "
+  },
+  {
+   "id": 25,
+   "tag": "caption",
+   "en": "Three MDD examples with the arithmetic shown"
+  },
+  {
+   "id": 26,
+   "tag": "th",
+   "en": "High"
+  },
+  {
+   "id": 27,
+   "tag": "th",
+   "en": "Low"
+  },
+  {
+   "id": 28,
+   "tag": "th",
+   "en": "Working"
+  },
+  {
+   "id": 29,
+   "tag": "th",
+   "en": "MDD"
+  },
+  {
+   "id": 30,
+   "tag": "td",
+   "en": "40,832 ÷ 126,080 = 0.3239 → −1 = −0.6761"
+  },
+  {
+   "id": 31,
+   "tag": "td",
+   "en": "<strong>−67.6%</strong>"
+  },
+  {
+   "id": 32,
+   "tag": "td",
+   "en": "15,476 ÷ 69,000 = 0.2243 → −1 = −0.7757"
+  },
+  {
+   "id": 33,
+   "tag": "td",
+   "en": "<strong>−77.6%</strong>"
+  },
+  {
+   "id": 34,
+   "tag": "td",
+   "en": "3,122 ÷ 19,783 = 0.1578 → −1 = −0.8422"
+  },
+  {
+   "id": 35,
+   "tag": "td",
+   "en": "<strong>−84.2%</strong>"
+  },
+  {
+   "id": 36,
+   "tag": "div",
+   "en": "Check it backwards: 126,080 × (1 − 0.676) = 40,850, eighteen dollars from the low in the table — rounding."
+  },
+  {
+   "id": 37,
+   "tag": "p",
+   "en": "\n            A day that falls 5% and a -68% MDD are different things entirely: the first is one day's move,\n            the second is <em>the worst loss suffered by anyone who bought the top</em>. Two declines of the same depth\n            are also different experiences: the May 2021 crash recovered in weeks, while the current one has run\n            past 400 days. That is why an MDD figure should always be quoted <strong>with its duration</strong>.\n          "
+  },
+  {
+   "id": 38,
+   "tag": "p",
+   "en": "\n            One caveat matters. An MDD is only final <strong>once the low is confirmed</strong>. The -67.6% you can\n            calculate today is the drawdown so far; a lower price next week turns it into -70% or -75%. That is why the\n            dashboard on this site recalculates the current-cycle row — low, drawdown and days — live instead of\n            printing a fixed number.\n          "
+  },
+  {
+   "id": 39,
+   "tag": "h2",
+   "en": "2. Recovery is asymmetric"
+  },
+  {
+   "id": 40,
+   "tag": "p",
+   "en": "\n            The gain needed to undo a loss is not the same as the loss. A 50% fall is not repaired by a 50% rise;\n            it takes <strong>+100%</strong>. The formula:\n          "
+  },
+  {
+   "id": 41,
+   "tag": "p",
+   "en": "Required gain (%) = (high ÷ low − 1) × 100"
+  },
+  {
+   "id": 42,
+   "tag": "caption",
+   "en": "Gain required to recover each drawdown depth"
+  },
+  {
+   "id": 43,
+   "tag": "th",
+   "en": "Drawdown"
+  },
+  {
+   "id": 44,
+   "tag": "th",
+   "en": "Price left"
+  },
+  {
+   "id": 45,
+   "tag": "th",
+   "en": "Gain to recover"
+  },
+  {
+   "id": 46,
+   "tag": "th",
+   "en": "Case"
+  },
+  {
+   "id": 47,
+   "tag": "td",
+   "en": "70% of the high"
+  },
+  {
+   "id": 48,
+   "tag": "td",
+   "en": "50% of the high"
+  },
+  {
+   "id": 49,
+   "tag": "td",
+   "en": "32.4% of the high"
+  },
+  {
+   "id": 50,
+   "tag": "td",
+   "en": "2025–2026 (in progress)"
+  },
+  {
+   "id": 51,
+   "tag": "td",
+   "en": "22.4% of the high"
+  },
+  {
+   "id": 52,
+   "tag": "td",
+   "en": "15.8% of the high"
+  },
+  {
+   "id": 53,
+   "tag": "td",
+   "en": "13.1% of the high"
+  },
+  {
+   "id": 54,
+   "tag": "td",
+   "en": "6.4% of the high"
+  },
+  {
+   "id": 55,
+   "tag": "div",
+   "en": "Working: 1 ÷ (1 − drawdown) − 1. For example 1 ÷ 0.224 − 1 = 3.459, i.e. +345.9%."
+  },
+  {
+   "id": 56,
+   "tag": "p",
+   "en": "\n            This asymmetry is the practical point. Going from -68% to -84% is about 17 percentage points deeper, but the\n            gain required rises from +209% to +534% — roughly two and a half times. That is why \"it only has to get back to\n            break-even\" is a dangerous thought late in a bear market. On the other hand, +209% from here is not\n            extraordinary by Bitcoin's own record: after the 2022 low price ran +346%. It took 847 days from the peak\n            to get there, which is the part people forget.\n          "
+  },
+  {
+   "id": 57,
+   "tag": "h2",
+   "en": "3. Every Bitcoin bear market, on one basis"
+  },
+  {
+   "id": 58,
+   "tag": "p",
+   "en": "\n            The major declines, measured from intraday high to intraday low, look like this. Figures differ slightly\n            between exchanges and data providers; the widely quoted representative values are used here. The recovery\n            column counts days from the low until the old high was exceeded again.\n          "
+  },
+  {
+   "id": 59,
+   "tag": "caption",
+   "en": "High, low, maximum drawdown, duration and recovery of past Bitcoin bear markets"
+  },
+  {
+   "id": 60,
+   "tag": "th",
+   "en": "Cycle"
+  },
+  {
+   "id": 61,
+   "tag": "th",
+   "en": "High"
+  },
+  {
+   "id": 62,
+   "tag": "th",
+   "en": "Low"
+  },
+  {
+   "id": 63,
+   "tag": "th",
+   "en": "MDD"
+  },
+  {
+   "id": 64,
+   "tag": "th",
+   "en": "High → low"
+  },
+  {
+   "id": 65,
+   "tag": "th",
+   "en": "Low → old high"
+  },
+  {
+   "id": 66,
+   "tag": "td",
+   "en": "About 160 days"
+  },
+  {
+   "id": 67,
+   "tag": "td",
+   "en": "406 days"
+  },
+  {
+   "id": 68,
+   "tag": "td",
+   "en": "About 771 days"
+  },
+  {
+   "id": 69,
+   "tag": "td",
+   "en": "363 days"
+  },
+  {
+   "id": 70,
+   "tag": "td",
+   "en": "About 717 days"
+  },
+  {
+   "id": 71,
+   "tag": "td",
+   "en": "376 days"
+  },
+  {
+   "id": 72,
+   "tag": "td",
+   "en": "About 471 days"
+  },
+  {
+   "id": 73,
+   "tag": "td",
+   "en": "2025–now"
+  },
+  {
+   "id": 74,
+   "tag": "td",
+   "en": "$40,832 (so far)"
+  },
+  {
+   "id": 75,
+   "tag": "td",
+   "en": "-67.6% (so far)"
+  },
+  {
+   "id": 76,
+   "tag": "td",
+   "en": "425 days (so far)"
+  },
+  {
+   "id": 77,
+   "tag": "td",
+   "en": "Not recovered"
+  },
+  {
+   "id": 78,
+   "tag": "div",
+   "en": "Intraday high and low. On daily closes the drawdown is 1–3 percentage points smaller. The 2011 recovery is left out because exchange data for that period is fragmented."
+  },
+  {
+   "id": 79,
+   "tag": "p",
+   "en": "Three patterns stand out."
+  },
+  {
+   "id": 80,
+   "tag": "li",
+   "en": "<strong>Each drawdown was shallower than the last.</strong> -93.6% → -86.9% → -84.2% → -77.6% → -67.6% (in progress). As market cap grew and the holder base widened, the share of the market that can collapse at once fell."
+  },
+  {
+   "id": 81,
+   "tag": "li",
+   "en": "<strong>The duration barely changed.</strong> All three major declines since 2013 bottomed 360–410 days after the high. This cycle bottomed 425 days after the high, outside that window."
+  },
+  {
+   "id": 82,
+   "tag": "li",
+   "en": "<strong>Recovery took longer.</strong> Getting back to the old high took about 1,177 days from the high in 2015, 1,080 days after 2018 and 847 days after 2022. Bottoming and recovering are separate problems."
+  },
+  {
+   "id": 83,
+   "tag": "h2",
+   "en": "4. Why the drawdowns keep getting shallower"
+  },
+  {
+   "id": 84,
+   "tag": "p",
+   "en": "\n            The first reason is <strong>market size</strong>. Bitcoin's market cap was a few billion dollars in 2014;\n            today it trades near a trillion. Selling a billion dollars in 2014 meant absorbing a large share of the\n            whole market; now it is a fraction of a day's turnover, so the same percentage of money leaving moves\n            price far less.\n          "
+  },
+  {
+   "id": 85,
+   "tag": "p",
+   "en": "\n            The second is <strong>who holds it</strong>. Until the 2017 cycle the market was mostly retail. Now\n            exchange-traded funds, institutions and pension money make up part of the base, and they trim position\n            sizes rather than dumping everything in a panic. That smooths the decline — and also dampens the rebound.\n            The 2024–2025 cycle's peak multiple over the halving price was about 2×, against 8× to 94× in earlier cycles.\n          "
+  },
+  {
+   "id": 86,
+   "tag": "p",
+   "en": "\n            The third is <strong>leverage</strong>. As futures and options grew, crashes became shorter and deeper but\n            also liquidated and reversed faster. The 21 November 2026 sell-off pushed price down nearly $10,000\n            within a day, then closed far above the low. Reading that intraday print as an annual MDD overstates the\n            decline for anyone who was not forced out.\n          "
+  },
+  {
+   "id": 87,
+   "tag": "h2",
+   "en": "5. This cycle, checked in numbers"
+  },
+  {
+   "id": 88,
+   "tag": "h3",
+   "en": "The story of this cycle: shallower, but longer"
+  },
+  {
+   "id": 89,
+   "tag": "p",
+   "en": "\n              From the 6 October 2025 high ($126,080) to the 21 November 2026 low ($55,149) took <strong>411 days</strong>\n              — longer than the 406 days of 2013–2015, and the <strong>longest decline on record</strong>. The drawdown at\n              that point was 55,149 ÷ 126,080 − 1 = <strong>-56.3%</strong>, shallower than the -87%, -84% and -78% of the\n              three earlier cycles. Through December price fell further to $40,832 on 5 December, extending the drawdown to\n              <strong>-67.6%</strong> and the elapsed time to <strong>425 days</strong>.\n            "
+  },
+  {
+   "id": 90,
+   "tag": "p",
+   "en": "\n            As a share of the previous bear markets, the current drawdown is 67.6 ÷ 77.6 = <strong>87.1%</strong> of\n            2021–2022, 80.3% of 2017–2018, 77.8% of 2013–2015 and 72.2% of 2011. If you use an 80–90% yardstick,\n            this is \"eight to nine tenths of the last cycle's fall, in price\". In time it is already past 100%\n            (425 ÷ 376 = 113%).\n          "
+  },
+  {
+   "id": 91,
+   "tag": "p",
+   "en": "\n            In short: <strong>shallow in price, long in time</strong>. The three earlier lows arrived \"deep, at about\n            400 days\"; this one is arriving \"shallow, at 425 days\". Nobody knows which shape the next low takes, but a\n            plan that waits for -80% because the table says so will do nothing in a cycle where -80% never prints.\n            The reverse is just as costly.\n          "
+  },
+  {
+   "id": 92,
+   "tag": "h2",
+   "en": "6. Three ways to use MDD when judging a bottom"
+  },
+  {
+   "id": 93,
+   "tag": "h3",
+   "en": "① Look at the absolute drawdown"
+  },
+  {
+   "id": 94,
+   "tag": "p",
+   "en": "\n            Past lows mostly formed between -75% and -87%. On that yardstick, -68% is \"a long way down but not yet\n            in the historical bottom zone\". If drawdowns themselves are structurally getting shallower, this benchmark\n            grows more conservative every cycle — so use it as a boundary, not a buy signal.\n          "
+  },
+  {
+   "id": 95,
+   "tag": "h3",
+   "en": "② Compare with the previous cycle"
+  },
+  {
+   "id": 96,
+   "tag": "p",
+   "en": "\n            Ask what share of the last bear market's decline has been delivered: 87.1%, from the calculation above.\n            Its strength is that the yardstick moves with the market; its weakness is that it assumes the previous\n            cycle's depth is the right reference. Using 2018 as the reference would have started buying 8 percentage\n            points early in 2022.\n          "
+  },
+  {
+   "id": 97,
+   "tag": "h3",
+   "en": "③ Add the time axis"
+  },
+  {
+   "id": 98,
+   "tag": "p",
+   "en": "\n            Depth alone says \"not deep enough yet\". Depth plus time says something different: past 400 days from the\n            high is the far edge of the window in which past lows formed. Add the <strong>speed of new lows</strong>.\n            If the 21 November low was broken again on 5 December, the decline is not finished. Two or three weeks\n            without a new low, on shrinking volume, is the price-only confirmation.\n          "
+  },
+  {
+   "id": 99,
+   "tag": "p",
+   "en": "\n            A worked plan: split 10 million won into 400/300/300 and write three conditions — ① -70% drawdown (about\n            $37,800), ② four or more weeks below the 200-week moving average, ③ Fear &amp; Greed at 10 or below for ten\n            days. If price stops at -68%, conditions ② and ③ still let you act; if it falls to -80%, ① fills first.\n            Never let one condition carry the whole position.\n          "
+  },
+  {
+   "id": 100,
+   "tag": "h2",
+   "en": "7. When to be careful — limits and exceptions"
+  },
+  {
+   "id": 101,
+   "tag": "li",
+   "en": "<strong>It keeps changing until the low is in.</strong> Today's -67.6% is progress, not a verdict. An article that quotes it as \"the bottom\" will be wrong in a month."
+  },
+  {
+   "id": 102,
+   "tag": "li",
+   "en": "<strong>The reference high changes the answer.</strong> Intraday versus close, and one exchange versus another, move MDD by 1–3 percentage points. The same day can be -67.6% on Coinbase and -69% elsewhere."
+  },
+  {
+   "id": 103,
+   "tag": "li",
+   "en": "<strong>Exchange failures are not in the number.</strong> In the 2022 FTX collapse the price drawdown was -77%, but anyone who held on the exchange lost -100%. A price indicator does not measure custody risk."
+  },
+  {
+   "id": 104,
+   "tag": "li",
+   "en": "<strong>It does not transfer.</strong> Applying Bitcoin's cycle pattern to altcoins or single stocks produces errors; altcoins routinely fall two to three times deeper."
+  },
+  {
+   "id": 105,
+   "tag": "li",
+   "en": "<strong>It is a spot measure.</strong> A 3× leveraged product is liquidated at -33%, so a -30% zone is not a survivable entry for it."
+  },
+  {
+   "id": 106,
+   "tag": "li",
+   "en": "<strong>It contains no future.</strong> MDD measures the depth of the past; it says nothing about where the next low will be."
+  },
+  {
+   "id": 107,
+   "tag": "h2",
+   "en": "8. Frequently asked questions"
+  },
+  {
+   "id": 108,
+   "tag": "h3",
+   "en": "Does a -68% MDD mean we are at the bottom?"
+  },
+  {
+   "id": 109,
+   "tag": "p",
+   "en": "No. An MDD only becomes final once the low is confirmed, and today's figure is in progress. Past lows formed at -75% to -87%, but if drawdowns are structurally getting shallower there is no guarantee that range repeats. A bottom claim needs drawdown, duration and on-chain readings together."
+  },
+  {
+   "id": 110,
+   "tag": "h3",
+   "en": "Should I use intraday lows or daily closes?"
+  },
+  {
+   "id": 111,
+   "tag": "p",
+   "en": "Closes are steadier for statements; intraday lows are better for risk. Closes filter out one-day wicks, while intraday prints show where liquidations actually happened. Quoting both — \"intraday -65%, close -63%\" — misleads least."
+  },
+  {
+   "id": 112,
+   "tag": "h3",
+   "en": "If price falls 50%, how much does it take to recover?"
+  },
+  {
+   "id": 113,
+   "tag": "p",
+   "en": "+100%. $100 becomes $50, so it has to double to get back. -67.6% needs +209%, -84.2% needs +534% and -93.6% needs +1,461%. The required gain accelerates as the drawdown deepens."
+  },
+  {
+   "id": 114,
+   "tag": "h3",
+   "en": "If drawdowns keep shrinking, will -80% ever happen again?"
+  },
+  {
+   "id": 115,
+   "tag": "p",
+   "en": "There is a case for that view, but no guarantee. Four consecutive shallower drawdowns is a fact; regulation, a large exchange failure or a macro shock can still change the structure in one move. Sizing leverage on the assumption that -80% cannot happen is the most dangerous use of this table."
+  },
+  {
+   "id": 116,
+   "tag": "h2",
+   "en": "9. So what do you check now"
+  },
+  {
+   "id": 117,
+   "tag": "p",
+   "en": "\n            MDD is one lens. It is far safer to look at what the <a href=\"/en/guides/200-week-moving-average.html\">200-week\n            moving average</a>, <a href=\"/en/guides/mvrv-z-score.html\">MVRV Z-Score</a>,\n            <a href=\"/en/guides/puell-multiple.html\">Puell Multiple</a> and the\n            <a href=\"/en/guides/fear-greed-index.html\">Fear &amp; Greed Index</a> say at the same moment. The dashboard's\n            <a href=\"/en/bottom.html#bottom-score\">bottom similarity score</a> puts those indicators on one screen.\n          "
+  },
+  {
+   "id": 118,
+   "tag": "div",
+   "en": "\n            <a class=\"btn btn-sm\" href=\"/en/bottom.html#mdd\">Run your own high and current price →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/peak.html\">Overheat score and staged selling →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/strategies.html\">Backtest eight public strategies →</a>\n          "
+  },
+  {
+   "id": 119,
+   "tag": "p",
+   "en": "\n            Finally, please do not use the table above as a bottom forecast. Past drawdowns give a <strong>reference\n            range</strong>, not a stopping point. Decide your staged buying, cash weight and loss tolerance first, then\n            use indicators as a supporting check.\n          "
+  },
+  {
+   "id": 120,
+   "tag": "h3",
+   "en": "Operator note — what we calculated ourselves"
+  },
+  {
+   "id": 121,
+   "tag": "p",
+   "en": "\n              This site measures drawdowns on intraday highs and lows. With the 5 December 2026 low of $40,832 the drawdown is\n              -67.6%; recomputed with the 11 December price of $47,010 it is -62.7%. Measured on daily closes over the same window,\n              the drawdown comes out 1–2 percentage points smaller (about -53% on 22 November closes versus -56.3% intraday).\n              Check that difference before comparing our figures with another site.\n            "
+  },
+  {
+   "id": 122,
+   "tag": "p",
+   "en": "<span class=\"upd\">Last updated: 2026-12-10</span><span>Educational reference only — not financial or investment advice.</span>"
+  },
+  {
+   "id": 123,
+   "tag": "div",
+   "en": "\n            <strong>Important</strong> — This article is analysis for information only, not a recommendation to buy or\n            sell any asset. Figures are drawn from public sources and may differ from live prices. Crypto assets can\n            lose their entire value; every decision and its consequences are yours.\n          "
+  },
+  {
+   "id": 124,
+   "tag": "h2",
+   "en": "Read next"
+  },
+  {
+   "id": 125,
+   "tag": "div",
+   "en": "\n            <a class=\"related-item\" href=\"/en/guides/200-week-moving-average.html\"><span>GUIDE 07</span><strong>The 200-week moving average: breaks, multiples and Mayer</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/halving-cycle-timing.html\"><span>GUIDE 18</span><strong>How many months from a halving to the cycle peak?</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/dca-vs-dip-buying.html\"><span>GUIDE 20</span><strong>DCA vs buying the crash: 624 weeks of data</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/profit-taking-playbook.html\"><span>GUIDE 19</span><strong>Taking profit in three stages</strong></a>\n            <a class=\"related-item\" href=\"/en/bottom.html#mdd\"><span>TOOL</span><strong>Run your own scenario in the MDD calculator</strong></a>\n          "
+  },
+  {
+   "id": 126,
+   "tag": "h4",
+   "en": "Contents"
+  },
+  {
+   "id": 127,
+   "tag": "li",
+   "en": "<a href=\"#definition\">1. Calculation and check</a>"
+  },
+  {
+   "id": 128,
+   "tag": "li",
+   "en": "<a href=\"#recovery\">2. Recovery is asymmetric</a>"
+  },
+  {
+   "id": 129,
+   "tag": "li",
+   "en": "<a href=\"#history\">3. Past bear markets</a>"
+  },
+  {
+   "id": 130,
+   "tag": "li",
+   "en": "<a href=\"#why-shallow\">4. Why drawdowns shrink</a>"
+  },
+  {
+   "id": 131,
+   "tag": "li",
+   "en": "<a href=\"#this-cycle\">5. This cycle in numbers</a>"
+  },
+  {
+   "id": 132,
+   "tag": "li",
+   "en": "<a href=\"#how-to-use\">6. Using MDD</a>"
+  },
+  {
+   "id": 133,
+   "tag": "li",
+   "en": "<a href=\"#limits\">7. Limits and exceptions</a>"
+  },
+  {
+   "id": 134,
+   "tag": "li",
+   "en": "<a href=\"#faq\">8. FAQ</a>"
+  },
+  {
+   "id": 135,
+   "tag": "li",
+   "en": "<a href=\"#checklist\">9. What to check now</a>"
+  },
+  {
+   "id": 136,
+   "tag": "p",
+   "en": "Enter a high and the current price to get the drawdown and the gain needed to recover."
+  },
+  {
+   "id": 137,
+   "tag": "p",
+   "en": "<a href=\"/en/bottom.html#mdd\">Open the MDD calculator →</a>"
+  },
+  {
+   "id": 138,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 139,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 140,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 141,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak dashboard</a>"
+  },
+  {
+   "id": 142,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 143,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 144,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 145,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 146,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 147,
+   "tag": "h4",
+   "en": "Guides"
+  },
+  {
+   "id": 148,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">All guides</a>"
+  },
+  {
+   "id": 149,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/bitcoin-mdd-bear-market.html\">Drawdown &amp; bear markets</a>"
+  },
+  {
+   "id": 150,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/200-week-moving-average.html\">200-week moving average</a>"
+  },
+  {
+   "id": 151,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/fibonacci-retracement.html\">Fibonacci retracement</a>"
+  },
+  {
+   "id": 152,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/halving-cycle-timing.html\">Halving cycle timing</a>"
+  },
+  {
+   "id": 153,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/profit-taking-playbook.html\">Staged profit taking</a>"
+  },
+  {
+   "id": 154,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 155,
+   "tag": "div",
+   "en": "\n      <span>Operator: Kim Chiyong · Data: CoinGecko, alternative.me, mempool.space, Coinbase</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">About</a></span>\n    "
+  }
+ ]
+}

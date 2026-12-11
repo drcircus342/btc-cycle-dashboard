@@ -1,0 +1,561 @@
+{
+ "page": "en/guides/mvrv-z-score.html",
+ "attrs": {
+  "title": "MVRV Z-Score: Formula, Readings and This Cycle | BT Cycle",
+  "meta:description": "MVRV Z-Score is market cap minus realized cap over its standard deviation. What 0, 2–3 and 3 mean on the dashboard, and why the peak reading fell from 10.7 to 3.4.",
+  "meta:author": "Chiyong Kim | BitCycleLab",
+  "meta:og:title": "MVRV Z-Score: how it is calculated, and how to read it",
+  "meta:og:description": "MVRV Z-Score is market cap minus realized cap over its standard deviation. What 0 and 7 have meant, and why the peak reading fell from 10.7 to 3.4.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "MVRV Z-Score: how it is calculated, and how to read it",
+  "meta:twitter:description": "MVRV Z-Score is market cap minus realized cap over its standard deviation. What 0 and 7 have meant, and why the peak reading fell from 10.7 to 3.4."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Contents"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "<span class=\"brand-mark\" aria-hidden=\"true\">₿</span>BT Cycle <span class=\"brand-sub\">BTCYCLE</span>"
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "On-chain indicator"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "MVRV Z-Score: how it is calculated, and how to read it"
+  },
+  {
+   "id": 16,
+   "tag": "div",
+   "en": "\n            <span><a class=\"article-author\" href=\"/en/about.html\">Chiyong Kim | BitCycleLab</a></span><span>·</span>\n            <time datetime=\"2026-12-08\">8 December 2026</time><span>·</span>\n            <span>About 9 minutes</span>\n          "
+  },
+  {
+   "id": 17,
+   "tag": "p",
+   "en": "Last updated: 2026-12-08"
+  },
+  {
+   "id": 18,
+   "tag": "p",
+   "en": "Educational reference only — not financial or investment advice."
+  },
+  {
+   "id": 19,
+   "tag": "p",
+   "en": "\n            MVRV Z-Score is <strong>(market cap − realized cap) ÷ the standard deviation of market cap</strong>.\n            Below 0 the whole market sits under its cost basis; 2–3 is where staged selling has been considered, and 3+ is the strong overheating zone seen in past bull-market tops.\n            The arithmetic is simple; the interpretation is where people go wrong. The most common mistake is applying\n            \"below 0 means a bottom\" to a cycle that never got there. This guide covers the calculation, the historical\n            readings, and why the top signal has weakened.\n          "
+  },
+  {
+   "id": 20,
+   "tag": "div",
+   "en": "\n            <a class=\"btn btn-sm\" href=\"/en/bottom.html#bottom-score\">See the current readings →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/peak.html\">Open the overheat score →</a>\n          "
+  },
+  {
+   "id": 21,
+   "tag": "h2",
+   "en": "1. What it measures: two prices"
+  },
+  {
+   "id": 22,
+   "tag": "p",
+   "en": "\n            Every bitcoin last moved on-chain on some date. Adding up the price on that date for every coin gives\n            <strong>realized cap</strong>. <strong>Market cap</strong>, the number in the news, values every coin at\n            today's price. The difference between them is the unrealized profit or loss the market as a whole is\n            carrying.\n          "
+  },
+  {
+   "id": 23,
+   "tag": "p",
+   "en": "\n            When market cap exceeds realized cap, the average holder is in profit; when it is lower, they are underwater.\n            Dividing the gap by realized cap gives the MVRV ratio; dividing it by the standard deviation of market cap\n            gives the Z-Score. The standard deviation is there so the reading stays comparable as the market grows.\n            A $500 million gap in 2013 and a $500 million gap in 2026 are entirely different events, but dividing by the\n            standard deviation puts them on one scale.\n          "
+  },
+  {
+   "id": 24,
+   "tag": "h2",
+   "en": "2. The formula and what the number says"
+  },
+  {
+   "id": 25,
+   "tag": "p",
+   "en": "MVRV Z-Score = (market cap − realized cap) ÷ standard deviation of market cap"
+  },
+  {
+   "id": 26,
+   "tag": "p",
+   "en": "\n            A high value means the market's unrealized profit is unusually large relative to its normal spread; a low\n            value means unrealized losses are unusual. Two lines have been used in practice for years.\n          "
+  },
+  {
+   "id": 27,
+   "tag": "h3",
+   "en": "The three lines the dashboard uses"
+  },
+  {
+   "id": 28,
+   "tag": "p",
+   "en": "\n              <strong>0 and below</strong> — undervalued / bottom zone. Market cap below realized cap and the average holder\n              underwater. Seen at the 2015, 2018, March 2020 and 2022 lows.<br>\n              <strong>2–3</strong> — consider staged selling; the market often sat here in the late stage of past bull runs.<br>\n              <strong>3 and above</strong> — strong overheating. December 2024 (3.4) and the October 2025 peak (3.9) were here.\n            "
+  },
+  {
+   "id": 29,
+   "tag": "p",
+   "en": "\n              A fixed 7 comes from the era when the 2013 and 2017 peaks printed above 7. This cycle topped at 3–4, so the\n              dashboard (<a href=\"/en/peak.html\">peak page</a>) uses 0, 2–3 and 3 as the boundaries and compares them with history.\n            "
+  },
+  {
+   "id": 30,
+   "tag": "p",
+   "en": "\n            What matters is that these lines are not rules the market sets but <em>summaries of past observation</em>.\n            Providers calculate realized cap slightly differently and choose different windows for the standard\n            deviation, so the same day can print differently on two sites. That is why the dashboard here never presents\n            one value as the answer, and uses the reading to confirm direction alongside other indicators.\n          "
+  },
+  {
+   "id": 31,
+   "tag": "h2",
+   "en": "3. Readings across past cycles"
+  },
+  {
+   "id": 32,
+   "tag": "p",
+   "en": "\n            Compiled from public on-chain data, the pattern looks like this. Values vary by method, so representative\n            figures and ranges are given.\n          "
+  },
+  {
+   "id": 33,
+   "tag": "caption",
+   "en": "MVRV Z-Score highs and lows by Bitcoin cycle"
+  },
+  {
+   "id": 34,
+   "tag": "th",
+   "en": "Cycle"
+  },
+  {
+   "id": 35,
+   "tag": "th",
+   "en": "Bull-market high"
+  },
+  {
+   "id": 36,
+   "tag": "th",
+   "en": "Bear-market low"
+  },
+  {
+   "id": 37,
+   "tag": "th",
+   "en": "Note"
+  },
+  {
+   "id": 38,
+   "tag": "td",
+   "en": "Around -0.6"
+  },
+  {
+   "id": 39,
+   "tag": "td",
+   "en": "Few exchanges; coarse data"
+  },
+  {
+   "id": 40,
+   "tag": "td",
+   "en": "Around 10 (2013)"
+  },
+  {
+   "id": 41,
+   "tag": "td",
+   "en": "When \"7+ = top\" became established"
+  },
+  {
+   "id": 42,
+   "tag": "td",
+   "en": "Around 10 (2017)"
+  },
+  {
+   "id": 43,
+   "tag": "td",
+   "en": "The reading's peak almost matched the price peak"
+  },
+  {
+   "id": 44,
+   "tag": "td",
+   "en": "Around 7 (February 2021)"
+  },
+  {
+   "id": 45,
+   "tag": "td",
+   "en": "The reading peaked nine months before the price"
+  },
+  {
+   "id": 46,
+   "tag": "td",
+   "en": "2024–now"
+  },
+  {
+   "id": 47,
+   "tag": "td",
+   "en": "3.4–3.9 (Dec 2024, Oct 2025)"
+  },
+  {
+   "id": 48,
+   "tag": "td",
+   "en": "Never below 0"
+  },
+  {
+   "id": 49,
+   "tag": "td",
+   "en": "Only 3–4 even at the price peak"
+  },
+  {
+   "id": 50,
+   "tag": "div",
+   "en": "Values differ by provider and by the window used for the standard deviation. A tenth here or there is normal."
+  },
+  {
+   "id": 51,
+   "tag": "p",
+   "en": "Two things follow from the table."
+  },
+  {
+   "id": 52,
+   "tag": "li",
+   "en": "<strong>The bottom signal worked repeatedly.</strong> All four major lows from 2015 to 2022 took the reading below 0, within days of the price low."
+  },
+  {
+   "id": 53,
+   "tag": "li",
+   "en": "<strong>The top signal weakened every cycle.</strong> 10.7 (2013) → 10.1 (2017) → 7.2 (February 2021) → 3.4–3.9 (December 2024 and October 2025)."
+  },
+  {
+   "id": 54,
+   "tag": "h2",
+   "en": "4. What changed in this cycle"
+  },
+  {
+   "id": 55,
+   "tag": "p",
+   "en": "\n            The 2021 cycle already gave warning. The reading peaked in February 2021 while price peaked that November.\n            Anyone following \"sell above 7\" sold in February and missed nine months of gains. In 2024–2026 the tendency\n            is clearer still: 3.4 in December 2024 was the cycle's high, and the reading at the October 2025 price peak\n            was lower.\n          "
+  },
+  {
+   "id": 56,
+   "tag": "p",
+   "en": "\n            The reason is that realized cap changed character. Coins held through spot ETFs and institutional custody do\n            not move for long periods. Realized cap pins them at the price they came in at, so as price rises market cap\n            grows while realized cap follows slowly. This cycle that slowly-following figure was already enormous, so\n            the same price rise produced a smaller gap relative to the standard deviation.\n            <strong>The indicator did not break; the thing it measures changed structure.</strong>\n          "
+  },
+  {
+   "id": 57,
+   "tag": "h3",
+   "en": "The oddity of this decline"
+  },
+  {
+   "id": 58,
+   "tag": "p",
+   "en": "\n              Through the decline after the October 2025 peak the Z-Score never went below 0. Even around the 2026 low\n              most analyses put it at a small positive number. Given that all four previous lows went under 0,\n              <strong>a strategy of \"wait for below 0\" may never have given a buying point this cycle.</strong>\n              That single fact is why the reading has to be used relatively, not as an absolute line.\n            "
+  },
+  {
+   "id": 59,
+   "tag": "h2",
+   "en": "5. Four ways to use it in practice"
+  },
+  {
+   "id": 60,
+   "tag": "h3",
+   "en": "① Watch direction, not the band"
+  },
+  {
+   "id": 61,
+   "tag": "p",
+   "en": "\n            Whether the reading is near 0, 3 or 5 matters less than whether it has been rising or falling over the past\n            months. A falling reading while price rises has appeared many times near tops, and reads as fading upside.\n          "
+  },
+  {
+   "id": 62,
+   "tag": "h3",
+   "en": "② Read it against the realized price line"
+  },
+  {
+   "id": 63,
+   "tag": "p",
+   "en": "\n            Realized cap divided by circulating supply is the <strong>realized price</strong> — the market's average cost\n            basis. Whether price is above or below that line is often more intuitive than the Z-Score, because it is the\n            point where the average holder turns from profit to loss.\n          "
+  },
+  {
+   "id": 64,
+   "tag": "h3",
+   "en": "③ Add the time axis"
+  },
+  {
+   "id": 65,
+   "tag": "p",
+   "en": "\n            Spells below 0 have lasted from a week to several months. Do not conclude from a day or two; check whether\n            the reading holds for several days or weeks.\n          "
+  },
+  {
+   "id": 66,
+   "tag": "h3",
+   "en": "④ Cross-check with unrelated indicators"
+  },
+  {
+   "id": 67,
+   "tag": "p",
+   "en": "\n            See whether indicators with completely different arithmetic — the\n            <a href=\"/en/guides/puell-multiple.html\">Puell Multiple</a>,\n            <a href=\"/en/guides/pi-cycle-bottom.html\">Pi Cycle Bottom</a>, the\n            <a href=\"/en/guides/200-week-moving-average.html\">200-week moving average</a> — point the same way. The odds\n            only improve when indicators built on different logic fire together.\n          "
+  },
+  {
+   "id": 68,
+   "tag": "h2",
+   "en": "6. Limits you must know"
+  },
+  {
+   "id": 69,
+   "tag": "li",
+   "en": "<strong>Values differ by provider.</strong> Realized cap is computed from UTXOs, and how lost or very old coins are treated changes the result."
+  },
+  {
+   "id": 70,
+   "tag": "li",
+   "en": "<strong>The sample is small.</strong> \"A bottom below 0\" is four or five non-independent observations. It is a tendency, not a probability."
+  },
+  {
+   "id": 71,
+   "tag": "li",
+   "en": "<strong>In-exchange transfers are invisible.</strong> Trades that never move on-chain do not change realized price. Derivatives sit outside the metric too."
+  },
+  {
+   "id": 72,
+   "tag": "li",
+   "en": "<strong>It contains no future.</strong> Nothing guarantees that a low reading cannot go lower."
+  },
+  {
+   "id": 73,
+   "tag": "li",
+   "en": "<strong>It lags.</strong> The bottom signal tends to arrive with the low, but is usually confirmed only after the rebound has started."
+  },
+  {
+   "id": 74,
+   "tag": "h2",
+   "en": "7. The order to check it in"
+  },
+  {
+   "id": 75,
+   "tag": "p",
+   "en": "\n            Do not conclude from one number. ① Which band is the Z-Score in, ② which way has it moved over three months,\n            ③ is price above or below the realized price line, ④ do Puell, the 200-week line and drawdown tell the same\n            story — then write it up in the <a href=\"/en/bottom.html#bottom-score\">bottom similarity score</a>. That order cuts\n            mistakes.\n          "
+  },
+  {
+   "id": 76,
+   "tag": "p",
+   "en": "\n            The indicator's real use is not catching the bottom but <strong>describing the market's state without\n            exaggeration</strong>. From that description, set the amount and weight you can actually carry.\n          "
+  },
+  {
+   "id": 77,
+   "tag": "div",
+   "en": "\n            <strong>Important</strong> — This article is analysis for information only and not a recommendation to buy or\n            sell any asset. MVRV Z-Score values vary by provider and method; the figures here are reference values from\n            public sources. Crypto assets can lose their entire value; every decision is yours.\n          "
+  },
+  {
+   "id": 78,
+   "tag": "p",
+   "en": "<span class=\"upd\">Last updated: 2026-12-08</span><span>Educational reference only — not financial or investment advice.</span>"
+  },
+  {
+   "id": 79,
+   "tag": "h2",
+   "en": "Read next"
+  },
+  {
+   "id": 80,
+   "tag": "div",
+   "en": "\n            <a class=\"related-item\" href=\"/en/guides/puell-multiple.html\"><span>GUIDE 03</span><strong>The Puell Multiple: miner revenue and the capitulation zone</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/200-week-moving-average.html\"><span>GUIDE 07</span><strong>The Bitcoin 200-week moving average, read properly</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/exchange-reserve-lth.html\"><span>GUIDE 13</span><strong>Exchange reserves and long-term holder supply</strong></a>\n          "
+  },
+  {
+   "id": 81,
+   "tag": "h4",
+   "en": "Contents"
+  },
+  {
+   "id": 82,
+   "tag": "li",
+   "en": "<a href=\"#what\">1. What it measures: two prices</a>"
+  },
+  {
+   "id": 83,
+   "tag": "li",
+   "en": "<a href=\"#formula\">2. The formula and what the number says</a>"
+  },
+  {
+   "id": 84,
+   "tag": "li",
+   "en": "<a href=\"#history\">3. Readings across past cycles</a>"
+  },
+  {
+   "id": 85,
+   "tag": "li",
+   "en": "<a href=\"#this-cycle\">4. What changed in this cycle</a>"
+  },
+  {
+   "id": 86,
+   "tag": "li",
+   "en": "<a href=\"#how-to-use\">5. Four ways to use it in practice</a>"
+  },
+  {
+   "id": 87,
+   "tag": "li",
+   "en": "<a href=\"#limits\">6. Limits you must know</a>"
+  },
+  {
+   "id": 88,
+   "tag": "li",
+   "en": "<a href=\"#checklist\">7. The order to check it in</a>"
+  },
+  {
+   "id": 89,
+   "tag": "p",
+   "en": "MVRV sits in the bottom checklist with drawdown, Puell and the 200-week line."
+  },
+  {
+   "id": 90,
+   "tag": "p",
+   "en": "<a href=\"/en/bottom.html#bottom-score\">Open the similarity score →</a>"
+  },
+  {
+   "id": 91,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 92,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 93,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 94,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak dashboard</a>"
+  },
+  {
+   "id": 95,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 96,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 97,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 98,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 99,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 100,
+   "tag": "h4",
+   "en": "Guides"
+  },
+  {
+   "id": 101,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">All guides</a>"
+  },
+  {
+   "id": 102,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/bitcoin-mdd-bear-market.html\">Drawdown &amp; bear markets</a>"
+  },
+  {
+   "id": 103,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/200-week-moving-average.html\">200-week moving average</a>"
+  },
+  {
+   "id": 104,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/fibonacci-retracement.html\">Fibonacci retracement</a>"
+  },
+  {
+   "id": 105,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/halving-cycle-timing.html\">Halving cycle timing</a>"
+  },
+  {
+   "id": 106,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/profit-taking-playbook.html\">Staged profit taking</a>"
+  },
+  {
+   "id": 107,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 108,
+   "tag": "div",
+   "en": "\n      <span>Operator: Kim Chiyong · Data: CoinGecko, alternative.me, mempool.space, Coinbase</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">About</a></span>\n    "
+  }
+ ]
+}

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>Bitcoin-Zyklus-Dashboard: Regenbogen, 200-Wochen-MA, MVRV Z, Fear &amp; Greed | BT Cycle</title>
+<meta name="description" content="Power-Law-Regenbogen bis 2030, 200-Wochen-Durchschnitt und 4-Jahres-SMA, Mayer Multiple, MVRV Z-Score, Pi Cycle und Fear &amp; Greed Index in einer Ampelsicht. Kostenlos, berechnet aus täglichen CoinMetrics-Daten.">
+<meta name="keywords" content="bitcoin zyklus, power law regenbogen, regenbogen chart, 200 wochen durchschnitt, 4 jahres sma, mayer multiple, mvrv z-score, pi cycle top, fear and greed index, halving zyklus, bitcoin dashboard">
+<meta name="author" content="Chiyong Kim | Betreiber von BT Cycle">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/de/">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="Bitcoin-Zyklus-Dashboard: Regenbogen, 200-Wochen-MA, MVRV Z, Fear &amp; Greed | BT Cycle">
+<meta property="og:description" content="Power-Law-Regenbogen bis 2030, 200-Wochen-MA, Mayer Multiple, MVRV Z-Score, Pi Cycle und Fear &amp; Greed — jeweils mit Ampel-Lesart.">
+<meta property="og:url" content="https://www.bitcyclelab.com/de/">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bitcoin Cycle Dashboard | BT Cycle">
+<meta name="twitter:description" content="Power law rainbow, 200-week MA, MVRV Z, Pi Cycle and Fear &amp; Greed with traffic-light signals in one free dashboard.">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="preconnect" href="https://api.coingecko.com" crossorigin>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.bitcyclelab.com/de/#website",
+      "url": "https://www.bitcyclelab.com/de/",
+      "name": "BT Cycle",
+      "inLanguage": "de-DE",
+      "description": "Kostenlose Bitcoin-Zyklus-Indikatoren und Rechner"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.bitcyclelab.com/de/#app",
+      "name": "Bitcoin-Zyklus-Dashboard",
+      "url": "https://www.bitcyclelab.com/de/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "de-DE",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Power-Law-Regenbogen bis 2030, 200-Wochen-Durchschnitt und 4-Jahres-SMA, Mayer Multiple, MVRV Z-Score, Pi Cycle Top und der Fear & Greed Index in einem kostenlosen Dashboard.",
+      "featureList": [
+        "Power-Law-Regenbogen mit sechs zeitverschobenen Bändern, Halving-Markierungen und Projektion bis 2030",
+        "Hitzestreifen für 200-Wochen-MA und 4-Jahres-SMA",
+        "Mayer-Multiple-Bänder",
+        "MVRV-Z-Score-Verlauf",
+        "Pi-Cycle-Top-Kreuzungen gleitender Durchschnitte",
+        "Halving-Zyklus-Spuren und Fear-&-Greed-Anzeige"
+      ],
+      "author": {
+        "@id": "https://www.bitcyclelab.com/de/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.bitcyclelab.com/de/#website"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.bitcyclelab.com/de/#person",
+      "name": "Chiyong Kim",
+      "alternateName": "김치용",
+      "url": "https://www.bitcyclelab.com/de/about.html",
+      "jobTitle": "Betreiber von BT Cycle"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/de/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/de/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Wie hoch ist der Fear-&-Greed-Index heute?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die Kachel oben liest den Fear-&-Greed-Index bei jedem Seitenaufruf von alternative.me: 0–24 extreme Angst, 25–49 Angst, 50–74 Gier, 75–100 extreme Gier — lesen Sie ihn zusammen damit, ob die anderen Indikatoren in dieselbe Richtung zeigen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie lese ich den Power-Law-Regenbogen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die waagerechte Achse ist die Zeit, die senkrechte eine logarithmische Preisskala. Wir fitten ein Power Law (log10 Preis = a + b·log10 Tage seit Genesis) auf jeden Tagesschluss und verschieben dieselbe Linie um 9, 27, 45, 63 und 81 Monate in der Zeit, um die Bänder zu zeichnen. Liegt der Preis im unteren violetten Band oder unter der Low-Linie, handelt Bitcoin unter seinem Langfristmodell; die orangen und roten Bänder markieren, wo frühere Zyklen dem Modell vorausliefen. Die Bänder reichen bis Ende 2030, und nichts davon ist eine Preisprognose."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was bedeutet ein negativer MVRV Z-Score?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die Marktkapitalisierung liegt unter der realisierten Kapitalisierung — dem Wert jeder Coin zu dem Preis, zu dem sie zuletzt bewegt wurde. Der Markt als Ganzes wird unter seiner durchschnittlichen Kostbasis bewertet, eine Zone unrealisierter Verluste. Frühere Zyklen zeigten negative Werte nahe ihren Tiefs, die Zeit unter null war aber in jedem Zyklus anders. Auf der Oberseite ist 2 bis 3 das Band, in dem frühere Zyklen über Verkäufe nachdachten, ab 3 beginnt starke Überhitzung."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was ist das Pi-Cycle-Top-Signal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wenn der einfache 111-Tage-Durchschnitt über den doppelten einfachen 350-Tage-Durchschnitt kreuzt. Das geschah im April 2013, Dezember 2013, Dezember 2017 und April 2021, meist nahe einem Zyklushoch. Einige Hochs kamen auch ohne Signal, es ist daher keine Bestätigung."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was bedeutet ein Handel unter dem 200-Wochen-Durchschnitt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Der 200-Wochen-Durchschnitt (1.400 Tage) wirkt als langfristige Kostenlinie des Vierjahreszyklus. Der Preis blieb 2015, 2018–2019, im März 2020 und 2022 nur kurz darunter, meist nahe den Zyklustiefs. In diesem Zyklus bleibt er länger darunter, daher lässt sich damit kein Boden timen."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/de/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="siteNav">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="Hauptmenü">
+      <a href="/de/">Dashboard</a>
+      <a href="/de/bottom.html">Boden</a>
+      <a href="/de/peak.html">Top</a>
+      <a href="/de/halving.html">Halving</a>
+      <a href="/en/strategies.html">Strategien</a>
+      <a href="/en/altcoins.html">Altcoins</a>
+      <a href="/de/cashflow.html">Cashflow</a>
+      <a href="/en/why-bitcoin.html">Warum Bitcoin</a>
+      <a href="/en/guides/">Guides</a>
+      <a href="/de/about.html">Über</a>
+      <a href="/contact.html">Kontakt</a>
+    </nav>
+    <div class="lang-switch" aria-label="Sprache"><a href="https://www.bitcyclelab.com/" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/" hreflang="de" lang="de" aria-label="Deutsch" aria-current="true" class="is-active">DE</a><a href="https://www.bitcyclelab.com/ja/" hreflang="ja" lang="ja" aria-label="日本語">JA</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Bitcoin-Zyklus-Dashboard</span>
+      <h1>Wo der Bitcoin-Zyklus <span class="hl">gerade steht</span></h1>
+      <p class="hero-lead">Power-Law-Regenbogen, 200-Wochen- und 4-Jahres-Durchschnitt, Mayer Multiple, MVRV Z-Score und Pi Cycle — sechs Charts zur Einordnung des Zyklus auf einem Bildschirm, jedes mit einer Ampel-Lesart. Preis- und On-Chain-Daten werden aus täglichen CoinMetrics-Werten berechnet.</p>
+
+      <div class="hero-jump"><a class="btn btn-sm btn-primary" href="/de/bottom.html">Boden-Dashboard öffnen →</a> <a class="btn btn-sm" href="/de/peak.html">Top-Dashboard öffnen →</a> <a class="btn btn-sm btn-ghost" href="/de/halving.html">Halving-Countdown →</a> <a class="btn btn-sm btn-ghost" href="#rainbow">Zu den sechs Charts →</a></div>
+
+      <div class="price-panel cycle-top">
+        <!-- 1 · Composite cycle position — six signal tiles in one gauge -->
+        <div class="card cyc-panel cyc-pos" id="cyclePosition">
+          <div class="cyc-pl-head"><span class="cyc-pl-label">Wo der Zyklus steht</span> <span class="cyc-pl-tag">6 Signal-Kacheln</span></div>
+          <div class="cyc-pos-badge is-green" id="posBadge">Boden · günstige Zone</div>
+          <div class="cyc-pos-sub" id="posBadgeSub">5 von 6 grün · Fear &amp; Greed lädt</div>
+          <div class="cyc-gauge" role="img" aria-label="Zyklus-Positionsanzeige über vier Zonen: Akkumulation, neutral, Verkauf prüfen, überhitzt">
+            <span class="cyc-gauge-pin" id="posPin" style="left:12.5%"><b>Jetzt</b><i></i></span>
+            <div class="cyc-gauge-track">
+              <i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i>
+            </div>
+            <div class="cyc-gauge-keys"><span>Akkumulieren</span><span>Neutral</span><span>Verkauf prüfen</span><span>Überhitzt</span></div>
+          </div>
+          <div class="cyc-pos-price">
+            <span class="v" id="btcUsd">$47,010</span>
+            <span class="k" id="btcKrw">₩62,314,583</span>
+            <span class="badge badge-down" id="btcChange">(24h)</span>
+            <button class="btn btn-ghost" id="refreshBtn" type="button" data-refresh>↻ Aktualisieren</button>
+          </div>
+          <div class="data-status"><span class="dot stale" id="dataStatus"></span> <span id="dataStatusText">Referenzdaten (letzter erfolgreicher Wert) · Schluss 10.12.2026</span></div>
+        </div>
+
+        <!-- 2 · Four-year halving cycle timeline -->
+        <div class="card cyc-panel" id="cycleTimeline">
+          <div class="cyc-pl-head"><span class="cyc-pl-label">Vierjähriger Halving-Zyklus</span> <a class="cyc-pl-link" href="/de/halving.html">Halving-Details →</a></div>
+          <div class="cyc-pl-big"><span id="cycDays">966 Tage</span><em>Zyklus zu <b id="cycHalvingPct">66%</b> durchlaufen</em></div>
+          <div class="cyc-tl" role="img" aria-label="Zeitstrahl vom 4. zum 5. Halving mit dem letzten Hoch und der aktuellen Position">
+            <div class="cyc-tl-track"><span class="cyc-tl-fill" id="tlFill" style="width:66.3%"></span> <span class="cyc-tl-tick" style="left:0"></span> <span class="cyc-tl-tick is-peak" id="tlPeakTick" style="left:36.6%"></span> <span class="cyc-tl-now" id="tlNow" style="left:66.3%"><b>Jetzt</b></span> <span class="cyc-tl-tick is-end"></span></div>
+            <div class="cyc-tl-labels"><span class="cyc-tl-lb is-start">4. Halving<em>20.04.2024</em></span> <span class="cyc-tl-lb is-peak" id="tlPeakLb" style="left:36.6%">Letztes Hoch<em>06.10.2025</em></span> <span class="cyc-tl-lb is-now" id="tlNowLb" style="left:66.3%">Jetzt<em id="tlNowText">966 Tage · 66%</em></span> <span class="cyc-tl-lb is-end">5. Halving<em>16.05.2028</em></span></div>
+          </div>
+          <div class="cyc-pl-sub cyc-pl-auto"><span>Zyklustief <b id="tlLow">$40,832</b> · <span id="tlLowDate">05.12.2026</span></span> <span>ggü. dem Hoch <b id="tlLowMdd">−67.6%</b></span></div>
+          <div class="cyc-pl-ref"><span>Seit dem Hoch <b id="athDays">432 Tage</b></span> <span>Nächstes Halving <b>16.05.2028</b></span> <span>Verbleibend <b id="cycToHalving">521 Tage</b></span></div>
+        </div>
+
+        <!-- 3 · Price vs the power law trend line -->
+        <div class="card cyc-panel" id="trendPosition">
+          <div class="cyc-pl-head"><span class="cyc-pl-label">ggü. dem langfristigen Power Law</span> <a class="cyc-pl-link" href="#rainbow">Regenbogen →</a></div>
+          <div class="cyc-pl-big is-stack"><span id="plRatio">0.32x</span><em id="plWhere">unter der Low-Linie</em></div>
+          <div class="cyc-gauge has-marks" role="img" aria-label="Wo der aktuelle Preis zur Power-Law-Trendlinie und zur Low-Unterstützung steht">
+            <span class="cyc-gauge-pin" id="plPin" style="left:18.4%"><b>Jetzt</b><i></i></span>
+            <div class="cyc-gauge-track pl-bar"></div>
+            <span class="cyc-gauge-mark" id="plLowMark" style="left:33.9%">Low 0.47x</span>
+            <span class="cyc-gauge-mark is-on" id="plModelMark" style="left:63.7%">Trend 1.00x</span>
+          </div>
+          <div class="cyc-pl-sub cyc-pl-auto"><span>Zum Low <b id="plUpLow">+48%</b></span> <span>Zum Trend <b id="plUpModel">+214%</b></span></div>
+          <div class="cyc-pl-ref"><span>Trendlinie <b id="plModel">$147,727</b></span> <span>Low-Linie <b id="plLow">$69,474</b></span></div>
+          <div class="cyc-pl-sub"><span>ATH <b id="athUsd">$126,080</b> · <b id="athMdd">-62.7%</b></span> <span>200-Woche <b id="posMa200w">0.69x</b></span></div>
+        </div>
+      </div>
+
+      <p class="cyc-light-key"><i class="cyc-dot" style="background:#22c55e"></i>Günstig · Kaufzone <i class="cyc-dot" style="background:#eab308"></i>Neutral · beobachten <i class="cyc-dot" style="background:#f97316"></i>Verkauf prüfen · reduzieren <i class="cyc-dot" style="background:#ef4444"></i>Überhitzt · Vorsicht</p>
+      <div class="cyc-sum-grid"><a class="cyc-sum" id="tile-rainbow" href="#rainbow">
+          <span class="cyc-sum-k"><i class="cyc-dot"></i>Power-Law-Band<em class="cyc-tag" id="tagRainbow">Günstig</em></span>
+          <span class="cyc-sum-v" id="sumBandVal">0.32x</span>
+          <span class="cyc-sum-n" id="sumBand">Band: unter Low</span>
+        </a>
+        <a class="cyc-sum" id="tile-ma200w" href="#ma-heat">
+          <span class="cyc-sum-k"><i class="cyc-dot"></i>ggü. 200-Wochen-MA<em class="cyc-tag" id="tagMa200w">Günstig</em></span>
+          <span class="cyc-sum-v" id="sumMa200w">0.69×</span>
+          <span class="cyc-sum-n">Preis ÷ 200-Wochen-Durchschnitt</span>
+        </a>
+        <a class="cyc-sum" id="tile-mayer" href="#mayer">
+          <span class="cyc-sum-k"><i class="cyc-dot"></i>Mayer Multiple<em class="cyc-tag" id="tagMayer">Günstig</em></span>
+          <span class="cyc-sum-v" id="sumMayer">0.67×</span>
+          <span class="cyc-sum-n">Preis ÷ 200-Tage-MA</span>
+        </a>
+        <a class="cyc-sum" id="tile-mvrv" href="#mvrv">
+          <span class="cyc-sum-k"><i class="cyc-dot"></i>MVRV Z-Score<em class="cyc-tag" id="tagZ">Günstig</em></span>
+          <span class="cyc-sum-v" id="sumZ">-0.14</span>
+          <span class="cyc-sum-n">MVRV <span id="sumMvrv">0.92</span> · unter 0 = unrealisierter Verlust</span>
+        </a>
+        <a class="cyc-sum" id="tile-pi" href="#pi">
+          <span class="cyc-sum-k"><i class="cyc-dot"></i>Pi-Cycle-Abstand<em class="cyc-tag" id="tagPi">Günstig</em></span>
+          <span class="cyc-sum-v" id="sumPi">-49%</span>
+          <span class="cyc-sum-n">111 Tage ÷ (350 Tage × 2)</span>
+        </a>
+        <a class="cyc-sum" id="tile-fng" href="#sentiment">
+          <span class="cyc-sum-k"><i class="cyc-dot"></i>Fear &amp; Greed<em class="cyc-tag" id="tagFng">—</em></span>
+          <span class="cyc-sum-v" id="sumFng">5 · Extreme Angst</span>
+          <span class="cyc-sum-n">alternative.me</span>
+        </a></div>
+
+      <div class="ad-slot" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="section" id="rainbow">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 · Power-Law-Regenbogen</span>
+          <h2>Power-Law-Regenbogen — wo der Preis zum Langfristmodell steht</h2>
+          <p>Wir fitten ein Power Law (eine Log-Log-Regression über die Tage seit Genesis) auf jeden Tagesschluss und verschieben dieselbe Linie in der Zeit nach vorn und hinten, um sechs Bänder zu zeichnen — projiziert bis Ende 2030, damit Sie sehen, wohin Boden und Überhitzungslinie laufen.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="cyc-band-line"><span class="cyc-band-chip" id="bandChip">Band: unter Low</span> <span class="cyc-band-sub" id="bandChipSub">0.32× des Modells · 0.68× der Low-Linie</span></div>
+        <div class="chart-box cyc-box" id="rainbowChart" role="img" aria-label="Bitcoin-Power-Law-Regenbogen mit sechs zeitverschobenen Bändern, Halving-Linien und Projektion bis 2030"></div>
+        <div class="cyc-legend" id="rainbowLegend"></div>
+        <p class="small muted mb-0 mt-2">Die Bänder sind nicht von einer anderen Seite kopiert: Wir fitten die Power-Law-Regression auf Tagesschlusskurse vom 18.07.2010 bis <span id="cycSrcDate">10.12.2026</span> und verschieben dieselbe Linie um <strong>9 · 27 · 45 · 63 · 81 Monate</strong> auf der Zeitachse. Low ist das Modell, 27 Monate zurückversetzt; jedes Band läuft bis Ende 2030. Die gestrichelten senkrechten Linien sind Halvings (09.07.2016 · 11.05.2020 · 20.04.2024 · 16.05.2028 geschätzt). Aktuelle Position: <strong id="sumBandPct">—</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ma-heat">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02 · Langfristiger Boden</span>
+          <h2>200-Wochen-MA &amp; 4-Jahres-SMA — Abstand zum langfristigen Boden</h2>
+          <p>Der 200-Wochen-Durchschnitt (1.400 Tage) wirkt als Kostenlinie des Vierjahreszyklus, der 1.458-Tage-Durchschnitt als mittlerer Preis einer Zykluslänge. Je tiefer der Preis darunter, desto dunkler die Farbe.</p>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3 class="cyc-h3">Preis · 200-Wochen-MA · 4-Jahres-SMA <span class="badge" data-cyc-badge="ma200w">0.69×</span></h3>
+          <div class="chart-box cyc-box" id="maHeatChart" role="img" aria-label="Bitcoin-Preis mit 200-Wochen- und 1.458-Tage-Durchschnitt und einem Hitzestreifen des Preis/200-Wochen-Verhältnisses"></div>
+          <div class="cyc-legend" id="maHeatLegend"></div>
+          <p class="small muted mb-0 mt-2">Der Streifen färbt jeden Monat nach <strong>Preis ÷ 200-Wochen-MA</strong>. Blaue und grüne Felder sind Monate unter der Linie.</p>
+        </div>
+        <div class="card" id="mayer">
+          <h3 class="cyc-h3">Mayer Multiple <span class="badge" data-cyc-badge="mayer">0.67×</span></h3>
+          <div class="chart-box cyc-box" id="mayerChart" role="img" aria-label="Bitcoin Mayer Multiple mit Bändern: 0.8 günstig, 2.4 überhitzt"></div>
+          <p class="small muted mb-0 mt-2">Preis ÷ 200-Tage-MA. Unter 0.8 markierte bisher günstige Bedingungen, über 2.4 Überhitzung. Der Chart beginnt 2012, die Achse reicht bis 6x; Anfang 2011 lag der Höchststand bei 12x außerhalb des Bereichs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mvrv">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">03 · On-Chain &amp; gleitende Durchschnitte</span>
+          <h2>MVRV Z-Score &amp; Pi Cycle Top</h2>
+          <p>Der MVRV Z misst, wie weit der Marktwert über dem realisierten Wert liegt — in Einheiten der Standardabweichung; der Pi Cycle nutzt die Kreuzung zweier gleitender Durchschnitte als Top-Signal.</p>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3 class="cyc-h3">MVRV Z-Score <span class="badge" data-cyc-badge="z">-0.14</span></h3>
+          <div class="chart-box cyc-box" id="mvrvChart" role="img" aria-label="Bitcoin MVRV Z-Score-Verlauf: grüne Zone unter 0 (günstig), oranges Band 2–3 (Verkauf prüfen), rote Zone ab 3 (überhitzt) und eine Markierung am tiefsten Stand jedes Zyklus"></div>
+          <div class="cyc-legend" id="mvrvLegend"><span class="cyc-lg"><i style="background:rgba(34,197,94,.75)"></i>Unter 0 · günstig (Bodenzone)</span> <span class="cyc-lg"><i style="background:rgba(245,158,11,.85)"></i>2-3 · Verkauf prüfen (reduzieren)</span> <span class="cyc-lg"><i style="background:rgba(239,68,68,.8)"></i>3+ · stark überhitzt</span> <span class="cyc-lg"><i style="background:#4ade80;border-radius:50%"></i>Tiefster Z je Zyklus</span></div>
+          <p class="small muted mb-0 mt-2">Marktkapitalisierung ist CoinMetrics <span class="mono">CapMrktCurUSD</span>, MVRV ist <span class="mono">CapMVRVCur</span>, also realisierte Kapitalisierung = Marktkap. ÷ MVRV. Z = (Marktkap. − realisierte Kap.) ÷ Standardabweichung aller täglichen Marktkapitalisierungen bis zu diesem Tag. Unter 0 bedeutet: Der Markt handelt unter seinen durchschnittlichen Kosten.</p>
+          <p class="small muted mb-0 mt-2"><strong>Unter 0 (grün)</strong> ist die günstige Bodenzone, in der die Marktkapitalisierung unter der realisierten liegt; <strong>2 bis 3 (orange)</strong> ist das <strong>Verkauf-prüfen</strong>-Band, das frühere Zyklen vor ihren Hochs erreichten; <strong>3 und mehr (rot)</strong> ist starke Überhitzung. Jeder grüne Punkt markiert den Tag mit dem tiefsten Tages-Z im jeweiligen Halving-Zyklus (Jan 2015 -0.60 · Dez 2018 -0.49 · Nov 2022 -0.36 · Dez 2026 -0.29).</p>
+        </div>
+        <div class="card" id="pi">
+          <h3 class="cyc-h3">Pi Cycle Top <span class="badge" data-cyc-badge="pi">-49%</span></h3>
+          <div class="chart-box cyc-box" id="piChart" role="img" aria-label="Bitcoin-Preis mit 111-Tage-Durchschnitt und doppeltem 350-Tage-Durchschnitt, frühere Top-Kreuzungen markiert"></div>
+          <p class="small muted mb-0 mt-2">Wenn der 111-Tage-MA den doppelten 350-Tage-MA von unten kreuzt, gilt das als Top-Signal. Das geschah im Apr 2013, Dez 2013, Dez 2017 und Apr 2021 — die Kreuzung im Apr 2013 kam kurz vor dem April-Hoch jenes Jahres. Heute liegt der 111-Tage-MA <strong id="sumPiSpread">49%</strong> unter dem doppelten 350-Tage-MA.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sentiment">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">04 · Zyklusspur &amp; Stimmung</span>
+          <h2>Halving-Zyklus-Spuren &amp; der Fear-&amp;-Greed-Index</h2>
+          <p>Jeder Zyklus startet am Halving-Tag bei 1.0 und wird als Preis-Multiple über die verstrichenen Tage gezeichnet, sodass Sie sehen, ob dieser Zyklus schnell oder langsam läuft — daneben die Marktstimmung.</p>
+        </div>
+      </div>
+      <div class="grid cyc-sent-grid">
+        <div class="card">
+          <h3 class="cyc-h3">Preis-Multiple seit jedem Halving <span class="badge">4. läuft</span></h3>
+          <div class="chart-box cyc-box" id="cycleChart" role="img" aria-label="Preis-Multiple nach Tagen seit jedem Bitcoin-Halving, Zyklen überlagert"></div>
+          <div class="cyc-legend" id="cycleLegend"></div>
+          <p class="small muted mb-0 mt-2">Senkrechte Achse ist das Multiple des Halving-Tag-Preises (log), waagerechte die Tage seit dem Halving. Der 4. Zyklus läuft bis Tag <strong id="cycPos">964</strong>.</p>
+        </div>
+        <div class="card cyc-fng-card">
+          <h3 class="cyc-h3">Fear &amp; Greed</h3>
+          <div class="cyc-fng" id="fngGauge" role="img" aria-label="Anzeige des Fear-&-Greed-Index"></div>
+          <p class="small muted mb-0 mt-2" id="fngNote">0 (extreme Angst) bis 100 (extreme Gier), täglich von alternative.me veröffentlicht.</p>
+          <a class="btn btn-sm btn-ghost mt-2" href="/en/guides/fear-greed-index.html">So liest man ihn →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reading">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Lesart</span>
+          <h2>Sechs Charts zusammen lesen</h2>
+          <p>Kein einzelner Indikator bestätigt einen Boden oder ein Top. Es geht darum, ob verschiedene Methoden in dieselbe Richtung zeigen.</p>
+        </div>
+        <a class="btn btn-sm" href="/en/guides/">Alle 25 Guides →</a>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>① Preisbasiert</h3>
+          <p class="small muted mb-0">Power-Law-Regenbogen, 200-Wochen, Mayer und Pi Cycle nutzen nur Preis und Durchschnitte. Sie reagieren schnell, werden aber stumpf, wenn derselbe Zustand anhält. <a href="/en/guides/200-week-moving-average.html">200-Wochen-Guide →</a></p>
+        </div>
+        <div class="card">
+          <h3>② On-Chain</h3>
+          <p class="small muted mb-0">Der MVRV Z betrachtet den unrealisierten Gewinn und Verlust des Marktes. Derselbe Preis ergibt einen anderen Wert, wenn die Kostbasis anders ist. <a href="/en/guides/mvrv-z-score.html">MVRV-Z-Guide →</a></p>
+        </div>
+        <div class="card">
+          <h3>③ Zeit und Stimmung</h3>
+          <p class="small muted mb-0">Halving-Spuren zeigen die Zykluslänge, Fear &amp; Greed die Stimmung der Menge. Auch gute Indikatoren können einen Ausverkauf ankündigen, wenn die Stimmung heiß ist. <a href="/en/guides/halving-cycle-timing.html">Halving-Timing-Guide →</a></p>
+        </div>
+      </div>
+      <p class="small muted mt-2 mb-0">Quellen: Preis, Marktkapitalisierung und MVRV aus der CoinMetrics Community API (kostenlos); Fear &amp; Greed von alternative.me; Live-Kurse von CoinGecko. Indikatoren werden auf Tagesschlusskursen berechnet, Charts sampeln alle 7 Tage. Die Formeln stehen unter <a href="/de/about.html#sources">Datenquellen</a>.</p>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="wrap">
+      <div class="grid grid-2">
+        <div class="card cf-promo">
+          <div>
+            <span class="eyebrow">Boden-Dashboard</span>
+            <h2>Einen Boden mit Indikatoren prüfen</h2>
+            <p class="small muted mb-0">Bodenähnlichkeits-Score 0-100, acht Indikatoren, überlagerte frühere Tiefs, MDD- und Fibonacci-Rechner auf einem Bildschirm.</p>
+          </div>
+          <a class="btn btn-primary" href="/de/bottom.html">Boden-Dashboard →</a>
+        </div>
+        <div class="card cf-promo">
+          <div>
+            <span class="eyebrow">Top-Dashboard</span>
+            <h2>Prüfen, ob dies ein Top ist</h2>
+            <p class="small muted mb-0">Überhitzungs-Score 0-100 aus sieben Indikatoren, ein Gewinnmitnahme-Simulator und eine Gold-×-BTC-Verzögerungsanalyse.</p>
+          </div>
+          <a class="btn btn-primary" href="/de/peak.html">Top-Dashboard →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guides">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">05 · Guides</span>
+          <h2>Guides zu den Charts</h2>
+          <p>Die Mathematik und die Grenzen hinter jedem Graphen.</p>
+        </div>
+        <a class="btn btn-sm" href="/en/guides/">Alle Guides →</a>
+      </div>
+      <div class="grid grid-2">
+        <a class="guide-card" href="/en/guides/200-week-moving-average.html">
+          <span class="num">GUIDE</span>
+          <h3>Der 200-Wochen-Durchschnitt und der Zyklusboden</h3>
+          <p>Warum die 1.400-Tage-Linie als langfristiger Boden gilt und jeder Bruch darunter.</p>
+          <span class="meta">9 Min. · 10.12.2026</span>
+        </a>
+        <a class="guide-card" href="/en/guides/mvrv-z-score.html">
+          <span class="num">GUIDE</span>
+          <h3>MVRV Z-Score: Formel und Zonen</h3>
+          <p>Warum Marktkapitalisierung minus realisierte Kapitalisierung durch eine Standardabweichung geteilt wird — und wo die Grenzen liegen.</p>
+          <span class="meta">8 Min. · 10.12.2026</span>
+        </a>
+        <a class="guide-card" href="/en/guides/pi-cycle-bottom.html">
+          <span class="num">GUIDE</span>
+          <h3>Die Pi-Cycle-Formel und ihre Grenzen</h3>
+          <p>Wie nah die 111/350-Tage-Kreuzung an frühere Hochs kam — geprüft an tatsächlichen Daten.</p>
+          <span class="meta">7 Min. · 10.12.2026</span>
+        </a>
+        <a class="guide-card" href="/en/guides/fear-greed-index.html">
+          <span class="num">GUIDE</span>
+          <h3>Den Fear-&amp;-Greed-Index lesen</h3>
+          <p>Woraus die Zahl von 0 bis 100 besteht und warum extreme Angst kein Boden ist.</p>
+          <span class="meta">8 Min. · 10.12.2026</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">FAQ</span>
+          <h2>Häufige Fragen</h2>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Wie lese ich den Power-Law-Regenbogen?</h3>
+          <p class="small muted mb-0">Zeit auf der waagerechten Achse, Log-Preis auf der senkrechten. Die Power-Law-Regression läuft durch die Mitte, jedes Band ist dieselbe Linie, 18 Monate weiter nach vorn oder hinten verschoben. Das untere violette Band und die Low-Linie bedeuten: Der Preis liegt unter dem Langfristmodell; im orangen und roten Band lief der Preis dem Modell voraus. Die Bänder reichen bis 2030, aber nichts davon ist eine Preisprognose.</p>
+        </div>
+        <div class="card">
+          <h3>Was bedeutet ein negativer MVRV Z-Score?</h3>
+          <p class="small muted mb-0">Die Marktkapitalisierung liegt unter der realisierten Kapitalisierung, der Markt handelt also unter seinen durchschnittlichen Kosten. Frühere Zyklen wurden in der Nähe ihrer Tiefs negativ, die dort verbrachte Zeit war aber unterschiedlich. Auf der Oberseite ist 2 bis 3 das Band, in dem frühere Zyklen über Verkäufe nachdachten, ab 3 beginnt starke Überhitzung.</p>
+        </div>
+        <div class="card">
+          <h3>Was ist das Pi-Cycle-Top-Signal?</h3>
+          <p class="small muted mb-0">Der 111-Tage-Durchschnitt kreuzt über den doppelten 350-Tage-Durchschnitt. Das trat im Apr 2013, Dez 2013, Dez 2017 und Apr 2021 auf, meist nahe einem Zyklushoch. Einige Hochs kamen ohne dieses Signal.</p>
+        </div>
+        <div class="card">
+          <h3>Was bedeutet ein Handel unter dem 200-Wochen-MA?</h3>
+          <p class="small muted mb-0">Der Preis liegt unter der 1.400-Tage-Kostenlinie. Frühere Brüche waren kurz und meist nahe den Zyklustiefs; in diesem Zyklus bleibt er länger darunter, daher lässt sich damit kein Boden timen.</p>
+        </div>
+      
+        <div class="card">
+          <h3>Wie hoch ist der Fear-&-Greed-Index heute?</h3>
+          <p class="small muted mb-0">Die Kachel oben liest den Fear-&-Greed-Index bei jedem Seitenaufruf von alternative.me: 0–24 extreme Angst, 25–49 Angst, 50–74 Gier, 75–100 extreme Gier — lesen Sie ihn zusammen damit, ob die anderen Indikatoren in dieselbe Richtung zeigen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-hidden="true"></div>
+
+    <div class="disclaimer-box"><strong>Keine Anlageberatung</strong> — jede Zahl und jeder Artikel auf dieser Seite dient nur der Information und ist keine Kauf- oder Verkaufsempfehlung. On-Chain-Daten stammen aus der CoinMetrics Community API, Live-Kurse aus der öffentlichen CoinGecko-API; schlägt ein Live-Abruf fehl, wird der letzte bestätigte Wert angezeigt. Krypto-Werte können vollständig an Wert verlieren; Entscheidungen und ihre Folgen liegen beim Anleger. <a href="/de/about.html#disclaimer">Vollständiger Haftungshinweis</a></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/de/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+        <p>Kostenlose Werkzeuge und Guides, um den Bitcoin-Zyklus in Zahlen zu lesen. Kein Kaufsignal — ein Rechner, damit Sie selbst entscheiden können.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Werkzeuge</h4>
+        <ul>
+          <li><a href="/de/bottom.html">Boden-Dashboard</a></li>
+          <li><a href="/de/peak.html">Top-Dashboard</a></li>
+          <li><a href="/de/halving.html">Halving &amp; Zyklus</a></li>
+          <li><a href="/en/strategies.html">Strategien &amp; Backtest</a></li>
+          <li><a href="/en/altcoins.html">Altcoins Top 30</a></li>
+          <li><a href="/de/cashflow.html">Cashflow-Rechner</a></li>
+          <li><a href="/en/why-bitcoin.html">Warum Bitcoin</a></li>
+          <li><a href="/de/bottom.html#bottom-score">Bodenähnlichkeits-Score</a></li>
+          <li><a href="/de/bottom.html#mdd">Drawdown-Rechner</a></li>
+          <li><a href="/de/bottom.html#fibonacci">Fibonacci-Rechner</a></li>
+          <li><a href="/de/bottom.html#bottom-breakdown">Mit früheren Tiefs vergleichen</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Seite</h4>
+        <ul>
+          <li><a href="/en/guides/">Guides</a></li>
+          <li><a href="/de/about.html">Über die Seite &amp; Datenquellen</a></li>
+          <li><a href="/contact.html">Kontakt</a></li>
+          <li><a href="/de/privacy.html">Datenschutz</a> · <a href="/de/terms.html">AGB</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">Nur zu Informationszwecken, keine Anlageberatung. Angezeigte Preise können verzögert oder ungenau sein. © <span data-year>2026</span> BT Cycle. Alle Rechte vorbehalten.</p>
+    <div class="footer-bottom"><span>Daten: CoinMetrics Community API · CoinGecko · alternative.me</span> <span><a href="/de/privacy.html">Datenschutz</a> · <a href="/de/terms.html">AGB</a> · <a href="/de/about.html">Über</a></span></div>
+  </div>
+</footer>
+
+<script src="assets/js/common.js" defer></script>
+<script src="/assets/js/fx.js" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
+<script src="assets/js/btc-data.js" defer></script>
+<script src="assets/js/dashboard.js" defer></script>
+<script src="assets/js/cycle-charts.js" defer></script>
+</body>
+</html>

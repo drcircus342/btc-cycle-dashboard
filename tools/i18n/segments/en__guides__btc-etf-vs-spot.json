@@ -1,0 +1,911 @@
+{
+ "page": "en/guides/btc-etf-vs-spot.html",
+ "attrs": {
+  "title": "Bitcoin Spot vs US Spot ETF: Fees, Tax, Custody | BT Cycle",
+  "meta:description": "Fees from 0.14% to 1.50%, custody risk, and how a Korean resident's tax separates direct bitcoin from a US-listed ETF, with a US note.",
+  "meta:author": "Chiyong Kim | BitCycleLab",
+  "meta:og:title": "Bitcoin spot vs a US spot ETF: fees, tax and custody",
+  "meta:og:description": "Fees from 0.14% to 1.50%, custody risk, and how a Korean resident's tax separates direct bitcoin from a US-listed ETF, with a US note.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "Bitcoin spot vs a US spot ETF: fees, tax and custody",
+  "meta:twitter:description": "Fees from 0.14% to 1.50%, custody risk, and how a Korean resident's tax separates direct bitcoin from a US-listed ETF, with a US note."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Contents"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "<span class=\"brand-mark\" aria-hidden=\"true\">₿</span>BT Cycle <span class=\"brand-sub\">BTCYCLE</span>"
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Product comparison"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "Bitcoin spot vs a US spot ETF: fees, tax and custody"
+  },
+  {
+   "id": 16,
+   "tag": "div",
+   "en": "\n            <span><a class=\"article-author\" href=\"/en/about.html\">Chiyong Kim | BitCycleLab</a></span><span>·</span>\n            <time datetime=\"2026-12-08\">8 December 2026</time><span>·</span>\n            <span>About 11 minutes</span>\n          "
+  },
+  {
+   "id": 17,
+   "tag": "p",
+   "en": "Last updated: 2026-12-08"
+  },
+  {
+   "id": 18,
+   "tag": "p",
+   "en": "Educational reference only — not financial or investment advice."
+  },
+  {
+   "id": 19,
+   "tag": "p",
+   "en": "\n            Buying the same bitcoin <strong>directly on an exchange and moving it to a wallet</strong> and\n            <strong>buying a US-listed spot ETF in a brokerage account</strong> have completely different cost\n            structures. An ETF charges 0.14–0.25% a year but carries no private-key burden; holding directly costs no fee\n            but brings capital-gains tax and the duty of custody. This guide compares the two on one basis and sets out who\n            each suits.\n          "
+  },
+  {
+   "id": 20,
+   "tag": "p",
+   "en": "\n            Written from the position of an investor resident in <strong>South Korea</strong>: the tax section describes\n            Korean rules, and a note at the end covers how the same choice looks in a US taxable account.\n          "
+  },
+  {
+   "id": 21,
+   "tag": "div",
+   "en": "\n            <a class=\"btn btn-sm\" href=\"/en/cashflow.html\">After-tax cashflow calculator →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/guides/spot-etf-flows.html\">Read the ETF flows guide →</a>\n          "
+  },
+  {
+   "id": 22,
+   "tag": "h2",
+   "en": "1. Exactly what is being compared"
+  },
+  {
+   "id": 23,
+   "tag": "li",
+   "en": "<strong>Direct spot holding</strong> — buy BTC on an exchange, keep it there or move it to your own wallet and manage the private key. Trades 24 hours a day in small minimum sizes."
+  },
+  {
+   "id": 24,
+   "tag": "li",
+   "en": "<strong>US spot ETF</strong> — funds listed on US exchanges: IBIT (BlackRock), FBTC (Fidelity), BITB (Bitwise), ARKB (ARK/21Shares), GBTC (Grayscale) and others. The fund holds real bitcoin with a custodian and the investor buys shares."
+  },
+  {
+   "id": 25,
+   "tag": "li",
+   "en": "<strong>A Korea-listed spot ETF</strong> — as of December 2026, <strong>there is none</strong>. Korean capital-market law does not admit crypto assets as underlying assets, and an amendment to allow it is under review in the National Assembly with no confirmed date."
+  },
+  {
+   "id": 26,
+   "tag": "p",
+   "en": "\n            So for a Korean resident the only ETF route today is <strong>buying a US-listed ETF through an overseas-stock\n            account</strong>, with trading limited to US market hours — late night to early morning in Seoul.\n          "
+  },
+  {
+   "id": 27,
+   "tag": "h2",
+   "en": "2. Fees: the ETF charges every year, spot charges when you trade"
+  },
+  {
+   "id": 28,
+   "tag": "p",
+   "en": "\n            An ETF expense ratio drips out of the assets for as long as you hold. Based on issuers' disclosures and SEC\n            filings in November 2026, US spot bitcoin ETF expense ratios range from <strong>0.14% to 1.50%</strong> a year.\n          "
+  },
+  {
+   "id": 29,
+   "tag": "caption",
+   "en": "Annual expense ratios of major US spot bitcoin ETFs"
+  },
+  {
+   "id": 30,
+   "tag": "th",
+   "en": "Ticker"
+  },
+  {
+   "id": 31,
+   "tag": "th",
+   "en": "Issuer"
+  },
+  {
+   "id": 32,
+   "tag": "th",
+   "en": "Annual fee"
+  },
+  {
+   "id": 33,
+   "tag": "th",
+   "en": "Note"
+  },
+  {
+   "id": 34,
+   "tag": "td",
+   "en": "MSBT"
+  },
+  {
+   "id": 35,
+   "tag": "td",
+   "en": "Morgan Stanley"
+  },
+  {
+   "id": 36,
+   "tag": "td",
+   "en": "Listed April 2026, the lowest"
+  },
+  {
+   "id": 37,
+   "tag": "td",
+   "en": "BTC"
+  },
+  {
+   "id": 38,
+   "tag": "td",
+   "en": "Grayscale Mini"
+  },
+  {
+   "id": 39,
+   "tag": "td",
+   "en": "The cheap version of GBTC"
+  },
+  {
+   "id": 40,
+   "tag": "td",
+   "en": "EZBC"
+  },
+  {
+   "id": 41,
+   "tag": "td",
+   "en": "Franklin"
+  },
+  {
+   "id": 42,
+   "tag": "td",
+   "en": "BITB · HODL"
+  },
+  {
+   "id": 43,
+   "tag": "td",
+   "en": "Bitwise · VanEck"
+  },
+  {
+   "id": 44,
+   "tag": "td",
+   "en": "ARKB"
+  },
+  {
+   "id": 45,
+   "tag": "td",
+   "en": "ARK · 21Shares"
+  },
+  {
+   "id": 46,
+   "tag": "td",
+   "en": "IBIT · FBTC"
+  },
+  {
+   "id": 47,
+   "tag": "td",
+   "en": "BlackRock · Fidelity"
+  },
+  {
+   "id": 48,
+   "tag": "td",
+   "en": "Largest by volume and net assets"
+  },
+  {
+   "id": 49,
+   "tag": "td",
+   "en": "GBTC"
+  },
+  {
+   "id": 50,
+   "tag": "td",
+   "en": "Grayscale"
+  },
+  {
+   "id": 51,
+   "tag": "td",
+   "en": "A converted trust; the most expensive"
+  },
+  {
+   "id": 52,
+   "tag": "div",
+   "en": "Per issuer disclosures, November 2026. Fees can change by notice, and most launch-period waivers have ended."
+  },
+  {
+   "id": 53,
+   "tag": "p",
+   "en": "\n            Small numbers compound. On $10,000 held for ten years a 0.25% fee takes about $247, 0.14% about $139 and\n            1.50% about $1,390 — more as the price rises. Spot trading instead incurs exchange fees when you buy and sell\n            (typically 0.04–0.25% at Korean won exchanges) plus the spread, and nothing while you hold.\n          "
+  },
+  {
+   "id": 54,
+   "tag": "h3",
+   "en": "On cost alone"
+  },
+  {
+   "id": 55,
+   "tag": "p",
+   "en": "\n              For a <strong>ten-year-plus hold</strong> the ETF fee matters more; for <strong>frequent or small\n              trades</strong> the spot fee does. But the real gap between the two is in tax and custody, not fees.\n            "
+  },
+  {
+   "id": 56,
+   "tag": "h2",
+   "en": "3. Tax: two different regimes"
+  },
+  {
+   "id": 57,
+   "tag": "p",
+   "en": "\n            For a Korean resident the two sit under different tax codes. As of December 2026:\n          "
+  },
+  {
+   "id": 58,
+   "tag": "caption",
+   "en": "Tax treatment of direct bitcoin and a US spot ETF in South Korea"
+  },
+  {
+   "id": 59,
+   "tag": "th",
+   "en": "Item"
+  },
+  {
+   "id": 60,
+   "tag": "th",
+   "en": "Direct spot holding"
+  },
+  {
+   "id": 61,
+   "tag": "th",
+   "en": "US spot ETF"
+  },
+  {
+   "id": 62,
+   "tag": "td",
+   "en": "Gains on sale"
+  },
+  {
+   "id": 63,
+   "tag": "td",
+   "en": "Crypto-asset income tax, <strong>scheduled for 1 January 2029</strong> after a postponement vote (2 Dec 2026), not yet promulgated"
+  },
+  {
+   "id": 64,
+   "tag": "td",
+   "en": "Overseas-stock capital gains tax, <strong>22%</strong> including local tax"
+  },
+  {
+   "id": 65,
+   "tag": "td",
+   "en": "Annual deduction"
+  },
+  {
+   "id": 66,
+   "tag": "td",
+   "en": "₩2.5 million"
+  },
+  {
+   "id": 67,
+   "tag": "td",
+   "en": "₩2.5 million, shared with other overseas stocks and funds"
+  },
+  {
+   "id": 68,
+   "tag": "td",
+   "en": "Loss offsetting"
+  },
+  {
+   "id": 69,
+   "tag": "td",
+   "en": "Within the same year; three-year loss carry-forward planned"
+  },
+  {
+   "id": 70,
+   "tag": "td",
+   "en": "Within overseas assets in the same year; no carry-forward"
+  },
+  {
+   "id": 71,
+   "tag": "td",
+   "en": "Filing"
+  },
+  {
+   "id": 72,
+   "tag": "td",
+   "en": "Self-assessed by May of the following year"
+  },
+  {
+   "id": 73,
+   "tag": "td",
+   "en": "Self-assessed by May of the following year"
+  },
+  {
+   "id": 74,
+   "tag": "td",
+   "en": "Distributions"
+  },
+  {
+   "id": 75,
+   "tag": "td",
+   "en": "None"
+  },
+  {
+   "id": 76,
+   "tag": "td",
+   "en": "Spot ETFs are mostly non-distributing (no dividend)"
+  },
+  {
+   "id": 77,
+   "tag": "div",
+   "en": "\n              The income-tax amendment postponing crypto taxation to 2029 passed the National Assembly on 2 December 2026 and awaits promulgation.\n              Until it is promulgated, the statute's effective date remains 1 January 2027, so check again at the moment you sell.\n            "
+  },
+  {
+   "id": 78,
+   "tag": "p",
+   "en": "\n            One difference matters most: <strong>spot taxation keeps being deferred while the ETF is already taxed</strong>.\n            Sell an ETF at a profit today and you report and pay 22% the following May. Sell spot bitcoin before the tax\n            starts and the gain is outside the regime. The postponement to January 2029 has passed the Assembly but is not\n            yet promulgated, so it has to be read together with the 2027 date in the current statute. When the tax starts,\n            a deemed acquisition value (currently planned as the market price on 31 December 2028) will apply, so check how\n            coins bought earlier are valued.\n          "
+  },
+  {
+   "id": 79,
+   "tag": "h3",
+   "en": "When ₩10 million becomes ₩20 million"
+  },
+  {
+   "id": 80,
+   "tag": "caption",
+   "en": "Cost comparison assuming a doubling over five years"
+  },
+  {
+   "id": 81,
+   "tag": "th",
+   "en": "Item"
+  },
+  {
+   "id": 82,
+   "tag": "th",
+   "en": "Direct spot holding"
+  },
+  {
+   "id": 83,
+   "tag": "th",
+   "en": "US ETF (0.25% fee)"
+  },
+  {
+   "id": 84,
+   "tag": "td",
+   "en": "Value"
+  },
+  {
+   "id": 85,
+   "tag": "td",
+   "en": "Fees and trading costs"
+  },
+  {
+   "id": 86,
+   "tag": "td",
+   "en": "About ₩15,000 (0.1% round trip)"
+  },
+  {
+   "id": 87,
+   "tag": "td",
+   "en": "About ₩125,000 (five years cumulative)"
+  },
+  {
+   "id": 88,
+   "tag": "td",
+   "en": "Capital gains tax"
+  },
+  {
+   "id": 89,
+   "tag": "td",
+   "en": "₩1.65 million if sold after 2029"
+  },
+  {
+   "id": 90,
+   "tag": "td",
+   "en": "₩1.65 million"
+  },
+  {
+   "id": 91,
+   "tag": "td",
+   "en": "Net proceeds"
+  },
+  {
+   "id": 92,
+   "tag": "td",
+   "en": "About ₩18.33 million"
+  },
+  {
+   "id": 93,
+   "tag": "td",
+   "en": "About ₩18.22 million"
+  },
+  {
+   "id": 94,
+   "tag": "div",
+   "en": "Simple calculation with the ₩2.5 million deduction. FX, fee differences and distributions are excluded."
+  },
+  {
+   "id": 95,
+   "tag": "p",
+   "en": "\n            Once the tax rates coincide the difference is about ₩100,000. But because the <strong>timing of taxation\n            differs</strong>, whether you sell this year or hold a few more changes the real burden substantially. Do not\n            decide from the rate alone: decide first <strong>when you will sell</strong>.\n          "
+  },
+  {
+   "id": 96,
+   "tag": "h2",
+   "en": "4. Custody: who holds the private key"
+  },
+  {
+   "id": 97,
+   "tag": "p",
+   "en": "\n            The biggest risk of holding spot bitcoin is not price but custody. Left on an exchange you carry exchange\n            failure, hacking and withdrawal-suspension risk; moved to your own wallet you carry key loss and phishing risk.\n            You cannot avoid both; you choose which to carry.\n          "
+  },
+  {
+   "id": 98,
+   "tag": "p",
+   "en": "\n            An ETF has no private key. A custodian holds the coin (Coinbase Custody for IBIT, Fidelity Digital Assets for\n            FBTC, and so on) and the issuer publishes holdings daily. In exchange you carry\n            <strong>the credit risk of the issuer and the custodian</strong>. As a regulated product there is a supervisory\n            route if something goes wrong, but no principal guarantee.\n          "
+  },
+  {
+   "id": 99,
+   "tag": "li",
+   "en": "<strong>On an exchange</strong> — convenient, exposed to exchange risk. Korean won exchanges are subject to real-name account rules and investor-protection law."
+  },
+  {
+   "id": 100,
+   "tag": "li",
+   "en": "<strong>Own wallet (cold storage)</strong> — you hold the key, and losing it is effectively permanent. A procedure such as splitting the seed phrase across two locations is part of the job."
+  },
+  {
+   "id": 101,
+   "tag": "li",
+   "en": "<strong>ETF</strong> — held in a brokerage account, under the same protection framework as other securities accounts if the broker fails, but the fund's own price still moves."
+  },
+  {
+   "id": 102,
+   "tag": "h2",
+   "en": "5. Access and convenience"
+  },
+  {
+   "id": 103,
+   "tag": "caption",
+   "en": "Convenience of holding spot versus an ETF"
+  },
+  {
+   "id": 104,
+   "tag": "th",
+   "en": "Item"
+  },
+  {
+   "id": 105,
+   "tag": "th",
+   "en": "Direct spot holding"
+  },
+  {
+   "id": 106,
+   "tag": "th",
+   "en": "US spot ETF"
+  },
+  {
+   "id": 107,
+   "tag": "td",
+   "en": "Trading hours"
+  },
+  {
+   "id": 108,
+   "tag": "td",
+   "en": "24 hours, every day"
+  },
+  {
+   "id": 109,
+   "tag": "td",
+   "en": "US market hours (night in Seoul)"
+  },
+  {
+   "id": 110,
+   "tag": "td",
+   "en": "Minimum size"
+  },
+  {
+   "id": 111,
+   "tag": "td",
+   "en": "A few thousand won"
+  },
+  {
+   "id": 112,
+   "tag": "td",
+   "en": "One share (hundreds of thousands of won)"
+  },
+  {
+   "id": 113,
+   "tag": "td",
+   "en": "Automatic saving"
+  },
+  {
+   "id": 114,
+   "tag": "td",
+   "en": "Exchange auto-buy plans"
+  },
+  {
+   "id": 115,
+   "tag": "td",
+   "en": "Broker savings plans (limited)"
+  },
+  {
+   "id": 116,
+   "tag": "td",
+   "en": "Pension or ISA account"
+  },
+  {
+   "id": 117,
+   "tag": "td",
+   "en": "Not allowed"
+  },
+  {
+   "id": 118,
+   "tag": "td",
+   "en": "Not allowed, because no Korea-listed ETF exists"
+  },
+  {
+   "id": 119,
+   "tag": "td",
+   "en": "Price tracking"
+  },
+  {
+   "id": 120,
+   "tag": "td",
+   "en": "Prices differ by exchange (the \"kimchi premium\")"
+  },
+  {
+   "id": 121,
+   "tag": "td",
+   "en": "Premium or discount to NAV"
+  },
+  {
+   "id": 122,
+   "tag": "td",
+   "en": "Currency"
+  },
+  {
+   "id": 123,
+   "tag": "td",
+   "en": "Trade directly in won"
+  },
+  {
+   "id": 124,
+   "tag": "td",
+   "en": "Requires USD, so FX exposure"
+  },
+  {
+   "id": 125,
+   "tag": "div",
+   "en": "A Korea-listed spot bitcoin ETF would change what pension and ISA accounts can hold, but as of December 2026 that is still under discussion."
+  },
+  {
+   "id": 126,
+   "tag": "p",
+   "en": "\n            An ETF is <strong>bought and sold in dollars, so the exchange rate adds to the return.</strong> If bitcoin rises\n            10% and the won rises 5%, the won return shrinks to about 5%; if the dollar rises, the won value grows even\n            with bitcoin flat. Spot bought via a stablecoin has the same exposure, while won-denominated trading removes\n            that variable.\n          "
+  },
+  {
+   "id": 127,
+   "tag": "h2",
+   "en": "6. Who should choose which"
+  },
+  {
+   "id": 128,
+   "tag": "h3",
+   "en": "The ETF fits if you…"
+  },
+  {
+   "id": 129,
+   "tag": "li",
+   "en": "want bitcoin at <strong>5–10% of total assets</strong> and rebalance"
+  },
+  {
+   "id": 130,
+   "tag": "li",
+   "en": "worry more about key-management mistakes (loss, phishing)"
+  },
+  {
+   "id": 131,
+   "tag": "li",
+   "en": "save monthly but want <strong>all records in one brokerage account</strong>"
+  },
+  {
+   "id": 132,
+   "tag": "li",
+   "en": "prefer to settle tax once a year in May"
+  },
+  {
+   "id": 133,
+   "tag": "h3",
+   "en": "Spot fits if you…"
+  },
+  {
+   "id": 134,
+   "tag": "li",
+   "en": "need to trade at any hour"
+  },
+  {
+   "id": 135,
+   "tag": "li",
+   "en": "buy small amounts often or use automatic saving"
+  },
+  {
+   "id": 136,
+   "tag": "li",
+   "en": "want to use the untaxed window before the crypto tax starts (check the effective date)"
+  },
+  {
+   "id": 137,
+   "tag": "li",
+   "en": "can manage exchange and wallet security procedures yourself"
+  },
+  {
+   "id": 138,
+   "tag": "p",
+   "en": "\n            The most common mistake is <strong>deciding on fees alone</strong>. A 0.1-point difference is about 1% over ten\n            years. A difference in tax timing, the exchange rate or a custody accident changes the outcome by several to\n            tens of percent in one go. Before deciding, write down ① your holding period, ② the tax law at the point of\n            sale, ③ your ability to manage keys, ④ whether you accept FX exposure.\n          "
+  },
+  {
+   "id": 139,
+   "tag": "h3",
+   "en": "If you invest from the United States"
+  },
+  {
+   "id": 140,
+   "tag": "p",
+   "en": "\n              In a US taxable account, bitcoin held directly and a US-listed spot ETF are both taxed when you sell: gains\n              on assets held over a year qualify for the 0/15/20% long-term rates, shorter holds are taxed as ordinary\n              income. Holding either inside an IRA or 401(k) defers or removes that tax, but plan menus differ and many do\n              not offer spot crypto funds. There is no Korean-style annual deduction, and your state may tax the gain\n              separately.\n            "
+  },
+  {
+   "id": 141,
+   "tag": "h2",
+   "en": "7. Limits of this comparison"
+  },
+  {
+   "id": 142,
+   "tag": "li",
+   "en": "<strong>Tax law changes.</strong> The crypto-tax start date and ETF treatment depend on legislation; this article reflects 8 December 2026."
+  },
+  {
+   "id": 143,
+   "tag": "li",
+   "en": "<strong>ETF fees change.</strong> Launch waivers, cuts and issuer changes happen."
+  },
+  {
+   "id": 144,
+   "tag": "li",
+   "en": "<strong>The return examples are simplified.</strong> Fees, FX, slippage and distributions are not all included."
+  },
+  {
+   "id": 145,
+   "tag": "li",
+   "en": "<strong>Whether Korea will list a spot ETF is undecided.</strong> If it does, pension and ISA options change the comparison."
+  },
+  {
+   "id": 146,
+   "tag": "li",
+   "en": "<strong>This is information, not advice.</strong> Take tax questions to a licensed accountant."
+  },
+  {
+   "id": 147,
+   "tag": "div",
+   "en": "\n            <strong>Important</strong> — This article is an information comparison, not a recommendation to buy or sell any\n            product, investment or tax advice. Rules and fees change; check the issuer's disclosure and the tax\n            authority's guidance before trading. Crypto assets can lose their entire value; every decision is yours.\n          "
+  },
+  {
+   "id": 148,
+   "tag": "p",
+   "en": "<span class=\"upd\">Last updated: 2026-12-08</span><span>Educational reference only — not financial or investment advice.</span>"
+  },
+  {
+   "id": 149,
+   "tag": "h2",
+   "en": "Read next"
+  },
+  {
+   "id": 150,
+   "tag": "div",
+   "en": "\n            <a class=\"related-item\" href=\"/en/guides/dividend-tax-isa.html\"><span>GUIDE 17</span><strong>Dividend tax and Korea's ISA and pension accounts</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/spot-etf-flows.html\"><span>GUIDE 09</span><strong>How to read Bitcoin spot ETF flows</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/dca-vs-dip-buying.html\"><span>GUIDE 20</span><strong>DCA vs buying the crash: 624 weeks of data</strong></a>\n          "
+  },
+  {
+   "id": 151,
+   "tag": "h4",
+   "en": "Contents"
+  },
+  {
+   "id": 152,
+   "tag": "li",
+   "en": "<a href=\"#definition\">1. Exactly what is being compared</a>"
+  },
+  {
+   "id": 153,
+   "tag": "li",
+   "en": "<a href=\"#cost\">2. Fees: the ETF charges every year, spot charges when you trade</a>"
+  },
+  {
+   "id": 154,
+   "tag": "li",
+   "en": "<a href=\"#tax\">3. Tax: two different regimes</a>"
+  },
+  {
+   "id": 155,
+   "tag": "li",
+   "en": "<a href=\"#custody\">4. Custody: who holds the private key</a>"
+  },
+  {
+   "id": 156,
+   "tag": "li",
+   "en": "<a href=\"#access\">5. Access and convenience</a>"
+  },
+  {
+   "id": 157,
+   "tag": "li",
+   "en": "<a href=\"#choose\">6. Who should choose which</a>"
+  },
+  {
+   "id": 158,
+   "tag": "li",
+   "en": "<a href=\"#limits\">7. Limits of this comparison</a>"
+  },
+  {
+   "id": 159,
+   "tag": "p",
+   "en": "Run the after-tax cashflow to see what actually reaches your account."
+  },
+  {
+   "id": 160,
+   "tag": "p",
+   "en": "<a href=\"/en/cashflow.html\">Open the cashflow calculator →</a>"
+  },
+  {
+   "id": 161,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 162,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 163,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 164,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak dashboard</a>"
+  },
+  {
+   "id": 165,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 166,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 167,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 168,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 169,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 170,
+   "tag": "h4",
+   "en": "Guides"
+  },
+  {
+   "id": 171,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">All guides</a>"
+  },
+  {
+   "id": 172,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/bitcoin-mdd-bear-market.html\">Drawdown &amp; bear markets</a>"
+  },
+  {
+   "id": 173,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/200-week-moving-average.html\">200-week moving average</a>"
+  },
+  {
+   "id": 174,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/fibonacci-retracement.html\">Fibonacci retracement</a>"
+  },
+  {
+   "id": 175,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/halving-cycle-timing.html\">Halving cycle timing</a>"
+  },
+  {
+   "id": 176,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/profit-taking-playbook.html\">Staged profit taking</a>"
+  },
+  {
+   "id": 177,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 178,
+   "tag": "div",
+   "en": "\n      <span>Operator: Kim Chiyong · Data: CoinGecko, alternative.me, mempool.space, Coinbase</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">About</a></span>\n    "
+  }
+ ]
+}

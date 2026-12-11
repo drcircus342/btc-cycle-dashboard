@@ -1,0 +1,616 @@
+{
+ "page": "en/guides/dca-vs-lump-sum.html",
+ "attrs": {
+  "title": "DCA vs Lump Sum in a Bitcoin Bear Market: The Data | BT Cycle",
+  "meta:description": "Lump sum wins about two times in three in the research, yet most investors average in. Three worked price paths on $10,000 show why.",
+  "meta:author": "Chiyong Kim | BitCycleLab",
+  "meta:og:title": "DCA vs lump sum: which wins in a Bitcoin bear market?",
+  "meta:og:description": "Lump sum wins about two times in three in the research, yet most investors average in. Three worked price paths on $10,000 show why.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "DCA vs lump sum: which wins in a Bitcoin bear market?",
+  "meta:twitter:description": "Lump sum wins about two times in three in the research, yet most investors average in. Three worked price paths on $10,000 show why."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Contents"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "<span class=\"brand-mark\" aria-hidden=\"true\">₿</span>BT Cycle <span class=\"brand-sub\">BTCYCLE</span>"
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Strategy"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "DCA vs lump sum: which wins in a Bitcoin bear market?"
+  },
+  {
+   "id": 16,
+   "tag": "div",
+   "en": "\n            <span><a class=\"article-author\" href=\"/en/about.html\">Chiyong Kim | BitCycleLab</a></span><span>·</span>\n            <time datetime=\"2026-12-08\">8 December 2026</time><span>·</span>\n            <span>About 9 minutes</span>\n          "
+  },
+  {
+   "id": 17,
+   "tag": "p",
+   "en": "Last updated: 2026-12-08"
+  },
+  {
+   "id": 18,
+   "tag": "p",
+   "en": "Educational reference only — not financial or investment advice."
+  },
+  {
+   "id": 19,
+   "tag": "p",
+   "en": "\n            The question that comes up most in a decline is \"should I buy now in one go, or spread it out\". The\n            research says <strong>lump sum wins more often</strong>; real investors <strong>choose averaging in more\n            often</strong>. There is no single right answer, but there is a clear answer to which is favourable and which\n            is comfortable. This guide compares the two with numbers and shows how Bitcoin changes the conclusion.\n          "
+  },
+  {
+   "id": 20,
+   "tag": "div",
+   "en": "\n            <a class=\"btn btn-sm\" href=\"/en/strategies.html#backtest\">Open the strategy backtester →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/guides/dca-vs-dip-buying.html\">See 624 weeks of DCA data →</a>\n          "
+  },
+  {
+   "id": 21,
+   "tag": "h2",
+   "en": "1. Two different things called \"averaging in\""
+  },
+  {
+   "id": 22,
+   "tag": "p",
+   "en": "\n            \"Buying in stages\" describes two different behaviours.\n          "
+  },
+  {
+   "id": 23,
+   "tag": "li",
+   "en": "<strong>Regular saving</strong> — buying a fixed amount from each pay cheque. The money only exists as time passes, so there is no choice to make."
+  },
+  {
+   "id": 24,
+   "tag": "li",
+   "en": "<strong>Spreading a lump sum</strong> — committing a lump you already hold over several months. That is what this guide is about."
+  },
+  {
+   "id": 25,
+   "tag": "p",
+   "en": "\n            In the literature DCA (dollar-cost averaging) usually means spreading a lump sum over three to twelve months,\n            and that is the definition used here.\n          "
+  },
+  {
+   "id": 26,
+   "tag": "h2",
+   "en": "2. The research: lump sum wins more often"
+  },
+  {
+   "id": 27,
+   "tag": "p",
+   "en": "\n            The best-known study examined US, UK, Australian, Canadian and European equity data from 1976 over several\n            decades. Comparing a lump sum invested over three months against one invested at once, the lump sum came out\n            ahead in about <strong>two thirds</strong> of cases — between 61% and 74% depending on the market.\n          "
+  },
+  {
+   "id": 28,
+   "tag": "caption",
+   "en": "Studies comparing lump sum and staged investing"
+  },
+  {
+   "id": 29,
+   "tag": "th",
+   "en": "Comparison"
+  },
+  {
+   "id": 30,
+   "tag": "th",
+   "en": "Winner's share"
+  },
+  {
+   "id": 31,
+   "tag": "th",
+   "en": "Meaning"
+  },
+  {
+   "id": 32,
+   "tag": "td",
+   "en": "Lump sum vs 3-month DCA"
+  },
+  {
+   "id": 33,
+   "tag": "td",
+   "en": "About 67%"
+  },
+  {
+   "id": 34,
+   "tag": "td",
+   "en": "Lump sum wins more often"
+  },
+  {
+   "id": 35,
+   "tag": "td",
+   "en": "DCA vs holding cash"
+  },
+  {
+   "id": 36,
+   "tag": "td",
+   "en": "About 70%"
+  },
+  {
+   "id": 37,
+   "tag": "td",
+   "en": "Even staged, investing beats waiting"
+  },
+  {
+   "id": 38,
+   "tag": "td",
+   "en": "Lump sum vs cash (1 year)"
+  },
+  {
+   "id": 39,
+   "tag": "td",
+   "en": "About 67%"
+  },
+  {
+   "id": 40,
+   "tag": "td",
+   "en": "Waiting in cash has a large opportunity cost"
+  },
+  {
+   "id": 41,
+   "tag": "td",
+   "en": "Lump sum vs cash (15 years)"
+  },
+  {
+   "id": 42,
+   "tag": "td",
+   "en": "About 99%"
+  },
+  {
+   "id": 43,
+   "tag": "td",
+   "en": "The longer the window, the wider the gap"
+  },
+  {
+   "id": 44,
+   "tag": "div",
+   "en": "Results from global equity indices. They do not transfer directly to crypto and are quoted for reference only."
+  },
+  {
+   "id": 45,
+   "tag": "p",
+   "en": "\n            The reason is simple: risk assets tend to rise over the long run, and cash waiting on the sidelines misses that\n            rise. Averaging in is <strong>a trade that pays an opportunity cost to reduce volatility</strong>.\n          "
+  },
+  {
+   "id": 46,
+   "tag": "h2",
+   "en": "3. So why do people average in?"
+  },
+  {
+   "id": 47,
+   "tag": "p",
+   "en": "\n            Academic advantage and real behaviour differ for a reason: bitcoin's drawdowns are on a different scale to\n            equities. Past bear markets fell -87%, -84% and -78% from their highs, and the decline since the October 2025\n            peak is past -62%.\n          "
+  },
+  {
+   "id": 48,
+   "tag": "p",
+   "en": "\n            Very few people hold their nerve after buying once at the top of a fall that size. The gain needed to break\n            even from -62% is <strong>about 165%</strong> — more than a double. Averaging in reduces that pressure and\n            lowers the average cost if the decline continues.\n          "
+  },
+  {
+   "id": 49,
+   "tag": "h3",
+   "en": "The key distinction"
+  },
+  {
+   "id": 50,
+   "tag": "p",
+   "en": "\n              Averaging in is <strong>not a strategy to maximise return but one that lets you keep going</strong>.\n              Lump sum has a higher expected return and a higher chance of giving up midway. Which suits you is decided\n              by one question: \"can I sit through another -40%?\"\n            "
+  },
+  {
+   "id": 51,
+   "tag": "h2",
+   "en": "4. Three hypothetical price paths"
+  },
+  {
+   "id": 52,
+   "tag": "p",
+   "en": "\n            The table runs $10,000 through three price paths. Fees and taxes are excluded for simplicity.\n          "
+  },
+  {
+   "id": 53,
+   "tag": "caption",
+   "en": "Lump sum versus five-month averaging on three price paths"
+  },
+  {
+   "id": 54,
+   "tag": "th",
+   "en": "Scenario"
+  },
+  {
+   "id": 55,
+   "tag": "th",
+   "en": "Price path"
+  },
+  {
+   "id": 56,
+   "tag": "th",
+   "en": "Lump sum"
+  },
+  {
+   "id": 57,
+   "tag": "th",
+   "en": "Five purchases"
+  },
+  {
+   "id": 58,
+   "tag": "td",
+   "en": "Fall then rebound"
+  },
+  {
+   "id": 59,
+   "tag": "td",
+   "en": "Steady uptrend"
+  },
+  {
+   "id": 60,
+   "tag": "td",
+   "en": "Continued decline"
+  },
+  {
+   "id": 61,
+   "tag": "div",
+   "en": "$10,000 invested in month one, or $2,000 a month for five months. Values at the end of the period."
+  },
+  {
+   "id": 62,
+   "tag": "p",
+   "en": "\n            The result is clear. In the uptrend the lump sum finished $4,580 ahead; in the fall-and-rebound case averaging\n            in finished $2,820 ahead. Even in the continuing decline, averaging cut the loss by $1,750.\n            <strong>Averaging in pays the cost of missing a rally and buys the strength to survive a fall.</strong>\n          "
+  },
+  {
+   "id": 63,
+   "tag": "p",
+   "en": "\n            One common misreading: averaging in does not prevent a loss. In the third scenario it still lost 22.5%. It was\n            simply smaller than the lump sum's 40% loss.\n          "
+  },
+  {
+   "id": 64,
+   "tag": "h2",
+   "en": "5. What is different about Bitcoin"
+  },
+  {
+   "id": 65,
+   "tag": "li",
+   "en": "<strong>There is a cycle</strong> — a four-year hypothesis equities do not have. Starting to average in late in a decline can pay off quickly, but the cycle theory itself is not a settled law."
+  },
+  {
+   "id": 66,
+   "tag": "li",
+   "en": "<strong>Exchange risk is separate</strong> — if the exchange fails while your coins sit there, you lose the asset regardless of price. A longer averaging period means longer exposure to that risk."
+  },
+  {
+   "id": 67,
+   "tag": "li",
+   "en": "<strong>Fees and taxes</strong> — check your jurisdiction and the exchange's schedule. More purchases mean more fees."
+  },
+  {
+   "id": 68,
+   "tag": "li",
+   "en": "<strong>Volatility is extreme</strong> — 10% daily moves are common. With monthly instalments, price can double or halve between them."
+  },
+  {
+   "id": 69,
+   "tag": "li",
+   "en": "<strong>Cash is a risk asset too</strong> — it is exposed to inflation and to the exchange rate. \"Safe while I wait\" is an assumption that needs testing."
+  },
+  {
+   "id": 70,
+   "tag": "h2",
+   "en": "6. Practical rules"
+  },
+  {
+   "id": 71,
+   "tag": "h3",
+   "en": "① Automate the instalments"
+  },
+  {
+   "id": 72,
+   "tag": "p",
+   "en": "\n            \"I'll buy if it falls more\" is not a rule. Set the dates and amounts in advance and execute regardless of\n            price. Removing emotion is the whole point.\n          "
+  },
+  {
+   "id": 73,
+   "tag": "h3",
+   "en": "② Use only part of the money"
+  },
+  {
+   "id": 74,
+   "tag": "p",
+   "en": "\n            The trap is running out of instalments and then watching price fall further. A common pattern is 20–30% of\n            the total up front, with the rest allocated by drawdown band\n            (<a href=\"/en/guides/bitcoin-mdd-bear-market.html\">MDD</a>).\n          "
+  },
+  {
+   "id": 75,
+   "tag": "h3",
+   "en": "③ Fix the period"
+  },
+  {
+   "id": 76,
+   "tag": "p",
+   "en": "\n            Decide in advance whether it is three months or twelve. Without a period you wait forever and miss the rise.\n          "
+  },
+  {
+   "id": 77,
+   "tag": "h3",
+   "en": "④ Set the weight and the loss limit first"
+  },
+  {
+   "id": 78,
+   "tag": "p",
+   "en": "\n            Check what share of your assets this is and whether you can take -50% before choosing the strategy.\n          "
+  },
+  {
+   "id": 79,
+   "tag": "h2",
+   "en": "7. Limits of this comparison"
+  },
+  {
+   "id": 80,
+   "tag": "li",
+   "en": "<strong>Past data does not guarantee the future.</strong> The research assumes markets that trend up."
+  },
+  {
+   "id": 81,
+   "tag": "li",
+   "en": "<strong>The hypothetical is simplified.</strong> Fees, taxes, slippage and FX are not included."
+  },
+  {
+   "id": 82,
+   "tag": "li",
+   "en": "<strong>The sample is short.</strong> Bitcoin has verified roughly three cycles."
+  },
+  {
+   "id": 83,
+   "tag": "li",
+   "en": "<strong>Psychology is not in the maths.</strong> Real returns depend heavily on whether you kept to the plan."
+  },
+  {
+   "id": 84,
+   "tag": "li",
+   "en": "<strong>This is not advice.</strong> The right weight and timing depend on personal circumstances."
+  },
+  {
+   "id": 85,
+   "tag": "h2",
+   "en": "8. What to decide now"
+  },
+  {
+   "id": 86,
+   "tag": "p",
+   "en": "\n            The order of decisions starts with <strong>limits</strong>, not strategy: ① how much more loss you can\n            absorb in this decline, ② the total you can commit, ③ the period and number of instalments, ④ the execution\n            dates. Only then can you judge whether averaging or a lump sum fits. The current drawdown and the gain needed\n            to recover are on the <a href=\"/en/bottom.html#mdd\">MDD calculator</a>.\n          "
+  },
+  {
+   "id": 87,
+   "tag": "div",
+   "en": "\n            <strong>Important</strong> — This article is analysis for information only, not a recommendation to buy or\n            sell any asset or investment advice. The calculations use hypothetical price paths and do not guarantee any\n            return. Crypto assets can lose their entire value; every decision is yours.\n          "
+  },
+  {
+   "id": 88,
+   "tag": "p",
+   "en": "<span class=\"upd\">Last updated: 2026-12-08</span><span>Educational reference only — not financial or investment advice.</span>"
+  },
+  {
+   "id": 89,
+   "tag": "h2",
+   "en": "Read next"
+  },
+  {
+   "id": 90,
+   "tag": "div",
+   "en": "\n            <a class=\"related-item\" href=\"/en/guides/bitcoin-mdd-bear-market.html\"><span>GUIDE 01</span><strong>Bitcoin MDD — drawdown from the high and what recovery takes</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/cycle-return-multiple.html\"><span>GUIDE 15</span><strong>Cycle return multiples: 567×, 130×, 22× and 8×</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/dca-vs-dip-buying.html\"><span>GUIDE 20</span><strong>DCA vs buying the crash: 624 weeks of data</strong></a>\n          "
+  },
+  {
+   "id": 91,
+   "tag": "h4",
+   "en": "Contents"
+  },
+  {
+   "id": 92,
+   "tag": "li",
+   "en": "<a href=\"#definition\">1. Two different things called \"averaging in\"</a>"
+  },
+  {
+   "id": 93,
+   "tag": "li",
+   "en": "<a href=\"#research\">2. The research: lump sum wins more often</a>"
+  },
+  {
+   "id": 94,
+   "tag": "li",
+   "en": "<a href=\"#why-dca\">3. So why do people average in?</a>"
+  },
+  {
+   "id": 95,
+   "tag": "li",
+   "en": "<a href=\"#example\">4. Three hypothetical price paths</a>"
+  },
+  {
+   "id": 96,
+   "tag": "li",
+   "en": "<a href=\"#btc\">5. What is different about Bitcoin</a>"
+  },
+  {
+   "id": 97,
+   "tag": "li",
+   "en": "<a href=\"#rules\">6. Practical rules</a>"
+  },
+  {
+   "id": 98,
+   "tag": "li",
+   "en": "<a href=\"#limits\">7. Limits of this comparison</a>"
+  },
+  {
+   "id": 99,
+   "tag": "li",
+   "en": "<a href=\"#checklist\">8. What to decide now</a>"
+  },
+  {
+   "id": 100,
+   "tag": "p",
+   "en": "The backtester runs DCA, risk bands and crash buying on the full weekly series."
+  },
+  {
+   "id": 101,
+   "tag": "p",
+   "en": "<a href=\"/en/strategies.html#backtest\">Open the backtester →</a>"
+  },
+  {
+   "id": 102,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 103,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 104,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 105,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak dashboard</a>"
+  },
+  {
+   "id": 106,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 107,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 108,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 109,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 110,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 111,
+   "tag": "h4",
+   "en": "Guides"
+  },
+  {
+   "id": 112,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">All guides</a>"
+  },
+  {
+   "id": 113,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/bitcoin-mdd-bear-market.html\">Drawdown &amp; bear markets</a>"
+  },
+  {
+   "id": 114,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/200-week-moving-average.html\">200-week moving average</a>"
+  },
+  {
+   "id": 115,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/fibonacci-retracement.html\">Fibonacci retracement</a>"
+  },
+  {
+   "id": 116,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/halving-cycle-timing.html\">Halving cycle timing</a>"
+  },
+  {
+   "id": 117,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/profit-taking-playbook.html\">Staged profit taking</a>"
+  },
+  {
+   "id": 118,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 119,
+   "tag": "div",
+   "en": "\n      <span>Operator: Kim Chiyong · Data: CoinGecko, alternative.me, mempool.space, Coinbase</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">About</a></span>\n    "
+  }
+ ]
+}

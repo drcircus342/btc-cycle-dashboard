@@ -1,0 +1,891 @@
+{
+ "page": "en/guides/fear-greed-index.html",
+ "attrs": {
+  "title": "Crypto Fear and Greed Index: Historical Backtest | BT Cycle",
+  "meta:description": "What the Crypto Fear and Greed Index measures, every yearly extreme since 2018, why both tops printed 75 and 71, and what a historical backtest supports.",
+  "meta:author": "Chiyong Kim | BitCycleLab",
+  "meta:og:title": "The Crypto Fear &amp; Greed Index: how to read it, and its limits",
+  "meta:og:description": "What the Crypto Fear and Greed Index measures, every yearly extreme since 2018, why both tops printed 75 and 71, and what a historical backtest supports.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "The Crypto Fear &amp; Greed Index: how to read it, and its limits",
+  "meta:twitter:description": "What the Crypto Fear and Greed Index measures, every yearly extreme since 2018, why both tops printed 75 and 71, and what a historical backtest supports."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Contents"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "<span class=\"brand-mark\" aria-hidden=\"true\">₿</span>BT Cycle <span class=\"brand-sub\">BTCYCLE</span>"
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Sentiment"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "The Crypto Fear &amp; Greed Index: how to read it, and its limits"
+  },
+  {
+   "id": 16,
+   "tag": "div",
+   "en": "\n            <span><a class=\"article-author\" href=\"/en/about.html\">Chiyong Kim | BitCycleLab</a></span><span>·</span>\n            <time datetime=\"2026-12-08\">8 December 2026</time><span>·</span>\n            <span>About 11 minutes</span>\n          "
+  },
+  {
+   "id": 17,
+   "tag": "p",
+   "en": "Last updated: 2026-12-10"
+  },
+  {
+   "id": 18,
+   "tag": "p",
+   "en": "Educational reference only — not financial or investment advice."
+  },
+  {
+   "id": 19,
+   "tag": "p",
+   "en": "\n            The Crypto Fear &amp; Greed Index turns the market's mood into <strong>one number between 0 and 100</strong>,\n            once a day. Near 0 is extreme fear, near 100 extreme greed. Its fit with contrarian strategies made it\n            popular, but the record shows it is usable <strong>in one direction only</strong>. This guide shows why, with\n            the numbers from 2018 onward, works through a composite check you can reproduce, and sets out when the\n            reading misleads.\n          "
+  },
+  {
+   "id": 20,
+   "tag": "div",
+   "en": "\n            <a class=\"btn btn-sm\" href=\"/en/bottom.html#bottom-score\">See today's reading →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/peak.html\">Open the overheat score →</a>\n          "
+  },
+  {
+   "id": 21,
+   "tag": "h2",
+   "en": "1. What the index measures"
+  },
+  {
+   "id": 22,
+   "tag": "p",
+   "en": "\n            It does not measure price itself but <em>the reaction to price</em>: volatility (how hard price has swung\n            lately), market momentum and volume (how strongly it has moved against its average), social media mentions,\n            bitcoin dominance and search volume are combined into a single number. The provider's published description\n            gives the largest weights to volatility and to momentum and volume. It is not an indicator of money that\n            actually moved, like on-chain data or exchange flows; it measures <strong>how participants feel right\n            now</strong>.\n          "
+  },
+  {
+   "id": 23,
+   "tag": "p",
+   "en": "\n            The series starts on 1 February 2018. Cycles before that cannot be read with it, and that matters more than\n            it sounds: the manias of 2013 and 2017 are not in this index.\n          "
+  },
+  {
+   "id": 24,
+   "tag": "h3",
+   "en": "Why the weights don't matter much"
+  },
+  {
+   "id": 25,
+   "tag": "p",
+   "en": "\n              The components and their weights are set by the provider and can be adjusted without notice. Building a\n              calculation on \"volatility is 25%\" is therefore fragile. What you need from this index is the\n              <strong>historical distribution</strong> and its <strong>relationship to price</strong>, not the recipe.\n            "
+  },
+  {
+   "id": 26,
+   "tag": "h2",
+   "en": "2. Reading the bands"
+  },
+  {
+   "id": 27,
+   "tag": "caption",
+   "en": "Fear and Greed bands and common misreadings"
+  },
+  {
+   "id": 28,
+   "tag": "th",
+   "en": "Band"
+  },
+  {
+   "id": 29,
+   "tag": "th",
+   "en": "Meaning"
+  },
+  {
+   "id": 30,
+   "tag": "th",
+   "en": "Common misreading"
+  },
+  {
+   "id": 31,
+   "tag": "td",
+   "en": "Extreme fear"
+  },
+  {
+   "id": 32,
+   "tag": "td",
+   "en": "Not \"the bottom\" but \"fear is extreme\""
+  },
+  {
+   "id": 33,
+   "tag": "td",
+   "en": "Fear"
+  },
+  {
+   "id": 34,
+   "tag": "td",
+   "en": "Persists for months in a downtrend"
+  },
+  {
+   "id": 35,
+   "tag": "td",
+   "en": "Neutral"
+  },
+  {
+   "id": 36,
+   "tag": "td",
+   "en": "The least informative band"
+  },
+  {
+   "id": 37,
+   "tag": "td",
+   "en": "Greed"
+  },
+  {
+   "id": 38,
+   "tag": "td",
+   "en": "Close to the default state of a bull market"
+  },
+  {
+   "id": 39,
+   "tag": "td",
+   "en": "Extreme greed"
+  },
+  {
+   "id": 40,
+   "tag": "td",
+   "en": "Used alone as a top signal it usually misses"
+  },
+  {
+   "id": 41,
+   "tag": "div",
+   "en": "Band edges follow the provider's labels; other sites draw them slightly differently."
+  },
+  {
+   "id": 42,
+   "tag": "p",
+   "en": "\n            One day's number is noisy. The index can move from fear to greed and back within a few weeks. A 25 and a 26\n            differ by one point but sit in different bands, so what matters is <strong>how many days the same band has\n            held</strong>. A single-digit reading that persists for weeks, as in February 2026, carries far more\n            information than one day at 20.\n          "
+  },
+  {
+   "id": 43,
+   "tag": "h2",
+   "en": "3. Yearly extremes since 2018"
+  },
+  {
+   "id": 44,
+   "tag": "caption",
+   "en": "Yearly low and high of the Crypto Fear and Greed Index"
+  },
+  {
+   "id": 45,
+   "tag": "th",
+   "en": "Year"
+  },
+  {
+   "id": 46,
+   "tag": "th",
+   "en": "Low"
+  },
+  {
+   "id": 47,
+   "tag": "th",
+   "en": "High"
+  },
+  {
+   "id": 48,
+   "tag": "th",
+   "en": "Character"
+  },
+  {
+   "id": 49,
+   "tag": "td",
+   "en": "8 (6 Feb)"
+  },
+  {
+   "id": 50,
+   "tag": "td",
+   "en": "74 (17 Feb)"
+  },
+  {
+   "id": 51,
+   "tag": "td",
+   "en": "Fear-dominated"
+  },
+  {
+   "id": 52,
+   "tag": "td",
+   "en": "5 (22 Aug)"
+  },
+  {
+   "id": 53,
+   "tag": "td",
+   "en": "95 (26 Jun)"
+  },
+  {
+   "id": 54,
+   "tag": "td",
+   "en": "Neutral"
+  },
+  {
+   "id": 55,
+   "tag": "td",
+   "en": "8 (14 Mar)"
+  },
+  {
+   "id": 56,
+   "tag": "td",
+   "en": "95 (1 Dec)"
+  },
+  {
+   "id": 57,
+   "tag": "td",
+   "en": "Neutral"
+  },
+  {
+   "id": 58,
+   "tag": "td",
+   "en": "10 (24 May)"
+  },
+  {
+   "id": 59,
+   "tag": "td",
+   "en": "95 (6 Jan)"
+  },
+  {
+   "id": 60,
+   "tag": "td",
+   "en": "Neutral"
+  },
+  {
+   "id": 61,
+   "tag": "td",
+   "en": "6 (18 Jun)"
+  },
+  {
+   "id": 62,
+   "tag": "td",
+   "en": "60 (28 Mar)"
+  },
+  {
+   "id": 63,
+   "tag": "td",
+   "en": "Fear-dominated"
+  },
+  {
+   "id": 64,
+   "tag": "td",
+   "en": "25 (7 Jan)"
+  },
+  {
+   "id": 65,
+   "tag": "td",
+   "en": "75 (5 Dec)"
+  },
+  {
+   "id": 66,
+   "tag": "td",
+   "en": "Neutral"
+  },
+  {
+   "id": 67,
+   "tag": "td",
+   "en": "17 (6 Aug)"
+  },
+  {
+   "id": 68,
+   "tag": "td",
+   "en": "94 (22 Nov)"
+  },
+  {
+   "id": 69,
+   "tag": "td",
+   "en": "Greed-dominated"
+  },
+  {
+   "id": 70,
+   "tag": "td",
+   "en": "10 (27 Feb)"
+  },
+  {
+   "id": 71,
+   "tag": "td",
+   "en": "84 (22 Jan)"
+  },
+  {
+   "id": 72,
+   "tag": "td",
+   "en": "Neutral"
+  },
+  {
+   "id": 73,
+   "tag": "td",
+   "en": "5 (12 Feb)"
+  },
+  {
+   "id": 74,
+   "tag": "td",
+   "en": "78 (22 Sep)"
+  },
+  {
+   "id": 75,
+   "tag": "td",
+   "en": "Fear-dominated"
+  },
+  {
+   "id": 76,
+   "tag": "div",
+   "en": "Compiled from alternative.me's public history. 2026 figures are year-to-date and may change."
+  },
+  {
+   "id": 77,
+   "tag": "p",
+   "en": "\n            The pattern is <strong>asymmetric</strong>: extreme fear appears far more often and goes far deeper than\n            extreme greed. Single digits print in five of the nine years (2018, 2019, 2020, 2022 and 2026), while readings above 90 cluster in 2019 and\n            2020–2021. In 2026 the index returned to single digits in February and is still there in December.\n          "
+  },
+  {
+   "id": 78,
+   "tag": "p",
+   "en": "\n            A caution about the table: a year's low and high do not describe the year. 2019 and 2020 both printed 5-and-95\n            style ranges; averaging them to 50 says nothing useful. \"Fear-dominated\" only makes sense with the position\n            and duration of the extremes attached.\n          "
+  },
+  {
+   "id": 79,
+   "tag": "p",
+   "en": "\n            The series is also revised daily, so a \"current 7\" in last month's article may be 12 today. Always quote the\n            <strong>time of reading</strong>; a bare \"currently in extreme fear\" misleads the reader. That is why this\n            site's dashboard prints the timestamp and source beside the number.\n          "
+  },
+  {
+   "id": 80,
+   "tag": "h2",
+   "en": "4. At the tops, the index never said \"extreme\""
+  },
+  {
+   "id": 81,
+   "tag": "h3",
+   "en": "Two cycle tops, two ordinary numbers"
+  },
+  {
+   "id": 82,
+   "tag": "p",
+   "en": "\n              When Bitcoin set its all-time high on 10 November 2021 the index read <strong>75</strong>. At the 6 October\n              2025 top it read <strong>71</strong>. Both are greed, neither extreme. A rule of \"sell above 90\" sold\n              nothing at either top; a rule of \"start selling at 75\" fired both times.\n            "
+  },
+  {
+   "id": 83,
+   "tag": "p",
+   "en": "\n            The reason is mechanical. Near a top price has already been rising for a long time, so volatility subsides\n            and momentum flattens. Volatility and momentum return toward neutral while price is at its highest — because\n            the index measures <em>the violence of the move</em>, not the height of the price.\n          "
+  },
+  {
+   "id": 84,
+   "tag": "p",
+   "en": "\n            At bottoms the reverse happens: crashes and snap-backs raise volatility, and fear floods social media and\n            search, pushing the index into single digits. Understanding this <strong>structural asymmetry</strong> stops\n            you waiting for a symmetric 90 at the top, which history says does not arrive.\n          "
+  },
+  {
+   "id": 85,
+   "tag": "h2",
+   "en": "5. What to check before quoting a backtest"
+  },
+  {
+   "id": 86,
+   "tag": "p",
+   "en": "\n            You will see \"after extreme fear, the next 12 months averaged X%\". Check three things first.\n          "
+  },
+  {
+   "id": 87,
+   "tag": "li",
+   "en": "<strong>Overlapping samples.</strong> If extreme fear lasts three months, that produces 90 daily observations of one event. Counting them as independent inflates confidence."
+  },
+  {
+   "id": 88,
+   "tag": "li",
+   "en": "<strong>The denominator.</strong> A statistic that does not say what share of days were at 10 or below cannot be reproduced."
+  },
+  {
+   "id": 89,
+   "tag": "li",
+   "en": "<strong>The horizon.</strong> 30-day and 365-day returns are different claims; short windows are noisy, long windows mix in other variables."
+  },
+  {
+   "id": 90,
+   "tag": "p",
+   "en": "\n            More useful than an average is the <strong>distribution</strong>: how often price was lower three and six\n            months after extreme fear. That turns \"waiting has a cost\" into a number you can plan around. An average hides\n            it completely.\n          "
+  },
+  {
+   "id": 91,
+   "tag": "h2",
+   "en": "6. Four working rules"
+  },
+  {
+   "id": 92,
+   "tag": "h3",
+   "en": "① Fear marks a buying zone — nothing more"
+  },
+  {
+   "id": 93,
+   "tag": "p",
+   "en": "\n            Extreme fear is where you execute a staged plan, not a trigger to buy everything. 2026 shows single-digit\n            fear can persist for months. Attach a <strong>duration condition</strong>: \"25 or below for ten days → one\n            third of the planned size\".\n          "
+  },
+  {
+   "id": 94,
+   "tag": "h3",
+   "en": "② Greed is for confirming, not for selling everything"
+  },
+  {
+   "id": 95,
+   "tag": "p",
+   "en": "\n            Above 75, check whether <a href=\"/en/guides/mvrv-z-score.html\">MVRV Z-Score</a> and\n            <a href=\"/en/guides/btc-dominance.html\">dominance</a> agree that the market is stretched. Used alone the index\n            missed both recent tops; as a first-stage trigger at 75 it worked twice.\n          "
+  },
+  {
+   "id": 96,
+   "tag": "h3",
+   "en": "③ Count consecutive days"
+  },
+  {
+   "id": 97,
+   "tag": "p",
+   "en": "\n            A single 6 and thirty consecutive days at 20 or below are different events. The longer the run, the more\n            likely the fear is already priced in. A four-column log — date, value, band, run length — makes this visible.\n          "
+  },
+  {
+   "id": 98,
+   "tag": "h3",
+   "en": "④ Always attach price conditions"
+  },
+  {
+   "id": 99,
+   "tag": "p",
+   "en": "\n            \"Index at 10 or below, drawdown over 50%, price below the 200-week average\" cuts the number of signals and\n            raises their quality. In December 2026 all three hold: single-digit fear, a\n            <a href=\"/en/guides/bitcoin-mdd-bear-market.html\">-63% drawdown</a> and price under the long average. That is\n            the zone in which a plan gets executed — and, for anyone without a plan, just a frightening day.\n          "
+  },
+  {
+   "id": 100,
+   "tag": "h2",
+   "en": "7. A composite check you can reproduce"
+  },
+  {
+   "id": 101,
+   "tag": "p",
+   "en": "\n            Splitting the decision into three columns with points is simple and repeatable. The example uses the readings\n            of 10 December 2026.\n          "
+  },
+  {
+   "id": 102,
+   "tag": "caption",
+   "en": "Scoring sentiment, price and trend conditions"
+  },
+  {
+   "id": 103,
+   "tag": "th",
+   "en": "Condition"
+  },
+  {
+   "id": 104,
+   "tag": "th",
+   "en": "Reading"
+  },
+  {
+   "id": 105,
+   "tag": "th",
+   "en": "Met"
+  },
+  {
+   "id": 106,
+   "tag": "th",
+   "en": "Points"
+  },
+  {
+   "id": 107,
+   "tag": "td",
+   "en": "Sentiment: Fear &amp; Greed 10 or below"
+  },
+  {
+   "id": 108,
+   "tag": "td",
+   "en": "Single digits"
+  },
+  {
+   "id": 109,
+   "tag": "td",
+   "en": "Yes"
+  },
+  {
+   "id": 110,
+   "tag": "td",
+   "en": "Price: drawdown 60% or more"
+  },
+  {
+   "id": 111,
+   "tag": "td",
+   "en": "Yes"
+  },
+  {
+   "id": 112,
+   "tag": "td",
+   "en": "Trend: below the 200-week average"
+  },
+  {
+   "id": 113,
+   "tag": "td",
+   "en": "0.63×"
+  },
+  {
+   "id": 114,
+   "tag": "td",
+   "en": "Yes"
+  },
+  {
+   "id": 115,
+   "tag": "td",
+   "en": "<strong>Total</strong>"
+  },
+  {
+   "id": 116,
+   "tag": "td",
+   "en": "<strong>44 / 50</strong>"
+  },
+  {
+   "id": 117,
+   "tag": "div",
+   "en": "Illustrative weights. The dashboard's <a href=\"/en/bottom.html#bottom-score\">bottom similarity score</a> adds eight indicators into a 0–100 total."
+  },
+  {
+   "id": 118,
+   "tag": "p",
+   "en": "\n            The point is not the total but <strong>how many columns are lit</strong>. Buying everything on one lit column\n            is the common error, and even with three lit you buy in stages. Write down what happens when a condition\n            unlights — a drawdown recovering to -55%, say — before it happens.\n          "
+  },
+  {
+   "id": 119,
+   "tag": "h2",
+   "en": "8. When to be careful — limits and exceptions"
+  },
+  {
+   "id": 120,
+   "tag": "li",
+   "en": "<strong>Extreme bands persist for months.</strong> In 2022 and 2026, single-digit fear lasted long enough to exhaust anyone buying on it. Spread the money over time."
+  },
+  {
+   "id": 121,
+   "tag": "li",
+   "en": "<strong>No data before 2018.</strong> We cannot know what the index read at the 2013 and 2017 tops — three cycles of evidence for a fourth."
+  },
+  {
+   "id": 122,
+   "tag": "li",
+   "en": "<strong>Some components and weights are undisclosed.</strong> A provider change breaks comparison with past values."
+  },
+  {
+   "id": 123,
+   "tag": "li",
+   "en": "<strong>Social and search inputs can be gamed.</strong> Bots, campaigns and advertising distort short-term readings."
+  },
+  {
+   "id": 124,
+   "tag": "li",
+   "en": "<strong>Since the ETFs, sentiment and flows have separated.</strong> Systematic institutional inflows can hold price up while sentiment is extreme."
+  },
+  {
+   "id": 125,
+   "tag": "li",
+   "en": "<strong>Do not move it across assets.</strong> Altcoin indices exist and behave differently; this one is a BTC measure."
+  },
+  {
+   "id": 126,
+   "tag": "h2",
+   "en": "9. Frequently asked questions"
+  },
+  {
+   "id": 127,
+   "tag": "h3",
+   "en": "Does a reading of 5 mean the bottom is in?"
+  },
+  {
+   "id": 128,
+   "tag": "p",
+   "en": "No. A 5 means fear is extreme, and on 12 February 2026 a 5 was followed by lower prices. The index does not locate a bottom; it only becomes evidence when read alongside drawdown, the 200-week line and on-chain measures."
+  },
+  {
+   "id": 129,
+   "tag": "h3",
+   "en": "Why does the index never reach 90 at a top?"
+  },
+  {
+   "id": 130,
+   "tag": "p",
+   "en": "Because it measures the violence of the move, not the level of price. Near a top, volatility falls and momentum flattens. The 2021 peak read 75 and the 2025 peak 71."
+  },
+  {
+   "id": 131,
+   "tag": "h3",
+   "en": "Should I use the daily value or a multi-day average?"
+  },
+  {
+   "id": 132,
+   "tag": "p",
+   "en": "Average for band judgements, daily for spotting shocks. A single day flips bands at boundaries like 25/26. Watching how many days a band has held, plus the direction of the 7-day average, avoids most noise."
+  },
+  {
+   "id": 133,
+   "tag": "h3",
+   "en": "Can I trade on the index alone?"
+  },
+  {
+   "id": 134,
+   "tag": "p",
+   "en": "Not advised. Neither recent cycle top produced an extreme-greed reading, and extreme fear can last months. It measures one dimension — sentiment — so pair it with at least one price measure and one on-chain measure."
+  },
+  {
+   "id": 135,
+   "tag": "h2",
+   "en": "10. What to check now"
+  },
+  {
+   "id": 136,
+   "tag": "p",
+   "en": "\n            Fourteen months after the October 2025 peak the index is stuck in single-digit extreme fear. Check ① how many\n            days it has held this band, ② the drawdown from the high (the <a href=\"/en/bottom.html#mdd\">MDD calculator</a> gives it\n            directly), and ③ whether the on-chain indicators are at bottom levels at the same time. Consider staged\n            buying only when all three line up; until then, keep to the plan.\n          "
+  },
+  {
+   "id": 137,
+   "tag": "div",
+   "en": "\n            <a class=\"btn btn-sm\" href=\"/en/bottom.html#bottom-score\">Open the bottom similarity score →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/peak.html\">Overheat score and staged selling →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/strategies.html\">Compare eight strategies →</a>\n          "
+  },
+  {
+   "id": 138,
+   "tag": "div",
+   "en": "\n            <strong>Important</strong> — This article is analysis for information only and not a recommendation to buy or\n            sell any asset. The index changes daily and the figures here are reference values from public records.\n            Crypto assets can lose their entire value; every decision is yours.\n          "
+  },
+  {
+   "id": 139,
+   "tag": "h3",
+   "en": "Operator note — what we checked ourselves"
+  },
+  {
+   "id": 140,
+   "tag": "p",
+   "en": "\n              The Fear &amp; Greed Index updates once a day and can be blank at weekends. When a value cannot be fetched, this site\n              shows the last confirmed value with the time it was confirmed. On 11 December 2026 the index read 5 (extreme fear)\n              and MVRV Z read -0.14; we use them to check whether two indicators point the same way (undervalued).\n            "
+  },
+  {
+   "id": 141,
+   "tag": "p",
+   "en": "<span class=\"upd\">Last updated: 2026-12-10</span><span>Educational reference only — not financial or investment advice.</span>"
+  },
+  {
+   "id": 142,
+   "tag": "h2",
+   "en": "Read next"
+  },
+  {
+   "id": 143,
+   "tag": "div",
+   "en": "\n            <a class=\"related-item\" href=\"/en/guides/mvrv-z-score.html\"><span>GUIDE 06</span><strong>MVRV Z-Score: how it is calculated, and how to read it</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/btc-dominance.html\"><span>GUIDE 12</span><strong>Bitcoin dominance: how to read rotation with BTC.D</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/200-week-moving-average.html\"><span>GUIDE 07</span><strong>The 200-week moving average, read properly</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/bitcoin-mdd-bear-market.html\"><span>GUIDE 01</span><strong>Bitcoin MDD: drawdown and what recovery takes</strong></a>\n            <a class=\"related-item\" href=\"/en/bottom.html#bottom-score\"><span>TOOL</span><strong>Check it alongside the other bottom indicators</strong></a>\n          "
+  },
+  {
+   "id": 144,
+   "tag": "h4",
+   "en": "Contents"
+  },
+  {
+   "id": 145,
+   "tag": "li",
+   "en": "<a href=\"#what\">1. What the index measures</a>"
+  },
+  {
+   "id": 146,
+   "tag": "li",
+   "en": "<a href=\"#bands\">2. Reading the bands</a>"
+  },
+  {
+   "id": 147,
+   "tag": "li",
+   "en": "<a href=\"#history\">3. Yearly extremes since 2018</a>"
+  },
+  {
+   "id": 148,
+   "tag": "li",
+   "en": "<a href=\"#tops\">4. At the tops, the index never said \"extreme\"</a>"
+  },
+  {
+   "id": 149,
+   "tag": "li",
+   "en": "<a href=\"#stats\">5. What to check before quoting a backtest</a>"
+  },
+  {
+   "id": 150,
+   "tag": "li",
+   "en": "<a href=\"#how-to-use\">6. Four working rules</a>"
+  },
+  {
+   "id": 151,
+   "tag": "li",
+   "en": "<a href=\"#combo\">7. A composite check you can reproduce</a>"
+  },
+  {
+   "id": 152,
+   "tag": "li",
+   "en": "<a href=\"#limits\">8. When to be careful — limits and exceptions</a>"
+  },
+  {
+   "id": 153,
+   "tag": "li",
+   "en": "<a href=\"#faq\">9. Frequently asked questions</a>"
+  },
+  {
+   "id": 154,
+   "tag": "li",
+   "en": "<a href=\"#checklist\">10. What to check now</a>"
+  },
+  {
+   "id": 155,
+   "tag": "p",
+   "en": "The index sits beside drawdown, MVRV and the 200-week line in one checklist."
+  },
+  {
+   "id": 156,
+   "tag": "p",
+   "en": "<a href=\"/en/bottom.html#bottom-score\">Open the similarity score →</a>"
+  },
+  {
+   "id": 157,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 158,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 159,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 160,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak dashboard</a>"
+  },
+  {
+   "id": 161,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 162,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 163,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 164,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 165,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 166,
+   "tag": "h4",
+   "en": "Guides"
+  },
+  {
+   "id": 167,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">All guides</a>"
+  },
+  {
+   "id": 168,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/bitcoin-mdd-bear-market.html\">Drawdown &amp; bear markets</a>"
+  },
+  {
+   "id": 169,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/200-week-moving-average.html\">200-week moving average</a>"
+  },
+  {
+   "id": 170,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/fibonacci-retracement.html\">Fibonacci retracement</a>"
+  },
+  {
+   "id": 171,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/halving-cycle-timing.html\">Halving cycle timing</a>"
+  },
+  {
+   "id": 172,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/profit-taking-playbook.html\">Staged profit taking</a>"
+  },
+  {
+   "id": 173,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 174,
+   "tag": "div",
+   "en": "\n      <span>Operator: Kim Chiyong · Data: CoinGecko, alternative.me, mempool.space, Coinbase</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">About</a></span>\n    "
+  }
+ ]
+}

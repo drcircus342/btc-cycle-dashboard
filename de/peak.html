@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>Bitcoin-Top-Dashboard: Überhitzungs-Score, Zyklus-Multiple, Fibonacci | BT Cycle</title>
+<meta name="description" content="Sieben Indikatoren ergeben einen Überhitzungs-Score von 0–100, dazu Zyklus-Multiples mit Kurszielen, Fibonacci-Extension-Level und ein Simulator für stufenweise Gewinnmitnahme. Kostenlos, ohne Anmeldung.">
+<meta name="keywords" content="bitcoin top, überhitzungsscore, mvrv, puell, nupl, pi cycle, 200-wochen-ma, fibonacci extension, gewinnmitnahme, bitcoin zyklus">
+<meta name="author" content="Chiyong Kim | Betreiber von BT Cycle">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/de/peak.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/peak.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/peak.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/peak.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/peak.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/peak.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="Bitcoin-Top-Dashboard: Überhitzungs-Score und Kursziele | BT Cycle">
+<meta property="og:description" content="Sieben gewichtete Indikatoren, Zyklus-Multiples, Fibonacci-Extensions und ein Simulator für stufenweise Gewinnmitnahme auf einem Bildschirm.">
+<meta property="og:url" content="https://www.bitcyclelab.com/de/peak.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bitcoin Peak Overheating Dashboard">
+<meta name="twitter:description" content="A 0–100 overheat score from MVRV, Puell, Pi Cycle, the 200W MA, the Fear &amp; Greed Index, NUPL and funding, with cycle targets, Fibonacci extensions and a staged profit-taking calculator.">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="preconnect" href="https://api.coingecko.com" crossorigin>
+<link rel="preconnect" href="https://api.alternative.me" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.bitcyclelab.com/de/#website",
+      "url": "https://www.bitcyclelab.com/de/",
+      "name": "BT Cycle",
+      "inLanguage": "de",
+      "description": "Free Bitcoin cycle dashboards and calculators"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.bitcyclelab.com/de/peak.html#app",
+      "name": "Bitcoin Peak Overheating Dashboard",
+      "url": "https://www.bitcyclelab.com/de/peak.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "A weighted 0–100 overheating score from seven market and on-chain indicators (not a statistical probability), a cycle-multiple target simulator, Fibonacci extensions, gold and bitcoin price curves overlaid cycle by cycle, a BTC/gold ratio and gold market-share peak simulator, and a staged profit-taking simulator.",
+      "featureList": [
+        "Seven-indicator weighted overheating score",
+        "Coverage count and last-updated time",
+        "Cycle multiple targets",
+        "Fibonacci extension targets",
+        "Gold and bitcoin price curves overlaid cycle by cycle, with the lag between their highs and where today sits",
+        "BTC/gold ratio and gold market-share peak simulator",
+        "Staged profit-taking simulator"
+      ],
+      "author": {
+        "@id": "https://www.bitcyclelab.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.bitcyclelab.com/de/#website"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.bitcyclelab.com/#person",
+      "name": "Chiyong Kim",
+      "alternateName": "김치용",
+      "url": "https://www.bitcyclelab.com/de/about.html",
+      "jobTitle": "Operator, BT Cycle"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/de/peak.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bitcoin Peak Indicators",
+          "item": "https://www.bitcyclelab.com/de/peak.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I check today's Fear & Greed reading?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two of the seven indicators — the Fear & Greed Index and the 200-week MA multiple — load automatically from alternative.me and price data. They refresh when the page opens, and a stale value is shown with the time it was last confirmed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the overheating score calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each of seven indicators is mapped to a 0–100 score over its own range and weighted: MVRV Z-Score 20, Puell Multiple 14, Pi Cycle Top ratio 14, 200-week MA multiple 14, NUPL 14, Fear & Greed 12 and funding 12. Indicators left empty are excluded and the remaining weights are rescaled to 100, so the page shows how many indicators the score used. A score near 100 means conditions are close to the combinations seen at past peaks; it is not a statistically calibrated probability or a buy/sell signal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What did the score read at past peaks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On the same model, roughly 100 in December 2017, 92 in November 2021 and 65 in October 2025. 2025 shows a peak can form without the indicators getting as hot, so no single score can confirm a top."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the MVRV and Pi Cycle values live?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not in real time. The MVRV Z-Score, the Pi Cycle ratio and the 200-week MA multiple come from the site’s reference data, refreshed once a day from the latest daily close; the Fear & Greed index is fetched from a public API when the page loads. Puell, NUPL and funding have no free public API, so those fields start empty and stay out of the score until you enter a value."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where does the 3× cycle multiple come from?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Low-to-peak multiples were about 567× in 2011, 130× in 2015, 22.1× in 2018 and 8.1× in 2022 — shrinking each cycle. The tool offers conservative 2×, base 3× and bull 4× scenarios to reflect that trend."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the 1.618 Fibonacci extension calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Low + (previous high − low) × 1.618. With a high of $126,080 and a low of $40,832: 40,832 + 85,248 × 1.618 = $178,763. Unlike a retracement, an extension puts targets above the previous high."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I trust the calculator output?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It calculates conditions that were often present at past peaks plus your own assumptions; it does not forecast price. Indicator values differ by provider and update slowly. Decisions and their consequences are yours."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/de/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="Hauptmenü">
+      <a href="/de/">Dashboard</a>
+      <a href="/de/bottom.html">Boden</a>
+      <a href="/de/peak.html">Top</a>
+      <a href="/de/halving.html">Halving</a>
+      <a href="/en/strategies.html">Strategien</a>
+      <a href="/en/altcoins.html">Altcoins</a>
+      <a href="/de/cashflow.html">Cashflow</a>
+      <a href="/en/why-bitcoin.html">Warum Bitcoin</a>
+      <a href="/en/guides/">Guides</a>
+      <a href="/de/about.html">Über</a>
+      <a href="/contact.html">Kontakt</a>
+    </nav>
+    <div class="lang-switch" aria-label="Sprache"><a href="https://www.bitcyclelab.com/peak.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/peak.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/peak.html" hreflang="de" lang="de" aria-label="Deutsch" aria-current="true" class="is-active">DE</a><a href="https://www.bitcyclelab.com/ja/peak.html" hreflang="ja" lang="ja" aria-label="日本語">JA</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Bitcoin-Top-Dashboard</span>
+      <h1>Messen, wie nah Bitcoin einem <span class="hl">Zyklus-Top</span> ist</h1>
+      <p class="hero-lead">Sieben On-Chain- und Marktindikatoren werden zu einem Score gewichtet, sodass Sie sehen, wie heiß der Markt gerade ist. Zyklus-Multiples, Fibonacci-Extensions und ein Simulator für stufenweise Gewinnmitnahme stehen auf demselben Bildschirm.</p>
+      <div class="cf-hero-facts"><span class="cf-fact">7 Indikatoren <strong>gewichtet</strong></span> <span class="cf-fact">Fear &amp; Greed · 200-W-MA · MVRV · Pi Cycle <strong>automatisch</strong></span> <span class="cf-fact">Puell · NUPL · Funding <strong>manuell</strong></span> <span class="cf-fact">Eingaben <strong>lokal gespeichert</strong></span> <span class="cf-fact">Gold × BTC <strong>Top-Simulator</strong></span></div>
+    </div>
+  </section>
+
+  <section class="section" id="score">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 · Überhitzungs-Score</span>
+          <h2>Wo stehen wir auf dem Weg zum Top?</h2>
+          <p>Je heißer die Indikatoren, desto höher der Score und desto näher liegt die Mischung an früheren Hochs.</p>
+        </div>
+        <a class="btn btn-sm" href="/en/guides/">Indikator-Einführung →</a>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card pk-score-card">
+          <div class="result-label">Überhitzungs-Score · 0–100</div>
+          <div class="pk-score-num"><span id="pkScore">9</span><small>/ 100</small><span class="badge pk-cov-badge" id="pkCoverageBadge" hidden>Teilweise Daten</span></div>
+          <p class="pk-score-min" id="pkScoreMin" hidden>Geben Sie mindestens 4 Indikatoren ein, um einen Referenz-Score zu sehen. Derzeit sind nur <b id="pkScoreMinN">4/7 Kennzahlen</b> gefüllt. Ergänzen Sie Puell, NUPL oder Funding unten.</p>
+          <div class="pk-verdict is-1" id="pkVerdict">Boden / Akkumulation</div>
+          <p class="bs-caveat"><strong>Keine statistische Wahrscheinlichkeit und kein Kauf-/Verkaufssignal</strong> — ein Score von 0–100 dafür, wie stark heute den überhitzten Bedingungen früherer Hochs ähnelt.</p>
+          <p class="pk-coverage" id="pkCoverage">Verwendet 4/7 · 3 nicht gesetzt, ausgeschlossen</p>
+          <p class="pk-coverage-warn" id="pkCoverageWarn" role="status">Teilweise: 4/7 Kennzahlen — nicht direkt vergleichbar mit historischen Hochs aus 7 Kennzahlen</p>
+
+          <div class="pk-meter" role="img" aria-label="Overheating score gauge" id="pkMeter">
+            <div class="pk-meter-pin" id="pkMeterPin" style="left:9%"></div>
+          </div>
+          <div class="pk-meter-scale"><span>0 · Boden</span><span class="pk-ms-mid">25</span><span>50</span><span class="pk-ms-mid">75</span><span>100 · Top</span></div>
+
+          <p class="small muted mt-2 mb-0" id="pkScoreDesc">Fast keine Überhitzungssignale. Das sieht eher nach einer Bodendebatte aus als nach einem Top.</p>
+          <p class="pk-src-note">Fear &amp; Greed, das 200-Wochen-MA-Multiple, der MVRV Z-Score und das Pi-Cycle-Verhältnis laden automatisch; Puell, NUPL und Funding müssen eingegeben werden. <strong>Leere Indikatoren werden aus dem Score ausgeschlossen</strong> und die übrigen Gewichte auf 100 skaliert.</p>
+
+          <div class="pk-ref">
+            <div class="k">Score bei früheren Hochs im selben Modell (alle sieben Indikatoren)</div>
+            <div class="pk-ref-chips"><span>12/2017 <strong id="pkRef2017">100</strong></span> <span>11/2021 <strong id="pkRef2021">92</strong></span> <span>10/2025 <strong id="pkRef2025">65</strong></span></div>
+            <p class="small muted mb-0">Alle drei Hochs wurden mit allen sieben Indikatoren bewertet. Der heutige Score nutzt nur die eingegebenen Indikatoren — füllen Sie Puell, NUPL und Funding aus, bevor Sie direkt vergleichen. 2025 zeigt zudem, dass ein Top auch mit kühleren Indikatoren entstehen kann; ein einzelner Score bestätigt kein Hoch.</p>
+          </div>
+        </div>
+
+        <div class="card pk-now">
+          <div class="pk-now-row"><span class="pk-now-label">Bitcoin-Preis</span> <span class="pk-now-value" id="pkPriceUsd">$47,010</span> <span class="pk-now-sub" id="pkPriceKrw">₩62,314,583 · ₩1,326 je USD</span></div>
+
+          <div class="pk-now-row"><span class="pk-now-label">Vom Allzeithoch</span> <span class="pk-now-value down" id="pkAthGap">-62.7%</span> <span class="pk-now-sub">ATH $126,080 (06.10.2025) · braucht <strong id="pkRecover">+168.2%</strong> zur Erholung</span></div>
+
+          <div class="pk-now-row">
+            <span class="pk-now-label">Fortschritt zum prognostizierten Hoch</span>
+            <span class="pk-now-value" id="pkProgress">39.5%</span>
+            <span class="pk-now-sub" id="pkTargetText">Ziel $122,496 · Potenzial +153%</span>
+            <div class="gauge" aria-hidden="true">
+              <div class="gauge-track"><div class="gauge-fill" id="pkProgressFill" style="width:40%"></div></div>
+            </div>
+          </div>
+
+          <div class="pk-now-foot"><span class="data-status" id="pkStatus"><i class="dot stale"></i><span id="pkStatusText">Referenzdaten (letzter erfolgreicher Wert) · Schluss 10.12.2026</span></span> <span class="tiny muted"><span id="pkSinceAth">431</span> Tage seit dem Hoch</span></div>
+          <p class="small muted mt-1 mb-0">Das prognostizierte Hoch stammt aus dem <a href="#multiple">Zyklus-Multiple</a> weiter unten.</p>
+        </div>
+      </div>
+
+      <!-- SNS share bar (Instagram 1:1 · wide · Threads · Facebook) -->
+      <div class="sns-share" data-sns="peak"></div>
+
+      <div class="card mt-2">
+        <div class="pk-editor-head">
+          <div>
+            <h3>Die sieben Indikatoren anpassen</h3>
+            <p class="small muted">Geben Sie einen geprüften Wert ein oder ziehen Sie den Regler — der Score aktualisiert sich sofort. Bleibt ein Feld leer, gilt der Indikator als <strong>nicht gesetzt</strong> und wird aus dem Score ausgeschlossen.</p>
+          </div>
+          <span class="badge" id="pkSourceBadge">Auto 4 · eingegeben 0 · nicht gesetzt 3</span>
+        </div>
+
+        <div id="pkIndicators"><div class="pk-ind" data-ind="mvrv"><div class="pk-ind-head"><div class="pk-ind-name">MVRV Z-Score<span class="pk-tag pk-tag-auto" data-tag="mvrv">Auto</span></div><div class="pk-ind-val"><input class="input" id="ind-mvrv" type="number" inputmode="decimal" min="-1.5" max="9" step="0.01" value="-0.14" placeholder="automatisch" aria-label="MVRV-Z-Score-Wert"><span class="unit">Z</span></div></div><div class="pk-ind-range"><input type="range" id="rng-mvrv" min="-1.5" max="9" step="0.01" value="-0.14" aria-label="MVRV-Z-Score einstellen"><span class="pk-ind-pts" id="pts-mvrv">2.1 / 20 Pkt.</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">Beitrag</span><div class="pk-ind-track"><i id="bar-mvrv" style="width:10.8%"></i></div></div><div class="pk-ind-foot"><span id="hint-mvrv">Auto -0.14 (MVRV Z-Score) · Schluss 10.12.2026</span><span class="pk-ind-src"><a href="/en/guides/mvrv-z-score.html">So funktioniert es</a> · <a href="https://www.bitcoinmagazinepro.com/charts/mvrv-zscore/" target="_blank" rel="noopener noreferrer">Wert prüfen</a></span></div></div><div class="pk-ind is-empty" data-ind="puell"><div class="pk-ind-head"><div class="pk-ind-name">Puell Multiple<span class="pk-tag pk-tag-empty" data-tag="puell">Nicht gesetzt · ausgeschlossen</span></div><div class="pk-ind-val"><input class="input" id="ind-puell" type="number" inputmode="decimal" min="0.2" max="6" step="0.1" value="" placeholder="nicht gesetzt" aria-label="Puell-Multiple-Wert"><span class="unit">×</span></div></div><div class="pk-ind-range"><input type="range" id="rng-puell" min="0.2" max="6" step="0.1" value="0.2" aria-label="Puell Multiple einstellen"><span class="pk-ind-pts" id="pts-puell">ausgeschlossen</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">Beitrag</span><div class="pk-ind-track"><i id="bar-puell" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-puell">0.5 oder darunter Kapitulation · 4+ überhitzt</span><span class="pk-ind-src"><a href="/en/guides/puell-multiple.html">So funktioniert es</a> · <a href="https://www.bitcoinmagazinepro.com/charts/puell-multiple/" target="_blank" rel="noopener noreferrer">Wert prüfen</a></span></div></div><div class="pk-ind" data-ind="pi"><div class="pk-ind-head"><div class="pk-ind-name">Pi-Cycle-Top-Verhältnis<span class="pk-tag pk-tag-auto" data-tag="pi">Auto</span></div><div class="pk-ind-val"><input class="input" id="ind-pi" type="number" inputmode="decimal" min="0.2" max="1.2" step="0.01" value="0.51" placeholder="automatisch" aria-label="Pi Cycle Top ratio value"></div></div><div class="pk-ind-range"><input type="range" id="rng-pi" min="0.2" max="1.2" step="0.01" value="0.51" aria-label="Pi-Cycle-Top-Verhältnis einstellen"><span class="pk-ind-pts" id="pts-pi">2.6 / 14 Pkt.</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">Beitrag</span><div class="pk-ind-track"><i id="bar-pi" style="width:18.3%"></i></div></div><div class="pk-ind-foot"><span id="hint-pi">Auto 0.51 · Pi-Spanne -49.0% · Schluss 10.12.2026</span><span class="pk-ind-src"><a href="/en/guides/pi-cycle-bottom.html">So funktioniert es</a> · <a href="https://www.bitcoinmagazinepro.com/charts/pi-cycle-top-indicator/" target="_blank" rel="noopener noreferrer">Wert prüfen</a></span></div></div><div class="pk-ind" data-ind="ma"><div class="pk-ind-head"><div class="pk-ind-name">Preis ggü. 200-Wochen-MA<span class="pk-tag pk-tag-auto" data-tag="ma">Auto</span></div><div class="pk-ind-val"><input class="input" id="ind-ma" type="number" inputmode="decimal" min="0.3" max="6" step="0.05" value="0.69" placeholder="automatisch" aria-label="Preis ggü. 200-Wochen-MA"><span class="unit">×</span></div></div><div class="pk-ind-range"><input type="range" id="rng-ma" min="0.3" max="6" step="0.05" value="0.69" aria-label="Preis ggü. 200-Wochen-MA einstellen"><span class="pk-ind-pts" id="pts-ma">0.7 / 14 Pkt.</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">Beitrag</span><div class="pk-ind-track"><i id="bar-ma" style="width:4.7%"></i></div></div><div class="pk-ind-foot"><span id="hint-ma">200-Wochen-MA $68,544 · berechnet (CoinMetrics 1.400 Tage) · 3× oder mehr = überhitzt</span><span class="pk-ind-src"><a href="/en/guides/200-week-moving-average.html">So funktioniert es</a> · <button class="pk-auto-btn" type="button" id="auto-ma">Auto 0.69×</button></span></div></div><div class="pk-ind" data-ind="fng"><div class="pk-ind-head"><div class="pk-ind-name">Fear-&amp;-Greed-Index<span class="pk-tag pk-tag-auto" data-tag="fng">Auto</span></div><div class="pk-ind-val"><input class="input" id="ind-fng" type="number" inputmode="decimal" min="0" max="100" step="1" value="5" placeholder="automatisch" aria-label="Fear &amp; Greed Index value"></div></div><div class="pk-ind-range"><input type="range" id="rng-fng" min="0" max="100" step="1" value="5" aria-label="Fear-&-Greed-Index einstellen"><span class="pk-ind-pts" id="pts-fng">0.0 / 12 Pkt.</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">Beitrag</span><div class="pk-ind-track"><i id="bar-fng" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-fng">Auto · 5 (Extreme Angst) · 12/9</span><span class="pk-ind-src"><a href="/en/guides/fear-greed-index.html">So funktioniert es</a> · <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer">Wert prüfen</a> · <button class="pk-auto-btn" type="button" id="auto-fng">Auto 5</button></span></div></div><div class="pk-ind is-empty" data-ind="nupl"><div class="pk-ind-head"><div class="pk-ind-name">NUPL (Gewinn langfristiger Halter)<span class="pk-tag pk-tag-empty" data-tag="nupl">Nicht gesetzt · ausgeschlossen</span></div><div class="pk-ind-val"><input class="input" id="ind-nupl" type="number" inputmode="decimal" min="-0.5" max="1" step="0.01" value="" placeholder="nicht gesetzt" aria-label="NUPL-Wert (Gewinn langfristiger Halter)"></div></div><div class="pk-ind-range"><input type="range" id="rng-nupl" min="-0.5" max="1" step="0.01" value="-0.5" aria-label="NUPL einstellen"><span class="pk-ind-pts" id="pts-nupl">ausgeschlossen</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">Beitrag</span><div class="pk-ind-track"><i id="bar-nupl" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-nupl">0 oder darunter Kapitulation · 0.75+ überhitzt (LTH-SOPR bestätigt meist)</span><span class="pk-ind-src"><a href="https://www.bitcoinmagazinepro.com/charts/relative-unrealized-profit--loss/" target="_blank" rel="noopener noreferrer">Wert prüfen</a></span></div></div><div class="pk-ind is-empty" data-ind="funding"><div class="pk-ind-head"><div class="pk-ind-name">Futures-Funding (8h)<span class="pk-tag pk-tag-empty" data-tag="funding">Nicht gesetzt · ausgeschlossen</span></div><div class="pk-ind-val"><input class="input" id="ind-funding" type="number" inputmode="decimal" min="-0.05" max="0.2" step="0.005" value="" placeholder="nicht gesetzt" aria-label="Futures-Funding-Wert (8h)"><span class="unit">%</span></div></div><div class="pk-ind-range"><input type="range" id="rng-funding" min="-0.05" max="0.2" step="0.005" value="-0.05" aria-label="Futures-Funding einstellen"><span class="pk-ind-pts" id="pts-funding">ausgeschlossen</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">Beitrag</span><div class="pk-ind-track"><i id="bar-funding" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-funding">0.05%+ bedeutet Überhitzung der Longs · ca. 50% annualisiert</span><span class="pk-ind-src"><a href="https://www.coinglass.com/FundingRate" target="_blank" rel="noopener noreferrer">Wert prüfen</a></span></div></div></div>
+
+        <div class="pk-model-note"><strong>Gewichte</strong> — MVRV Z-Score 20 · Puell Multiple 14 · Pi-Cycle-Top-Verhältnis 14 · 200-Wochen-MA-Multiple 14 · NUPL 14 · Fear &amp; Greed 12 · Funding 12 = 100. <span class="muted">Jeder Indikator wird über seine eigene Spanne auf 0–100 abgebildet und dann gewichtet. Leere Indikatoren werden ausgeschlossen und die übrigen Gewichte auf 100 skaliert. Das ist ein Vergleichswert, keine Wahrscheinlichkeit.</span></div>
+      </div>
+
+      <div class="mt-2">
+        <div class="table-wrap">
+          <table class="data">
+            <caption class="visually-hidden">Indikatorwerte bei den Hochs 2017, 2021 und 2025 und der daraus entstehende Score</caption>
+            <thead>
+              <tr>
+                <th scope="col">Indikator</th>
+                <th scope="col">12/2017</th>
+                <th scope="col">11/2021</th>
+                <th scope="col">10/2025</th>
+                <th scope="col">Diese Seite</th>
+              </tr>
+            </thead>
+            <tbody id="pkRefBody"><tr><td>MVRV Z-Score</td><td class="muted">9.5</td><td class="muted">7.4</td><td class="muted">3.9</td><td><strong>-0.14</strong></td></tr><tr><td>Puell Multiple</td><td class="muted">5.9</td><td class="muted">4.3</td><td class="muted">2.4</td><td><span class="muted">nicht gesetzt</span></td></tr><tr><td>Pi-Cycle-Top-Verhältnis</td><td class="muted">1.08</td><td class="muted">1.05</td><td class="muted">0.95</td><td><strong>0.51</strong></td></tr><tr><td>Preis ggü. 200-Wochen-MA</td><td class="muted">15.2×</td><td class="muted">3.8×</td><td class="muted">2.3×</td><td><strong>0.7×</strong></td></tr><tr><td>Fear-&amp;-Greed-Index</td><td class="muted">—</td><td class="muted">84</td><td class="muted">74</td><td><strong>5</strong></td></tr><tr><td>NUPL (Gewinn langfristiger Halter)</td><td class="muted">0.92</td><td class="muted">0.83</td><td class="muted">0.65</td><td><span class="muted">nicht gesetzt</span></td></tr><tr><td>Futures-Funding (8h)</td><td class="muted">0.20%</td><td class="muted">0.05%</td><td class="muted">0.03%</td><td><span class="muted">nicht gesetzt</span></td></tr></tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Überhitzungs-Score</th>
+                <td><strong id="pkRefScore2017">100</strong></td>
+                <td><strong id="pkRefScore2021">92</strong></td>
+                <td><strong id="pkRefScore2025">65</strong></td>
+                <td id="pkRefScoreNow">9</td>
+              </tr>
+            </tfoot>
+          </table>
+          <div class="table-note">Die Werte früherer Hochs sind ungefähre Lesungen aus öffentlichen Quellen. Anbieter weichen bei MVRV und Puell leicht ab. Das 200-Wochen-MA-Multiple ist direkt aus Bitstamp-Wochenschlusskursen berechnet (15.2× 2017, 3.8× 2021, 2.31× 2025). Die Fear-&amp;-Greed-Reihe beginnt im Februar 2018, daher hat 2017 keinen Wert und der Score dieser Zeile wird über die übrigen Gewichte skaliert. Die Werte 2021 und 2025 sind die höchsten Tageswerte rund um das Hoch (75 bzw. 71 am Hochtag selbst). Der Score dient dem relativen Vergleich — „ist es heißer als damals?“</div>
+        </div>
+        <p class="table-hint">Seitlich wischen, um alle drei Hochs zu vergleichen →</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-fun" id="multiple">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02 · Zyklus-Multiple</span>
+          <h2>Das nächste Hoch über Zyklus-Multiples</h2>
+          <p>Wie weit der Preis von jedem Zyklustief stieg, hat sich in jedem Zyklus geändert. Wenden Sie dieses Multiple auf den nächsten an.</p>
+        </div>
+        <a class="btn btn-sm" href="/en/guides/halving-cycle-timing.html">Einführung ins Zyklus-Timing →</a>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data">
+          <caption class="visually-hidden">Zyklustiefs, Hochs, Multiples und Zeit vom Tief zum Hoch</caption>
+          <thead>
+            <tr>
+              <th scope="col">Zyklus</th>
+              <th scope="col">Tief</th>
+              <th scope="col">Hoch</th>
+              <th scope="col">Tief → Hoch</th>
+              <th scope="col">Multiple</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2011 → 2013</td>
+              <td>$2.05 <span class="tiny muted">11/2011</span></td>
+              <td>$1,163 <span class="tiny muted">12/2013</span></td>
+              <td>~750 Tage</td>
+              <td><span class="pk-mult-bar" style="width:100%"></span>567×</td>
+            </tr>
+            <tr>
+              <td>2015 → 2017</td>
+              <td>$152 <span class="tiny muted">01/2015</span></td>
+              <td>$19,783 <span class="tiny muted">12/2017</span></td>
+              <td>~1.070 Tage</td>
+              <td><span class="pk-mult-bar" style="width:82%"></span>130×</td>
+            </tr>
+            <tr>
+              <td>2018 → 2021</td>
+              <td>$3,122 <span class="tiny muted">12/2018</span></td>
+              <td>$69,000 <span class="tiny muted">11/2021</span></td>
+              <td>~1.060 Tage</td>
+              <td><span class="pk-mult-bar" style="width:47%"></span>22.1×</td>
+            </tr>
+            <tr>
+              <td>2022 → 2025</td>
+              <td>$15,476 <span class="tiny muted">11/2022</span></td>
+              <td>$126,080 <span class="tiny muted">10/2025</span></td>
+              <td>~1.050 Tage</td>
+              <td><span class="pk-mult-bar" style="width:35%"></span>8.1×</td>
+            </tr>
+            <tr class="is-current">
+              <td><strong>2026 → ?</strong> <span class="badge badge-btc">laufend</span></td>
+              <td id="multLowCell">$40,832</td>
+              <td class="muted">nächstes Hoch</td>
+              <td class="muted">—</td>
+              <td class="muted">—</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="table-note">Multiples werden <strong>vom Tief zum Hoch</strong> gemessen. Der Rückgang von 567× auf 130×, 22× und 8.1× zeigt, wie viel mehr Kapital jedes weitere Multiple erfordert, je größer der Markt wird.</div>
+      </div>
+      <p class="table-hint">Seitlich wischen, um die Dauern zu sehen →</p>
+
+      <div class="grid grid-2 mt-2">
+        <div class="card">
+          <div class="field-row">
+            <div class="field">
+              <label for="multLow">Referenztief (USD)</label>
+              <input class="input" id="multLow" type="number" inputmode="decimal" min="100" step="1" value="40832">
+            </div>
+            <div class="field">
+              <label for="multValue">Angenommenes Multiple</label>
+              <input class="input" id="multValue" type="number" inputmode="decimal" min="1" max="50" step="0.1" value="3.0">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Voreinstellungen</label>
+            <div class="pk-presets" role="group" aria-label="Multiple-Voreinstellungen">
+              <button class="pk-preset" type="button" data-mult="2">Konservativ 2.0×</button>
+              <button class="pk-preset" type="button" data-mult="3">Basis 3.0×</button>
+              <button class="pk-preset" type="button" data-mult="4">Bull 4.0×</button>
+            </div>
+            <p class="help">Diese liegen weit unter den historischen 8–567×, weil die Multiples weiter schrumpfen. Um das 8.1× des letzten Zyklus zu nutzen, geben Sie 8.1 ein.</p>
+          </div>
+
+          <div class="field">
+            <label>Tief laden</label>
+            <div class="pk-inline-btns">
+              <button class="btn btn-sm" id="multUseCycleLow" type="button">Zyklustief ($40,832)</button>
+              <button class="btn btn-sm btn-ghost" id="multUseNow" type="button">Live-Preis</button>
+            </div>
+          </div>
+
+          <p class="small muted mb-0">Ein tieferes Tief bedeutet bei gleichem Multiple ein niedrigeres Hoch. Aktualisieren Sie den Wert, wenn ein neues Tief entsteht.</p>
+        </div>
+
+        <div class="card">
+          <div class="result-label">Prognostizierter Hochpreis</div>
+          <div class="big-money" id="multTargetUsd">$122,496</div>
+          <div class="big-money-sub" id="multTargetKrw">3.0× des Zyklustiefs</div>
+
+          <div class="mt-2">
+            <div class="kv"><span>Multiple vom Tief</span><span id="multOutValue">3.0×</span></div>
+            <div class="kv"><span>Potenzial vom Live-Preis</span><span id="multUpside">+153.1%</span></div>
+            <div class="kv"><span>Abstand zum Ziel (1 BTC)</span><span id="multGap">$74,090</span></div>
+            <div class="kv"><span>Fortschritt zum Ziel</span><span id="multProgress">39.5%</span></div>
+          </div>
+
+          <div class="goal-banner mt-2" id="multBanner">
+            <div><strong id="multBannerTitle">Basisszenario</strong> <span id="multBannerDesc">3.0× des Tiefs — die Hälfte oder weniger des Multiples im letzten Zyklus.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+      <div class="card comic-card" id="comic-share">
+        <div class="comic-head">
+          <div>
+            <span class="eyebrow">Zeitkapsel, nur zum Spaß</span>
+            <h3>Diese Prognose als Comic behalten</h3>
+            <p class="small muted mb-0" id="comicHint">Ändern Sie das Multiple, ändern sich Szene und Sprechblase mit.</p>
+          </div>
+          <span class="comic-tier" id="comicTier">Hoffnungszone · 3.0×</span>
+        </div>
+        <div class="comic-tiers" id="comicTiers"><span data-tier="1">1.5× oder weniger · ruhig</span> <span data-tier="2">1.5–2.5× · hoffnungsvoll</span> <span data-tier="3">2.5–4× · stark</span> <span data-tier="4">über 4× · Mondschuss</span></div>
+        <div class="comic-stage">
+          <canvas id="comicCanvas" width="1080" height="1080" aria-label="Comic-Vorschau, die sich mit dem prognostizierten Multiple ändert"></canvas>
+        </div>
+        <div class="comic-actions" id="comicActions">
+          <button class="btn btn-sm btn-primary" type="button" data-comic="share">Bild teilen</button>
+          <button class="btn btn-sm" type="button" data-comic="square">1:1 für Instagram speichern</button>
+          <button class="btn btn-sm" type="button" data-comic="wide">Breit speichern</button>
+          <button class="btn btn-sm" type="button" data-comic="threads">Auf Threads posten</button>
+          <button class="btn btn-sm" type="button" data-comic="facebook">Auf Facebook teilen</button>
+          <button class="btn btn-sm btn-ghost" type="button" data-comic="caption">Bildtext kopieren</button>
+        </div>
+        <p class="comic-note" id="comicNote" role="status" aria-live="polite"></p>
+      </div>
+
+  <section class="section" id="extension">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">03 · Fibonacci-Extension</span>
+          <h2>Fibonacci-Extension-Ziele</h2>
+          <p>Geben Sie das vorherige Hoch und das Zyklustief ein, um 1.272–2.618-Extensions in USD zu erhalten.</p>
+        </div>
+        <a class="btn btn-sm" href="/en/guides/fibonacci-retracement.html">Einführung in Fibonacci →</a>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="field-row">
+            <div class="field">
+              <label for="fibPeak">Vorheriges Hoch (USD)</label>
+              <input class="input" id="fibPeak" type="number" inputmode="decimal" min="1" step="1" value="126080">
+            </div>
+            <div class="field">
+              <label for="fibLow">Zyklustief (USD)</label>
+              <input class="input" id="fibLow" type="number" inputmode="decimal" min="1" step="1" value="40832">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Extension-Set</label>
+            <div class="seg" role="radiogroup" aria-label="Extension-Set">
+              <label><input type="radio" name="fibSet" value="main" checked><span>1.272 – 2.618</span></label>
+              <label><input type="radio" name="fibSet" value="wide"><span>3.0 · 4.236</span></label>
+            </div>
+            <p class="help">Extension = Tief + (Hoch − Tief) × Verhältnis. 1.0 ist das vorherige Hoch.</p>
+          </div>
+
+          <div class="pk-inline-btns">
+            <button class="btn btn-sm" id="fibUseCycle" type="button">Werte dieses Zyklus verwenden</button>
+            <button class="btn btn-sm btn-ghost" id="fibReset" type="button">Zurücksetzen</button>
+          </div>
+          <ul class="pk-fib-legend small muted">
+            <li><strong>1.0</strong> — das vorherige Hoch, die Basislinie.</li>
+            <li><strong>1.618</strong> — der goldene Schnitt; das übliche erste Ziel in einem Trend.</li>
+            <li><strong>2.618</strong> — oft die letzte Referenz in einem starken Zyklus.</li>
+          </ul>
+          <p class="small muted mt-2 mb-0">Alle Werte in USD.</p>
+        </div>
+
+        <div class="card">
+<div class="fib-ladder" id="fibRows"><div class="fib-row"><span class="lvl">1.272×<small>+208.4%</small></span><span class="bar" style="width:56.5%"></span><span class="price">$149,267<small>+208.4%</small></span></div><div class="fib-row"><span class="lvl">1.414×<small>+233.4%</small></span><span class="bar" style="width:61.1%"></span><span class="price">$161,373<small>+233.4%</small></span></div><div class="fib-row is-golden"><span class="lvl is-golden">1.618×<small>+269.3%</small></span><span class="bar" style="width:67.7%"></span><span class="price">$178,763<small>+269.3%</small></span></div><div class="fib-row"><span class="lvl">2×<small>+336.6%</small></span><span class="bar" style="width:80.0%"></span><span class="price">$211,328<small>+336.6%</small></span></div><div class="fib-row"><span class="lvl">2.618×<small>+445.4%</small></span><span class="bar" style="width:100.0%"></span><span class="price">$264,011<small>+445.4%</small></span></div></div>
+          <p class="small muted mt-2 mb-0" id="fibNote">Das 1.618-Niveau (goldener Schnitt) liegt bei $178,763. Extension-Ziele sind Referenzniveaus für den Fall, dass ein Trend weiterläuft; sie werden nicht garantiert erreicht.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 04 · Gold × BTC ============================ -->
+  <section class="section" id="gold-btc">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">04 · Gold × BTC</span>
+          <h2>Das nächste Hoch über Gold und Bitcoin lesen</h2>
+          <p>Der Abstand zwischen dem Goldhoch und dem Bitcoinhoch, wie viele Unzen Gold ein Bitcoin kauft und wie viel von Golds Marktwert Bitcoin hält — drei Anzeigen für das nächste Hoch auf einem Bildschirm.</p>
+        </div>
+        <span class="badge" id="gbGoldBadge">Referenzdaten</span>
+      </div>
+
+      <div class="card mt-2" id="gbLag">
+        <div class="section-head">
+          <div>
+            <h3>① Gold bewegt sich zuerst, Bitcoin folgt</h3>
+            <p class="small muted">Gold macht ein neues Hoch → Nachfrage nach Sicherheit und Liquidität → Risikobereitschaft kehrt zurück → Bitcoin steigt. Gold- und Bitcoin-Preise sind auf derselben Zeitachse gezeichnet, mit dem Abstand ihrer Hochs direkt im Chart.</p>
+          </div>
+        </div>
+
+        <div class="gb-now" id="gbNow">
+          <div class="gb-now-k">Wo wir jetzt stehen</div>
+          <p class="gb-now-head" id="gbNowHead">—</p>
+          <div class="gb-meter">
+            <div class="gb-meter-bar"><i id="gbProgBar" style="width:0%"></i><span class="gb-meter-dot" id="gbProgDot"></span></div>
+            <div class="gb-meter-scale"><span>Goldrekord · Tag 0</span><span id="gbProgMedianMark">Median 495 Tage</span></div>
+          </div>
+          <div class="gb-now-grid">
+            <div class="gb-now-cell is-gold"><span>Gold jetzt</span><b id="gbProgGold">—</b><small id="gbProgGoldSub">—</small></div>
+            <div class="gb-now-cell is-btc"><span>Bitcoin jetzt</span><b id="gbProgBtc">—</b><small id="gbProgBtcSub">—</small></div>
+            <div class="gb-now-cell"><span>Goldrekord</span><b>$5,478</b><small>Schluss 29.01.2026</small></div>
+            <div class="gb-now-cell"><span>Bitcoinrekord</span><b>$126,080</b><small>06.10.2025</small></div>
+          </div>
+        </div>
+
+        <div class="gb-flow" aria-hidden="true"><span>Gold macht ein neues Hoch</span><i>→</i><span>Nachfrage nach Sicherheit und Liquidität</span><i>→</i><span>Risikobereitschaft kehrt zurück</span><i>→</i><span>Bitcoin-Rally</span></div>
+
+        <div class="gb-graph-head">
+          <h4>Gold- und Bitcoin-Preise — jeder Zyklus überlagert</h4>
+          <p class="small muted">Die Goldlinie ist Gold, die blaue Linie Bitcoin. Jeder Kreis markiert das Hoch des jeweiligen Assets, die schattierte Spanne zwischen den Kreisen ist der Abstand.</p>
+        </div>
+        <div class="seg gb-tabs" role="radiogroup" aria-label="Zyklus wählen" id="gbCycleTabs">
+          <label><input type="radio" name="gbCycle" value="c2011"><span>2011–13 · 820 Tage</span></label>
+          <label><input type="radio" name="gbCycle" value="c2016"><span>2016–17 · 529 Tage</span></label>
+          <label><input type="radio" name="gbCycle" value="c2020"><span>2020–21 · 461 Tage</span></label>
+          <label><input type="radio" name="gbCycle" value="c2024" checked><span>2024–26 · jetzt</span></label>
+        </div>
+        <div class="gb-legend" id="gbCycleLegend"></div>
+        <div class="chart-box gb-chart gb-cycle-chart" id="gbCycleChart" role="img" aria-label="Gold- und Bitcoin-Kurven je Zyklus mit dem Abstand zwischen den beiden Hochs"></div>
+        <p class="gb-cycle-line" id="gbCycleLine">—</p>
+        <ol class="gb-lag-list" id="gbLagList"></ol>
+        <p class="small muted mt-2 mb-0">Chart-Preise sind Tagesschlusskurse: COMEX-Goldfutures (GC=F) und der Durchschnitt der großen Bitcoin-Börsen. Der Abstand ist die Zahl der Tage zwischen den beiden Hochs. Frühere Abstände sind ein Referenzmuster und wiederholen sich nicht in jedem Zyklus gleich.</p>
+      </div>
+      <div class="grid grid-2 mt-2">
+        <div class="card">
+          <h3>② BTC / Gold — wie viele Unzen ist ein Bitcoin?</h3>
+          <p class="small muted">Reihen Sie das Verhältnis bei jedem früheren Hoch ein, können Sie das nächste in Unzen Gold lesen.</p>
+
+          <div class="field mt-2">
+            <label for="gbGoldOz">Goldpreis je Unze (USD)</label>
+            <input class="input" id="gbGoldOz" type="number" inputmode="decimal" min="100" max="20000" step="0.01" value="3752" aria-label="Goldpreis je Unze in USD">
+            <p class="help" id="gbGoldSrc">CoinGecko-Kurs für PAX Gold wird geladen.</p>
+          </div>
+
+          <div class="gb-kv">
+            <div><span>Verhältnis jetzt</span><b><span id="gbRatioNow">—</span> oz</b></div>
+            <div><span>Hoch 11/2021</span><b>36.3 oz</b></div>
+            <div><span>Hoch 10/2025</span><b>31.8 oz</b></div>
+          </div>
+          <p class="small muted mt-1 mb-0" id="gbRatioHint">—</p>
+
+          <div class="field mt-2">
+            <label>Zielverhältnis (Unzen Gold je Bitcoin)</label>
+            <div class="seg" role="radiogroup" aria-label="Zielverhältnis">
+              <label><input type="radio" name="gbRatio" value="30" checked><span>30 oz</span></label>
+              <label><input type="radio" name="gbRatio" value="36"><span>36 oz · Hoch 2021</span></label>
+              <label><input type="radio" name="gbRatio" value="45"><span>45 oz</span></label>
+              <label><input type="radio" name="gbRatio" value="50"><span>50 oz</span></label>
+              <label><input type="radio" name="gbRatio" value="custom"><span>Eigener Wert</span></label>
+            </div>
+            <input class="input mt-1" id="gbRatioCustom" type="number" inputmode="decimal" min="1" max="200" step="0.1" value="36.3" aria-label="Eigenes Zielverhältnis in Unzen" hidden>
+          </div>
+
+          <div class="gb-answer">
+            <div class="gb-answer-k">Bitcoin-Preis bei einem Ziel von <b id="gbRatioTarget">30</b> oz</div>
+            <div class="big-money" id="gbTargetPrice">$—</div>
+            <div class="big-money-sub" id="gbTargetSub">—</div>
+          </div>
+          <p class="small muted mt-2 mb-0" id="gbFormula">Verhältnis = Bitcoin-Preis ÷ Goldpreis je Unze</p>
+        </div>
+
+        <div class="card chart-card">
+          <div class="section-head">
+            <div>
+              <h3>Das Verhältnis bei früheren Zyklushochs</h3>
+              <p class="small muted">Jeder Balken zeigt, wie viele Unzen Gold ein Bitcoin zu jenem Hoch kaufte.</p>
+            </div>
+          </div>
+          <div class="chart-legend" id="gbLegend"></div>
+          <div class="chart-box gb-chart" id="gbChart" role="img" aria-label="Balkendiagramm des BTC/Gold-Verhältnisses bei den Hochs 2017, 2021, 2025 und heute"></div>
+          <div class="table-wrap mt-1">
+            <table class="data gb-table">
+              <thead>
+                <tr><th scope="col">Wann</th><th scope="col">BTC/Gold</th><th scope="col">Kontext</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2017.12</td><td class="mono">15.6 oz</td><td>Erstes Mainstream-Hoch</td></tr>
+                <tr><td>2021.11</td><td class="mono">36.3 oz</td><td>Am teuersten gegenüber Gold</td></tr>
+                <tr><td>2025.10</td><td class="mono">31.8 oz</td><td>BTC $126,080 · Gold $3,961</td></tr>
+                <tr><td>Jetzt</td><td class="mono" id="gbRowNow">—</td><td id="gbRowNowSub">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small muted mt-1 mb-0">Die Verhältnisse 2017 und 2021 sind Näherungen aus den Bitcoin- und Goldpreisen jener Hochs; Oktober 2025 nutzt das Allzeithoch von $126,080 und Gold bei $3,961. Das aktuelle Verhältnis wird aus dem Goldpreis oben und dem Live-Bitcoin-Preis neu berechnet.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2 mt-2">
+        <div class="card">
+          <h3>③ Anteil von Bitcoin am Marktwert von Gold</h3>
+          <p class="small muted">Alles Gold über der Erde sind etwa 216.000 Tonnen oder 6,94 Milliarden Feinunzen. Setzen Sie das ins Verhältnis zur Bitcoin-Marktkapitalisierung: Steigt der Anteil, ist Geld von Gold nach Bitcoin gewandert.</p>
+
+          <div class="gb-kv">
+            <div><span>Marktwert von Gold</span><b id="gbGoldCap">—</b></div>
+            <div><span>Marktwert von Bitcoin</span><b id="gbBtcCap">—</b></div>
+            <div><span>Anteil von Bitcoin</span><b id="gbShareNow">—</b></div>
+          </div>
+
+          <div class="gb-meter" aria-hidden="true">
+            <div class="gb-meter-bar"><i id="gbShareBar" style="width:0%"></i></div>
+            <div class="gb-meter-scale"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+          </div>
+          <p class="small muted mb-0" id="gbShareHint">—</p>
+
+          <div class="field mt-2">
+            <label>Zielanteil</label>
+            <div class="gb-chips" id="gbSharePresets">
+              <button class="gb-chip is-active" type="button" data-share="10">10% · Hoch-Niveau</button>
+              <button class="gb-chip" type="button" data-share="15">15%</button>
+              <button class="gb-chip" type="button" data-share="25">25%</button>
+              <button class="gb-chip" type="button" data-share="50">50%</button>
+              <button class="gb-chip" type="button" data-share="100">Gold überholen 100%</button>
+            </div>
+            <div class="gb-custom-row mt-1">
+              <label class="small muted" for="gbShareCustom">Eigener Wert</label>
+              <input class="input" id="gbShareCustom" type="number" inputmode="decimal" min="0.1" max="500" step="0.1" placeholder="e.g. 7.5" aria-label="Eigener Zielanteil in Prozent">
+              <span class="unit">%</span>
+            </div>
+          </div>
+
+          <div class="gb-answer">
+            <div class="gb-answer-k">Bitcoin-Preis bei <b id="gbShareTarget">10</b>% von Golds Marktwert</div>
+            <div class="big-money" id="gbSharePrice">$—</div>
+            <div class="big-money-sub" id="gbShareSub">—</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Preis nach Anteil an Gold</h3>
+          <p class="small muted">Golds Marktwert nutzt den Goldpreis oben; das Bitcoin-Angebot wird mit rund <span id="gbSupply">20.12M</span> Coins angesetzt.</p>
+          <div class="table-wrap">
+            <table class="data gb-table" id="gbShareTable">
+              <thead>
+                <tr><th scope="col">Anteil an Gold</th><th scope="col">Bitcoin-Preis</th><th scope="col">ggü. jetzt</th></tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="3">Berechnung…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small muted mt-1 mb-0">Ein höherer Goldpreis hebt auch Golds Marktwert, daher ergibt derselbe Anteil einen anderen Bitcoin-Preis.</p>
+        </div>
+      </div>
+
+      <p class="small muted mt-2 mb-0">Frühere Verhältnisse und Marktwert-Vergleiche sind Referenzszenarien. Sie garantieren kein künftiges Hoch.</p>
+    </div>
+  </section>
+
+  <section class="section" id="exit">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">05 · Gewinnmitnahme</span>
+          <h2>Simulator für stufenweise Gewinnmitnahme</h2>
+          <p>Geben Sie Menge und drei Ziele ein, um den Erlös je Stufe und den durchschnittlichen Verkaufspreis zu sehen.</p>
+          <p class="small muted mt-1 mb-0"><a href="/en/guides/profit-taking-playbook.html">Das 3-Stufen-Playbook lesen →</a></p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="field">
+            <label for="exitQty">Gehaltene Menge (BTC)</label>
+            <div class="slider-row">
+              <input type="range" id="exitQtyRange" min="0.01" max="10" step="0.01" value="1" aria-label="Menge anpassen">
+              <input class="input" id="exitQty" type="number" inputmode="decimal" min="0" max="1000" step="0.01" value="1">
+            </div>
+            <p class="help">Zwei Nachkommastellen sind erlaubt, z. B. 0.35 BTC.</p>
+          </div>
+
+          <div class="pk-lots">
+            <div class="pk-lots-head"><span>Stufe</span><span>Ziel (USD)</span><span>Gewicht (%)</span></div>
+            <div class="pk-lot"><span class="pk-lot-no">T1</span> <input class="input" id="exitP1" type="number" inputmode="decimal" min="1" step="100" value="150000" aria-label="Erstes Ziel"> <input class="input" id="exitW1" type="number" inputmode="numeric" min="0" max="100" step="5" value="30" aria-label="Erstes Gewicht"></div>
+            <div class="pk-lot"><span class="pk-lot-no">T2</span> <input class="input" id="exitP2" type="number" inputmode="decimal" min="1" step="100" value="180000" aria-label="Zweites Ziel"> <input class="input" id="exitW2" type="number" inputmode="numeric" min="0" max="100" step="5" value="30" aria-label="Zweites Gewicht"></div>
+            <div class="pk-lot"><span class="pk-lot-no">T3</span> <input class="input" id="exitP3" type="number" inputmode="decimal" min="1" step="100" value="220000" aria-label="Drittes Ziel"> <input class="input" id="exitW3" type="number" inputmode="numeric" min="0" max="100" step="5" value="30" aria-label="Drittes Gewicht"></div>
+          </div>
+          <p class="help" id="exitWeightNote">Die drei Gewichte ergeben zusammen <strong>90%</strong>. Der Rest bleibt investiert.</p>
+
+          <div class="pk-inline-btns">
+            <button class="btn btn-sm" id="exitFillFib" type="button">Mit Extensions füllen (1.618 · 2.0 · 2.618)</button>
+            <button class="btn btn-sm btn-ghost" id="exitReset" type="button">Zurücksetzen</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="result-label">Gesamterlös aus den gestaffelten Verkäufen</div>
+          <div class="big-money" id="exitTotalUsd">$165,000</div>
+          <div class="big-money-sub" id="exitTotalKrw">Ø $183,333</div>
+
+          <div class="mt-2">
+            <div class="kv"><span>Durchschnittlicher Verkaufspreis</span><span id="exitAvg">$183,333</span></div>
+            <div class="kv"><span>Verkauft / verbleibend</span><span id="exitQtyOut">0.9000 / 0.1000 BTC</span></div>
+            <div class="kv"><span>Wert des Verbleibenden (live)</span><span id="exitRemainValue">$4,841</span></div>
+            <div class="kv"><span>Gegenüber alles jetzt verkaufen</span><span id="exitVsNow">+$121,435</span></div>
+          </div>
+
+          <div class="goal-banner mt-2" id="exitBanner">
+            <div><strong id="exitBannerTitle">90% zu durchschnittlich $183,333 verkaufen</strong> <span id="exitBannerDesc">Setzt voraus, dass jedes Ziel erreicht wird. Sonst fällt der tatsächliche Erlös niedriger aus.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap mt-2">
+        <table class="data">
+          <caption class="visually-hidden">Gestaffelter Verkauf: Ziel, verkaufte Menge, Erlös und Anteil am Gesamterlös</caption>
+          <thead>
+            <tr>
+              <th scope="col">Stufe</th>
+              <th scope="col">Ziel</th>
+              <th scope="col">Verkaufte Menge</th>
+              <th scope="col">Erlös (USD)</th>
+              <th scope="col">Anteil am Gesamterlös</th>
+            </tr>
+          </thead>
+          <tbody id="exitRows"><tr><td>T1</td><td>$150,000</td><td>0.3000 BTC</td><td>$45,000</td><td>27.3%</td></tr><tr><td>T2</td><td>$180,000</td><td>0.3000 BTC</td><td>$54,000</td><td>32.7%</td></tr><tr><td>T3</td><td>$220,000</td><td>0.3000 BTC</td><td>$66,000</td><td>40.0%</td></tr></tbody>
+        </table>
+        <div class="table-note">Setzt voraus, dass jedes Ziel erreicht wird. Gebühren, Steuern und Wechselkurs sind nicht enthalten.</div>
+      </div>
+      <p class="table-hint">Seitlich wischen, um alle Spalten zu sehen →</p>
+    </div>
+  </section>
+
+  <section class="section" id="formula">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Formel &amp; Lesart</span>
+          <h2>Wie Score und Ziele berechnet werden</h2>
+          <p>Die Gewichte, das Multiple und die Extension-Formel, ausgeschrieben, damit Sie den Bildschirm von Hand nachrechnen können.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>① Formeln</h3>
+          <p class="small muted mb-0">Überhitzungs-Score (nur eingegebene Indikatoren)</p>
+          <p class="mono small">Σ(Indikator-Score × Gewicht) ÷ ΣGewichte</p>
+          <p class="small muted mb-0">Gewichte</p>
+          <p class="mono small">MVRV 20 · Puell 14 · Pi Cycle 14 ·<br>200-W-MA 14 · NUPL 14 · Fear &amp; Greed 12 · Funding 12</p>
+          <p class="small muted mb-0">Kursziel über Zyklus-Multiple</p>
+          <p class="mono small">Zyklustief × Multiple</p>
+          <p class="small muted mb-0">Fibonacci-Extension</p>
+          <p class="mono small mb-0">Tief + (Hoch − Tief) × 1.618</p>
+        </div>
+
+        <div class="card">
+          <h3>② Rechenbeispiel</h3>
+          <div class="kv"><span>Zyklustief (05.12.2026)</span><span>$40,832</span></div>
+          <div class="kv"><span>3×-Szenario</span><span>$40,832 × 3 = $122,496</span></div>
+          <div class="kv"><span>1.618-Extension</span><span>40,832 + 85,248 × 1.618 = $178,763</span></div>
+          <div class="kv"><span>Nur Fear &amp; Greed + 200-W-MA</span><span>skaliert auf Gewicht 26</span></div>
+          <p class="small muted mt-2 mb-0">Je weniger Indikatoren eingegeben sind, desto stärker werden die übrigen Gewichte skaliert. Lesen Sie den Score immer zusammen damit, <strong>wie viele Indikatoren er abdeckt</strong>.</p>
+        </div>
+
+        <div class="card">
+          <h3>③ Wo die Deutung schiefgeht</h3>
+          <ul class="small muted">
+            <li><strong>Ein Score aus 2/7 ist nicht mit einem 7/7-Score früherer Hochs vergleichbar.</strong> Bis die übrigen eingegeben sind, ist er eine Teil-Lesung.</li>
+            <li><strong>Das Zyklus-Multiple schrumpft weiter.</strong> 567 → 130 → 22 → 8.1×. Ein 3× ist eine Annahme, kein Ziel.</li>
+            <li><strong>Ein Extension-Niveau ist keine Prognose.</strong> Nichts garantiert, dass der Preis dort stoppt.</li>
+            <li><strong>Abgerufene und handeingegebene Werte haben unterschiedliche Zeitstempel.</strong> Prüfen Sie die Zeile „aktualisiert am“ neben dem Score.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout mt-2">
+        <h3>Nächstes Werkzeug</h3>
+        <p>Ob dies noch ein Boden ist, bewertet das <a href="/de/bottom.html">Bodenähnlichkeits-Dashboard</a> mit acht Indikatoren auf dieselbe Weise. Die Zeit seit dem Hoch steht auf der Seite <a href="/de/halving.html">Halving-Zyklus</a>, und die Verkaufsregeln im <a href="/en/guides/profit-taking-playbook.html">Guide zur stufenweisen Gewinnmitnahme</a> sowie im <a href="/en/strategies.html">Strategie-Backtester</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">FAQ</span>
+          <h2>Häufige Fragen</h2>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Wie wird der Überhitzungs-Score berechnet?</h3>
+          <p class="small muted mb-0">Sieben Indikatoren werden über ihre eigenen Spannen auf 0–100 abgebildet und gewichtet: MVRV 20, Puell 14, Pi Cycle 14, 200-Wochen-MA 14, NUPL 14, Fear &amp; Greed 12, Funding 12. Leere Indikatoren werden ausgeschlossen und die übrigen Gewichte auf 100 skaliert. Nahe 100 heißt, die Bedingungen ähneln früheren Hochs; es ist keine statistische Wahrscheinlichkeit und kein Kauf-/Verkaufssignal.</p>
+        </div>
+        <div class="card">
+          <h3>Welchen Wert hatte der Score bei früheren Hochs?</h3>
+          <p class="small muted mb-0">Etwa 100 im Dezember 2017, 92 im November 2021 und 65 im Oktober 2025, jeweils mit allen sieben Indikatoren. 2025 zeigt, dass ein Top auch mit kühleren Indikatoren entstehen kann; kein einzelner Score bestätigt ein Hoch.</p>
+        </div>
+        <div class="card">
+          <h3>Sind MVRV und Pi Cycle live?</h3>
+          <p class="small muted mb-0">Nicht in Echtzeit. Der MVRV Z-Score (Marktkap. vs. realisierte Kap.), das Pi-Cycle-Verhältnis (111 Tage ÷ 350 Tage × 2) und das 200-Wochen-MA-Multiple kommen aus den Referenzdaten der Seite, die einmal täglich aus dem letzten Tagesschluss aktualisiert werden. Fear &amp; Greed wird beim Laden von einer öffentlichen API geholt. <strong>Puell, NUPL und Funding werden eingegeben</strong> und bleiben außerhalb des Scores, bis sie gefüllt sind; die Seite zeigt, wie viele der sieben Indikatoren der Score verwendet.</p>
+        </div>
+        <div class="card">
+          <h3>Woher kommt das 3×-Multiple?</h3>
+          <p class="small muted mb-0">Die Multiples vom Tief zum Hoch waren 567×, 130×, 22.1× und 8.1× — sie schrumpfen, je größer der Markt wird. Das Werkzeug bietet Szenarien mit 2×, 3× und 4×. Um das Multiple des letzten Zyklus zu nutzen, geben Sie 8.1 ein.</p>
+        </div>
+        <div class="card">
+          <h3>Wie wird die 1.618-Extension berechnet?</h3>
+          <p class="small muted mb-0">Tief + (Hoch − Tief) × 1.618. Mit einem Hoch von $126,080 und einem Tief von $40,832: <span class="mono">40,832 + 85,248 × 1.618 = $178,763</span>.</p>
+        </div>
+        <div class="card">
+          <h3>Sollte ich dem Ergebnis vertrauen?</h3>
+          <p class="small muted mb-0">Nein. Das Werkzeug berechnet Bedingungen, die bei früheren Hochs zu sehen waren, plus Ihre Annahmen; es prognostiziert keinen Preis. Indikatorwerte unterscheiden sich je Anbieter und aktualisieren langsam. Die Entscheidung und das Risiko liegen bei Ihnen.</p>
+        </div>
+      
+        <div class="card">
+          <h3>Wie prüfe ich den heutigen Fear-&-Greed-Wert?</h3>
+          <p class="small muted mb-0">Zwei der sieben Indikatoren — der Fear-&-Greed-Index und das 200-Wochen-MA-Multiple — laden automatisch von alternative.me und aus Preisdaten. Sie aktualisieren beim Öffnen der Seite; ein veralteter Wert wird mit dem Zeitpunkt der letzten Bestätigung angezeigt.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-hidden="true"></div>
+
+    <div class="disclaimer-box"><strong>Keine Anlageberatung</strong> — Dieses Dashboard ist ein Rechner nur zur Information und keine Kauf- oder Verkaufsempfehlung. Der Überhitzungs-Score vergleicht heute mit Indikatorbedingungen früherer Hochs; er ist keine statistische Wahrscheinlichkeit und prognostiziert oder garantiert keinen Preis. MVRV Z-Score, Pi-Cycle-Verhältnis und 200-Wochen-MA-Multiple kommen aus den täglichen Referenzdaten der Seite, Fear &amp; Greed aus einer öffentlichen API; Puell, NUPL und Funding sind manuell, leere Indikatoren werden ausgeschlossen. Krypto-Werte sind hochriskant, Sie können Ihr gesamtes Kapital verlieren. <a href="/de/about.html#disclaimer">Vollständiger Haftungshinweis</a></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/de/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+        <p>Kostenlose Werkzeuge und Guides, um den Bitcoin-Zyklus in Zahlen zu lesen. Kein Kaufsignal — ein Rechner, damit Sie selbst entscheiden können.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Werkzeuge</h4>
+        <ul>
+          <li><a href="/de/bottom.html">Boden-Dashboard</a></li>
+          <li><a href="/de/cashflow.html">Cashflow-Rechner</a></li>
+          <li><a href="/en/why-bitcoin.html">Warum Bitcoin</a></li>
+          <li><a href="/en/strategies.html">Strategien &amp; Backtest</a></li>
+          <li><a href="/de/bottom.html#mdd">Drawdown-Rechner</a></li>
+          <li><a href="/de/bottom.html#fibonacci">Fibonacci-Rechner</a></li>
+          <li><a href="/de/halving.html">Halving &amp; Zyklus</a></li>
+          <li><a href="/en/altcoins.html">Altcoins Top 30</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Seite</h4>
+        <ul>
+          <li><a href="/en/guides/">Guides</a></li>
+          <li><a href="/de/about.html">Über die Seite &amp; Datenquellen</a></li>
+          <li><a href="/contact.html">Kontakt</a></li>
+          <li><a href="/de/privacy.html">Datenschutzerklärung</a></li>
+          <li><a href="/de/terms.html">Nutzungsbedingungen</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">Nur zu Informationszwecken, keine Anlageberatung. Preise können verzögert oder ungenau sein. © <span data-year>2026</span> BT Cycle. Alle Rechte vorbehalten.</p>
+    <div class="footer-bottom"><span>Daten: CoinGecko · Coinbase-Tageskerzen · alternative.me · frühere Werte aus öffentlichen Quellen zusammengestellt</span> <span><a href="/de/privacy.html">Datenschutz</a> · <a href="/de/about.html">Betreiber</a></span></div>
+  </div>
+</footer>
+
+<script src="assets/js/common.js" defer></script>
+<script src="/assets/js/fx.js" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
+<script src="assets/js/btc-data.js" defer></script>
+<script src="assets/js/peak.js" defer></script>
+<script src="assets/js/gold-btc.js" defer></script>
+<script src="assets/js/sns-share.js" defer></script>
+<script src="assets/js/peak-comic.js" defer></script>
+</body>
+</html>

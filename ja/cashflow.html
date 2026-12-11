@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>毎月の配当キャッシュフロー目標計算機（USD・税引後） | BT Cycle</title>
+<meta name="description" content="毎月の目標キャッシュフローから、利回り3〜6%で必要な元本を税引後で逆算。現在のポートフォリオと毎月の積立から到達時期を年ごとに予測し、DRIP効果も比較できます。">
+<meta name="keywords" content="配当 キャッシュフロー, 毎月の収入, 配当計算機, 4パーセントルール, 必要元本, DRIP, 401k, ロスIRA">
+<meta name="author" content="キム・チヨン（金致鎔） | BT Cycle 運営">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/ja/cashflow.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/cashflow.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/cashflow.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/cashflow.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/cashflow.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/cashflow.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="毎月の配当キャッシュフロー計算機 | BT Cycle">
+<meta property="og:description" content="目標キャッシュフローから税引後の必要元本、利回り比較、DRIP付きの年次予測まで。">
+<meta property="og:url" content="https://www.bitcyclelab.com/ja/cashflow.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dividend &amp; Monthly Cashflow Calculator">
+<meta name="twitter:description" content="Work back from a target monthly income to the capital you need at each yield, after tax, with a DRIP projection and a year-by-year table. Free.">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.bitcyclelab.com/ja/#website",
+      "url": "https://www.bitcyclelab.com/ja/",
+      "name": "BT Cycle",
+      "inLanguage": "ja",
+      "description": "Free Bitcoin cycle dashboards and calculators"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.bitcyclelab.com/ja/cashflow.html#app",
+      "name": "Dividend & Monthly Cashflow Calculator",
+      "url": "https://www.bitcyclelab.com/ja/cashflow.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Works back from a target monthly cashflow to the principal needed at 3–6% yields, with a configurable tax rate, a DRIP projection chart and a year-by-year table.",
+      "featureList": [
+        "Target monthly cashflow → required capital",
+        "Yield comparison at 3–6%",
+        "Configurable tax rate",
+        "DRIP on/off comparison",
+        "Year-by-year projection chart"
+      ],
+      "author": {
+        "@id": "https://www.bitcyclelab.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.bitcyclelab.com/ja/#website"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.bitcyclelab.com/#person",
+      "name": "Chiyong Kim",
+      "alternateName": "김치용",
+      "url": "https://www.bitcyclelab.com/ja/about.html",
+      "jobTitle": "Operator, BT Cycle"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/ja/cashflow.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dividend Calculator",
+          "item": "https://www.bitcyclelab.com/ja/cashflow.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much capital do I need for 3 million won a month in dividends?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For 3,000,000 won a month after tax, gross annual dividends are 3,000,000 × 12 ÷ (1 − 0.154) ≈ 42.55 million won. At a 3% yield that is about 1.42 billion won of capital; 4% about 1.06 billion; 5% about 851 million."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much capital do I need for $5,000 a month in dividends?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At a 4% yield and a 15% tax rate, after-tax $5,000 a month needs roughly $1.76 million. Before tax it is $1.5 million, and at a 5% yield it falls to about $1.41 million. The calculator recalculates as you change the inputs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the tax rate adjustable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dividend tax depends on where you live and what account you use: withholding rates, local surtaxes and tax-advantaged accounts all change the effective rate. The default is 15%, close to the US qualified-dividend rate and Korea's 15.4%; set it to your own rate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does DRIP change?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Reinvesting after-tax dividends grows the principal, so next year's dividend is larger. Over ten years the gap is typically 20–30% of final portfolio value at these assumptions. Taking the cash stops that compounding."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a high yield always better?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A high yield often reflects a falling price or a payout that may be cut. The calculator shows the capital required, not the risk taken to get the yield."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use the 401(k), Roth IRA or long-term capital gains preset?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the account you will actually withdraw from. A Roth IRA is tax-free on qualified withdrawals so the preset applies 0%. A 401(k) is untaxed inside the account and taxed as ordinary income on withdrawal, so the preset uses 22% as a stand-in. A taxable account uses 15% for long-term capital gains and your marginal rate, roughly 22-24%, for short-term gains."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the projection include inflation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. $5,000 in ten years buys less than $5,000 today. Treat the result as a planning reference, not a promise."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ja/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="メインメニュー">
+      <a href="/ja/">ダッシュボード</a>
+      <a href="/ja/bottom.html">底値</a>
+      <a href="/ja/peak.html">天井</a>
+      <a href="/ja/halving.html">半減期</a>
+      <a href="/en/strategies.html">戦略</a>
+      <a href="/en/altcoins.html">アルトコイン</a>
+      <a href="/ja/cashflow.html">キャッシュフロー</a>
+      <a href="/en/why-bitcoin.html">ビットコイン入門</a>
+      <a href="/en/guides/">ガイド</a>
+      <a href="/ja/about.html">このサイト</a>
+      <a href="/contact.html">お問い合わせ</a>
+    </nav>
+    <div class="lang-switch" aria-label="言語"><a href="https://www.bitcyclelab.com/cashflow.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/cashflow.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/cashflow.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="https://www.bitcyclelab.com/ja/cashflow.html" hreflang="ja" lang="ja" aria-label="日本語" aria-current="true" class="is-active">JA</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">月次キャッシュフロー</span>
+      <h1>毎月の<span class="hl">配当キャッシュフロー</span>目標の計算機</h1>
+      <p class="hero-lead">「月5,000ドル」から始めてください。利回り別に必要な元本を逆算し、現在のポートフォリオと毎月の積立でいつ到達するかを予測します。既定はUSD、税率は自分で設定できます。</p>
+      <div class="cf-hero-facts"><span class="cf-fact">既定の税率 <strong>15%</strong>、変更可</span> <span class="cf-fact">金額は<strong>USD</strong></span> <span class="cf-fact">米国プリセット <strong>401(k) · Roth · LTCG</strong></span> <span class="cf-fact">入力値は<strong>端末に保存</strong></span> <span class="cf-fact">登録<strong>不要</strong></span></div>
+    </div>
+  </section>
+
+  <section class="section" id="goal">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 · 逆算</span>
+          <h2>目標キャッシュフローに必要な元本</h2>
+          <p>毎月の目標と利回りを入れると、税引後に必要な元本が出ます。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="field">
+            <label for="targetUsd">目標キャッシュフロー（月額・USD）</label>
+            <div class="slider-row"><input class="input" id="targetUsd" type="number" inputmode="numeric" min="100" max="10000000" step="100" value="5000"> <span class="unit">/ 月</span></div>
+            <p class="help">毎月受け取りたい金額です。月5,000ドルは年60,000ドルになります。</p>
+          </div>
+
+          <div class="field">
+            <label>口座・税のプリセット</label>
+            <div class="seg" role="radiogroup" aria-label="Account and tax preset">
+              <label><input type="radio" name="taxPreset" id="presetLtcg" value="ltcg" checked><span>長期 15%</span></label>
+              <label><input type="radio" name="taxPreset" id="presetStcg" value="stcg"><span>短期 24%</span></label>
+              <label><input type="radio" name="taxPreset" id="preset401k" value="k401"><span>401(k)</span></label>
+              <label><input type="radio" name="taxPreset" id="presetRoth" value="roth"><span>Roth IRA</span></label>
+              <label><input type="radio" name="taxPreset" id="presetEtf" value="dividend"><span>配当ETF</span></label>
+            </div>
+            <p class="help" id="presetNote">長期キャピタルゲイン：連邦15%。1年超保有の資産に対する0/15/20%のレンジの中間です。</p>
+          </div>
+
+          <div class="field">
+            <label>税の基準</label>
+            <div class="seg" role="radiogroup" aria-label="Tax basis">
+              <label><input type="radio" name="taxMode" id="taxNet" value="net" checked><span>税引後</span></label>
+              <label><input type="radio" name="taxMode" id="taxGross" value="gross"><span>税引前</span></label>
+            </div>
+            <p class="help">「税引後」は、目標額が実際に口座に入る金額であることを意味します。</p>
+          </div>
+
+          <div class="field">
+            <label for="taxRate">配当税率（%）</label>
+            <input class="input" id="taxRate" type="number" inputmode="decimal" min="0" max="60" step="0.1" value="15">
+            <p class="help">既定は15%。ご自身の実効税率を使ってください。韓国は15.4%、米国の適格配当は所得帯により15〜23.8%、非課税口座なら0%です。</p>
+          </div>
+
+          <div class="field">
+            <label for="yieldNum">想定年間利回り（%）</label>
+            <div class="slider-row">
+              <input type="range" id="yieldRange" min="1" max="15" step="0.1" value="4" aria-label="Adjust expected yield">
+              <input class="input" id="yieldNum" type="number" inputmode="decimal" min="1" max="15" step="0.1" value="4">
+            </div>
+            <p class="help">利回り = 年間配当 ÷ 投資元本。広範な配当ETFは2〜4%程度、高利回り戦略はリスクが高く5〜7%程度です。</p>
+          </div>
+
+          <button class="btn btn-sm btn-ghost" id="presetBtn" type="button">既定値に戻す</button>
+        </div>
+
+        <div class="card">
+          <div class="result-label">必要な元本</div>
+          <div class="big-money" id="needPrincipal">—</div>
+          <div class="big-money-sub" id="needPrincipalSub">—</div>
+
+          <div class="mt-2">
+            <div class="kv"><span>税引前の年間配当</span><span id="annualGross">—</span></div>
+            <div class="kv"><span>源泉徴収税</span><span id="taxAmount">—</span></div>
+            <div class="kv"><span>税引後の年間配当</span><span id="annualNet">—</span></div>
+            <div class="kv"><span>税引後の月額</span><span id="monthlyNet">—</span></div>
+          </div>
+
+          <div class="cf-kpis">
+            <div class="cf-kpi">
+              <div class="k">元本 ÷ 税引後の年間収入</div>
+              <div class="v" id="multipleOut">—</div>
+            </div>
+            <div class="cf-kpi">
+              <div class="k">1日あたり</div>
+              <div class="v" id="dailyOut">—</div>
+            </div>
+          </div>
+
+          <p class="small muted mt-2 mb-0" id="reverseNote">利回りが高いほど必要な元本は減り、たいていリスクは増えます。下の表で利回りを比べてください。</p>
+        </div>
+      </div>
+
+      <div class="mt-2">
+        <div class="table-wrap">
+          <table class="data">
+            <caption class="visually-hidden">同じ目標キャッシュフローに必要な元本（利回り3%・4%・5%・6%）</caption>
+            <thead>
+              <tr>
+                <th scope="col">利回り</th>
+                <th scope="col">必要な元本</th>
+                <th scope="col">年間配当（税引前）</th>
+                <th scope="col">年間配当（税引後）</th>
+                <th scope="col">4%基準との差</th>
+              </tr>
+            </thead>
+            <tbody id="compareBody">
+              <tr><td colspan="5">計算中…</td></tr>
+            </tbody>
+          </table>
+          <div class="table-note" id="compareNote">税引後の値は設定した税率を反映します。利回りが高いと必要元本は減りますが、価格下落や減配リスクを伴うことが多いです。</div>
+        </div>
+        <p class="table-hint">横にスクロールすると税引後の配当と差額が見られます →</p>
+        <p class="small muted mt-2 mb-0">注記：取得時の利回り（on cost）は買った時点で固定され、新たに買う人は現在の利回りになります。高く見える利回りは、価格の下落や減配の可能性を映していることが多いです。</p>
+
+      <div class="card mt-2" id="presetGuide">
+        <h3>各プリセットの前提</h3>
+        <div class="table-wrap">
+          <table class="data prose">
+            <caption class="visually-hidden">米国の口座プリセットが適用する税率</caption>
+            <thead>
+              <tr><th scope="col">プリセット</th><th scope="col">適用税率</th><th scope="col">意味</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>長期 15%</strong></td><td>15%</td>
+                <td>課税口座で1年超保有する場合。連邦の長期税率は所得帯により0%、15%、20%で、15%は中間の想定です。一定額を超えると3.8%の純投資所得税がかかることがあります。</td>
+              </tr>
+              <tr>
+                <td><strong>短期 24%</strong></td><td>24%</td>
+                <td>課税口座で1年以内の保有。利益は通常所得として扱われます。24%は中間の所得帯の一例で、実際はご自身の限界税率で決まります。</td>
+              </tr>
+              <tr>
+                <td><strong>401(k)</strong></td><td>22%</td>
+                <td>口座内にある間は課税されません。引き出しは通常所得なので、ここでは将来支払う税の代わりに22%を使っています。必要元本を保守的に見せるためです。</td>
+              </tr>
+              <tr>
+                <td><strong>Roth IRA</strong></td><td>0%</td>
+                <td>適格な引き出しは非課税なので、キャッシュフローからは何も引かれません。拠出分はいつでも引き出せますが、運用益には口座が5年以上かつ59歳6か月以上という条件があります。</td>
+              </tr>
+              <tr>
+                <td><strong>配当ETF</strong></td><td>15%、目標3,000ドル</td>
+                <td>課税口座・利回り4%で税引後月3,000ドルを目標に設定します。配当ETFガイドの出発点です。</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-note">プリセットは税率を（配当ETFでは目標額と利回りも）入力します。その後に項目を編集すると、計算機はご自身の数字で計算します。単一の一律税率を前提とし、所得帯の累積・州税・3.8%の附加税は扱いません。各プリセットの口座ルールは<a href="/en/guides/dividend-tax-isa.html">配当税と口座のガイド</a>にあります。</div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="simulator">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02 · 予測</span>
+          <h2>目標まであと何年か</h2>
+          <p>現在のポートフォリオと毎月の積立で年ごとに予測します。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="field-row">
+            <div class="field">
+              <label for="startUsd">現在のポートフォリオ（USD）</label>
+              <input class="input" id="startUsd" type="number" inputmode="numeric" min="0" max="1000000000" step="1000" value="50000">
+            </div>
+            <div class="field">
+              <label for="monthlyUsd">毎月の積立額（USD）</label>
+              <input class="input" id="monthlyUsd" type="number" inputmode="numeric" min="0" max="10000000" step="100" value="2000">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="simYieldNum">年間利回り（%）</label>
+              <div class="slider-row">
+                <input type="range" id="simYieldRange" min="1" max="15" step="0.1" value="4" aria-label="Adjust projection yield">
+                <input class="input" id="simYieldNum" type="number" inputmode="decimal" min="1" max="15" step="0.1" value="4">
+              </div>
+            </div>
+            <div class="field">
+              <label for="growthRate">年間の価格・配当成長率（%）</label>
+              <div class="slider-row">
+                <input type="range" id="growthRange" min="0" max="15" step="0.1" value="5" aria-label="Adjust growth rate">
+                <input class="input" id="growthRate" type="number" inputmode="decimal" min="0" max="15" step="0.1" value="5">
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>配当の再投資（DRIP）</label>
+            <div class="seg" role="radiogroup" aria-label="Dividend reinvestment">
+              <label><input type="radio" name="drip" id="dripOn" value="on" checked><span>DRIP あり</span></label>
+              <label><input type="radio" name="drip" id="dripOff" value="off"><span>DRIP なし · 現金で受け取る</span></label>
+            </div>
+            <p class="help">税引後の配当を再投資すると元本が増え、次の配当が大きくなります。</p>
+          </div>
+
+          <div class="field">
+            <label for="yearsNum">期間（年）</label>
+            <div class="slider-row">
+              <input type="range" id="yearsRange" min="1" max="30" step="1" value="10" aria-label="Adjust period">
+              <input class="input" id="yearsNum" type="number" inputmode="numeric" min="1" max="30" step="1" value="10">
+            </div>
+          </div>
+
+          <button class="btn btn-sm btn-ghost" id="cfReset" type="button">保存した入力を消す</button>
+          <span class="save-hint" id="saveHint">このブラウザに自動保存されます</span>
+        </div>
+
+        <div class="card">
+          <div class="result-label" id="endAssetLabel">10年後の予測ポートフォリオ</div>
+          <div class="big-money" id="endAsset">—</div>
+          <div class="big-money-sub" id="endAssetSub">—</div>
+
+          <div class="mt-2">
+            <div class="kv"><span>その年の配当（税引前）</span><span id="endDivGross">—</span></div>
+            <div class="kv"><span>税引後の月次キャッシュフロー</span><span id="endMonthly">—</span></div>
+            <div class="kv"><span>目標の月次キャッシュフロー</span><span id="goalMonthlyOut">—</span></div>
+            <div class="kv"><span>DRIP効果</span><span id="dripEffect">—</span></div>
+          </div>
+
+          <div class="goal-banner" id="goalBanner">
+            <div><strong id="goalTitle">計算中…</strong> <span id="goalDesc">少々お待ちください。</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SNS share bar (Instagram 1:1 · wide · Threads · Facebook) -->
+      <div class="sns-share" data-sns="cashflow"></div>
+
+      <div class="card chart-card mt-2">
+        <div class="section-head">
+          <div>
+            <h3 class="mb-0">年ごとのポートフォリオ価値と月次キャッシュフロー</h3>
+            <p>棒は年末のポートフォリオ価値、線はその年の税引後の月次キャッシュフローです。</p>
+          </div>
+        </div>
+        <div class="chart-legend"><span class="lg-asset"><i></i>ポートフォリオ価値（左軸）</span> <span class="lg-div"><i></i>税引後の月次キャッシュフロー（右軸）</span> <span class="lg-goal"><i></i>目標キャッシュフロー</span></div>
+        <div id="cfChartBox" class="chart-box">
+          <p class="small muted mb-0">チャートを描画中…</p>
+        </div>
+      </div>
+
+      <div class="mt-2">
+        <div class="table-wrap">
+          <table class="data">
+            <caption class="visually-hidden">年ごとのポートフォリオ価値・年間配当・税引後の月次キャッシュフロー・目標への進捗</caption>
+            <thead>
+              <tr>
+                <th scope="col">年</th>
+                <th scope="col">ポートフォリオ価値</th>
+                <th scope="col">年間配当（税引前）</th>
+                <th scope="col">税引後の月額</th>
+                <th scope="col">目標</th>
+              </tr>
+            </thead>
+            <tbody id="simTableBody">
+              <tr><td colspan="5">計算中…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-hint">横にスクロールするとキャッシュフローと目標への進捗が見られます →</p>
+        <p class="small muted mt-2 mb-0">方法：毎月の積立を加え、資産は年間成長率を12で割った率で複利運用します。その年の配当は平均資産 × 利回りを税率で割いた額で、再投資するか現金で受け取ります。手数料・取引税・為替は含みません。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="formula">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">式と読み方</span>
+          <h2>必要元本の計算方法</h2>
+          <p>式と既定の例を示します。画面の数字を手で確認できます。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>① 計算式</h3>
+          <p class="small muted mb-0">必要な元本</p>
+          <p class="mono small">月額目標 × 12 ÷（1 − 税率）÷ 利回り</p>
+          <p class="small muted mb-0">税引前に必要な配当</p>
+          <p class="mono small">月額目標 × 12 ÷（1 − 税率）</p>
+          <p class="small muted mb-0">DRIPありの翌年の配当</p>
+          <p class="mono small mb-0">（年末価値 + 再投資額）× 利回り</p>
+        </div>
+
+        <div class="card">
+          <h3>② 計算例</h3>
+          <div class="kv"><span>税引後 月5,000ドルが目標</span><span>年60,000ドル</span></div>
+          <div class="kv"><span>税率15%の場合</span><span>税引前 70,588ドル</span></div>
+          <div class="kv"><span>利回り4%の場合</span><span>元本 1,764,706ドル</span></div>
+          <div class="kv"><span>3%の場合</span><span>2,352,941ドル</span></div>
+          <div class="kv"><span>5%の場合</span><span>1,411,765ドル</span></div>
+          <p class="small muted mt-2 mb-0">上に同じ目標と利回りを入れると、逆算の結果が一致します。</p>
+        </div>
+
+        <div class="card">
+          <h3>③ 読み取りが崩れる場面</h3>
+          <ul class="small muted">
+            <li><strong>税率は一律の前提です。</strong> 源泉徴収・外国税額控除・口座の種類（401k・Roth・ISA）で税引後の額は変わります。</li>
+            <li><strong>利回りはトータルリターンではありません。</strong> 配当5%でも価格が10%下がればトータルリターンは -5%です。</li>
+            <li><strong>配当は減らせます。</strong> 企業もETFも固定額を配当するわけではありません。</li>
+            <li><strong>インフレと為替が入っていません。</strong> 10年後の5,000ドルは今より買えるものが少なくなります。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout mt-2">
+        <h3>次のツールとガイド</h3>
+        <p>韓国での税引後の配当計算は<a href="/en/guides/dividend-etf-monthly-income.html">税引後の配当ガイド</a>、口座設計は<a href="/en/guides/pension-isa-sp500-vs-btc-etf.html">年金とISAの比較</a>をご覧ください。配当ポートフォリオをビットコインとリターン・ドローダウンで比べるには<a href="/en/strategies.html">戦略バックテスター</a>を使ってください。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guide">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">03 · 実務メモ</span>
+          <h2>計画前に知っておきたい4つのこと</h2>
+          <p>税・再投資・このモデルが扱わないもの。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>1. なぜ利回りより税率が効くのか</h3>
+          <p class="small muted">源泉税率15%なら、税引前60,000ドルの配当は51,000ドルになります。韓国は15.4%で、利子・配当が2,000万ウォンを超えると総合課税が適用されることがあります。米国では適格配当が0/15/20%で課税され、高所得者は3.8%の純投資所得税が加わります。既定値ではなくご自身の税率を入れてください。</p>
+          <div class="kv"><span>税引前 60,000ドル・15%</span><span>税 9,000ドル</span></div>
+          <div class="kv"><span>税引後</span><span>年 51,000ドル</span></div>
+          <p class="small muted mt-2 mb-0">はじめから終わりまで：<a href="/en/guides/dividend-etf-monthly-income.html">SCHDやJEPIで税引後月3,000ドルに必要な額</a>、そしてその水準が答えをどう変えるか。</p>
+        </div>
+
+        <div class="card">
+          <h3>2. 高い利回りは無料の金ではない</h3>
+          <p class="small muted">利回りは配当 ÷ 価格です。価格が下がるか配当が増えると上がります。7%という利回りは、市場が減配を予想していることを示すことが多いです。ここでの元本は利回りが永久に続く前提で、これは強い仮定です。</p>
+          <div class="kv"><span>利回り4%・税15%で月5,000ドル</span><span>≈ 1.76Mドル</span></div>
+          <div class="kv"><span>利回り6%・同じ目標</span><span>≈ 1.18Mドル</span></div>
+          <p class="small muted mt-2 mb-0">6%で必要元本が下がるのは、割引ではなくより高いリスクの対価です。</p>
+        </div>
+
+        <div class="card">
+          <h3>3. DRIPは10年で何をするか</h3>
+          <p class="small muted">配当を再投資すると元本が増え、毎年の配当はより大きなポートフォリオに対して計算されます。差は複利で広がります。上のカードは現在の入力でDRIPあり・なしを比べます。</p>
+          <div class="kv"><span>期間後 · DRIP あり</span><span id="dripOnOut">—</span></div>
+          <div class="kv"><span>期間後 · DRIP なし</span><span id="dripOffOut">—</span></div>
+          <div class="kv"><span>差額</span><span id="dripGapOut">—</span></div>
+          <p class="small muted mt-2 mb-0">今現金を受け取れば複利は止まります。どちらが正しいかは生活費によります。</p>
+        </div>
+
+        <div class="card">
+          <h3>4. この計算機が扱わないもの</h3>
+          <ul class="small muted">
+            <li><strong>配当は約束ではありません。</strong> 企業やファンドは配当を減らしたり止めたりできます。</li>
+            <li><strong>利回り ≠ トータルリターン。</strong> 配当5%でも価格が10%下がればトータルリターンは -5%です。</li>
+            <li><strong>税制は変わります。</strong> 税率・しきい値・口座ルールは政策で動きます。</li>
+            <li><strong>為替と手数料は含みません。</strong> 米国以外の資産では為替が受け取り額を変えます。</li>
+            <li><strong>インフレは含みません。</strong> 10年後の5,000ドルは今の5,000ドルより買えるものが少なくなります。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">よくある質問</span>
+          <h2>よくある質問</h2>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>月5,000ドルにはいくらの元本が必要ですか？</h3>
+          <p class="small muted mb-0">税引後・利回り4%・税率15%なら約<strong>176万ドル</strong>です。税引前なら150万ドル、利回り5%なら約141万ドル。上の入力を変えれば再計算されます。</p>
+        </div>
+        <div class="card">
+          <h3>なぜ税率を変えられるのですか？</h3>
+          <p class="small muted mb-0">配当税は居住地と口座の種類で決まります。15%は使いやすい既定値（米国の適格配当率、韓国の15.4%に近い）ですが、非課税口座なら0%、附加税込みで20%超になることもあります。ご自身の税率を入れてください。</p>
+        </div>
+        <div class="card">
+          <h3>4%ルールはどうですか？</h3>
+          <p class="small muted mb-0">4%ルールは分散ポートフォリオからの取り崩しに基づくもので、配当利回りだけの話ではありません。計画の目安であって保証ではありません。この計算機は配当利回りという別の仕組みを使っています。</p>
+        </div>
+        <div class="card">
+          <h3>DRIPは結果を大きく変えますか？</h3>
+          <p class="small muted mb-0">既定の入力で10年運用すると、再投資により最終価値が20〜30%増えます。期間が長いほど差は広がります。今現金が必要ならDRIPは選べません。</p>
+        </div>
+        <div class="card">
+          <h3>この予測を信じてよいですか？</h3>
+          <p class="small muted mb-0">いいえ。一定の利回りと一定の成長を前提にしていますが、実際にそうなることはありません。配当は減り、価格は下がり、税制は変わります。目標を決めるために使い、結果を約束するものとして使わないでください。</p>
+        </div>
+        <div class="card">
+          <h3>401(k)、Roth、課税口座のどれを使うべきですか？</h3>
+          <p class="small muted mb-0">実際に引き出す口座を使ってください。Roth IRAは適格な引き出しが非課税なのでキャッシュフローに税がかかりません。401(k)は引き出しが通常所得として課税されるため、プリセットでは22%を置き換えに使っています。課税口座は長期で15%、短期はご自身の限界税率を使います。</p>
+        </div>
+        <div class="card">
+          <h3>ビットコインのツールとはどう関係しますか？</h3>
+          <p class="small muted mb-0">同じ運営者の別のツールです。こちらは配当キャッシュフローを予測し、<a href="/ja/">ビットコインのダッシュボード</a>はドローダウン・フィボナッチ・サイクル指標を扱います。2つの数字を混ぜないでください。</p>
+        </div>
+      
+        <div class="card">
+          <h3>月300万ウォンの配当にはいくらの元本が必要ですか？</h3>
+          <p class="small muted mb-0">税引後 月3,000,000ウォンなら、税引前の年間配当は 3,000,000 × 12 ÷（1 − 0.154）≈ 4,255万ウォンです。利回り3%なら約14.2億ウォン、4%なら約10.6億ウォン、5%なら約8.51億ウォンの元本が必要です。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-hidden="true"></div>
+
+    <div class="disclaimer-box"><strong>投資勧誘ではありません</strong> — これは情報提供のための簡単なシミュレーターで、商品の売買を推奨するものではありません。利回りや成長率は将来のリターンを保証せず、税率や制度は変わります。入力値はブラウザにのみ保存され、サーバーには送信されません。判断とその結果はすべてご自身のものです。<a href="/ja/about.html#disclaimer">免責事項の全文</a></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/ja/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+        <p>ビットコインのサイクルを数字で読むための無料ツールとガイド。買いシグナルではなく、ご自身で判断するための計算機です。</p>
+      </div>
+      <div class="footer-col">
+        <h4>ツール</h4>
+        <ul>
+          <li><a href="/ja/bottom.html">底値ダッシュボード</a></li>
+          <li><a href="/ja/peak.html">天井予測</a></li>
+          <li><a href="/en/strategies.html">戦略比較とバックテスト</a></li>
+          <li><a href="/ja/bottom.html#mdd">ドローダウン計算機</a></li>
+          <li><a href="/ja/bottom.html#bottom-score">底値チェックリスト</a></li>
+          <li><a href="/ja/halving.html">半減期とサイクル</a></li>
+          <li><a href="/en/altcoins.html">アルトコイン TOP30</a></li>
+        
+          <li><a href="/en/why-bitcoin.html">ビットコイン入門</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>サイト</h4>
+        <ul>
+          <li><a href="/en/guides/">ガイド</a></li>
+          <li><a href="/ja/about.html">このサイトとデータ出典</a></li>
+          <li><a href="/contact.html">お問い合わせ</a></li>
+          <li><a href="/ja/privacy.html">プライバシーポリシー</a></li>
+          <li><a href="/ja/terms.html">利用規約</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">情報提供のみを目的としており、投資勧誘ではありません。予測は不正確な場合があります。© <span data-year>2026</span> BT Cycle. 無断転載を禁じます。</p>
+    <div class="footer-bottom"><span>モデル: 毎月の積立・一定の利回りと成長・変更可能な税率</span> <span><a href="/ja/privacy.html">プライバシー</a> · <a href="/ja/about.html">運営者</a></span></div>
+  </div>
+</footer>
+
+<script src="assets/js/common.js" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
+<script src="assets/js/cashflow.js" defer></script>
+<script src="assets/js/sns-share.js" defer></script>
+</body>
+</html>

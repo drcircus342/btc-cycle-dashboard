@@ -1,0 +1,754 @@
+{
+ "page": "en/guides/2027-fomc-cpi-calendar.html",
+ "attrs": {
+  "title": "2027 FOMC and CPI Calendar in Korean Time (KST) | BT Cycle",
+  "meta:description": "The eight 2027 FOMC meetings and twelve CPI release dates converted to Korean time, with statement and press-conference times, daylight-saving notes and a short pre/post-release checklist.",
+  "meta:author": "Kim Chiyong | BT Cycle",
+  "meta:og:title": "2027 FOMC and CPI calendar in Korean time",
+  "meta:og:description": "The eight 2027 FOMC meetings and twelve CPI release dates converted to Korean time, with statement and press-conference times, daylight-saving notes and a short pre/post-release checklist.",
+  "meta:og:site_name": "BT Cycle"
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Contents"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "<span class=\"brand-mark\" aria-hidden=\"true\">₿</span>BT Cycle <span class=\"brand-sub\">BTCYCLE</span>"
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Macro events"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "2027 FOMC and CPI calendar in Korean time"
+  },
+  {
+   "id": 16,
+   "tag": "div",
+   "en": "\n            <span><a class=\"article-author\" href=\"/en/about.html\">Kim Chiyong | BT Cycle</a></span><span>·</span>\n            <time datetime=\"2026-12-11\">11 December 2026</time><span>·</span>\n            <span>About 8 minutes</span>\n          "
+  },
+  {
+   "id": 17,
+   "tag": "p",
+   "en": "Last updated: 2026-12-11"
+  },
+  {
+   "id": 18,
+   "tag": "p",
+   "en": "For information only — not a solicitation to buy or sell any asset."
+  },
+  {
+   "id": 19,
+   "tag": "p",
+   "en": "\n            The Federal Reserve meets <strong>eight times</strong> in 2027 and US CPI is published <strong>every month</strong>.\n            Both are announced in US Eastern Time, which lands in the early morning or around 9–10 pm in Korea.\n            This page converts the 2027 schedule to Korea Standard Time (KST) and adds a short checklist for the hours around each release.\n          "
+  },
+  {
+   "id": 20,
+   "tag": "div",
+   "en": "\n            <a class=\"btn btn-sm\" href=\"/en/peak.html\">Open the overheat score →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/bottom.html#mdd\">MDD calculator →</a>\n          "
+  },
+  {
+   "id": 21,
+   "tag": "h2",
+   "en": "1. Converting to Korean time"
+  },
+  {
+   "id": 22,
+   "tag": "p",
+   "en": "\n            US Eastern Time is UTC−5 (EST) or UTC−4 (EDT) during daylight saving. Korea is UTC+9 all year.\n            So KST is <strong>ET + 14 hours in winter (EST)</strong> and <strong>ET + 13 hours in summer (EDT)</strong>.\n          "
+  },
+  {
+   "id": 23,
+   "tag": "caption",
+   "en": "Converting US Eastern Time to Korean time"
+  },
+  {
+   "id": 24,
+   "tag": "th",
+   "en": "Event"
+  },
+  {
+   "id": 25,
+   "tag": "th",
+   "en": "US Eastern"
+  },
+  {
+   "id": 26,
+   "tag": "th",
+   "en": "KST (winter, EST)"
+  },
+  {
+   "id": 27,
+   "tag": "th",
+   "en": "KST (summer, EDT)"
+  },
+  {
+   "id": 28,
+   "tag": "td",
+   "en": "FOMC statement · press conference"
+  },
+  {
+   "id": 29,
+   "tag": "td",
+   "en": "2:00 pm · 2:30 pm"
+  },
+  {
+   "id": 30,
+   "tag": "td",
+   "en": "next day 04:00 · 04:30"
+  },
+  {
+   "id": 31,
+   "tag": "td",
+   "en": "next day 03:00 · 03:30"
+  },
+  {
+   "id": 32,
+   "tag": "td",
+   "en": "CPI release"
+  },
+  {
+   "id": 33,
+   "tag": "td",
+   "en": "8:30 am"
+  },
+  {
+   "id": 34,
+   "tag": "td",
+   "en": "same day 22:30"
+  },
+  {
+   "id": 35,
+   "tag": "td",
+   "en": "same day 21:30"
+  },
+  {
+   "id": 36,
+   "tag": "div",
+   "en": "US daylight saving in 2027 runs from 14 March to 7 November (local dates). EDT applies only in that window."
+  },
+  {
+   "id": 37,
+   "tag": "h2",
+   "en": "2. What is left of December 2026"
+  },
+  {
+   "id": 38,
+   "tag": "li",
+   "en": "<strong>FOMC, 8–9 December</strong> — the statement and projections were released at <strong>04:00 KST on 10 December</strong>, the press conference at 04:30."
+  },
+  {
+   "id": 39,
+   "tag": "li",
+   "en": "<strong>November CPI</strong> — per the BLS schedule, <strong>10 December 08:30 ET = 22:30 KST on 10 December</strong>."
+  },
+  {
+   "id": 40,
+   "tag": "li",
+   "en": "No further major macro releases remain in December. The next FOMC is on 26–27 January 2027."
+  },
+  {
+   "id": 41,
+   "tag": "h2",
+   "en": "3. 2027 FOMC meetings (KST)"
+  },
+  {
+   "id": 42,
+   "tag": "p",
+   "en": "\n            This is the revised schedule the Fed published on 12 November 2026. The statement comes at 2 pm ET on the second day,\n            with the press conference 30 minutes later. The October meeting is dedicated to monetary-policy strategy, with no rate decision.\n          "
+  },
+  {
+   "id": 43,
+   "tag": "caption",
+   "en": "2027 FOMC meetings and release times in Korean time"
+  },
+  {
+   "id": 44,
+   "tag": "th",
+   "en": "Meeting"
+  },
+  {
+   "id": 45,
+   "tag": "th",
+   "en": "Decision day (ET)"
+  },
+  {
+   "id": 46,
+   "tag": "th",
+   "en": "Statement (KST)"
+  },
+  {
+   "id": 47,
+   "tag": "th",
+   "en": "Note"
+  },
+  {
+   "id": 48,
+   "tag": "td",
+   "en": "26–27 January"
+  },
+  {
+   "id": 49,
+   "tag": "td",
+   "en": "27 January"
+  },
+  {
+   "id": 50,
+   "tag": "td",
+   "en": "28 January 04:00"
+  },
+  {
+   "id": 51,
+   "tag": "td",
+   "en": "16–17 March"
+  },
+  {
+   "id": 52,
+   "tag": "td",
+   "en": "17 March"
+  },
+  {
+   "id": 53,
+   "tag": "td",
+   "en": "18 March 03:00"
+  },
+  {
+   "id": 54,
+   "tag": "td",
+   "en": "Projections (SEP) · after DST starts"
+  },
+  {
+   "id": 55,
+   "tag": "td",
+   "en": "27–28 April"
+  },
+  {
+   "id": 56,
+   "tag": "td",
+   "en": "28 April"
+  },
+  {
+   "id": 57,
+   "tag": "td",
+   "en": "29 April 03:00"
+  },
+  {
+   "id": 58,
+   "tag": "td",
+   "en": "8–9 June"
+  },
+  {
+   "id": 59,
+   "tag": "td",
+   "en": "9 June"
+  },
+  {
+   "id": 60,
+   "tag": "td",
+   "en": "10 June 03:00"
+  },
+  {
+   "id": 61,
+   "tag": "td",
+   "en": "Projections (SEP)"
+  },
+  {
+   "id": 62,
+   "tag": "td",
+   "en": "27–28 July"
+  },
+  {
+   "id": 63,
+   "tag": "td",
+   "en": "28 July"
+  },
+  {
+   "id": 64,
+   "tag": "td",
+   "en": "29 July 03:00"
+  },
+  {
+   "id": 65,
+   "tag": "td",
+   "en": "14–15 September"
+  },
+  {
+   "id": 66,
+   "tag": "td",
+   "en": "15 September"
+  },
+  {
+   "id": 67,
+   "tag": "td",
+   "en": "16 September 03:00"
+  },
+  {
+   "id": 68,
+   "tag": "td",
+   "en": "Projections (SEP)"
+  },
+  {
+   "id": 69,
+   "tag": "td",
+   "en": "26–27 October"
+  },
+  {
+   "id": 70,
+   "tag": "td",
+   "en": "Strategy meeting, no rate decision"
+  },
+  {
+   "id": 71,
+   "tag": "td",
+   "en": "16–17 November"
+  },
+  {
+   "id": 72,
+   "tag": "td",
+   "en": "17 November"
+  },
+  {
+   "id": 73,
+   "tag": "td",
+   "en": "18 November 04:00"
+  },
+  {
+   "id": 74,
+   "tag": "td",
+   "en": "Projections (SEP) · after DST ends"
+  },
+  {
+   "id": 75,
+   "tag": "div",
+   "en": "Dates stay tentative until confirmed at the preceding meeting. The Fed can also hold additional meetings outside the regular schedule."
+  },
+  {
+   "id": 76,
+   "tag": "h2",
+   "en": "4. 2027 CPI release dates (KST)"
+  },
+  {
+   "id": 77,
+   "tag": "p",
+   "en": "\n            The BLS schedule for 2027 is below. Releases are at 8:30 am ET, so the Korean time is 30 minutes earlier during daylight saving.\n          "
+  },
+  {
+   "id": 78,
+   "tag": "caption",
+   "en": "2027 CPI release dates and Korean time"
+  },
+  {
+   "id": 79,
+   "tag": "th",
+   "en": "Reference month"
+  },
+  {
+   "id": 80,
+   "tag": "th",
+   "en": "Release (ET)"
+  },
+  {
+   "id": 81,
+   "tag": "th",
+   "en": "KST"
+  },
+  {
+   "id": 82,
+   "tag": "td",
+   "en": "December 2026"
+  },
+  {
+   "id": 83,
+   "tag": "td",
+   "en": "13 January 2027"
+  },
+  {
+   "id": 84,
+   "tag": "td",
+   "en": "13 January 22:30"
+  },
+  {
+   "id": 85,
+   "tag": "td",
+   "en": "January 2027"
+  },
+  {
+   "id": 86,
+   "tag": "td",
+   "en": "11 February"
+  },
+  {
+   "id": 87,
+   "tag": "td",
+   "en": "11 February 22:30"
+  },
+  {
+   "id": 88,
+   "tag": "td",
+   "en": "February"
+  },
+  {
+   "id": 89,
+   "tag": "td",
+   "en": "10 March"
+  },
+  {
+   "id": 90,
+   "tag": "td",
+   "en": "10 March 22:30"
+  },
+  {
+   "id": 91,
+   "tag": "td",
+   "en": "March"
+  },
+  {
+   "id": 92,
+   "tag": "td",
+   "en": "13 April"
+  },
+  {
+   "id": 93,
+   "tag": "td",
+   "en": "13 April 21:30"
+  },
+  {
+   "id": 94,
+   "tag": "td",
+   "en": "April"
+  },
+  {
+   "id": 95,
+   "tag": "td",
+   "en": "12 May"
+  },
+  {
+   "id": 96,
+   "tag": "td",
+   "en": "12 May 21:30"
+  },
+  {
+   "id": 97,
+   "tag": "td",
+   "en": "May"
+  },
+  {
+   "id": 98,
+   "tag": "td",
+   "en": "10 June"
+  },
+  {
+   "id": 99,
+   "tag": "td",
+   "en": "10 June 21:30"
+  },
+  {
+   "id": 100,
+   "tag": "td",
+   "en": "June"
+  },
+  {
+   "id": 101,
+   "tag": "td",
+   "en": "14 July"
+  },
+  {
+   "id": 102,
+   "tag": "td",
+   "en": "14 July 21:30"
+  },
+  {
+   "id": 103,
+   "tag": "td",
+   "en": "July"
+  },
+  {
+   "id": 104,
+   "tag": "td",
+   "en": "11 August"
+  },
+  {
+   "id": 105,
+   "tag": "td",
+   "en": "11 August 21:30"
+  },
+  {
+   "id": 106,
+   "tag": "td",
+   "en": "August"
+  },
+  {
+   "id": 107,
+   "tag": "td",
+   "en": "14 September"
+  },
+  {
+   "id": 108,
+   "tag": "td",
+   "en": "14 September 21:30"
+  },
+  {
+   "id": 109,
+   "tag": "td",
+   "en": "September"
+  },
+  {
+   "id": 110,
+   "tag": "td",
+   "en": "14 October"
+  },
+  {
+   "id": 111,
+   "tag": "td",
+   "en": "14 October 21:30"
+  },
+  {
+   "id": 112,
+   "tag": "td",
+   "en": "October"
+  },
+  {
+   "id": 113,
+   "tag": "td",
+   "en": "10 November"
+  },
+  {
+   "id": 114,
+   "tag": "td",
+   "en": "10 November 22:30"
+  },
+  {
+   "id": 115,
+   "tag": "td",
+   "en": "November"
+  },
+  {
+   "id": 116,
+   "tag": "td",
+   "en": "10 December"
+  },
+  {
+   "id": 117,
+   "tag": "td",
+   "en": "10 December 22:30"
+  },
+  {
+   "id": 118,
+   "tag": "div",
+   "en": "The BLS can adjust the schedule; check the original calendar before a release."
+  },
+  {
+   "id": 119,
+   "tag": "h2",
+   "en": "5. What to check around a release"
+  },
+  {
+   "id": 120,
+   "tag": "li",
+   "en": "<strong>30 minutes before</strong> — order books thin and volatility rises. Limit orders are safer than market orders."
+  },
+  {
+   "id": 121,
+   "tag": "li",
+   "en": "<strong>10 minutes after</strong> — the first move often reverses. The <a href=\"/en/peak.html\">overheat score</a> and <a href=\"/en/bottom.html#mdd\">MDD</a> still apply on the same basis afterwards."
+  },
+  {
+   "id": 122,
+   "tag": "li",
+   "en": "<strong>The next day</strong> — check whether the rate path (projections, futures) and the dollar moved together. The <a href=\"/en/guides/dxy-bitcoin.html\">DXY guide</a> explains the channel."
+  },
+  {
+   "id": 123,
+   "tag": "li",
+   "en": "<strong>Keep a log</strong> — price before, 30 minutes after and the next close. It is the cheapest way to test your own rule at the next event."
+  },
+  {
+   "id": 124,
+   "tag": "h2",
+   "en": "6. Limits"
+  },
+  {
+   "id": 125,
+   "tag": "li",
+   "en": "The dates and times are copied from official sources; the market reaction depends on the rate expectations and liquidity of that day."
+  },
+  {
+   "id": 126,
+   "tag": "li",
+   "en": "In the weeks when daylight saving starts or ends, KST shifts by an hour — check the date before trusting the time."
+  },
+  {
+   "id": 127,
+   "tag": "li",
+   "en": "This calendar is not a trading signal. Knowing when a release lands is not knowing which way price goes."
+  },
+  {
+   "id": 128,
+   "tag": "h2",
+   "en": "Primary sources"
+  },
+  {
+   "id": 129,
+   "tag": "li",
+   "en": "<a href=\"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve — FOMC meeting calendar (2027, revised 12 November 2026)</a>"
+  },
+  {
+   "id": 130,
+   "tag": "li",
+   "en": "<a href=\"https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve press release — revised 2027 FOMC schedule (12 November 2026)</a>"
+  },
+  {
+   "id": 131,
+   "tag": "li",
+   "en": "<a href=\"https://www.bls.gov/schedule/news_release/cpi.htm\" target=\"_blank\" rel=\"noopener\">US Bureau of Labor Statistics — CPI release schedule</a>"
+  },
+  {
+   "id": 132,
+   "tag": "p",
+   "en": "Dates were checked against those sources on 11 December 2026 and are updated here if the Fed or BLS changes them."
+  },
+  {
+   "id": 133,
+   "tag": "p",
+   "en": "<span class=\"upd\">Last updated: 2026-12-11</span><span>For information only — not a solicitation to buy or sell any asset.</span>"
+  },
+  {
+   "id": 134,
+   "tag": "div",
+   "en": "\n            <strong>Not investment advice</strong> — this article is for information only and is not a solicitation to buy or sell any asset.\n            Dates and times come from official sources and can change; Korean time shifts with US daylight saving. Crypto assets can lose their entire value,\n            and every decision and its outcome are the investor's own.\n          "
+  },
+  {
+   "id": 135,
+   "tag": "h2",
+   "en": "Read next"
+  },
+  {
+   "id": 136,
+   "tag": "div",
+   "en": "\n            <a class=\"related-item\" href=\"/en/guides/fomc-cpi-bitcoin.html\"><span>GUIDE 11</span><strong>FOMC and CPI release times and how Bitcoin reacts</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/dxy-bitcoin.html\"><span>GUIDE 10</span><strong>The dollar index (DXY) and Bitcoin</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/fear-greed-index.html\"><span>GUIDE 08</span><strong>Reading the Fear & Greed Index</strong></a>\n          "
+  },
+  {
+   "id": 137,
+   "tag": "h4",
+   "en": "Contents"
+  },
+  {
+   "id": 138,
+   "tag": "li",
+   "en": "<a href=\"#rule\">1. Korean time rule</a>"
+  },
+  {
+   "id": 139,
+   "tag": "li",
+   "en": "<a href=\"#now\">2. December 2026</a>"
+  },
+  {
+   "id": 140,
+   "tag": "li",
+   "en": "<a href=\"#fomc\">3. 2027 FOMC</a>"
+  },
+  {
+   "id": 141,
+   "tag": "li",
+   "en": "<a href=\"#cpi\">4. 2027 CPI</a>"
+  },
+  {
+   "id": 142,
+   "tag": "li",
+   "en": "<a href=\"#use\">5. Around a release</a>"
+  },
+  {
+   "id": 143,
+   "tag": "li",
+   "en": "<a href=\"#limits\">6. Limits</a>"
+  },
+  {
+   "id": 144,
+   "tag": "li",
+   "en": "<a href=\"#sources\">7. Sources</a>"
+  },
+  {
+   "id": 145,
+   "tag": "p",
+   "en": "Check the overheat score and the drawdown first."
+  },
+  {
+   "id": 146,
+   "tag": "p",
+   "en": "<a href=\"/en/peak.html\">Overheat score →</a>"
+  },
+  {
+   "id": 147,
+   "tag": "div",
+   "en": "\n      <span>© <span data-year>2026</span> BT Cycle · information only, not investment advice</span>\n      <span><a href=\"/en/about.html\">About</a> · <a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/contact.html\">Contact</a> · <a href=\"/en/strategies.html\">Strategies</a> · <a href=\"/en/altcoins.html\">Altcoins</a> · <a href=\"/en/why-bitcoin.html\">Why Bitcoin</a></span>\n    "
+  }
+ ]
+}

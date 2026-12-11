@@ -1,0 +1,526 @@
+{
+ "page": "en/guides/puell-multiple.html",
+ "attrs": {
+  "title": "Puell Multiple: Miner Revenue and Capitulation Chart | BT Cycle",
+  "meta:description": "How the Puell Multiple is calculated, what 0.5 capitulation and 4.0 overheat have meant, and why halvings and ETFs blur the Bitcoin miner signal.",
+  "meta:author": "Chiyong Kim | BitCycleLab",
+  "meta:og:title": "The Puell Multiple: miner revenue and the capitulation zone",
+  "meta:og:description": "How the Puell Multiple is calculated, what 0.5 capitulation and 4.0 overheat have meant, and why halvings and ETFs blur the Bitcoin miner signal.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "The Puell Multiple: miner revenue and the capitulation zone",
+  "meta:twitter:description": "How the Puell Multiple is calculated, what 0.5 capitulation and 4.0 overheat have meant, and why halvings and ETFs blur the Bitcoin miner signal."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Contents"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "<span class=\"brand-mark\" aria-hidden=\"true\">₿</span>BT Cycle <span class=\"brand-sub\">BTCYCLE</span>"
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "On-chain indicator"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "The Puell Multiple: miner revenue and the capitulation zone"
+  },
+  {
+   "id": 16,
+   "tag": "div",
+   "en": "\n            <span><a class=\"article-author\" href=\"/en/about.html\">Chiyong Kim | BitCycleLab</a></span><span>·</span>\n            <time datetime=\"2026-12-08\">8 December 2026</time><span>·</span>\n            <span>About 8 minutes</span>\n          "
+  },
+  {
+   "id": 17,
+   "tag": "p",
+   "en": "Last updated: 2026-12-08"
+  },
+  {
+   "id": 18,
+   "tag": "p",
+   "en": "Educational reference only — not financial or investment advice."
+  },
+  {
+   "id": 19,
+   "tag": "p",
+   "en": "\n            The Puell Multiple is <strong>a miner's daily revenue divided by its own one-year moving average</strong>.\n            Above 1 the miners are earning more than usual; below 0.5 the least efficient of them can no longer cover\n            their electricity, which is the capitulation zone. Miners are the first participants to feel a falling\n            price, so this indicator turns the market's selling pressure into a single number.\n          "
+  },
+  {
+   "id": 20,
+   "tag": "div",
+   "en": "\n            <a class=\"btn btn-sm\" href=\"/en/bottom.html#bottom-score\">See this cycle's on-chain readings →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/bottom.html#bottom-score\">Open the bottom similarity score →</a>\n          "
+  },
+  {
+   "id": 21,
+   "tag": "h2",
+   "en": "1. What the Puell Multiple measures"
+  },
+  {
+   "id": 22,
+   "tag": "p",
+   "en": "\n            The Puell Multiple shows <strong>how today's miner revenue compares with the past year's average</strong>.\n          "
+  },
+  {
+   "id": 23,
+   "tag": "p",
+   "en": "Puell Multiple = (daily new issuance × price) ÷ 365-day moving average of that value"
+  },
+  {
+   "id": 24,
+   "tag": "p",
+   "en": "\n            The numerator — daily issuance × price — is miner <em>revenue</em>: the bitcoin paid in block rewards and\n            fees, valued at that day's price. When revenue equals its one-year average the multiple is 1.0; when it\n            doubles, 2.0.\n          "
+  },
+  {
+   "id": 25,
+   "tag": "p",
+   "en": "\n            Timothy Puell, who built the indicator, started from a simple observation:\n            <strong>miners are a structurally selling part of the market</strong>, so the moment their profitability\n            collapses is the moment the market's sell-side pressure peaks.\n          "
+  },
+  {
+   "id": 26,
+   "tag": "h2",
+   "en": "2. How to read the number"
+  },
+  {
+   "id": 27,
+   "tag": "caption",
+   "en": "Reading the Puell Multiple bands"
+  },
+  {
+   "id": 28,
+   "tag": "th",
+   "en": "Band"
+  },
+  {
+   "id": 29,
+   "tag": "th",
+   "en": "Reading"
+  },
+  {
+   "id": 30,
+   "tag": "th",
+   "en": "What it looked like before"
+  },
+  {
+   "id": 31,
+   "tag": "td",
+   "en": "4.0 and above"
+  },
+  {
+   "id": 32,
+   "tag": "td",
+   "en": "Miner revenue at 4× the one-year average — overheated"
+  },
+  {
+   "id": 33,
+   "tag": "td",
+   "en": "Seen repeatedly near cycle peaks"
+  },
+  {
+   "id": 34,
+   "tag": "td",
+   "en": "Around average — neutral"
+  },
+  {
+   "id": 35,
+   "tag": "td",
+   "en": "Mid-bull, sideways stretches"
+  },
+  {
+   "id": 36,
+   "tag": "td",
+   "en": "Profitability deteriorating — miners under pressure"
+  },
+  {
+   "id": 37,
+   "tag": "td",
+   "en": "Middle of a decline"
+  },
+  {
+   "id": 38,
+   "tag": "td",
+   "en": "<strong>0.5 and below</strong>"
+  },
+  {
+   "id": 39,
+   "tag": "td",
+   "en": "<strong>Capitulation — revenue below half its one-year average</strong>"
+  },
+  {
+   "id": 40,
+   "tag": "td",
+   "en": "Around the 2015, 2018, 2020 and 2022 lows"
+  },
+  {
+   "id": 41,
+   "tag": "div",
+   "en": "Figures differ slightly by provider and calculation method. Compare several sites on the same day."
+  },
+  {
+   "id": 42,
+   "tag": "p",
+   "en": "\n            At past bottoms the multiple has generally fallen to <strong>somewhere between 0.3 and 0.5</strong>. The exact\n            low differs by provider, but the shared behaviour is a move below 0.5 that stays there for weeks.\n          "
+  },
+  {
+   "id": 43,
+   "tag": "p",
+   "en": "\n            Readings above 4 are often quoted as a cycle-top signal. The value <strong>lags the price rise</strong>,\n            though, so it confirms overheating more reliably than it forecasts a peak.\n          "
+  },
+  {
+   "id": 44,
+   "tag": "h2",
+   "en": "3. Why miners are always selling"
+  },
+  {
+   "id": 45,
+   "tag": "p",
+   "en": "\n            Miners pay electricity, equipment depreciation and wages in fiat while producing bitcoin. A higher price\n            makes them want to hold, but they are businesses that need cash flow, so a steady share of output reaches\n            the market. That structure is why miners are classed as <strong>a fixed seller regardless of price</strong>.\n          "
+  },
+  {
+   "id": 46,
+   "tag": "p",
+   "en": "When the price falls below their cost, they act in this order."
+  },
+  {
+   "id": 47,
+   "tag": "li",
+   "en": "Sell more of the bitcoin they hold (selling pressure rises)"
+  },
+  {
+   "id": 48,
+   "tag": "li",
+   "en": "Switch off inefficient machines (hashrate falls)"
+  },
+  {
+   "id": 49,
+   "tag": "li",
+   "en": "Restructure debt, or sell or wind up the company (capitulation)"
+  },
+  {
+   "id": 50,
+   "tag": "p",
+   "en": "\n            By the third stage some miners have nothing left to sell and the flow of forced selling dries up. That is\n            where the \"rally after capitulation\" narrative comes from.\n          "
+  },
+  {
+   "id": 51,
+   "tag": "h2",
+   "en": "4. Halvings, ETFs and why the signal drifts"
+  },
+  {
+   "id": 52,
+   "tag": "p",
+   "en": "\n            The indicator's main weakness is that <strong>its numerator halves at every halving</strong>. After the April\n            2024 halving, daily issuance fell from about 450 BTC to about 225 BTC. Issuance halves at once while the\n            365-day average catches up over a year, and in between the multiple prints <strong>low values that have\n            nothing to do with real profitability</strong>.\n          "
+  },
+  {
+   "id": 53,
+   "tag": "p",
+   "en": "\n            Second, <strong>transaction fees</strong> have grown as a share of miner revenue since 2024. Fees move\n            independently of price, so the numerator is no longer simply \"issuance × price\" — one reason values from\n            different providers disagree.\n          "
+  },
+  {
+   "id": 54,
+   "tag": "p",
+   "en": "\n            Third, spot ETFs and institutional money have <strong>shrunk miners' relative share of supply</strong>.\n            New issuance used to be a large part of market supply; today ETF creations and redemptions are far bigger.\n            That is why some analysts doubt miner capitulation still works as a bottom signal with its old strength.\n          "
+  },
+  {
+   "id": 55,
+   "tag": "h3",
+   "en": "What to watch in this cycle"
+  },
+  {
+   "id": 56,
+   "tag": "p",
+   "en": "\n              In November 2026 US spot bitcoin ETFs saw more than $6 billion of net outflows in a single month — a size\n              that dwarfs anything miners sell. This cycle it may matter more to watch whether the Puell Multiple is\n              below 0.5 <strong>and whether ETF flows turn back to net inflows</strong> at the same time.\n            "
+  },
+  {
+   "id": 57,
+   "tag": "h2",
+   "en": "5. Where to check it"
+  },
+  {
+   "id": 58,
+   "tag": "li",
+   "en": "<strong>Glassnode</strong> — the original provider; some metrics free, deeper ones paid"
+  },
+  {
+   "id": 59,
+   "tag": "li",
+   "en": "<strong>Bitcoin Magazine Pro</strong> — free on-chain charts including the Puell Multiple"
+  },
+  {
+   "id": 60,
+   "tag": "li",
+   "en": "<strong>Newhedge, Checkonchain</strong> — free public charts"
+  },
+  {
+   "id": 61,
+   "tag": "li",
+   "en": "<strong>TradingView</strong> — community-written indicator scripts"
+  },
+  {
+   "id": 62,
+   "tag": "p",
+   "en": "\n            Free charts can update late or disappear. When you quote a value, note the date and the source.\n          "
+  },
+  {
+   "id": 63,
+   "tag": "h2",
+   "en": "6. Limits and cautions"
+  },
+  {
+   "id": 64,
+   "tag": "li",
+   "en": "<strong>It lags.</strong> Miner revenue only deteriorates after the price has fallen. It does not call a bottom in advance."
+  },
+  {
+   "id": 65,
+   "tag": "li",
+   "en": "<strong>It stays below 0.5 for a long time.</strong> Price has fallen another 30–40% after the signal before."
+  },
+  {
+   "id": 66,
+   "tag": "li",
+   "en": "<strong>Values right after a halving are unreliable.</strong> The change in issuance distorts the metric for months."
+  },
+  {
+   "id": 67,
+   "tag": "li",
+   "en": "<strong>The miners changed.</strong> Large listed miners now dominate, so individual corporate finance decisions show up in the indicator."
+  },
+  {
+   "id": 68,
+   "tag": "h2",
+   "en": "7. Summary"
+  },
+  {
+   "id": 69,
+   "tag": "p",
+   "en": "\n            The Puell Multiple is one of the few indicators that shows <strong>where miners cannot hold on</strong>.\n            Its value is that it reads the situation of a seller you cannot see on a price chart.\n            But after two structural changes — halvings and ETFs — the old reference lines (0.5 and 4.0) cannot be\n            applied unchanged. Check the Puell Multiple alongside the other indicators in the\n            <a href=\"/en/bottom.html#bottom-score\">bottom similarity score</a> and note the value and its source: you build your own\n            reference points cycle by cycle.\n          "
+  },
+  {
+   "id": 70,
+   "tag": "div",
+   "en": "\n            <strong>Important</strong> — This article is for information only and is not investment advice.\n            On-chain indicators are reference values calculated from past data and do not guarantee future prices.\n            Every decision and its consequences are yours.\n          "
+  },
+  {
+   "id": 71,
+   "tag": "p",
+   "en": "<span class=\"upd\">Last updated: 2026-12-08</span><span>Educational reference only — not financial or investment advice.</span>"
+  },
+  {
+   "id": 72,
+   "tag": "h2",
+   "en": "Read next"
+  },
+  {
+   "id": 73,
+   "tag": "div",
+   "en": "\n            <a class=\"related-item\" href=\"/en/guides/pi-cycle-bottom.html\"><span>GUIDE 04</span><strong>Pi Cycle Bottom: the calculation and its limits</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/bitcoin-mdd-bear-market.html\"><span>GUIDE 01</span><strong>Bitcoin MDD — drawdown from the high and what recovery takes</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/halving-cycle-etf.html\"><span>GUIDE 05</span><strong>Does the four-year halving cycle still hold in the ETF era?</strong></a>\n          "
+  },
+  {
+   "id": 74,
+   "tag": "h4",
+   "en": "Contents"
+  },
+  {
+   "id": 75,
+   "tag": "li",
+   "en": "<a href=\"#what\">1. What the Puell Multiple measures</a>"
+  },
+  {
+   "id": 76,
+   "tag": "li",
+   "en": "<a href=\"#reading\">2. How to read the number</a>"
+  },
+  {
+   "id": 77,
+   "tag": "li",
+   "en": "<a href=\"#miner\">3. Why miners are always selling</a>"
+  },
+  {
+   "id": 78,
+   "tag": "li",
+   "en": "<a href=\"#halving\">4. Halvings, ETFs and why the signal drifts</a>"
+  },
+  {
+   "id": 79,
+   "tag": "li",
+   "en": "<a href=\"#where\">5. Where to check it</a>"
+  },
+  {
+   "id": 80,
+   "tag": "li",
+   "en": "<a href=\"#limits\">6. Limits and cautions</a>"
+  },
+  {
+   "id": 81,
+   "tag": "li",
+   "en": "<a href=\"#summary\">7. Summary</a>"
+  },
+  {
+   "id": 82,
+   "tag": "p",
+   "en": "Drawdown, fear and greed and the 200-week line on one screen."
+  },
+  {
+   "id": 83,
+   "tag": "p",
+   "en": "<a href=\"/en/bottom.html#bottom-score\">Open the bottom similarity score →</a>"
+  },
+  {
+   "id": 84,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 85,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 86,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 87,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak dashboard</a>"
+  },
+  {
+   "id": 88,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 89,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 90,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 91,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 92,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 93,
+   "tag": "h4",
+   "en": "Guides"
+  },
+  {
+   "id": 94,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">All guides</a>"
+  },
+  {
+   "id": 95,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/bitcoin-mdd-bear-market.html\">Drawdown &amp; bear markets</a>"
+  },
+  {
+   "id": 96,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/200-week-moving-average.html\">200-week moving average</a>"
+  },
+  {
+   "id": 97,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/fibonacci-retracement.html\">Fibonacci retracement</a>"
+  },
+  {
+   "id": 98,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/halving-cycle-timing.html\">Halving cycle timing</a>"
+  },
+  {
+   "id": 99,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/profit-taking-playbook.html\">Staged profit taking</a>"
+  },
+  {
+   "id": 100,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 101,
+   "tag": "div",
+   "en": "\n      <span>Operator: Kim Chiyong · Data: CoinGecko, alternative.me, mempool.space, Coinbase</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">About</a></span>\n    "
+  }
+ ]
+}

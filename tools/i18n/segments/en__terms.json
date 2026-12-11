@@ -1,0 +1,312 @@
+{
+ "page": "en/terms.html",
+ "attrs": {
+  "title": "Terms of Use | BT Cycle",
+  "meta:description": "Terms of use for BT Cycle: information only and not financial advice, limits of the numbers, limitation of liability, copyright and quotation, prohibited uses, changes and governing law.",
+  "meta:og:title": "Terms of Use | BT Cycle",
+  "meta:og:description": "Information only, limits of the numbers, liability, copyright and prohibited uses.",
+  "meta:og:site_name": "BT Cycle"
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "<span class=\"brand-mark\" aria-hidden=\"true\">₿</span>BT Cycle <span class=\"brand-sub\">BTCYCLE</span>"
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Terms of Use"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "Terms of Use"
+  },
+  {
+   "id": 16,
+   "tag": "p",
+   "en": "\n        These terms apply to the calculators, tables and guides published by BT Cycle (\"the site\").\n        By using the site you agree to them.\n      "
+  },
+  {
+   "id": 17,
+   "tag": "p",
+   "en": "Effective: 11 December 2026 · Last updated: 11 December 2026"
+  },
+  {
+   "id": 18,
+   "tag": "h2",
+   "en": "1. Purpose and scope"
+  },
+  {
+   "id": 19,
+   "tag": "p",
+   "en": "\n        These terms set the conditions for using every page and article that Kim Chiyong (\"the operator\") publishes at\n        bitcyclelab.com. How personal data is processed is described separately in the\n        <a href=\"/en/privacy.html\">privacy policy</a>.\n      "
+  },
+  {
+   "id": 20,
+   "tag": "h2",
+   "en": "2. Information only — not financial advice"
+  },
+  {
+   "id": 21,
+   "tag": "p",
+   "en": "\n        Every calculator, score, table and guide on the site is <strong>general information</strong>.\n        Nothing here is a solicitation to trade a financial product, investment advice, or a suggestion of when to buy or sell.\n        The operator holds no investment advisory or financial business registration and offers no such service.\n      "
+  },
+  {
+   "id": 22,
+   "tag": "h2",
+   "en": "3. Limits of the numbers"
+  },
+  {
+   "id": 23,
+   "tag": "li",
+   "en": "Prices, drawdowns and on-chain indicators are calculated from public APIs and public sources and can be delayed, incomplete or wrong."
+  },
+  {
+   "id": 24,
+   "tag": "li",
+   "en": "Different providers and methods can show different values for the same day, and a service can be discontinued."
+  },
+  {
+   "id": 25,
+   "tag": "li",
+   "en": "Live values and stored reference values (last successful value) are shown separately, each with its reference date."
+  },
+  {
+   "id": 26,
+   "tag": "h2",
+   "en": "4. The past does not guarantee the future"
+  },
+  {
+   "id": 27,
+   "tag": "p",
+   "en": "\n        Cycle patterns and indicator scores compare conditions observed in the past; they do not forecast price.\n        Scores and band labels are not statistically calibrated probabilities.\n      "
+  },
+  {
+   "id": 28,
+   "tag": "h2",
+   "en": "5. Limitation of liability"
+  },
+  {
+   "id": 29,
+   "tag": "p",
+   "en": "\n        Crypto assets are high-risk assets that can lose their entire value. Investment decisions and their outcomes are the\n        investor's own responsibility, and the operator is not liable for losses arising from use of the site.\n      "
+  },
+  {
+   "id": 30,
+   "tag": "h2",
+   "en": "6. Copyright and quotation"
+  },
+  {
+   "id": 31,
+   "tag": "li",
+   "en": "The rights to text and page design written by the site belong to the operator."
+  },
+  {
+   "id": 32,
+   "tag": "li",
+   "en": "Quotation with credit (site name and page URL) is allowed."
+  },
+  {
+   "id": 33,
+   "tag": "li",
+   "en": "Full copying, bulk redistribution or commercial reuse requires prior contact. Rights to third-party data belong to each provider."
+  },
+  {
+   "id": 34,
+   "tag": "h2",
+   "en": "7. Prohibited uses"
+  },
+  {
+   "id": 35,
+   "tag": "li",
+   "en": "Using the site's results or articles as the basis for buy/sell recommendations, paid signal groups or trading signals"
+  },
+  {
+   "id": 36,
+   "tag": "li",
+   "en": "Copying the pages to another address so that they appear to be the original"
+  },
+  {
+   "id": 37,
+   "tag": "li",
+   "en": "Automated requests that burden the service or the third-party APIs"
+  },
+  {
+   "id": 38,
+   "tag": "h2",
+   "en": "8. Changes"
+  },
+  {
+   "id": 39,
+   "tag": "p",
+   "en": "\n        If these terms change, the changes and their effective date are posted on this page. Material changes are announced at least 7 days ahead.\n      "
+  },
+  {
+   "id": 40,
+   "tag": "h2",
+   "en": "9. Governing law and contact"
+  },
+  {
+   "id": 41,
+   "tag": "p",
+   "en": "\n        These terms are governed by the laws of the Republic of Korea. Questions about the terms, copyright or data errors can go to the\n        <a href=\"/contact.html\">contact page</a> or <a href=\"mailto:drcircus@gmail.com\">drcircus@gmail.com</a>.\n        We reply within three business days.\n      "
+  },
+  {
+   "id": 42,
+   "tag": "div",
+   "en": "\n        <strong>Effective</strong> — these terms apply from 11 December 2026.\n        See the <a href=\"/en/privacy.html\">privacy policy</a> for how personal data is handled.\n      "
+  },
+  {
+   "id": 43,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 44,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 45,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 46,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak dashboard</a>"
+  },
+  {
+   "id": 47,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 48,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 49,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 50,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 51,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 52,
+   "tag": "h4",
+   "en": "Site"
+  },
+  {
+   "id": 53,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">Guides</a>"
+  },
+  {
+   "id": 54,
+   "tag": "li",
+   "en": "<a href=\"/en/about.html\">About &amp; data sources</a>"
+  },
+  {
+   "id": 55,
+   "tag": "li",
+   "en": "<a href=\"/contact.html\">Contact</a>"
+  },
+  {
+   "id": 56,
+   "tag": "li",
+   "en": "<a href=\"/en/privacy.html\">Privacy policy</a>"
+  },
+  {
+   "id": 57,
+   "tag": "li",
+   "en": "<a href=\"/en/terms.html\">Terms of use</a>"
+  },
+  {
+   "id": 58,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 59,
+   "tag": "div",
+   "en": "\n      <span>Operator: Kim Chiyong · Data: CoinGecko, alternative.me, mempool.space, Coinbase</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">About</a></span>\n    "
+  }
+ ]
+}

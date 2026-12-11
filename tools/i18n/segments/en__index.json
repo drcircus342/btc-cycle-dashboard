@@ -1,0 +1,746 @@
+{
+ "page": "en/index.html",
+ "attrs": {
+  "title": "Bitcoin Cycle Dashboard: Rainbow, 200-Week MA, MVRV Z, Fear &amp; Greed | BT Cycle",
+  "meta:description": "Power-law rainbow projected to 2030, the 200-week moving average and 4-year SMA, Mayer Multiple, MVRV Z-Score, Pi Cycle and the Fear &amp; Greed Index in one traffic-light view. Free, computed from daily CoinMetrics data.",
+  "meta:keywords": "bitcoin cycle, power law rainbow, power law chart, rainbow chart, 200 week moving average, 4 year SMA, Mayer Multiple, MVRV Z-Score, Pi Cycle Top, fear and greed index, halving cycle, bitcoin dashboard",
+  "meta:author": "Chiyong Kim | BT Cycle operator",
+  "meta:og:title": "Bitcoin Cycle Dashboard: Rainbow, 200-Week MA, MVRV Z, Fear &amp; Greed | BT Cycle",
+  "meta:og:description": "Power law rainbow projected to 2030, 200-week MA, Mayer Multiple, MVRV Z-Score, Pi Cycle and Fear &amp; Greed — each with a traffic-light read.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "Bitcoin Cycle Dashboard | BT Cycle",
+  "meta:twitter:description": "Power law rainbow, 200-week MA, MVRV Z, Pi Cycle and Fear &amp; Greed with traffic-light signals in one free dashboard."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Cycle position gauge across four zones: accumulation, neutral, sell review, overheated",
+  "Timeline from the 4th to the 5th halving showing the last peak and where we are now",
+  "Where the current price sits against the power law trend line and the Low support line",
+  "Bitcoin power law rainbow chart with six time-shifted bands, halving lines and the projection to 2030",
+  "Bitcoin price with the 200-week and 1,458-day moving averages and a heat strip of the price/200-week ratio",
+  "Bitcoin Mayer Multiple with 0.8 cheap and 2.4 overheated bands",
+  "Bitcoin MVRV Z-Score history: the green below-zero cheap zone, the orange 2-3 sell-review band, the red 3-plus overheated zone, and a pin at each cycle's lowest reading",
+  "Bitcoin price with the 111-day average and twice the 350-day average, with past top crossovers marked",
+  "Price multiple by days since each Bitcoin halving, cycles overlaid",
+  "Fear and greed index gauge"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "\n      <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n      BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n    "
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Bitcoin Cycle Dashboard"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "Where the Bitcoin cycle <span class=\"hl\">stands</span> right now"
+  },
+  {
+   "id": 16,
+   "tag": "p",
+   "en": "\n        Power law rainbow chart, 200-week and 4-year moving averages, Mayer Multiple, MVRV Z-Score and Pi Cycle —\n        six charts used to judge the cycle, on one screen, each summarised with a traffic-light read. Price and on-chain data are computed from daily CoinMetrics values.\n      "
+  },
+  {
+   "id": 17,
+   "tag": "div",
+   "en": "\n        <a class=\"btn btn-sm btn-primary\" href=\"/en/bottom.html\">Open the bottom dashboard →</a>\n        <a class=\"btn btn-sm\" href=\"/en/peak.html\">Open the peak dashboard →</a>\n        <a class=\"btn btn-sm btn-ghost\" href=\"/en/halving.html\">Halving countdown →</a>\n        <a class=\"btn btn-sm btn-ghost\" href=\"#rainbow\">Jump to the six charts →</a>\n      "
+  },
+  {
+   "id": 18,
+   "tag": "div",
+   "en": "\n            <span class=\"cyc-pl-label\">Where the cycle stands</span>\n            <span class=\"cyc-pl-tag\">6 signal tiles</span>\n          "
+  },
+  {
+   "id": 19,
+   "tag": "div",
+   "en": "Bottom · cheap zone"
+  },
+  {
+   "id": 20,
+   "tag": "div",
+   "en": "5 of 6 green · loading Fear & Greed"
+  },
+  {
+   "id": 21,
+   "tag": "span",
+   "en": "<b>Now</b><i></i>"
+  },
+  {
+   "id": 22,
+   "tag": "div",
+   "en": "\n              <span>Accumulate</span><span>Neutral</span><span>Sell review</span><span>Overheated</span>\n            "
+  },
+  {
+   "id": 23,
+   "tag": "span",
+   "en": "— (24h)"
+  },
+  {
+   "id": 24,
+   "tag": "button",
+   "en": "↻ Refresh"
+  },
+  {
+   "id": 25,
+   "tag": "div",
+   "en": "\n            <span class=\"dot stale\" id=\"dataStatus\"></span>\n            <span id=\"dataStatusText\">Reference data (last successful value) · Dec 10, 2026 close</span>\n          "
+  },
+  {
+   "id": 26,
+   "tag": "div",
+   "en": "\n            <span class=\"cyc-pl-label\">Four-year halving cycle</span>\n            <a class=\"cyc-pl-link\" href=\"/en/halving.html\">Halving details →</a>\n          "
+  },
+  {
+   "id": 27,
+   "tag": "div",
+   "en": "<span id=\"cycDays\">966 days</span><em>cycle <b id=\"cycHalvingPct\">66%</b> done</em>"
+  },
+  {
+   "id": 28,
+   "tag": "div",
+   "en": "\n              <span class=\"cyc-tl-fill\" id=\"tlFill\" style=\"width:66.3%\"></span>\n              <span class=\"cyc-tl-tick\" style=\"left:0\"></span>\n              <span class=\"cyc-tl-tick is-peak\" id=\"tlPeakTick\" style=\"left:36.6%\"></span>\n              <span class=\"cyc-tl-now\" id=\"tlNow\" style=\"left:66.3%\"><b>Now</b></span>\n              <span class=\"cyc-tl-tick is-end\"></span>\n            "
+  },
+  {
+   "id": 29,
+   "tag": "div",
+   "en": "\n              <span class=\"cyc-tl-lb is-start\">4th halving<em>Apr 20, 2024</em></span>\n              <span class=\"cyc-tl-lb is-peak\" id=\"tlPeakLb\" style=\"left:36.6%\">Last peak<em>Oct 6, 2025</em></span>\n              <span class=\"cyc-tl-lb is-now\" id=\"tlNowLb\" style=\"left:66.3%\">Now<em id=\"tlNowText\">966 days · 66%</em></span>\n              <span class=\"cyc-tl-lb is-end\">5th halving<em>May 16, 2028</em></span>\n            "
+  },
+  {
+   "id": 30,
+   "tag": "div",
+   "en": "\n            <span>Cycle low <b id=\"tlLow\">$40,832</b> · <span id=\"tlLowDate\">Dec 5, 2026</span></span>\n            <span>vs the peak <b id=\"tlLowMdd\">−67.6%</b></span>\n          "
+  },
+  {
+   "id": 31,
+   "tag": "div",
+   "en": "\n            <span>Since the peak <b id=\"athDays\">432 days</b></span>\n            <span>Next halving <b>May 16, 2028</b></span>\n            <span>Left <b id=\"cycToHalving\">521 days</b></span>\n          "
+  },
+  {
+   "id": 32,
+   "tag": "div",
+   "en": "\n            <span class=\"cyc-pl-label\">vs the long-term power law</span>\n            <a class=\"cyc-pl-link\" href=\"#rainbow\">Rainbow →</a>\n          "
+  },
+  {
+   "id": 33,
+   "tag": "div",
+   "en": "<span id=\"plRatio\">0.32x</span><em id=\"plWhere\">below the Low line</em>"
+  },
+  {
+   "id": 34,
+   "tag": "span",
+   "en": "<b>Now</b><i></i>"
+  },
+  {
+   "id": 35,
+   "tag": "span",
+   "en": "Low 0.47x"
+  },
+  {
+   "id": 36,
+   "tag": "span",
+   "en": "Trend 1.00x"
+  },
+  {
+   "id": 37,
+   "tag": "div",
+   "en": "\n            <span>To the Low <b id=\"plUpLow\">+48%</b></span>\n            <span>To the trend <b id=\"plUpModel\">+214%</b></span>\n          "
+  },
+  {
+   "id": 38,
+   "tag": "div",
+   "en": "\n            <span>Trend line <b id=\"plModel\">$147,727</b></span>\n            <span>Low line <b id=\"plLow\">$69,474</b></span>\n          "
+  },
+  {
+   "id": 39,
+   "tag": "div",
+   "en": "\n            <span>ATH <b id=\"athUsd\">$126,080</b> · <b id=\"athMdd\">-62.7%</b></span>\n            <span>200-week <b id=\"posMa200w\">0.69x</b></span>\n          "
+  },
+  {
+   "id": 40,
+   "tag": "p",
+   "en": "\n        <i class=\"cyc-dot\" style=\"background:#22c55e\"></i>Cheap · buying zone\n        <i class=\"cyc-dot\" style=\"background:#eab308\"></i>Neutral · watch\n        <i class=\"cyc-dot\" style=\"background:#f97316\"></i>Sell review · trim\n        <i class=\"cyc-dot\" style=\"background:#ef4444\"></i>Overheated · caution\n      "
+  },
+  {
+   "id": 41,
+   "tag": "div",
+   "en": "\n        <a class=\"cyc-sum\" id=\"tile-rainbow\" href=\"#rainbow\">\n          <span class=\"cyc-sum-k\"><i class=\"cyc-dot\"></i>Power law band<em class=\"cyc-tag\" id=\"tagRainbow\">Cheap</em></span>\n          <span class=\"cyc-sum-v\" id=\"sumBandVal\">0.32x</span>\n          <span class=\"cyc-sum-n\" id=\"sumBand\">Band: below Low</span>\n        </a>\n        <a class=\"cyc-sum\" id=\"tile-ma200w\" href=\"#ma-heat\">\n          <span class=\"cyc-sum-k\"><i class=\"cyc-dot\"></i>vs 200-week MA<em class=\"cyc-tag\" id=\"tagMa200w\">Cheap</em></span>\n          <span class=\"cyc-sum-v\" id=\"sumMa200w\">0.69×</span>\n          <span class=\"cyc-sum-n\">Price ÷ 200-week average</span>\n        </a>\n        <a class=\"cyc-sum\" id=\"tile-mayer\" href=\"#mayer\">\n          <span class=\"cyc-sum-k\"><i class=\"cyc-dot\"></i>Mayer Multiple<em class=\"cyc-tag\" id=\"tagMayer\">Cheap</em></span>\n          <span class=\"cyc-sum-v\" id=\"sumMayer\">0.67×</span>\n          <span class=\"cyc-sum-n\">Price ÷ 200-day MA</span>\n        </a>\n        <a class=\"cyc-sum\" id=\"tile-mvrv\" href=\"#mvrv\">\n          <span class=\"cyc-sum-k\"><i class=\"cyc-dot\"></i>MVRV Z-Score<em class=\"cyc-tag\" id=\"tagZ\">Cheap</em></span>\n          <span class=\"cyc-sum-v\" id=\"sumZ\">-0.14</span>\n          <span class=\"cyc-sum-n\">MVRV <span id=\"sumMvrv\">0.92</span> · below 0 = unrealized loss</span>\n        </a>\n        <a class=\"cyc-sum\" id=\"tile-pi\" href=\"#pi\">\n          <span class=\"cyc-sum-k\"><i class=\"cyc-dot\"></i>Pi Cycle gap<em class=\"cyc-tag\" id=\"tagPi\">Cheap</em></span>\n          <span class=\"cyc-sum-v\" id=\"sumPi\">-49%</span>\n          <span class=\"cyc-sum-n\">111-day ÷ (350-day × 2)</span>\n        </a>\n        <a class=\"cyc-sum\" id=\"tile-fng\" href=\"#sentiment\">\n          <span class=\"cyc-sum-k\"><i class=\"cyc-dot\"></i>Fear &amp; Greed<em class=\"cyc-tag\" id=\"tagFng\">—</em></span>\n          <span class=\"cyc-sum-v\" id=\"sumFng\">5 · Extreme fear</span>\n          <span class=\"cyc-sum-n\">alternative.me</span>\n        </a>\n      "
+  },
+  {
+   "id": 42,
+   "tag": "span",
+   "en": "01 · Power Law Rainbow"
+  },
+  {
+   "id": 43,
+   "tag": "h2",
+   "en": "Power law rainbow — where price sits against its long-term model"
+  },
+  {
+   "id": 44,
+   "tag": "p",
+   "en": "We fit a power law (a log-log regression on days since genesis) to every daily close, then move that same line forward and back in time to draw six bands, projected to the end of 2030 so you can see where the floor and the overheat line are heading."
+  },
+  {
+   "id": 45,
+   "tag": "div",
+   "en": "\n          <span class=\"cyc-band-chip\" id=\"bandChip\">Band: below Low</span>\n          <span class=\"cyc-band-sub\" id=\"bandChipSub\">0.32x the model · 0.68x the Low line</span>\n        "
+  },
+  {
+   "id": 46,
+   "tag": "p",
+   "en": "\n          The bands are not copied from another site: we fit the power law regression to daily closes from 2010-07-18 to <span id=\"cycSrcDate\">Dec 10, 2026</span>\n          and move that same line <strong>9 · 27 · 45 · 63 · 81 months</strong> forward and back along the time axis. Low is the model moved 27 months back, and every band runs to the end of 2030.\n          The dashed vertical lines are halvings (2016.07.09 · 2020.05.11 · 2024.04.20 · 2028.05.16 est.). Current position: <strong id=\"sumBandPct\">—</strong>.\n        "
+  },
+  {
+   "id": 47,
+   "tag": "span",
+   "en": "02 · Long-term Floor"
+  },
+  {
+   "id": 48,
+   "tag": "h2",
+   "en": "200-week MA &amp; 4-year SMA — distance from the long-term floor"
+  },
+  {
+   "id": 49,
+   "tag": "p",
+   "en": "The 200-week (1,400-day) average acts as the four-year cycle's cost line, and the 1,458-day average as the cycle-length mean price. The further below them, the deeper the colour."
+  },
+  {
+   "id": 50,
+   "tag": "h3",
+   "en": "Price · 200-week MA · 4-year SMA <span class=\"badge\" data-cyc-badge=\"ma200w\">0.69×</span>"
+  },
+  {
+   "id": 51,
+   "tag": "p",
+   "en": "The strip colours each month by <strong>price ÷ 200-week MA</strong>. Blue and green cells are months spent below the line."
+  },
+  {
+   "id": 52,
+   "tag": "h3",
+   "en": "Mayer Multiple <span class=\"badge\" data-cyc-badge=\"mayer\">0.67×</span>"
+  },
+  {
+   "id": 53,
+   "tag": "p",
+   "en": "Price ÷ 200-day MA. Below 0.8 has marked cheap conditions, above 2.4 overheating. The chart runs from 2012 and the axis reaches 6x; early 2011 peaked at 12x outside the range."
+  },
+  {
+   "id": 54,
+   "tag": "span",
+   "en": "03 · On-chain &amp; Moving Averages"
+  },
+  {
+   "id": 55,
+   "tag": "h2",
+   "en": "MVRV Z-Score &amp; Pi Cycle Top"
+  },
+  {
+   "id": 56,
+   "tag": "p",
+   "en": "MVRV Z measures how far market value sits above realized value in units of standard deviation; Pi Cycle uses a crossover of two moving averages to flag tops."
+  },
+  {
+   "id": 57,
+   "tag": "h3",
+   "en": "MVRV Z-Score <span class=\"badge\" data-cyc-badge=\"z\">-0.14</span>"
+  },
+  {
+   "id": 58,
+   "tag": "div",
+   "en": "\n            <span class=\"cyc-lg\"><i style=\"background:rgba(34,197,94,.75)\"></i>Below 0 · cheap (bottom zone)</span>\n            <span class=\"cyc-lg\"><i style=\"background:rgba(245,158,11,.85)\"></i>2-3 · sell review (trim)</span>\n            <span class=\"cyc-lg\"><i style=\"background:rgba(239,68,68,.8)\"></i>3+ · heavily overheated</span>\n            <span class=\"cyc-lg\"><i style=\"background:#4ade80;border-radius:50%\"></i>Lowest Z of each cycle</span>\n          "
+  },
+  {
+   "id": 59,
+   "tag": "p",
+   "en": "\n            Market cap is CoinMetrics <span class=\"mono\">CapMrktCurUSD</span> and MVRV is <span class=\"mono\">CapMVRVCur</span>, so realized cap = market cap ÷ MVRV.\n            Z = (market cap − realized cap) ÷ the standard deviation of all daily market caps up to that day. Below 0 means the market trades under its average cost.\n          "
+  },
+  {
+   "id": 60,
+   "tag": "p",
+   "en": "\n            <strong>Below 0 (green)</strong> is the cheap, bottom-zone reading where market cap sits under realized cap; <strong>2 to 3 (orange)</strong> is the\n            <strong>sell-review</strong> band past cycles reached before their highs; <strong>3 and above (red)</strong> is strong overheating. Each green dot marks the day\n            with the lowest daily Z in that halving cycle (Jan 2015 -0.60 · Dec 2018 -0.49 · Nov 2022 -0.36 · Dec 2026 -0.29).\n          "
+  },
+  {
+   "id": 61,
+   "tag": "h3",
+   "en": "Pi Cycle Top <span class=\"badge\" data-cyc-badge=\"pi\">-49%</span>"
+  },
+  {
+   "id": 62,
+   "tag": "p",
+   "en": "The 111-day MA crossing above 2× the 350-day MA is the top signal. It crossed up in Apr 2013, Dec 2013, Dec 2017 and Apr 2021 — the Apr 2013 cross came just before that year's April peak. Today the 111-day sits <strong id=\"sumPiSpread\">49%</strong> below 2× the 350-day."
+  },
+  {
+   "id": 63,
+   "tag": "span",
+   "en": "04 · Cycle Track &amp; Sentiment"
+  },
+  {
+   "id": 64,
+   "tag": "h2",
+   "en": "Halving cycle tracks &amp; the Fear &amp; Greed index"
+  },
+  {
+   "id": 65,
+   "tag": "p",
+   "en": "Each cycle starts at 1.0 on its halving day and is drawn as a price multiple by days elapsed, so you can see whether this cycle runs fast or slow — with market sentiment next to it."
+  },
+  {
+   "id": 66,
+   "tag": "h3",
+   "en": "Price multiple since each halving <span class=\"badge\">4th in progress</span>"
+  },
+  {
+   "id": 67,
+   "tag": "p",
+   "en": "Vertical axis is the multiple of the halving-day price (log), horizontal axis is days since the halving. The 4th cycle runs to day <strong id=\"cycPos\">964</strong>."
+  },
+  {
+   "id": 68,
+   "tag": "h3",
+   "en": "Fear &amp; Greed"
+  },
+  {
+   "id": 69,
+   "tag": "p",
+   "en": "0 (extreme fear) to 100 (extreme greed), published daily by alternative.me."
+  },
+  {
+   "id": 70,
+   "tag": "a",
+   "en": "How to read it →"
+  },
+  {
+   "id": 71,
+   "tag": "span",
+   "en": "How to Read"
+  },
+  {
+   "id": 72,
+   "tag": "h2",
+   "en": "Reading six charts together"
+  },
+  {
+   "id": 73,
+   "tag": "p",
+   "en": "No single indicator confirms a bottom or a top. The point is to see whether different methods point the same way."
+  },
+  {
+   "id": 74,
+   "tag": "a",
+   "en": "All 25 guides →"
+  },
+  {
+   "id": 75,
+   "tag": "h3",
+   "en": "① Price-based"
+  },
+  {
+   "id": 76,
+   "tag": "p",
+   "en": "The power law rainbow, 200-week, Mayer and Pi Cycle use only price and averages. They react fast, but go blunt when the same condition persists. <a href=\"/en/guides/200-week-moving-average.html\">200-week guide →</a>"
+  },
+  {
+   "id": 77,
+   "tag": "h3",
+   "en": "② On-chain"
+  },
+  {
+   "id": 78,
+   "tag": "p",
+   "en": "MVRV Z looks at the market's unrealized profit and loss. The same price gives a different value when the cost basis differs. <a href=\"/en/guides/mvrv-z-score.html\">MVRV Z guide →</a>"
+  },
+  {
+   "id": 79,
+   "tag": "h3",
+   "en": "③ Time and mood"
+  },
+  {
+   "id": 80,
+   "tag": "p",
+   "en": "Halving tracks show cycle length, Fear &amp; Greed shows the crowd. Even good indicators can precede a sell-off when sentiment is hot. <a href=\"/en/guides/halving-cycle-timing.html\">Halving timing guide →</a>"
+  },
+  {
+   "id": 81,
+   "tag": "p",
+   "en": "\n        Sources: price, market cap and MVRV from the CoinMetrics Community API (free); Fear &amp; Greed from alternative.me; live quotes from CoinGecko.\n        Indicators are computed on daily closes and charts sample every 7 days. Formulas are listed in <a href=\"/en/about.html#sources\">data sources</a>.\n      "
+  },
+  {
+   "id": 82,
+   "tag": "span",
+   "en": "Bottom Dashboard"
+  },
+  {
+   "id": 83,
+   "tag": "h2",
+   "en": "To check a bottom with indicators"
+  },
+  {
+   "id": 84,
+   "tag": "p",
+   "en": "Bottom similarity score 0-100, eight indicators, past lows overlaid, MDD and Fibonacci calculators on one screen."
+  },
+  {
+   "id": 85,
+   "tag": "a",
+   "en": "Bottom dashboard →"
+  },
+  {
+   "id": 86,
+   "tag": "span",
+   "en": "Peak Dashboard"
+  },
+  {
+   "id": 87,
+   "tag": "h2",
+   "en": "To check whether this is a top"
+  },
+  {
+   "id": 88,
+   "tag": "p",
+   "en": "Heat score 0-100 from seven indicators, a profit-taking simulator and a gold × BTC lag analysis."
+  },
+  {
+   "id": 89,
+   "tag": "a",
+   "en": "Peak dashboard →"
+  },
+  {
+   "id": 90,
+   "tag": "span",
+   "en": "05 · Guides"
+  },
+  {
+   "id": 91,
+   "tag": "h2",
+   "en": "Guides to read with the charts"
+  },
+  {
+   "id": 92,
+   "tag": "p",
+   "en": "The maths and the limits behind each graph."
+  },
+  {
+   "id": 93,
+   "tag": "a",
+   "en": "All guides →"
+  },
+  {
+   "id": 94,
+   "tag": "span",
+   "en": "GUIDE"
+  },
+  {
+   "id": 95,
+   "tag": "h3",
+   "en": "The 200-week moving average and the cycle floor"
+  },
+  {
+   "id": 96,
+   "tag": "p",
+   "en": "Why the 1,400-day line is treated as the long-term floor, and every break below it."
+  },
+  {
+   "id": 97,
+   "tag": "span",
+   "en": "9 min · 2026.12.10"
+  },
+  {
+   "id": 98,
+   "tag": "span",
+   "en": "GUIDE"
+  },
+  {
+   "id": 99,
+   "tag": "h3",
+   "en": "MVRV Z-Score: formula and zones"
+  },
+  {
+   "id": 100,
+   "tag": "p",
+   "en": "Why market cap minus realized cap is divided by a standard deviation, and its limits."
+  },
+  {
+   "id": 101,
+   "tag": "span",
+   "en": "8 min · 2026.12.10"
+  },
+  {
+   "id": 102,
+   "tag": "span",
+   "en": "GUIDE"
+  },
+  {
+   "id": 103,
+   "tag": "h3",
+   "en": "The Pi Cycle formula and its limits"
+  },
+  {
+   "id": 104,
+   "tag": "p",
+   "en": "How close the 111/350-day crossover came to past tops, checked against actual dates."
+  },
+  {
+   "id": 105,
+   "tag": "span",
+   "en": "7 min · 2026.12.10"
+  },
+  {
+   "id": 106,
+   "tag": "span",
+   "en": "GUIDE"
+  },
+  {
+   "id": 107,
+   "tag": "h3",
+   "en": "How to read the Fear &amp; Greed index"
+  },
+  {
+   "id": 108,
+   "tag": "p",
+   "en": "What the 0-100 number is built from, and why extreme fear is not a bottom."
+  },
+  {
+   "id": 109,
+   "tag": "span",
+   "en": "8 min · 2026.12.10"
+  },
+  {
+   "id": 110,
+   "tag": "span",
+   "en": "FAQ"
+  },
+  {
+   "id": 111,
+   "tag": "h2",
+   "en": "Frequently asked"
+  },
+  {
+   "id": 112,
+   "tag": "h3",
+   "en": "How do I read the power law rainbow chart?"
+  },
+  {
+   "id": 113,
+   "tag": "p",
+   "en": "Time on the horizontal axis, log price on the vertical. The power law regression runs through the middle, and each band is that same line moved 18 months further forward or back. The lower purple band and the Low line mean price is below the long-term model; the orange and red bands are where price ran ahead of it. The bands extend to 2030, but none of it forecasts price."
+  },
+  {
+   "id": 114,
+   "tag": "h3",
+   "en": "What does a negative MVRV Z-Score mean?"
+  },
+  {
+   "id": 115,
+   "tag": "p",
+   "en": "Market cap is below realized cap, so the market trades under its average cost basis. Past cycles went negative near their lows, but the time spent there varied. On the upper side, 2 to 3 is the band where past cycles saw selling reviewed, and 3 and above marks strong overheating."
+  },
+  {
+   "id": 116,
+   "tag": "h3",
+   "en": "What is the Pi Cycle top signal?"
+  },
+  {
+   "id": 117,
+   "tag": "p",
+   "en": "The 111-day average crossing above twice the 350-day average. It appeared in Apr 2013, Dec 2013, Dec 2017 and Apr 2021, most near a cycle high. Some tops passed without it."
+  },
+  {
+   "id": 118,
+   "tag": "h3",
+   "en": "What does trading below the 200-week MA mean?"
+  },
+  {
+   "id": 119,
+   "tag": "p",
+   "en": "Price is below the 1,400-day cost line. Past breaks were brief and mostly near cycle lows, but this cycle has stayed below longer, so it cannot time a bottom."
+  },
+  {
+   "id": 120,
+   "tag": "h3",
+   "en": "What is the Fear & Greed Index today?"
+  },
+  {
+   "id": 121,
+   "tag": "p",
+   "en": "\n            The tile at the top reads the Fear & Greed Index from alternative.me each time the page opens. 0–24 extreme fear, 25–49 fear, 50–74 greed, 75–100 extreme greed — read it together with whether the other indicators point the same way.\n          "
+  },
+  {
+   "id": 122,
+   "tag": "div",
+   "en": "\n      <strong>Not investment advice</strong> — every figure and article on this site is for information only and is not a recommendation to buy or sell.\n      On-chain data comes from the CoinMetrics Community API and live quotes from the CoinGecko public API; when a live call fails the last confirmed value is shown.\n      Crypto assets can lose their entire value; decisions and their consequences are the investor's own.\n      <a href=\"/en/about.html#disclaimer\">Full disclaimer</a>\n    "
+  },
+  {
+   "id": 123,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 124,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 125,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 126,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html\">Bottom dashboard</a>"
+  },
+  {
+   "id": 127,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak dashboard</a>"
+  },
+  {
+   "id": 128,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 129,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 130,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 131,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 132,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 133,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html#bottom-score\">Bottom similarity score</a>"
+  },
+  {
+   "id": 134,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html#mdd\">Drawdown calculator</a>"
+  },
+  {
+   "id": 135,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html#fibonacci\">Fibonacci calculator</a>"
+  },
+  {
+   "id": 136,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html#bottom-breakdown\">Compare with past lows</a>"
+  },
+  {
+   "id": 137,
+   "tag": "h4",
+   "en": "Site"
+  },
+  {
+   "id": 138,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">Guides</a>"
+  },
+  {
+   "id": 139,
+   "tag": "li",
+   "en": "<a href=\"/en/about.html\">About &amp; data sources</a>"
+  },
+  {
+   "id": 140,
+   "tag": "li",
+   "en": "<a href=\"/contact.html\">Contact</a>"
+  },
+  {
+   "id": 141,
+   "tag": "li",
+   "en": "<a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a>"
+  },
+  {
+   "id": 142,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Displayed prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 143,
+   "tag": "div",
+   "en": "\n      <span>Data: CoinMetrics Community API · CoinGecko · alternative.me</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">About</a></span>\n    "
+  }
+ ]
+}

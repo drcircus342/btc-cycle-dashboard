@@ -2,85 +2,112 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.bitcyclelab.com/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/"/>
   </url>
   <url>
-    <loc>https://www.bitcyclelab.com/bottom.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <loc>https://www.bitcyclelab.com/en/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/bottom.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/bottom.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/bottom.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/"/>
   </url>
   <url>
-    <loc>https://www.bitcyclelab.com/en/bottom.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <loc>https://www.bitcyclelab.com/de/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/bottom.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/bottom.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/bottom.html"/>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/"/>
   </url>
   <url>
-    <loc>https://www.bitcyclelab.com/cashflow.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://www.bitcyclelab.com/ja/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/"/>
   </url>
   <url>
-    <loc>https://www.bitcyclelab.com/why-bitcoin.html</loc>
+    <loc>https://www.bitcyclelab.com/404.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/why-bitcoin.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/why-bitcoin.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/why-bitcoin.html"/>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/404.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/404.html"/>
   </url>
   <url>
-    <loc>https://www.bitcyclelab.com/peak.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://www.bitcyclelab.com/about.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/about.html"/>
   </url>
   <url>
-    <loc>https://www.bitcyclelab.com/strategies.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://www.bitcyclelab.com/en/about.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/about.html"/>
   </url>
   <url>
-    <loc>https://www.bitcyclelab.com/halving.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/halving.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/halving.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/halving.html"/>
+    <loc>https://www.bitcyclelab.com/de/about.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/about.html"/>
   </url>
   <url>
-    <loc>https://www.bitcyclelab.com/en/halving.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/halving.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/halving.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/halving.html"/>
+    <loc>https://www.bitcyclelab.com/ja/about.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/about.html"/>
   </url>
   <url>
     <loc>https://www.bitcyclelab.com/altcoins.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
-    <priority>0.9</priority>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/altcoins.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/altcoins.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/altcoins.html"/>
   </url>
   <url>
     <loc>https://www.bitcyclelab.com/en/altcoins.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/altcoins.html"/>
@@ -88,148 +115,771 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/altcoins.html"/>
   </url>
   <url>
-    <loc>https://www.bitcyclelab.com/guides/</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://www.bitcyclelab.com/bottom.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/bottom.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/bottom.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/bottom.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/bottom.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/bottom.html"/>
   </url>
   <url>
-    <loc>https://www.bitcyclelab.com/guides/bitcoin-mdd-bear-market.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.bitcyclelab.com/en/bottom.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/bottom.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/bottom.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/bottom.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/bottom.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/bottom.html"/>
   </url>
   <url>
-    <loc>https://www.bitcyclelab.com/guides/fibonacci-retracement.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.bitcyclelab.com/de/bottom.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/bottom.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/bottom.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/bottom.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/bottom.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/bottom.html"/>
   </url>
   <url>
-    <loc>https://www.bitcyclelab.com/guides/puell-multiple.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.bitcyclelab.com/ja/bottom.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/bottom.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/bottom.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/bottom.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/bottom.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/bottom.html"/>
   </url>
   <url>
-    <loc>https://www.bitcyclelab.com/guides/pi-cycle-bottom.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://www.bitcyclelab.com/cashflow.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/cashflow.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/cashflow.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/cashflow.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/cashflow.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/cashflow.html"/>
   </url>
   <url>
-    <loc>https://www.bitcyclelab.com/guides/halving-cycle-etf.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://www.bitcyclelab.com/en/cashflow.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/cashflow.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/cashflow.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/cashflow.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/cashflow.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/cashflow.html"/>
   </url>
   <url>
-    <loc>https://www.bitcyclelab.com/guides/mvrv-z-score.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://www.bitcyclelab.com/de/cashflow.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/cashflow.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/cashflow.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/cashflow.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/cashflow.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/cashflow.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/ja/cashflow.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/cashflow.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/cashflow.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/cashflow.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/cashflow.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/cashflow.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/contact.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/contact.html"/>
   </url>
   <url>
     <loc>https://www.bitcyclelab.com/guides/200-week-moving-average.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/200-week-moving-average.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/200-week-moving-average.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/200-week-moving-average.html"/>
   </url>
   <url>
-    <loc>https://www.bitcyclelab.com/guides/fear-greed-index.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://www.bitcyclelab.com/en/guides/200-week-moving-average.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/200-week-moving-average.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/200-week-moving-average.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/200-week-moving-average.html"/>
   </url>
   <url>
-    <loc>https://www.bitcyclelab.com/guides/spot-etf-flows.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://www.bitcyclelab.com/guides/2027-fomc-cpi-calendar.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/2027-fomc-cpi-calendar.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/2027-fomc-cpi-calendar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/2027-fomc-cpi-calendar.html"/>
   </url>
   <url>
-    <loc>https://www.bitcyclelab.com/guides/dxy-bitcoin.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://www.bitcyclelab.com/en/guides/2027-fomc-cpi-calendar.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/2027-fomc-cpi-calendar.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/2027-fomc-cpi-calendar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/2027-fomc-cpi-calendar.html"/>
   </url>
   <url>
-    <loc>https://www.bitcyclelab.com/guides/fomc-cpi-bitcoin.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://www.bitcyclelab.com/guides/bitcoin-mdd-bear-market.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/bitcoin-mdd-bear-market.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/bitcoin-mdd-bear-market.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/bitcoin-mdd-bear-market.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/guides/bitcoin-mdd-bear-market.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/bitcoin-mdd-bear-market.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/bitcoin-mdd-bear-market.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/bitcoin-mdd-bear-market.html"/>
   </url>
   <url>
     <loc>https://www.bitcyclelab.com/guides/btc-dominance.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/btc-dominance.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/btc-dominance.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/btc-dominance.html"/>
   </url>
   <url>
-    <loc>https://www.bitcyclelab.com/guides/exchange-reserve-lth.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://www.bitcyclelab.com/en/guides/btc-dominance.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/btc-dominance.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/btc-dominance.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/btc-dominance.html"/>
   </url>
   <url>
-    <loc>https://www.bitcyclelab.com/guides/dca-vs-lump-sum.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://www.bitcyclelab.com/guides/btc-etf-vs-spot.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/btc-etf-vs-spot.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/btc-etf-vs-spot.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/btc-etf-vs-spot.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/guides/btc-etf-vs-spot.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/btc-etf-vs-spot.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/btc-etf-vs-spot.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/btc-etf-vs-spot.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/guides/crypto-tax-22-percent-guide.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/crypto-tax-22-percent-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/crypto-tax-22-percent-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/crypto-tax-22-percent-guide.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/guides/crypto-tax-22-percent-guide.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/crypto-tax-22-percent-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/crypto-tax-22-percent-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/crypto-tax-22-percent-guide.html"/>
   </url>
   <url>
     <loc>https://www.bitcyclelab.com/guides/cycle-return-multiple.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/cycle-return-multiple.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/cycle-return-multiple.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/cycle-return-multiple.html"/>
   </url>
   <url>
-    <loc>https://www.bitcyclelab.com/about.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>yearly</changefreq>
+    <loc>https://www.bitcyclelab.com/en/guides/cycle-return-multiple.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/cycle-return-multiple.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/cycle-return-multiple.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/cycle-return-multiple.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/guides/dca-vs-dip-buying.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/dca-vs-dip-buying.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/dca-vs-dip-buying.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/dca-vs-dip-buying.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/guides/dca-vs-dip-buying.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/dca-vs-dip-buying.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/dca-vs-dip-buying.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/dca-vs-dip-buying.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/guides/dca-vs-lump-sum.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/dca-vs-lump-sum.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/dca-vs-lump-sum.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/dca-vs-lump-sum.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/guides/dca-vs-lump-sum.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/dca-vs-lump-sum.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/dca-vs-lump-sum.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/dca-vs-lump-sum.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/guides/dividend-etf-monthly-income.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/dividend-etf-monthly-income.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/dividend-etf-monthly-income.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/dividend-etf-monthly-income.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/guides/dividend-etf-monthly-income.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/dividend-etf-monthly-income.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/dividend-etf-monthly-income.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/dividend-etf-monthly-income.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/guides/dividend-tax-isa.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/dividend-tax-isa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/dividend-tax-isa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/dividend-tax-isa.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/guides/dividend-tax-isa.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/dividend-tax-isa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/dividend-tax-isa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/dividend-tax-isa.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/guides/dxy-bitcoin.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/dxy-bitcoin.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/dxy-bitcoin.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/dxy-bitcoin.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/guides/dxy-bitcoin.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/dxy-bitcoin.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/dxy-bitcoin.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/dxy-bitcoin.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/guides/exchange-reserve-lth.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/exchange-reserve-lth.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/exchange-reserve-lth.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/exchange-reserve-lth.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/guides/exchange-reserve-lth.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/exchange-reserve-lth.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/exchange-reserve-lth.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/exchange-reserve-lth.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/guides/fear-greed-</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/fear-greed-"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/fear-greed-"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/fear-greed-"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/guides/fear-greed-</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/fear-greed-"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/fear-greed-"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/fear-greed-"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/guides/fibonacci-retracement.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/fibonacci-retracement.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/fibonacci-retracement.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/fibonacci-retracement.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/guides/fibonacci-retracement.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/fibonacci-retracement.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/fibonacci-retracement.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/fibonacci-retracement.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/guides/fomc-cpi-bitcoin.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/fomc-cpi-bitcoin.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/fomc-cpi-bitcoin.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/fomc-cpi-bitcoin.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/guides/fomc-cpi-bitcoin.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/fomc-cpi-bitcoin.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/fomc-cpi-bitcoin.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/fomc-cpi-bitcoin.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/guides/halving-cycle-etf.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/halving-cycle-etf.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/halving-cycle-etf.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/halving-cycle-etf.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/guides/halving-cycle-etf.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/halving-cycle-etf.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/halving-cycle-etf.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/halving-cycle-etf.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/guides/halving-cycle-timing.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/halving-cycle-timing.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/halving-cycle-timing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/halving-cycle-timing.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/guides/halving-cycle-timing.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/halving-cycle-timing.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/halving-cycle-timing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/halving-cycle-timing.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/guides/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/guides/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/guides/isa-pension-year-end-checklist.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/isa-pension-year-end-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/isa-pension-year-end-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/isa-pension-year-end-checklist.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/guides/isa-pension-year-end-checklist.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/isa-pension-year-end-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/isa-pension-year-end-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/isa-pension-year-end-checklist.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/guides/mvrv-z-score.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/mvrv-z-score.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/mvrv-z-score.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/mvrv-z-score.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/guides/mvrv-z-score.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/mvrv-z-score.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/mvrv-z-score.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/mvrv-z-score.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/guides/pension-isa-sp500-vs-btc-etf.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/pension-isa-sp500-vs-btc-etf.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/pension-isa-sp500-vs-btc-etf.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/pension-isa-sp500-vs-btc-etf.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/guides/pension-isa-sp500-vs-btc-etf.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/pension-isa-sp500-vs-btc-etf.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/pension-isa-sp500-vs-btc-etf.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/pension-isa-sp500-vs-btc-etf.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/guides/pi-cycle-bottom.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/pi-cycle-bottom.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/pi-cycle-bottom.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/pi-cycle-bottom.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/guides/pi-cycle-bottom.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/pi-cycle-bottom.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/pi-cycle-bottom.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/pi-cycle-bottom.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/guides/profit-taking-playbook.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/profit-taking-playbook.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/profit-taking-playbook.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/profit-taking-playbook.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/guides/profit-taking-playbook.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/profit-taking-playbook.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/profit-taking-playbook.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/profit-taking-playbook.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/guides/puell-multiple.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/puell-multiple.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/puell-multiple.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/puell-multiple.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/guides/puell-multiple.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/puell-multiple.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/puell-multiple.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/puell-multiple.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/guides/spot-etf-flows.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/spot-etf-flows.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/spot-etf-flows.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/spot-etf-flows.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/guides/spot-etf-flows.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/spot-etf-flows.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/spot-etf-flows.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/spot-etf-flows.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/halving.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/halving.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/halving.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/halving.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/halving.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/halving.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/halving.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/halving.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/halving.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/halving.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/halving.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/halving.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/de/halving.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/halving.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/halving.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/halving.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/halving.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/halving.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/ja/halving.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/halving.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/halving.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/halving.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/halving.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/halving.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/peak.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/peak.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/peak.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/peak.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/peak.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/peak.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/peak.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/peak.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/peak.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/peak.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/peak.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/peak.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/de/peak.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/peak.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/peak.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/peak.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/peak.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/peak.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/ja/peak.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/peak.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/peak.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/peak.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/peak.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/peak.html"/>
   </url>
   <url>
     <loc>https://www.bitcyclelab.com/privacy.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/privacy.html"/>
   </url>
   <url>
+    <loc>https://www.bitcyclelab.com/en/privacy.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/de/privacy.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/ja/privacy.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/strategies.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/strategies.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/strategies.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/strategies.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/en/strategies.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/strategies.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/strategies.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/strategies.html"/>
+  </url>
+  <url>
     <loc>https://www.bitcyclelab.com/terms.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/terms.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/terms.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/terms.html"/>
   </url>
   <url>
-    <loc>https://www.bitcyclelab.com/contact.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://www.bitcyclelab.com/en/terms.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/terms.html"/>
   </url>
   <url>
-    <loc>https://www.bitcyclelab.com/en/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://www.bitcyclelab.com/de/terms.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/terms.html"/>
   </url>
   <url>
-    <loc>https://www.bitcyclelab.com/en/peak.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://www.bitcyclelab.com/ja/terms.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/terms.html"/>
   </url>
   <url>
-    <loc>https://www.bitcyclelab.com/en/cashflow.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://www.bitcyclelab.com/why-bitcoin.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/why-bitcoin.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/why-bitcoin.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/why-bitcoin.html"/>
   </url>
   <url>
     <loc>https://www.bitcyclelab.com/en/why-bitcoin.html</loc>
@@ -239,338 +889,5 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/why-bitcoin.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/why-bitcoin.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/why-bitcoin.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/strategies.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/guides/btc-etf-vs-spot.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/guides/dividend-tax-isa.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/guides/halving-cycle-timing.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/guides/profit-taking-playbook.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/guides/dca-vs-dip-buying.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/guides/dividend-etf-monthly-income.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/guides/crypto-tax-22-percent-guide.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/guides/pension-isa-sp500-vs-btc-etf.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/about.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/about.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/about.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/about.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/privacy.html</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/privacy.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/terms.html</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/terms.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/terms.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/terms.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/guides/</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/guides/bitcoin-mdd-bear-market.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/bitcoin-mdd-bear-market.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/bitcoin-mdd-bear-market.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/bitcoin-mdd-bear-market.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/guides/200-week-moving-average.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/200-week-moving-average.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/200-week-moving-average.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/200-week-moving-average.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/guides/fibonacci-retracement.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/fibonacci-retracement.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/fibonacci-retracement.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/fibonacci-retracement.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/guides/halving-cycle-timing.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/halving-cycle-timing.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/halving-cycle-timing.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/halving-cycle-timing.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/guides/profit-taking-playbook.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/profit-taking-playbook.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/profit-taking-playbook.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/profit-taking-playbook.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/guides/puell-multiple.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/puell-multiple.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/puell-multiple.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/puell-multiple.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/guides/pi-cycle-bottom.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/pi-cycle-bottom.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/pi-cycle-bottom.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/pi-cycle-bottom.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/guides/halving-cycle-etf.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/halving-cycle-etf.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/halving-cycle-etf.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/halving-cycle-etf.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/guides/mvrv-z-score.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/mvrv-z-score.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/mvrv-z-score.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/mvrv-z-score.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/guides/fear-greed-index.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/fear-greed-index.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/fear-greed-index.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/fear-greed-index.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/guides/spot-etf-flows.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/spot-etf-flows.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/spot-etf-flows.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/spot-etf-flows.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/guides/dxy-bitcoin.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/dxy-bitcoin.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/dxy-bitcoin.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/dxy-bitcoin.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/guides/fomc-cpi-bitcoin.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/fomc-cpi-bitcoin.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/fomc-cpi-bitcoin.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/fomc-cpi-bitcoin.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/guides/btc-dominance.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/btc-dominance.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/btc-dominance.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/btc-dominance.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/guides/exchange-reserve-lth.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/exchange-reserve-lth.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/exchange-reserve-lth.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/exchange-reserve-lth.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/guides/dca-vs-lump-sum.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/dca-vs-lump-sum.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/dca-vs-lump-sum.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/dca-vs-lump-sum.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/guides/cycle-return-multiple.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/cycle-return-multiple.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/cycle-return-multiple.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/cycle-return-multiple.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/guides/btc-etf-vs-spot.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/btc-etf-vs-spot.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/btc-etf-vs-spot.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/btc-etf-vs-spot.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/guides/dividend-tax-isa.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/dividend-tax-isa.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/dividend-tax-isa.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/dividend-tax-isa.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/guides/dca-vs-dip-buying.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/dca-vs-dip-buying.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/dca-vs-dip-buying.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/dca-vs-dip-buying.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/guides/dividend-etf-monthly-income.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/dividend-etf-monthly-income.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/dividend-etf-monthly-income.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/dividend-etf-monthly-income.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/guides/crypto-tax-22-percent-guide.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/crypto-tax-22-percent-guide.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/crypto-tax-22-percent-guide.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/crypto-tax-22-percent-guide.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/guides/pension-isa-sp500-vs-btc-etf.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/pension-isa-sp500-vs-btc-etf.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/pension-isa-sp500-vs-btc-etf.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/pension-isa-sp500-vs-btc-etf.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/guides/2027-fomc-cpi-calendar.html</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/2027-fomc-cpi-calendar.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/2027-fomc-cpi-calendar.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/2027-fomc-cpi-calendar.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/guides/2027-fomc-cpi-calendar.html</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/2027-fomc-cpi-calendar.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/2027-fomc-cpi-calendar.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/2027-fomc-cpi-calendar.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/guides/isa-pension-year-end-checklist.html</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/isa-pension-year-end-checklist.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/isa-pension-year-end-checklist.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/isa-pension-year-end-checklist.html"/>
-  </url>
-  <url>
-    <loc>https://www.bitcyclelab.com/en/guides/isa-pension-year-end-checklist.html</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/isa-pension-year-end-checklist.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/isa-pension-year-end-checklist.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/isa-pension-year-end-checklist.html"/>
   </url>
 </urlset>

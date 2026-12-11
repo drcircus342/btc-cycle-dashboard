@@ -1,0 +1,571 @@
+{
+ "page": "en/guides/spot-etf-flows.html",
+ "attrs": {
+  "title": "Bitcoin Spot ETF Flows: Creations and Redemptions | BT Cycle",
+  "meta:description": "Creations and redemptions explained, the records since 2024, why price often leads ETF flows rather than the reverse, and four ways to read them.",
+  "meta:author": "Chiyong Kim | BitCycleLab",
+  "meta:og:title": "How to read Bitcoin spot ETF flows",
+  "meta:og:description": "Creations and redemptions explained, the records since 2024, why price often leads ETF flows rather than the reverse, and four ways to read them.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "How to read Bitcoin spot ETF flows",
+  "meta:twitter:description": "Creations and redemptions explained, the records since 2024, why price often leads ETF flows rather than the reverse, and four ways to read them."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Contents"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "<span class=\"brand-mark\" aria-hidden=\"true\">₿</span>BT Cycle <span class=\"brand-sub\">BTCYCLE</span>"
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Flows"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "How to read Bitcoin spot ETF flows"
+  },
+  {
+   "id": 16,
+   "tag": "div",
+   "en": "\n            <span><a class=\"article-author\" href=\"/en/about.html\">Chiyong Kim | BitCycleLab</a></span><span>·</span>\n            <time datetime=\"2026-12-08\">8 December 2026</time><span>·</span>\n            <span>About 9 minutes</span>\n          "
+  },
+  {
+   "id": 17,
+   "tag": "p",
+   "en": "Last updated: 2026-12-08"
+  },
+  {
+   "id": 18,
+   "tag": "p",
+   "en": "Educational reference only — not financial or investment advice."
+  },
+  {
+   "id": 19,
+   "tag": "p",
+   "en": "\n            Since US spot bitcoin ETFs launched in January 2024, bitcoin's demand can be checked in <strong>a number\n            published every day</strong>: the money created into and redeemed out of the funds is tallied each business\n            day. That is far more direct than an on-chain or sentiment indicator — but direct is not the same as\n            predictive. This guide covers how flows reach price, the actual record, and which of the two comes first.\n          "
+  },
+  {
+   "id": 20,
+   "tag": "div",
+   "en": "\n            <a class=\"btn btn-sm\" href=\"/en/altcoins.html\">See the altcoin market tape →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/guides/exchange-reserve-lth.html\">Read the exchange-reserve guide →</a>\n          "
+  },
+  {
+   "id": 21,
+   "tag": "h2",
+   "en": "1. How the ETF numbers are made"
+  },
+  {
+   "id": 22,
+   "tag": "p",
+   "en": "\n            A spot ETF is a fund that holds bitcoin directly. When an investor buys the ETF, the issuer creates new\n            shares through an authorised participant (AP) and buys the corresponding bitcoin into custody. That is a\n            <strong>creation</strong>. When an investor sells, shares are redeemed and the bitcoin held is released to the\n            market. That is a <strong>redemption</strong>.\n          "
+  },
+  {
+   "id": 23,
+   "tag": "p",
+   "en": "\n            A day's <strong>net inflow</strong> is creations minus redemptions — roughly the value of bitcoin the ETF\n            complex <em>bought</em> in the market that day. Management fees and some cash settlement are mixed in, but\n            for the big picture the difference is negligible.\n          "
+  },
+  {
+   "id": 24,
+   "tag": "h3",
+   "en": "The number is a day late"
+  },
+  {
+   "id": 25,
+   "tag": "p",
+   "en": "\n              Issuers report after the close, so flows are usually <strong>compiled the next business day</strong>, and\n              tallies are sometimes revised. What is labelled \"today's ETF flow\" is generally yesterday's trading.\n              In practice that one-day lag is decisive.\n            "
+  },
+  {
+   "id": 26,
+   "tag": "h2",
+   "en": "2. The record since 2024"
+  },
+  {
+   "id": 27,
+   "tag": "caption",
+   "en": "Key records for US spot bitcoin ETFs"
+  },
+  {
+   "id": 28,
+   "tag": "th",
+   "en": "Item"
+  },
+  {
+   "id": 29,
+   "tag": "th",
+   "en": "Value"
+  },
+  {
+   "id": 30,
+   "tag": "th",
+   "en": "When"
+  },
+  {
+   "id": 31,
+   "tag": "td",
+   "en": "Cumulative net inflow"
+  },
+  {
+   "id": 32,
+   "tag": "td",
+   "en": "About +$49.5 billion"
+  },
+  {
+   "id": 33,
+   "tag": "td",
+   "en": "11 Jan 2024 – 4 Dec 2026"
+  },
+  {
+   "id": 34,
+   "tag": "td",
+   "en": "Total net assets"
+  },
+  {
+   "id": 35,
+   "tag": "td",
+   "en": "About $56 billion"
+  },
+  {
+   "id": 36,
+   "tag": "td",
+   "en": "4 December 2026"
+  },
+  {
+   "id": 37,
+   "tag": "td",
+   "en": "Largest daily inflow"
+  },
+  {
+   "id": 38,
+   "tag": "td",
+   "en": "About +$1.4 billion"
+  },
+  {
+   "id": 39,
+   "tag": "td",
+   "en": "7 November 2024"
+  },
+  {
+   "id": 40,
+   "tag": "td",
+   "en": "Largest daily outflow"
+  },
+  {
+   "id": 41,
+   "tag": "td",
+   "en": "About −$1.1 billion"
+  },
+  {
+   "id": 42,
+   "tag": "td",
+   "en": "25 February 2025"
+  },
+  {
+   "id": 43,
+   "tag": "td",
+   "en": "Largest monthly inflow"
+  },
+  {
+   "id": 44,
+   "tag": "td",
+   "en": "About +$6.5 billion"
+  },
+  {
+   "id": 45,
+   "tag": "td",
+   "en": "November 2024"
+  },
+  {
+   "id": 46,
+   "tag": "td",
+   "en": "Largest monthly outflow"
+  },
+  {
+   "id": 47,
+   "tag": "td",
+   "en": "About −$6.2 billion"
+  },
+  {
+   "id": 48,
+   "tag": "td",
+   "en": "November 2026"
+  },
+  {
+   "id": 49,
+   "tag": "td",
+   "en": "Largest weekly outflow"
+  },
+  {
+   "id": 50,
+   "tag": "td",
+   "en": "About −$1.8 billion"
+  },
+  {
+   "id": 51,
+   "tag": "td",
+   "en": "Week to 4 December 2026"
+  },
+  {
+   "id": 52,
+   "tag": "div",
+   "en": "All twelve US-listed spot ETFs combined. Tallies differ by a few hundred million dollars between providers."
+  },
+  {
+   "id": 53,
+   "tag": "p",
+   "en": "Three structural features stand out."
+  },
+  {
+   "id": 54,
+   "tag": "li",
+   "en": "<strong>Flows are not one-way.</strong> Since launch about 60% of business days have been net inflow days — which means 40% were outflow days. \"ETF money keeps coming in\" is half wrong."
+  },
+  {
+   "id": 55,
+   "tag": "li",
+   "en": "<strong>It is heavily concentrated.</strong> BlackRock's IBIT has taken about $59.9 billion net, more than every other fund combined, while Grayscale's GBTC has seen over $28 billion net leave. The total is the netting of those two forces."
+  },
+  {
+   "id": 56,
+   "tag": "li",
+   "en": "<strong>Outflows arrive short and violent.</strong> The largest outflow day is about 80% of the largest inflow day, but a month like November 2026 can lose $6.2 billion."
+  },
+  {
+   "id": 57,
+   "tag": "h2",
+   "en": "3. Do flows lead price, or price lead flows?"
+  },
+  {
+   "id": 58,
+   "tag": "p",
+   "en": "\n            ETF inflows are genuine buying. Causation, though, is less simple than it looks. In November 2026, bitcoin\n            fell more than 20% in a month while $6.2 billion left the ETFs. Both are more likely\n            <strong>reactions to the same cause</strong>: when rates or risk appetite shift, price moves first and the\n            investors who see that move redeem. Outflows are often the result of a decline rather than its cause.\n          "
+  },
+  {
+   "id": 59,
+   "tag": "p",
+   "en": "\n            The other direction exists too. Redemptions force the issuer to sell actual bitcoin, which adds selling\n            pressure; a $500 million redemption day at a fund the size of IBIT moves the order book on its own.\n            In short, <strong>it runs both ways, but in a deep decline price → flows is the stronger direction.</strong>\n          "
+  },
+  {
+   "id": 60,
+   "tag": "h3",
+   "en": "Which makes flows a confirmation, not a forecast"
+  },
+  {
+   "id": 61,
+   "tag": "p",
+   "en": "\n              Some claim ETF flows lead price by a few days. There are stretches where that looks true, but two\n              variables responding to one cause produce lags that appear by accident and vanish. It is safer to use flows\n              to <strong>check whether real money accompanied a price move</strong> than as a prediction.\n            "
+  },
+  {
+   "id": 62,
+   "tag": "h2",
+   "en": "4. Four ways to use them"
+  },
+  {
+   "id": 63,
+   "tag": "h3",
+   "en": "① Read weekly totals, not daily"
+  },
+  {
+   "id": 64,
+   "tag": "p",
+   "en": "\n            Daily figures wobble with revisions and settlement dates. Monday-to-Friday totals are closer to a trend.\n          "
+  },
+  {
+   "id": 65,
+   "tag": "h3",
+   "en": "② Separate streaks from reversals"
+  },
+  {
+   "id": 66,
+   "tag": "p",
+   "en": "\n            Three outflow days can be noise, but the first inflow day after two weeks of outflows is a hint of a turn.\n            Do not call a trend from one inflow day.\n          "
+  },
+  {
+   "id": 67,
+   "tag": "h3",
+   "en": "③ Look for divergence from price"
+  },
+  {
+   "id": 68,
+   "tag": "p",
+   "en": "\n            Price rising while ETF money leaves means the buying is not coming from ETFs. Price flat while large inflows\n            continue means bids are building.\n          "
+  },
+  {
+   "id": 69,
+   "tag": "h3",
+   "en": "④ Watch IBIT first"
+  },
+  {
+   "id": 70,
+   "tag": "p",
+   "en": "\n            One fund accounts for about 80% of net inflows, so the total's direction is usually IBIT's direction. That\n            concentration is itself a risk: one fund's redemptions can distort the aggregate.\n          "
+  },
+  {
+   "id": 71,
+   "tag": "h2",
+   "en": "5. What these numbers miss"
+  },
+  {
+   "id": 72,
+   "tag": "li",
+   "en": "<strong>US-listed spot ETFs only.</strong> Futures ETFs, funds listed in Canada, Europe or Hong Kong, corporate treasuries and direct retail buying are all excluded."
+  },
+  {
+   "id": 73,
+   "tag": "li",
+   "en": "<strong>Over-the-counter trades are invisible.</strong> A large buyer using OTC never appears in ETF flows."
+  },
+  {
+   "id": 74,
+   "tag": "li",
+   "en": "<strong>Price effects and flow effects are mixed.</strong> A fall in net assets can come from redemptions or from the price; you have to separate them."
+  },
+  {
+   "id": 75,
+   "tag": "li",
+   "en": "<strong>Reporting is late and revised.</strong> Final figures arrive days later and can change."
+  },
+  {
+   "id": 76,
+   "tag": "li",
+   "en": "<strong>The history is short.</strong> Any rule built on roughly three years of data since 2024 has not seen two cycles."
+  },
+  {
+   "id": 77,
+   "tag": "h2",
+   "en": "6. What to check now"
+  },
+  {
+   "id": 78,
+   "tag": "p",
+   "en": "\n            In the first week of December 2026 about $1.8 billion left the ETFs, after November's record $6.2 billion\n            outflow. Bitcoin meanwhile sits more than 60% below its high. The things to check in this phase are\n            ① whether weekly outflows are shrinking, ② whether inflows follow a price rebound, and ③ whether long-term\n            holder supply is rising (covered in\n            <a href=\"/en/guides/exchange-reserve-lth.html\">exchange reserves and long-term holder supply</a>).\n          "
+  },
+  {
+   "id": 79,
+   "tag": "p",
+   "en": "\n            Flows are not a cause but <strong>evidence that participation actually happened</strong>. Put that evidence\n            next to price, <a href=\"/en/bottom.html#mdd\">drawdown</a> and on-chain indicators, and the quality of your judgement\n            improves.\n          "
+  },
+  {
+   "id": 80,
+   "tag": "div",
+   "en": "\n            <strong>Important</strong> — This article is analysis for information only and not a recommendation to buy or\n            sell any asset or financial product. ETF flow figures vary by provider and revision date, and the values here\n            are reference figures compiled from public sources. Crypto assets can lose their entire value; every decision\n            is yours.\n          "
+  },
+  {
+   "id": 81,
+   "tag": "p",
+   "en": "<span class=\"upd\">Last updated: 2026-12-08</span><span>Educational reference only — not financial or investment advice.</span>"
+  },
+  {
+   "id": 82,
+   "tag": "h2",
+   "en": "Read next"
+  },
+  {
+   "id": 83,
+   "tag": "div",
+   "en": "\n            <a class=\"related-item\" href=\"/en/guides/halving-cycle-etf.html\"><span>GUIDE 05</span><strong>Does the four-year halving cycle still hold in the ETF era?</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/exchange-reserve-lth.html\"><span>GUIDE 13</span><strong>Exchange reserves and long-term holder supply</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/fomc-cpi-bitcoin.html\"><span>GUIDE 11</span><strong>FOMC and CPI days: what they do to crypto markets</strong></a>\n          "
+  },
+  {
+   "id": 84,
+   "tag": "h4",
+   "en": "Contents"
+  },
+  {
+   "id": 85,
+   "tag": "li",
+   "en": "<a href=\"#mechanism\">1. How the ETF numbers are made</a>"
+  },
+  {
+   "id": 86,
+   "tag": "li",
+   "en": "<a href=\"#records\">2. The record since 2024</a>"
+  },
+  {
+   "id": 87,
+   "tag": "li",
+   "en": "<a href=\"#causality\">3. Do flows lead price, or price lead flows?</a>"
+  },
+  {
+   "id": 88,
+   "tag": "li",
+   "en": "<a href=\"#how-to-use\">4. Four ways to use them</a>"
+  },
+  {
+   "id": 89,
+   "tag": "li",
+   "en": "<a href=\"#limits\">5. What these numbers miss</a>"
+  },
+  {
+   "id": 90,
+   "tag": "li",
+   "en": "<a href=\"#checklist\">6. What to check now</a>"
+  },
+  {
+   "id": 91,
+   "tag": "p",
+   "en": "The dashboard keeps drawdown and the cycle clock beside the flow data."
+  },
+  {
+   "id": 92,
+   "tag": "p",
+   "en": "<a href=\"/en/bottom.html#cycles\">Compare past bear markets →</a>"
+  },
+  {
+   "id": 93,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 94,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 95,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 96,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak dashboard</a>"
+  },
+  {
+   "id": 97,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 98,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 99,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 100,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 101,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 102,
+   "tag": "h4",
+   "en": "Guides"
+  },
+  {
+   "id": 103,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">All guides</a>"
+  },
+  {
+   "id": 104,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/bitcoin-mdd-bear-market.html\">Drawdown &amp; bear markets</a>"
+  },
+  {
+   "id": 105,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/200-week-moving-average.html\">200-week moving average</a>"
+  },
+  {
+   "id": 106,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/fibonacci-retracement.html\">Fibonacci retracement</a>"
+  },
+  {
+   "id": 107,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/halving-cycle-timing.html\">Halving cycle timing</a>"
+  },
+  {
+   "id": 108,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/profit-taking-playbook.html\">Staged profit taking</a>"
+  },
+  {
+   "id": 109,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 110,
+   "tag": "div",
+   "en": "\n      <span>Operator: Kim Chiyong · Data: CoinGecko, alternative.me, mempool.space, Coinbase</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">About</a></span>\n    "
+  }
+ ]
+}

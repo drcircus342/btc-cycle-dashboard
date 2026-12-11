@@ -1,0 +1,1293 @@
+{
+ "page": "en/halving.html",
+ "attrs": {
+  "title": "Bitcoin Halving Date &amp; Countdown: 16 May 2028 (D-day) | BT Cycle",
+  "meta:description": "The next Bitcoin halving date (16 May 2028) and a D-day countdown, where the 4-year cycle sits, four past cycles overlaid at 1.0×, and a 2015–2026 backtest of buy and sell rules.",
+  "meta:keywords": "bitcoin halving, halving countdown, 4 year cycle, fifth halving, bitcoin cycle investing, halving backtest, block reward, 1050000",
+  "meta:author": "Chiyong Kim | BT Cycle operator",
+  "meta:og:title": "Bitcoin Halving Date &amp; Countdown: 16 May 2028 (D-day) | BT Cycle",
+  "meta:og:description": "The next Bitcoin halving date (16 May 2028) and a D-day countdown, where the 4-year cycle sits, four past cycles overlaid at 1.0×, and a 2015–2026 backtest of buy and sell rules.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "Bitcoin Halving Countdown &amp; Cycle Simulator",
+  "meta:twitter:description": "The next Bitcoin halving date (16 May 2028) and a D-day countdown, where the 4-year cycle sits, four past cycles overlaid at 1.0×, and a 2015–2026 backtest of buy and sell rules."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Progress from the 4th to the 5th halving",
+  "Y-axis scale",
+  "Price across the 500 days before and after each halving, rebased to 1.0× 500 days before",
+  "Display currency",
+  "Simulation strategy",
+  "Months after the halving to start buying",
+  "Month to sell"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "\n      <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n      BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n    "
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Halving Cycle"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "Bitcoin <span class=\"hl\">halving</span> &amp; the 4-year cycle"
+  },
+  {
+   "id": 16,
+   "tag": "p",
+   "en": "\n        Track <strong>how many days are left</strong> until the 5th halving and its expected date, then compare the last four halving\n        cycles on a chart where <strong>the halving price is 1.0×</strong>. You can also run low-buy, high-sell rules\n        against the historical weekly data yourself. No sign-up, no app.\n      "
+  },
+  {
+   "id": 17,
+   "tag": "div",
+   "en": "\n        <span class=\"hv-fact\">5th halving <strong id=\"hvChipDate\">May 2028 (est.)</strong></span>\n        <span class=\"hv-fact\">Est. date <strong>refined via mempool.space</strong></span>\n        <span class=\"hv-fact\">Backtest <strong>624 weekly closes</strong></span>\n        <span class=\"hv-fact\">Settings <strong>saved in this browser</strong></span>\n      "
+  },
+  {
+   "id": 18,
+   "tag": "div",
+   "en": "Until the 5th halving"
+  },
+  {
+   "id": 19,
+   "tag": "div",
+   "en": "\n            <span class=\"dday-k\">D-</span><span class=\"num\" id=\"hvDaysNum\">522</span><span class=\"unit\">days</span>\n          "
+  },
+  {
+   "id": 20,
+   "tag": "div",
+   "en": "\n            <span>Progress <strong id=\"hvProgress\">66.4%</strong></span>\n            <span>Est. <strong id=\"hvEstDate\">2028.05.16</strong></span>\n          "
+  },
+  {
+   "id": 21,
+   "tag": "div",
+   "en": "<span>5th halving (est.)</span><span id=\"hvEstMonth\">mid May 2028</span>"
+  },
+  {
+   "id": 22,
+   "tag": "div",
+   "en": "<span>Block-adjusted</span><span id=\"hvBlockEst\">2028.04.13 · D-491 (block-adjusted)</span>"
+  },
+  {
+   "id": 23,
+   "tag": "div",
+   "en": "<span>4th halving</span><span>2024.04.20</span>"
+  },
+  {
+   "id": 24,
+   "tag": "div",
+   "en": "<span>4th → 5th gap</span><span>about 4 years (1,458 days)</span>"
+  },
+  {
+   "id": 25,
+   "tag": "div",
+   "en": "\n            <span class=\"dot\" id=\"dataStatusDot\"></span>\n            <span id=\"hvStatusText\">Checking the expected date…</span>\n          "
+  },
+  {
+   "id": 26,
+   "tag": "div",
+   "en": "4th halving elapsed"
+  },
+  {
+   "id": 27,
+   "tag": "div",
+   "en": "<span id=\"hvSinceDays\">965 days</span><br><small id=\"hvSinceMonths\">month 31.7</small>"
+  },
+  {
+   "id": 28,
+   "tag": "div",
+   "en": "<span>Halving</span><span>2024.04.20</span>"
+  },
+  {
+   "id": 29,
+   "tag": "div",
+   "en": "<span>Current block reward</span><span id=\"hvRewardNow\">3.125 BTC</span>"
+  },
+  {
+   "id": 30,
+   "tag": "div",
+   "en": "<span>Next block reward</span><span id=\"hvRewardNext\">1.5625 BTC</span>"
+  },
+  {
+   "id": 31,
+   "tag": "p",
+   "en": "\n            The reward halves every 210,000 blocks: 6.25 → 3.125 BTC at the 5th halving, then 3.125 → 1.5625 BTC at the 6th.\n          "
+  },
+  {
+   "id": 32,
+   "tag": "div",
+   "en": "Position in the 4-year cycle"
+  },
+  {
+   "id": 33,
+   "tag": "div",
+   "en": "Bear market · bottom forming"
+  },
+  {
+   "id": 34,
+   "tag": "div",
+   "en": "<span>Elapsed</span><span id=\"hvNowMonth\">31.7 months</span>"
+  },
+  {
+   "id": 35,
+   "tag": "div",
+   "en": "<span>Phase</span><span id=\"hvPhaseRange\">months 18–34</span>"
+  },
+  {
+   "id": 36,
+   "tag": "div",
+   "en": "<span>Drawdown at cycle low</span><span class=\"down\">-67.6%</span>"
+  },
+  {
+   "id": 37,
+   "tag": "p",
+   "en": "\n            The four phases are compiled from the timing observed in the last four cycles; they do not guarantee the future.\n          "
+  },
+  {
+   "id": 38,
+   "tag": "span",
+   "en": "01 · The 4-year clock"
+  },
+  {
+   "id": 39,
+   "tag": "h2",
+   "en": "Where are we in the cycle?"
+  },
+  {
+   "id": 40,
+   "tag": "p",
+   "en": "The halving is month 0 and the 48 months that follow are split into four phases. Today is month 31.6 after the 4th halving — phase 3."
+  },
+  {
+   "id": 41,
+   "tag": "div",
+   "en": "Now · <b id=\"cycNow\">31.7 months</b> after the 4th halving"
+  },
+  {
+   "id": 42,
+   "tag": "div",
+   "en": "<span>① Accrual</span>"
+  },
+  {
+   "id": 43,
+   "tag": "div",
+   "en": "<span>②</span>"
+  },
+  {
+   "id": 44,
+   "tag": "div",
+   "en": "<span>③ Bear · low</span>"
+  },
+  {
+   "id": 45,
+   "tag": "div",
+   "en": "<span>④ Recovery</span>"
+  },
+  {
+   "id": 46,
+   "tag": "div",
+   "en": "\n            <span style=\"left:0\">Halving</span>\n            <span style=\"left:25%\">+12</span>\n            <span style=\"left:37.5%\">+18</span>\n            <span style=\"left:70.8%\">+34</span>\n            <span style=\"left:100%\">+48 (next halving)</span>\n          "
+  },
+  {
+   "id": 47,
+   "tag": "span",
+   "en": "+0 – 12 months"
+  },
+  {
+   "id": 48,
+   "tag": "h3",
+   "en": "① Accrual &amp; advance"
+  },
+  {
+   "id": 49,
+   "tag": "p",
+   "en": "The supply cut starts to show up in price. A slow climb, and talk of new highs begins."
+  },
+  {
+   "id": 50,
+   "tag": "span",
+   "en": "+12 – 18 months"
+  },
+  {
+   "id": 51,
+   "tag": "h3",
+   "en": "② Overheating · staged selling"
+  },
+  {
+   "id": 52,
+   "tag": "p",
+   "en": "Every cycle peak so far landed in this window (12.2–18.0 months). Watch the heat and sell in tranches."
+  },
+  {
+   "id": 53,
+   "tag": "span",
+   "en": "+18 – 34 months"
+  },
+  {
+   "id": 54,
+   "tag": "h3",
+   "en": "③ Bear market · bottom"
+  },
+  {
+   "id": 55,
+   "tag": "p",
+   "en": "About a year of decline after the peak. Past bottoms formed 363–406 days after the high."
+  },
+  {
+   "id": 56,
+   "tag": "span",
+   "en": "+34 – 48 months"
+  },
+  {
+   "id": 57,
+   "tag": "h3",
+   "en": "④ Recovery · next halving"
+  },
+  {
+   "id": 58,
+   "tag": "p",
+   "en": "Price recovers and the next halving comes into view. The new cycle effectively starts six months before it."
+  },
+  {
+   "id": 59,
+   "tag": "h3",
+   "en": "How to use this clock"
+  },
+  {
+   "id": 60,
+   "tag": "p",
+   "en": "\n            The cycle clock is a <strong>calendar for when to be careful</strong>, not a date for the exact top or bottom.\n            Use it at the speed of position sizing, next to the overheating score on the\n            <a href=\"/en/peak.html\">peak predictor</a> and the bottom score on the <a href=\"/en/bottom.html\">bottom dashboard</a>.\n          "
+  },
+  {
+   "id": 61,
+   "tag": "span",
+   "en": "02 · Four halvings"
+  },
+  {
+   "id": 62,
+   "tag": "h2",
+   "en": "Same shape, smaller each time"
+  },
+  {
+   "id": 63,
+   "tag": "p",
+   "en": "Set each halving price to 1.0× and the shrinking amplitude of every cycle becomes obvious."
+  },
+  {
+   "id": 64,
+   "tag": "caption",
+   "en": "Dates, block rewards, prices, later highs and lows and maximum drawdowns of the first four Bitcoin halvings"
+  },
+  {
+   "id": 65,
+   "tag": "th",
+   "en": "Halving"
+  },
+  {
+   "id": 66,
+   "tag": "th",
+   "en": "Reward"
+  },
+  {
+   "id": 67,
+   "tag": "th",
+   "en": "Price then"
+  },
+  {
+   "id": 68,
+   "tag": "th",
+   "en": "Peak after"
+  },
+  {
+   "id": 69,
+   "tag": "th",
+   "en": "To peak"
+  },
+  {
+   "id": 70,
+   "tag": "th",
+   "en": "Multiple"
+  },
+  {
+   "id": 71,
+   "tag": "th",
+   "en": "Low after"
+  },
+  {
+   "id": 72,
+   "tag": "th",
+   "en": "MDD"
+  },
+  {
+   "id": 73,
+   "tag": "td",
+   "en": "1st"
+  },
+  {
+   "id": 74,
+   "tag": "td",
+   "en": "$1,163 <span class=\"tiny muted\">2013.12.04</span>"
+  },
+  {
+   "id": 75,
+   "tag": "td",
+   "en": "371 days (12.2 mo)"
+  },
+  {
+   "id": 76,
+   "tag": "td",
+   "en": "94×"
+  },
+  {
+   "id": 77,
+   "tag": "td",
+   "en": "$152 <span class=\"tiny muted\">2015.01.14</span>"
+  },
+  {
+   "id": 78,
+   "tag": "td",
+   "en": "<span class=\"mdd-bar\" style=\"width:87px\"></span>-86.9%"
+  },
+  {
+   "id": 79,
+   "tag": "td",
+   "en": "2nd"
+  },
+  {
+   "id": 80,
+   "tag": "td",
+   "en": "$19,783 <span class=\"tiny muted\">2017.12.17</span>"
+  },
+  {
+   "id": 81,
+   "tag": "td",
+   "en": "526 days (17.3 mo)"
+  },
+  {
+   "id": 82,
+   "tag": "td",
+   "en": "30×"
+  },
+  {
+   "id": 83,
+   "tag": "td",
+   "en": "$3,122 <span class=\"tiny muted\">2018.12.15</span>"
+  },
+  {
+   "id": 84,
+   "tag": "td",
+   "en": "<span class=\"mdd-bar\" style=\"width:84px\"></span>-84.2%"
+  },
+  {
+   "id": 85,
+   "tag": "td",
+   "en": "3rd"
+  },
+  {
+   "id": 86,
+   "tag": "td",
+   "en": "$69,000 <span class=\"tiny muted\">2021.11.10</span>"
+  },
+  {
+   "id": 87,
+   "tag": "td",
+   "en": "548 days (18.0 mo)"
+  },
+  {
+   "id": 88,
+   "tag": "td",
+   "en": "7.9×"
+  },
+  {
+   "id": 89,
+   "tag": "td",
+   "en": "$15,476 <span class=\"tiny muted\">2022.11.21</span>"
+  },
+  {
+   "id": 90,
+   "tag": "td",
+   "en": "<span class=\"mdd-bar\" style=\"width:78px\"></span>-77.6%"
+  },
+  {
+   "id": 91,
+   "tag": "td",
+   "en": "<strong>4th</strong> <span class=\"hv-tag now\">ongoing</span>"
+  },
+  {
+   "id": 92,
+   "tag": "td",
+   "en": "$126,080 <span class=\"tiny muted\">2025.10.06</span>"
+  },
+  {
+   "id": 93,
+   "tag": "td",
+   "en": "534 days (17.6 mo)"
+  },
+  {
+   "id": 94,
+   "tag": "td",
+   "en": "1.9×"
+  },
+  {
+   "id": 95,
+   "tag": "td",
+   "en": "$40,832 <span class=\"tiny muted\">2026.12.05</span>"
+  },
+  {
+   "id": 96,
+   "tag": "td",
+   "en": "<span class=\"mdd-bar\" style=\"width:68px\"></span><span class=\"down\">-67.6%</span>"
+  },
+  {
+   "id": 97,
+   "tag": "div",
+   "en": "\n          Prices are the <strong>weekly close just before each halving</strong> (Bitstamp; the first is the official historical figure).\n          Peak, low and MDD use the same <strong>intraday</strong> values as the <a href=\"/en/bottom.html#cycles\">bear-market comparison</a>.\n          The 4th cycle low is as of 5 December 2026 and the drawdown deepens if price goes lower.\n        "
+  },
+  {
+   "id": 98,
+   "tag": "p",
+   "en": "Swipe to see the peak multiple and MDD →"
+  },
+  {
+   "id": 99,
+   "tag": "h3",
+   "en": "Normalized halving-cycle chart"
+  },
+  {
+   "id": 100,
+   "tag": "p",
+   "en": "Weekly closes from six months before to 36 months after each halving, with the halving price set to 1.0×."
+  },
+  {
+   "id": 101,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"cycScale\" value=\"log\" checked><span>Log</span>"
+  },
+  {
+   "id": 102,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"cycScale\" value=\"linear\"><span>Linear</span>"
+  },
+  {
+   "id": 103,
+   "tag": "div",
+   "en": "\n          <span class=\"lg\"><i style=\"background:#f7931a\"></i>2nd (2016.07.09)</span>\n          <span class=\"lg\"><i style=\"background:#38bdf8\"></i>3rd (2020.05.11)</span>\n          <span class=\"lg\"><i style=\"background:#b7a3fb\"></i>4th (2024.04.20)</span>\n        "
+  },
+  {
+   "id": 104,
+   "tag": "p",
+   "en": "Drawing the chart…"
+  },
+  {
+   "id": 105,
+   "tag": "p",
+   "en": "\n          Every line starts at 1.0× on the halving week. The 4th cycle is still running, so it stops today.\n        "
+  },
+  {
+   "id": 106,
+   "tag": "span",
+   "en": "To the peak"
+  },
+  {
+   "id": 107,
+   "tag": "h3",
+   "en": "12.2 → 17.3 → 18.0 → 17.6 months"
+  },
+  {
+   "id": 108,
+   "tag": "p",
+   "en": "\n            Only the first cycle was short at 12 months; the next three cluster at 17–18 months, averaging 16.3.\n          "
+  },
+  {
+   "id": 109,
+   "tag": "span",
+   "en": "Peak multiple"
+  },
+  {
+   "id": 110,
+   "tag": "h3",
+   "en": "94 → 30 → 7.9 → 1.9×"
+  },
+  {
+   "id": 111,
+   "tag": "p",
+   "en": "\n            Peak divided by the halving price. As market cap grows, the same multiple needs exponentially more money.\n          "
+  },
+  {
+   "id": 112,
+   "tag": "span",
+   "en": "Peak → low"
+  },
+  {
+   "id": 113,
+   "tag": "h3",
+   "en": "363–406 days, -63% to -87%"
+  },
+  {
+   "id": 114,
+   "tag": "p",
+   "en": "\n            All three completed bear markets took about a year. This one has run 425 days — the longest, with the shallowest drawdown.\n          "
+  },
+  {
+   "id": 115,
+   "tag": "span",
+   "en": "02-2 · Halving Window"
+  },
+  {
+   "id": 116,
+   "tag": "h2",
+   "en": "From 500 days before to 500 days after, measured from the 500-day mark"
+  },
+  {
+   "id": 117,
+   "tag": "p",
+   "en": "Each cycle's weekly close 500 days before its halving is pinned at <strong>1.0×</strong>, and the 1,000-day window is stacked for every cycle. The value where a line meets the halving is the <strong>500 days before → halving</strong> multiple; the value at the right edge is the full <strong>500 days before → 500 days after</strong> multiple."
+  },
+  {
+   "id": 118,
+   "tag": "span",
+   "en": "03 · Cycle strategy simulator"
+  },
+  {
+   "id": 119,
+   "tag": "h2",
+   "en": "What if you had kept to those rules?"
+  },
+  {
+   "id": 120,
+   "tag": "p",
+   "en": "624 weekly closes, 2015.01 – 2026.12.08. Same money in, only the <strong>timing of buys and sells</strong> changes."
+  },
+  {
+   "id": 121,
+   "tag": "label",
+   "en": "Currency"
+  },
+  {
+   "id": 122,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"hvCurrency\" value=\"krw\"><span>KRW (won)</span>"
+  },
+  {
+   "id": 123,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"hvCurrency\" value=\"usd\" checked><span>USD (dollar)</span>"
+  },
+  {
+   "id": 124,
+   "tag": "p",
+   "en": "KRW uses the ECB rate for that week. Switching currency also switches the default amounts."
+  },
+  {
+   "id": 125,
+   "tag": "label",
+   "en": "Initial capital (<span data-hv-unit>USD</span>)"
+  },
+  {
+   "id": 126,
+   "tag": "label",
+   "en": "Monthly contribution (<span data-hv-unit>USD</span>)"
+  },
+  {
+   "id": 127,
+   "tag": "label",
+   "en": "Strategy"
+  },
+  {
+   "id": 128,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"hvPreset\" value=\"switch\" checked><span>Cycle switch</span>"
+  },
+  {
+   "id": 129,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"hvPreset\" value=\"bear\"><span>Bear accumulation</span>"
+  },
+  {
+   "id": 130,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"hvPreset\" value=\"dca\"><span>Plain DCA</span>"
+  },
+  {
+   "id": 131,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"hvPreset\" value=\"custom\"><span>Custom</span>"
+  },
+  {
+   "id": 132,
+   "tag": "p",
+   "en": "\n              Buys during months 24–36 after the halving (the low window) and during the six months before the next halving (months 42–47), then sells everything in four tranches across months 15–18 and waits in cash.\n            "
+  },
+  {
+   "id": 133,
+   "tag": "label",
+   "en": "Start buying (months after halving)"
+  },
+  {
+   "id": 134,
+   "tag": "label",
+   "en": "Sell at (months)"
+  },
+  {
+   "id": 135,
+   "tag": "p",
+   "en": "If this is earlier than the buy month, the sale happens at <strong>month N of the next halving cycle</strong>."
+  },
+  {
+   "id": 136,
+   "tag": "button",
+   "en": "Reset to defaults"
+  },
+  {
+   "id": 137,
+   "tag": "p",
+   "en": "\n            Settings are stored in this browser only and never sent anywhere. Trades execute at the <strong>last weekly close of each month</strong>.\n          "
+  },
+  {
+   "id": 138,
+   "tag": "div",
+   "en": "Final portfolio value"
+  },
+  {
+   "id": 139,
+   "tag": "div",
+   "en": "$10.5M"
+  },
+  {
+   "id": 140,
+   "tag": "div",
+   "en": "Total return"
+  },
+  {
+   "id": 141,
+   "tag": "div",
+   "en": "CAGR"
+  },
+  {
+   "id": 142,
+   "tag": "div",
+   "en": "Max drawdown (MDD)"
+  },
+  {
+   "id": 143,
+   "tag": "div",
+   "en": "Cash at the end"
+  },
+  {
+   "id": 144,
+   "tag": "div",
+   "en": "<span>Total invested</span><span id=\"hvSimInvested\">$82K</span>"
+  },
+  {
+   "id": 145,
+   "tag": "div",
+   "en": "<span>Gain / loss</span><span id=\"hvSimProfit\">$10.5M</span>"
+  },
+  {
+   "id": 146,
+   "tag": "div",
+   "en": "<span>Bitcoin held</span><span id=\"hvSimBtc\">221.5688 BTC</span>"
+  },
+  {
+   "id": 147,
+   "tag": "div",
+   "en": "<span>Trades</span><span id=\"hvSimTrades\">58 buys · 12 sells</span>"
+  },
+  {
+   "id": 148,
+   "tag": "div",
+   "en": "<span>Period</span><span id=\"hvSimYears\">11.9 years (2015.01.25 – 2026.12.08)</span>"
+  },
+  {
+   "id": 149,
+   "tag": "p",
+   "en": "\n            Calculated from historical weekly data. Fees, taxes and slippage are not included.\n          "
+  },
+  {
+   "id": 150,
+   "tag": "h3",
+   "en": "Value multiple by strategy"
+  },
+  {
+   "id": 151,
+   "tag": "p",
+   "en": "The vertical axis is portfolio value divided by the money invested so far."
+  },
+  {
+   "id": 152,
+   "tag": "div",
+   "en": "\n          <span class=\"lg\"><i style=\"background:#f7931a\"></i>Cycle switch</span>\n          <span class=\"lg\"><i style=\"background:#22c55e\"></i>Bear accumulation</span>\n          <span class=\"lg\"><i style=\"background:#93a3b8\"></i>Plain DCA</span>\n          <span class=\"lg\"><i style=\"background:#ec4899\"></i>Custom</span>\n        "
+  },
+  {
+   "id": 153,
+   "tag": "p",
+   "en": "Drawing the chart…"
+  },
+  {
+   "id": 154,
+   "tag": "caption",
+   "en": "Invested capital, final value, total return, CAGR and MDD of four halving-cycle strategies"
+  },
+  {
+   "id": 155,
+   "tag": "th",
+   "en": "Strategy"
+  },
+  {
+   "id": 156,
+   "tag": "th",
+   "en": "Invested"
+  },
+  {
+   "id": 157,
+   "tag": "th",
+   "en": "Final value"
+  },
+  {
+   "id": 158,
+   "tag": "th",
+   "en": "Total return"
+  },
+  {
+   "id": 159,
+   "tag": "th",
+   "en": "CAGR"
+  },
+  {
+   "id": 160,
+   "tag": "th",
+   "en": "MDD"
+  },
+  {
+   "id": 161,
+   "tag": "th",
+   "en": "Cash"
+  },
+  {
+   "id": 162,
+   "tag": "td",
+   "en": "<strong>Cycle switch</strong><br><span class=\"tiny muted\">buy lows · sell highs</span>"
+  },
+  {
+   "id": 163,
+   "tag": "td",
+   "en": "$82K"
+  },
+  {
+   "id": 164,
+   "tag": "td",
+   "en": "$10.5M"
+  },
+  {
+   "id": 165,
+   "tag": "td",
+   "en": "<strong>Bear accumulation</strong><br><span class=\"tiny muted\">never sells</span>"
+  },
+  {
+   "id": 166,
+   "tag": "td",
+   "en": "$82K"
+  },
+  {
+   "id": 167,
+   "tag": "td",
+   "en": "$3.0M"
+  },
+  {
+   "id": 168,
+   "tag": "td",
+   "en": "<strong>Plain DCA</strong><br><span class=\"tiny muted\">benchmark</span>"
+  },
+  {
+   "id": 169,
+   "tag": "td",
+   "en": "$82K"
+  },
+  {
+   "id": 170,
+   "tag": "td",
+   "en": "$3.7M"
+  },
+  {
+   "id": 171,
+   "tag": "td",
+   "en": "<strong>Custom</strong><br><span class=\"tiny muted\">buy +24 mo · sell +15 mo</span>"
+  },
+  {
+   "id": 172,
+   "tag": "td",
+   "en": "$82K"
+  },
+  {
+   "id": 173,
+   "tag": "td",
+   "en": "$7.0M"
+  },
+  {
+   "id": 174,
+   "tag": "div",
+   "en": "\n          All four strategies receive the same initial capital and monthly contribution; only <strong>when they buy and sell</strong> differs.\n          Cash waiting on the sidelines earns 0% interest. Fees, taxes and slippage are excluded.\n        "
+  },
+  {
+   "id": 175,
+   "tag": "p",
+   "en": "Swipe to see CAGR and MDD →"
+  },
+  {
+   "id": 176,
+   "tag": "h3",
+   "en": "Reading the results"
+  },
+  {
+   "id": 177,
+   "tag": "li",
+   "en": "<strong>MDD is measured on unit value, not on money paid in.</strong> With regular contributions the drawdown looks smaller than the loss on your total capital."
+  },
+  {
+   "id": 178,
+   "tag": "li",
+   "en": "Cycle strategies <strong>sit in cash for long stretches.</strong> Because 2015–2026 was a strong uptrend, that waiting cost shows up clearly in the result."
+  },
+  {
+   "id": 179,
+   "tag": "li",
+   "en": "A rule that worked once is not a promise. Since 2024 many analysts argue spot ETF flows matter more than the halving itself."
+  },
+  {
+   "id": 180,
+   "tag": "span",
+   "en": "Formula &amp; reading"
+  },
+  {
+   "id": 181,
+   "tag": "h2",
+   "en": "The maths behind the countdown and the overlay"
+  },
+  {
+   "id": 182,
+   "tag": "p",
+   "en": "Blocks remaining, the expected date, the 1.0× normalization and the backtest return, each written out."
+  },
+  {
+   "id": 183,
+   "tag": "h3",
+   "en": "① Formulas"
+  },
+  {
+   "id": 184,
+   "tag": "p",
+   "en": "Expected date of the 5th halving"
+  },
+  {
+   "id": 185,
+   "tag": "p",
+   "en": "today + time left (block height × average block time)"
+  },
+  {
+   "id": 186,
+   "tag": "p",
+   "en": "Days left (D-day)"
+  },
+  {
+   "id": 187,
+   "tag": "p",
+   "en": "expected date − today"
+  },
+  {
+   "id": 188,
+   "tag": "p",
+   "en": "Halving-normalized index"
+  },
+  {
+   "id": 189,
+   "tag": "p",
+   "en": "price ÷ weekly close before the halving"
+  },
+  {
+   "id": 190,
+   "tag": "p",
+   "en": "Compound annual growth (CAGR)"
+  },
+  {
+   "id": 191,
+   "tag": "p",
+   "en": "(final value ÷ invested)^(1 ÷ years) − 1"
+  },
+  {
+   "id": 192,
+   "tag": "h3",
+   "en": "② Worked example"
+  },
+  {
+   "id": 193,
+   "tag": "div",
+   "en": "<span>Expected date</span><span id=\"hvExDate\">2028.05.16</span>"
+  },
+  {
+   "id": 194,
+   "tag": "div",
+   "en": "<span>Days left</span><span id=\"hvExDday\">D-522</span>"
+  },
+  {
+   "id": 195,
+   "tag": "div",
+   "en": "<span>Since the 4th halving</span><span>965 days (31.7 months) → stage ③</span>"
+  },
+  {
+   "id": 196,
+   "tag": "div",
+   "en": "<span>1.0× baseline</span><span>weekly close before Apr 20, 2024</span>"
+  },
+  {
+   "id": 197,
+   "tag": "p",
+   "en": "Block height comes from mempool.space; if the API fails the page shows the last good value and its timestamp."
+  },
+  {
+   "id": 198,
+   "tag": "h3",
+   "en": "③ Where the reading goes wrong"
+  },
+  {
+   "id": 199,
+   "tag": "li",
+   "en": "<strong>The halving date is not fixed.</strong> Faster or slower blocks move it by weeks to months."
+  },
+  {
+   "id": 200,
+   "tag": "li",
+   "en": "<strong>There are only four samples.</strong> The 16.3-month average to the peak is an observation, not a law."
+  },
+  {
+   "id": 201,
+   "tag": "li",
+   "en": "<strong>A 1.0× overlay aligns only the start.</strong> Shapes are comparable; absolute prices are not."
+  },
+  {
+   "id": 202,
+   "tag": "li",
+   "en": "<strong>The backtest has no opportunity cost, fees or taxes.</strong> Cash waiting on the sidelines is not charged for the wait."
+  },
+  {
+   "id": 203,
+   "tag": "h3",
+   "en": "Next tool"
+  },
+  {
+   "id": 204,
+   "tag": "p",
+   "en": "\n          To place the cycle in the indicators, the <a href=\"/en/bottom.html\">bottom similarity dashboard</a> scores eight of them\n          and the <a href=\"/en/peak.html\">peak dashboard</a> scores seven. Dates of past peaks and lows are in the\n          <a href=\"/en/guides/halving-cycle-timing.html\">halving timing guide</a>, and the effect of ETF flows is in the\n          <a href=\"/en/guides/halving-cycle-etf.html\">halving in the ETF era</a> guide.\n        "
+  },
+  {
+   "id": 205,
+   "tag": "span",
+   "en": "04 · Practical guide"
+  },
+  {
+   "id": 206,
+   "tag": "h2",
+   "en": "Four rules for using a cycle calendar"
+  },
+  {
+   "id": 207,
+   "tag": "p",
+   "en": "The dates only tell you roughly when. Decide the actual behaviour in advance."
+  },
+  {
+   "id": 208,
+   "tag": "h3",
+   "en": "Treat the calendar as a boundary marker"
+  },
+  {
+   "id": 209,
+   "tag": "p",
+   "en": "\n            Once 12 months have passed, review the heat indicators weekly; after 18 months, shrink new buying.\n            Set the <strong>action</strong> in advance rather than guessing an exact top date.\n          "
+  },
+  {
+   "id": 210,
+   "tag": "h3",
+   "en": "Never try to catch the top in one trade"
+  },
+  {
+   "id": 211,
+   "tag": "p",
+   "en": "\n            Indicators warned ahead of the November 2021 peak but stayed quiet at the October 2025 peak.\n            Keep price rules too (down 20% from the high, a break of the 50-week MA) and sell in three or more tranches.\n          "
+  },
+  {
+   "id": 212,
+   "tag": "h3",
+   "en": "Hold cash that can survive the decline"
+  },
+  {
+   "id": 213,
+   "tag": "p",
+   "en": "\n            Peak to trough took 363–406 days. Buying the bottom window requires money that is still there when it arrives —\n            which is why the cycle-switch strategy parks contributions in cash.\n          "
+  },
+  {
+   "id": 214,
+   "tag": "h3",
+   "en": "Look at taxes and records as well"
+  },
+  {
+   "id": 215,
+   "tag": "p",
+   "en": "\n            Selling in tranches changes your gain in each tax year, and the rules differ by country.\n            Check the current tax treatment where you live before you commit to a selling plan.\n          "
+  },
+  {
+   "id": 216,
+   "tag": "div",
+   "en": "\n        <a class=\"related-item\" href=\"/en/guides/halving-cycle-timing.html\">\n          <span>GUIDE 18 · Cycle theory</span>\n          <strong>Halving cycles and the 12–18 month window</strong>\n        </a>\n        <a class=\"related-item\" href=\"/en/guides/halving-cycle-etf.html\">\n          <span>GUIDE 05 · Cycle theory</span>\n          <strong>The 4-year cycle and what halvings change</strong>\n        </a>\n        <a class=\"related-item\" href=\"/en/guides/cycle-return-multiple.html\">\n          <span>GUIDE 15 · Cycle theory</span>\n          <strong>Cycle return multiples and why they shrink</strong>\n        </a>\n        <a class=\"related-item\" href=\"/en/guides/dca-vs-dip-buying.html\">\n          <span>GUIDE 20 · Strategy</span>\n          <strong>DCA versus buying the dip</strong>\n        </a>\n      "
+  },
+  {
+   "id": 217,
+   "tag": "span",
+   "en": "FAQ"
+  },
+  {
+   "id": 218,
+   "tag": "h2",
+   "en": "Frequently asked questions"
+  },
+  {
+   "id": 219,
+   "tag": "h3",
+   "en": "What is the Bitcoin halving and why does it happen every four years?"
+  },
+  {
+   "id": 220,
+   "tag": "p",
+   "en": "\n            Bitcoin produces a block roughly every 10 minutes, and every 210,000 blocks the mining reward is cut in half.\n            At a 10-minute average that is about 1,460 days, or four years. The reward has gone 50 → 25 → 12.5 → 6.25 → 3.125 BTC,\n            and from the 5th halving (block 1,050,000) it becomes 1.5625 BTC.\n          "
+  },
+  {
+   "id": 221,
+   "tag": "h3",
+   "en": "When is the next (5th) halving?"
+  },
+  {
+   "id": 222,
+   "tag": "p",
+   "en": "\n            It happens at block height 1,050,000. At the block production speed seen around 10 December 2026 (roughly the\n            10-minute target) that points to <strong>first half of 2028 (April–May)</strong>. The real date shifts by weeks or months with\n            block production speed.\n          "
+  },
+  {
+   "id": 223,
+   "tag": "h3",
+   "en": "How many months after a halving did the cycle peak arrive?"
+  },
+  {
+   "id": 224,
+   "tag": "p",
+   "en": "\n            12.2 months in 2013 (4 Dec), 17.3 months in 2017 (17 Dec), 18.0 months in 2021 (10 Nov) and 17.6 months in 2025 (6 Oct).\n            The four average about 16.3 months, and excluding the first they cluster at 17–18 months. Four observations are not a law.\n          "
+  },
+  {
+   "id": 225,
+   "tag": "h3",
+   "en": "Where are we in the four-year cycle right now?"
+  },
+  {
+   "id": 226,
+   "tag": "p",
+   "en": "\n            As of 11 December 2026 it has been 965 days, about 31.7 months, since the 4th halving on 20 April 2024.\n            In the four-phase framework used on this page that is phase 3, the bear market and bottom formation window of 18–34 months.\n            The October 2025 peak to the 5 December low took 425 days (a -67.6% drawdown); on 11 December it is day 431 after the peak with a -62.7% drawdown.\n          "
+  },
+  {
+   "id": 227,
+   "tag": "h3",
+   "en": "What does the cycle strategy simulator calculate?"
+  },
+  {
+   "id": 228,
+   "tag": "p",
+   "en": "\n            Using 624 weekly closes from January 2015 to 8 December 2026, it invests the same initial capital and monthly\n            contribution under different buy and sell timing rules, then reports the final value, total return, CAGR and\n            maximum drawdown. Fees, taxes and slippage are not included, and idle cash earns 0%.\n          "
+  },
+  {
+   "id": 229,
+   "tag": "h3",
+   "en": "Should I just copy a strategy that worked in the past?"
+  },
+  {
+   "id": 230,
+   "tag": "p",
+   "en": "\n            No. A backtest is one path through one large uptrend and does not guarantee future prices. Some analysis suggests\n            halving impact has weakened now that new issuance is under 1% of total supply. Use past numbers to test your rules,\n            not to predict returns; every investment decision and its consequences are your own.\n          "
+  },
+  {
+   "id": 231,
+   "tag": "h3",
+   "en": "Is the next Bitcoin halving on 16 May 2028?"
+  },
+  {
+   "id": 232,
+   "tag": "p",
+   "en": "\n            On the calendar basis (4th halving 20 April 2024 + 1,458 days) it is 16 May 2028. The real date shifts by weeks or months with block production speed; the block-height adjusted estimate is shown separately in the D-day card.\n          "
+  },
+  {
+   "id": 233,
+   "tag": "div",
+   "en": "\n        <strong>Disclaimer</strong> — This page is for information only and is not investment advice or a recommendation to buy or sell any asset.\n        The halving cycle is a hypothesis built from four observations and does not guarantee the future. Simulator results are arithmetic\n        on past data and promise no return. Crypto assets can lose their entire value; every decision and its consequences are your own.\n      "
+  },
+  {
+   "id": 234,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 235,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 236,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 237,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html\">Bottom dashboard</a>"
+  },
+  {
+   "id": 238,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 239,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 240,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak predictor</a>"
+  },
+  {
+   "id": 241,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 242,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 243,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 244,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html#mdd\">Drawdown calculator</a>"
+  },
+  {
+   "id": 245,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html#fibonacci\">Fibonacci calculator</a>"
+  },
+  {
+   "id": 246,
+   "tag": "h4",
+   "en": "Site"
+  },
+  {
+   "id": 247,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">Guides</a>"
+  },
+  {
+   "id": 248,
+   "tag": "li",
+   "en": "<a href=\"/en/about.html\">About &amp; data sources</a>"
+  },
+  {
+   "id": 249,
+   "tag": "li",
+   "en": "<a href=\"/contact.html\">Contact</a>"
+  },
+  {
+   "id": 250,
+   "tag": "li",
+   "en": "<a href=\"/en/privacy.html\">Privacy policy</a>"
+  },
+  {
+   "id": 251,
+   "tag": "li",
+   "en": "<a href=\"/en/terms.html\">Terms of use</a>"
+  },
+  {
+   "id": 252,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 253,
+   "tag": "div",
+   "en": "\n      <span>Data: Bitstamp weekly closes · ECB rates · fees and taxes excluded</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/about.html\">Operator</a></span>\n    "
+  }
+ ]
+}

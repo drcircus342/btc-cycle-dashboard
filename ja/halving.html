@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>ビットコイン半減期と4年サイクル：カウントダウン・比較・シミュレーター | BT Cycle</title>
+<meta name="description" content="第5半減期までのカウントダウンと推定日、過去4回の半減期サイクルを1.0倍に揃えたチャート、半減期前後500日の1,000日ウィンドウ、624本の週次終値による戦略シミュレーター。">
+<meta name="keywords" content="ビットコイン 半減期, ハーフィング カウントダウン, 4年サイクル, 半減期サイクル, ビットコイン サイクル, DCA バックテスト, 半減期 2028">
+<meta name="author" content="キム・チヨン（金致鎔） | BT Cycle 運営">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/ja/halving.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/halving.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/halving.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/halving.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/halving.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/halving.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="ビットコイン半減期と4年サイクル | BT Cycle">
+<meta property="og:description" content="カウントダウン、正規化したサイクル曲線、1,000日ウィンドウ、実際の週次終値による戦略シミュレーター。">
+<meta property="og:url" content="https://www.bitcyclelab.com/ja/halving.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bitcoin Halving Countdown &amp; Cycle Simulator">
+<meta name="twitter:description" content="The next Bitcoin halving date (16 May 2028) and a D-day countdown, where the 4-year cycle sits, four past cycles overlaid at 1.0×, and a 2015–2026 backtest of buy and sell rules.">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="preconnect" href="https://mempool.space" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.bitcyclelab.com/ja/#website",
+      "url": "https://www.bitcyclelab.com/ja/",
+      "name": "BT Cycle",
+      "inLanguage": "ja",
+      "description": "Free Bitcoin cycle dashboards and calculators"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.bitcyclelab.com/ja/halving.html#app",
+      "name": "Bitcoin Halving Countdown & Cycle Simulator",
+      "url": "https://www.bitcyclelab.com/ja/halving.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Shows the expected date of the 5th Bitcoin halving (first half of 2028) and the days left (D-day), compares the last four halving cycles on a 1.0× normalized chart and backtests low-buy/high-sell rules on 2015–2026 weekly data.",
+      "featureList": [
+        "5th halving expected date and D-day",
+        "Four past halving cycles normalized to 1.0×",
+        "Four-stage cycle clock",
+        "Low-buy / high-sell rule backtest"
+      ],
+      "author": {
+        "@id": "https://www.bitcyclelab.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.bitcyclelab.com/ja/#website"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.bitcyclelab.com/#person",
+      "name": "Chiyong Kim",
+      "alternateName": "김치용",
+      "url": "https://www.bitcyclelab.com/ja/about.html",
+      "jobTitle": "Operator, BT Cycle"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/ja/halving.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bitcoin Halving Countdown",
+          "item": "https://www.bitcyclelab.com/ja/halving.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the next Bitcoin halving on 16 May 2028?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On the calendar basis (4th halving 20 April 2024 + 1,458 days) it is 16 May 2028. The real date shifts by weeks or months with block production speed; the block-height adjusted estimate is shown separately in the D-day card."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the Bitcoin halving and why does it happen every four years?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bitcoin produces a block roughly every 10 minutes, and every 210,000 blocks the mining reward is cut in half. At a 10-minute average that is about 1,460 days, or four years. The reward has gone 50 → 25 → 12.5 → 6.25 → 3.125 BTC, and from the 5th halving (block 1,050,000) it becomes 1.5625 BTC."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When is the next (5th) halving?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It happens at block height 1,050,000. On 9 December 2026 the chain height was about 979,000, leaving a little over 70,000 blocks. At recent average block times and the 10-minute target that points to the first half of 2028 (around April–May). The real date shifts by weeks or months with block production speed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many months after a halving did the cycle peak arrive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "12.2 months in 2013 (4 Dec), 17.3 months in 2017 (17 Dec), 18.0 months in 2021 (10 Nov) and 17.6 months in 2025 (6 Oct). The four average about 16.3 months, and excluding the first they cluster at 17–18 months. Four observations are not a law."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are we in the four-year cycle right now?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As of 11 December 2026 it has been 965 days, about 31.7 months, since the 4th halving on 20 April 2024. In the four-phase framework used on this page that is phase 3, the bear market and bottom formation window of 18–34 months. The October 2025 peak to the 5 December low took 425 days (a -67.6% drawdown); on 11 December it is day 431 after the peak with a -62.7% drawdown."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the cycle strategy simulator calculate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Using 624 weekly closes from January 2015 to 8 December 2026, it invests the same initial capital and monthly contribution under different buy and sell timing rules, then reports the final value, total return, CAGR and maximum drawdown. Fees, taxes and slippage are not included, and idle cash earns 0%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I just copy a strategy that worked in the past?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A backtest is one path through one large uptrend and does not guarantee future prices. Some analysis suggests halving impact has weakened now that new issuance is under 1% of total supply. Use past numbers to test your rules, not to predict returns; every investment decision and its consequences are your own."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ja/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="メインメニュー">
+      <a href="/ja/">ダッシュボード</a>
+      <a href="/ja/bottom.html">底値</a>
+      <a href="/ja/peak.html">天井</a>
+      <a href="/ja/halving.html">半減期</a>
+      <a href="/en/strategies.html">戦略</a>
+      <a href="/en/altcoins.html">アルトコイン</a>
+      <a href="/ja/cashflow.html">キャッシュフロー</a>
+      <a href="/en/why-bitcoin.html">ビットコイン入門</a>
+      <a href="/en/guides/">ガイド</a>
+      <a href="/ja/about.html">このサイト</a>
+      <a href="/contact.html">お問い合わせ</a>
+    </nav>
+    <div class="lang-switch" aria-label="言語"><a href="https://www.bitcyclelab.com/halving.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/halving.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/halving.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="https://www.bitcyclelab.com/ja/halving.html" hreflang="ja" lang="ja" aria-label="日本語" aria-current="true" class="is-active">JA</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">半減期サイクル</span>
+      <h1>ビットコイン<span class="hl">半減期</span>と4年サイクル</h1>
+      <p class="hero-lead">第5半減期まで<strong>あと何日か</strong>と推定日を確認し、過去4回の半減期サイクルを<strong>半減期の価格を1.0倍</strong>としたチャートで比べられます。安値で買い高値で売るルールを、過去の週次データで自分で試すこともできます。登録もアプリも不要です。</p>
+      <div class="hv-facts"><span class="hv-fact">第5半減期 <strong id="hvChipDate">2028年5月（推定）</strong></span> <span class="hv-fact">推定日は<strong>mempool.spaceで補正</strong></span> <span class="hv-fact">バックテスト<strong>週次終値624本</strong></span> <span class="hv-fact">設定は<strong>このブラウザに保存</strong></span></div>
+
+      <div class="hv-panel">
+        <div class="card hv-dday-card">
+          <div class="tiny muted">第5半減期まで</div>
+          <div class="hv-dday"><span class="dday-k">D-</span><span class="num" id="hvDaysNum">522</span><span class="unit">日</span></div>
+          <div class="hv-bar" role="progressbar" aria-label="第4半減期から第5半減期への進捗" aria-valuemin="0" aria-valuemax="100" aria-valuenow="66">
+            <i id="hvBar" style="width:66%"></i>
+          </div>
+          <div class="hv-meta"><span>進捗 <strong id="hvProgress">66.4%</strong></span> <span>推定 <strong id="hvEstDate">2028.05.16</strong></span></div>
+          <div class="kv mt-2"><span>第5半減期（推定）</span><span id="hvEstMonth">2028年5月中旬</span></div>
+          <div class="kv"><span>ブロック補正</span><span id="hvBlockEst">2028.04.13 · D-491（ブロック補正）</span></div>
+          <div class="kv"><span>第4半減期</span><span>2024.04.20</span></div>
+          <div class="kv"><span>第4→第5の間隔</span><span>約4年（1,458日）</span></div>
+          <div class="hv-status" id="hvStatus"><span class="dot" id="dataStatusDot"></span> <span id="hvStatusText">推定日を確認しています…</span></div>
+        </div>
+
+        <div class="card">
+          <div class="tiny muted">第4半減期からの経過</div>
+          <div class="hv-big"><span id="hvSinceDays">965日</span><br><small id="hvSinceMonths">31.7か月目</small></div>
+          <div class="kv mt-2"><span>半減期</span><span>2024.04.20</span></div>
+          <div class="kv"><span>現在のブロック報酬</span><span id="hvRewardNow">3.125 BTC</span></div>
+          <div class="kv"><span>次のブロック報酬</span><span id="hvRewardNext">1.5625 BTC</span></div>
+          <p class="small muted mt-2 mb-0">報酬は21万ブロックごとに半分になります。6.25 → 3.125 BTC（第5半減期）、次に3.125 → 1.5625 BTC（第6半減期）です。</p>
+        </div>
+
+        <div class="card">
+          <div class="tiny muted">4年サイクルの中の位置</div>
+          <div class="hv-big" id="hvPhaseNow">弱気相場 · 底値形成中</div>
+          <div class="kv mt-2"><span>経過</span><span id="hvNowMonth">31.7か月</span></div>
+          <div class="kv"><span>フェーズ</span><span id="hvPhaseRange">18〜34か月</span></div>
+          <div class="kv"><span>サイクル安値のドローダウン</span><span class="down">-67.6%</span></div>
+          <p class="small muted mt-2 mb-0">4つのフェーズは過去4サイクルで観察されたタイミングをまとめたもので、将来を保証するものではありません。</p>
+        </div>
+      </div>
+
+      <!-- SNS share bar (Instagram 1:1 · wide · Threads · Facebook) -->
+      <div class="sns-share" data-sns="halving"></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-hidden="true"></div>
+  </div>
+
+  <section class="section" id="clock">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 · 4年の時計</span>
+          <h2>サイクルのどこにいるか</h2>
+          <p>半減期を0か月とし、その後の48か月を4つのフェーズに分けます。現在は第4半減期から31.6か月目、フェーズ3です。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cyc-now">現在 · 第4半減期から <b id="cycNow">31.7か月</b></div>
+        <div class="cyc">
+          <div class="cyc-track" id="cycTrack">
+            <div class="cyc-seg p1" style="flex:12"><span>① 積み上げ</span></div>
+            <div class="cyc-seg p2" style="flex:6"><span>②</span></div>
+            <div class="cyc-seg p3" style="flex:16"><span>③ 弱気 · 底値</span></div>
+            <div class="cyc-seg p4" style="flex:14"><span>④ 回復</span></div>
+            <div class="cyc-marker" id="cycMarker" style="left:65.8%"></div>
+          </div>
+          <div class="cyc-axis"><span style="left:0">半減期</span> <span style="left:25%">+12</span> <span style="left:37.5%">+18</span> <span style="left:70.8%">+34</span> <span style="left:100%">+48（次の半減期）</span></div>
+        </div>
+
+        <div class="grid grid-4 hv-phase-grid">
+          <div class="card card-quiet hv-phase ph1" data-phase="1">
+            <span class="rng">+0〜12か月</span>
+            <h3>① 積み上げと助走</h3>
+            <p>供給減少が価格に表れ始めます。ゆっくりした上昇と、新高値の話が出始める時期です。</p>
+          </div>
+          <div class="card card-quiet hv-phase ph2" data-phase="2">
+            <span class="rng">+12〜18か月</span>
+            <h3>② 過熱 · 段階的な売却</h3>
+            <p>これまでのサイクル天井はすべてこの窓（12.2〜18.0か月）に入りました。熱を見ながら分けて売ります。</p>
+          </div>
+          <div class="card card-quiet hv-phase ph3" data-phase="3">
+            <span class="rng">+18〜34か月</span>
+            <h3>③ 弱気相場 · 底値</h3>
+            <p>天井から約1年の下落です。過去の底値は高値から363〜406日後に形成されました。</p>
+          </div>
+          <div class="card card-quiet hv-phase ph4" data-phase="4">
+            <span class="rng">+34〜48か月</span>
+            <h3>④ 回復 · 次の半減期</h3>
+            <p>価格が回復し、次の半減期が見えてきます。新しいサイクルは実質的にその半年前に始まります。</p>
+          </div>
+        </div>
+
+        <div class="callout callout-accent mt-2">
+          <h3>この時計の使い方</h3>
+          <p>サイクルの時計は<strong>慎重になる時期を示すカレンダー</strong>で、正確な天井や底値の日付ではありません。ポジションサイズを決める速さで、<a href="/ja/peak.html">天井予測</a>の過熱スコアや<a href="/ja/bottom.html">底値ダッシュボード</a>の底値スコアと並べて使ってください。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="history">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02 · 4回の半減期</span>
+          <h2>同じ形で、回を追うごとに小さく</h2>
+          <p>各半減期の価格を1.0倍に揃えると、サイクルごとに振幅が縮むのがはっきり分かります。</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data">
+          <caption class="visually-hidden">最初の4回のビットコイン半減期の日付・ブロック報酬・価格・その後の高値と安値・最大ドローダウン</caption>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">半減期</th>
+              <th scope="col">報酬</th>
+              <th scope="col">当時の価格</th>
+              <th scope="col">その後の高値</th>
+              <th scope="col">高値まで</th>
+              <th scope="col">倍率</th>
+              <th scope="col">その後の安値</th>
+              <th scope="col">MDD</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>第1</td>
+              <td>2012.11.28</td>
+              <td>50 → 25</td>
+              <td>$12.35</td>
+              <td>$1,163 <span class="tiny muted">2013.12.04</span></td>
+              <td>371日（12.2か月）</td>
+              <td>94×</td>
+              <td>$152 <span class="tiny muted">2015.01.14</span></td>
+              <td><span class="mdd-bar" style="width:87px"></span>-86.9%</td>
+            </tr>
+            <tr>
+              <td>第2</td>
+              <td>2016.07.09</td>
+              <td>25 → 12.5</td>
+              <td>$658</td>
+              <td>$19,783 <span class="tiny muted">2017.12.17</span></td>
+              <td>526日（17.3か月）</td>
+              <td>30×</td>
+              <td>$3,122 <span class="tiny muted">2018.12.15</span></td>
+              <td><span class="mdd-bar" style="width:84px"></span>-84.2%</td>
+            </tr>
+            <tr>
+              <td>第3</td>
+              <td>2020.05.11</td>
+              <td>12.5 → 6.25</td>
+              <td>$8,731</td>
+              <td>$69,000 <span class="tiny muted">2021.11.10</span></td>
+              <td>548日（18.0か月）</td>
+              <td>7.9×</td>
+              <td>$15,476 <span class="tiny muted">2022.11.21</span></td>
+              <td><span class="mdd-bar" style="width:78px"></span>-77.6%</td>
+            </tr>
+            <tr class="is-current">
+              <td><strong>第4</strong> <span class="hv-tag now">進行中</span></td>
+              <td>2024.04.20</td>
+              <td>6.25 → 3.125</td>
+              <td>$65,749</td>
+              <td>$126,080 <span class="tiny muted">2025.10.06</span></td>
+              <td>534日（17.6か月）</td>
+              <td>1.9×</td>
+              <td>$40,832 <span class="tiny muted">2026.12.05</span></td>
+              <td><span class="mdd-bar" style="width:68px"></span><span class="down">-67.6%</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="table-note">価格は<strong>各半減期の直前の週次終値</strong>です（Bitstamp、第1回は公式の歴史的記録）。高値・安値・MDDは<a href="/ja/bottom.html#cycles">弱気相場の比較</a>と同じ<strong>日中</strong>の値を使っています。第4サイクルの安値は2026年12月5日時点で、さらに下がればドローダウンは深くなります。</div>
+      </div>
+      <p class="table-hint">横にスクロールすると高値倍率とMDDが見られます →</p>
+
+      <div class="card mt-2">
+        <div class="section-head" style="margin-bottom:8px">
+          <div>
+            <h3 class="mt-0">正規化した半減期サイクルチャート</h3>
+            <p>各半減期の6か月前から36か月後までの週次終値で、半減期の価格を1.0倍に揃えています。</p>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="縦軸のスケール">
+            <label><input type="radio" name="cycScale" value="log" checked><span>対数</span></label>
+            <label><input type="radio" name="cycScale" value="linear"><span>線形</span></label>
+          </div>
+        </div>
+        <div class="chart-legend" id="cycLegend"><span class="lg"><i style="background:#f7931a"></i>第2（2016.07.09）</span> <span class="lg"><i style="background:#38bdf8"></i>第3（2020.05.11）</span> <span class="lg"><i style="background:#b7a3fb"></i>第4（2024.04.20）</span></div>
+        <div class="chart-box" id="cycChartBox">
+          <p class="small muted">チャートを描画中…</p>
+        </div>
+        <p class="small muted mt-1 mb-0" id="cycChartNote">どの線も半減期の週に1.0倍から始まります。第4サイクルは進行中なので今日で終わります。</p>
+      </div>
+
+      <div class="grid grid-3 mt-2">
+        <div class="card">
+          <span class="eyebrow">高値まで</span>
+          <h3>12.2 → 17.3 → 18.0 → 17.6か月</h3>
+          <p class="small muted mb-0">最初のサイクルだけが12か月と短く、次の3回は17〜18か月に集まり、平均16.3か月です。</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow">高値倍率</span>
+          <h3>94 → 30 → 7.9 → 1.9倍</h3>
+          <p class="small muted mb-0">高値を半減期の価格で割った値です。時価総額が大きくなるほど、同じ倍率には指数関数的に多くの資金が必要になります。</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow">高値 → 安値</span>
+          <h3>363〜406日、-63%〜-87%</h3>
+          <p class="small muted mb-0">完了した3つの弱気相場はいずれも約1年でした。今回はすでに425日で、最も長く、ドローダウンは最も浅い状態です。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-hidden="true"></div>
+  </div>
+
+  <section class="section" id="window">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02-2 · 半減期ウィンドウ</span>
+          <h2>500日前から500日後まで、500日の地点を基準に測る</h2>
+          <p>各サイクルの半減期500日前の週次終値を<strong>1.0倍</strong>に固定し、1,000日の窓をすべてのサイクルで重ねています。線が半減期と交わる値が<strong>500日前→半減期</strong>の倍率、右端の値が<strong>500日前→500日後</strong>の通し倍率です。</p>
+        </div>
+      </div>
+
+      <div class="card hw-card">
+        <div class="chart-legend" id="hwLegend"></div>
+        <div class="chart-box hw-box" id="hvWinChart" role="img" aria-label="半減期の前後500日を、半減期500日前を1.0倍として示した価格"></div>
+        <div class="grid grid-3 hw-sums" id="hwSums"></div>
+        <p class="small muted mb-0 mt-2" id="hwNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="simulator">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">03 · サイクル戦略シミュレーター</span>
+          <h2>このルールを守っていたらどうなっていたか</h2>
+          <p>週次終値624本、2015.01〜2026.12.08。同じ資金で、<strong>買う・売るタイミング</strong>だけを変えます。</p>
+        </div>
+      </div>
+
+      <div class="hv-sim">
+        <div class="card">
+          <div class="field">
+            <label>通貨</label>
+            <div class="seg" role="radiogroup" aria-label="表示通貨">
+              <label><input type="radio" name="hvCurrency" value="krw"><span>KRW（ウォン）</span></label>
+              <label><input type="radio" name="hvCurrency" value="usd" checked><span>USD（ドル）</span></label>
+            </div>
+            <p class="help">KRWはその週のECBレートを使います。通貨を切り替えると既定の金額も変わります。</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="hvInitial">初期資金（<span data-hv-unit>USD</span>）</label>
+              <input class="input" id="hvInitial" type="number" inputmode="numeric" min="0" step="1000" value="10000">
+            </div>
+            <div class="field">
+              <label for="hvMonthly">毎月の積立額（<span data-hv-unit>USD</span>）</label>
+              <input class="input" id="hvMonthly" type="number" inputmode="numeric" min="0" step="50" value="500">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>戦略</label>
+            <div class="seg" role="radiogroup" aria-label="シミュレーション戦略">
+              <label><input type="radio" name="hvPreset" value="switch" checked><span>サイクル切替</span></label>
+              <label><input type="radio" name="hvPreset" value="bear"><span>弱気相場の積立</span></label>
+              <label><input type="radio" name="hvPreset" value="dca"><span>単純なDCA</span></label>
+              <label><input type="radio" name="hvPreset" value="custom"><span>カスタム</span></label>
+            </div>
+            <p class="hv-rule" id="hvPresetRule">半減期後24〜36か月（底値の窓）と次の半減期前の6か月（42〜47か月）に買い、15〜18か月に4回に分けてすべて売却し、現金で待ちます。</p>
+          </div>
+
+          <div class="hv-custom" id="hvCustom" hidden>
+            <div class="field">
+              <label for="hvBuyFrom">買い始め（半減期後の月数）</label>
+              <div class="slider-row">
+                <input type="range" id="hvBuyFrom" min="0" max="36" step="1" value="24" aria-label="買い始める半減期後の月数">
+                <input class="input" id="hvBuyFromNum" type="number" inputmode="numeric" min="0" max="36" step="1" value="24">
+              </div>
+            </div>
+            <div class="field">
+              <label for="hvSellAt">売却（月数）</label>
+              <div class="slider-row">
+                <input type="range" id="hvSellAt" min="0" max="30" step="1" value="15" aria-label="売却する月">
+                <input class="input" id="hvSellAtNum" type="number" inputmode="numeric" min="0" max="30" step="1" value="15">
+              </div>
+              <p class="help">これが買い始めの月より前なら、売却は<strong>次の半減期サイクルのNか月目</strong>に行います。</p>
+            </div>
+            <p class="hv-custom-note" id="hvCustomNote"></p>
+          </div>
+
+          <button class="btn btn-sm btn-ghost mt-2" id="hvReset" type="button">既定値に戻す</button>
+          <p class="help mt-1">設定はこのブラウザにのみ保存され、どこにも送信されません。売買は<strong>各月の最後の週次終値</strong>で成立します。</p>
+        </div>
+
+        <div class="card">
+          <div class="result-label">最終的なポートフォリオ価値</div>
+          <div class="big-money" id="hvSimFinal">$10.5M</div>
+          <div class="big-money-sub" id="hvSimFinalFull">$10,532,698</div>
+
+          <div class="hv-kpis">
+            <div class="cf-kpi">
+              <div class="k">トータルリターン</div>
+              <div class="v" id="hvSimRet">+12,824%</div>
+            </div>
+            <div class="cf-kpi">
+              <div class="k">CAGR</div>
+              <div class="v" id="hvSimCagr">+50.6%</div>
+            </div>
+            <div class="cf-kpi">
+              <div class="k">最大ドローダウン（MDD）</div>
+              <div class="v down" id="hvSimMdd">-59.2%</div>
+            </div>
+            <div class="cf-kpi">
+              <div class="k">期末の現金</div>
+              <div class="v" id="hvSimCash">0%</div>
+            </div>
+          </div>
+
+          <div class="mt-2">
+            <div class="kv"><span>投資総額</span><span id="hvSimInvested">$82K</span></div>
+            <div class="kv"><span>損益</span><span id="hvSimProfit">$10.5M</span></div>
+            <div class="kv"><span>保有ビットコイン</span><span id="hvSimBtc">221.5688 BTC</span></div>
+            <div class="kv"><span>売買回数</span><span id="hvSimTrades">買い58 · 売り12</span></div>
+            <div class="kv"><span>期間</span><span id="hvSimYears">11.9年（2015.01.25 – 2026.12.08）</span></div>
+          </div>
+
+          <p class="small muted mt-2 mb-0" id="hvSimRule">過去の週次データから計算しています。手数料・税金・スリッページは含みません。</p>
+        </div>
+      </div>
+
+      <div class="card hv-chart-card">
+        <div class="section-head" style="margin-bottom:6px">
+          <div>
+            <h3 class="mt-0">戦略別の価値倍率</h3>
+            <p>縦軸はポートフォリオ価値を、それまでに投資した金額で割った値です。</p>
+          </div>
+        </div>
+        <div class="chart-legend" id="simLegend"><span class="lg"><i style="background:#f7931a"></i>サイクル切替</span> <span class="lg"><i style="background:#22c55e"></i>弱気相場の積立</span> <span class="lg"><i style="background:#93a3b8"></i>単純なDCA</span> <span class="lg"><i style="background:#ec4899"></i>カスタム</span></div>
+        <div class="chart-box" id="hvChartBox">
+          <p class="small muted">チャートを描画中…</p>
+        </div>
+        <p class="small muted mt-1 mb-0" id="simChartNote"></p>
+      </div>
+
+      <div class="table-wrap mt-2">
+        <table class="data">
+          <caption class="visually-hidden">4つの半減期サイクル戦略の投資額・最終価値・トータルリターン・CAGR・MDD</caption>
+          <thead>
+            <tr>
+              <th scope="col">戦略</th>
+              <th scope="col" class="num">投資額</th>
+              <th scope="col" class="num">最終価値</th>
+              <th scope="col" class="num">トータルリターン</th>
+              <th scope="col" class="num">CAGR</th>
+              <th scope="col" class="num">MDD</th>
+              <th scope="col" class="num">現金</th>
+            </tr>
+          </thead>
+          <tbody id="hvRows"><tr class="is-current"><td><strong>サイクル切替</strong><br><span class="tiny muted">安値で買い・高値で売る</span></td><td class="num">$82K</td><td class="num">$10.5M</td><td class="num up">+12,824%</td><td class="num">+50.6%</td><td class="num down">-59.2%</td><td class="num">0%</td></tr><tr><td><strong>弱気相場の積立</strong><br><span class="tiny muted">売らない</span></td><td class="num">$82K</td><td class="num">$3.0M</td><td class="num up">+3,607%</td><td class="num">+35.6%</td><td class="num down">-74.5%</td><td class="num">0%</td></tr><tr><td><strong>単純なDCA</strong><br><span class="tiny muted">ベンチマーク</span></td><td class="num">$82K</td><td class="num">$3.7M</td><td class="num up">+4,411%</td><td class="num">+37.8%</td><td class="num down">-74.5%</td><td class="num">0%</td></tr><tr><td><strong>カスタム</strong><br><span class="tiny muted">買い +24か月 · 売り +15か月</span></td><td class="num">$82K</td><td class="num">$7.0M</td><td class="num up">+8,472%</td><td class="num">+45.5%</td><td class="num down">-57.0%</td><td class="num">0%</td></tr></tbody>
+        </table>
+        <div class="table-note">4つの戦略は同じ初期資金と同じ毎月の積立額で、<strong>いつ買い、いつ売るか</strong>だけが違います。待機中の現金の利息は0%です。手数料・税金・スリッページは含みません。</div>
+      </div>
+      <p class="table-hint">横にスクロールするとCAGRとMDDが見られます →</p>
+
+      <div class="callout mt-2">
+        <h3>結果の読み方</h3>
+        <ul class="small muted mb-0">
+          <li><strong>MDDは投資した金額ではなく、口数あたりの価値で測ります。</strong> 定期的に積み立てると、ドローダウンは総資金の損失より小さく見えます。</li>
+          <li>サイクル戦略は<strong>長い期間を現金で過ごします。</strong> 2015〜2026年は強い上昇相場だったため、この待ち時間のコストが結果にはっきり表れます。</li>
+          <li>一度うまくいったルールは約束ではありません。2024年以降、多くのアナリストは半減期そのものより現物ETFへの資金流入が重要だと指摘しています。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="formula">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">式と読み方</span>
+          <h2>カウントダウンと重ね描きの計算</h2>
+          <p>残りブロック、推定日、1.0倍の正規化、バックテストのリターンをそれぞれ書き出しました。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>① 計算式</h3>
+          <p class="small muted mb-0">第5半減期の推定日</p>
+          <p class="mono small">今日 + 残り時間（ブロック高 × 平均ブロック時間）</p>
+          <p class="small muted mb-0">残り日数（D-day）</p>
+          <p class="mono small">推定日 − 今日</p>
+          <p class="small muted mb-0">半減期で正規化した指数</p>
+          <p class="mono small">価格 ÷ 半減期前の週次終値</p>
+          <p class="small muted mb-0">年平均成長率（CAGR）</p>
+          <p class="mono small mb-0">（最終価値 ÷ 投資額）^(1 ÷ 年数) − 1</p>
+        </div>
+
+        <div class="card">
+          <h3>② 計算例</h3>
+          <div class="kv"><span>推定日</span><span id="hvExDate">2028.05.16</span></div>
+          <div class="kv"><span>残り日数</span><span id="hvExDday">D-522</span></div>
+          <div class="kv"><span>第4半減期から</span><span>965日（31.7か月）→ 第③段階</span></div>
+          <div class="kv"><span>1.0倍の基準</span><span>2024.04.20 前の週次終値</span></div>
+          <p class="small muted mt-2 mb-0">ブロック高はmempool.spaceから取得します。APIが失敗した場合は最後に取得できた値と時刻を表示します。</p>
+        </div>
+
+        <div class="card">
+          <h3>③ 読み取りが崩れる場面</h3>
+          <ul class="small muted">
+            <li><strong>半減期の日付は固定ではありません。</strong> ブロックが速いか遅いかで数週間から数か月動きます。</li>
+            <li><strong>サンプルは4つだけです。</strong> 天井までの平均16.3か月は観察であって法則ではありません。</li>
+            <li><strong>1.0倍の重ね描きは開始点だけを揃えます。</strong> 形は比べられますが、絶対価格は比べられません。</li>
+            <li><strong>バックテストには機会費用・手数料・税金がありません。</strong> 待機中の現金に待ち時間のコストはかかっていません。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout mt-2">
+        <h3>次のツール</h3>
+        <p>サイクルを指標に当てはめるには、<a href="/ja/bottom.html">底値類似度ダッシュボード</a>が8つ、<a href="/ja/peak.html">天井ダッシュボード</a>が7つの指標で採点します。過去の高値と安値の日付は<a href="/en/guides/halving-cycle-timing.html">半減期タイミングのガイド</a>に、ETF資金流入の影響は<a href="/en/guides/halving-cycle-etf.html">ETF時代の半減期</a>のガイドにあります。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guide">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">04 · 実践ガイド</span>
+          <h2>サイクルカレンダーを使う4つのルール</h2>
+          <p>日付はおおよその時期しか示しません。実際の行動は前もって決めておきます。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <span class="eyebrow">01</span>
+          <h3>カレンダーは境界の目印として扱う</h3>
+          <p class="small muted mb-0">12か月を過ぎたら過熱指標を毎週確認し、18か月を過ぎたら新規の買いを減らします。正確な天井の日付を当てるのではなく、<strong>行動</strong>を前もって決めてください。</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow">02</span>
+          <h3>天井を1回の売買で狙わない</h3>
+          <p class="small muted mb-0">指標は2021年11月の天井前に警告を出しましたが、2025年10月の天井では静かでした。価格のルール（高値から20%下落、50週MA割れ）も併用し、3回以上に分けて売ります。</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow">03</span>
+          <h3>下落を耐えられる現金を持つ</h3>
+          <p class="small muted mb-0">高値から安値まで363〜406日かかりました。底値の窓で買うには、その時点で残っている資金が必要です。サイクル切替戦略が積立金を現金で待たせるのはそのためです。</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow">04</span>
+          <h3>税金と記録も考える</h3>
+          <p class="small muted mb-0">分けて売ると各課税年度の利益が変わり、ルールは国によって異なります。売却計画を決める前に、お住まいの地域の現在の扱いを確認してください。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2 mt-2"><a class="related-item" href="/en/guides/halving-cycle-timing.html"> <span>ガイド 18 · サイクル理論</span> <strong>半減期サイクルと12〜18か月の窓</strong> </a> <a class="related-item" href="/en/guides/halving-cycle-etf.html"> <span>ガイド 05 · サイクル理論</span> <strong>4年サイクルと半減期が変えるもの</strong> </a> <a class="related-item" href="/en/guides/cycle-return-multiple.html"> <span>ガイド 15 · サイクル理論</span> <strong>サイクル倍率と縮小する理由</strong> </a> <a class="related-item" href="/en/guides/dca-vs-dip-buying.html"> <span>ガイド 20 · 戦略</span> <strong>DCAと押し目買いの比較</strong> </a></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">よくある質問</span>
+          <h2>よくある質問</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>ビットコインの半減期とは何で、なぜ4年ごとに起きるのですか？</h3>
+          <p class="small muted mb-0">ビットコインは約10分に1ブロックを作り、21万ブロックごとにマイニング報酬が半分になります。10分平均なら約1,460日、4年です。報酬は50 → 25 → 12.5 → 6.25 → 3.125 BTCと減り、第5半減期（ブロック1,050,000）で1.5625 BTCになります。</p>
+        </div>
+        <div class="card">
+          <h3>次の（第5）半減期はいつですか？</h3>
+          <p class="small muted mb-0">ブロック高1,050,000で発生します。2026年12月10日前後のブロック生成速度（ほぼ10分の目標値）なら<strong>2028年前半（4〜5月）</strong>が目安です。実際の日付は生成速度により数週間から数か月ずれます。</p>
+        </div>
+        <div class="card">
+          <h3>半減期から何か月後にサイクルの天井が来ましたか？</h3>
+          <p class="small muted mb-0">2013年は12.2か月（12月4日）、2017年は17.3か月（12月17日）、2021年は18.0か月（11月10日）、2025年は17.6か月（10月6日）。平均は約16.3か月で、最初を除くと17〜18か月に集まります。4つの観察は法則ではありません。</p>
+        </div>
+        <div class="card">
+          <h3>4年サイクルの今どこにいますか？</h3>
+          <p class="small muted mb-0">2026年12月11日時点で、2024年4月20日の第4半減期から965日、約31.7か月が経過しました。このページの4フェーズではフェーズ3、18〜34か月の弱気相場・底値形成の窓です。2025年10月の高値から12月5日の安値まで425日（-67.6%のドローダウン）、12月11日は高値から431日目で-62.7%です。</p>
+        </div>
+        <div class="card">
+          <h3>サイクル戦略シミュレーターは何を計算しますか？</h3>
+          <p class="small muted mb-0">2015年1月から2026年12月8日までの週次終値624本を使い、同じ初期資金と毎月の積立額を、買いと売りのタイミングの異なるルールで運用し、最終価値・トータルリターン・CAGR・最大ドローダウンを表示します。手数料・税金・スリッページは含まず、待機中の現金の利息は0%です。</p>
+        </div>
+        <div class="card">
+          <h3>過去にうまくいった戦略をそのまま真似すればよいですか？</h3>
+          <p class="small muted mb-0">いいえ。バックテストは1つの大きな上昇相場を通る1本の経路で、将来の価格を保証しません。新規発行が総供給の1%未満になった現在、半減期の影響は弱まったという分析もあります。過去の数字はルールの検証に使い、リターンの予測には使わないでください。投資の判断と結果はすべてご自身のものです。</p>
+        </div>
+      
+        <div class="card">
+          <h3>次のビットコイン半減期は2028年5月16日ですか？</h3>
+          <p class="small muted mb-0">カレンダー基準（第4半減期 2024年4月20日 + 1,458日）では2028年5月16日です。実際の日付はブロック生成速度により数週間から数か月ずれ、ブロック高で補正した推定値はD-dayカードに別に表示しています。</p>
+        </div>
+      </div>
+
+      <div class="disclaimer-box"><strong>免責事項</strong> — このページは情報提供のみを目的とし、投資助言や資産の売買の推奨ではありません。半減期サイクルは4つの観察から作った仮説で、将来を保証しません。シミュレーターの結果は過去データの計算であり、リターンを約束するものではありません。暗号資産は価値をすべて失うことがあり、判断とその結果はご自身のものです。</div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/ja/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+        <p>ビットコインのサイクルを数字で読むための無料ツールとガイド。買いシグナルではなく、ご自身で判断するための計算機です。</p>
+      </div>
+      <div class="footer-col">
+        <h4>ツール</h4>
+        <ul>
+          <li><a href="/ja/bottom.html">底値ダッシュボード</a></li>
+          <li><a href="/ja/halving.html">半減期とサイクル</a></li>
+          <li><a href="/en/altcoins.html">アルトコイン TOP30</a></li>
+          <li><a href="/ja/peak.html">天井予測</a></li>
+          <li><a href="/ja/cashflow.html">キャッシュフロー計算機</a></li>
+          <li><a href="/en/why-bitcoin.html">ビットコイン入門</a></li>
+          <li><a href="/en/strategies.html">戦略比較とバックテスト</a></li>
+          <li><a href="/ja/bottom.html#mdd">ドローダウン計算機</a></li>
+          <li><a href="/ja/bottom.html#fibonacci">フィボナッチ計算機</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>サイト</h4>
+        <ul>
+          <li><a href="/en/guides/">ガイド</a></li>
+          <li><a href="/ja/about.html">このサイトとデータ出典</a></li>
+          <li><a href="/contact.html">お問い合わせ</a></li>
+          <li><a href="/ja/privacy.html">プライバシーポリシー</a></li>
+          <li><a href="/ja/terms.html">利用規約</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">情報提供のみを目的としており、投資勧誘ではありません。価格は遅延したり不正確な場合があります。© <span data-year>2026</span> BT Cycle. 無断転載を禁じます。</p>
+    <div class="footer-bottom"><span>データ: Bitstamp 週次終値 · ECBレート · 手数料と税金は含まず</span> <span><a href="/ja/privacy.html">プライバシー</a> · <a href="/ja/about.html">運営者</a></span></div>
+  </div>
+</footer>
+
+<script src="assets/js/common.js" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
+<script src="assets/js/halving.js" defer></script>
+<script src="assets/js/sns-share.js" defer></script>
+<script src="assets/js/halving-window.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,791 @@
+{
+ "page": "en/guides/dividend-tax-isa.html",
+ "attrs": {
+  "title": "South Korea Dividend Tax 15.4%: ISA and Pension Relief | BT Cycle",
+  "meta:description": "Korea's 15.4% dividend withholding, the 20 million won comprehensive-tax line, what an ISA is worth, and the pension credit, with a US note.",
+  "meta:author": "Chiyong Kim | BitCycleLab",
+  "meta:og:title": "South Korea's 15.4% dividend tax, the ₩20m threshold, and ISA relief",
+  "meta:og:description": "Korea's 15.4% dividend withholding, the 20 million won comprehensive-tax line, what an ISA is worth, and the pension credit, with a US note.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "South Korea's 15.4% dividend tax, the ₩20m threshold, and ISA relief",
+  "meta:twitter:description": "Korea's 15.4% dividend withholding, the 20 million won comprehensive-tax line, what an ISA is worth, and the pension credit, with a US note."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Contents"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "<span class=\"brand-mark\" aria-hidden=\"true\">₿</span>BT Cycle <span class=\"brand-sub\">BTCYCLE</span>"
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Tax &amp; accounts"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "South Korea's 15.4% dividend tax, the ₩20m threshold, and ISA relief"
+  },
+  {
+   "id": 16,
+   "tag": "div",
+   "en": "\n            <span><a class=\"article-author\" href=\"/en/about.html\">Chiyong Kim | BitCycleLab</a></span><span>·</span>\n            <time datetime=\"2026-12-08\">8 December 2026</time><span>·</span>\n            <span>About 11 minutes</span>\n          "
+  },
+  {
+   "id": 17,
+   "tag": "p",
+   "en": "Last updated: 2026-12-11"
+  },
+  {
+   "id": 18,
+   "tag": "p",
+   "en": "Educational reference only — not financial or investment advice."
+  },
+  {
+   "id": 19,
+   "tag": "p",
+   "en": "\n            Dividend investing's most commonly missed item is tax. A dividend arrives already\n            <strong>15.4% lighter</strong>, and once combined interest and dividends pass ₩20 million a year it is settled\n            again the following May. The same dividend leaves more than 10% more in hand depending on which account holds\n            it. Using the rules in force in December 2026, this guide covers how the 15.4% is built, where the\n            comprehensive-taxation threshold falls, and what an ISA and a pension account are really worth.\n          "
+  },
+  {
+   "id": 20,
+   "tag": "p",
+   "en": "\n            All figures are in Korean won for a <strong>South Korean</strong> resident. A note at the end gives the\n            equivalent picture for a US taxable account.\n          "
+  },
+  {
+   "id": 21,
+   "tag": "div",
+   "en": "\n            <a class=\"btn btn-sm\" href=\"/en/cashflow.html\">Monthly dividend cashflow calculator →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/guides/btc-etf-vs-spot.html\">Spot versus ETF tax →</a>\n          "
+  },
+  {
+   "id": 22,
+   "tag": "h2",
+   "en": "1. Where the 15.4% comes from"
+  },
+  {
+   "id": 23,
+   "tag": "p",
+   "en": "\n            Dividend income tax is 14% income tax plus local income tax at 10% of that, 1.4%, for a total of\n            <strong>15.4%</strong>. The broker withholds it when the dividend is paid, so no separate filing is needed,\n            and if financial income is ₩20 million or less this is the end of the matter — <strong>separate\n            taxation</strong>.\n          "
+  },
+  {
+   "id": 24,
+   "tag": "caption",
+   "en": "Worked dividend tax examples"
+  },
+  {
+   "id": 25,
+   "tag": "th",
+   "en": "Gross dividend"
+  },
+  {
+   "id": 26,
+   "tag": "th",
+   "en": "Income tax 14%"
+  },
+  {
+   "id": 27,
+   "tag": "th",
+   "en": "Local tax 1.4%"
+  },
+  {
+   "id": 28,
+   "tag": "th",
+   "en": "Received after tax"
+  },
+  {
+   "id": 29,
+   "tag": "td",
+   "en": "<strong>₩846,000</strong>"
+  },
+  {
+   "id": 30,
+   "tag": "td",
+   "en": "<strong>₩2,538,000</strong>"
+  },
+  {
+   "id": 31,
+   "tag": "td",
+   "en": "<strong>₩8,460,000</strong>"
+  },
+  {
+   "id": 32,
+   "tag": "td",
+   "en": "<strong>₩16,920,000</strong>"
+  },
+  {
+   "id": 33,
+   "tag": "div",
+   "en": "Ordinary accounts holding Korea-listed dividend stocks, dividend ETFs and REITs. Overseas dividends are withheld locally and settled through the foreign tax credit."
+  },
+  {
+   "id": 34,
+   "tag": "p",
+   "en": "\n            Note that <strong>the tax is already paid even if you reinvest the dividend</strong>. Reinvesting (DRIP) buys\n            only as much as the after-tax amount, so it compounds more slowly than a tax-deferred account where the whole\n            dividend is reinvested.\n          "
+  },
+  {
+   "id": 35,
+   "tag": "h2",
+   "en": "2. Above ₩20 million a year comes comprehensive taxation"
+  },
+  {
+   "id": 36,
+   "tag": "p",
+   "en": "\n            If interest plus dividends exceed <strong>₩20 million</strong> a year, the excess is added to your other income\n            (employment, business, pension) and recalculated at the <strong>6–45% basic rate scale</strong> — up to 49.5%\n            including local tax. The 15.4% already withheld counts as prepayment, and the difference is settled in the May\n            comprehensive return.\n          "
+  },
+  {
+   "id": 37,
+   "tag": "p",
+   "en": "\n            Dividends also carry a <strong>gross-up</strong>: part of the corporate tax already paid is added to the\n            dividend before the rate is applied, with a credit for the same amount. The arithmetic is complicated and the\n            burden differs by person. One thing to remember: <strong>crossing ₩20 million lifts the rate from 15.4% into\n            the 20s to 40s</strong>.\n          "
+  },
+  {
+   "id": 38,
+   "tag": "caption",
+   "en": "Capital needed to reach ₩20 million of financial income at various yields"
+  },
+  {
+   "id": 39,
+   "tag": "th",
+   "en": "Yield"
+  },
+  {
+   "id": 40,
+   "tag": "th",
+   "en": "Capital that produces ₩20 million"
+  },
+  {
+   "id": 41,
+   "tag": "th",
+   "en": "Monthly dividend (after tax)"
+  },
+  {
+   "id": 42,
+   "tag": "td",
+   "en": "₩666.67 million"
+  },
+  {
+   "id": 43,
+   "tag": "td",
+   "en": "About ₩1.41 million"
+  },
+  {
+   "id": 44,
+   "tag": "td",
+   "en": "₩500 million"
+  },
+  {
+   "id": 45,
+   "tag": "td",
+   "en": "About ₩1.41 million"
+  },
+  {
+   "id": 46,
+   "tag": "td",
+   "en": "₩400 million"
+  },
+  {
+   "id": 47,
+   "tag": "td",
+   "en": "About ₩1.41 million"
+  },
+  {
+   "id": 48,
+   "tag": "td",
+   "en": "₩333.33 million"
+  },
+  {
+   "id": 49,
+   "tag": "td",
+   "en": "About ₩1.41 million"
+  },
+  {
+   "id": 50,
+   "tag": "div",
+   "en": "A higher yield needs less capital for the same dividend, but brings dividend-cut and price risk."
+  },
+  {
+   "id": 51,
+   "tag": "p",
+   "en": "\n            At a 4% yield the threshold is <strong>₩500 million of capital</strong>. A target of ₩5 million a month needs\n            more than ₩1.7 billion and sits well past it. Put your target into the\n            <a href=\"/en/cashflow.html\">cashflow calculator</a> to see the capital required and the threshold together.\n          "
+  },
+  {
+   "id": 52,
+   "tag": "h2",
+   "en": "3. The new high-dividend company tax from 2026"
+  },
+  {
+   "id": 53,
+   "tag": "p",
+   "en": "\n            For dividends paid on or after 1 January 2026, qualifying <strong>high-dividend companies</strong> may elect\n            separate taxation instead of comprehensive taxation. The test is a payout ratio of 40% or more, or 25% or more\n            with a year-on-year increase of at least 10%.\n          "
+  },
+  {
+   "id": 54,
+   "tag": "caption",
+   "en": "Separate-taxation rates for high-dividend company payouts"
+  },
+  {
+   "id": 55,
+   "tag": "th",
+   "en": "Tax base"
+  },
+  {
+   "id": 56,
+   "tag": "th",
+   "en": "Rate (including local tax)"
+  },
+  {
+   "id": 57,
+   "tag": "td",
+   "en": "Up to ₩20 million"
+  },
+  {
+   "id": 58,
+   "tag": "td",
+   "en": "₩20 million – ₩300 million"
+  },
+  {
+   "id": 59,
+   "tag": "td",
+   "en": "₩300 million – ₩5 billion"
+  },
+  {
+   "id": 60,
+   "tag": "td",
+   "en": "Above ₩5 billion"
+  },
+  {
+   "id": 61,
+   "tag": "div",
+   "en": "Applies only to qualifying high-dividend companies' payouts, not to every dividend."
+  },
+  {
+   "id": 62,
+   "tag": "p",
+   "en": "\n            It reduces the burden for high earners who were being taxed at 40%-plus through comprehensive taxation. Whether\n            <strong>your dividend qualifies</strong> has to be checked against each company's disclosure and your broker's\n            notice, and an ISA or pension account is still often the better home.\n          "
+  },
+  {
+   "id": 63,
+   "tag": "h2",
+   "en": "4. The ISA: ₩2 million tax-free plus 9.9% separate taxation"
+  },
+  {
+   "id": 64,
+   "tag": "p",
+   "en": "\n            The Individual Savings Account (ISA) holds deposits, funds, ETFs and REITs in one account, and the interest and\n            dividends it earns are <strong>tax-free up to ₩2 million (₩4 million for the lower-income type)</strong>. The\n            excess is taxed at a <strong>9.9% separate rate</strong> (9% income tax plus 0.9% local) and is not added to\n            comprehensive income.\n          "
+  },
+  {
+   "id": 65,
+   "tag": "li",
+   "en": "<strong>Contribution limit</strong> — ₩20 million a year, ₩100 million in total (2026 rules). A 2026 reform proposal would remove carry-forward of unused limits."
+  },
+  {
+   "id": 66,
+   "tag": "li",
+   "en": "<strong>Minimum term</strong> — three years, renewable in three-year blocks; the reform proposal would cap it at five years."
+  },
+  {
+   "id": 67,
+   "tag": "li",
+   "en": "<strong>What it can hold</strong> — Korea-listed stocks, ETFs, funds and REITs. <strong>Overseas-listed ETFs are not allowed.</strong>"
+  },
+  {
+   "id": 68,
+   "tag": "li",
+   "en": "<strong>Maturity</strong> — settled at 9.9%. Moving the balance into a pension account adds up to ₩3 million of extra tax credit room."
+  },
+  {
+   "id": 69,
+   "tag": "h3",
+   "en": "What ₩3 million of dividends saves"
+  },
+  {
+   "id": 70,
+   "tag": "caption",
+   "en": "After-tax dividend in an ordinary account versus an ISA"
+  },
+  {
+   "id": 71,
+   "tag": "th",
+   "en": "Account"
+  },
+  {
+   "id": 72,
+   "tag": "th",
+   "en": "Calculation"
+  },
+  {
+   "id": 73,
+   "tag": "th",
+   "en": "Received"
+  },
+  {
+   "id": 74,
+   "tag": "td",
+   "en": "Ordinary account"
+  },
+  {
+   "id": 75,
+   "tag": "td",
+   "en": "₩3m × (1 − 15.4%)"
+  },
+  {
+   "id": 76,
+   "tag": "td",
+   "en": "₩2.538 million"
+  },
+  {
+   "id": 77,
+   "tag": "td",
+   "en": "ISA (standard)"
+  },
+  {
+   "id": 78,
+   "tag": "td",
+   "en": "₩2m tax-free + ₩1m × (1 − 9.9%)"
+  },
+  {
+   "id": 79,
+   "tag": "td",
+   "en": "<strong>₩2.901 million</strong>"
+  },
+  {
+   "id": 80,
+   "tag": "td",
+   "en": "Difference"
+  },
+  {
+   "id": 81,
+   "tag": "td",
+   "en": "<strong>+₩363,000</strong>"
+  },
+  {
+   "id": 82,
+   "tag": "div",
+   "en": "An ISA settles at maturity, so no tax leaves each year and the whole amount keeps compounding."
+  },
+  {
+   "id": 83,
+   "tag": "p",
+   "en": "\n            With ₩3 million of dividends for three years the cumulative difference passes ₩1 million, and if you reinvest\n            it that difference becomes principal and compounds. The ISA's real advantage is not the 9.9% rate but\n            <strong>deferral — no tax leaves every year</strong>.\n          "
+  },
+  {
+   "id": 84,
+   "tag": "h2",
+   "en": "5. Pension savings and IRP: up to ₩9 million of tax credit"
+  },
+  {
+   "id": 85,
+   "tag": "p",
+   "en": "\n            Pension savings accounts and IRPs return <strong>13.2–16.5% of contributions as a tax credit</strong>: 16.5% if\n            total salary is ₩55 million or less (comprehensive income ₩45 million), otherwise 13.2%. Pension savings accounts\n            allow ₩6 million, and together with an IRP or DC retirement account up to <strong>₩9 million</strong>.\n          "
+  },
+  {
+   "id": 86,
+   "tag": "caption",
+   "en": "Pension account tax credit limits and maximum saving"
+  },
+  {
+   "id": 87,
+   "tag": "th",
+   "en": "Total salary"
+  },
+  {
+   "id": 88,
+   "tag": "th",
+   "en": "Credit rate"
+  },
+  {
+   "id": 89,
+   "tag": "th",
+   "en": "Saving on ₩9 million"
+  },
+  {
+   "id": 90,
+   "tag": "td",
+   "en": "₩55 million or less"
+  },
+  {
+   "id": 91,
+   "tag": "td",
+   "en": "<strong>₩1,485,000</strong>"
+  },
+  {
+   "id": 92,
+   "tag": "td",
+   "en": "Above ₩55 million"
+  },
+  {
+   "id": 93,
+   "tag": "td",
+   "en": "<strong>₩1,188,000</strong>"
+  },
+  {
+   "id": 94,
+   "tag": "div",
+   "en": "Includes the local-tax reduction. There must be income tax left to offset for a real refund."
+  },
+  {
+   "id": 95,
+   "tag": "p",
+   "en": "\n            The trade is that <strong>the money is locked up</strong>. Withdrawing credited contributions or their returns\n            early incurs 15% other income tax (16.5% with local tax); taken as a pension after 55 it is taxed at a low 3.3–5.5%\n            depending on age. Only put in money you can leave until retirement.\n          "
+  },
+  {
+   "id": 96,
+   "tag": "p",
+   "en": "\n            Inside a pension account dividends and interest are not taxed as they arise, and selling triggers no tax, which\n            is why a long-held dividend ETF suits a pension account better than an ordinary one. An IRP, though, caps\n            risk assets at 70% of the account, which makes bitcoin products hard to hold there.\n          "
+  },
+  {
+   "id": 97,
+   "tag": "h2",
+   "en": "6. The order to fill them in"
+  },
+  {
+   "id": 98,
+   "tag": "p",
+   "en": "\n            Tax saving is a question of <strong>order</strong>, not product. The usual sequence is:\n          "
+  },
+  {
+   "id": 99,
+   "tag": "li",
+   "en": "<strong>₩9 million into pension savings and IRP</strong> — the highest credit rate. If the money is not needed soon, fill this first."
+  },
+  {
+   "id": 100,
+   "tag": "li",
+   "en": "<strong>ISA</strong> — ₩2 million tax-free and 9.9% after that. Home for medium-term money and dividend assets."
+  },
+  {
+   "id": 101,
+   "tag": "li",
+   "en": "<strong>Ordinary account</strong> — money you may need at any time, overseas-listed ETFs, individual stocks."
+  },
+  {
+   "id": 102,
+   "tag": "p",
+   "en": "\n            An ISA and a pension account can be held at the same time, and moving an ISA balance into a pension account at\n            maturity earns an extra credit of 10% of the amount moved, capped at ₩3 million. Conversely,\n            <strong>closing an ISA and spending the money</strong> uses up that year's tax-free allowance, and it is hard to\n            refill.\n          "
+  },
+  {
+   "id": 103,
+   "tag": "h2",
+   "en": "7. Three things to check now"
+  },
+  {
+   "id": 104,
+   "tag": "li",
+   "en": "<strong>How close is your financial income to ₩20 million</strong> — interest counts too. Counting only dividends is a common error."
+  },
+  {
+   "id": 105,
+   "tag": "li",
+   "en": "<strong>How much you have put into an ISA or pension account this year</strong> — contributions must arrive by 31 December to count for the year."
+  },
+  {
+   "id": 106,
+   "tag": "li",
+   "en": "<strong>Will you spend the dividend or reinvest it</strong> — if you reinvest, a deferred account is worth much more."
+  },
+  {
+   "id": 107,
+   "tag": "p",
+   "en": "\n            Note: the government's August 2026 tax package proposed a \"productive finance ISA\" restricted to domestic\n            assets, with interest and dividends entirely tax-free, ₩20 million a year and ₩200 million in total, a three to\n            ten year term and a 10% income deduction for younger savers. It requires parliamentary approval and was not\n            law in December 2026, so confirm with your provider before subscribing.\n          "
+  },
+  {
+   "id": 108,
+   "tag": "h2",
+   "en": "8. Limits of this article"
+  },
+  {
+   "id": 109,
+   "tag": "li",
+   "en": "<strong>Tax law changes every year.</strong> Limits, rates and methods change by legislation. This reflects 8 December 2026."
+  },
+  {
+   "id": 110,
+   "tag": "li",
+   "en": "<strong>Individual tax differs.</strong> Other income, deductions and family circumstances change the real burden."
+  },
+  {
+   "id": 111,
+   "tag": "li",
+   "en": "<strong>A tax-advantaged product does not guarantee a return.</strong> Saving tax and investment performance are separate."
+  },
+  {
+   "id": 112,
+   "tag": "li",
+   "en": "<strong>Overseas assets follow a different code.</strong> Gains on US ETFs are taxed at 22% and dividends are withheld at 15.4%."
+  },
+  {
+   "id": 113,
+   "tag": "h3",
+   "en": "If you file in the United States"
+  },
+  {
+   "id": 114,
+   "tag": "p",
+   "en": "\n              US qualified dividends are taxed at 0/15/20% depending on bracket, with a 3.8% net investment income tax\n              above the thresholds, and ordinary (non-qualified) dividends at your marginal rate. Dividends inside a\n              401(k), traditional IRA or Roth IRA are not taxed as they arrive, which makes the account type the largest\n              single lever — the same conclusion this guide reaches for Korea.\n            "
+  },
+  {
+   "id": 115,
+   "tag": "div",
+   "en": "\n            <strong>Important</strong> — This article is for information only and is not tax advice. Tax rules change;\n            check the tax authority's guidance and a qualified accountant before filing or subscribing. Every investment\n            decision and its outcome is yours.\n          "
+  },
+  {
+   "id": 116,
+   "tag": "h3",
+   "en": "Primary sources and as-of date"
+  },
+  {
+   "id": 117,
+   "tag": "li",
+   "en": "<a href=\"https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=70819&mi=2298\" target=\"_blank\" rel=\"noopener\">National Tax Service — Financial (interest &amp; dividend) income</a>"
+  },
+  {
+   "id": 118,
+   "tag": "li",
+   "en": "<a href=\"https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7703&mi=2356\" target=\"_blank\" rel=\"noopener\">National Tax Service — withholding rates</a> (dividends 14%, 15.4% with local tax)"
+  },
+  {
+   "id": 119,
+   "tag": "li",
+   "en": "<a href=\"https://www.law.go.kr/LSW/lsLinkProc.do?joNo=009118&lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95&mode=11\" target=\"_blank\" rel=\"noopener\">Korean Law Information Center — Restriction of Special Taxation Act Art. 91-18 (ISA)</a>"
+  },
+  {
+   "id": 120,
+   "tag": "li",
+   "en": "<a href=\"https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95\" target=\"_blank\" rel=\"noopener\">Korean Law Information Center — Income Tax Act</a>"
+  },
+  {
+   "id": 121,
+   "tag": "li",
+   "en": "<a href=\"https://www.moef.go.kr/\" target=\"_blank\" rel=\"noopener\">Ministry of Economy and Finance</a> — tax amendment press releases"
+  },
+  {
+   "id": 122,
+   "tag": "p",
+   "en": "Rates and limits reflect the law and NTS guidance checked on <strong>11 December 2026</strong>. Tax law changes; verify the original text before filing or subscribing."
+  },
+  {
+   "id": 123,
+   "tag": "p",
+   "en": "<span class=\"upd\">Last updated: 2026-12-08</span><span>Educational reference only — not financial or investment advice.</span>"
+  },
+  {
+   "id": 124,
+   "tag": "h2",
+   "en": "Read next"
+  },
+  {
+   "id": 125,
+   "tag": "div",
+   "en": "\n            <a class=\"related-item\" href=\"/en/guides/btc-etf-vs-spot.html\"><span>GUIDE 16</span><strong>Bitcoin spot vs a US spot ETF: fees, tax and custody</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/dividend-etf-monthly-income.html\"><span>GUIDE 21</span><strong>Building $3,000 a month from US dividend ETFs, after tax</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/pension-isa-sp500-vs-btc-etf.html\"><span>GUIDE 23</span><strong>Pension and ISA: S&amp;P 500 vs a bitcoin spot ETF, after tax</strong></a>\n          "
+  },
+  {
+   "id": 126,
+   "tag": "h4",
+   "en": "Contents"
+  },
+  {
+   "id": 127,
+   "tag": "li",
+   "en": "<a href=\"#basic\">1. Where the 15.4% comes from</a>"
+  },
+  {
+   "id": 128,
+   "tag": "li",
+   "en": "<a href=\"#aggregate\">2. Above ₩20 million a year comes comprehensive taxation</a>"
+  },
+  {
+   "id": 129,
+   "tag": "li",
+   "en": "<a href=\"#highdiv\">3. The new high-dividend company tax from 2026</a>"
+  },
+  {
+   "id": 130,
+   "tag": "li",
+   "en": "<a href=\"#isa\">4. The ISA: ₩2 million tax-free plus 9.9% separate taxation</a>"
+  },
+  {
+   "id": 131,
+   "tag": "li",
+   "en": "<a href=\"#pension\">5. Pension savings and IRP: up to ₩9 million of tax credit</a>"
+  },
+  {
+   "id": 132,
+   "tag": "li",
+   "en": "<a href=\"#combo\">6. The order to fill them in</a>"
+  },
+  {
+   "id": 133,
+   "tag": "li",
+   "en": "<a href=\"#check\">7. Three things to check now</a>"
+  },
+  {
+   "id": 134,
+   "tag": "li",
+   "en": "<a href=\"#limits\">8. Limits of this article</a>"
+  },
+  {
+   "id": 135,
+   "tag": "p",
+   "en": "The cashflow calculator runs any dividend yield and tax rate after tax."
+  },
+  {
+   "id": 136,
+   "tag": "p",
+   "en": "<a href=\"/en/cashflow.html\">Open the calculator →</a>"
+  },
+  {
+   "id": 137,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 138,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 139,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 140,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak dashboard</a>"
+  },
+  {
+   "id": 141,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 142,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 143,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 144,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 145,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 146,
+   "tag": "h4",
+   "en": "Guides"
+  },
+  {
+   "id": 147,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">All guides</a>"
+  },
+  {
+   "id": 148,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/bitcoin-mdd-bear-market.html\">Drawdown &amp; bear markets</a>"
+  },
+  {
+   "id": 149,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/200-week-moving-average.html\">200-week moving average</a>"
+  },
+  {
+   "id": 150,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/fibonacci-retracement.html\">Fibonacci retracement</a>"
+  },
+  {
+   "id": 151,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/halving-cycle-timing.html\">Halving cycle timing</a>"
+  },
+  {
+   "id": 152,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/profit-taking-playbook.html\">Staged profit taking</a>"
+  },
+  {
+   "id": 153,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 154,
+   "tag": "div",
+   "en": "\n      <span>Operator: Kim Chiyong · Data: CoinGecko, alternative.me, mempool.space, Coinbase</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">About</a></span>\n    "
+  }
+ ]
+}

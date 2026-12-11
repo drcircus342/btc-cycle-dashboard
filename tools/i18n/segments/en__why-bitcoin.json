@@ -1,0 +1,1047 @@
+{
+ "page": "en/why-bitcoin.html",
+ "attrs": {
+  "title": "Why Bitcoin | Understand Bitcoin in 3 Minutes | BT Cycle",
+  "meta:description": "New to bitcoin? Start here. Compare fiat money with a hard cap of 21 million, see cash, gold, real estate and bitcoin on a radar chart, follow the halving schedule, try a monthly-buying simulator, and read straight answers to the eight worries beginners bring up most.",
+  "meta:keywords": "why bitcoin, bitcoin for beginners, bitcoin explained, 21 million cap, halving, bitcoin supply, dollar cost averaging bitcoin, bitcoin hacking, quantum computing bitcoin, bitcoin regulation, bitcoin energy use",
+  "meta:author": "Chiyong Kim | BT Cycle operator",
+  "meta:og:title": "Why Bitcoin | Understand Bitcoin in 3 Minutes",
+  "meta:og:description": "Fiat money vs a hard cap, a four-asset radar chart, the halving schedule, a monthly-buying simulator and the eight worries beginners bring up most — explained with charts.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "Why Bitcoin — understand the asset in 3 minutes",
+  "meta:twitter:description": "Why money loses value, what makes four assets different, and the supply rule nobody can change."
+ },
+ "alts": [
+  "Infographic of how bitcoin is created and secured in four steps: sign and send a transaction with your private key without a bank, mine new coins by spending real electricity and computation, verify the same ledger across tens of thousands of nodes, and chain blocks irreversibly under a fixed 21 million cap",
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Adjust annual inflation",
+  "Quick assumptions",
+  "Adjust period",
+  "Choose assets shown",
+  "Accumulation period"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "\n      <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n      BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n    "
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Why Bitcoin · Start here"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "Understand <span class=\"hl\">capitalism's most unusual asset</span> in three minutes"
+  },
+  {
+   "id": 16,
+   "tag": "p",
+   "en": "\n        What bitcoin is, why people call it scarce, and what to know before buying — told with\n        <strong>four charts and eight honest answers</strong>. Nothing to memorise: move a slider and the numbers change.\n        This page explains; it does not recommend buying or selling any asset.\n      "
+  },
+  {
+   "id": 17,
+   "tag": "div",
+   "en": "\n        <span class=\"wb-fact\">Hard cap <strong>21 million</strong></span>\n        <span class=\"wb-fact\">Halving every <strong>4 years</strong></span>\n        <span class=\"wb-fact\"><strong>No central</strong> issuer</span>\n        <span class=\"wb-fact\"><strong>Not investment advice</strong></span>\n      "
+  },
+  {
+   "id": 18,
+   "tag": "div",
+   "en": "\n        <a class=\"btn btn-sm\" href=\"#money\">01 Why money loses value</a>\n        <a class=\"btn btn-sm btn-ghost\" href=\"#assets\">02 Four assets</a>\n        <a class=\"btn btn-sm btn-ghost\" href=\"#supply\">03 Supply rule</a>\n        <a class=\"btn btn-sm btn-ghost\" href=\"#practice\">04 Try monthly buying</a>\n        <a class=\"btn btn-sm btn-ghost\" href=\"#faq\">Eight worries</a>\n      "
+  },
+  {
+   "id": 19,
+   "tag": "span",
+   "en": "Swipe sideways to see the four steps larger."
+  },
+  {
+   "id": 20,
+   "tag": "figcaption",
+   "en": "\n          <strong>How it works in one picture</strong> — sign, mine, verify, record.\n          These four steps keep running without a central administrator. The <a href=\"#faq\">eight worries</a> below answer the \"no substance\" and \"hacking\" questions in more detail.\n        "
+  },
+  {
+   "id": 21,
+   "tag": "span",
+   "en": "01 · Fiat money vs bitcoin"
+  },
+  {
+   "id": 22,
+   "tag": "h2",
+   "en": "Why money loses value"
+  },
+  {
+   "id": 23,
+   "tag": "p",
+   "en": "Since the dollar stopped being redeemable for gold in 1971, most money has had no issuance cap. More money chasing the same goods means each unit buys less."
+  },
+  {
+   "id": 24,
+   "tag": "label",
+   "en": "Annual inflation (money growth) %"
+  },
+  {
+   "id": 25,
+   "tag": "p",
+   "en": "US CPI has run roughly 0.5–5% a year over the last 25 years, while broad money growth ran much faster in some periods."
+  },
+  {
+   "id": 26,
+   "tag": "span",
+   "en": "Quick pick"
+  },
+  {
+   "id": 27,
+   "tag": "button",
+   "en": "2% · target"
+  },
+  {
+   "id": 28,
+   "tag": "button",
+   "en": "3.5% · recent"
+  },
+  {
+   "id": 29,
+   "tag": "button",
+   "en": "7% · money growth"
+  },
+  {
+   "id": 30,
+   "tag": "label",
+   "en": "Period (years)"
+  },
+  {
+   "id": 31,
+   "tag": "p",
+   "en": "How the purchasing power of money you leave untouched changes over time."
+  },
+  {
+   "id": 32,
+   "tag": "div",
+   "en": "Purchasing power left at the end of the period"
+  },
+  {
+   "id": 33,
+   "tag": "div",
+   "en": "−29% purchasing power"
+  },
+  {
+   "id": 34,
+   "tag": "div",
+   "en": "To keep your purchasing power"
+  },
+  {
+   "id": 35,
+   "tag": "div",
+   "en": "Earn over 3.5% a year"
+  },
+  {
+   "id": 36,
+   "tag": "div",
+   "en": "after tax · assumption"
+  },
+  {
+   "id": 37,
+   "tag": "div",
+   "en": "Bitcoin supply cap"
+  },
+  {
+   "id": 38,
+   "tag": "div",
+   "en": "21 million"
+  },
+  {
+   "id": 39,
+   "tag": "div",
+   "en": "20M issued so far (95.8%)"
+  },
+  {
+   "id": 40,
+   "tag": "div",
+   "en": "\n            <span class=\"wb-chart-title\" id=\"wbCashChartTitle\">Purchasing power of $1,000</span>\n            <span class=\"wb-chart-sub\" id=\"wbCashChartSub\">3.5% a year · 10 years</span>\n          "
+  },
+  {
+   "id": 41,
+   "tag": "div",
+   "en": "\n            <span class=\"wb-chart-title\">How much more supply after the same period?</span>\n            <span class=\"wb-chart-sub\" id=\"wbMultChartSub\">Supply multiple after 10 years · today = 1.0x</span>\n          "
+  },
+  {
+   "id": 42,
+   "tag": "p",
+   "en": "Cash is assumed to be issued every year at the rate you chose. Gold's roughly 1.7% annual mined growth is a widely quoted estimate; bitcoin follows the block-reward schedule (theoretical issuance)."
+  },
+  {
+   "id": 43,
+   "tag": "h3",
+   "en": "Money can be printed when needed. Bitcoin stops at 21 million."
+  },
+  {
+   "id": 44,
+   "tag": "p",
+   "en": "\n          Central banks decide how much fiat money exists. That gives them a tool for crises, but every extra unit dilutes what the\n          ones you hold can buy. Bitcoin works the other way: issuance is fixed by code and network consensus, and the cap has never\n          been changed. That is what people mean by scarcity.\n        "
+  },
+  {
+   "id": 45,
+   "tag": "span",
+   "en": "02 · Four assets"
+  },
+  {
+   "id": 46,
+   "tag": "h2",
+   "en": "Cash · gold · real estate · bitcoin"
+  },
+  {
+   "id": 47,
+   "tag": "p",
+   "en": "These four are not substitutes; they do different jobs. Five axes make the strengths and weaknesses visible at once."
+  },
+  {
+   "id": 48,
+   "tag": "button",
+   "en": "<i style=\"background:#38bdf8\"></i>Cash"
+  },
+  {
+   "id": 49,
+   "tag": "button",
+   "en": "<i style=\"background:#eab308\"></i>Gold"
+  },
+  {
+   "id": 50,
+   "tag": "button",
+   "en": "<i style=\"background:#a78bfa\"></i>Real estate"
+  },
+  {
+   "id": 51,
+   "tag": "button",
+   "en": "<i style=\"background:#f7931a\"></i>Bitcoin"
+  },
+  {
+   "id": 52,
+   "tag": "p",
+   "en": "Scored out of 10 by the operator as a relative comparison, not an absolute verdict. Press a button to overlay one asset at a time."
+  },
+  {
+   "id": 53,
+   "tag": "h3",
+   "en": "Why these five axes"
+  },
+  {
+   "id": 54,
+   "tag": "div",
+   "en": "<span>Scarcity</span><strong>Is supply fixed?</strong>"
+  },
+  {
+   "id": 55,
+   "tag": "div",
+   "en": "<span>Portability</span><strong>Can it cross borders?</strong>"
+  },
+  {
+   "id": 56,
+   "tag": "div",
+   "en": "<span>Divisibility</span><strong>Can it be split for small trades?</strong>"
+  },
+  {
+   "id": 57,
+   "tag": "div",
+   "en": "<span>Verifiability</span><strong>Can anyone check it is real?</strong>"
+  },
+  {
+   "id": 58,
+   "tag": "div",
+   "en": "<span>Seizure resistance</span><strong>Can a third party take it?</strong>"
+  },
+  {
+   "id": 59,
+   "tag": "p",
+   "en": "\n            Each asset wins on a different axis. Real estate wins on use and leverage, gold on long trust and industrial demand,\n            cash on settlement and liquidity, bitcoin on moving, splitting and verifying. None replaces another.\n          "
+  },
+  {
+   "id": 60,
+   "tag": "div",
+   "en": "Swipe the table sideways to see every column."
+  },
+  {
+   "id": 61,
+   "tag": "caption",
+   "en": "Scores for cash, gold, real estate and bitcoin across five axes (out of 10)"
+  },
+  {
+   "id": 62,
+   "tag": "th",
+   "en": "Asset"
+  },
+  {
+   "id": 63,
+   "tag": "th",
+   "en": "Scarcity"
+  },
+  {
+   "id": 64,
+   "tag": "th",
+   "en": "Portability"
+  },
+  {
+   "id": 65,
+   "tag": "th",
+   "en": "Divisibility"
+  },
+  {
+   "id": 66,
+   "tag": "th",
+   "en": "Verifiability"
+  },
+  {
+   "id": 67,
+   "tag": "th",
+   "en": "Seizure resistance"
+  },
+  {
+   "id": 68,
+   "tag": "th",
+   "en": "In one line"
+  },
+  {
+   "id": 69,
+   "tag": "th",
+   "en": "Cash"
+  },
+  {
+   "id": 70,
+   "tag": "td",
+   "en": "Easiest to spend, but no issuance cap"
+  },
+  {
+   "id": 71,
+   "tag": "th",
+   "en": "Gold"
+  },
+  {
+   "id": 72,
+   "tag": "td",
+   "en": "Thousands of years of trust, heavy and awkward to split"
+  },
+  {
+   "id": 73,
+   "tag": "th",
+   "en": "Real estate"
+  },
+  {
+   "id": 74,
+   "tag": "td",
+   "en": "Shelter and leverage; hard to move or divide"
+  },
+  {
+   "id": 75,
+   "tag": "th",
+   "en": "Bitcoin"
+  },
+  {
+   "id": 76,
+   "tag": "td",
+   "en": "Fixed cap, instant transfer, split into satoshis"
+  },
+  {
+   "id": 77,
+   "tag": "p",
+   "en": "The scores compare the four assets on the same axes; they are not absolute ratings. Taxes, fees and regulation differ by country and situation."
+  },
+  {
+   "id": 78,
+   "tag": "span",
+   "en": "03 · Supply rule"
+  },
+  {
+   "id": 79,
+   "tag": "h2",
+   "en": "A supply rule nobody can change"
+  },
+  {
+   "id": 80,
+   "tag": "p",
+   "en": "Bitcoin started at 50 coins per block in 2009, and the reward halves every 210,000 blocks (about four years). Raising issuance would need consensus across the whole network, so no committee can vote it up."
+  },
+  {
+   "id": 81,
+   "tag": "div",
+   "en": "Block reward now"
+  },
+  {
+   "id": 82,
+   "tag": "div",
+   "en": "3.125 BTC"
+  },
+  {
+   "id": 83,
+   "tag": "div",
+   "en": "one block every ten minutes"
+  },
+  {
+   "id": 84,
+   "tag": "div",
+   "en": "Annual new issuance"
+  },
+  {
+   "id": 85,
+   "tag": "div",
+   "en": "about 0.82% / year"
+  },
+  {
+   "id": 86,
+   "tag": "div",
+   "en": "of supply · falling every halving"
+  },
+  {
+   "id": 87,
+   "tag": "div",
+   "en": "Issued so far"
+  },
+  {
+   "id": 88,
+   "tag": "div",
+   "en": "20.12M"
+  },
+  {
+   "id": 89,
+   "tag": "div",
+   "en": "95.8% of the 21 million cap"
+  },
+  {
+   "id": 90,
+   "tag": "div",
+   "en": "\n            <span class=\"wb-chart-title\">The block reward halves every 4 years</span>\n            <span class=\"wb-chart-sub\">Bars = reward per block (BTC) · dashed = issuance rate (%)</span>\n          "
+  },
+  {
+   "id": 91,
+   "tag": "div",
+   "en": "\n            <span class=\"wb-chart-title\">Issuance converges on 21 million</span>\n            <span class=\"wb-chart-sub\">Started 2009 · cap reached around 2140</span>\n          "
+  },
+  {
+   "id": 92,
+   "tag": "div",
+   "en": "Swipe the table sideways to see every column."
+  },
+  {
+   "id": 93,
+   "tag": "caption",
+   "en": "Block reward, annual issuance, issuance rate and cumulative supply by halving"
+  },
+  {
+   "id": 94,
+   "tag": "th",
+   "en": "Halving"
+  },
+  {
+   "id": 95,
+   "tag": "th",
+   "en": "Block reward"
+  },
+  {
+   "id": 96,
+   "tag": "th",
+   "en": "New per year"
+  },
+  {
+   "id": 97,
+   "tag": "th",
+   "en": "Issuance rate"
+  },
+  {
+   "id": 98,
+   "tag": "th",
+   "en": "Supply at next halving"
+  },
+  {
+   "id": 99,
+   "tag": "td",
+   "en": "50 BTC"
+  },
+  {
+   "id": 100,
+   "tag": "td",
+   "en": "10.50M"
+  },
+  {
+   "id": 101,
+   "tag": "td",
+   "en": "25 BTC"
+  },
+  {
+   "id": 102,
+   "tag": "td",
+   "en": "15.75M"
+  },
+  {
+   "id": 103,
+   "tag": "td",
+   "en": "12.5 BTC"
+  },
+  {
+   "id": 104,
+   "tag": "td",
+   "en": "18.375M"
+  },
+  {
+   "id": 105,
+   "tag": "td",
+   "en": "6.25 BTC"
+  },
+  {
+   "id": 106,
+   "tag": "td",
+   "en": "19.6875M"
+  },
+  {
+   "id": 107,
+   "tag": "td",
+   "en": "3.125 BTC"
+  },
+  {
+   "id": 108,
+   "tag": "td",
+   "en": "20.34375M <span class=\"tiny muted\">(2028 est.)</span>"
+  },
+  {
+   "id": 109,
+   "tag": "th",
+   "en": "2028-05-16 <span class=\"tiny muted\">(est.)</span>"
+  },
+  {
+   "id": 110,
+   "tag": "td",
+   "en": "1.5625 BTC"
+  },
+  {
+   "id": 111,
+   "tag": "td",
+   "en": "20.671875M"
+  },
+  {
+   "id": 112,
+   "tag": "th",
+   "en": "2032-05-16 <span class=\"tiny muted\">(est.)</span>"
+  },
+  {
+   "id": 113,
+   "tag": "td",
+   "en": "0.78125 BTC"
+  },
+  {
+   "id": 114,
+   "tag": "td",
+   "en": "20.8359375M"
+  },
+  {
+   "id": 115,
+   "tag": "p",
+   "en": "\n        Annual issuance is a theoretical figure based on 144 blocks a day (one per ten minutes). Actual issuance varies slightly with\n        block timing, and the remaining ~660,000 coins are released in ever-smaller amounts through 33 more halvings up to 2140. The cumulative column shows supply at the end of each four-year era, i.e. at the next halving.\n      "
+  },
+  {
+   "id": 116,
+   "tag": "h3",
+   "en": "What would it take to change the rule?"
+  },
+  {
+   "id": 117,
+   "tag": "p",
+   "en": "\n          The cap and the halving schedule are consensus rules that bitcoin node software follows. Changing them means miners,\n          exchanges, wallets and users all moving to the new rules. When opinions split, as in the 2017 block-size debate, the\n          network can fork — but bitcoin's 21 million cap stayed. That is why people say it cannot be inflated the way a central\n          bank can.\n        "
+  },
+  {
+   "id": 118,
+   "tag": "span",
+   "en": "04 · Try it"
+  },
+  {
+   "id": 119,
+   "tag": "h2",
+   "en": "What if you had bought the same amount every month?"
+  },
+  {
+   "id": 120,
+   "tag": "p",
+   "en": "Calculated from actual weekly closes. Change the period or the monthly amount and the result updates immediately."
+  },
+  {
+   "id": 121,
+   "tag": "label",
+   "en": "Period"
+  },
+  {
+   "id": 122,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"wbPeriod\" value=\"3\"><span>3 years</span>"
+  },
+  {
+   "id": 123,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"wbPeriod\" value=\"5\" checked><span>5 years</span>"
+  },
+  {
+   "id": 124,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"wbPeriod\" value=\"10\"><span>10 years</span>"
+  },
+  {
+   "id": 125,
+   "tag": "p",
+   "en": "Counted backwards from today, using data up to the latest weekly close."
+  },
+  {
+   "id": 126,
+   "tag": "label",
+   "en": "Monthly contribution ($)"
+  },
+  {
+   "id": 127,
+   "tag": "div",
+   "en": "\n              <input class=\"input\" id=\"wbMonthly\" type=\"number\" inputmode=\"numeric\" min=\"1\" step=\"1\" value=\"200\" aria-describedby=\"wbMonthlyHelp\">\n              <span class=\"unit\">$ / month</span>\n            "
+  },
+  {
+   "id": 128,
+   "tag": "p",
+   "en": "A simple calculation with no fees or taxes. Amounts are in US dollars; the Korean page converts from won at the current rate."
+  },
+  {
+   "id": 129,
+   "tag": "div",
+   "en": "<span>Total contributed</span><strong id=\"wbPrincipal\">—</strong>"
+  },
+  {
+   "id": 130,
+   "tag": "div",
+   "en": "<span>Value today</span><strong id=\"wbValue\">—</strong>"
+  },
+  {
+   "id": 131,
+   "tag": "div",
+   "en": "<span>Return</span><strong class=\"wb-result-big\" id=\"wbPnl\">—</strong>"
+  },
+  {
+   "id": 132,
+   "tag": "div",
+   "en": "<span>Bitcoin held</span><strong id=\"wbBtc\">—</strong>"
+  },
+  {
+   "id": 133,
+   "tag": "div",
+   "en": "<span>Average cost</span><strong id=\"wbAvg\">—</strong>"
+  },
+  {
+   "id": 134,
+   "tag": "div",
+   "en": "<span>Period · purchases</span><strong><span id=\"wbMonths\">—</span> · <span id=\"wbBuys\">—</span></strong>"
+  },
+  {
+   "id": 135,
+   "tag": "div",
+   "en": "<span>Same money invested at the start</span><strong id=\"wbLump\">—</strong>"
+  },
+  {
+   "id": 136,
+   "tag": "div",
+   "en": "\n          <span class=\"wb-chart-title\">Principal vs value</span>\n          <span class=\"wb-chart-sub\" id=\"wbSimSub\">from weekly closes</span>\n        "
+  },
+  {
+   "id": 137,
+   "tag": "p",
+   "en": "Source: CoinMetrics Community weekly closes"
+  },
+  {
+   "id": 138,
+   "tag": "div",
+   "en": "\n        <strong>Investor caution</strong> — this simulator uses past weekly closes and is for reference only. It ignores fees, taxes\n        and exchange-rate changes, and past performance does not guarantee future returns. Prices can fall sharply at any time, and\n        investment decisions and their consequences are yours. <a href=\"/en/about.html#disclaimer\">Full disclaimer</a>\n      "
+  },
+  {
+   "id": 139,
+   "tag": "span",
+   "en": "05 · Worries and questions"
+  },
+  {
+   "id": 140,
+   "tag": "h2",
+   "en": "Eight common worries, answered plainly"
+  },
+  {
+   "id": 141,
+   "tag": "p",
+   "en": "The concerns beginners raise most, each starting with a one-line answer. Open a question to read the reasoning."
+  },
+  {
+   "id": 142,
+   "tag": "summary",
+   "en": "\n            <span class=\"wb-q-no\">01</span>\n            <span class=\"wb-q-text\">\n              <strong>It has no substance. Why does it have value — is it a Ponzi scheme?</strong>\n              <span class=\"wb-q-lead\">Bitcoin pays no interest. Its value comes from how many people need the network.</span>\n            </span>\n          "
+  },
+  {
+   "id": 143,
+   "tag": "p",
+   "en": "<strong>Compare it with gold.</strong> Gold pays no interest or dividend either. Its price holds up because jewellery, industry and saving keep demand alive. Bitcoin works the same way: it holds value only while people want to buy it."
+  },
+  {
+   "id": 144,
+   "tag": "p",
+   "en": "<strong>How it differs from a Ponzi scheme.</strong> A Ponzi scheme has an operator promising guaranteed high returns and paying earlier investors with new money. Bitcoin has no issuer, no promised yield and nobody paying anyone. What it shares with gold is that <strong>nobody is obliged to catch the price if it falls</strong>."
+  },
+  {
+   "id": 145,
+   "tag": "p",
+   "en": "<strong>So where does demand come from?</strong> Borderless transfers, censorship-resistant saving, portfolio diversification and a market open 24 hours. If fewer people see the network as useful, the price falls. Expectation of a higher price is a large part of demand, which is why bitcoin is a risk asset, not a deposit."
+  },
+  {
+   "id": 146,
+   "tag": "summary",
+   "en": "\n            <span class=\"wb-q-no\">02</span>\n            <span class=\"wb-q-text\">\n              <strong>One coin is expensive. Do I have to buy a whole one?</strong>\n              <span class=\"wb-q-lead\">No. One bitcoin is 100 million satoshis, and you can buy a fraction for a few dollars.</span>\n            </span>\n          "
+  },
+  {
+   "id": 147,
+   "tag": "p",
+   "en": "<strong>It is like buying a gram of gold without buying the bar.</strong> One bitcoin splits into <strong>100 million satoshis</strong>, and exchanges fill fractional orders once you pass their minimum order size."
+  },
+  {
+   "id": 148,
+   "tag": "p",
+   "en": "That makes a small monthly amount practical. Change the monthly figure in the simulator above to see how the holding and value respond."
+  },
+  {
+   "id": 149,
+   "tag": "summary",
+   "en": "\n            <span class=\"wb-q-no\">03</span>\n            <span class=\"wb-q-text\">\n              <strong>What if it gets hacked, or quantum computers break it?</strong>\n              <span class=\"wb-q-lead\">What has broken so far is exchanges and personal keys, not the network. Quantum computing is a theoretical threat with work already under discussion.</span>\n            </span>\n          "
+  },
+  {
+   "id": 150,
+   "tag": "p",
+   "en": "<strong>The network lives in thousands of places.</strong> Nodes around the world keep and verify the same ledger. Forging a ledger in one place is rejected by the rest."
+  },
+  {
+   "id": 151,
+   "tag": "p",
+   "en": "<strong>Real losses came mostly from exchanges.</strong> Mt. Gox in 2014 and FTX in 2022 were exchange failures. On the other side, if you lose your own key nobody can restore it, so backups matter if you self-custody."
+  },
+  {
+   "id": 152,
+   "tag": "p",
+   "en": "<strong>What quantum computing would threaten.</strong> Breaking bitcoin's signatures at today's scale is not considered realistic. The exposure is concentrated in very old wallets whose public keys are already visible. Proposals to move to quantum-resistant signatures are being discussed, and bitcoin has changed rules by soft fork before — but it would be wrong to call the question fully settled."
+  },
+  {
+   "id": 153,
+   "tag": "summary",
+   "en": "\n            <span class=\"wb-q-no\">04</span>\n            <span class=\"wb-q-text\">\n              <strong>What if a government or central bank bans it?</strong>\n              <span class=\"wb-q-lead\">A national ban has not stopped the network. Regulation does move price and access, though.</span>\n            </span>\n          "
+  },
+  {
+   "id": 154,
+   "tag": "p",
+   "en": "<strong>China in 2021.</strong> When mining and trading were banned, hashrate fell by nearly half — then equipment moved elsewhere, the network recovered within about a year and went on to new highs."
+  },
+  {
+   "id": 155,
+   "tag": "p",
+   "en": "<strong>Institutional integration also happened.</strong> The United States approved spot bitcoin ETFs in January 2024, and Europe has listed bitcoin products. Korea regulates exchanges under its specific financial information act and the 2024 virtual asset user protection act. A ban is not the same as extinction."
+  },
+  {
+   "id": 156,
+   "tag": "p",
+   "en": "<strong>Regulation is still a real risk.</strong> Taxes, trading limits and blocked bank transfers affect price and access. It helps to check why a rule appears rather than only that it appeared."
+  },
+  {
+   "id": 157,
+   "tag": "summary",
+   "en": "\n            <span class=\"wb-q-no\">05</span>\n            <span class=\"wb-q-text\">\n              <strong>Doesn't it use too much energy?</strong>\n              <span class=\"wb-q-lead\">It does use a lot of power — around 1% of global electricity by estimate. Surplus and renewable power use is part of the picture too.</span>\n            </span>\n          "
+  },
+  {
+   "id": 158,
+   "tag": "p",
+   "en": "<strong>Mining follows cheap power.</strong> There is growing use of surplus hydro, curtailed renewables and gas that would otherwise be flared at oil wells."
+  },
+  {
+   "id": 159,
+   "tag": "p",
+   "en": "<strong>Compare like with like.</strong> Gold mining and financial data centres also consume a great deal of power. Which is preferable depends on the calculation, and those calculations differ by source."
+  },
+  {
+   "id": 160,
+   "tag": "p",
+   "en": "<strong>It cannot be called clean.</strong> Estimates of total consumption and the renewable share vary widely between institutions, and the environmental criticism is valid."
+  },
+  {
+   "id": 161,
+   "tag": "summary",
+   "en": "\n            <span class=\"wb-q-no\">06</span>\n            <span class=\"wb-q-text\">\n              <strong>Isn't the volatility too high for it to be money?</strong>\n              <span class=\"wb-q-lead\">It behaves more like digital gold than a payment rail — an asset with fixed supply, not a stable one.</span>\n            </span>\n          "
+  },
+  {
+   "id": 162,
+   "tag": "p",
+   "en": "<strong>It is still in price discovery.</strong> A relatively small market traded worldwide 24 hours a day can move 10% in a day. Volatility has tended to fall as market size grows."
+  },
+  {
+   "id": 163,
+   "tag": "p",
+   "en": "<strong>Payments use other tools.</strong> Stablecoins and the Lightning Network handle volatility at the point of sale. Bitcoin is closer to <strong>long-term holding</strong> than to a salary account."
+  },
+  {
+   "id": 164,
+   "tag": "p",
+   "en": "<strong>Position size is the answer.</strong> You cannot remove volatility, so decide on an amount you could lose without changing your life, and accumulate rather than time it."
+  },
+  {
+   "id": 165,
+   "tag": "summary",
+   "en": "\n            <span class=\"wb-q-no\">07</span>\n            <span class=\"wb-q-text\">\n              <strong>If my exchange collapses, do I lose my bitcoin?</strong>\n              <span class=\"wb-q-lead\">Coins left on an exchange are pooled with everyone else's. In your own wallet they are separate.</span>\n            </span>\n          "
+  },
+  {
+   "id": 166,
+   "tag": "p",
+   "en": "<strong>Exchange custody is a line on their books.</strong> When FTX failed in 2022, customer assets were pooled and frozen. If the exchange cannot pay, your balance goes with it."
+  },
+  {
+   "id": 167,
+   "tag": "p",
+   "en": "<strong>Self-custody is different.</strong> Keeping the private key in a hardware wallet is independent of any exchange. The trade-off is that losing the key or falling for a phishing site is your responsibility."
+  },
+  {
+   "id": 168,
+   "tag": "p",
+   "en": "<strong>A practical rule.</strong> Long-term holdings in a cold wallet, small amounts for trading on an exchange, and only what you need on the exchange at any time."
+  },
+  {
+   "id": 169,
+   "tag": "summary",
+   "en": "\n            <span class=\"wb-q-no\">08</span>\n            <span class=\"wb-q-text\">\n              <strong>Hasn't it already gone up too much? Is it too late?</strong>\n              <span class=\"wb-q-lead\">Price alone cannot answer that. Look at its share of global assets and how much of your own portfolio you could lose.</span>\n            </span>\n          "
+  },
+  {
+   "id": 170,
+   "tag": "p",
+   "en": "<strong>By scale it is still small.</strong> Bitcoin's market cap is roughly one trillion dollars (estimate), about 5% of gold's ~$20 trillion and under 1% of global stocks, bonds and real estate combined."
+  },
+  {
+   "id": 171,
+   "tag": "p",
+   "en": "<strong>Nobody knows the direction.</strong> The better question than \"how much has it risen\" is <strong>\"how much of my portfolio can I lose and still be fine\"</strong>."
+  },
+  {
+   "id": 172,
+   "tag": "p",
+   "en": "<strong>Tools for context.</strong> The dashboard shows the drawdown from the high and the 200-week multiple, Bottom compares this decline with past bear markets, and Peak scores overheating. They support judgement; they are not buy signals."
+  },
+  {
+   "id": 173,
+   "tag": "div",
+   "en": "\n              <a class=\"btn btn-sm\" href=\"/en/\">Open the dashboard →</a>\n              <a class=\"btn btn-sm btn-ghost\" href=\"/en/bottom.html\">Bottom</a>\n              <a class=\"btn btn-sm btn-ghost\" href=\"/en/peak.html\">Peak</a>\n            "
+  },
+  {
+   "id": 174,
+   "tag": "h3",
+   "en": "Read next"
+  },
+  {
+   "id": 175,
+   "tag": "span",
+   "en": "GUIDE 14 · Strategy"
+  },
+  {
+   "id": 176,
+   "tag": "h3",
+   "en": "DCA vs lump sum"
+  },
+  {
+   "id": 177,
+   "tag": "p",
+   "en": "Which wins in a falling market, compared with data."
+  },
+  {
+   "id": 178,
+   "tag": "span",
+   "en": "GUIDE 05 · Cycle theory"
+  },
+  {
+   "id": 179,
+   "tag": "h3",
+   "en": "Halving and the 4-year cycle"
+  },
+  {
+   "id": 180,
+   "tag": "p",
+   "en": "What halvings do to price, and where the theory ends."
+  },
+  {
+   "id": 181,
+   "tag": "span",
+   "en": "GUIDE · Tax"
+  },
+  {
+   "id": 182,
+   "tag": "h3",
+   "en": "Crypto tax in Korea"
+  },
+  {
+   "id": 183,
+   "tag": "p",
+   "en": "The 2.5 million won deduction and loss offset rules."
+  },
+  {
+   "id": 184,
+   "tag": "div",
+   "en": "\n      <strong>Investor caution</strong> — this page is for information and education and is not a recommendation to buy or sell any\n      asset. Figures include assumptions and theoretical values and may differ from market conditions. Investment decisions and their\n      consequences are yours. <a href=\"/en/about.html#disclaimer\">Full disclaimer</a>\n    "
+  },
+  {
+   "id": 185,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 186,
+   "tag": "p",
+   "en": "Free tools and guides for reading the bitcoin cycle in numbers. Not a recommendation to buy — calculators so you can decide yourself."
+  },
+  {
+   "id": 187,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 188,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak dashboard</a>"
+  },
+  {
+   "id": 189,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 190,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies</a>"
+  },
+  {
+   "id": 191,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html#mdd\">MDD calculator</a>"
+  },
+  {
+   "id": 192,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html#fibonacci\">Fibonacci calculator</a>"
+  },
+  {
+   "id": 193,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html#bottom-score\">Bottom checklist</a>"
+  },
+  {
+   "id": 194,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html#cycles\">Bear market comparison</a>"
+  },
+  {
+   "id": 195,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving · cycle</a>"
+  },
+  {
+   "id": 196,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 197,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 198,
+   "tag": "h4",
+   "en": "Site"
+  },
+  {
+   "id": 199,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">Guides</a>"
+  },
+  {
+   "id": 200,
+   "tag": "li",
+   "en": "<a href=\"/en/about.html\">About · data sources</a>"
+  },
+  {
+   "id": 201,
+   "tag": "li",
+   "en": "<a href=\"/contact.html\">Contact</a>"
+  },
+  {
+   "id": 202,
+   "tag": "li",
+   "en": "<a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a>"
+  },
+  {
+   "id": 203,
+   "tag": "p",
+   "en": "\n      This site is for information only and is not investment advice. Prices shown may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 204,
+   "tag": "div",
+   "en": "\n      <span>Data: CoinMetrics Community weekly closes · halving schedule is theoretical</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">Operator</a></span>\n    "
+  }
+ ]
+}

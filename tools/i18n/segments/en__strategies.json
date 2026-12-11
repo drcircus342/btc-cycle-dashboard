@@ -1,0 +1,2422 @@
+{
+ "page": "en/strategies.html",
+ "attrs": {
+  "title": "Bitcoin Strategy Backtest: DCA, Profit-Taking, 8 Experts | BT Cycle",
+  "meta:description": "Eight documented Bitcoin strategies compared, plus a 624-week backtester for your own buy and sell rules. Share your strategy with a link.",
+  "meta:keywords": "bitcoin strategy, backtest, Michael Saylor, Arthur Hayes, Benjamin Cowen, Willy Woo, Cathie Wood, Peter Brandt, Raoul Pal, PlanB",
+  "meta:author": "Chiyong Kim | BT Cycle operator",
+  "meta:og:title": "Bitcoin Strategy Backtest: DCA, Profit-Taking, 8 Experts | BT Cycle",
+  "meta:og:description": "Eight documented Bitcoin strategies compared, plus a 624-week backtester for your own buy and sell rules. Share your strategy with a link.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "Bitcoin Strategy Comparison &amp; Backtester",
+  "meta:twitter:description": "Eight documented Bitcoin strategies compared, plus a 624-week backtester for your own buy and sell rules. Share your strategy with a link."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Strategy type filter",
+  "Add Michael Saylor to comparison",
+  "Add Arthur Hayes to comparison",
+  "Add Benjamin Cowen to comparison",
+  "Add Willy Woo to comparison",
+  "Add Cathie Wood to comparison",
+  "Add Peter Brandt to comparison",
+  "Add Raoul Pal to comparison",
+  "Add PlanB to comparison",
+  "Market indicators on the last date",
+  "Start month",
+  "End month",
+  "Buy threshold slider",
+  "Sell threshold slider",
+  "Chart vertical scale",
+  "Show on chart",
+  "Backtest buy rule",
+  "Buy threshold value",
+  "Backtest sell rule",
+  "Sell threshold value",
+  "Share link",
+  "e.g. 200-week MA three-stage buy",
+  "e.g. buy a third of the cash at -10% below the 200-week MA, another third at -20%",
+  "e.g. take 30% off at +150% above the 200-week MA, then sell 5% a month after one year",
+  "e.g. 200-week MA, realized price, Fear &amp; Greed",
+  "e.g. I cannot time the bottom, so I buy in ranges"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "\n      <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n      BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n    "
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Bitcoin Strategies"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "Eight strategies, <span class=\"hl\">one backtester</span>"
+  },
+  {
+   "id": 16,
+   "tag": "p",
+   "en": "\n        What eight well-known investors actually say about buying, selling and surviving a drawdown — summarised from\n        public sources, with the weaknesses included. Then run their rules, or yours, on 624 weeks of real Bitcoin prices.\n      "
+  },
+  {
+   "id": 17,
+   "tag": "div",
+   "en": "\n        <span class=\"cf-fact\">8 experts <strong>compared</strong></span>\n        <span class=\"cf-fact\">624 weeks <strong>Bitstamp USD</strong></span>\n        <span class=\"cf-fact\">Custom rules <strong>backtested</strong></span>\n        <span class=\"cf-fact\">Share links <strong>?shared=</strong></span>\n      "
+  },
+  {
+   "id": 18,
+   "tag": "span",
+   "en": "01 · The Board"
+  },
+  {
+   "id": 19,
+   "tag": "h2",
+   "en": "Strategy board"
+  },
+  {
+   "id": 20,
+   "tag": "p",
+   "en": "Filter by type, pick up to three to compare, or tap a card to read the full rules. Each card follows the same order — buy rule, sell and risk rule, indicators, strengths and weaknesses."
+  },
+  {
+   "id": 21,
+   "tag": "span",
+   "en": "8 strategies"
+  },
+  {
+   "id": 22,
+   "tag": "button",
+   "en": "All <span class=\"n\">8</span>"
+  },
+  {
+   "id": 23,
+   "tag": "button",
+   "en": "Long-term growth <span class=\"n\">2</span>"
+  },
+  {
+   "id": 24,
+   "tag": "button",
+   "en": "Macro liquidity <span class=\"n\">2</span>"
+  },
+  {
+   "id": 25,
+   "tag": "button",
+   "en": "On-chain cycle <span class=\"n\">3</span>"
+  },
+  {
+   "id": 26,
+   "tag": "button",
+   "en": "Chart &amp; risk <span class=\"n\">1</span>"
+  },
+  {
+   "id": 27,
+   "tag": "span",
+   "en": "Showing all <strong>8</strong> strategies"
+  },
+  {
+   "id": 28,
+   "tag": "button",
+   "en": "Expand all"
+  },
+  {
+   "id": 29,
+   "tag": "button",
+   "en": "Collapse all"
+  },
+  {
+   "id": 30,
+   "tag": "span",
+   "en": "MS"
+  },
+  {
+   "id": 31,
+   "tag": "h3",
+   "en": "Michael Saylor"
+  },
+  {
+   "id": 32,
+   "tag": "p",
+   "en": "Co-founder and chairman, Strategy (formerly MicroStrategy)"
+  },
+  {
+   "id": 33,
+   "tag": "div",
+   "en": "<span class=\"badge\">Leveraged capital raising</span>"
+  },
+  {
+   "id": 34,
+   "tag": "span",
+   "en": "Long-term growth"
+  },
+  {
+   "id": 35,
+   "tag": "p",
+   "en": "Less a trading strategy than a corporate treasury: raise capital in the securities market and keep accumulating bitcoin."
+  },
+  {
+   "id": 36,
+   "tag": "h4",
+   "en": "Core buy rule"
+  },
+  {
+   "id": 37,
+   "tag": "li",
+   "en": "Treats <strong>bitcoin as the primary treasury asset</strong>; any spare cash goes into it."
+  },
+  {
+   "id": 38,
+   "tag": "li",
+   "en": "When the stock trades above net bitcoin per share (<strong>mNAV &gt; 1</strong>), issuing stock, convertibles or preferreds to buy bitcoin increases bitcoin per share. In a November 2026 investor update Saylor cited an <strong>mNAV of about 1.3×</strong> as the threshold for MSTR-to-BTC swaps."
+  },
+  {
+   "id": 39,
+   "tag": "li",
+   "en": "Buy size is set by <strong>cost of capital and dilution</strong>, not by price indicators."
+  },
+  {
+   "id": 40,
+   "tag": "h4",
+   "en": "Sell and risk management"
+  },
+  {
+   "id": 41,
+   "tag": "li",
+   "en": "“Never sell” was never a formal policy. Filings always allowed sales for ordinary corporate purposes, and in June 2026 the board approved a <strong>bitcoin sale programme</strong> to fund a dollar reserve and dividends and to repurchase securities (up to $1.25B reserve, up to $2B buyback)."
+  },
+  {
+   "id": 42,
+   "tag": "li",
+   "en": "About <strong>6,948 BTC (~$430M)</strong> was sold between May and August 2026; the company returned to net buying by late August. Holdings on 4 October 2026 were <strong>848,000 BTC</strong> at a total cost of $63.97B (about $75k average, calculated)."
+  },
+  {
+   "id": 43,
+   "tag": "li",
+   "en": "Bear-market response is a <strong>dollar reserve</strong> covering 12+ months of dividends and interest ($1.44B in December 2025, $900M by May 2026), not selling."
+  },
+  {
+   "id": 44,
+   "tag": "h4",
+   "en": "Indicators"
+  },
+  {
+   "id": 45,
+   "tag": "p",
+   "en": "mNAV (share price ÷ net bitcoin per share), bitcoin per share, holdings and average cost, convertible maturities and conversion prices, preferred dividend rate (STRC 12%), dollar reserve."
+  },
+  {
+   "id": 46,
+   "tag": "h4",
+   "en": "Strengths"
+  },
+  {
+   "id": 47,
+   "tag": "p",
+   "en": "Scale funding lets it survive cycle drawdowns, and it captures demand for bitcoin exposure in equity form. Decisions follow cost of capital, so emotion has little room."
+  },
+  {
+   "id": 48,
+   "tag": "h4",
+   "en": "Weaknesses to watch"
+  },
+  {
+   "id": 49,
+   "tag": "p",
+   "en": "Leverage and preferred dividends pressured cash in the 2026 downturn and led to real sales. Below mNAV 1, issuing shares to buy becomes dilutive and the buying engine stalls. An individual borrowing to copy this turns interest into forced-liquidation risk."
+  },
+  {
+   "id": 50,
+   "tag": "label",
+   "en": "<input type=\"checkbox\" data-compare=\"saylor\" aria-label=\"Add Michael Saylor to comparison\"><span>Compare</span>"
+  },
+  {
+   "id": 51,
+   "tag": "a",
+   "en": "Source · Satoshi Institute case study (Oct 2026)"
+  },
+  {
+   "id": 52,
+   "tag": "span",
+   "en": "AH"
+  },
+  {
+   "id": 53,
+   "tag": "h3",
+   "en": "Arthur Hayes"
+  },
+  {
+   "id": 54,
+   "tag": "p",
+   "en": "CIO, Maelstrom · former CEO of BitMEX"
+  },
+  {
+   "id": 55,
+   "tag": "div",
+   "en": "<span class=\"badge\">Dollar liquidity · yen carry</span>"
+  },
+  {
+   "id": 56,
+   "tag": "span",
+   "en": "Macro liquidity"
+  },
+  {
+   "id": 57,
+   "tag": "p",
+   "en": "Watches the dollar liquidity sheet before the Bitcoin price chart. More liquidity, more risk; less liquidity, cash."
+  },
+  {
+   "id": 58,
+   "tag": "h4",
+   "en": "Core buy rule"
+  },
+  {
+   "id": 59,
+   "tag": "li",
+   "en": "Increases risk when <strong>net dollar liquidity</strong> rises — Fed balance sheet, reverse repo (RRP), Treasury General Account (TGA) and bill issuance. He linked the Q3 2022 bitcoin bottom to the RRP peak."
+  },
+  {
+   "id": 60,
+   "tag": "li",
+   "en": "A yen carry unwind (stronger yen) is a risk-off signal. In a January 2026 essay he wrote he would buy more bitcoin only after seeing the Fed <strong>intervene in the yen and JGB markets</strong> and expand foreign-currency assets."
+  },
+  {
+   "id": 61,
+   "tag": "li",
+   "en": "Position size follows the <strong>size of the liquidity impulse</strong> (hundreds of billions a quarter), not price."
+  },
+  {
+   "id": 62,
+   "tag": "h4",
+   "en": "Sell and risk management"
+  },
+  {
+   "id": 63,
+   "tag": "li",
+   "en": "Cuts <strong>leveraged proxies (MSTR, Metaplanet)</strong> first when QT, a rising TGA or bill paydowns drain liquidity, or when the yen spikes. He disclosed closing both longs before the January 2026 yen move."
+  },
+  {
+   "id": 64,
+   "tag": "li",
+   "en": "Raises cash late in the cycle on seasonality (risk reduction after Q1)."
+  },
+  {
+   "id": 65,
+   "tag": "li",
+   "en": "For individuals, spot and small size in the same direction beats proxies."
+  },
+  {
+   "id": 66,
+   "tag": "h4",
+   "en": "Indicators"
+  },
+  {
+   "id": 67,
+   "tag": "p",
+   "en": "Fed assets, RRP, TGA, bill issuance, USD/JPY, JGB yields, global dollar liquidity."
+  },
+  {
+   "id": 68,
+   "tag": "h4",
+   "en": "Strengths"
+  },
+  {
+   "id": 69,
+   "tag": "p",
+   "en": "Good at cutting large drawdowns early and quick to reflect macro turns. High skill in derivatives and proxy markets."
+  },
+  {
+   "id": 70,
+   "tag": "h4",
+   "en": "Weaknesses to watch"
+  },
+  {
+   "id": 71,
+   "tag": "p",
+   "en": "Liquidity interpretation changes often and he revises his own thesis. You must track RRP and TGA weekly, and leveraged proxies lose a lot. Uncontrollable variables (yuan, BoJ) can overturn the conclusion."
+  },
+  {
+   "id": 72,
+   "tag": "label",
+   "en": "<input type=\"checkbox\" data-compare=\"hayes\" aria-label=\"Add Arthur Hayes to comparison\"><span>Compare</span>"
+  },
+  {
+   "id": 73,
+   "tag": "a",
+   "en": "Source · Crypto Trader Digest “Woomph” (Jan 2026) and others"
+  },
+  {
+   "id": 74,
+   "tag": "span",
+   "en": "BC"
+  },
+  {
+   "id": 75,
+   "tag": "h3",
+   "en": "Benjamin Cowen"
+  },
+  {
+   "id": 76,
+   "tag": "p",
+   "en": "Into The Cryptoverse"
+  },
+  {
+   "id": 77,
+   "tag": "div",
+   "en": "<span class=\"badge\">Risk metric 0–1</span>"
+  },
+  {
+   "id": 78,
+   "tag": "span",
+   "en": "On-chain cycle"
+  },
+  {
+   "id": 79,
+   "tag": "p",
+   "en": "Scores bitcoin's risk from 0 to 1: buy low, sell high, do nothing in between."
+  },
+  {
+   "id": 80,
+   "tag": "h4",
+   "en": "Core buy rule"
+  },
+  {
+   "id": 81,
+   "tag": "li",
+   "en": "<strong>Risk 0–0.2</strong>: aggressive accumulation. Lump sum or staged buying both work."
+  },
+  {
+   "id": 82,
+   "tag": "li",
+   "en": "Starts DCA <strong>below 0.4</strong> and increases size below 0.2."
+  },
+  {
+   "id": 83,
+   "tag": "li",
+   "en": "If you entered after a big rally, start with small DCA even at higher risk, then lower the buy range over time."
+  },
+  {
+   "id": 84,
+   "tag": "h4",
+   "en": "Sell and risk management"
+  },
+  {
+   "id": 85,
+   "tag": "li",
+   "en": "<strong>Risk 0.8–1</strong>: staged profit taking. Historically 70–90% drawdowns followed this zone within 6–12 months."
+  },
+  {
+   "id": 86,
+   "tag": "li",
+   "en": "<strong>0.4–0.6 is a “grey zone”</strong>: neither buy nor sell, to avoid churn and taxes."
+  },
+  {
+   "id": 87,
+   "tag": "li",
+   "en": "For alts, rotates into bitcoin when BTC dominance rises."
+  },
+  {
+   "id": 88,
+   "tag": "h4",
+   "en": "Indicators"
+  },
+  {
+   "id": 89,
+   "tag": "p",
+   "en": "Bitcoin risk metric (0–1 from a fair-value regression band), BTC dominance, USDT dominance, gold, 200-week MA."
+  },
+  {
+   "id": 90,
+   "tag": "h4",
+   "en": "Strengths"
+  },
+  {
+   "id": 91,
+   "tag": "p",
+   "en": "Simple rules leave little room for emotion and pre-decide when to buy in a bear market. The easiest structure for a beginner to follow."
+  },
+  {
+   "id": 92,
+   "tag": "h4",
+   "en": "Weaknesses to watch"
+  },
+  {
+   "id": 93,
+   "tag": "p",
+   "en": "If a top forms below 0.8 (as in October 2025) the sell signal never fires. The timing of 0.2 differs each cycle, so waiting is costly. The formula is not public, so it is hard to reproduce."
+  },
+  {
+   "id": 94,
+   "tag": "label",
+   "en": "<input type=\"checkbox\" data-compare=\"cowen\" aria-label=\"Add Benjamin Cowen to comparison\"><span>Compare</span>"
+  },
+  {
+   "id": 95,
+   "tag": "a",
+   "en": "Source · Into The Cryptoverse risk metric guide"
+  },
+  {
+   "id": 96,
+   "tag": "span",
+   "en": "WW"
+  },
+  {
+   "id": 97,
+   "tag": "h3",
+   "en": "Willy Woo"
+  },
+  {
+   "id": 98,
+   "tag": "p",
+   "en": "On-chain analyst · Woocharts"
+  },
+  {
+   "id": 99,
+   "tag": "div",
+   "en": "<span class=\"badge\">NVT · SOPR · capital flows</span>"
+  },
+  {
+   "id": 100,
+   "tag": "span",
+   "en": "On-chain cycle"
+  },
+  {
+   "id": 101,
+   "tag": "p",
+   "en": "Price is the result; the cause is capital entering on-chain. When inflows turn, so does the rally."
+  },
+  {
+   "id": 102,
+   "tag": "h4",
+   "en": "Core buy rule"
+  },
+  {
+   "id": 103,
+   "tag": "li",
+   "en": "Bullish when on-chain <strong>native capital inflows</strong> rise and microstructure signals agree."
+  },
+  {
+   "id": 104,
+   "tag": "li",
+   "en": "In a bull-market correction, a <strong>SOPR reset near 1.0</strong> is a buying opportunity."
+  },
+  {
+   "id": 105,
+   "tag": "li",
+   "en": "<strong>NVT Signal below 45</strong> (oversold), CVDD and the 200-week MA are bottom candidates."
+  },
+  {
+   "id": 106,
+   "tag": "h4",
+   "en": "Sell and risk management"
+  },
+  {
+   "id": 107,
+   "tag": "li",
+   "en": "A <strong>SOPR high</strong> means profit taking dominates and correction risk is rising."
+  },
+  {
+   "id": 108,
+   "tag": "li",
+   "en": "<strong>NVT Signal above 150</strong> is overheated; near Top Cap is a cycle-top candidate."
+  },
+  {
+   "id": 109,
+   "tag": "li",
+   "en": "When inflows stall or disagree with microstructure, price is being set by liquidations rather than trend — reduce."
+  },
+  {
+   "id": 110,
+   "tag": "h4",
+   "en": "Indicators"
+  },
+  {
+   "id": 111,
+   "tag": "p",
+   "en": "NVT and NVT Signal, SOPR, Investor VWAP, Speculation, Urgency, CVDD, Top Cap, Inflow Cap."
+  },
+  {
+   "id": 112,
+   "tag": "h4",
+   "en": "Strengths"
+  },
+  {
+   "id": 113,
+   "tag": "p",
+   "en": "Reads capital flow rather than price, which is strong at cycle turns; most of the metrics are published free."
+  },
+  {
+   "id": 114,
+   "tag": "h4",
+   "en": "Weaknesses to watch"
+  },
+  {
+   "id": 115,
+   "tag": "p",
+   "en": "In-exchange transfers and ETF or futures flows do not show up cleanly on-chain. Microstructure is noisy, and much of the core data has moved to paid platforms."
+  },
+  {
+   "id": 116,
+   "tag": "label",
+   "en": "<input type=\"checkbox\" data-compare=\"woo\" aria-label=\"Add Willy Woo to comparison\"><span>Compare</span>"
+  },
+  {
+   "id": 117,
+   "tag": "a",
+   "en": "Source · Willy Woo “Our Models” · woobull NVT articles"
+  },
+  {
+   "id": 118,
+   "tag": "span",
+   "en": "CW"
+  },
+  {
+   "id": 119,
+   "tag": "h3",
+   "en": "Cathie Wood"
+  },
+  {
+   "id": 120,
+   "tag": "p",
+   "en": "CEO and CIO, ARK Invest"
+  },
+  {
+   "id": 121,
+   "tag": "div",
+   "en": "<span class=\"badge\">TAM · adoption curve</span>"
+  },
+  {
+   "id": 122,
+   "tag": "span",
+   "en": "Long-term growth"
+  },
+  {
+   "id": 123,
+   "tag": "p",
+   "en": "A forecast of adoption, not price: how much institutional, corporate and sovereign capital arrives by 2030."
+  },
+  {
+   "id": 124,
+   "tag": "h4",
+   "en": "Core buy rule"
+  },
+  {
+   "id": 125,
+   "tag": "li",
+   "en": "Assumes a <strong>5+ year holding period</strong> and reviews each quarter whether adoption metrics (ETF and corporate holdings) track the target path."
+  },
+  {
+   "id": 126,
+   "tag": "li",
+   "en": "The April 2025 target for 2030: <strong>bear $300k, base $710k, bull $1.5M</strong>, built from six capital pools (institutional ETFs, digital gold, emerging-market store of value, sovereign reserves, corporate treasuries, on-chain finance) × penetration."
+  },
+  {
+   "id": 127,
+   "tag": "li",
+   "en": "In “Big Ideas 2026” (January) ARK put the 2030 bitcoin market cap at about <strong>$16 trillion</strong> (~$760k per BTC)."
+  },
+  {
+   "id": 128,
+   "tag": "h4",
+   "en": "Sell and risk management"
+  },
+  {
+   "id": 129,
+   "tag": "li",
+   "en": "No short- or medium-term targets. Instead, <strong>targets are revised when assumptions change</strong>; in November 2025 the bull case was cut by $300k on stablecoin competition in emerging markets."
+  },
+  {
+   "id": 130,
+   "tag": "li",
+   "en": "Bear-market response is <strong>re-checking the thesis</strong>, not selling."
+  },
+  {
+   "id": 131,
+   "tag": "li",
+   "en": "In a portfolio, sets a maximum bitcoin weight and rebalances partially after sharp rallies."
+  },
+  {
+   "id": 132,
+   "tag": "h4",
+   "en": "Indicators"
+  },
+  {
+   "id": 133,
+   "tag": "p",
+   "en": "Spot ETF net inflows and holdings, corporate bitcoin holdings, L2 and Lightning usage, digital-gold market size, volatility trend."
+  },
+  {
+   "id": 134,
+   "tag": "h4",
+   "en": "Strengths"
+  },
+  {
+   "id": 135,
+   "tag": "p",
+   "en": "Tracks structural adoption with data, so the framework holds through drawdowns, and it compares bitcoin with any other asset class."
+  },
+  {
+   "id": 136,
+   "tag": "h4",
+   "en": "Weaknesses to watch"
+  },
+  {
+   "id": 137,
+   "tag": "p",
+   "en": "Sensitive to market-size and penetration assumptions — one change moves the target a lot. A five-year horizon is useless for cycle trading, and stablecoin cannibalisation has already forced a revision."
+  },
+  {
+   "id": 138,
+   "tag": "label",
+   "en": "<input type=\"checkbox\" data-compare=\"wood\" aria-label=\"Add Cathie Wood to comparison\"><span>Compare</span>"
+  },
+  {
+   "id": 139,
+   "tag": "a",
+   "en": "Source · ARK 2030 bitcoin target (Apr 2025) · Big Ideas 2026"
+  },
+  {
+   "id": 140,
+   "tag": "span",
+   "en": "PB"
+  },
+  {
+   "id": 141,
+   "tag": "h3",
+   "en": "Peter Brandt"
+  },
+  {
+   "id": 142,
+   "tag": "p",
+   "en": "Factor Trading · chartist for 40+ years"
+  },
+  {
+   "id": 143,
+   "tag": "div",
+   "en": "<span class=\"badge\">Classic charts · stops</span>"
+  },
+  {
+   "id": 144,
+   "tag": "span",
+   "en": "Chart &amp; risk"
+  },
+  {
+   "id": 145,
+   "tag": "p",
+   "en": "Reads charts with century-old rules and decides where to exit before entering."
+  },
+  {
+   "id": 146,
+   "tag": "h4",
+   "en": "Core buy rule"
+  },
+  {
+   "id": 147,
+   "tag": "li",
+   "en": "Enters on <strong>completed classic patterns</strong> on daily and weekly charts: rectangle and cup-and-handle breakouts, inverse head and shoulders, trendline breaks with a successful retest."
+  },
+  {
+   "id": 148,
+   "tag": "li",
+   "en": "A <strong>parabolic advance</strong> breaking its upper trendline signals an acceleration phase. He split the 2017 bitcoin chart into six such phases."
+  },
+  {
+   "id": 149,
+   "tag": "li",
+   "en": "Starts with <strong>20%</strong> of the intended position on confirmation and adds as it builds."
+  },
+  {
+   "id": 150,
+   "tag": "h4",
+   "en": "Sell and risk management"
+  },
+  {
+   "id": 151,
+   "tag": "li",
+   "en": "A <strong>break of the parabola's lower line</strong> ends the trend. Historically an 80% ± 5% correction followed such breaks."
+  },
+  {
+   "id": 152,
+   "tag": "li",
+   "en": "Stops sit at the <strong>most recent pattern low</strong> and are set before entry. No stop, no trade."
+  },
+  {
+   "id": 153,
+   "tag": "li",
+   "en": "Ignores 1–10 minute charts; works from daily and weekly closes."
+  },
+  {
+   "id": 154,
+   "tag": "h4",
+   "en": "Indicators"
+  },
+  {
+   "id": 155,
+   "tag": "p",
+   "en": "Parabolas and trendlines, head-and-shoulders and broadening patterns, rectangles and triangles, stair-step highs and lows, weekly closes."
+  },
+  {
+   "id": 156,
+   "tag": "h4",
+   "en": "Strengths"
+  },
+  {
+   "id": 157,
+   "tag": "p",
+   "en": "Clear stop rules avoid one large loss, and the same rules apply in any market."
+  },
+  {
+   "id": 158,
+   "tag": "h4",
+   "en": "Weaknesses to watch"
+  },
+  {
+   "id": 159,
+   "tag": "p",
+   "en": "Pattern reading is subjective — drawn after the fact, everything fits. In 2026 a broadening-top and head-and-shoulders scenario was invalidated. Ignoring on-chain and macro data can miss a major cycle turn."
+  },
+  {
+   "id": 160,
+   "tag": "label",
+   "en": "<input type=\"checkbox\" data-compare=\"brandt\" aria-label=\"Add Peter Brandt to comparison\"><span>Compare</span>"
+  },
+  {
+   "id": 161,
+   "tag": "a",
+   "en": "Source · Peter Brandt, parabolic profile (Nov 2024) and others"
+  },
+  {
+   "id": 162,
+   "tag": "span",
+   "en": "RP"
+  },
+  {
+   "id": 163,
+   "tag": "h3",
+   "en": "Raoul Pal"
+  },
+  {
+   "id": 164,
+   "tag": "p",
+   "en": "Co-founder, Real Vision · GMI"
+  },
+  {
+   "id": 165,
+   "tag": "div",
+   "en": "<span class=\"badge\">Everything Code</span>"
+  },
+  {
+   "id": 166,
+   "tag": "span",
+   "en": "Macro liquidity"
+  },
+  {
+   "id": 167,
+   "tag": "p",
+   "en": "Financial conditions → liquidity → ISM, in that order, looking nine months ahead to set asset weights."
+  },
+  {
+   "id": 168,
+   "tag": "h4",
+   "en": "Core buy rule"
+  },
+  {
+   "id": 169,
+   "tag": "li",
+   "en": "Adds risk (bitcoin, Nasdaq) when <strong>financial conditions improve → global liquidity rises → ISM turns up</strong>. “The Everything Code” has conditions leading liquidity by 3 months and the ISM by 9, with liquidity leading the ISM by 6."
+  },
+  {
+   "id": 170,
+   "tag": "li",
+   "en": "Explains cycle length with the <strong>debt refinancing cycle</strong> (4 years after 2008, 5.4 years after 2022) and expected a liquidity peak in late 2026 on the maturity wall."
+  },
+  {
+   "id": 171,
+   "tag": "li",
+   "en": "Puts the bitcoin-to-global-liquidity correlation at about <strong>90%</strong>."
+  },
+  {
+   "id": 172,
+   "tag": "h4",
+   "en": "Sell and risk management"
+  },
+  {
+   "id": 173,
+   "tag": "li",
+   "en": "Rotates to <strong>cash and bonds</strong> when liquidity growth rolls over and conditions tighten; an ISM near 60 is also a risk-reduction zone."
+  },
+  {
+   "id": 174,
+   "tag": "li",
+   "en": "Bear-market response is <strong>asset allocation</strong>, not stock picking: cut the total risk budget."
+  },
+  {
+   "id": 175,
+   "tag": "li",
+   "en": "Treats bitcoin as a <strong>satellite</strong> whose weight moves with the liquidity regime."
+  },
+  {
+   "id": 176,
+   "tag": "h4",
+   "en": "Indicators"
+  },
+  {
+   "id": 177,
+   "tag": "p",
+   "en": "GMI total liquidity (global M2 plus central-bank net liquidity), financial conditions index, ISM, dollar, rates, commodities, debt maturity profile."
+  },
+  {
+   "id": 178,
+   "tag": "h4",
+   "en": "Strengths"
+  },
+  {
+   "id": 179,
+   "tag": "p",
+   "en": "One framework for stocks, bonds, gold and bitcoin that feeds directly into allocation decisions, and strong at identifying major cycle highs and lows in advance."
+  },
+  {
+   "id": 180,
+   "tag": "h4",
+   "en": "Weaknesses to watch"
+  },
+  {
+   "id": 181,
+   "tag": "p",
+   "en": "The definition of liquidity and the timing of the peak keep moving (2025 → 2026). Repeated “it's about to explode” calls are expensive to wait for, and core data such as GMI is a paid subscription."
+  },
+  {
+   "id": 182,
+   "tag": "label",
+   "en": "<input type=\"checkbox\" data-compare=\"pal\" aria-label=\"Add Raoul Pal to comparison\"><span>Compare</span>"
+  },
+  {
+   "id": 183,
+   "tag": "a",
+   "en": "Source · Raoul Pal “The Everything Code” (Nov 2026)"
+  },
+  {
+   "id": 184,
+   "tag": "span",
+   "en": "PB"
+  },
+  {
+   "id": 185,
+   "tag": "h3",
+   "en": "PlanB"
+  },
+  {
+   "id": 186,
+   "tag": "p",
+   "en": "Author of the Stock-to-Flow model · anonymous analyst"
+  },
+  {
+   "id": 187,
+   "tag": "div",
+   "en": "<span class=\"badge\">Stock-to-Flow</span>"
+  },
+  {
+   "id": 188,
+   "tag": "span",
+   "en": "On-chain cycle"
+  },
+  {
+   "id": 189,
+   "tag": "p",
+   "en": "Combines the shrinking halving supply with the 200-week moving average and realized price as a floor."
+  },
+  {
+   "id": 190,
+   "tag": "h4",
+   "en": "Core buy rule"
+  },
+  {
+   "id": 191,
+   "tag": "li",
+   "en": "Treats <strong>realized price and the 200-week MA</strong> as staged buying zones. In February 2026 he put a typical bottom at $50–60k (200W MA $58k, realized price $55k at the time) and a worst case at $25k."
+  },
+  {
+   "id": 192,
+   "tag": "li",
+   "en": "Uses the <strong>monthly RSI low</strong> and a <strong>turning-up mining difficulty</strong> as confirmation; in September 2026 he said difficulty was more reliable than S2F or Power Law."
+  },
+  {
+   "id": 193,
+   "tag": "li",
+   "en": "The S2F 2024–2028 cycle average of about <strong>$500k</strong> is a “value signal”, not a price target."
+  },
+  {
+   "id": 194,
+   "tag": "h4",
+   "en": "Sell and risk management"
+  },
+  {
+   "id": 195,
+   "tag": "li",
+   "en": "Sells in stages when price is far above the S2F band, monthly RSI is overheated, or the premium to the cycle average is large."
+  },
+  {
+   "id": 196,
+   "tag": "li",
+   "en": "Keeps to his own premise — <strong>a cycle average, not a timing tool</strong> — and does not try to pick the peak date."
+  },
+  {
+   "id": 197,
+   "tag": "li",
+   "en": "In 2026 he described a deleveraging phase and said to wait for difficulty to rise."
+  },
+  {
+   "id": 198,
+   "tag": "h4",
+   "en": "Indicators"
+  },
+  {
+   "id": 199,
+   "tag": "p",
+   "en": "S2F and S2FX, 200-week MA, 2-year realized price, monthly RSI, mining difficulty and production cost."
+  },
+  {
+   "id": 200,
+   "tag": "h4",
+   "en": "Strengths"
+  },
+  {
+   "id": 201,
+   "tag": "p",
+   "en": "A clear supply-shock axis and long-term bands give simple rules and target ranges."
+  },
+  {
+   "id": 202,
+   "tag": "h4",
+   "en": "Weaknesses to watch"
+  },
+  {
+   "id": 203,
+   "tag": "p",
+   "en": "The 2021 and 2025 peaks fell far short of the model, damaging its credibility. Regressing market cap on supply is criticised as a spurious correlation, and the author himself has shifted weight toward difficulty and moving averages."
+  },
+  {
+   "id": 204,
+   "tag": "label",
+   "en": "<input type=\"checkbox\" data-compare=\"planb\" aria-label=\"Add PlanB to comparison\"><span>Compare</span>"
+  },
+  {
+   "id": 205,
+   "tag": "a",
+   "en": "Source · PlanB S2F / 200W MA / realized price charts · 2026 scenario coverage"
+  },
+  {
+   "id": 206,
+   "tag": "div",
+   "en": "\n        <strong>How to read the board</strong> — All eight decide <strong>when to sell and where they are wrong</strong> before\n        deciding when to buy. The weaknesses are there to show the risk you take on, not to score points.\n        Sources are dated December 2026 and can change with later comments.\n        See also the <a href=\"/en/guides/profit-taking-playbook.html\">3-stage profit-taking playbook</a> and the\n        <a href=\"/en/guides/dca-vs-dip-buying.html\">DCA vs buying the crash</a>.\n      "
+  },
+  {
+   "id": 207,
+   "tag": "span",
+   "en": "02 · Side by Side"
+  },
+  {
+   "id": 208,
+   "tag": "h2",
+   "en": "Compare side by side"
+  },
+  {
+   "id": 209,
+   "tag": "p",
+   "en": "Pick up to three cards and the same fields line up below."
+  },
+  {
+   "id": 210,
+   "tag": "button",
+   "en": "Clear comparison"
+  },
+  {
+   "id": 211,
+   "tag": "div",
+   "en": "\n        <strong>No strategies picked yet.</strong><br>\n        Press <strong>Compare</strong> on two or three cards to see how their buy rules and sell rules differ line by line.\n      "
+  },
+  {
+   "id": 212,
+   "tag": "p",
+   "en": "Swipe sideways to see all three →"
+  },
+  {
+   "id": 213,
+   "tag": "span",
+   "en": "03 · Backtest Simulator"
+  },
+  {
+   "id": 214,
+   "tag": "h2",
+   "en": "Backtest on real prices"
+  },
+  {
+   "id": 215,
+   "tag": "p",
+   "en": "From January 2015 to this week, six strategies plus your own run on real Bitcoin weekly closes with <strong>the same period and the same money</strong>. Results are past facts, not future returns."
+  },
+  {
+   "id": 216,
+   "tag": "p",
+   "en": "Of the eight, only Saylor, Hayes, Cowen, PlanB and Brandt translate into price or moving-average rules, so they are the five experts in the simulator. Wood, Pal and Woo are compared on the board only."
+  },
+  {
+   "id": 217,
+   "tag": "span",
+   "en": "Loading price data"
+  },
+  {
+   "id": 218,
+   "tag": "label",
+   "en": "Period"
+  },
+  {
+   "id": 219,
+   "tag": "option",
+   "en": "Full period (2015.01–)"
+  },
+  {
+   "id": 220,
+   "tag": "option",
+   "en": "Last 12 months"
+  },
+  {
+   "id": 221,
+   "tag": "option",
+   "en": "From the 2022 bear-market low (2022.11–)"
+  },
+  {
+   "id": 222,
+   "tag": "option",
+   "en": "From the 2020 halving cycle (2020.05–)"
+  },
+  {
+   "id": 223,
+   "tag": "option",
+   "en": "From the 2017 peak (2017.12–)"
+  },
+  {
+   "id": 224,
+   "tag": "option",
+   "en": "Custom range"
+  },
+  {
+   "id": 225,
+   "tag": "label",
+   "en": "Custom range (month)"
+  },
+  {
+   "id": 226,
+   "tag": "div",
+   "en": "\n              <input class=\"input\" id=\"btStart\" type=\"month\" aria-label=\"Start month\">\n              <span class=\"bt-range-tilde\" aria-hidden=\"true\">–</span>\n              <input class=\"input\" id=\"btEnd\" type=\"month\" aria-label=\"End month\">\n            "
+  },
+  {
+   "id": 227,
+   "tag": "label",
+   "en": "Initial lump sum (USD)"
+  },
+  {
+   "id": 228,
+   "tag": "label",
+   "en": "Monthly contribution (USD)"
+  },
+  {
+   "id": 229,
+   "tag": "p",
+   "en": "The initial lump sum goes in during the first month; the monthly contribution starts the next month. Money waiting for a signal sits in cash with no interest. All amounts are in USD."
+  },
+  {
+   "id": 230,
+   "tag": "label",
+   "en": "<input type=\"checkbox\" id=\"btCustomInclude\" checked><span>Include my strategy</span>"
+  },
+  {
+   "id": 231,
+   "tag": "span",
+   "en": "My strategy"
+  },
+  {
+   "id": 232,
+   "tag": "label",
+   "en": "Buy rule"
+  },
+  {
+   "id": 233,
+   "tag": "option",
+   "en": "Always accumulate (buy every month)"
+  },
+  {
+   "id": 234,
+   "tag": "option",
+   "en": "Only at -X% from the all-time high"
+  },
+  {
+   "id": 235,
+   "tag": "option",
+   "en": "Only at X× the 200-week MA or below"
+  },
+  {
+   "id": 236,
+   "tag": "label",
+   "en": "Buy threshold"
+  },
+  {
+   "id": 237,
+   "tag": "p",
+   "en": "Buys all cash only at -30% or deeper from the all-time high."
+  },
+  {
+   "id": 238,
+   "tag": "label",
+   "en": "Sell and risk rule"
+  },
+  {
+   "id": 239,
+   "tag": "option",
+   "en": "Never sell (HODL)"
+  },
+  {
+   "id": 240,
+   "tag": "option",
+   "en": "Sell 20% each month at +X% total return"
+  },
+  {
+   "id": 241,
+   "tag": "option",
+   "en": "Sell 25% each month at X× the 200-week MA"
+  },
+  {
+   "id": 242,
+   "tag": "option",
+   "en": "Trailing stop at -X% from the high"
+  },
+  {
+   "id": 243,
+   "tag": "label",
+   "en": "Sell threshold"
+  },
+  {
+   "id": 244,
+   "tag": "p",
+   "en": "Sells everything at -20% from the position high, then re-enters when the buy rule is met again."
+  },
+  {
+   "id": 245,
+   "tag": "h3",
+   "en": "Cumulative return"
+  },
+  {
+   "id": 246,
+   "tag": "p",
+   "en": "Calculating the period…"
+  },
+  {
+   "id": 247,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"btScale\" value=\"linear\" checked><span>Linear</span>"
+  },
+  {
+   "id": 248,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"btScale\" value=\"log\"><span>Log</span>"
+  },
+  {
+   "id": 249,
+   "tag": "p",
+   "en": "Use the checkboxes to choose which strategies appear. When returns differ a lot, the <strong>log</strong> scale reads better. Hover the chart to see each strategy's return that month."
+  },
+  {
+   "id": 250,
+   "tag": "caption",
+   "en": "Total invested, final value, profit, total return, CAGR, strategy drawdown, cash weight and trade count by strategy"
+  },
+  {
+   "id": 251,
+   "tag": "th",
+   "en": "Strategy · approximated rule"
+  },
+  {
+   "id": 252,
+   "tag": "th",
+   "en": "Invested"
+  },
+  {
+   "id": 253,
+   "tag": "th",
+   "en": "Final value"
+  },
+  {
+   "id": 254,
+   "tag": "th",
+   "en": "Profit"
+  },
+  {
+   "id": 255,
+   "tag": "th",
+   "en": "Total return"
+  },
+  {
+   "id": 256,
+   "tag": "th",
+   "en": "CAGR"
+  },
+  {
+   "id": 257,
+   "tag": "th",
+   "en": "Strategy MDD"
+  },
+  {
+   "id": 258,
+   "tag": "th",
+   "en": "Cash weight"
+  },
+  {
+   "id": 259,
+   "tag": "th",
+   "en": "Trades (buy/sell)"
+  },
+  {
+   "id": 260,
+   "tag": "td",
+   "en": "Calculating…"
+  },
+  {
+   "id": 261,
+   "tag": "div",
+   "en": "Loading price data."
+  },
+  {
+   "id": 262,
+   "tag": "p",
+   "en": "Swipe sideways to see every column →"
+  },
+  {
+   "id": 263,
+   "tag": "h3",
+   "en": "Simulation assumptions"
+  },
+  {
+   "id": 264,
+   "tag": "li",
+   "en": "<strong>Price</strong> — Bitstamp BTC/USD daily candles grouped into weekly (Mon–Sun UTC) closes. Real data through <span id=\"btLastDate\">—</span>."
+  },
+  {
+   "id": 265,
+   "tag": "li",
+   "en": "<strong>Currency</strong> — USD only on this page. No FX conversion."
+  },
+  {
+   "id": 266,
+   "tag": "li",
+   "en": "<strong>Timing</strong> — one decision and order per month, at that month's first weekly close. No intraday or partial fills."
+  },
+  {
+   "id": 267,
+   "tag": "li",
+   "en": "<strong>Costs</strong> — exchange fees, slippage and taxes are zero. Real returns are lower."
+  },
+  {
+   "id": 268,
+   "tag": "li",
+   "en": "<strong>Cash</strong> — waiting cash earns no interest, which penalises the strategies that hold it."
+  },
+  {
+   "id": 269,
+   "tag": "li",
+   "en": "<strong>CAGR</strong> — annualized even for short windows, so it swings wildly over months."
+  },
+  {
+   "id": 270,
+   "tag": "h3",
+   "en": "How the expert strategies were approximated"
+  },
+  {
+   "id": 271,
+   "tag": "li",
+   "en": "<strong>Saylor-style</strong> — issuance cannot be replicated by an individual, so only “buy more on drawdowns, never sell” is kept."
+  },
+  {
+   "id": 272,
+   "tag": "li",
+   "en": "<strong>Cowen-style</strong> — the unpublished risk metric is approximated with the 200-week MA and drawdown bands."
+  },
+  {
+   "id": 273,
+   "tag": "li",
+   "en": "<strong>PlanB-style</strong> — the 200-week MA and halving clock replace S2F targets."
+  },
+  {
+   "id": 274,
+   "tag": "li",
+   "en": "<strong>Brandt-style</strong> — pattern reading is subjective, so a 50-week MA breakout and a -20% trailing stop stand in."
+  },
+  {
+   "id": 275,
+   "tag": "li",
+   "en": "<strong>Hayes/Pal-style</strong> — without liquidity or ISM data, only risk-on above the 50-week MA remains."
+  },
+  {
+   "id": 276,
+   "tag": "p",
+   "en": "These numbers are a <strong>reference simulation that approximates public philosophy with price, moving-average and drawdown rules</strong>. They differ from any fund's or person's actual returns."
+  },
+  {
+   "id": 277,
+   "tag": "p",
+   "en": "\n        Data: <a href=\"https://www.bitstamp.net/api/v2/ohlc/btcusd/\" target=\"_blank\" rel=\"noopener noreferrer\">Bitstamp BTC/USD daily candles</a> ·\n        last date <strong id=\"btLastDate2\">—</strong> · the 200-week MA is the simple average of the last 200 weekly closes.\n      "
+  },
+  {
+   "id": 278,
+   "tag": "span",
+   "en": "Formula &amp; reading"
+  },
+  {
+   "id": 279,
+   "tag": "h2",
+   "en": "How the return, CAGR and MDD are calculated"
+  },
+  {
+   "id": 280,
+   "tag": "p",
+   "en": "The arithmetic behind the table, first with a simple example."
+  },
+  {
+   "id": 281,
+   "tag": "h3",
+   "en": "① Formulas"
+  },
+  {
+   "id": 282,
+   "tag": "p",
+   "en": "Total return"
+  },
+  {
+   "id": 283,
+   "tag": "p",
+   "en": "(final value ÷ total invested − 1) × 100"
+  },
+  {
+   "id": 284,
+   "tag": "p",
+   "en": "Compound annual growth (CAGR)"
+  },
+  {
+   "id": 285,
+   "tag": "p",
+   "en": "(final value ÷ total invested)^(365 ÷ days) − 1"
+  },
+  {
+   "id": 286,
+   "tag": "p",
+   "en": "Strategy maximum drawdown"
+  },
+  {
+   "id": 287,
+   "tag": "p",
+   "en": "(lowest unit value ÷ prior peak − 1) × 100"
+  },
+  {
+   "id": 288,
+   "tag": "h3",
+   "en": "② Worked example (assumed)"
+  },
+  {
+   "id": 289,
+   "tag": "div",
+   "en": "<span>Initial capital</span><span>$10,000 in January 2015</span>"
+  },
+  {
+   "id": 290,
+   "tag": "div",
+   "en": "<span>Value after 10 years</span><span>$19,000</span>"
+  },
+  {
+   "id": 291,
+   "tag": "div",
+   "en": "<span>Total return</span><span>+90%</span>"
+  },
+  {
+   "id": 292,
+   "tag": "div",
+   "en": "<span>CAGR</span><span>1.9^(1/10) − 1 ≈ +6.6%</span>"
+  },
+  {
+   "id": 293,
+   "tag": "div",
+   "en": "<span>MDD example</span><span>unit value 100 → 150 → 60 = −60%</span>"
+  },
+  {
+   "id": 294,
+   "tag": "p",
+   "en": "The real strategies above keep adding money, so “total invested” is the sum of every contribution."
+  },
+  {
+   "id": 295,
+   "tag": "h3",
+   "en": "③ Where the reading goes wrong"
+  },
+  {
+   "id": 296,
+   "tag": "li",
+   "en": "<strong>CAGR is an annualized figure.</strong> Over periods under a year a single spike swings it wildly."
+  },
+  {
+   "id": 297,
+   "tag": "li",
+   "en": "<strong>DCA drawdown is not your loss.</strong> It is measured on unit value while contributions keep arriving."
+  },
+  {
+   "id": 298,
+   "tag": "li",
+   "en": "<strong>Fees, taxes and slippage are set to zero.</strong> Real returns are lower."
+  },
+  {
+   "id": 299,
+   "tag": "li",
+   "en": "<strong>Expert strategies are approximations.</strong> S2F or a private risk metric are replaced by price rules."
+  },
+  {
+   "id": 300,
+   "tag": "li",
+   "en": "<strong>One sample: 2015–2026.</strong> It was a strong uptrend and says nothing for certain about the next decade."
+  },
+  {
+   "id": 301,
+   "tag": "h3",
+   "en": "Next tool and guides"
+  },
+  {
+   "id": 302,
+   "tag": "p",
+   "en": "\n          Once the rules are set, check where the cycle is: the <a href=\"/en/bottom.html\">bottom similarity dashboard</a> and the\n          <a href=\"/en/peak.html\">peak overheating dashboard</a> score the same indicators.\n          Lump sum versus DCA is compared in the <a href=\"/en/guides/dca-vs-lump-sum.html\">DCA guide</a>, and the selling\n          rules are in the <a href=\"/en/guides/profit-taking-playbook.html\">staged profit-taking guide</a>.\n        "
+  },
+  {
+   "id": 303,
+   "tag": "span",
+   "en": "04 · At a Glance"
+  },
+  {
+   "id": 304,
+   "tag": "h2",
+   "en": "Comparison table"
+  },
+  {
+   "id": 305,
+   "tag": "p",
+   "en": "Trade frequency, bear-market response and beginner suitability on one scale."
+  },
+  {
+   "id": 306,
+   "tag": "caption",
+   "en": "Eight expert strategies compared by character, trade frequency, bear-market response, key indicators and beginner suitability"
+  },
+  {
+   "id": 307,
+   "tag": "th",
+   "en": "Strategy"
+  },
+  {
+   "id": 308,
+   "tag": "th",
+   "en": "Character"
+  },
+  {
+   "id": 309,
+   "tag": "th",
+   "en": "Trade frequency"
+  },
+  {
+   "id": 310,
+   "tag": "th",
+   "en": "Bear-market response"
+  },
+  {
+   "id": 311,
+   "tag": "th",
+   "en": "Key indicators"
+  },
+  {
+   "id": 312,
+   "tag": "th",
+   "en": "Beginner fit"
+  },
+  {
+   "id": 313,
+   "tag": "td",
+   "en": "<strong>Michael Saylor</strong><span>Strategy</span>"
+  },
+  {
+   "id": 314,
+   "tag": "td",
+   "en": "Corporate treasury, leverage"
+  },
+  {
+   "id": 315,
+   "tag": "td",
+   "en": "None"
+  },
+  {
+   "id": 316,
+   "tag": "td",
+   "en": "Holds a dollar reserve; sells small amounts if needed"
+  },
+  {
+   "id": 317,
+   "tag": "td",
+   "en": "mNAV, bitcoin per share"
+  },
+  {
+   "id": 318,
+   "tag": "td",
+   "en": "<span class=\"st-lv is-lo\">Low</span> — individuals cannot replicate"
+  },
+  {
+   "id": 319,
+   "tag": "td",
+   "en": "<strong>Arthur Hayes</strong><span>Maelstrom</span>"
+  },
+  {
+   "id": 320,
+   "tag": "td",
+   "en": "Macro, liquidity"
+  },
+  {
+   "id": 321,
+   "tag": "td",
+   "en": "High (quarterly)"
+  },
+  {
+   "id": 322,
+   "tag": "td",
+   "en": "Cuts proxies first when liquidity shrinks"
+  },
+  {
+   "id": 323,
+   "tag": "td",
+   "en": "RRP, TGA, USD/JPY"
+  },
+  {
+   "id": 324,
+   "tag": "td",
+   "en": "<span class=\"st-lv is-lo\">Low</span> — needs derivatives and data"
+  },
+  {
+   "id": 325,
+   "tag": "td",
+   "en": "<strong>Benjamin Cowen</strong><span>Into The Cryptoverse</span>"
+  },
+  {
+   "id": 326,
+   "tag": "td",
+   "en": "Risk score, cycle"
+  },
+  {
+   "id": 327,
+   "tag": "td",
+   "en": "Low (1–3 a year)"
+  },
+  {
+   "id": 328,
+   "tag": "td",
+   "en": "Accumulates in stages below risk 0.2"
+  },
+  {
+   "id": 329,
+   "tag": "td",
+   "en": "Risk metric 0–1"
+  },
+  {
+   "id": 330,
+   "tag": "td",
+   "en": "<span class=\"st-lv is-hi\">High</span> — follow the rules"
+  },
+  {
+   "id": 331,
+   "tag": "td",
+   "en": "<strong>Willy Woo</strong><span>Woocharts</span>"
+  },
+  {
+   "id": 332,
+   "tag": "td",
+   "en": "On-chain capital flows"
+  },
+  {
+   "id": 333,
+   "tag": "td",
+   "en": "Medium (monthly)"
+  },
+  {
+   "id": 334,
+   "tag": "td",
+   "en": "Reduces after inflows slow"
+  },
+  {
+   "id": 335,
+   "tag": "td",
+   "en": "SOPR, NVT Signal"
+  },
+  {
+   "id": 336,
+   "tag": "td",
+   "en": "<span class=\"st-lv is-mid\">Medium</span> — practice reading"
+  },
+  {
+   "id": 337,
+   "tag": "td",
+   "en": "<strong>Cathie Wood</strong><span>ARK Invest</span>"
+  },
+  {
+   "id": 338,
+   "tag": "td",
+   "en": "Long-term adoption"
+  },
+  {
+   "id": 339,
+   "tag": "td",
+   "en": "None (quarterly)"
+  },
+  {
+   "id": 340,
+   "tag": "td",
+   "en": "Re-checks the thesis and holds"
+  },
+  {
+   "id": 341,
+   "tag": "td",
+   "en": "ETF and corporate holdings"
+  },
+  {
+   "id": 342,
+   "tag": "td",
+   "en": "<span class=\"st-lv is-hi\">High</span> — 5+ year money"
+  },
+  {
+   "id": 343,
+   "tag": "td",
+   "en": "<strong>Peter Brandt</strong><span>Factor Trading</span>"
+  },
+  {
+   "id": 344,
+   "tag": "td",
+   "en": "Classic charts"
+  },
+  {
+   "id": 345,
+   "tag": "td",
+   "en": "Medium (weekly)"
+  },
+  {
+   "id": 346,
+   "tag": "td",
+   "en": "Cash on a parabola or stop break"
+  },
+  {
+   "id": 347,
+   "tag": "td",
+   "en": "Parabolas, patterns"
+  },
+  {
+   "id": 348,
+   "tag": "td",
+   "en": "<span class=\"st-lv is-mid\">Medium</span> — stop discipline required"
+  },
+  {
+   "id": 349,
+   "tag": "td",
+   "en": "<strong>Raoul Pal</strong><span>Real Vision · GMI</span>"
+  },
+  {
+   "id": 350,
+   "tag": "td",
+   "en": "Macro allocation"
+  },
+  {
+   "id": 351,
+   "tag": "td",
+   "en": "Low (quarterly)"
+  },
+  {
+   "id": 352,
+   "tag": "td",
+   "en": "Rotates to cash and bonds"
+  },
+  {
+   "id": 353,
+   "tag": "td",
+   "en": "Global liquidity, ISM"
+  },
+  {
+   "id": 354,
+   "tag": "td",
+   "en": "<span class=\"st-lv is-lo\">Low</span> — paid data, long horizon"
+  },
+  {
+   "id": 355,
+   "tag": "td",
+   "en": "<strong>PlanB</strong><span>S2F</span>"
+  },
+  {
+   "id": 356,
+   "tag": "td",
+   "en": "Supply model, cycle"
+  },
+  {
+   "id": 357,
+   "tag": "td",
+   "en": "Low (1–2 a year)"
+  },
+  {
+   "id": 358,
+   "tag": "td",
+   "en": "Staged buys at the 200W MA"
+  },
+  {
+   "id": 359,
+   "tag": "td",
+   "en": "S2F, 200W MA, difficulty"
+  },
+  {
+   "id": 360,
+   "tag": "td",
+   "en": "<span class=\"st-lv is-mid\">Medium</span> — model has missed"
+  },
+  {
+   "id": 361,
+   "tag": "p",
+   "en": "Swipe sideways to see the whole table →"
+  },
+  {
+   "id": 362,
+   "tag": "span",
+   "en": "05 · Your Rules"
+  },
+  {
+   "id": 363,
+   "tag": "h2",
+   "en": "Build your own strategy card"
+  },
+  {
+   "id": 364,
+   "tag": "p",
+   "en": "Your card is added to the board right away and appears on someone else's screen when you share the link."
+  },
+  {
+   "id": 365,
+   "tag": "span",
+   "en": "Saved in this browser only"
+  },
+  {
+   "id": 366,
+   "tag": "label",
+   "en": "Strategy name <strong class=\"muted\">(required)</strong>"
+  },
+  {
+   "id": 367,
+   "tag": "label",
+   "en": "Type"
+  },
+  {
+   "id": 368,
+   "tag": "option",
+   "en": "Long-term growth"
+  },
+  {
+   "id": 369,
+   "tag": "option",
+   "en": "Macro liquidity"
+  },
+  {
+   "id": 370,
+   "tag": "option",
+   "en": "On-chain cycle"
+  },
+  {
+   "id": 371,
+   "tag": "option",
+   "en": "Chart &amp; risk"
+  },
+  {
+   "id": 372,
+   "tag": "label",
+   "en": "Buy rule <strong class=\"muted\">(required)</strong>"
+  },
+  {
+   "id": 373,
+   "tag": "label",
+   "en": "Sell and stop rule <strong class=\"muted\">(required)</strong>"
+  },
+  {
+   "id": 374,
+   "tag": "label",
+   "en": "Indicators <strong class=\"muted\">(optional)</strong>"
+  },
+  {
+   "id": 375,
+   "tag": "label",
+   "en": "One-line summary <strong class=\"muted\">(optional)</strong>"
+  },
+  {
+   "id": 376,
+   "tag": "label",
+   "en": "Backtest rule <strong class=\"muted\">(optional · links to the simulator)</strong>"
+  },
+  {
+   "id": 377,
+   "tag": "option",
+   "en": "Buy · accumulate always"
+  },
+  {
+   "id": 378,
+   "tag": "option",
+   "en": "Buy · at -X% from the ATH"
+  },
+  {
+   "id": 379,
+   "tag": "option",
+   "en": "Buy · at X× the 200-week MA or below"
+  },
+  {
+   "id": 380,
+   "tag": "option",
+   "en": "Sell · never (HODL)"
+  },
+  {
+   "id": 381,
+   "tag": "option",
+   "en": "Sell · 20% at +X% total return"
+  },
+  {
+   "id": 382,
+   "tag": "option",
+   "en": "Sell · 25% at X× the 200-week MA"
+  },
+  {
+   "id": 383,
+   "tag": "option",
+   "en": "Sell · trailing stop at -X%"
+  },
+  {
+   "id": 384,
+   "tag": "p",
+   "en": "Open the result of these rules on past prices with <strong>Open in simulator</strong> on the card. Drawdowns and returns are %, the 200-week MA threshold is a multiple."
+  },
+  {
+   "id": 385,
+   "tag": "button",
+   "en": "Add to board"
+  },
+  {
+   "id": 386,
+   "tag": "button",
+   "en": "Copy share link"
+  },
+  {
+   "id": 387,
+   "tag": "button",
+   "en": "Clear form"
+  },
+  {
+   "id": 388,
+   "tag": "button",
+   "en": "Copy"
+  },
+  {
+   "id": 389,
+   "tag": "p",
+   "en": "A share link carries this one strategy and its backtest rule. Do not put names or contact details in it."
+  },
+  {
+   "id": 390,
+   "tag": "h3",
+   "en": "My strategies <span class=\"badge\" id=\"stMineCount\">0</span>"
+  },
+  {
+   "id": 391,
+   "tag": "p",
+   "en": "Saved in this browser. Not visible on another device; clearing browser data removes them."
+  },
+  {
+   "id": 392,
+   "tag": "p",
+   "en": "No strategies yet. Build your first one on the left."
+  },
+  {
+   "id": 393,
+   "tag": "div",
+   "en": "\n            <strong>Three questions before you use a strategy</strong><br>\n            1. Can I <strong>stay in this for years</strong> if the rule says so?<br>\n            2. Have I decided <strong>where I exit if the signal is wrong</strong>?<br>\n            3. Can I <strong>see the indicator myself</strong> without a paid subscription?\n          "
+  },
+  {
+   "id": 394,
+   "tag": "span",
+   "en": "06 · Choose Yours"
+  },
+  {
+   "id": 395,
+   "tag": "h2",
+   "en": "Pick by temperament"
+  },
+  {
+   "id": 396,
+   "tag": "p",
+   "en": "Fit with your time, knowledge and capital matters more than which strategy “wins”."
+  },
+  {
+   "id": 397,
+   "tag": "span",
+   "en": "I just want to accumulate monthly"
+  },
+  {
+   "id": 398,
+   "tag": "h3",
+   "en": "Salaried long-term accumulator"
+  },
+  {
+   "id": 399,
+   "tag": "p",
+   "en": "<strong>Cowen's risk metric + PlanB's 200-week MA</strong> is the simplest combination. Buy more when risk is low; above 0.8, stop new buys and sell in stages."
+  },
+  {
+   "id": 400,
+   "tag": "p",
+   "en": "Automate the contribution and open the page once a quarter to check position."
+  },
+  {
+   "id": 401,
+   "tag": "span",
+   "en": "Careful — waiting for 0.2 often means never buying. Keep contributing regardless of the signal."
+  },
+  {
+   "id": 402,
+   "tag": "span",
+   "en": "I want to play cycle highs and lows"
+  },
+  {
+   "id": 403,
+   "tag": "h3",
+   "en": "Cycle trader"
+  },
+  {
+   "id": 404,
+   "tag": "p",
+   "en": "<strong>Willy Woo's on-chain flows + Cowen's exit rules</strong>. Enter on capital inflows and SOPR, exit with risk bands and staged selling."
+  },
+  {
+   "id": 405,
+   "tag": "p",
+   "en": "Do not try to catch the top in one trade; sell in three parts. Some tops, like 2025, come with cooler indicators."
+  },
+  {
+   "id": 406,
+   "tag": "span",
+   "en": "Careful — on-chain data reflects ETF and futures flows late."
+  },
+  {
+   "id": 407,
+   "tag": "span",
+   "en": "I believe in the macro cycle"
+  },
+  {
+   "id": 408,
+   "tag": "h3",
+   "en": "Macro allocator"
+  },
+  {
+   "id": 409,
+   "tag": "p",
+   "en": "<strong>Hayes's liquidity + Pal's Everything Code</strong> set the weight. Risk assets when liquidity rises, cash and bonds when it falls."
+  },
+  {
+   "id": 410,
+   "tag": "p",
+   "en": "Leveraged proxies (MSTR, Metaplanet) are not for individuals. Take the same direction with spot and small size."
+  },
+  {
+   "id": 411,
+   "tag": "span",
+   "en": "Careful — the core data is paid and the expected turning point keeps moving."
+  },
+  {
+   "id": 412,
+   "tag": "span",
+   "en": "I can read a chart and honour a stop"
+  },
+  {
+   "id": 413,
+   "tag": "h3",
+   "en": "Chart disciplinarian"
+  },
+  {
+   "id": 414,
+   "tag": "p",
+   "en": "<strong>Brandt's classic patterns + stops.</strong> Define the invalidation price before entering, and leave when it is hit."
+  },
+  {
+   "id": 415,
+   "tag": "p",
+   "en": "Start at 20% of the position on confirmation. Without a stop, the strategy does not exist."
+  },
+  {
+   "id": 416,
+   "tag": "span",
+   "en": "Careful — patterns always fit when drawn afterwards. Draw the line before you enter."
+  },
+  {
+   "id": 417,
+   "tag": "h3",
+   "en": "Five mistakes when copying a strategy"
+  },
+  {
+   "id": 418,
+   "tag": "li",
+   "en": "<strong>Copying the entry but not the exit.</strong> Without the sell rule you have nothing to do in a downturn."
+  },
+  {
+   "id": 419,
+   "tag": "li",
+   "en": "<strong>Copying “never sell” with personal debt.</strong> That structure belongs to a company that can issue stock, not an individual paying interest."
+  },
+  {
+   "id": 420,
+   "tag": "li",
+   "en": "<strong>Waiting for risk 0.8 and missing the top entirely.</strong> Some cycles never fire the signal. Use staged selling, not a date."
+  },
+  {
+   "id": 421,
+   "tag": "li",
+   "en": "<strong>Watching macro indicators daily.</strong> Liquidity and ISM are monthly checks; daily is noise."
+  },
+  {
+   "id": 422,
+   "tag": "li",
+   "en": "<strong>Copying paid signals wholesale.</strong> Someone else's risk tolerance is not your capital situation."
+  },
+  {
+   "id": 423,
+   "tag": "h3",
+   "en": "Three things all eight share"
+  },
+  {
+   "id": 424,
+   "tag": "div",
+   "en": "<span>① Staging</span><span>never one price for everything</span>"
+  },
+  {
+   "id": 425,
+   "tag": "div",
+   "en": "<span>② Exit first</span><span>decide when to sell before buying</span>"
+  },
+  {
+   "id": 426,
+   "tag": "div",
+   "en": "<span>③ Few signals</span><span>one indicator you actually follow</span>"
+  },
+  {
+   "id": 427,
+   "tag": "p",
+   "en": "\n            What they do <strong>not</strong> share is what they watch. On-chain, charts and macro run on different clocks;\n            mixing two usually produces conflicting signals. Split the roles: one entry signal, one risk rule.\n          "
+  },
+  {
+   "id": 428,
+   "tag": "span",
+   "en": "07 · Sources"
+  },
+  {
+   "id": 429,
+   "tag": "h2",
+   "en": "Public sources checked"
+  },
+  {
+   "id": 430,
+   "tag": "p",
+   "en": "Card content summarises public statements and documents listed below. Read them yourself."
+  },
+  {
+   "id": 431,
+   "tag": "li",
+   "en": "<strong>Michael Saylor</strong> — Satoshi Institute case study “Strategy Bitcoin Sales” (Oct 2026), Strategy “New Metrics” investor material (Jul 2026), 19 Nov 2026 investor update call."
+  },
+  {
+   "id": 432,
+   "tag": "li",
+   "en": "<strong>Arthur Hayes</strong> — Crypto Trader Digest “Woomph” (Jan 2026), “Sasa” (Jan 2025), “Water, Water, Every Where” (Aug 2024)."
+  },
+  {
+   "id": 433,
+   "tag": "li",
+   "en": "<strong>Benjamin Cowen</strong> — Into The Cryptoverse risk metric guide, “Bitcoin Risk Metric” video, Binance interview."
+  },
+  {
+   "id": 434,
+   "tag": "li",
+   "en": "<strong>Willy Woo</strong> — “Our Models”, woobull.com “NVT Ratio” (2017) and “NVT Signal” (2018), woocharts.com."
+  },
+  {
+   "id": 435,
+   "tag": "li",
+   "en": "<strong>Cathie Wood · ARK</strong> — “ARK's Price Target For Bitcoin In 2030” (Apr 2025), “Big Ideas 2026” (Jan 2026 coverage)."
+  },
+  {
+   "id": 436,
+   "tag": "li",
+   "en": "<strong>Peter Brandt</strong> — “The History of Bitcoin Charts” (Dec 2017), “The parabolic profile of the current bull market cycle” (Nov 2024), 2026 interviews."
+  },
+  {
+   "id": 437,
+   "tag": "li",
+   "en": "<strong>Raoul Pal</strong> — “The Everything Code” (Nov 2026), Breakpoint 2025 keynote."
+  },
+  {
+   "id": 438,
+   "tag": "li",
+   "en": "<strong>PlanB</strong> — “Modeling Bitcoin's Value with Scarcity” (2019), Bitbo S2F / 200-week MA / realized price charts, 2026 scenario coverage."
+  },
+  {
+   "id": 439,
+   "tag": "p",
+   "en": "\n        Statements can change over time. This page includes only what could be <strong>verified publicly</strong>;\n        unverified price predictions and quotes were left out.\n      "
+  },
+  {
+   "id": 440,
+   "tag": "span",
+   "en": "FAQ"
+  },
+  {
+   "id": 441,
+   "tag": "h2",
+   "en": "Frequently asked"
+  },
+  {
+   "id": 442,
+   "tag": "h3",
+   "en": "Are these buy recommendations?"
+  },
+  {
+   "id": 443,
+   "tag": "p",
+   "en": "No. They summarise eight people's publicly stated philosophy and rules. The page does not say whose strategy earned more or what to buy now. Read the sources and decide for yourself."
+  },
+  {
+   "id": 444,
+   "tag": "h3",
+   "en": "Who had the best return?"
+  },
+  {
+   "id": 445,
+   "tag": "p",
+   "en": "Public data cannot compare them fairly: realized returns, holding periods, leverage, taxes and undisclosed positions all differ. This page compares reproducibility, data needs and bear-market behavior instead."
+  },
+  {
+   "id": 446,
+   "tag": "h3",
+   "en": "Should I copy the Saylor structure?"
+  },
+  {
+   "id": 447,
+   "tag": "p",
+   "en": "Not recommended. It is a corporate treasury funded by convertibles and preferred shares, and bitcoin per share only grows while the stock trades above net bitcoin value. In 2026 the company sold some bitcoin to fund dividends and interest. Borrowing to copy it makes interest cost a forced-liquidation risk."
+  },
+  {
+   "id": 448,
+   "tag": "h3",
+   "en": "Where is my strategy stored?"
+  },
+  {
+   "id": 449,
+   "tag": "p",
+   "en": "Only in this browser's localStorage, never sent to a server. A share link encodes the strategy in the URL so the recipient sees it as a card."
+  },
+  {
+   "id": 450,
+   "tag": "h3",
+   "en": "What does a shared link show?"
+  },
+  {
+   "id": 451,
+   "tag": "p",
+   "en": "One strategy at the top of the board, marked <strong>Shared</strong>. It is not saved on the recipient's device unless they press <strong>Save to my board</strong>. The link carries only the name, type, buy and sell rules, indicators and one-line summary."
+  },
+  {
+   "id": 452,
+   "tag": "h3",
+   "en": "Can I mix strategies?"
+  },
+  {
+   "id": 453,
+   "tag": "p",
+   "en": "You can, but keep one signal. Conflicting indicators eventually push you to decide emotionally. Borrow the common principles — staging, exits, stops — and use one strategy for the entry and exit signals."
+  },
+  {
+   "id": 454,
+   "tag": "h3",
+   "en": "Can I trust the backtest returns?"
+  },
+  {
+   "id": 455,
+   "tag": "p",
+   "en": "They apply rules to past prices; they are not future returns. Fees, taxes and slippage are zero, and expert strategies approximate published philosophy. The same rule changes a lot with the start date and trade frequency, so use it to <strong>compare</strong> strategies."
+  },
+  {
+   "id": 456,
+   "tag": "div",
+   "en": "\n      <strong>Not investment advice</strong> — This page summarises publicly available investment philosophy for information only.\n      It is not a recommendation to buy or sell any asset, nor investment advice. Statements change over time and this\n      summary covers only part of them. No strategy guarantees future returns, and rules that worked in the past may not\n      work in the next cycle. Crypto assets are high risk and you can lose your entire principal.\n      <a href=\"/en/about.html#disclaimer\">Full disclaimer</a>\n    "
+  },
+  {
+   "id": 457,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 458,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 459,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 460,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html\">Bottom dashboard</a>"
+  },
+  {
+   "id": 461,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak predictor</a>"
+  },
+  {
+   "id": 462,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 463,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 464,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html#mdd\">Drawdown calculator</a>"
+  },
+  {
+   "id": 465,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html#fibonacci\">Fibonacci calculator</a>"
+  },
+  {
+   "id": 466,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 467,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 468,
+   "tag": "h4",
+   "en": "Site"
+  },
+  {
+   "id": 469,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">Guides</a>"
+  },
+  {
+   "id": 470,
+   "tag": "li",
+   "en": "<a href=\"/en/about.html\">About &amp; data sources</a>"
+  },
+  {
+   "id": 471,
+   "tag": "li",
+   "en": "<a href=\"/contact.html\">Contact</a>"
+  },
+  {
+   "id": 472,
+   "tag": "li",
+   "en": "<a href=\"/en/privacy.html\">Privacy policy</a>"
+  },
+  {
+   "id": 473,
+   "tag": "li",
+   "en": "<a href=\"/en/terms.html\">Terms of use</a>"
+  },
+  {
+   "id": 474,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Backtest results are not future returns.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 475,
+   "tag": "div",
+   "en": "\n      <span>Data: Bitstamp BTC/USD · 624 weekly closes from 2015</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/about.html\">Operator</a></span>\n    "
+  }
+ ]
+}

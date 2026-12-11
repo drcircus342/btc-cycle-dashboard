@@ -1,0 +1,971 @@
+{
+ "page": "en/guides/pension-isa-sp500-vs-btc-etf.html",
+ "attrs": {
+  "title": "Pension or ISA: S&P 500 vs Bitcoin ETF After Tax | BT Cycle",
+  "meta:description": "10 million won in an S&P 500 fund over ten years ends 20% apart by account, and a bitcoin spot ETF gets no Korean tax wrapper at all.",
+  "meta:author": "Chiyong Kim | BitCycleLab",
+  "meta:og:title": "Pension, ISA or an ordinary account: S&amp;P 500 vs bitcoin, after tax",
+  "meta:og:description": "10 million won in an S&P 500 fund over ten years ends 20% apart by account, and a bitcoin spot ETF gets no Korean tax wrapper at all.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "Pension, ISA or an ordinary account: S&amp;P 500 vs bitcoin, after tax",
+  "meta:twitter:description": "10 million won in an S&P 500 fund over ten years ends 20% apart by account, and a bitcoin spot ETF gets no Korean tax wrapper at all."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Contents"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "<span class=\"brand-mark\" aria-hidden=\"true\">₿</span>BT Cycle <span class=\"brand-sub\">BTCYCLE</span>"
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Accounts"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "Pension, ISA or an ordinary account: S&amp;P 500 vs bitcoin, after tax"
+  },
+  {
+   "id": 16,
+   "tag": "div",
+   "en": "\n            <span><a class=\"article-author\" href=\"/en/about.html\">Chiyong Kim | BitCycleLab</a></span><span>·</span>\n            <time datetime=\"2026-12-09\">9 December 2026</time><span>·</span>\n            <span>About 12 minutes</span>\n          "
+  },
+  {
+   "id": 17,
+   "tag": "p",
+   "en": "Last updated: 2026-12-09"
+  },
+  {
+   "id": 18,
+   "tag": "p",
+   "en": "Educational reference only — not financial or investment advice."
+  },
+  {
+   "id": 19,
+   "tag": "p",
+   "en": "\n            \"Should the S&amp;P 500 go in the pension account or the ISA?\" and \"can a bitcoin ETF go in a tax-advantaged\n            account?\" both come down to <strong>when and how much tax you pay</strong>. The short answer: the S&amp;P 500\n            can sit in all three accounts but the after-tax result differs by <strong>more than 10% over ten years</strong>,\n            while a bitcoin spot ETF <strong>cannot be bought through a Korean brokerage at all</strong>, so none of those\n            wrappers apply.\n          "
+  },
+  {
+   "id": 20,
+   "tag": "p",
+   "en": "\n            Figures are in Korean won for a <strong>South Korean</strong> resident; a note at the end explains how the same\n            choice looks in a US account.\n          "
+  },
+  {
+   "id": 21,
+   "tag": "div",
+   "en": "\n            <a class=\"btn btn-sm\" href=\"/en/cashflow.html?preset=tax\">Run the after-tax cashflow →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/guides/crypto-tax-22-percent-guide.html\">Korea's 22% crypto tax →</a>\n          "
+  },
+  {
+   "id": 22,
+   "tag": "h2",
+   "en": "1. How the three accounts are taxed"
+  },
+  {
+   "id": 23,
+   "tag": "caption",
+   "en": "Tax structure of a pension account, an ISA and an ordinary account"
+  },
+  {
+   "id": 24,
+   "tag": "th",
+   "en": "Item"
+  },
+  {
+   "id": 25,
+   "tag": "th",
+   "en": "Pension savings"
+  },
+  {
+   "id": 26,
+   "tag": "th",
+   "en": "ISA"
+  },
+  {
+   "id": 27,
+   "tag": "th",
+   "en": "Ordinary account"
+  },
+  {
+   "id": 28,
+   "tag": "td",
+   "en": "<strong>Contribution benefit</strong>"
+  },
+  {
+   "id": 29,
+   "tag": "td",
+   "en": "Tax credit 13.2–16.5%<br>₩9m a year (with IRP)"
+  },
+  {
+   "id": 30,
+   "tag": "td",
+   "en": "₩2m tax-free<br>(₩4m lower-income)"
+  },
+  {
+   "id": 31,
+   "tag": "td",
+   "en": "None"
+  },
+  {
+   "id": 32,
+   "tag": "td",
+   "en": "<strong>Tax while invested</strong>"
+  },
+  {
+   "id": 33,
+   "tag": "td",
+   "en": "<strong>Deferred</strong> — no tax on trades or dividends"
+  },
+  {
+   "id": 34,
+   "tag": "td",
+   "en": "<strong>Deferred</strong> — settled at maturity"
+  },
+  {
+   "id": 35,
+   "tag": "td",
+   "en": "15.4% on dividends, 22% on sales"
+  },
+  {
+   "id": 36,
+   "tag": "td",
+   "en": "<strong>Rate at withdrawal</strong>"
+  },
+  {
+   "id": 37,
+   "tag": "td",
+   "en": "Pension income 3.3–5.5%<br>(16.5% if withdrawn early)"
+  },
+  {
+   "id": 38,
+   "tag": "td",
+   "en": "Excess at <strong>9.9% separate rate</strong>"
+  },
+  {
+   "id": 39,
+   "tag": "td",
+   "en": "Overseas shares 22% (₩2.5m allowance)"
+  },
+  {
+   "id": 40,
+   "tag": "td",
+   "en": "<strong>Lock-up</strong>"
+  },
+  {
+   "id": 41,
+   "tag": "td",
+   "en": "To age 55"
+  },
+  {
+   "id": 42,
+   "tag": "td",
+   "en": "Three years"
+  },
+  {
+   "id": 43,
+   "tag": "td",
+   "en": "None"
+  },
+  {
+   "id": 44,
+   "tag": "td",
+   "en": "<strong>US-listed ETF</strong>"
+  },
+  {
+   "id": 45,
+   "tag": "td",
+   "en": "Allowed"
+  },
+  {
+   "id": 46,
+   "tag": "td",
+   "en": "<strong>Not allowed</strong> (Korea-listed only)"
+  },
+  {
+   "id": 47,
+   "tag": "td",
+   "en": "Allowed"
+  },
+  {
+   "id": 48,
+   "tag": "div",
+   "en": "Rules in force in December 2026. The pension credit is 16.5% up to ₩55 million of salary, otherwise 13.2%. Pension withdrawal rates: 5.5% at 55–69, 4.4% at 70–79, 3.3% from 80."
+  },
+  {
+   "id": 49,
+   "tag": "p",
+   "en": "\n            The number to look at is not the rate but <strong>when the tax is paid</strong>. In a pension account and an\n            ISA nothing leaves while you invest, so dividends and gains are <strong>reinvested in full</strong>. In an\n            ordinary account 15.4% leaves each dividend and 22% each sale, which slows the compounding by that much.\n          "
+  },
+  {
+   "id": 50,
+   "tag": "h2",
+   "en": "2. The same ₩10 million in the S&amp;P 500"
+  },
+  {
+   "id": 51,
+   "tag": "p",
+   "en": "\n            A simplified comparison: ₩10 million, 7% a year, ten years, no sales in between. After ten years the value is\n            <strong>₩19.67 million</strong> (10 × 1.07<sup>10</sup>).\n          "
+  },
+  {
+   "id": 52,
+   "tag": "caption",
+   "en": "After-tax S&P 500 outcome by account"
+  },
+  {
+   "id": 53,
+   "tag": "th",
+   "en": "Account"
+  },
+  {
+   "id": 54,
+   "tag": "th",
+   "en": "Tax calculation"
+  },
+  {
+   "id": 55,
+   "tag": "th",
+   "en": "After tax"
+  },
+  {
+   "id": 56,
+   "tag": "th",
+   "en": "Including the credit"
+  },
+  {
+   "id": 57,
+   "tag": "td",
+   "en": "<strong>Pension savings</strong>"
+  },
+  {
+   "id": 58,
+   "tag": "td",
+   "en": "19.67 × 5.5% = ₩1.08m"
+  },
+  {
+   "id": 59,
+   "tag": "td",
+   "en": "₩18.59m"
+  },
+  {
+   "id": 60,
+   "tag": "td",
+   "en": "<strong>₩20.08m</strong>"
+  },
+  {
+   "id": 61,
+   "tag": "td",
+   "en": "<strong>ISA</strong>"
+  },
+  {
+   "id": 62,
+   "tag": "td",
+   "en": "(9.67 − 2.0) × 9.9% = ₩0.76m"
+  },
+  {
+   "id": 63,
+   "tag": "td",
+   "en": "<strong>₩18.91m</strong>"
+  },
+  {
+   "id": 64,
+   "tag": "td",
+   "en": "₩18.91m"
+  },
+  {
+   "id": 65,
+   "tag": "td",
+   "en": "<strong>Ordinary account</strong>"
+  },
+  {
+   "id": 66,
+   "tag": "td",
+   "en": "(9.67 − 2.5) × 22% = ₩1.58m"
+  },
+  {
+   "id": 67,
+   "tag": "td",
+   "en": "₩18.09m"
+  },
+  {
+   "id": 68,
+   "tag": "td",
+   "en": "₩18.09m"
+  },
+  {
+   "id": 69,
+   "tag": "div",
+   "en": "The pension column adds the ₩1,485,000 credit on ₩9 million at 16.5%. Fees, FX and tax on interim distributions are excluded from this simple model."
+  },
+  {
+   "id": 70,
+   "tag": "p",
+   "en": "\n            Same product, same return, and <strong>₩1.99 million apart after tax</strong> (₩18.09m → ₩20.08m) — 20 points of\n            the principal. Two more effects sit on top.\n          "
+  },
+  {
+   "id": 71,
+   "tag": "li",
+   "en": "<strong>Dividend reinvestment</strong> — in a pension account or ISA no tax is taken from the dividend, so all of it reinvests. Over ten years that compounds too."
+  },
+  {
+   "id": 72,
+   "tag": "li",
+   "en": "<strong>Rebalancing</strong> — selling a winner in an ordinary account to resize triggers 22% each time. In a tax-advantaged account you can rebalance freely."
+  },
+  {
+   "id": 73,
+   "tag": "p",
+   "en": "\n            The cautions matter as well. A pension account is <strong>locked until 55</strong> and withdrawing early incurs\n            16.5% other income tax. The credit only comes back if <strong>you have income tax to offset</strong>. Closing an\n            ISA before maturity treats the tax-free allowance as already used.\n          "
+  },
+  {
+   "id": 74,
+   "tag": "h2",
+   "en": "3. A bitcoin spot ETF has nowhere to go"
+  },
+  {
+   "id": 75,
+   "tag": "p",
+   "en": "\n            Here the comparison stops. <strong>A bitcoin spot ETF cannot be bought in Korea.</strong> The facts as of\n            December 2026:\n          "
+  },
+  {
+   "id": 76,
+   "tag": "caption",
+   "en": "Korean rules affecting bitcoin ETFs"
+  },
+  {
+   "id": 77,
+   "tag": "th",
+   "en": "Item"
+  },
+  {
+   "id": 78,
+   "tag": "th",
+   "en": "Status"
+  },
+  {
+   "id": 79,
+   "tag": "th",
+   "en": "Basis"
+  },
+  {
+   "id": 80,
+   "tag": "td",
+   "en": "Korea-listed bitcoin spot ETF"
+  },
+  {
+   "id": 81,
+   "tag": "td",
+   "en": "<strong>None</strong>"
+  },
+  {
+   "id": 82,
+   "tag": "td",
+   "en": "Capital Markets Act does not admit crypto as an underlying asset"
+  },
+  {
+   "id": 83,
+   "tag": "td",
+   "en": "Buying a US spot ETF via a Korean broker"
+  },
+  {
+   "id": 84,
+   "tag": "td",
+   "en": "<strong>Not permitted</strong>"
+  },
+  {
+   "id": 85,
+   "tag": "td",
+   "en": "Financial Services Commission position, 11 January 2024"
+  },
+  {
+   "id": 86,
+   "tag": "td",
+   "en": "US bitcoin futures ETF"
+  },
+  {
+   "id": 87,
+   "tag": "td",
+   "en": "Allowed"
+  },
+  {
+   "id": 88,
+   "tag": "td",
+   "en": "Futures intermediation is not restricted"
+  },
+  {
+   "id": 89,
+   "tag": "td",
+   "en": "Shares of crypto-related companies"
+  },
+  {
+   "id": 90,
+   "tag": "td",
+   "en": "Allowed"
+  },
+  {
+   "id": 91,
+   "tag": "td",
+   "en": "The underlying is equity"
+  },
+  {
+   "id": 92,
+   "tag": "td",
+   "en": "Buying directly on a Korean exchange"
+  },
+  {
+   "id": 93,
+   "tag": "td",
+   "en": "Allowed"
+  },
+  {
+   "id": 94,
+   "tag": "td",
+   "en": "Under the Virtual Asset User Protection Act"
+  },
+  {
+   "id": 95,
+   "tag": "td",
+   "en": "Spot ETF legislation"
+  },
+  {
+   "id": 96,
+   "tag": "td",
+   "en": "Pending in the Assembly"
+  },
+  {
+   "id": 97,
+   "tag": "td",
+   "en": "Not passed as of December 2026"
+  },
+  {
+   "id": 98,
+   "tag": "div",
+   "en": "The government is pursuing a Capital Markets Act amendment to allow spot ETFs, but passage, listing and permission to intermediate are three separate steps."
+  },
+  {
+   "id": 99,
+   "tag": "p",
+   "en": "\n            So a pension account or ISA cannot hold a bitcoin spot ETF, which means\n            <strong>the credit, the deferral and the 9.9% rate cannot be applied to bitcoin</strong>. Exposure has to come\n            from ① holding directly on a Korean exchange, ② a US spot ETF in an overseas brokerage account, or ③ a\n            substitute such as a futures ETF or crypto-related equities.\n          "
+  },
+  {
+   "id": 100,
+   "tag": "h2",
+   "en": "4. So what is bitcoin's tax?"
+  },
+  {
+   "id": 101,
+   "tag": "p",
+   "en": "\n            Bitcoin held directly is taxed at 22% including local tax on gains <strong>from 1 January 2029</strong> (voted\n            on 2 December 2026, not yet promulgated). The ₩2.5 million allowance, the annual netting, the three-year loss\n            carry-forward and the separate-taxation structure are set out in the\n            <a href=\"/en/guides/crypto-tax-22-percent-guide.html\">crypto tax guide</a>. Below, ₩10 million invested and then\n            sold.\n          "
+  },
+  {
+   "id": 102,
+   "tag": "caption",
+   "en": "After-tax proceeds from selling bitcoin"
+  },
+  {
+   "id": 103,
+   "tag": "th",
+   "en": "Sale price"
+  },
+  {
+   "id": 104,
+   "tag": "th",
+   "en": "Gain"
+  },
+  {
+   "id": 105,
+   "tag": "th",
+   "en": "Tax (22%)"
+  },
+  {
+   "id": 106,
+   "tag": "th",
+   "en": "After-tax profit"
+  },
+  {
+   "id": 107,
+   "tag": "td",
+   "en": "₩20 million"
+  },
+  {
+   "id": 108,
+   "tag": "td",
+   "en": "₩9.9m"
+  },
+  {
+   "id": 109,
+   "tag": "td",
+   "en": "₩1.63m"
+  },
+  {
+   "id": 110,
+   "tag": "td",
+   "en": "<strong>₩8.27m</strong>"
+  },
+  {
+   "id": 111,
+   "tag": "td",
+   "en": "₩30 million"
+  },
+  {
+   "id": 112,
+   "tag": "td",
+   "en": "₩19.9m"
+  },
+  {
+   "id": 113,
+   "tag": "td",
+   "en": "₩3.83m"
+  },
+  {
+   "id": 114,
+   "tag": "td",
+   "en": "<strong>₩16.07m</strong>"
+  },
+  {
+   "id": 115,
+   "tag": "td",
+   "en": "₩14 million"
+  },
+  {
+   "id": 116,
+   "tag": "td",
+   "en": "₩3.9m"
+  },
+  {
+   "id": 117,
+   "tag": "td",
+   "en": "₩0.31m"
+  },
+  {
+   "id": 118,
+   "tag": "td",
+   "en": "<strong>₩3.59m</strong>"
+  },
+  {
+   "id": 119,
+   "tag": "div",
+   "en": "Assumes ₩100,000 of fees and a sale after 2029. A US spot ETF's gains face the same 22% overseas-share rate with the same allowance."
+  },
+  {
+   "id": 120,
+   "tag": "p",
+   "en": "\n            The interesting part is that <strong>the rate is the same as for the S&amp;P 500</strong>: a US stock or ETF sold\n            in an ordinary account also faces 22%. Bitcoin's tax disadvantage is not the rate but\n            <strong>that it cannot sit in a deferral account, so it misses the compounding benefit</strong> — and its\n            volatility.\n          "
+  },
+  {
+   "id": 121,
+   "tag": "h2",
+   "en": "5. Volatility and recovery time"
+  },
+  {
+   "id": 122,
+   "tag": "caption",
+   "en": "Major drawdowns in the S&P 500 and Bitcoin"
+  },
+  {
+   "id": 123,
+   "tag": "th",
+   "en": "Asset"
+  },
+  {
+   "id": 124,
+   "tag": "th",
+   "en": "Major drawdowns"
+  },
+  {
+   "id": 125,
+   "tag": "th",
+   "en": "Time to recover"
+  },
+  {
+   "id": 126,
+   "tag": "td",
+   "en": "S&amp;P 500"
+  },
+  {
+   "id": 127,
+   "tag": "td",
+   "en": "About 5.5 years after the 2008 peak; about 6 months after 2020"
+  },
+  {
+   "id": 128,
+   "tag": "td",
+   "en": "Bitcoin"
+  },
+  {
+   "id": 129,
+   "tag": "td",
+   "en": "About 3 years after 2018; about 2.3 years after 2022"
+  },
+  {
+   "id": 130,
+   "tag": "div",
+   "en": "Bitcoin figures are cycle maximum drawdowns on daily closes; 2011 reached −93%. Recovery means regaining the old high."
+  },
+  {
+   "id": 131,
+   "tag": "p",
+   "en": "\n            Over ten years of compounding the S&amp;P 500 has drawn a comparatively smooth path while bitcoin has drawn\n            <strong>a path through three or more halvings of its value</strong>. The same 22% tax produces a completely\n            different result if you had to sell during an -80% stretch to fund living costs. Change the withdrawal rate in\n            the <a href=\"/en/cashflow.html?preset=btc\">cashflow calculator</a> and the difference appears in numbers.\n          "
+  },
+  {
+   "id": 132,
+   "tag": "h2",
+   "en": "6. One example of how to place them"
+  },
+  {
+   "id": 133,
+   "tag": "p",
+   "en": "\n            This is not a recommended weighting, only an example of <strong>the order to fill accounts in</strong>.\n          "
+  },
+  {
+   "id": 134,
+   "tag": "li",
+   "en": "<strong>₩9 million into pension savings</strong> — the highest credit rate. Hold an index ETF such as the S&amp;P 500 to get the deferral compounding. Only money that can stay until 55."
+  },
+  {
+   "id": 135,
+   "tag": "li",
+   "en": "<strong>ISA</strong> — Korea-listed S&amp;P 500 and dividend ETFs, for the ₩2 million tax-free allowance and 9.9% above it. Home for medium-term money and assets that need rebalancing."
+  },
+  {
+   "id": 136,
+   "tag": "li",
+   "en": "<strong>Ordinary account</strong> — bitcoin, individual stocks, overseas-listed ETFs. Tax arises on every trade, so keep turnover low."
+  },
+  {
+   "id": 137,
+   "tag": "p",
+   "en": "\n            Because bitcoin cannot go into a tax-advantaged account, <strong>its weight inside the ordinary account is the\n            whole of the risk management</strong>. The test is whether you can carry an -80% drawdown. Also remember that\n            moving an ISA balance into a pension account at maturity earns up to ₩3 million of extra credit.\n          "
+  },
+  {
+   "id": 138,
+   "tag": "h2",
+   "en": "7. Five questions before you choose"
+  },
+  {
+   "id": 139,
+   "tag": "li",
+   "en": "<strong>Can this money stay locked until 55?</strong> If not, the answer is an ISA or an ordinary account, not a pension account."
+  },
+  {
+   "id": 140,
+   "tag": "li",
+   "en": "<strong>Do you have income tax this year?</strong> The credit only refunds if there is tax to offset."
+  },
+  {
+   "id": 141,
+   "tag": "li",
+   "en": "<strong>Will you reinvest dividends?</strong> If so, a deferral account is worth much more."
+  },
+  {
+   "id": 142,
+   "tag": "li",
+   "en": "<strong>Do you need overseas-listed ETFs?</strong> If you do, the ISA drops out of the options."
+  },
+  {
+   "id": 143,
+   "tag": "li",
+   "en": "<strong>Can you take an -80% bitcoin drawdown?</strong> That question changes the outcome more than the tax rate."
+  },
+  {
+   "id": 144,
+   "tag": "h2",
+   "en": "8. Limits of this article"
+  },
+  {
+   "id": 145,
+   "tag": "li",
+   "en": "<strong>The returns are assumptions.</strong> 7% a year for the S&amp;P 500 and the bitcoin sale scenarios are not forecasts; they show the structure of the calculation."
+  },
+  {
+   "id": 146,
+   "tag": "li",
+   "en": "<strong>Tax law and rules change.</strong> ISA limits and exemptions, pension credit rates and whether bitcoin ETF intermediation is permitted all depend on legislation and regulators."
+  },
+  {
+   "id": 147,
+   "tag": "li",
+   "en": "<strong>Individual tax differs.</strong> Other income, deductions, family circumstances and whether comprehensive financial taxation applies all change the burden."
+  },
+  {
+   "id": 148,
+   "tag": "li",
+   "en": "<strong>Fees, FX and inflation are excluded.</strong> ETF expense ratios (0.14–0.25% for spot bitcoin ETFs), conversion spreads and inflation all change the result."
+  },
+  {
+   "id": 149,
+   "tag": "h3",
+   "en": "If you invest from the United States"
+  },
+  {
+   "id": 150,
+   "tag": "p",
+   "en": "\n              The constraint disappears: a US spot bitcoin ETF can be held in a self-directed IRA, and a Roth IRA would\n              make the withdrawal tax-free, so the \"no tax wrapper for bitcoin\" conclusion above does not carry over.\n              Many 401(k) menus still do not list spot crypto funds, and holding a volatile asset inside a retirement\n              account does not reduce the volatility — it only removes the tax drag.\n            "
+  },
+  {
+   "id": 151,
+   "tag": "div",
+   "en": "\n            <strong>Important</strong> — This article is for information only and is not investment or tax advice. The tax\n            treatment of the accounts and products mentioned can change and varies by individual. Check with your provider\n            and a qualified tax professional before subscribing or filing. Crypto and equity investments can lose\n            principal; every investment decision and its outcome is yours.\n          "
+  },
+  {
+   "id": 152,
+   "tag": "h3",
+   "en": "Primary sources and as-of date"
+  },
+  {
+   "id": 153,
+   "tag": "li",
+   "en": "<a href=\"https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=70819&mi=2298\" target=\"_blank\" rel=\"noopener\">National Tax Service — Financial (interest &amp; dividend) income</a>"
+  },
+  {
+   "id": 154,
+   "tag": "li",
+   "en": "<a href=\"https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7703&mi=2356\" target=\"_blank\" rel=\"noopener\">National Tax Service — withholding rates</a> (dividends 14%, 15.4% with local tax)"
+  },
+  {
+   "id": 155,
+   "tag": "li",
+   "en": "<a href=\"https://www.law.go.kr/LSW/lsLinkProc.do?joNo=009118&lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95&mode=11\" target=\"_blank\" rel=\"noopener\">Korean Law Information Center — Restriction of Special Taxation Act Art. 91-18 (ISA)</a>"
+  },
+  {
+   "id": 156,
+   "tag": "li",
+   "en": "<a href=\"https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95\" target=\"_blank\" rel=\"noopener\">Korean Law Information Center — Income Tax Act</a>"
+  },
+  {
+   "id": 157,
+   "tag": "li",
+   "en": "<a href=\"https://www.moef.go.kr/\" target=\"_blank\" rel=\"noopener\">Ministry of Economy and Finance</a> — tax amendment press releases"
+  },
+  {
+   "id": 158,
+   "tag": "p",
+   "en": "Rates and limits reflect the law and NTS guidance checked on <strong>11 December 2026</strong>. Tax law changes; verify the original text before filing or subscribing."
+  },
+  {
+   "id": 159,
+   "tag": "p",
+   "en": "<span class=\"upd\">Last updated: 2026-12-09</span><span>Educational reference only — not financial or investment advice.</span>"
+  },
+  {
+   "id": 160,
+   "tag": "h2",
+   "en": "Read next"
+  },
+  {
+   "id": 161,
+   "tag": "div",
+   "en": "\n            <a class=\"related-item\" href=\"/en/guides/dividend-tax-isa.html\"><span>GUIDE 17</span><strong>South Korea's 15.4% dividend tax, the ₩20m threshold, and ISA relief</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/dividend-etf-monthly-income.html\"><span>GUIDE 21</span><strong>$3,000 a month from dividend ETFs, after tax</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/crypto-tax-22-percent-guide.html\"><span>GUIDE 22</span><strong>South Korea's 22% crypto tax: formula, allowance and carry-forward</strong></a>\n          "
+  },
+  {
+   "id": 162,
+   "tag": "h4",
+   "en": "Contents"
+  },
+  {
+   "id": 163,
+   "tag": "li",
+   "en": "<a href=\"#structure\">1. How the three accounts are taxed</a>"
+  },
+  {
+   "id": 164,
+   "tag": "li",
+   "en": "<a href=\"#sp500\">2. The same ₩10 million in the S&P 500</a>"
+  },
+  {
+   "id": 165,
+   "tag": "li",
+   "en": "<a href=\"#btc\">3. A bitcoin spot ETF has nowhere to go</a>"
+  },
+  {
+   "id": 166,
+   "tag": "li",
+   "en": "<a href=\"#btctax\">4. So what is bitcoin's tax?</a>"
+  },
+  {
+   "id": 167,
+   "tag": "li",
+   "en": "<a href=\"#mdd\">5. Volatility and recovery time</a>"
+  },
+  {
+   "id": 168,
+   "tag": "li",
+   "en": "<a href=\"#allocation\">6. One example of how to place them</a>"
+  },
+  {
+   "id": 169,
+   "tag": "li",
+   "en": "<a href=\"#check\">7. Five questions before you choose</a>"
+  },
+  {
+   "id": 170,
+   "tag": "li",
+   "en": "<a href=\"#limits\">8. Limits of this article</a>"
+  },
+  {
+   "id": 171,
+   "tag": "p",
+   "en": "Compare a taxable, deferred and tax-free rate on the same cashflow."
+  },
+  {
+   "id": 172,
+   "tag": "p",
+   "en": "<a href=\"/en/cashflow.html?preset=tax\">Open the calculator →</a>"
+  },
+  {
+   "id": 173,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 174,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 175,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 176,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak dashboard</a>"
+  },
+  {
+   "id": 177,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 178,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 179,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 180,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 181,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 182,
+   "tag": "h4",
+   "en": "Guides"
+  },
+  {
+   "id": 183,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">All guides</a>"
+  },
+  {
+   "id": 184,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/bitcoin-mdd-bear-market.html\">Drawdown &amp; bear markets</a>"
+  },
+  {
+   "id": 185,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/200-week-moving-average.html\">200-week moving average</a>"
+  },
+  {
+   "id": 186,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/fibonacci-retracement.html\">Fibonacci retracement</a>"
+  },
+  {
+   "id": 187,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/halving-cycle-timing.html\">Halving cycle timing</a>"
+  },
+  {
+   "id": 188,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/profit-taking-playbook.html\">Staged profit taking</a>"
+  },
+  {
+   "id": 189,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 190,
+   "tag": "div",
+   "en": "\n      <span>Operator: Kim Chiyong · Data: CoinGecko, alternative.me, mempool.space, Coinbase</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">About</a></span>\n    "
+  }
+ ]
+}

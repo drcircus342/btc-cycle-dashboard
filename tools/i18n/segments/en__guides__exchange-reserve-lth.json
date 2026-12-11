@@ -1,0 +1,596 @@
+{
+ "page": "en/guides/exchange-reserve-lth.html",
+ "attrs": {
+  "title": "Exchange Reserves and Long-Term Holder Supply | BT Cycle",
+  "meta:description": "Reserves fell from 3.5M to 2.4M BTC since 2020, much of it into ETF custody. What long-term holder supply shows, and where the supply shock breaks.",
+  "meta:author": "Chiyong Kim | BitCycleLab",
+  "meta:og:title": "Exchange reserves and long-term holder supply, read properly",
+  "meta:og:description": "Reserves fell from 3.5M to 2.4M BTC since 2020, much of it into ETF custody. What long-term holder supply shows, and where the supply shock breaks.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "Exchange reserves and long-term holder supply, read properly",
+  "meta:twitter:description": "Reserves fell from 3.5M to 2.4M BTC since 2020, much of it into ETF custody. What long-term holder supply shows, and where the supply shock breaks."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Contents"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "<span class=\"brand-mark\" aria-hidden=\"true\">₿</span>BT Cycle <span class=\"brand-sub\">BTCYCLE</span>"
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "On-chain flows"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "Exchange reserves and long-term holder supply, read properly"
+  },
+  {
+   "id": 16,
+   "tag": "div",
+   "en": "\n            <span><a class=\"article-author\" href=\"/en/about.html\">Chiyong Kim | BitCycleLab</a></span><span>·</span>\n            <time datetime=\"2026-12-08\">8 December 2026</time><span>·</span>\n            <span>About 9 minutes</span>\n          "
+  },
+  {
+   "id": 17,
+   "tag": "p",
+   "en": "Last updated: 2026-12-08"
+  },
+  {
+   "id": 18,
+   "tag": "p",
+   "en": "Educational reference only — not financial or investment advice."
+  },
+  {
+   "id": 19,
+   "tag": "p",
+   "en": "\n            \"Bitcoin on exchanges is at an all-time low; supply is drying up\" appears in bear markets and bull markets\n            alike. Exchange reserves have indeed fallen since 2020, but reading that drop only as\n            <strong>long-term private holding</strong> is wrong: a large part of it moved into ETF custody. This guide sets\n            out what each of the two indicators actually tells you.\n          "
+  },
+  {
+   "id": 20,
+   "tag": "div",
+   "en": "\n            <a class=\"btn btn-sm\" href=\"/en/bottom.html#bottom-score\">See the current on-chain readings →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/guides/spot-etf-flows.html\">Read the ETF flows guide →</a>\n          "
+  },
+  {
+   "id": 21,
+   "tag": "h2",
+   "en": "1. Definitions"
+  },
+  {
+   "id": 22,
+   "tag": "p",
+   "en": "\n            <strong>Exchange reserve</strong> is the bitcoin left in wallets controlled by exchanges. It is supply that\n            can be sold immediately — the most liquid part. A falling reserve is read as falling immediate selling\n            pressure.\n          "
+  },
+  {
+   "id": 23,
+   "tag": "p",
+   "en": "\n            <strong>Long-term holder supply</strong> is the number of coins that have not moved for a set period,\n            usually 155 days. Coins that have stayed put are assumed not to be for short-term trading and are classed as\n            unlikely to sell. Coins younger than 155 days are short-term holder (STH) supply.\n          "
+  },
+  {
+   "id": 24,
+   "tag": "h2",
+   "en": "2. The actual numbers"
+  },
+  {
+   "id": 25,
+   "tag": "caption",
+   "en": "Exchange reserves and long-term holder supply at key dates"
+  },
+  {
+   "id": 26,
+   "tag": "th",
+   "en": "Metric"
+  },
+  {
+   "id": 27,
+   "tag": "th",
+   "en": "Date"
+  },
+  {
+   "id": 28,
+   "tag": "th",
+   "en": "Value"
+  },
+  {
+   "id": 29,
+   "tag": "th",
+   "en": "Note"
+  },
+  {
+   "id": 30,
+   "tag": "td",
+   "en": "Exchange reserve"
+  },
+  {
+   "id": 31,
+   "tag": "td",
+   "en": "About 3.5M BTC"
+  },
+  {
+   "id": 32,
+   "tag": "td",
+   "en": "Around 16% of supply"
+  },
+  {
+   "id": 33,
+   "tag": "td",
+   "en": "Exchange reserve"
+  },
+  {
+   "id": 34,
+   "tag": "td",
+   "en": "July 2024"
+  },
+  {
+   "id": 35,
+   "tag": "td",
+   "en": "About 3.1M BTC"
+  },
+  {
+   "id": 36,
+   "tag": "td",
+   "en": "Decline continuing"
+  },
+  {
+   "id": 37,
+   "tag": "td",
+   "en": "Exchange reserve"
+  },
+  {
+   "id": 38,
+   "tag": "td",
+   "en": "January 2025"
+  },
+  {
+   "id": 39,
+   "tag": "td",
+   "en": "About 2.7M BTC"
+  },
+  {
+   "id": 40,
+   "tag": "td",
+   "en": "Peak ETF creation period"
+  },
+  {
+   "id": 41,
+   "tag": "td",
+   "en": "Exchange reserve"
+  },
+  {
+   "id": 42,
+   "tag": "td",
+   "en": "October 2025"
+  },
+  {
+   "id": 43,
+   "tag": "td",
+   "en": "About 2.4M BTC"
+  },
+  {
+   "id": 44,
+   "tag": "td",
+   "en": "Around 11% of supply"
+  },
+  {
+   "id": 45,
+   "tag": "td",
+   "en": "Long-term holder supply"
+  },
+  {
+   "id": 46,
+   "tag": "td",
+   "en": "December 2023"
+  },
+  {
+   "id": 47,
+   "tag": "td",
+   "en": "About 14.3M BTC"
+  },
+  {
+   "id": 48,
+   "tag": "td",
+   "en": "All-time high"
+  },
+  {
+   "id": 49,
+   "tag": "td",
+   "en": "LTH → STH migration"
+  },
+  {
+   "id": 50,
+   "tag": "td",
+   "en": "Dec 2023 – Jan 2025"
+  },
+  {
+   "id": 51,
+   "tag": "td",
+   "en": "About 1.2M BTC"
+  },
+  {
+   "id": 52,
+   "tag": "td",
+   "en": "Profit taking in the bull market"
+  },
+  {
+   "id": 53,
+   "tag": "div",
+   "en": "Address labelling and entity adjustment differ by provider, which can shift these by several hundred thousand BTC."
+  },
+  {
+   "id": 54,
+   "tag": "p",
+   "en": "\n            On the face of it exchange reserves fell more than 30% in five years, from 16% of supply to 11%. That is a\n            genuine structural change. The question is <em>why</em>.\n          "
+  },
+  {
+   "id": 55,
+   "tag": "h2",
+   "en": "3. The hole in the supply-shock story"
+  },
+  {
+   "id": 56,
+   "tag": "h3",
+   "en": "The coins moved; they did not disappear"
+  },
+  {
+   "id": 57,
+   "tag": "p",
+   "en": "\n              After spot ETFs launched in January 2024, most US-listed funds chose Coinbase custody. When an ETF buys\n              bitcoin, the coin goes into an <strong>institutional custody wallet</strong>, not an exchange's customer\n              wallets. If a data provider removes those wallets from its exchange tally, the reserve falls while the\n              supply available to the market does not.\n            "
+  },
+  {
+   "id": 58,
+   "tag": "p",
+   "en": "\n              Indeed, exchange reserves plus ETF holdings have barely moved from about <strong>3 million BTC</strong> since\n              2024 — roughly what exchanges held in January 2024. Nothing shrank; its <em>character</em> changed.\n            "
+  },
+  {
+   "id": 59,
+   "tag": "p",
+   "en": "\n            The distinction matters because it changes the trade. A real supply shock would mean less sellable supply and\n            a price that pops. Custody migration means that when an ETF sees redemptions, those coins come back to the\n            market: the large ETF outflows of November 2026 are the example. Redeemed coins leave custody and become\n            liquid again.\n          "
+  },
+  {
+   "id": 60,
+   "tag": "h2",
+   "en": "4. How to read long-term holder supply"
+  },
+  {
+   "id": 61,
+   "tag": "p",
+   "en": "\n            Long-term holder supply is used to locate the cycle's <strong>position</strong>.\n          "
+  },
+  {
+   "id": 62,
+   "tag": "li",
+   "en": "<strong>Supply rising</strong> — old coins are staying put, so selling pressure is low. Common in the late stages of a decline or a sideways market."
+  },
+  {
+   "id": 63,
+   "tag": "li",
+   "en": "<strong>Supply falling</strong> — long-term holders are taking profit. Concentrated in the middle and late parts of a bull market."
+  },
+  {
+   "id": 64,
+   "tag": "li",
+   "en": "<strong>The ratio (LTH ÷ STH)</strong> — the relative size of the two groups. Rising means long-term holding dominates; falling means short-term trading does."
+  },
+  {
+   "id": 65,
+   "tag": "p",
+   "en": "\n            After peaking at 14.3M BTC in December 2023, about 1.2M BTC moved from long-term to short-term holders by\n            January 2025 — a distribution similar in size to late 2017 and early 2021. In both of those cases demand was\n            then exhausted and price went sideways or down.\n          "
+  },
+  {
+   "id": 66,
+   "tag": "h2",
+   "en": "5. How to use them"
+  },
+  {
+   "id": 67,
+   "tag": "h3",
+   "en": "① Watch share and direction, not the absolute number"
+  },
+  {
+   "id": 68,
+   "tag": "p",
+   "en": "\n            Total supply grows over time, so 2.4M BTC means something different in 2020 and in 2026. Look at the share of\n            supply and the direction over the past three months.\n          "
+  },
+  {
+   "id": 69,
+   "tag": "h3",
+   "en": "② Add exchange and ETF holdings together"
+  },
+  {
+   "id": 70,
+   "tag": "p",
+   "en": "\n            When you see a headline that exchange reserves fell, check how much ETF holdings rose over the same period. If\n            the two move by similar amounts, liquidity is unchanged.\n          "
+  },
+  {
+   "id": 71,
+   "tag": "h3",
+   "en": "③ Watch for the LTH reversal"
+  },
+  {
+   "id": 72,
+   "tag": "p",
+   "en": "\n            In a decline, long-term holder supply turning back up reads as selling being exhausted. That reversal has often\n            appeared months before the low.\n          "
+  },
+  {
+   "id": 73,
+   "tag": "h2",
+   "en": "6. In this cycle"
+  },
+  {
+   "id": 74,
+   "tag": "p",
+   "en": "\n            Through the decline after the October 2025 peak, long-term holder supply turned back up. The large ETF\n            outflows of November 2026 came alongside short-term holder capitulation. That combination resembles late 2018\n            and late 2022 — except that this time there is a new channel, ETFs, which may delay the point at which outflows\n            stop.\n          "
+  },
+  {
+   "id": 75,
+   "tag": "h2",
+   "en": "7. Cautions and limits"
+  },
+  {
+   "id": 76,
+   "tag": "li",
+   "en": "<strong>Address labels are estimates.</strong> Exchange wallets are inferred, and new wallets can be missed."
+  },
+  {
+   "id": 77,
+   "tag": "li",
+   "en": "<strong>Self-custody is invisible.</strong> An individual moving to a hardware wallet and an institution moving to custody look the same."
+  },
+  {
+   "id": 78,
+   "tag": "li",
+   "en": "<strong>Derivatives are excluded.</strong> Perpetual futures and options positions do not appear in on-chain quantities."
+  },
+  {
+   "id": 79,
+   "tag": "li",
+   "en": "<strong>155 days is a convention.</strong> Some providers use 150 days or six months."
+  },
+  {
+   "id": 80,
+   "tag": "li",
+   "en": "<strong>The indicators do not give causes.</strong> Whether a fall in reserves is accumulation or relocation needs cross-checking."
+  },
+  {
+   "id": 81,
+   "tag": "h2",
+   "en": "8. What to check now"
+  },
+  {
+   "id": 82,
+   "tag": "p",
+   "en": "\n            The order: ① is the sum of exchange plus ETF holdings falling, ② has long-term holder supply turned to a\n            rising trend, ③ are <a href=\"/en/guides/spot-etf-flows.html\">ETF net outflows</a> stopping, ④ is the\n            <a href=\"/en/guides/mvrv-z-score.html\">MVRV Z-Score</a> at bottom levels. Treat it as a meaningful signal\n            only when at least three of the four point the same way.\n          "
+  },
+  {
+   "id": 83,
+   "tag": "div",
+   "en": "\n            <strong>Important</strong> — This article is analysis for information only and not a recommendation to buy or\n            sell any asset. On-chain figures depend on address labelling and aggregation; the values here are reference\n            values from public sources. Crypto assets can lose their entire value; every decision is yours.\n          "
+  },
+  {
+   "id": 84,
+   "tag": "p",
+   "en": "<span class=\"upd\">Last updated: 2026-12-08</span><span>Educational reference only — not financial or investment advice.</span>"
+  },
+  {
+   "id": 85,
+   "tag": "h2",
+   "en": "Read next"
+  },
+  {
+   "id": 86,
+   "tag": "div",
+   "en": "\n            <a class=\"related-item\" href=\"/en/guides/spot-etf-flows.html\"><span>GUIDE 09</span><strong>How to read Bitcoin spot ETF flows</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/mvrv-z-score.html\"><span>GUIDE 06</span><strong>MVRV Z-Score: how it is calculated, and how to read it</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/puell-multiple.html\"><span>GUIDE 03</span><strong>The Puell Multiple: miner revenue and the capitulation zone</strong></a>\n          "
+  },
+  {
+   "id": 87,
+   "tag": "h4",
+   "en": "Contents"
+  },
+  {
+   "id": 88,
+   "tag": "li",
+   "en": "<a href=\"#what\">1. Definitions</a>"
+  },
+  {
+   "id": 89,
+   "tag": "li",
+   "en": "<a href=\"#numbers\">2. The actual numbers</a>"
+  },
+  {
+   "id": 90,
+   "tag": "li",
+   "en": "<a href=\"#supply-shock\">3. The hole in the supply-shock story</a>"
+  },
+  {
+   "id": 91,
+   "tag": "li",
+   "en": "<a href=\"#lth\">4. How to read long-term holder supply</a>"
+  },
+  {
+   "id": 92,
+   "tag": "li",
+   "en": "<a href=\"#how-to-use\">5. How to use them</a>"
+  },
+  {
+   "id": 93,
+   "tag": "li",
+   "en": "<a href=\"#this-cycle\">6. In this cycle</a>"
+  },
+  {
+   "id": 94,
+   "tag": "li",
+   "en": "<a href=\"#limits\">7. Cautions and limits</a>"
+  },
+  {
+   "id": 95,
+   "tag": "li",
+   "en": "<a href=\"#checklist\">8. What to check now</a>"
+  },
+  {
+   "id": 96,
+   "tag": "p",
+   "en": "Pair it with demand: ETF flows, stablecoin supply and the fear gauge."
+  },
+  {
+   "id": 97,
+   "tag": "p",
+   "en": "<a href=\"/en/guides/spot-etf-flows.html\">Read the ETF flows guide →</a>"
+  },
+  {
+   "id": 98,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 99,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 100,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 101,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak dashboard</a>"
+  },
+  {
+   "id": 102,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 103,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 104,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 105,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 106,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 107,
+   "tag": "h4",
+   "en": "Guides"
+  },
+  {
+   "id": 108,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">All guides</a>"
+  },
+  {
+   "id": 109,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/bitcoin-mdd-bear-market.html\">Drawdown &amp; bear markets</a>"
+  },
+  {
+   "id": 110,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/200-week-moving-average.html\">200-week moving average</a>"
+  },
+  {
+   "id": 111,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/fibonacci-retracement.html\">Fibonacci retracement</a>"
+  },
+  {
+   "id": 112,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/halving-cycle-timing.html\">Halving cycle timing</a>"
+  },
+  {
+   "id": 113,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/profit-taking-playbook.html\">Staged profit taking</a>"
+  },
+  {
+   "id": 114,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 115,
+   "tag": "div",
+   "en": "\n      <span>Operator: Kim Chiyong · Data: CoinGecko, alternative.me, mempool.space, Coinbase</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">About</a></span>\n    "
+  }
+ ]
+}

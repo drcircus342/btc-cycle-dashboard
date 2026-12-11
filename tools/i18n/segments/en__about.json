@@ -1,0 +1,412 @@
+{
+ "page": "en/about.html",
+ "attrs": {
+  "title": "About, Data Sources &amp; Editorial Standards | BT Cycle",
+  "meta:description": "Who runs BT Cycle, how live data is fetched and verified, which public sources are used, how often values are reviewed, and the site's editorial standards and investment disclaimer.",
+  "meta:og:title": "About, Data Sources &amp; Editorial Standards | BT Cycle",
+  "meta:og:description": "Operator, data sources, verification method, review cadence and editorial standards.",
+  "meta:og:site_name": "BT Cycle"
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "<span class=\"brand-mark\" aria-hidden=\"true\">₿</span>BT Cycle <span class=\"brand-sub\">BTCYCLE</span>"
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "About"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "About BT Cycle"
+  },
+  {
+   "id": 16,
+   "tag": "p",
+   "en": "\n        A free tool and set of explainers for reading the Bitcoin cycle in numbers.\n        Instead of saying \"this is the bottom\", the goal is a screen where you can run the calculation yourself.\n      "
+  },
+  {
+   "id": 17,
+   "tag": "h2",
+   "en": "What the site does"
+  },
+  {
+   "id": 18,
+   "tag": "p",
+   "en": "\n        BT Cycle is a <strong>free web tool</strong> that shows Bitcoin's cycle indicators (power-law rainbow, 200-week\n        moving average, Mayer Multiple, MVRV Z-Score, Pi Cycle) together with the current price, the drawdown from the\n        all-time high (MDD), a comparison of past bear markets and Fibonacci targets on one screen. No account, app or\n        payment is needed, and every calculation runs in your browser.\n      "
+  },
+  {
+   "id": 19,
+   "tag": "p",
+   "en": "\n        The guides explain how each indicator is calculated and <strong>where it can go wrong</strong>.\n        The site does not present price targets or tell you when to buy.\n      "
+  },
+  {
+   "id": 20,
+   "tag": "h2",
+   "en": "Operator"
+  },
+  {
+   "id": 21,
+   "tag": "p",
+   "en": "\n        BT Cycle is a personal project run by <strong>Kim Chiyong</strong>. It calculates price and on-chain data\n        fetched from public APIs so that anyone can check the numbers themselves, and it states its formulas and the\n        limits of the data alongside the results. There is no investment advisory or financial business registration\n        behind the site, and no such service is offered.\n      "
+  },
+  {
+   "id": 22,
+   "tag": "caption",
+   "en": "Site operator information"
+  },
+  {
+   "id": 23,
+   "tag": "th",
+   "en": "Operator"
+  },
+  {
+   "id": 24,
+   "tag": "td",
+   "en": "Kim Chiyong (individual)"
+  },
+  {
+   "id": 25,
+   "tag": "th",
+   "en": "Site"
+  },
+  {
+   "id": 26,
+   "tag": "td",
+   "en": "bitcyclelab.com — BT Cycle (비트사이클)"
+  },
+  {
+   "id": 27,
+   "tag": "th",
+   "en": "Contact"
+  },
+  {
+   "id": 28,
+   "tag": "td",
+   "en": "<a href=\"mailto:drcircus@gmail.com\">drcircus@gmail.com</a>"
+  },
+  {
+   "id": 29,
+   "tag": "th",
+   "en": "Business model"
+  },
+  {
+   "id": 30,
+   "tag": "td",
+   "en": "Free tools and articles, funded by advertising"
+  },
+  {
+   "id": 31,
+   "tag": "th",
+   "en": "Advisory status"
+  },
+  {
+   "id": 32,
+   "tag": "td",
+   "en": "No investment advisory or financial registration · no paid signals, stock picks or managed trading"
+  },
+  {
+   "id": 33,
+   "tag": "h2",
+   "en": "Editorial standards"
+  },
+  {
+   "id": 34,
+   "tag": "li",
+   "en": "<strong>Calculations are public.</strong> Every formula and weight is published in the guides and can be changed on screen."
+  },
+  {
+   "id": 35,
+   "tag": "li",
+   "en": "<strong>Numbers come with a source.</strong> Historical prices and drawdowns are compiled from public data, and the basis (intraday or close) is labelled."
+  },
+  {
+   "id": 36,
+   "tag": "li",
+   "en": "<strong>Limits are stated.</strong> We write about when indicators failed and how lagging they are, not only when they worked."
+  },
+  {
+   "id": 37,
+   "tag": "li",
+   "en": "<strong>Inputs stay empty when unknown.</strong> Indicators with no free API are not pre-filled with made-up values; they count toward the score only after you enter them. Values that can be computed from reference data — the 200-week MA multiple, MVRV Z-Score and Pi Cycle ratio — are filled from the site dataset refreshed once a day, with the reference date shown."
+  },
+  {
+   "id": 38,
+   "tag": "li",
+   "en": "<strong>Ads stay out of the way.</strong> No ad placement hides the text or invites a mistaken click."
+  },
+  {
+   "id": 39,
+   "tag": "li",
+   "en": "<strong>Errors get fixed.</strong> Report a wrong number through the <a href=\"/contact.html\">contact page</a>; it is checked, corrected and the revision date is recorded."
+  },
+  {
+   "id": 40,
+   "tag": "h2",
+   "en": "How data is verified and refreshed"
+  },
+  {
+   "id": 41,
+   "tag": "li",
+   "en": "<strong>Live values come straight from public APIs.</strong> Price from CoinGecko, Fear &amp; Greed from alternative.me, hashrate and difficulty from mempool.space, moving averages and volume computed from Coinbase daily candles. Your browser requests them directly and recalculates every 60 seconds."
+  },
+  {
+   "id": 42,
+   "tag": "li",
+   "en": "<strong>Missing values are shown, not hidden.</strong> If a source fails, the last confirmed value and its timestamp are labelled <em>last value</em>, and the page names which source is late."
+  },
+  {
+   "id": 43,
+   "tag": "li",
+   "en": "<strong>Data and code are published together.</strong> The backtest dataset and the script that builds it sit in the same repository as the weights and thresholds."
+  },
+  {
+   "id": 44,
+   "tag": "li",
+   "en": "<strong>Regular review.</strong> Prices and indicators refresh on every page load; cycle reference points such as the ATH and cycle low, and the reference articles, are re-checked <strong>at least monthly</strong>, with the revision date recorded here and in the affected article."
+  },
+  {
+   "id": 45,
+   "tag": "h2",
+   "en": "Data sources"
+  },
+  {
+   "id": 46,
+   "tag": "li",
+   "en": "\n          <strong>Live prices</strong> — <a href=\"https://www.coingecko.com/\" target=\"_blank\" rel=\"noopener\">CoinGecko</a> public API\n          (<span class=\"mono\">/coins/markets</span>, <span class=\"mono\">/simple/price</span>) and CoinPaprika for dominance fallback. Free endpoints can be delayed or rate-limited.\n        "
+  },
+  {
+   "id": 47,
+   "tag": "li",
+   "en": "\n          <strong>Backtest history</strong> — <a href=\"https://www.bitstamp.net/api/v2/ohlc/btcusd/\" target=\"_blank\" rel=\"noopener\">Bitstamp BTC/USD daily candles</a> grouped into weekly closes from January 2015; USD/KRW conversion uses\n          <a href=\"https://www.frankfurter.app/\" target=\"_blank\" rel=\"noopener\">ECB reference rates</a>. The dataset (<span class=\"mono\">assets/data/btc-history.json</span>) and builder (<span class=\"mono\">tools/build-btc-history.py</span>) are public.\n        "
+  },
+  {
+   "id": 48,
+   "tag": "li",
+   "en": "\n          <strong>Network data</strong> — hashrate and difficulty adjustment from <a href=\"https://mempool.space/\" target=\"_blank\" rel=\"noopener\">mempool.space</a>; Fear &amp; Greed from <a href=\"https://alternative.me/crypto/fear-and-greed-index/\" target=\"_blank\" rel=\"noopener\">alternative.me</a>.\n        "
+  },
+  {
+   "id": 49,
+   "tag": "li",
+   "en": "\n          <strong>Cycle charts (rainbow, 200-week, Mayer, MVRV Z, Pi Cycle)</strong> —\n          computed from daily <span class=\"mono\">PriceUSD</span>, <span class=\"mono\">CapMrktCurUSD</span> and <span class=\"mono\">CapMVRVCur</span> in the\n          <a href=\"https://community-api.coinmetrics.io/v4/timeseries/asset-metrics\" target=\"_blank\" rel=\"noopener\">CoinMetrics Community API</a>.\n          Realized cap is market cap ÷ MVRV; the MVRV Z-Score divides by the standard deviation of all daily market caps up to that day.\n          On the chart, green marks Z at or below 0 (the cheap, bottom zone), orange marks the 2-3 sell-review band, red marks 3 and above\n          (strong overheating), and green dots mark the lowest daily Z of each cycle.\n          The power law rainbow fits <span class=\"mono\">log10(P) = a + b·log10(d)</span> on days since the 2009-01-03 genesis and moves that same line\n          9, 27, 45, 63 and 81 months along the time axis to draw six bands (the Low line is the model moved 27 months back).\n          The builder (<span class=\"mono\">tools/build-cycle-metrics.py</span>) and output (<span class=\"mono\">assets/data/cycle-metrics.json</span>) are public.\n        "
+  },
+  {
+   "id": 50,
+   "tag": "li",
+   "en": "\n          <strong>On-chain indicators</strong> — MVRV Z-Score, Puell Multiple, Pi Cycle, NUPL and funding rates are checked on public dashboards (Glassnode, Bitcoin Magazine Pro, Coinglass). Values differ slightly by provider.\n        "
+  },
+  {
+   "id": 51,
+   "tag": "p",
+   "en": "\n        If a market data API fails, the last confirmed snapshot is displayed and the page says so.\n        Do not assume any displayed value is always current.\n      "
+  },
+  {
+   "id": 52,
+   "tag": "h2",
+   "en": "Disclaimer"
+  },
+  {
+   "id": 53,
+   "tag": "p",
+   "en": "\n          <strong>Everything on this site is general information and is not the sale or purchase of a financial product, investment advice, or a solicitation.</strong>\n        "
+  },
+  {
+   "id": 54,
+   "tag": "li",
+   "en": "Prices, drawdowns and indicators may be delayed, incomplete or inaccurate and can be discontinued without notice."
+  },
+  {
+   "id": 55,
+   "tag": "li",
+   "en": "Past cycle patterns and indicator values do not predict future prices."
+  },
+  {
+   "id": 56,
+   "tag": "li",
+   "en": "Crypto assets are high-risk: you can lose your entire principal. Decisions and their outcomes are yours."
+  },
+  {
+   "id": 57,
+   "tag": "li",
+   "en": "The operator is not liable for investment losses based on the content of this site."
+  },
+  {
+   "id": 58,
+   "tag": "li",
+   "en": "Taxes, fees and exchange-rate effects are not included in the calculators."
+  },
+  {
+   "id": 59,
+   "tag": "p",
+   "en": "\n          Rights in market data belong to the providers; the site displays data within the terms of their public APIs.\n        "
+  },
+  {
+   "id": 60,
+   "tag": "h2",
+   "en": "Contact"
+  },
+  {
+   "id": 61,
+   "tag": "p",
+   "en": "\n        For data errors, corrections, or partnership questions, use the <a href=\"/contact.html\">contact page</a> or write to\n        <a href=\"mailto:drcircus@gmail.com\">drcircus@gmail.com</a>. We do not answer requests for asset picks or entry timing.\n      "
+  },
+  {
+   "id": 62,
+   "tag": "p",
+   "en": "Last updated: December 11, 2026 · Operator: Kim Chiyong"
+  },
+  {
+   "id": 63,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 64,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 65,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 66,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak dashboard</a>"
+  },
+  {
+   "id": 67,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 68,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 69,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 70,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 71,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 72,
+   "tag": "h4",
+   "en": "Site"
+  },
+  {
+   "id": 73,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">Guides</a>"
+  },
+  {
+   "id": 74,
+   "tag": "li",
+   "en": "<a href=\"/en/about.html\">About &amp; data sources</a>"
+  },
+  {
+   "id": 75,
+   "tag": "li",
+   "en": "<a href=\"/contact.html\">Contact</a>"
+  },
+  {
+   "id": 76,
+   "tag": "li",
+   "en": "<a href=\"/en/privacy.html\">Privacy policy</a>"
+  },
+  {
+   "id": 77,
+   "tag": "li",
+   "en": "<a href=\"/en/terms.html\">Terms of use</a>"
+  },
+  {
+   "id": 78,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 79,
+   "tag": "div",
+   "en": "\n      <span>Operator: Kim Chiyong · Data: CoinGecko, alternative.me, mempool.space, Coinbase</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">About</a></span>\n    "
+  }
+ ]
+}

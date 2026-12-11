@@ -1,0 +1,651 @@
+{
+ "page": "en/guides/cycle-return-multiple.html",
+ "attrs": {
+  "title": "Bitcoin Cycle Return Multiples: 567× to 8× | BT Cycle",
+  "meta:description": "Low-to-peak multiples fell from 567× to 8×, peak-to-peak from 36× to 1.8×: why they shrink, and what that does to expectations.",
+  "meta:author": "Chiyong Kim | BitCycleLab",
+  "meta:og:title": "Bitcoin cycle return multiples: 567×, 130×, 22× and 8×",
+  "meta:og:description": "Low-to-peak multiples fell from 567× to 8×, peak-to-peak from 36× to 1.8×: why they shrink, and what that does to expectations.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "Bitcoin cycle return multiples: 567×, 130×, 22× and 8×",
+  "meta:twitter:description": "Low-to-peak multiples fell from 567× to 8×, peak-to-peak from 36× to 1.8×: why they shrink, and what that does to expectations."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Contents"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "<span class=\"brand-mark\" aria-hidden=\"true\">₿</span>BT Cycle <span class=\"brand-sub\">BTCYCLE</span>"
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Cycle theory"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "Bitcoin cycle return multiples: 567×, 130×, 22× and 8×"
+  },
+  {
+   "id": 16,
+   "tag": "div",
+   "en": "\n            <span><a class=\"article-author\" href=\"/en/about.html\">Chiyong Kim | BitCycleLab</a></span><span>·</span>\n            <time datetime=\"2026-12-08\">8 December 2026</time><span>·</span>\n            <span>About 8 minutes</span>\n          "
+  },
+  {
+   "id": 17,
+   "tag": "p",
+   "en": "Last updated: 2026-12-08"
+  },
+  {
+   "id": 18,
+   "tag": "p",
+   "en": "Educational reference only — not financial or investment advice."
+  },
+  {
+   "id": 19,
+   "tag": "p",
+   "en": "\n            The \"several times over\" in \"bitcoin multiplies every four years\" has fallen sharply each cycle. From low to\n            peak the multiple went <strong>567× → 130× → 22× → 8×</strong>, and this cycle sits on the same path. This\n            guide compares the multiples on one basis, explains why they shrink, and why today's 8× can still be a bigger\n            event than the 130× of 2017.\n          "
+  },
+  {
+   "id": 20,
+   "tag": "div",
+   "en": "\n            <a class=\"btn btn-sm\" href=\"/en/halving.html\">Open the halving &amp; cycle dashboard →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/peak.html\">Open the peak dashboard →</a>\n          "
+  },
+  {
+   "id": 21,
+   "tag": "h2",
+   "en": "1. Where a multiple starts and ends"
+  },
+  {
+   "id": 22,
+   "tag": "p",
+   "en": "\n            A multiple needs a start and an end. Two conventions are common.\n          "
+  },
+  {
+   "id": 23,
+   "tag": "li",
+   "en": "<strong>Low → next peak</strong> — from a bear-market low to the following bull peak. It starts at a price you could actually have bought, so it feels closest to experience."
+  },
+  {
+   "id": 24,
+   "tag": "li",
+   "en": "<strong>Peak → next peak</strong> — comparing cycle highs, which shows how fast the market as a whole grew."
+  },
+  {
+   "id": 25,
+   "tag": "p",
+   "en": "\n            The same data gives very different answers. A low-to-peak multiple grows with the depth of the decline; a\n            peak-to-peak multiple depends on how high the previous peak was. Always state which one you mean.\n          "
+  },
+  {
+   "id": 26,
+   "tag": "h2",
+   "en": "2. Multiples across past cycles"
+  },
+  {
+   "id": 27,
+   "tag": "caption",
+   "en": "Lows, following peaks and return multiples by Bitcoin cycle"
+  },
+  {
+   "id": 28,
+   "tag": "th",
+   "en": "Period"
+  },
+  {
+   "id": 29,
+   "tag": "th",
+   "en": "Low"
+  },
+  {
+   "id": 30,
+   "tag": "th",
+   "en": "Next peak"
+  },
+  {
+   "id": 31,
+   "tag": "th",
+   "en": "Low → peak"
+  },
+  {
+   "id": 32,
+   "tag": "th",
+   "en": "Peak → peak"
+  },
+  {
+   "id": 33,
+   "tag": "td",
+   "en": "About 567×"
+  },
+  {
+   "id": 34,
+   "tag": "td",
+   "en": "About 36×"
+  },
+  {
+   "id": 35,
+   "tag": "td",
+   "en": "About 130×"
+  },
+  {
+   "id": 36,
+   "tag": "td",
+   "en": "About 17×"
+  },
+  {
+   "id": 37,
+   "tag": "td",
+   "en": "About 22×"
+  },
+  {
+   "id": 38,
+   "tag": "td",
+   "en": "About 3.5×"
+  },
+  {
+   "id": 39,
+   "tag": "td",
+   "en": "About 8.1×"
+  },
+  {
+   "id": 40,
+   "tag": "td",
+   "en": "About 1.8×"
+  },
+  {
+   "id": 41,
+   "tag": "div",
+   "en": "Intraday highs and lows; exchange differences move these by a few percent. Decimals rounded."
+  },
+  {
+   "id": 42,
+   "tag": "p",
+   "en": "\n            Low to peak fell 567 → 130 → 22 → 8.1; peak to peak fell 36 → 17 → 3.5 → 1.8. That is not coincidence but an\n            inevitable consequence of a growing market cap.\n          "
+  },
+  {
+   "id": 43,
+   "tag": "h2",
+   "en": "3. Why the multiples shrink"
+  },
+  {
+   "id": 44,
+   "tag": "p",
+   "en": "\n            First, <strong>a given multiple now needs far more money</strong>. In 2011 bitcoin's market cap was in the\n            hundreds of millions of dollars, and a few tens of billions was enough for 100×. Today the market cap is close\n            to a trillion, so 8× requires trillions of new money.\n          "
+  },
+  {
+   "id": 45,
+   "tag": "p",
+   "en": "\n            Second, <strong>the participants changed</strong>. The early market was a thin pool driven by a few\n            individuals, where small buys moved price enormously. Now ETFs, institutions and pension money offset each\n            other's buying and selling. Lower volatility and lower multiples are two faces of the same change.\n          "
+  },
+  {
+   "id": 46,
+   "tag": "p",
+   "en": "\n            Third, <strong>regulation and infrastructure matured</strong>. With leverage and derivatives, spikes and\n            crashes end faster and shallower — exactly the direction in which\n            <a href=\"/en/guides/bitcoin-mdd-bear-market.html\">drawdowns have shrunk each cycle</a>.\n          "
+  },
+  {
+   "id": 47,
+   "tag": "h2",
+   "en": "4. The illusion of scale"
+  },
+  {
+   "id": 48,
+   "tag": "h3",
+   "en": "Is 8× a disappointment?"
+  },
+  {
+   "id": 49,
+   "tag": "p",
+   "en": "\n              From the November 2022 low to the October 2025 peak, 8.1× is <strong>+714%</strong> — $10,000 became\n              $81,000. A deposit account over the same period would have turned it into about $11,000. Beside the 130× of\n              2017 it looks small, yet in absolute money it was a far larger event.\n            "
+  },
+  {
+   "id": 50,
+   "tag": "p",
+   "en": "Two illusions follow."
+  },
+  {
+   "id": 51,
+   "tag": "li",
+   "en": "<strong>Confusing the multiple with the money.</strong> Bigger market cap means smaller multiples but larger absolute gains per rally. A falling multiple does not mean a smaller market."
+  },
+  {
+   "id": 52,
+   "tag": "li",
+   "en": "<strong>Assuming percentages add up.</strong> -50% followed by +50% does not return you to the start: 100 becomes 50, then 75. Drawdown and recovery are not symmetric."
+  },
+  {
+   "id": 53,
+   "tag": "p",
+   "en": "\n            When discussing cycle returns, look at <strong>duration and drawdown together</strong>. Even on the way to 8×\n            there were several -30% corrections, and only those who sat through them received the 8×.\n          "
+  },
+  {
+   "id": 54,
+   "tag": "h2",
+   "en": "5. Why recovery got faster"
+  },
+  {
+   "id": 55,
+   "tag": "caption",
+   "en": "Time taken to recover the previous all-time high"
+  },
+  {
+   "id": 56,
+   "tag": "th",
+   "en": "Cycle"
+  },
+  {
+   "id": 57,
+   "tag": "th",
+   "en": "Drawdown"
+  },
+  {
+   "id": 58,
+   "tag": "th",
+   "en": "Time to recover the old high"
+  },
+  {
+   "id": 59,
+   "tag": "td",
+   "en": "About 1,177 days"
+  },
+  {
+   "id": 60,
+   "tag": "td",
+   "en": "About 1,080 days"
+  },
+  {
+   "id": 61,
+   "tag": "td",
+   "en": "About 847 days"
+  },
+  {
+   "id": 62,
+   "tag": "td",
+   "en": "2025–now"
+  },
+  {
+   "id": 63,
+   "tag": "td",
+   "en": "-67.6% (ongoing)"
+  },
+  {
+   "id": 64,
+   "tag": "td",
+   "en": "Not recovered"
+  },
+  {
+   "id": 65,
+   "tag": "div",
+   "en": "Intraday highs. Recovery time is the number of days from the high until that prices was reached again."
+  },
+  {
+   "id": 66,
+   "tag": "p",
+   "en": "\n            Shallower drawdowns and faster recoveries come from faster money. Opening an account and wiring funds used to\n            take days; now buying an ETF in a brokerage account brings money in within minutes. The flip side is a weaker\n            rebound, so huge multiples in a short window have become rarer.\n          "
+  },
+  {
+   "id": 67,
+   "tag": "h2",
+   "en": "6. Running a multiple scenario"
+  },
+  {
+   "id": 68,
+   "tag": "p",
+   "en": "\n            Simply extending the shrinking-multiple assumption produces the arithmetic below. <strong>This is not a\n            forecast; it is an arithmetic drill.</strong> Nobody knows where price will go.\n          "
+  },
+  {
+   "id": 69,
+   "tag": "caption",
+   "en": "Prices implied by different multiples from a $40,832 low"
+  },
+  {
+   "id": 70,
+   "tag": "th",
+   "en": "Multiple from the low"
+  },
+  {
+   "id": 71,
+   "tag": "th",
+   "en": "Implied price (low of $40,832)"
+  },
+  {
+   "id": 72,
+   "tag": "th",
+   "en": "Note"
+  },
+  {
+   "id": 73,
+   "tag": "td",
+   "en": "2×"
+  },
+  {
+   "id": 74,
+   "tag": "td",
+   "en": "About $82,000"
+  },
+  {
+   "id": 75,
+   "tag": "td",
+   "en": "Below the previous peak"
+  },
+  {
+   "id": 76,
+   "tag": "td",
+   "en": "3×"
+  },
+  {
+   "id": 77,
+   "tag": "td",
+   "en": "About $122,000"
+  },
+  {
+   "id": 78,
+   "tag": "td",
+   "en": "0.97× the previous peak"
+  },
+  {
+   "id": 79,
+   "tag": "td",
+   "en": "4×"
+  },
+  {
+   "id": 80,
+   "tag": "td",
+   "en": "About $163,000"
+  },
+  {
+   "id": 81,
+   "tag": "td",
+   "en": "8×"
+  },
+  {
+   "id": 82,
+   "tag": "td",
+   "en": "About $327,000"
+  },
+  {
+   "id": 83,
+   "tag": "td",
+   "en": "The same multiple as this cycle"
+  },
+  {
+   "id": 84,
+   "tag": "div",
+   "en": "$40,832 is the cycle low confirmed as of 5 December 2026. A lower low would lower every price in this table."
+  },
+  {
+   "id": 85,
+   "tag": "p",
+   "en": "\n            The table shows how much the assumption decides the answer: 2× and 8× differ by a factor of four. So rather\n            than answering \"what multiple is next\", it is more practical to hold <strong>several multiple scenarios and\n            check what your position looks like in each</strong>.\n          "
+  },
+  {
+   "id": 86,
+   "tag": "h2",
+   "en": "7. Cautions"
+  },
+  {
+   "id": 87,
+   "tag": "li",
+   "en": "<strong>Shrinking multiples are four observations.</strong> A tendency, not a rule, and the fifth cycle may differ."
+  },
+  {
+   "id": 88,
+   "tag": "li",
+   "en": "<strong>The anchor price changes the result.</strong> Intraday versus closing lows, and one exchange versus another, move the multiple."
+  },
+  {
+   "id": 89,
+   "tag": "li",
+   "en": "<strong>Survivorship bias applies.</strong> This table matters because bitcoin survived. Assets that vanish have no cycles."
+  },
+  {
+   "id": 90,
+   "tag": "li",
+   "en": "<strong>Future inflows are unknowable.</strong> ETF, institutional and sovereign demand are variables the past did not have."
+  },
+  {
+   "id": 91,
+   "tag": "li",
+   "en": "<strong>A multiple is not a return.</strong> Taxes, fees, FX and the opportunity cost of the holding period have to come out first."
+  },
+  {
+   "id": 92,
+   "tag": "h2",
+   "en": "8. So what to look at now"
+  },
+  {
+   "id": 93,
+   "tag": "p",
+   "en": "\n            Multiples are calculated after the fact. What you can do now is check ① the current drawdown\n            (<a href=\"/en/bottom.html#mdd\">MDD calculator</a>), ② how long it has been since the high, and ③ where that sits against\n            past recovery periods. Then decide between <a href=\"/en/guides/dca-vs-lump-sum.html\">averaging in and a lump\n            sum</a> — choose the one you can carry.\n          "
+  },
+  {
+   "id": 94,
+   "tag": "div",
+   "en": "\n            <strong>Important</strong> — This article is analysis for information only and not a recommendation to buy or\n            sell any asset. The multiples and prices are reference figures compiled from public history and neither\n            predict nor guarantee future returns. Crypto assets can lose their entire value; every decision is yours.\n          "
+  },
+  {
+   "id": 95,
+   "tag": "p",
+   "en": "<span class=\"upd\">Last updated: 2026-12-08</span><span>Educational reference only — not financial or investment advice.</span>"
+  },
+  {
+   "id": 96,
+   "tag": "h2",
+   "en": "Read next"
+  },
+  {
+   "id": 97,
+   "tag": "div",
+   "en": "\n            <a class=\"related-item\" href=\"/en/guides/bitcoin-mdd-bear-market.html\"><span>GUIDE 01</span><strong>Bitcoin MDD — drawdown from the high and what recovery takes</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/halving-cycle-etf.html\"><span>GUIDE 05</span><strong>Does the four-year halving cycle still hold in the ETF era?</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/dca-vs-lump-sum.html\"><span>GUIDE 14</span><strong>DCA vs lump sum: which wins in a Bitcoin bear market?</strong></a>\n          "
+  },
+  {
+   "id": 98,
+   "tag": "h4",
+   "en": "Contents"
+  },
+  {
+   "id": 99,
+   "tag": "li",
+   "en": "<a href=\"#how-to-count\">1. Where a multiple starts and ends</a>"
+  },
+  {
+   "id": 100,
+   "tag": "li",
+   "en": "<a href=\"#table\">2. Multiples across past cycles</a>"
+  },
+  {
+   "id": 101,
+   "tag": "li",
+   "en": "<a href=\"#why\">3. Why the multiples shrink</a>"
+  },
+  {
+   "id": 102,
+   "tag": "li",
+   "en": "<a href=\"#feeling\">4. The illusion of scale</a>"
+  },
+  {
+   "id": 103,
+   "tag": "li",
+   "en": "<a href=\"#recovery\">5. Why recovery got faster</a>"
+  },
+  {
+   "id": 104,
+   "tag": "li",
+   "en": "<a href=\"#next\">6. Running a multiple scenario</a>"
+  },
+  {
+   "id": 105,
+   "tag": "li",
+   "en": "<a href=\"#limits\">7. Cautions</a>"
+  },
+  {
+   "id": 106,
+   "tag": "li",
+   "en": "<a href=\"#checklist\">8. So what to look at now</a>"
+  },
+  {
+   "id": 107,
+   "tag": "p",
+   "en": "The peak dashboard converts multiples from this cycle's low into prices."
+  },
+  {
+   "id": 108,
+   "tag": "p",
+   "en": "<a href=\"/en/peak.html\">Open the peak dashboard →</a>"
+  },
+  {
+   "id": 109,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 110,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 111,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 112,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak dashboard</a>"
+  },
+  {
+   "id": 113,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 114,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 115,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 116,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 117,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 118,
+   "tag": "h4",
+   "en": "Guides"
+  },
+  {
+   "id": 119,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">All guides</a>"
+  },
+  {
+   "id": 120,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/bitcoin-mdd-bear-market.html\">Drawdown &amp; bear markets</a>"
+  },
+  {
+   "id": 121,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/200-week-moving-average.html\">200-week moving average</a>"
+  },
+  {
+   "id": 122,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/fibonacci-retracement.html\">Fibonacci retracement</a>"
+  },
+  {
+   "id": 123,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/halving-cycle-timing.html\">Halving cycle timing</a>"
+  },
+  {
+   "id": 124,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/profit-taking-playbook.html\">Staged profit taking</a>"
+  },
+  {
+   "id": 125,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 126,
+   "tag": "div",
+   "en": "\n      <span>Operator: Kim Chiyong · Data: CoinGecko, alternative.me, mempool.space, Coinbase</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">About</a></span>\n    "
+  }
+ ]
+}

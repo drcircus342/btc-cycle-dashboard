@@ -1,0 +1,531 @@
+{
+ "page": "en/guides/fibonacci-retracement.html",
+ "attrs": {
+  "title": "Bitcoin Fibonacci Retracement Calculator: 0.382 &amp; 0.618 | BT Cycle",
+  "meta:description": "The Fibonacci formula, a worked example on the 2025 high and 2026 low, why 0.618 is the most watched level, and the limits of the tool.",
+  "meta:author": "Chiyong Kim | BitCycleLab",
+  "meta:og:title": "How to use the Fibonacci retracement calculator",
+  "meta:og:description": "The Fibonacci formula, a worked example on the 2025 high and 2026 low, why 0.618 is the most watched level, and the limits of the tool.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "How to use the Fibonacci retracement calculator",
+  "meta:twitter:description": "The Fibonacci formula, a worked example on the 2025 high and 2026 low, why 0.618 is the most watched level, and the limits of the tool."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Contents"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "<span class=\"brand-mark\" aria-hidden=\"true\">₿</span>BT Cycle <span class=\"brand-sub\">BTCYCLE</span>"
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Technical analysis"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "How to use the Fibonacci retracement calculator"
+  },
+  {
+   "id": 16,
+   "tag": "div",
+   "en": "\n            <span><a class=\"article-author\" href=\"/en/about.html\">Chiyong Kim | BitCycleLab</a></span><span>·</span>\n            <time datetime=\"2026-12-09\">9 December 2026</time><span>·</span>\n            <span>About 8 minutes</span>\n          "
+  },
+  {
+   "id": 17,
+   "tag": "p",
+   "en": "Last updated: 2026-12-09"
+  },
+  {
+   "id": 18,
+   "tag": "p",
+   "en": "Educational reference only — not financial or investment advice."
+  },
+  {
+   "id": 19,
+   "tag": "p",
+   "en": "\n            Fibonacci retracement divides the fall between a high and a low by <strong>0.236, 0.382, 0.5, 0.618 and\n            0.786</strong> to produce rebound targets and support levels. The arithmetic —\n            <span class=\"mono\">low + (high − low) × ratio</span> — is simple enough for a school pupil. The hard part is\n            <strong>where you draw the lines</strong>. This guide covers the formula, a worked example with real Bitcoin\n            numbers, and how far the tool can be trusted.\n          "
+  },
+  {
+   "id": 20,
+   "tag": "div",
+   "en": "\n            <a class=\"btn btn-sm\" href=\"/en/bottom.html#fibonacci\">Open the Fibonacci calculator →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/guides/bitcoin-mdd-bear-market.html\">Check the low with MDD →</a>\n          "
+  },
+  {
+   "id": 21,
+   "tag": "h2",
+   "en": "1. From the sequence to retracement"
+  },
+  {
+   "id": 22,
+   "tag": "p",
+   "en": "\n            1, 1, 2, 3, 5, 8, 13, 21, 34… — each number is the sum of the two before it. The ratio of neighbouring terms\n            converges on 1.618 (the golden ratio), and of terms two apart on 0.618. Technical analysis's \"Fibonacci\n            retracement\" began with the observation that a proportion found in nature also shows up in prices people set.\n          "
+  },
+  {
+   "id": 23,
+   "tag": "p",
+   "en": "Five ratios do most of the work."
+  },
+  {
+   "id": 24,
+   "tag": "li",
+   "en": "<strong>0.236</strong> — a shallow pullback; a pause in a strong trend"
+  },
+  {
+   "id": 25,
+   "tag": "li",
+   "en": "<strong>0.382</strong> — a normal correction; less than half the move given back"
+  },
+  {
+   "id": 26,
+   "tag": "li",
+   "en": "<strong>0.5</strong> — exactly half; not a Fibonacci number, but conventionally used with them"
+  },
+  {
+   "id": 27,
+   "tag": "li",
+   "en": "<strong>0.618</strong> — the golden ratio; the most quoted rebound and support zone"
+  },
+  {
+   "id": 28,
+   "tag": "li",
+   "en": "<strong>0.786</strong> — a deep correction; the zone where a trend change is suspected"
+  },
+  {
+   "id": 29,
+   "tag": "h2",
+   "en": "2. The formula is two lines"
+  },
+  {
+   "id": 30,
+   "tag": "p",
+   "en": "For a <strong>rebound target</strong> after a decline, measure upward from the low."
+  },
+  {
+   "id": 31,
+   "tag": "p",
+   "en": "Rebound target = low + (high − low) × ratio"
+  },
+  {
+   "id": 32,
+   "tag": "p",
+   "en": "For <strong>support</strong> in a decline, measure downward from the high."
+  },
+  {
+   "id": 33,
+   "tag": "p",
+   "en": "Support = high − (high − low) × ratio"
+  },
+  {
+   "id": 34,
+   "tag": "p",
+   "en": "\n            The key is that (high − low) — <strong>the width of the move</strong> — is the same in both. Because the same\n            width is multiplied by different ratios, the 0.382 rebound level and the 0.618 support level often land on\n            the same price from opposite directions.\n          "
+  },
+  {
+   "id": 35,
+   "tag": "h2",
+   "en": "3. Worked with real Bitcoin numbers"
+  },
+  {
+   "id": 36,
+   "tag": "p",
+   "en": "\n            Take the October 2025 high of <strong>$126,080</strong> and the low confirmed on 5 December 2026 of\n            <strong>$40,832</strong>. The width of the move is 126,080 − 40,832 = <strong>$85,248</strong>.\n          "
+  },
+  {
+   "id": 37,
+   "tag": "caption",
+   "en": "Fibonacci levels for a high of $126,080 and a low of $40,832"
+  },
+  {
+   "id": 38,
+   "tag": "th",
+   "en": "Ratio"
+  },
+  {
+   "id": 39,
+   "tag": "th",
+   "en": "Rebound target (from the low)"
+  },
+  {
+   "id": 40,
+   "tag": "th",
+   "en": "Support (from the high)"
+  },
+  {
+   "id": 41,
+   "tag": "th",
+   "en": "Meaning"
+  },
+  {
+   "id": 42,
+   "tag": "td",
+   "en": "Shallow retracement"
+  },
+  {
+   "id": 43,
+   "tag": "td",
+   "en": "First target"
+  },
+  {
+   "id": 44,
+   "tag": "td",
+   "en": "Midpoint (the crossover)"
+  },
+  {
+   "id": 45,
+   "tag": "td",
+   "en": "<strong>0.618</strong>"
+  },
+  {
+   "id": 46,
+   "tag": "td",
+   "en": "<strong>$93,515</strong>"
+  },
+  {
+   "id": 47,
+   "tag": "td",
+   "en": "<strong>$73,397</strong>"
+  },
+  {
+   "id": 48,
+   "tag": "td",
+   "en": "<strong>Golden zone</strong>"
+  },
+  {
+   "id": 49,
+   "tag": "td",
+   "en": "Deep retracement"
+  },
+  {
+   "id": 50,
+   "tag": "div",
+   "en": "Example calculated on 5 December 2026. The calculators convert to KRW at the live rate."
+  },
+  {
+   "id": 51,
+   "tag": "p",
+   "en": "\n            The table shows a neat property: <strong>the 0.382 rebound level ($73,397) and the 0.618 support level are the\n            same price</strong>. That is arithmetically inevitable (1 − 0.618 = 0.382). It is why people speak of the\n            \"0.382–0.618 zone\", and why price often decides direction inside it.\n          "
+  },
+  {
+   "id": 52,
+   "tag": "p",
+   "en": "\n            With price at $47,184, reaching the 0.236 target takes about +29%, the 0.382 about +56% and the 0.618 about\n            +98%. On paper that looks attractive; there is no guarantee any of them is reached. Fibonacci levels are\n            <strong>candidate points, not forecasts</strong>.\n          "
+  },
+  {
+   "id": 53,
+   "tag": "h2",
+   "en": "4. Why 0.618 gets all the attention"
+  },
+  {
+   "id": 54,
+   "tag": "p",
+   "en": "\n            First, <strong>self-fulfilment</strong>. Many traders run the same calculation and place orders at the same\n            place, so buying and selling really does cluster there. Price sometimes responds because the indicator is\n            watched, not because the indicator is right.\n          "
+  },
+  {
+   "id": 55,
+   "tag": "p",
+   "en": "\n            Second, <strong>the risk maths is convenient</strong>. A rebound to 0.618 has retraced close to two thirds of\n            the decline, which counts as a meaningful rally even in a downtrend. Taking some profit there and leaving the\n            rest to the trend is a widely used pattern.\n          "
+  },
+  {
+   "id": 56,
+   "tag": "p",
+   "en": "\n            Third, <strong>it overlaps easily</strong>. A 0.618 level that coincides with previous resistance, the 200-day\n            moving average or a round number ($100,000, say) is more credible. In practice, look for\n            <strong>several reasons landing on one price</strong> rather than one line.\n          "
+  },
+  {
+   "id": 57,
+   "tag": "h2",
+   "en": "5. The order to do it in"
+  },
+  {
+   "id": 58,
+   "tag": "li",
+   "en": "<strong>Pick a meaningful high and low.</strong> Any random high just adds lines. Use cycle highs and lows, or the clear start and end of a move."
+  },
+  {
+   "id": 59,
+   "tag": "li",
+   "en": "<strong>Watch only 0.382, 0.5 and 0.618.</strong> Drawing all five mostly increases the illusion that \"it always lands somewhere\"."
+  },
+  {
+   "id": 60,
+   "tag": "li",
+   "en": "<strong>Check for overlap.</strong> Is volume, previous support or resistance, or a moving average in the same zone?"
+  },
+  {
+   "id": 61,
+   "tag": "li",
+   "en": "<strong>Decide what invalidates the idea first.</strong> The invalidation price comes before the target."
+  },
+  {
+   "id": 62,
+   "tag": "h3",
+   "en": "Extensions exist too"
+  },
+  {
+   "id": 63,
+   "tag": "p",
+   "en": "\n              Once a retracement passes 100%, ratios such as 1.272 and 1.618 are used as \"extensions\" — targets after a\n              new high. They are candidate points as well, not probabilities. At the start, the five retracement levels\n              are enough.\n            "
+  },
+  {
+   "id": 64,
+   "tag": "h2",
+   "en": "6. Limits you must know"
+  },
+  {
+   "id": 65,
+   "tag": "li",
+   "en": "<strong>Change the anchors and every number changes.</strong> A high of $126,080 instead of $126,296 moves targets by hundreds of dollars."
+  },
+  {
+   "id": 66,
+   "tag": "li",
+   "en": "<strong>In a downtrend a rebound can end early.</strong> Failing even the 0.382 and rolling over is common."
+  },
+  {
+   "id": 67,
+   "tag": "li",
+   "en": "<strong>More levels produce more hindsight confidence.</strong> Wherever price stops, some line can be said to have caught it."
+  },
+  {
+   "id": 68,
+   "tag": "li",
+   "en": "<strong>Fees and taxes are not in the maths.</strong> Touching a target and making a profit are different things."
+  },
+  {
+   "id": 69,
+   "tag": "h2",
+   "en": "7. Summary"
+  },
+  {
+   "id": 70,
+   "tag": "p",
+   "en": "\n            Fibonacci retracement is <strong>simple to calculate and transparent about its inputs</strong>. Put in the\n            same high and low and everyone gets the same numbers, which makes it a useful anchor when emotions are loud:\n            \"where did I think the target was?\" The number is not a promise from the market. To work out this cycle's\n            levels, enter the high and low in the <a href=\"/en/bottom.html#fibonacci\">Fibonacci calculator</a>; it returns the\n            levels and the distance from the current price.\n          "
+  },
+  {
+   "id": 71,
+   "tag": "p",
+   "en": "<span class=\"upd\">Last updated: 2026-12-09</span><span>Educational reference only — not financial or investment advice.</span>"
+  },
+  {
+   "id": 72,
+   "tag": "div",
+   "en": "\n            <strong>Important</strong> — This article is for information only and does not recommend buying or selling at\n            any price. Fibonacci levels are reference points derived from past price movement and do not predict future\n            prices. Every decision and its outcome are yours.\n          "
+  },
+  {
+   "id": 73,
+   "tag": "h2",
+   "en": "Read next"
+  },
+  {
+   "id": 74,
+   "tag": "div",
+   "en": "\n            <a class=\"related-item\" href=\"/en/guides/bitcoin-mdd-bear-market.html\"><span>GUIDE 01</span><strong>Bitcoin MDD — drawdown from the high and what recovery takes</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/profit-taking-playbook.html\"><span>GUIDE 05</span><strong>A three-stage plan for taking profit</strong></a>\n            <a class=\"related-item\" href=\"/en/bottom.html#fibonacci\"><span>TOOL</span><strong>Open the Fibonacci calculator</strong></a>\n          "
+  },
+  {
+   "id": 75,
+   "tag": "h4",
+   "en": "Contents"
+  },
+  {
+   "id": 76,
+   "tag": "li",
+   "en": "<a href=\"#origin\">1. Sequence and retracement</a>"
+  },
+  {
+   "id": 77,
+   "tag": "li",
+   "en": "<a href=\"#formula\">2. The formula</a>"
+  },
+  {
+   "id": 78,
+   "tag": "li",
+   "en": "<a href=\"#example\">3. A worked example</a>"
+  },
+  {
+   "id": 79,
+   "tag": "li",
+   "en": "<a href=\"#why-618\">4. Why 0.618</a>"
+  },
+  {
+   "id": 80,
+   "tag": "li",
+   "en": "<a href=\"#how-to-use\">5. The order</a>"
+  },
+  {
+   "id": 81,
+   "tag": "li",
+   "en": "<a href=\"#limits\">6. Limits</a>"
+  },
+  {
+   "id": 82,
+   "tag": "li",
+   "en": "<a href=\"#summary\">7. Summary</a>"
+  },
+  {
+   "id": 83,
+   "tag": "p",
+   "en": "All five levels, plus the distance from the current price."
+  },
+  {
+   "id": 84,
+   "tag": "p",
+   "en": "<a href=\"/en/bottom.html#fibonacci\">Open the calculator →</a>"
+  },
+  {
+   "id": 85,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 86,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 87,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 88,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak dashboard</a>"
+  },
+  {
+   "id": 89,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 90,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 91,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 92,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 93,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 94,
+   "tag": "h4",
+   "en": "Guides"
+  },
+  {
+   "id": 95,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">All guides</a>"
+  },
+  {
+   "id": 96,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/bitcoin-mdd-bear-market.html\">Drawdown &amp; bear markets</a>"
+  },
+  {
+   "id": 97,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/200-week-moving-average.html\">200-week moving average</a>"
+  },
+  {
+   "id": 98,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/fibonacci-retracement.html\">Fibonacci retracement</a>"
+  },
+  {
+   "id": 99,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/halving-cycle-timing.html\">Halving cycle timing</a>"
+  },
+  {
+   "id": 100,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/profit-taking-playbook.html\">Staged profit taking</a>"
+  },
+  {
+   "id": 101,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 102,
+   "tag": "div",
+   "en": "\n      <span>Operator: Kim Chiyong · Data: CoinGecko, alternative.me, mempool.space, Coinbase</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">About</a></span>\n    "
+  }
+ ]
+}

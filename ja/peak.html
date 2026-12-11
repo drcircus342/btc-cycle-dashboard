@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>ビットコイン天井ダッシュボード：過熱スコア・サイクル倍率・フィボナッチ | BT Cycle</title>
+<meta name="description" content="7つの指標から過熱スコア（0〜100）を出し、サイクル倍率による目標価格、フィボナッチ拡張、段階的利確シミュレーターを同じ画面に。無料・登録不要です。">
+<meta name="keywords" content="ビットコイン 天井, 過熱スコア, MVRV, プエル, NUPL, パイサイクル, 200週MA, フィボナッチ拡張, 段階的利確, ビットコイン サイクル">
+<meta name="author" content="キム・チヨン（金致鎔） | BT Cycle 運営">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/ja/peak.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/peak.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/peak.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/peak.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/peak.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/peak.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="ビットコイン天井ダッシュボード：過熱スコアと目標価格 | BT Cycle">
+<meta property="og:description" content="7つの加重指標、サイクル倍率、フィボナッチ拡張、段階的利確シミュレーターを1画面に。">
+<meta property="og:url" content="https://www.bitcyclelab.com/ja/peak.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bitcoin Peak Overheating Dashboard">
+<meta name="twitter:description" content="A 0–100 overheat score from MVRV, Puell, Pi Cycle, the 200W MA, the Fear &amp; Greed Index, NUPL and funding, with cycle targets, Fibonacci extensions and a staged profit-taking calculator.">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="preconnect" href="https://api.coingecko.com" crossorigin>
+<link rel="preconnect" href="https://api.alternative.me" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.bitcyclelab.com/ja/#website",
+      "url": "https://www.bitcyclelab.com/ja/",
+      "name": "BT Cycle",
+      "inLanguage": "ja",
+      "description": "Free Bitcoin cycle dashboards and calculators"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.bitcyclelab.com/ja/peak.html#app",
+      "name": "Bitcoin Peak Overheating Dashboard",
+      "url": "https://www.bitcyclelab.com/ja/peak.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "A weighted 0–100 overheating score from seven market and on-chain indicators (not a statistical probability), a cycle-multiple target simulator, Fibonacci extensions, gold and bitcoin price curves overlaid cycle by cycle, a BTC/gold ratio and gold market-share peak simulator, and a staged profit-taking simulator.",
+      "featureList": [
+        "Seven-indicator weighted overheating score",
+        "Coverage count and last-updated time",
+        "Cycle multiple targets",
+        "Fibonacci extension targets",
+        "Gold and bitcoin price curves overlaid cycle by cycle, with the lag between their highs and where today sits",
+        "BTC/gold ratio and gold market-share peak simulator",
+        "Staged profit-taking simulator"
+      ],
+      "author": {
+        "@id": "https://www.bitcyclelab.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.bitcyclelab.com/ja/#website"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.bitcyclelab.com/#person",
+      "name": "Chiyong Kim",
+      "alternateName": "김치용",
+      "url": "https://www.bitcyclelab.com/ja/about.html",
+      "jobTitle": "Operator, BT Cycle"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/ja/peak.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bitcoin Peak Indicators",
+          "item": "https://www.bitcyclelab.com/ja/peak.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I check today's Fear & Greed reading?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two of the seven indicators — the Fear & Greed Index and the 200-week MA multiple — load automatically from alternative.me and price data. They refresh when the page opens, and a stale value is shown with the time it was last confirmed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the overheating score calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each of seven indicators is mapped to a 0–100 score over its own range and weighted: MVRV Z-Score 20, Puell Multiple 14, Pi Cycle Top ratio 14, 200-week MA multiple 14, NUPL 14, Fear & Greed 12 and funding 12. Indicators left empty are excluded and the remaining weights are rescaled to 100, so the page shows how many indicators the score used. A score near 100 means conditions are close to the combinations seen at past peaks; it is not a statistically calibrated probability or a buy/sell signal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What did the score read at past peaks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On the same model, roughly 100 in December 2017, 92 in November 2021 and 65 in October 2025. 2025 shows a peak can form without the indicators getting as hot, so no single score can confirm a top."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the MVRV and Pi Cycle values live?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not in real time. The MVRV Z-Score, the Pi Cycle ratio and the 200-week MA multiple come from the site’s reference data, refreshed once a day from the latest daily close; the Fear & Greed index is fetched from a public API when the page loads. Puell, NUPL and funding have no free public API, so those fields start empty and stay out of the score until you enter a value."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where does the 3× cycle multiple come from?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Low-to-peak multiples were about 567× in 2011, 130× in 2015, 22.1× in 2018 and 8.1× in 2022 — shrinking each cycle. The tool offers conservative 2×, base 3× and bull 4× scenarios to reflect that trend."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the 1.618 Fibonacci extension calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Low + (previous high − low) × 1.618. With a high of $126,080 and a low of $40,832: 40,832 + 85,248 × 1.618 = $178,763. Unlike a retracement, an extension puts targets above the previous high."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I trust the calculator output?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It calculates conditions that were often present at past peaks plus your own assumptions; it does not forecast price. Indicator values differ by provider and update slowly. Decisions and their consequences are yours."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ja/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="メインメニュー">
+      <a href="/ja/">ダッシュボード</a>
+      <a href="/ja/bottom.html">底値</a>
+      <a href="/ja/peak.html">天井</a>
+      <a href="/ja/halving.html">半減期</a>
+      <a href="/en/strategies.html">戦略</a>
+      <a href="/en/altcoins.html">アルトコイン</a>
+      <a href="/ja/cashflow.html">キャッシュフロー</a>
+      <a href="/en/why-bitcoin.html">ビットコイン入門</a>
+      <a href="/en/guides/">ガイド</a>
+      <a href="/ja/about.html">このサイト</a>
+      <a href="/contact.html">お問い合わせ</a>
+    </nav>
+    <div class="lang-switch" aria-label="言語"><a href="https://www.bitcyclelab.com/peak.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/peak.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/peak.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="https://www.bitcyclelab.com/ja/peak.html" hreflang="ja" lang="ja" aria-label="日本語" aria-current="true" class="is-active">JA</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">ビットコイン天井ダッシュボード</span>
+      <h1>ビットコインが<span class="hl">サイクルの天井</span>にどれだけ近いかを測る</h1>
+      <p class="hero-lead">7つのオンチェーン・市場指標を1つのスコアに重み付けし、いま市場がどれだけ熱いかを見ます。サイクル倍率、フィボナッチ拡張の目標値、段階的利確シミュレーターも同じ画面に。</p>
+      <div class="cf-hero-facts"><span class="cf-fact">7指標を<strong>加重</strong></span> <span class="cf-fact">恐怖強欲・200週MA・MVRV・パイサイクルは<strong>自動</strong></span> <span class="cf-fact">プエル・NUPL・ファンディングは<strong>手入力</strong></span> <span class="cf-fact">入力値は<strong>端末に保存</strong></span> <span class="cf-fact">金×BTCの<strong>天井シミュレーター</strong></span></div>
+    </div>
+  </section>
+
+  <section class="section" id="score">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 · 過熱スコア</span>
+          <h2>天井までの道のどこにいるか</h2>
+          <p>指標が熱いほどスコアが高く、組み合わせが過去の天井に近づきます。</p>
+        </div>
+        <a class="btn btn-sm" href="/en/guides/">指標の手引き →</a>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card pk-score-card">
+          <div class="result-label">過熱スコア · 0〜100</div>
+          <div class="pk-score-num"><span id="pkScore">9</span><small>/ 100</small><span class="badge pk-cov-badge" id="pkCoverageBadge" hidden>一部データ</span></div>
+          <p class="pk-score-min" id="pkScoreMin" hidden>参考スコアを出すには少なくとも4つの指標を入力してください。現在は<b id="pkScoreMinN">4/7指標</b>だけが埋まっています。下のプエル・NUPL・ファンディングを追加してください。</p>
+          <div class="pk-verdict is-1" id="pkVerdict">底値 / 積立</div>
+          <p class="bs-caveat"><strong>統計的な確率でも売買シグナルでもありません</strong> — 今日が過去の天井で見られた過熱状態にどれだけ似ているかを0〜100で示します。</p>
+          <p class="pk-coverage" id="pkCoverage">4/7を使用 · 3つは未入力のため除外</p>
+          <p class="pk-coverage-warn" id="pkCoverageWarn" role="status">一部: 4/7指標 — 過去の天井（7指標）と直接は比較できません</p>
+
+          <div class="pk-meter" role="img" aria-label="Overheating score gauge" id="pkMeter">
+            <div class="pk-meter-pin" id="pkMeterPin" style="left:9%"></div>
+          </div>
+          <div class="pk-meter-scale"><span>0 · 底値</span><span class="pk-ms-mid">25</span><span>50</span><span class="pk-ms-mid">75</span><span>100 · 天井</span></div>
+
+          <p class="small muted mt-2 mb-0" id="pkScoreDesc">過熱シグナルはほぼありません。天井というより底値の議論に近い状態です。</p>
+          <p class="pk-src-note">恐怖強欲指数、200週MA比、MVRV Zスコア、パイサイクル比率は自動で読み込まれ、プエル・NUPL・ファンディングは入力が必要です。<strong>空欄の指標はスコアから除外</strong>され、残りのウェイトは100に再配分されます。</p>
+
+          <div class="pk-ref">
+            <div class="k">同じモデルで見た過去の天井のスコア（7指標すべて）</div>
+            <div class="pk-ref-chips"><span>2017.12 <strong id="pkRef2017">100</strong></span> <span>2021.11 <strong id="pkRef2021">92</strong></span> <span>2025.10 <strong id="pkRef2025">65</strong></span></div>
+            <p class="small muted mb-0">過去3つの天井はいずれも7指標すべてを入力して採点しました。今日のスコアは入力済みの指標だけで計算されるため、プエル・NUPL・ファンディングを埋めてから比較してください。2025年は指標がそこまで熱くなくても天井ができることを示しており、1つのスコアで天井は確認できません。</p>
+          </div>
+        </div>
+
+        <div class="card pk-now">
+          <div class="pk-now-row"><span class="pk-now-label">ビットコイン価格</span> <span class="pk-now-value" id="pkPriceUsd">$47,010</span> <span class="pk-now-sub" id="pkPriceKrw">₩62,314,583 · 1USD = ₩1,326</span></div>
+
+          <div class="pk-now-row"><span class="pk-now-label">史上最高値から</span> <span class="pk-now-value down" id="pkAthGap">-62.7%</span> <span class="pk-now-sub">ATH $126,080（2025.10.06）· 回復には<strong id="pkRecover">+168.2%</strong>が必要</span></div>
+
+          <div class="pk-now-row">
+            <span class="pk-now-label">予測した天井への進捗</span>
+            <span class="pk-now-value" id="pkProgress">39.5%</span>
+            <span class="pk-now-sub" id="pkTargetText">目標 $122,496 · 上値余地 +153%</span>
+            <div class="gauge" aria-hidden="true">
+              <div class="gauge-track"><div class="gauge-fill" id="pkProgressFill" style="width:40%"></div></div>
+            </div>
+          </div>
+
+          <div class="pk-now-foot"><span class="data-status" id="pkStatus"><i class="dot stale"></i><span id="pkStatusText">参照データ（最後に取得できた値）· 2026.12.10 終値</span></span> <span class="tiny muted">高値から <span id="pkSinceAth">431</span> 日</span></div>
+          <p class="small muted mt-1 mb-0">予測した天井は下の<a href="#multiple">サイクル倍率</a>から計算しています。</p>
+        </div>
+      </div>
+
+      <!-- SNS share bar (Instagram 1:1 · wide · Threads · Facebook) -->
+      <div class="sns-share" data-sns="peak"></div>
+
+      <div class="card mt-2">
+        <div class="pk-editor-head">
+          <div>
+            <h3>7つの指標を調整する</h3>
+            <p class="small muted">確認済みの値を入力するかスライダーを動かすと、スコアはすぐに更新されます。空欄のままにするとその指標は<strong>未入力</strong>としてスコアから除外されます。</p>
+          </div>
+          <span class="badge" id="pkSourceBadge">自動 4 · 入力 0 · 未入力 3</span>
+        </div>
+
+        <div id="pkIndicators"><div class="pk-ind" data-ind="mvrv"><div class="pk-ind-head"><div class="pk-ind-name">MVRV Zスコア<span class="pk-tag pk-tag-auto" data-tag="mvrv">自動</span></div><div class="pk-ind-val"><input class="input" id="ind-mvrv" type="number" inputmode="decimal" min="-1.5" max="9" step="0.01" value="-0.14" placeholder="自動" aria-label="MVRV Zスコアの値"><span class="unit">Z</span></div></div><div class="pk-ind-range"><input type="range" id="rng-mvrv" min="-1.5" max="9" step="0.01" value="-0.14" aria-label="MVRV Zスコアを調整"><span class="pk-ind-pts" id="pts-mvrv">2.1 / 20点</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">寄与</span><div class="pk-ind-track"><i id="bar-mvrv" style="width:10.8%"></i></div></div><div class="pk-ind-foot"><span id="hint-mvrv">自動 -0.14（MVRV Zスコア）· 2026.12.10 終値</span><span class="pk-ind-src"><a href="/en/guides/mvrv-z-score.html">計算方法</a> · <a href="https://www.bitcoinmagazinepro.com/charts/mvrv-zscore/" target="_blank" rel="noopener noreferrer">値を確認</a></span></div></div><div class="pk-ind is-empty" data-ind="puell"><div class="pk-ind-head"><div class="pk-ind-name">プエル・マルチプル<span class="pk-tag pk-tag-empty" data-tag="puell">未入力 · 除外</span></div><div class="pk-ind-val"><input class="input" id="ind-puell" type="number" inputmode="decimal" min="0.2" max="6" step="0.1" value="" placeholder="未入力" aria-label="プエル・マルチプルの値"><span class="unit">×</span></div></div><div class="pk-ind-range"><input type="range" id="rng-puell" min="0.2" max="6" step="0.1" value="0.2" aria-label="プエル・マルチプルを調整"><span class="pk-ind-pts" id="pts-puell">除外</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">寄与</span><div class="pk-ind-track"><i id="bar-puell" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-puell">0.5以下は投げ売り · 4以上は過熱</span><span class="pk-ind-src"><a href="/en/guides/puell-multiple.html">計算方法</a> · <a href="https://www.bitcoinmagazinepro.com/charts/puell-multiple/" target="_blank" rel="noopener noreferrer">値を確認</a></span></div></div><div class="pk-ind" data-ind="pi"><div class="pk-ind-head"><div class="pk-ind-name">パイサイクル・トップ比率<span class="pk-tag pk-tag-auto" data-tag="pi">自動</span></div><div class="pk-ind-val"><input class="input" id="ind-pi" type="number" inputmode="decimal" min="0.2" max="1.2" step="0.01" value="0.51" placeholder="自動" aria-label="Pi Cycle Top ratio value"></div></div><div class="pk-ind-range"><input type="range" id="rng-pi" min="0.2" max="1.2" step="0.01" value="0.51" aria-label="パイサイクル・トップ比率を調整"><span class="pk-ind-pts" id="pts-pi">2.6 / 14点</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">寄与</span><div class="pk-ind-track"><i id="bar-pi" style="width:18.3%"></i></div></div><div class="pk-ind-foot"><span id="hint-pi">自動 0.51 · パイ乖離 -49.0% · 2026.12.10 終値</span><span class="pk-ind-src"><a href="/en/guides/pi-cycle-bottom.html">計算方法</a> · <a href="https://www.bitcoinmagazinepro.com/charts/pi-cycle-top-indicator/" target="_blank" rel="noopener noreferrer">値を確認</a></span></div></div><div class="pk-ind" data-ind="ma"><div class="pk-ind-head"><div class="pk-ind-name">200週MAに対する価格<span class="pk-tag pk-tag-auto" data-tag="ma">自動</span></div><div class="pk-ind-val"><input class="input" id="ind-ma" type="number" inputmode="decimal" min="0.3" max="6" step="0.05" value="0.69" placeholder="自動" aria-label="200週MAに対する価格"><span class="unit">×</span></div></div><div class="pk-ind-range"><input type="range" id="rng-ma" min="0.3" max="6" step="0.05" value="0.69" aria-label="200週MA比を調整"><span class="pk-ind-pts" id="pts-ma">0.7 / 14点</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">寄与</span><div class="pk-ind-track"><i id="bar-ma" style="width:4.7%"></i></div></div><div class="pk-ind-foot"><span id="hint-ma">200週MA $68,544 · 自動計算（CoinMetrics 1,400日）· 3倍以上で過熱</span><span class="pk-ind-src"><a href="/en/guides/200-week-moving-average.html">計算方法</a> · <button class="pk-auto-btn" type="button" id="auto-ma">自動 0.69×</button></span></div></div><div class="pk-ind" data-ind="fng"><div class="pk-ind-head"><div class="pk-ind-name">恐怖強欲指数<span class="pk-tag pk-tag-auto" data-tag="fng">自動</span></div><div class="pk-ind-val"><input class="input" id="ind-fng" type="number" inputmode="decimal" min="0" max="100" step="1" value="5" placeholder="自動" aria-label="Fear &amp; Greed Index value"></div></div><div class="pk-ind-range"><input type="range" id="rng-fng" min="0" max="100" step="1" value="5" aria-label="恐怖強欲指数を調整"><span class="pk-ind-pts" id="pts-fng">0.0 / 12点</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">寄与</span><div class="pk-ind-track"><i id="bar-fng" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-fng">自動 · 5（極度の恐怖）· 12/9</span><span class="pk-ind-src"><a href="/en/guides/fear-greed-index.html">計算方法</a> · <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer">値を確認</a> · <button class="pk-auto-btn" type="button" id="auto-fng">自動 5</button></span></div></div><div class="pk-ind is-empty" data-ind="nupl"><div class="pk-ind-head"><div class="pk-ind-name">NUPL（長期保有者の含み益）<span class="pk-tag pk-tag-empty" data-tag="nupl">未入力 · 除外</span></div><div class="pk-ind-val"><input class="input" id="ind-nupl" type="number" inputmode="decimal" min="-0.5" max="1" step="0.01" value="" placeholder="未入力" aria-label="NUPL（長期保有者の利益）の値"></div></div><div class="pk-ind-range"><input type="range" id="rng-nupl" min="-0.5" max="1" step="0.01" value="-0.5" aria-label="NUPLを調整"><span class="pk-ind-pts" id="pts-nupl">除外</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">寄与</span><div class="pk-ind-track"><i id="bar-nupl" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-nupl">0以下は投げ売り · 0.75以上は過熱（LTH-SOPRも概ね一致）</span><span class="pk-ind-src"><a href="https://www.bitcoinmagazinepro.com/charts/relative-unrealized-profit--loss/" target="_blank" rel="noopener noreferrer">値を確認</a></span></div></div><div class="pk-ind is-empty" data-ind="funding"><div class="pk-ind-head"><div class="pk-ind-name">先物ファンディング（8時間）<span class="pk-tag pk-tag-empty" data-tag="funding">未入力 · 除外</span></div><div class="pk-ind-val"><input class="input" id="ind-funding" type="number" inputmode="decimal" min="-0.05" max="0.2" step="0.005" value="" placeholder="未入力" aria-label="先物ファンディングの値（8時間）"><span class="unit">%</span></div></div><div class="pk-ind-range"><input type="range" id="rng-funding" min="-0.05" max="0.2" step="0.005" value="-0.05" aria-label="先物ファンディングを調整"><span class="pk-ind-pts" id="pts-funding">除外</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">寄与</span><div class="pk-ind-track"><i id="bar-funding" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-funding">0.05%以上はロングの過熱 · 年率およそ50%</span><span class="pk-ind-src"><a href="https://www.coinglass.com/FundingRate" target="_blank" rel="noopener noreferrer">値を確認</a></span></div></div></div>
+
+        <div class="pk-model-note"><strong>ウェイト</strong> — MVRV Zスコア 20 · プエル・マルチプル 14 · パイサイクル比率 14 · 200週MA比 14 · NUPL 14 · 恐怖強欲 12 · ファンディング 12 = 100。<span class="muted">各指標はそれぞれのレンジで0〜100に変換してから重み付けします。空欄の指標は除外され、残りのウェイトは100に再配分されます。これは比較用のスコアで、確率ではありません。</span></div>
+      </div>
+
+      <div class="mt-2">
+        <div class="table-wrap">
+          <table class="data">
+            <caption class="visually-hidden">2017年・2021年・2025年の天井での指標値と、そこから出るスコア</caption>
+            <thead>
+              <tr>
+                <th scope="col">指標</th>
+                <th scope="col">2017.12</th>
+                <th scope="col">2021.11</th>
+                <th scope="col">2025.10</th>
+                <th scope="col">このページ</th>
+              </tr>
+            </thead>
+            <tbody id="pkRefBody"><tr><td>MVRV Zスコア</td><td class="muted">9.5</td><td class="muted">7.4</td><td class="muted">3.9</td><td><strong>-0.14</strong></td></tr><tr><td>プエル・マルチプル</td><td class="muted">5.9</td><td class="muted">4.3</td><td class="muted">2.4</td><td><span class="muted">未入力</span></td></tr><tr><td>パイサイクル・トップ比率</td><td class="muted">1.08</td><td class="muted">1.05</td><td class="muted">0.95</td><td><strong>0.51</strong></td></tr><tr><td>200週MAに対する価格</td><td class="muted">15.2×</td><td class="muted">3.8×</td><td class="muted">2.3×</td><td><strong>0.7×</strong></td></tr><tr><td>恐怖強欲指数</td><td class="muted">—</td><td class="muted">84</td><td class="muted">74</td><td><strong>5</strong></td></tr><tr><td>NUPL（長期保有者の含み益）</td><td class="muted">0.92</td><td class="muted">0.83</td><td class="muted">0.65</td><td><span class="muted">未入力</span></td></tr><tr><td>先物ファンディング（8時間）</td><td class="muted">0.20%</td><td class="muted">0.05%</td><td class="muted">0.03%</td><td><span class="muted">未入力</span></td></tr></tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">過熱スコア</th>
+                <td><strong id="pkRefScore2017">100</strong></td>
+                <td><strong id="pkRefScore2021">92</strong></td>
+                <td><strong id="pkRefScore2025">65</strong></td>
+                <td id="pkRefScoreNow">9</td>
+              </tr>
+            </tfoot>
+          </table>
+          <div class="table-note">過去の天井の値は公開情報から拾った概算です。MVRVとプエルは提供元により少しずつ違います。200週MA比はBitstampの週次終値から直接計算しています（2017年 15.2×、2021年 3.8×、2025年 2.31×）。恐怖強欲指数は2018年2月から始まるため2017年は値がなく、その行のスコアは残りのウェイトで再配分しています。2021年と2025年の値は天井前後の日次最高値です（天井当日はそれぞれ75と71）。スコアは「当時より熱いか」という相対比較のためのものです。</div>
+        </div>
+        <p class="table-hint">横にスクロールすると3つの天井を比較できます →</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-fun" id="multiple">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02 · サイクル倍率</span>
+          <h2>サイクル倍率から見る次の天井</h2>
+          <p>各サイクルで安値から高値まで何倍になったかは、サイクルごとに変わってきました。その倍率を次のサイクルに当てはめます。</p>
+        </div>
+        <a class="btn btn-sm" href="/en/guides/halving-cycle-timing.html">サイクル・タイミングの手引き →</a>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data">
+          <caption class="visually-hidden">サイクルの安値・高値・倍率と、安値から高値までの期間</caption>
+          <thead>
+            <tr>
+              <th scope="col">サイクル</th>
+              <th scope="col">安値</th>
+              <th scope="col">高値</th>
+              <th scope="col">安値 → 高値</th>
+              <th scope="col">倍率</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2011 → 2013</td>
+              <td>$2.05 <span class="tiny muted">2011.11</span></td>
+              <td>$1,163 <span class="tiny muted">2013.12</span></td>
+              <td>約750日</td>
+              <td><span class="pk-mult-bar" style="width:100%"></span>567×</td>
+            </tr>
+            <tr>
+              <td>2015 → 2017</td>
+              <td>$152 <span class="tiny muted">2015.01</span></td>
+              <td>$19,783 <span class="tiny muted">2017.12</span></td>
+              <td>約1,070日</td>
+              <td><span class="pk-mult-bar" style="width:82%"></span>130×</td>
+            </tr>
+            <tr>
+              <td>2018 → 2021</td>
+              <td>$3,122 <span class="tiny muted">2018.12</span></td>
+              <td>$69,000 <span class="tiny muted">2021.11</span></td>
+              <td>約1,060日</td>
+              <td><span class="pk-mult-bar" style="width:47%"></span>22.1×</td>
+            </tr>
+            <tr>
+              <td>2022 → 2025</td>
+              <td>$15,476 <span class="tiny muted">2022.11</span></td>
+              <td>$126,080 <span class="tiny muted">2025.10</span></td>
+              <td>約1,050日</td>
+              <td><span class="pk-mult-bar" style="width:35%"></span>8.1×</td>
+            </tr>
+            <tr class="is-current">
+              <td><strong>2026 → ?</strong> <span class="badge badge-btc">進行中</span></td>
+              <td id="multLowCell">$40,832</td>
+              <td class="muted">次の天井</td>
+              <td class="muted">—</td>
+              <td class="muted">—</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="table-note">倍率は<strong>安値から高値</strong>で測ります。567×から130×、22×、8.1×への低下は、市場が大きくなるほど次の倍率に必要な資金が増えることを示しています。</div>
+      </div>
+      <p class="table-hint">横にスクロールすると期間が見られます →</p>
+
+      <div class="grid grid-2 mt-2">
+        <div class="card">
+          <div class="field-row">
+            <div class="field">
+              <label for="multLow">基準の安値（USD）</label>
+              <input class="input" id="multLow" type="number" inputmode="decimal" min="100" step="1" value="40832">
+            </div>
+            <div class="field">
+              <label for="multValue">想定倍率</label>
+              <input class="input" id="multValue" type="number" inputmode="decimal" min="1" max="50" step="0.1" value="3.0">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>プリセット</label>
+            <div class="pk-presets" role="group" aria-label="倍率のプリセット">
+              <button class="pk-preset" type="button" data-mult="2">保守的 2.0×</button>
+              <button class="pk-preset" type="button" data-mult="3">基本 3.0×</button>
+              <button class="pk-preset" type="button" data-mult="4">強気 4.0×</button>
+            </div>
+            <p class="help">過去の8〜567×よりかなり低い設定です。倍率は縮小を続けているためです。前回サイクルの8.1×を使うには、欄に8.1と入力してください。</p>
+          </div>
+
+          <div class="field">
+            <label>安値を読み込む</label>
+            <div class="pk-inline-btns">
+              <button class="btn btn-sm" id="multUseCycleLow" type="button">今回のサイクル安値（$40,832）</button>
+              <button class="btn btn-sm btn-ghost" id="multUseNow" type="button">現在価格</button>
+            </div>
+          </div>
+
+          <p class="small muted mb-0">安値が切り下がると、同じ倍率でも天井の価格は下がります。新しい安値が出たら値を更新してください。</p>
+        </div>
+
+        <div class="card">
+          <div class="result-label">予測される天井価格</div>
+          <div class="big-money" id="multTargetUsd">$122,496</div>
+          <div class="big-money-sub" id="multTargetKrw">サイクル安値の3.0×</div>
+
+          <div class="mt-2">
+            <div class="kv"><span>安値からの倍率</span><span id="multOutValue">3.0×</span></div>
+            <div class="kv"><span>現在価格からの上値余地</span><span id="multUpside">+153.1%</span></div>
+            <div class="kv"><span>目標までの差（1 BTC）</span><span id="multGap">$74,090</span></div>
+            <div class="kv"><span>目標への進捗</span><span id="multProgress">39.5%</span></div>
+          </div>
+
+          <div class="goal-banner mt-2" id="multBanner">
+            <div><strong id="multBannerTitle">基本シナリオ</strong> <span id="multBannerDesc">安値の3.0× — 前回サイクルの倍率の半分以下です。</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+      <div class="card comic-card" id="comic-share">
+        <div class="comic-head">
+          <div>
+            <span class="eyebrow">タイムカプセル（おまけ）</span>
+            <h3>この予測をコミックで残す</h3>
+            <p class="small muted mb-0" id="comicHint">倍率を変えると、場面と吹き出しも一緒に変わります。</p>
+          </div>
+          <span class="comic-tier" id="comicTier">希望ゾーン · 3.0×</span>
+        </div>
+        <div class="comic-tiers" id="comicTiers"><span data-tier="1">1.5×以下 · 冷静</span> <span data-tier="2">1.5〜2.5× · 希望</span> <span data-tier="3">2.5〜4× · 強い</span> <span data-tier="4">4×超 · ムーンショット</span></div>
+        <div class="comic-stage">
+          <canvas id="comicCanvas" width="1080" height="1080" aria-label="予測倍率に合わせて変わるコミックのプレビュー"></canvas>
+        </div>
+        <div class="comic-actions" id="comicActions">
+          <button class="btn btn-sm btn-primary" type="button" data-comic="share">画像を共有</button>
+          <button class="btn btn-sm" type="button" data-comic="square">Instagram用に1:1で保存</button>
+          <button class="btn btn-sm" type="button" data-comic="wide">横長で保存</button>
+          <button class="btn btn-sm" type="button" data-comic="threads">Threadsに投稿</button>
+          <button class="btn btn-sm" type="button" data-comic="facebook">Facebookで共有</button>
+          <button class="btn btn-sm btn-ghost" type="button" data-comic="caption">キャプションをコピー</button>
+        </div>
+        <p class="comic-note" id="comicNote" role="status" aria-live="polite"></p>
+      </div>
+
+  <section class="section" id="extension">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">03 · フィボナッチ拡張</span>
+          <h2>フィボナッチ拡張の目標値</h2>
+          <p>前回の高値とサイクル安値を入れると、1.272〜2.618の拡張水準がUSDで出ます。</p>
+        </div>
+        <a class="btn btn-sm" href="/en/guides/fibonacci-retracement.html">フィボナッチの手引き →</a>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="field-row">
+            <div class="field">
+              <label for="fibPeak">前回の高値（USD）</label>
+              <input class="input" id="fibPeak" type="number" inputmode="decimal" min="1" step="1" value="126080">
+            </div>
+            <div class="field">
+              <label for="fibLow">サイクル安値（USD）</label>
+              <input class="input" id="fibLow" type="number" inputmode="decimal" min="1" step="1" value="40832">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>拡張のセット</label>
+            <div class="seg" role="radiogroup" aria-label="拡張のセット">
+              <label><input type="radio" name="fibSet" value="main" checked><span>1.272 – 2.618</span></label>
+              <label><input type="radio" name="fibSet" value="wide"><span>3.0 · 4.236</span></label>
+            </div>
+            <p class="help">拡張 = 安値 +（高値 − 安値）× 比率。1.0が前回の高値です。</p>
+          </div>
+
+          <div class="pk-inline-btns">
+            <button class="btn btn-sm" id="fibUseCycle" type="button">今回のサイクルの値を使う</button>
+            <button class="btn btn-sm btn-ghost" id="fibReset" type="button">リセット</button>
+          </div>
+          <ul class="pk-fib-legend small muted">
+            <li><strong>1.0</strong> — 前回の高値、基準線です。</li>
+            <li><strong>1.618</strong> — 黄金比。トレンドで最もよく使われる最初の目標です。</li>
+            <li><strong>2.618</strong> — 強いサイクルでの最後の参照値になることが多い水準です。</li>
+          </ul>
+          <p class="small muted mt-2 mb-0">値はすべてUSDです。</p>
+        </div>
+
+        <div class="card">
+<div class="fib-ladder" id="fibRows"><div class="fib-row"><span class="lvl">1.272×<small>+208.4%</small></span><span class="bar" style="width:56.5%"></span><span class="price">$149,267<small>+208.4%</small></span></div><div class="fib-row"><span class="lvl">1.414×<small>+233.4%</small></span><span class="bar" style="width:61.1%"></span><span class="price">$161,373<small>+233.4%</small></span></div><div class="fib-row is-golden"><span class="lvl is-golden">1.618×<small>+269.3%</small></span><span class="bar" style="width:67.7%"></span><span class="price">$178,763<small>+269.3%</small></span></div><div class="fib-row"><span class="lvl">2×<small>+336.6%</small></span><span class="bar" style="width:80.0%"></span><span class="price">$211,328<small>+336.6%</small></span></div><div class="fib-row"><span class="lvl">2.618×<small>+445.4%</small></span><span class="bar" style="width:100.0%"></span><span class="price">$264,011<small>+445.4%</small></span></div></div>
+          <p class="small muted mt-2 mb-0" id="fibNote">1.618（黄金比）の水準は $178,763 です。拡張目標はトレンドが続く場合の参照値であり、到達を保証するものではありません。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 04 · Gold × BTC ============================ -->
+  <section class="section" id="gold-btc">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">04 · 金 × BTC</span>
+          <h2>金とビットコインから次の天井を読む</h2>
+          <p>金の高値とビットコインの高値の時間差、1BTCが何オンスの金を買えるか、ビットコインが金の時価総額のどれだけを占めるか——次の天井のための3つのゲージを1画面に。</p>
+        </div>
+        <span class="badge" id="gbGoldBadge">参照データ</span>
+      </div>
+
+      <div class="card mt-2" id="gbLag">
+        <div class="section-head">
+          <div>
+            <h3>① 金が先に動き、ビットコインが続く</h3>
+            <p class="small muted">金が新高値をつける → 安全資産と流動性への需要 → リスク選好が戻る → ビットコインが上昇。金とビットコインの価格を同じ時間軸に描き、両方の高値の間隔をチャート上に示しています。</p>
+          </div>
+        </div>
+
+        <div class="gb-now" id="gbNow">
+          <div class="gb-now-k">現在地</div>
+          <p class="gb-now-head" id="gbNowHead">—</p>
+          <div class="gb-meter">
+            <div class="gb-meter-bar"><i id="gbProgBar" style="width:0%"></i><span class="gb-meter-dot" id="gbProgDot"></span></div>
+            <div class="gb-meter-scale"><span>金の最高値 · 0日目</span><span id="gbProgMedianMark">中央値 495日</span></div>
+          </div>
+          <div class="gb-now-grid">
+            <div class="gb-now-cell is-gold"><span>金 現在</span><b id="gbProgGold">—</b><small id="gbProgGoldSub">—</small></div>
+            <div class="gb-now-cell is-btc"><span>ビットコイン 現在</span><b id="gbProgBtc">—</b><small id="gbProgBtcSub">—</small></div>
+            <div class="gb-now-cell"><span>金の最高値</span><b>$5,478</b><small>2026.01.29 終値</small></div>
+            <div class="gb-now-cell"><span>ビットコインの最高値</span><b>$126,080</b><small>2025.10.06</small></div>
+          </div>
+        </div>
+
+        <div class="gb-flow" aria-hidden="true"><span>金が新高値</span><i>→</i><span>安全資産・流動性への需要</span><i>→</i><span>リスク選好の回復</span><i>→</i><span>ビットコインの上昇</span></div>
+
+        <div class="gb-graph-head">
+          <h4>金とビットコインの価格 — サイクルごとに重ねて表示</h4>
+          <p class="small muted">金の線が金、青い線がビットコインです。各丸はその資産の高値を示し、2つの丸の間の網掛けが時間差です。</p>
+        </div>
+        <div class="seg gb-tabs" role="radiogroup" aria-label="サイクルを選ぶ" id="gbCycleTabs">
+          <label><input type="radio" name="gbCycle" value="c2011"><span>2011–13 · 820日</span></label>
+          <label><input type="radio" name="gbCycle" value="c2016"><span>2016–17 · 529日</span></label>
+          <label><input type="radio" name="gbCycle" value="c2020"><span>2020–21 · 461日</span></label>
+          <label><input type="radio" name="gbCycle" value="c2024" checked><span>2024–26 · 現在</span></label>
+        </div>
+        <div class="gb-legend" id="gbCycleLegend"></div>
+        <div class="chart-box gb-chart gb-cycle-chart" id="gbCycleChart" role="img" aria-label="サイクルごとの金とビットコインの価格曲線と、2つの高値の時間差"></div>
+        <p class="gb-cycle-line" id="gbCycleLine">—</p>
+        <ol class="gb-lag-list" id="gbLagList"></ol>
+        <p class="small muted mt-2 mb-0">チャートの価格は日次終値です。COMEX金先物（GC=F）と主要ビットコイン取引所の平均値を使っています。時間差は2つの高値の間の日数です。過去の時間差は参考のパターンであり、どのサイクルでも同じように繰り返すわけではありません。</p>
+      </div>
+      <div class="grid grid-2 mt-2">
+        <div class="card">
+          <h3>② BTC / 金 — 1BTCは何オンスか</h3>
+          <p class="small muted">過去の各天井での比率を並べれば、次の天井を金のオンスで読むことができます。</p>
+
+          <div class="field mt-2">
+            <label for="gbGoldOz">1オンスあたりの金価格（USD）</label>
+            <input class="input" id="gbGoldOz" type="number" inputmode="decimal" min="100" max="20000" step="0.01" value="3752" aria-label="1オンスあたりの金価格（USD）">
+            <p class="help" id="gbGoldSrc">CoinGeckoのPAX Gold価格を読み込み中です。</p>
+          </div>
+
+          <div class="gb-kv">
+            <div><span>現在の比率</span><b><span id="gbRatioNow">—</span> oz</b></div>
+            <div><span>2021.11 天井</span><b>36.3 oz</b></div>
+            <div><span>2025.10 天井</span><b>31.8 oz</b></div>
+          </div>
+          <p class="small muted mt-1 mb-0" id="gbRatioHint">—</p>
+
+          <div class="field mt-2">
+            <label>目標比率（1BTCあたりの金のオンス）</label>
+            <div class="seg" role="radiogroup" aria-label="目標比率">
+              <label><input type="radio" name="gbRatio" value="30" checked><span>30 oz</span></label>
+              <label><input type="radio" name="gbRatio" value="36"><span>36 oz · 2021年の天井</span></label>
+              <label><input type="radio" name="gbRatio" value="45"><span>45 oz</span></label>
+              <label><input type="radio" name="gbRatio" value="50"><span>50 oz</span></label>
+              <label><input type="radio" name="gbRatio" value="custom"><span>任意</span></label>
+            </div>
+            <input class="input mt-1" id="gbRatioCustom" type="number" inputmode="decimal" min="1" max="200" step="0.1" value="36.3" aria-label="オンス単位の任意の目標比率" hidden>
+          </div>
+
+          <div class="gb-answer">
+            <div class="gb-answer-k">目標 <b id="gbRatioTarget">30</b> oz のときのビットコイン価格</div>
+            <div class="big-money" id="gbTargetPrice">$—</div>
+            <div class="big-money-sub" id="gbTargetSub">—</div>
+          </div>
+          <p class="small muted mt-2 mb-0" id="gbFormula">比率 = ビットコイン価格 ÷ 1オンスの金価格</p>
+        </div>
+
+        <div class="card chart-card">
+          <div class="section-head">
+            <div>
+              <h3>過去のサイクル天井での比率</h3>
+              <p class="small muted">各棒は、その天井で1BTCが買えた金のオンス数です。</p>
+            </div>
+          </div>
+          <div class="chart-legend" id="gbLegend"></div>
+          <div class="chart-box gb-chart" id="gbChart" role="img" aria-label="2017年・2021年・2025年の高値と現在のBTC/金比率の棒グラフ"></div>
+          <div class="table-wrap mt-1">
+            <table class="data gb-table">
+              <thead>
+                <tr><th scope="col">時期</th><th scope="col">BTC/金</th><th scope="col">状況</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2017.12</td><td class="mono">15.6 oz</td><td>最初のメインストリーム天井</td></tr>
+                <tr><td>2021.11</td><td class="mono">36.3 oz</td><td>金に対して最も割高</td></tr>
+                <tr><td>2025.10</td><td class="mono">31.8 oz</td><td>BTC $126,080 · 金 $3,961</td></tr>
+                <tr><td>現在</td><td class="mono" id="gbRowNow">—</td><td id="gbRowNowSub">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small muted mt-1 mb-0">2017年と2021年の比率は、当時の天井でのビットコインと金の価格からの概算です。2025年10月は史上最高値 $126,080 と金 $3,961 を使っています。現在の比率は上の金価格とリアルタイムのビットコイン価格から再計算します。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2 mt-2">
+        <div class="card">
+          <h3>③ 金の時価総額に占めるビットコインの割合</h3>
+          <p class="small muted">地上の金はすべてで約21万6,000トン、6.94十億トロイオンスです。これをビットコインの時価総額と比べます。割合が上がるほど、資金が金からビットコインへ移ったことになります。</p>
+
+          <div class="gb-kv">
+            <div><span>金の時価総額</span><b id="gbGoldCap">—</b></div>
+            <div><span>ビットコインの時価総額</span><b id="gbBtcCap">—</b></div>
+            <div><span>ビットコインの割合</span><b id="gbShareNow">—</b></div>
+          </div>
+
+          <div class="gb-meter" aria-hidden="true">
+            <div class="gb-meter-bar"><i id="gbShareBar" style="width:0%"></i></div>
+            <div class="gb-meter-scale"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+          </div>
+          <p class="small muted mb-0" id="gbShareHint">—</p>
+
+          <div class="field mt-2">
+            <label>目標シェア</label>
+            <div class="gb-chips" id="gbSharePresets">
+              <button class="gb-chip is-active" type="button" data-share="10">10% · 天井水準</button>
+              <button class="gb-chip" type="button" data-share="15">15%</button>
+              <button class="gb-chip" type="button" data-share="25">25%</button>
+              <button class="gb-chip" type="button" data-share="50">50%</button>
+              <button class="gb-chip" type="button" data-share="100">金を追い抜く 100%</button>
+            </div>
+            <div class="gb-custom-row mt-1">
+              <label class="small muted" for="gbShareCustom">任意</label>
+              <input class="input" id="gbShareCustom" type="number" inputmode="decimal" min="0.1" max="500" step="0.1" placeholder="e.g. 7.5" aria-label="任意の目標シェア（％）">
+              <span class="unit">%</span>
+            </div>
+          </div>
+
+          <div class="gb-answer">
+            <div class="gb-answer-k">金の時価総額の <b id="gbShareTarget">10</b>% でのビットコイン価格</div>
+            <div class="big-money" id="gbSharePrice">$—</div>
+            <div class="big-money-sub" id="gbShareSub">—</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>金に対する割合別の価格</h3>
+          <p class="small muted">金の時価総額は上の金価格を使い、ビットコインの供給量は約 <span id="gbSupply">20.12M</span> 枚として計算します。</p>
+          <div class="table-wrap">
+            <table class="data gb-table" id="gbShareTable">
+              <thead>
+                <tr><th scope="col">金に対する割合</th><th scope="col">ビットコイン価格</th><th scope="col">現在比</th></tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="3">計算中…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small muted mt-1 mb-0">金価格が上がれば金の時価総額も増えるため、同じ割合でもビットコイン価格は変わります。</p>
+        </div>
+      </div>
+
+      <p class="small muted mt-2 mb-0">過去の比率や時価総額の比較は参照シナリオです。将来の天井を保証するものではありません。</p>
+    </div>
+  </section>
+
+  <section class="section" id="exit">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">05 · 利確</span>
+          <h2>段階的利確シミュレーター</h2>
+          <p>保有数量と3つの目標を入れると、各段階の売却額と平均売却価格が出ます。</p>
+          <p class="small muted mt-1 mb-0"><a href="/en/guides/profit-taking-playbook.html">3段階のプレイブックを読む →</a></p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="field">
+            <label for="exitQty">保有数量（BTC）</label>
+            <div class="slider-row">
+              <input type="range" id="exitQtyRange" min="0.01" max="10" step="0.01" value="1" aria-label="数量を調整">
+              <input class="input" id="exitQty" type="number" inputmode="decimal" min="0" max="1000" step="0.01" value="1">
+            </div>
+            <p class="help">小数2桁まで入力できます（例: 0.35 BTC）。</p>
+          </div>
+
+          <div class="pk-lots">
+            <div class="pk-lots-head"><span>段階</span><span>目標（USD）</span><span>比率（%）</span></div>
+            <div class="pk-lot"><span class="pk-lot-no">T1</span> <input class="input" id="exitP1" type="number" inputmode="decimal" min="1" step="100" value="150000" aria-label="第1目標"> <input class="input" id="exitW1" type="number" inputmode="numeric" min="0" max="100" step="5" value="30" aria-label="第1の比率"></div>
+            <div class="pk-lot"><span class="pk-lot-no">T2</span> <input class="input" id="exitP2" type="number" inputmode="decimal" min="1" step="100" value="180000" aria-label="第2目標"> <input class="input" id="exitW2" type="number" inputmode="numeric" min="0" max="100" step="5" value="30" aria-label="第2の比率"></div>
+            <div class="pk-lot"><span class="pk-lot-no">T3</span> <input class="input" id="exitP3" type="number" inputmode="decimal" min="1" step="100" value="220000" aria-label="第3目標"> <input class="input" id="exitW3" type="number" inputmode="numeric" min="0" max="100" step="5" value="30" aria-label="第3の比率"></div>
+          </div>
+          <p class="help" id="exitWeightNote">3つの比率の合計は<strong>90%</strong>です。残りは保有を続けます。</p>
+
+          <div class="pk-inline-btns">
+            <button class="btn btn-sm" id="exitFillFib" type="button">拡張値で埋める（1.618 · 2.0 · 2.618）</button>
+            <button class="btn btn-sm btn-ghost" id="exitReset" type="button">リセット</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="result-label">段階売却の合計売却額</div>
+          <div class="big-money" id="exitTotalUsd">$165,000</div>
+          <div class="big-money-sub" id="exitTotalKrw">平均 $183,333</div>
+
+          <div class="mt-2">
+            <div class="kv"><span>平均売却価格</span><span id="exitAvg">$183,333</span></div>
+            <div class="kv"><span>売却済み / 残り</span><span id="exitQtyOut">0.9000 / 0.1000 BTC</span></div>
+            <div class="kv"><span>残りの評価額（リアルタイム）</span><span id="exitRemainValue">$4,841</span></div>
+            <div class="kv"><span>今すべて売った場合との差</span><span id="exitVsNow">+$121,435</span></div>
+          </div>
+
+          <div class="goal-banner mt-2" id="exitBanner">
+            <div><strong id="exitBannerTitle">平均 $183,333 で90%を売却</strong> <span id="exitBannerDesc">すべての目標に到達した場合の計算です。到達しなければ実際の売却額は下がります。</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap mt-2">
+        <table class="data">
+          <caption class="visually-hidden">段階売却：目標・売却数量・売却額・全体に占める割合</caption>
+          <thead>
+            <tr>
+              <th scope="col">段階</th>
+              <th scope="col">目標</th>
+              <th scope="col">売却数量</th>
+              <th scope="col">売却額（USD）</th>
+              <th scope="col">全体に占める割合</th>
+            </tr>
+          </thead>
+          <tbody id="exitRows"><tr><td>T1</td><td>$150,000</td><td>0.3000 BTC</td><td>$45,000</td><td>27.3%</td></tr><tr><td>T2</td><td>$180,000</td><td>0.3000 BTC</td><td>$54,000</td><td>32.7%</td></tr><tr><td>T3</td><td>$220,000</td><td>0.3000 BTC</td><td>$66,000</td><td>40.0%</td></tr></tbody>
+        </table>
+        <div class="table-note">すべての目標に到達した場合の計算です。手数料・税金・為替は含みません。</div>
+      </div>
+      <p class="table-hint">横にスクロールするとすべての列が見られます →</p>
+    </div>
+  </section>
+
+  <section class="section" id="formula">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">式と読み方</span>
+          <h2>スコアと目標値の計算方法</h2>
+          <p>ウェイト、倍率、拡張の式を書き出しました。画面の数字を手で再計算できます。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>① 計算式</h3>
+          <p class="small muted mb-0">過熱スコア（入力済みの指標のみ）</p>
+          <p class="mono small">Σ(指標スコア × ウェイト) ÷ Σウェイト</p>
+          <p class="small muted mb-0">ウェイト</p>
+          <p class="mono small">MVRV 20 · プエル 14 · パイサイクル 14 ·<br>200週MA 14 · NUPL 14 · 恐怖強欲 12 · ファンディング 12</p>
+          <p class="small muted mb-0">サイクル倍率による目標</p>
+          <p class="mono small">サイクル安値 × 倍率</p>
+          <p class="small muted mb-0">フィボナッチ拡張</p>
+          <p class="mono small mb-0">安値 +（高値 − 安値）× 1.618</p>
+        </div>
+
+        <div class="card">
+          <h3>② 計算例</h3>
+          <div class="kv"><span>サイクル安値（2026.12.05）</span><span>$40,832</span></div>
+          <div class="kv"><span>3×シナリオ</span><span>$40,832 × 3 = $122,496</span></div>
+          <div class="kv"><span>1.618 拡張</span><span>40,832 + 85,248 × 1.618 = $178,763</span></div>
+          <div class="kv"><span>恐怖強欲と200週MAのみ</span><span>ウェイト26で再配分</span></div>
+          <p class="small muted mt-2 mb-0">入力する指標が少ないほど、残りのウェイトの再配分が大きくなります。スコアは必ず<strong>いくつの指標をカバーしているか</strong>と一緒に読んでください。</p>
+        </div>
+
+        <div class="card">
+          <h3>③ 読み取りが崩れる場面</h3>
+          <ul class="small muted">
+            <li><strong>2/7のスコアは、過去の天井の7/7スコアと比較できません。</strong> 残りを入力するまでは部分的な読み取りとして扱ってください。</li>
+            <li><strong>サイクル倍率は縮小を続けています。</strong> 567 → 130 → 22 → 8.1×。3×は想定であり目標ではありません。</li>
+            <li><strong>拡張水準は予測ではありません。</strong> そこで価格が止まる保証はありません。</li>
+            <li><strong>自動取得値と手入力値は時刻が異なります。</strong> スコアの隣の更新時刻を確認してください。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout mt-2">
+        <h3>次のツール</h3>
+        <p>ここがまだ底値かどうかは、<a href="/ja/bottom.html">底値類似度ダッシュボード</a>が8つの指標で同じ方式で採点します。高値からの経過時間は<a href="/ja/halving.html">半減期サイクル</a>のページに、売却のルールは<a href="/en/guides/profit-taking-playbook.html">段階的利確のガイド</a>と<a href="/en/strategies.html">戦略バックテスター</a>にあります。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">よくある質問</span>
+          <h2>よくある質問</h2>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>過熱スコアはどう計算しますか？</h3>
+          <p class="small muted mb-0">7つの指標をそれぞれのレンジで0〜100に変換して重み付けします。MVRV 20、プエル 14、パイサイクル 14、200週MA 14、NUPL 14、恐怖強欲 12、ファンディング 12。空欄の指標は除外し、残りのウェイトを100に再配分します。100に近いほど過去の天井に似た状態で、統計的な確率でも売買シグナルでもありません。</p>
+        </div>
+        <div class="card">
+          <h3>過去の天井ではスコアはいくつでしたか？</h3>
+          <p class="small muted mb-0">2017年12月が約100、2021年11月が92、2025年10月が65で、いずれも7指標すべてを入力した値です。2025年は指標がそこまで熱くなくても天井ができることを示しており、1つのスコアで天井は確認できません。</p>
+        </div>
+        <div class="card">
+          <h3>MVRVとパイサイクルはリアルタイムですか？</h3>
+          <p class="small muted mb-0">リアルタイムではありません。MVRV Zスコア（時価総額と実現時価総額）、パイサイクル比率（111日 ÷ 350日 × 2）、200週MA比はサイトの参照データから取得し、日次終値で1日1回更新されます。恐怖強欲指数はページ読み込み時に公開APIから取得します。<strong>プエル・NUPL・ファンディングは手入力</strong>で、入力するまでスコアには入りません。スコアが7つのうちいくつを使ったかは画面に表示されます。</p>
+        </div>
+        <div class="card">
+          <h3>3×という倍率はどこから来ていますか？</h3>
+          <p class="small muted mb-0">安値から高値までの倍率は567×、130×、22.1×、8.1×でした。市場が大きくなるにつれて縮小しています。ツールは2×・3×・4×のシナリオを用意しています。前回サイクルの倍率を使うには8.1と入力してください。</p>
+        </div>
+        <div class="card">
+          <h3>1.618の拡張はどう計算しますか？</h3>
+          <p class="small muted mb-0">安値 +（高値 − 安値）× 1.618 です。高値 $126,080、安値 $40,832 なら <span class="mono">40,832 + 85,248 × 1.618 = $178,763</span> になります。</p>
+        </div>
+        <div class="card">
+          <h3>この結果を信じてよいですか？</h3>
+          <p class="small muted mb-0">いいえ。このツールは過去の天井で見られた状態と入力した前提を計算するもので、価格を予測するものではありません。指標の値は提供元によって違い、更新も緩やかです。判断とリスクはご自身のものです。</p>
+        </div>
+      
+        <div class="card">
+          <h3>今日の恐怖強欲指数はどう確認しますか？</h3>
+          <p class="small muted mb-0">7つのうち2つ（恐怖強欲指数と200週MA比）はalternative.meと価格データから自動で読み込まれます。ページを開くと更新され、古い値の場合は最後に確認した時刻が表示されます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-hidden="true"></div>
+
+    <div class="disclaimer-box"><strong>投資勧誘ではありません</strong> — このダッシュボードは情報提供のための計算ツールで、売買の推奨ではありません。過熱スコアは今日と過去の天井で見られた指標の状態を比べるもので、統計的な確率ではなく、価格を予測・保証するものでもありません。MVRV Zスコア、パイサイクル比率、200週MA比はサイトの日次参照データ、恐怖強欲指数は公開APIから取得し、プエル・NUPL・ファンディングは手入力です。空欄の指標は除外されます。暗号資産は高リスクで、元本をすべて失うことがあります。<a href="/ja/about.html#disclaimer">免責事項の全文</a></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/ja/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+        <p>ビットコインのサイクルを数字で読むための無料ツールとガイド。買いシグナルではなく、ご自身で判断するための計算機です。</p>
+      </div>
+      <div class="footer-col">
+        <h4>ツール</h4>
+        <ul>
+          <li><a href="/ja/bottom.html">底値ダッシュボード</a></li>
+          <li><a href="/ja/cashflow.html">キャッシュフロー計算機</a></li>
+          <li><a href="/en/why-bitcoin.html">ビットコイン入門</a></li>
+          <li><a href="/en/strategies.html">戦略比較とバックテスト</a></li>
+          <li><a href="/ja/bottom.html#mdd">ドローダウン計算機</a></li>
+          <li><a href="/ja/bottom.html#fibonacci">フィボナッチ計算機</a></li>
+          <li><a href="/ja/halving.html">半減期とサイクル</a></li>
+          <li><a href="/en/altcoins.html">アルトコイン TOP30</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>サイト</h4>
+        <ul>
+          <li><a href="/en/guides/">ガイド</a></li>
+          <li><a href="/ja/about.html">このサイトとデータ出典</a></li>
+          <li><a href="/contact.html">お問い合わせ</a></li>
+          <li><a href="/ja/privacy.html">プライバシーポリシー</a></li>
+          <li><a href="/ja/terms.html">利用規約</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">情報提供のみを目的としており、投資勧誘ではありません。価格は遅延したり不正確な場合があります。© <span data-year>2026</span> BT Cycle. 無断転載を禁じます。</p>
+    <div class="footer-bottom"><span>データ: CoinGecko · Coinbase 日足 · alternative.me · 過去の値は公開情報から整理</span> <span><a href="/ja/privacy.html">プライバシー</a> · <a href="/ja/about.html">運営者</a></span></div>
+  </div>
+</footer>
+
+<script src="assets/js/common.js" defer></script>
+<script src="/assets/js/fx.js" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
+<script src="assets/js/btc-data.js" defer></script>
+<script src="assets/js/peak.js" defer></script>
+<script src="assets/js/gold-btc.js" defer></script>
+<script src="assets/js/sns-share.js" defer></script>
+<script src="assets/js/peak-comic.js" defer></script>
+</body>
+</html>

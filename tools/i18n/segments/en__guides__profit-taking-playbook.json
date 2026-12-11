@@ -1,0 +1,956 @@
+{
+ "page": "en/guides/profit-taking-playbook.html",
+ "attrs": {
+  "title": "Bitcoin Staged Profit Taking: A Three-Stage Manual | BT Cycle",
+  "meta:description": "A three-stage plan for selling Bitcoin: indicator and price tests per stage, how much to sell, tax timing, re-entry rules and the costliest mistakes.",
+  "meta:author": "Chiyong Kim | BitCycleLab",
+  "meta:og:title": "Taking profit in three stages: a manual for Bitcoin",
+  "meta:og:description": "A three-stage plan for selling Bitcoin: indicator and price tests per stage, how much to sell, tax timing, re-entry rules and the costliest mistakes.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "Taking profit in three stages: a manual for Bitcoin",
+  "meta:twitter:description": "A three-stage plan for selling Bitcoin: indicator and price tests per stage, how much to sell, tax timing, re-entry rules and the costliest mistakes."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Contents"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "<span class=\"brand-mark\" aria-hidden=\"true\">₿</span>BT Cycle <span class=\"brand-sub\">BTCYCLE</span>"
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Selling strategy"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "Taking profit in three stages: a manual for Bitcoin"
+  },
+  {
+   "id": 16,
+   "tag": "div",
+   "en": "\n            <span><a class=\"article-author\" href=\"/en/about.html\">Chiyong Kim | BitCycleLab</a></span><span>·</span>\n            <time datetime=\"2026-12-09\">9 December 2026</time><span>·</span>\n            <span>About 13 minutes</span>\n          "
+  },
+  {
+   "id": 17,
+   "tag": "p",
+   "en": "Last updated: 2026-12-10"
+  },
+  {
+   "id": 18,
+   "tag": "p",
+   "en": "Educational reference only — not financial or investment advice."
+  },
+  {
+   "id": 19,
+   "tag": "p",
+   "en": "\n            The most common way to lose money in Bitcoin is not failing to buy — it is <strong>failing to sell</strong>.\n            Set one price as \"the top\" and a cycle arrives that never reaches it, as 2025 did; or it reaches it and the\n            fear of missing more keeps the position intact. This guide turns selling into a <strong>three-stage\n            procedure</strong> with written conditions, then prices three choices side by side so you can see what the\n            rules would have produced. The aim is not selling at the high; it is being able to sell when you should.\n          "
+  },
+  {
+   "id": 20,
+   "tag": "div",
+   "en": "\n            <a class=\"btn btn-sm\" href=\"/en/peak.html\">Open the staged-selling simulator →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/strategies.html\">Compare strategies →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/bottom.html#mdd\">MDD calculator →</a>\n          "
+  },
+  {
+   "id": 21,
+   "tag": "h2",
+   "en": "1. Stage 1 · Plan: five things to settle before you sell"
+  },
+  {
+   "id": 22,
+   "tag": "p",
+   "en": "\n            Write the plan <strong>before you buy</strong>, not while price is rising — that is when judgement leans\n            optimistic.\n          "
+  },
+  {
+   "id": 23,
+   "tag": "h3",
+   "en": "① Put a number, not a percentage, on the goal"
+  },
+  {
+   "id": 24,
+   "tag": "p",
+   "en": "\n            \"Recover the principal at 2×\" in money terms. Percentages feel different as the account grows; amounts\n            connect to life plans. Example: 10 million won in, take the 10 million won out at 20 million. Write the\n            <strong>after-tax, after-fee</strong> amount next to it, so a disappointing net figure does not tempt you to\n            break the rule at the moment of selling.\n          "
+  },
+  {
+   "id": 25,
+   "tag": "h3",
+   "en": "② Split the position into three blocks"
+  },
+  {
+   "id": 26,
+   "tag": "p",
+   "en": "\n            <strong>30% · 30% · 40%</strong> is the common split: the first two lock in profit, the last 40% is the part\n            that leaves when the trend breaks. If holding through the first sale would keep you awake, use 40·30·30.\n            There is no correct weight — only one you will actually follow.\n          "
+  },
+  {
+   "id": 27,
+   "tag": "h3",
+   "en": "③ Write each stage's conditions on both sides — indicator and price"
+  },
+  {
+   "id": 28,
+   "tag": "p",
+   "en": "\n            Indicators alone sold nothing at a weak top like 2025; prices alone leave targets that are never touched.\n            Put both into every stage.\n          "
+  },
+  {
+   "id": 29,
+   "tag": "caption",
+   "en": "Conditions and weights for a three-stage exit"
+  },
+  {
+   "id": 30,
+   "tag": "th",
+   "en": "Stage"
+  },
+  {
+   "id": 31,
+   "tag": "th",
+   "en": "Indicator test (any one)"
+  },
+  {
+   "id": 32,
+   "tag": "th",
+   "en": "Price test (any one)"
+  },
+  {
+   "id": 33,
+   "tag": "th",
+   "en": "Sell"
+  },
+  {
+   "id": 34,
+   "tag": "td",
+   "en": "<strong>1st</strong>"
+  },
+  {
+   "id": 35,
+   "tag": "td",
+   "en": "Overheat score 65+, Fear &amp; Greed 80+"
+  },
+  {
+   "id": 36,
+   "tag": "td",
+   "en": "+30% over the previous high, 3× the 200-week line"
+  },
+  {
+   "id": 37,
+   "tag": "td",
+   "en": "<strong>2nd</strong>"
+  },
+  {
+   "id": 38,
+   "tag": "td",
+   "en": "Overheat 80+, MVRV Z 7+, Pi Cycle Top fires"
+  },
+  {
+   "id": 39,
+   "tag": "td",
+   "en": "+60% over the previous high, 3.5× the 200-week line"
+  },
+  {
+   "id": 40,
+   "tag": "td",
+   "en": "<strong>3rd</strong>"
+  },
+  {
+   "id": 41,
+   "tag": "td",
+   "en": "Overheat 80+ and three straight weekly declines"
+  },
+  {
+   "id": 42,
+   "tag": "td",
+   "en": "-20% from the high, break of the 50-week MA"
+  },
+  {
+   "id": 43,
+   "tag": "div",
+   "en": "Illustrative values. Replace them with your own in the <a href=\"/en/peak.html\">peak dashboard</a>."
+  },
+  {
+   "id": 44,
+   "tag": "h3",
+   "en": "④ Work out tax and fees in advance"
+  },
+  {
+   "id": 45,
+   "tag": "p",
+   "en": "\n            For a Korean resident, crypto income tax is deferred and the statute currently starts on 1 January 2027.\n            Once in force it allows a 2.5 million won deduction and taxes the rest at <strong>22%</strong> including\n            local tax. A US-listed spot ETF already falls under capital gains at 22%, with overseas gains and losses\n            netted within the same year.\n          "
+  },
+  {
+   "id": 46,
+   "tag": "p",
+   "en": "\n            The practical detail is that <strong>the 2.5 million won allowance resets every year</strong>. Splitting a\n            sale between December and January uses it twice — worth checking before dumping everything at year end.\n            Structures differ by year and filing duty, so confirm with a tax professional on large amounts.\n          "
+  },
+  {
+   "id": 47,
+   "tag": "h3",
+   "en": "⑤ Build the record sheet"
+  },
+  {
+   "id": 48,
+   "tag": "caption",
+   "en": "A staged-sale record sheet"
+  },
+  {
+   "id": 49,
+   "tag": "th",
+   "en": "Date"
+  },
+  {
+   "id": 50,
+   "tag": "th",
+   "en": "Stage"
+  },
+  {
+   "id": 51,
+   "tag": "th",
+   "en": "Condition"
+  },
+  {
+   "id": 52,
+   "tag": "th",
+   "en": "Size"
+  },
+  {
+   "id": 53,
+   "tag": "th",
+   "en": "Price"
+  },
+  {
+   "id": 54,
+   "tag": "th",
+   "en": "Proceeds"
+  },
+  {
+   "id": 55,
+   "tag": "th",
+   "en": "Left"
+  },
+  {
+   "id": 56,
+   "tag": "td",
+   "en": "20 Oct 2025"
+  },
+  {
+   "id": 57,
+   "tag": "td",
+   "en": "1st"
+  },
+  {
+   "id": 58,
+   "tag": "td",
+   "en": "Overheat 65"
+  },
+  {
+   "id": 59,
+   "tag": "td",
+   "en": "24 Nov 2025"
+  },
+  {
+   "id": 60,
+   "tag": "td",
+   "en": "3rd"
+  },
+  {
+   "id": 61,
+   "tag": "td",
+   "en": "-20% from high"
+  },
+  {
+   "id": 62,
+   "tag": "td",
+   "en": "Skipped"
+  },
+  {
+   "id": 63,
+   "tag": "td",
+   "en": "2nd never triggered"
+  },
+  {
+   "id": 64,
+   "tag": "div",
+   "en": "Illustrative figures, not an actual trade record."
+  },
+  {
+   "id": 65,
+   "tag": "h2",
+   "en": "2. Three choices, priced"
+  },
+  {
+   "id": 66,
+   "tag": "p",
+   "en": "\n            Assume one BTC held from the October 2025 high to December 2026. Prices used: the first sale at $118,000,\n            the trend-break sale at $100,864 (20% below the high), and $40,832 at the low.\n          "
+  },
+  {
+   "id": 67,
+   "tag": "caption",
+   "en": "Hold, single target, and staged exit compared"
+  },
+  {
+   "id": 68,
+   "tag": "th",
+   "en": "Approach"
+  },
+  {
+   "id": 69,
+   "tag": "th",
+   "en": "Fills"
+  },
+  {
+   "id": 70,
+   "tag": "th",
+   "en": "Proceeds"
+  },
+  {
+   "id": 71,
+   "tag": "th",
+   "en": "Remaining value"
+  },
+  {
+   "id": 72,
+   "tag": "th",
+   "en": "Total"
+  },
+  {
+   "id": 73,
+   "tag": "td",
+   "en": "Hold everything"
+  },
+  {
+   "id": 74,
+   "tag": "td",
+   "en": "None"
+  },
+  {
+   "id": 75,
+   "tag": "td",
+   "en": "1.00 × $40,832 = $40,832"
+  },
+  {
+   "id": 76,
+   "tag": "td",
+   "en": "<strong>$40,832</strong>"
+  },
+  {
+   "id": 77,
+   "tag": "td",
+   "en": "Single $150,000 target"
+  },
+  {
+   "id": 78,
+   "tag": "td",
+   "en": "None"
+  },
+  {
+   "id": 79,
+   "tag": "td",
+   "en": "<strong>$40,832</strong>"
+  },
+  {
+   "id": 80,
+   "tag": "td",
+   "en": "Three stages (1st and 3rd filled)"
+  },
+  {
+   "id": 81,
+   "tag": "td",
+   "en": "0.30 × $40,832 = $12,250"
+  },
+  {
+   "id": 82,
+   "tag": "td",
+   "en": "<strong>$87,996</strong>"
+  },
+  {
+   "id": 83,
+   "tag": "div",
+   "en": "Before fees and tax. Average sale price = $75,746 ÷ 0.70 = $108,208."
+  },
+  {
+   "id": 84,
+   "tag": "p",
+   "en": "\n            Check it: an average of $108,208 is 85.8% of the $126,080 high. Not the top, but \"70% of the position out\n            at 86% of the high\". Holding the same period produced $40,832, a difference of $47,164 — and the difference\n            came from <strong>procedure, not prediction</strong>. The first sale was triggered by a written score of 65,\n            the third by a written -20% rule. Both could have been written down in advance.\n          "
+  },
+  {
+   "id": 85,
+   "tag": "p",
+   "en": "\n            Price the opposite case too. Had price run to $180,000 after the first sale, selling 0.30 BTC at $118,000\n            would have cost 0.30 × ($180,000 − $118,000) = <strong>$18,600</strong> in foregone gains. Staged selling\n            leaves money on the table by design; accepting that number in advance is what lets you follow the rule next\n            cycle.\n          "
+  },
+  {
+   "id": 86,
+   "tag": "h2",
+   "en": "3. Stage 2 · Execute: mechanically, when the signal fires"
+  },
+  {
+   "id": 87,
+   "tag": "p",
+   "en": "\n            Once the plan exists, execution is <strong>checking</strong>, not deciding. Pick one day a week, look at the\n            <a href=\"/en/peak.html\">overheat score</a> and price, and sell the written weight when a condition is met.\n          "
+  },
+  {
+   "id": 88,
+   "tag": "h3",
+   "en": "First — 30% when heat begins"
+  },
+  {
+   "id": 89,
+   "tag": "p",
+   "en": "\n            Fire this at an overheat score of 65 or more, or Fear &amp; Greed at 80 or more. The purpose is\n            <strong>recovering principal or locking part of the gain</strong>. The feeling that it could go higher is\n            precisely this stage's signal.\n          "
+  },
+  {
+   "id": 90,
+   "tag": "h3",
+   "en": "Second — 30% when heat is extreme"
+  },
+  {
+   "id": 91,
+   "tag": "p",
+   "en": "\n            Overheat 80+, MVRV Z 7+, or Pi Cycle Top firing. The 2017 and 2021 tops came close to these; 2025 did not.\n            Assume some cycles never trigger it and design the weights so the plan still works with stages one and three.\n          "
+  },
+  {
+   "id": 92,
+   "tag": "h3",
+   "en": "Third — 40% when the trend breaks"
+  },
+  {
+   "id": 93,
+   "tag": "p",
+   "en": "\n            This is the stage that matters. <strong>-20% from the high</strong> or a <strong>break of the 50-week\n            average</strong> is a price signal, not an indicator. It arrives late, but it arrives even at a weak top. Hesitating\n            here leaves the last 40% to ride down to -60%.\n          "
+  },
+  {
+   "id": 94,
+   "tag": "h3",
+   "en": "What the 2025 top taught"
+  },
+  {
+   "id": 95,
+   "tag": "p",
+   "en": "\n              From $126,080 on 6 October 2025 to $40,832 on 5 December 2026 is about -68%. The overheat score at the top\n              was 65% — barely at the first threshold and far from the second.\n              <strong>Stages one and three alone would have cleared 70% of the position above $100,000.</strong> Set only\n              $150,000·$180,000·$220,000 targets instead and nothing filled at all. The weaker the indicator signal at a\n              top, the more weight the price rules carry.\n            "
+  },
+  {
+   "id": 96,
+   "tag": "p",
+   "en": "\n            If stage two never triggers, fold it into stage three: sell 70% instead of 40% on the trend break. Write\n            that sentence into the plan — 2025 was exactly this case.\n          "
+  },
+  {
+   "id": 97,
+   "tag": "h2",
+   "en": "4. Stage 3 · Afterwards: what to do once you have sold"
+  },
+  {
+   "id": 98,
+   "tag": "h3",
+   "en": "① Decide what happens to the remainder in advance"
+  },
+  {
+   "id": 99,
+   "tag": "p",
+   "en": "\n            \"The last 30% is never sold\" or \"rebuy 10% at -40%\". Deciding case by case is how people end up holding a\n            full position into a bear market, or selling at the low.\n          "
+  },
+  {
+   "id": 100,
+   "tag": "h3",
+   "en": "② Write the re-entry conditions"
+  },
+  {
+   "id": 101,
+   "tag": "p",
+   "en": "\n            Re-entry is a <strong>condition</strong>, not a price: a reclaim of the 200-week line, six months of\n            sideways price, an overheat score of 25 or below. Rushing back in mid-decline repeats the same loss.\n          "
+  },
+  {
+   "id": 102,
+   "tag": "h3",
+   "en": "③ Apportion the cash"
+  },
+  {
+   "id": 103,
+   "tag": "p",
+   "en": "\n            Split proceeds into living costs, tax and reinvestment. Korean tax is paid the following May, so keep about\n            20% of the sale aside. Reinvest over at least six months.\n          "
+  },
+  {
+   "id": 104,
+   "tag": "h3",
+   "en": "④ Keep the record"
+  },
+  {
+   "id": 105,
+   "tag": "p",
+   "en": "\n            Stage, condition, price, size, proceeds. Log the cases where <strong>a condition was met and you did not\n            sell</strong> — that is the entry that makes the next decision faster.\n          "
+  },
+  {
+   "id": 106,
+   "tag": "h2",
+   "en": "5. Putting the proceeds back to work"
+  },
+  {
+   "id": 107,
+   "tag": "p",
+   "en": "\n            The point of taking profit is not holding cash forever; it is <strong>buying power for the next\n            cycle</strong>. Re-entering at the start of a decline wastes the sale, so wait for three things together:\n          "
+  },
+  {
+   "id": 108,
+   "tag": "li",
+   "en": "<strong>Price</strong> — 50% or more below the old high, or under the 200-week average."
+  },
+  {
+   "id": 109,
+   "tag": "li",
+   "en": "<strong>Time</strong> — at least six months from the peak; past lows came 12–14 months after it."
+  },
+  {
+   "id": 110,
+   "tag": "li",
+   "en": "<strong>Indicator</strong> — overheat score 25 or below, Fear &amp; Greed 20 or below, or MVRV Z near zero."
+  },
+  {
+   "id": 111,
+   "tag": "p",
+   "en": "\n            Split the cash into thirds. A worked example: $100,000 into $33,333 at $53,000, $46,000 and $38,000 buys\n            0.6289 + 0.7246 + 0.8772 = 2.2307 BTC, an average of <strong>$44,830</strong>. All-in at the $40,832 low\n            would have bought 2.4490 BTC, so in this example the all-in wins. But knowing that was the low is hindsight;\n            the staged route is the one you can run without that knowledge, and if price never fell below $38,000,\n            the first third still bought something rather than nothing.\n          "
+  },
+  {
+   "id": 112,
+   "tag": "h2",
+   "en": "6. Five common mistakes"
+  },
+  {
+   "id": 113,
+   "tag": "li",
+   "en": "<strong>Only setting target prices</strong> — a top that never arrives means nothing is sold."
+  },
+  {
+   "id": 114,
+   "tag": "li",
+   "en": "<strong>Selling everything at once</strong> — watching it go higher breeds regret and a bigger bet next cycle."
+  },
+  {
+   "id": 115,
+   "tag": "li",
+   "en": "<strong>Leaving tax to later</strong> — a shortfall in May forces sales of something else."
+  },
+  {
+   "id": 116,
+   "tag": "li",
+   "en": "<strong>Re-entering immediately</strong> — the most common loss path at the start of a decline."
+  },
+  {
+   "id": 117,
+   "tag": "li",
+   "en": "<strong>No record</strong> — the same mistake repeats every cycle."
+  },
+  {
+   "id": 118,
+   "tag": "h2",
+   "en": "7. Tax and staged selling"
+  },
+  {
+   "id": 119,
+   "tag": "p",
+   "en": "\n            Staged selling spreads realisation across tax years: the 2.5 million won allowance applies each year and\n            income is not bunched into one bracket. Delaying a sale purely to reach the next year, however, takes price\n            risk. Do not let tax alone set the timing.\n          "
+  },
+  {
+   "id": 120,
+   "tag": "p",
+   "en": "\n            Overseas ETFs allow gains and losses on overseas assets to be netted within the same year, so clearing\n            winners and losers together can reduce the taxable amount. Korea's crypto regime is expected to add a\n            three-year loss carry-forward once it starts. Rates and dates change by legislation — check the\n            <a href=\"/en/guides/crypto-tax-22-percent-guide.html\">22% guide</a> before selling.\n          "
+  },
+  {
+   "id": 121,
+   "tag": "h2",
+   "en": "8. When to be careful — limits and exceptions"
+  },
+  {
+   "id": 122,
+   "tag": "li",
+   "en": "<strong>You cannot sell the high.</strong> This raises the average, nothing more; a 50% rally after the first sale creates a real opportunity cost."
+  },
+  {
+   "id": 123,
+   "tag": "li",
+   "en": "<strong>Signals are wrong sometimes.</strong> A high overheat score can go higher, and the -20% rule fires late."
+  },
+  {
+   "id": 124,
+   "tag": "li",
+   "en": "<strong>Some cycles never trigger stage two.</strong> 2025 was one. Fold it into stage three in writing."
+  },
+  {
+   "id": 125,
+   "tag": "li",
+   "en": "<strong>Tax law changes.</strong> Start dates and rates move with legislation; confirm with a professional."
+  },
+  {
+   "id": 126,
+   "tag": "li",
+   "en": "<strong>Custody risk is separate.</strong> A selling plan does not protect against an exchange failure, as FTX holders learned in 2022."
+  },
+  {
+   "id": 127,
+   "tag": "li",
+   "en": "<strong>Emotion beats rules.</strong> If the record shows you keep breaking the plan, shrink the weights until the plan is one you can follow."
+  },
+  {
+   "id": 128,
+   "tag": "h2",
+   "en": "9. Frequently asked questions"
+  },
+  {
+   "id": 129,
+   "tag": "h3",
+   "en": "What if stage two never triggers?"
+  },
+  {
+   "id": 130,
+   "tag": "p",
+   "en": "Fold the stage-two weight into stage three: sell 70% instead of 40% on the trend break. Write that sentence into the plan from the start. The 2025 top was exactly this case — overheat peaked at 65%, far below the second threshold."
+  },
+  {
+   "id": 131,
+   "tag": "h3",
+   "en": "Is staged selling better than holding?"
+  },
+  {
+   "id": 132,
+   "tag": "p",
+   "en": "It depends on the cycle. In the 2025–2026 decline, stages one and three produced $87,996 against $40,832 for holding. Had price run to $180,000 after the first sale, the same plan would have cost $18,600 in foregone gains. Staged selling trades the chance of the exact top for a narrower range of outcomes."
+  },
+  {
+   "id": 133,
+   "tag": "h3",
+   "en": "How much of a sale should I hold back for tax?"
+  },
+  {
+   "id": 134,
+   "tag": "p",
+   "en": "Once Korean crypto tax applies, it is 22% including local tax after a 2.5 million won deduction; US-listed spot ETFs are already at 22%. Keeping about 20% of proceeds aside covers most cases, but check with a tax professional if other income is combined."
+  },
+  {
+   "id": 135,
+   "tag": "h3",
+   "en": "When should I re-enter after selling?"
+  },
+  {
+   "id": 136,
+   "tag": "p",
+   "en": "When price, time and indicator conditions all line up: 50% or more below the old high or under the 200-week average, at least six months from the peak, and an overheat score of 25 or below. Put cash in by thirds, adding on further declines."
+  },
+  {
+   "id": 137,
+   "tag": "h2",
+   "en": "10. Checklist before you start"
+  },
+  {
+   "id": 138,
+   "tag": "h3",
+   "en": "Plan"
+  },
+  {
+   "id": 139,
+   "tag": "li",
+   "en": "Goal written as an amount, after tax"
+  },
+  {
+   "id": 140,
+   "tag": "li",
+   "en": "Position split into three stages"
+  },
+  {
+   "id": 141,
+   "tag": "li",
+   "en": "Indicator and price tests for each stage"
+  },
+  {
+   "id": 142,
+   "tag": "li",
+   "en": "Stage-two skip folded into stage three"
+  },
+  {
+   "id": 143,
+   "tag": "li",
+   "en": "Tax and fees calculated"
+  },
+  {
+   "id": 144,
+   "tag": "h3",
+   "en": "Execution"
+  },
+  {
+   "id": 145,
+   "tag": "li",
+   "en": "One day a week to check"
+  },
+  {
+   "id": 146,
+   "tag": "li",
+   "en": "Sell the written weight when a test fires"
+  },
+  {
+   "id": 147,
+   "tag": "li",
+   "en": "Rule for the remaining position"
+  },
+  {
+   "id": 148,
+   "tag": "li",
+   "en": "Re-entry conditions written"
+  },
+  {
+   "id": 149,
+   "tag": "li",
+   "en": "Record sheet ready"
+  },
+  {
+   "id": 150,
+   "tag": "div",
+   "en": "\n            <a class=\"btn btn-sm\" href=\"/en/peak.html\">Simulate your own stages →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/strategies.html\">Backtest eight public strategies →</a>\n            <a class=\"btn btn-sm btn-ghost\" href=\"/en/cashflow.html\">After-tax cashflow calculator →</a>\n          "
+  },
+  {
+   "id": 151,
+   "tag": "h3",
+   "en": "Operator note — rerun on our model"
+  },
+  {
+   "id": 152,
+   "tag": "p",
+   "en": "\n              Scored again on this site’s model, the October 2025 peak is 65 (all seven indicators). Against 100 in 2017 and 92 in\n              2021 that is hard to call a top, which is why the staged-selling rule combines price and time conditions with the score.\n              As of 11 December 2026 only 2/7 indicators are filled, so the score is not shown as a reference number.\n            "
+  },
+  {
+   "id": 153,
+   "tag": "p",
+   "en": "<span class=\"upd\">Last updated: 2026-12-10</span><span>Educational reference only — not financial or investment advice.</span>"
+  },
+  {
+   "id": 154,
+   "tag": "div",
+   "en": "\n            <strong>Important</strong> — This article is a procedural guide for information only, not a recommendation to\n            buy or sell any asset and not investment or tax advice. Figures are illustrative or drawn from public\n            records, not actual trade results. Crypto assets can lose their entire value; every decision and its\n            consequences are yours.\n          "
+  },
+  {
+   "id": 155,
+   "tag": "h2",
+   "en": "Read next"
+  },
+  {
+   "id": 156,
+   "tag": "div",
+   "en": "\n            <a class=\"related-item\" href=\"/en/guides/halving-cycle-timing.html\"><span>GUIDE 18</span><strong>How many months from a halving to the peak?</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/bitcoin-mdd-bear-market.html\"><span>GUIDE 01</span><strong>Bitcoin MDD: drawdown and recovery</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/crypto-tax-22-percent-guide.html\"><span>GUIDE 22</span><strong>Korea's 22% crypto tax: formula and checklist</strong></a>\n            <a class=\"related-item\" href=\"/en/guides/mvrv-z-score.html\"><span>GUIDE 06</span><strong>MVRV Z-Score: readings and this cycle</strong></a>\n            <a class=\"related-item\" href=\"/en/peak.html\"><span>TOOL</span><strong>Overheat score and staged-selling simulator</strong></a>\n          "
+  },
+  {
+   "id": 157,
+   "tag": "h4",
+   "en": "Contents"
+  },
+  {
+   "id": 158,
+   "tag": "li",
+   "en": "<a href=\"#stage1\">1. Stage 1 · Plan</a>"
+  },
+  {
+   "id": 159,
+   "tag": "li",
+   "en": "<a href=\"#math\">2. Three choices priced</a>"
+  },
+  {
+   "id": 160,
+   "tag": "li",
+   "en": "<a href=\"#stage2\">3. Stage 2 · Execute</a>"
+  },
+  {
+   "id": 161,
+   "tag": "li",
+   "en": "<a href=\"#stage3\">4. Stage 3 · Afterwards</a>"
+  },
+  {
+   "id": 162,
+   "tag": "li",
+   "en": "<a href=\"#reinvest\">5. Re-entry</a>"
+  },
+  {
+   "id": 163,
+   "tag": "li",
+   "en": "<a href=\"#mistakes\">6. Common mistakes</a>"
+  },
+  {
+   "id": 164,
+   "tag": "li",
+   "en": "<a href=\"#tax\">7. Tax</a>"
+  },
+  {
+   "id": 165,
+   "tag": "li",
+   "en": "<a href=\"#limits\">8. Limits and exceptions</a>"
+  },
+  {
+   "id": 166,
+   "tag": "li",
+   "en": "<a href=\"#faq\">9. FAQ</a>"
+  },
+  {
+   "id": 167,
+   "tag": "li",
+   "en": "<a href=\"#checklist\">10. Checklist</a>"
+  },
+  {
+   "id": 168,
+   "tag": "p",
+   "en": "The simulator applies your stage thresholds to this cycle's prices before you commit money."
+  },
+  {
+   "id": 169,
+   "tag": "p",
+   "en": "<a href=\"/en/peak.html\">Open the simulator →</a>"
+  },
+  {
+   "id": 170,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 171,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 172,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 173,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak dashboard</a>"
+  },
+  {
+   "id": 174,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 175,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 176,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 177,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 178,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 179,
+   "tag": "h4",
+   "en": "Guides"
+  },
+  {
+   "id": 180,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">All guides</a>"
+  },
+  {
+   "id": 181,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/bitcoin-mdd-bear-market.html\">Drawdown &amp; bear markets</a>"
+  },
+  {
+   "id": 182,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/200-week-moving-average.html\">200-week moving average</a>"
+  },
+  {
+   "id": 183,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/fibonacci-retracement.html\">Fibonacci retracement</a>"
+  },
+  {
+   "id": 184,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/halving-cycle-timing.html\">Halving cycle timing</a>"
+  },
+  {
+   "id": 185,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/profit-taking-playbook.html\">Staged profit taking</a>"
+  },
+  {
+   "id": 186,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 187,
+   "tag": "div",
+   "en": "\n      <span>Operator: Kim Chiyong · Data: CoinGecko, alternative.me, mempool.space, Coinbase</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">About</a></span>\n    "
+  }
+ ]
+}

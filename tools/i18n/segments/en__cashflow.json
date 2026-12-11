@@ -1,0 +1,998 @@
+{
+ "page": "en/cashflow.html",
+ "attrs": {
+  "title": "Dividend Calculator: Capital for a Target Monthly Income After Tax | BT Cycle",
+  "meta:description": "Work back from a target monthly income to the capital you need at each yield, after tax, with a DRIP projection and a year-by-year table. Free.",
+  "meta:keywords": "monthly dividend calculator, cashflow goal, dividend yield, DRIP, financial independence, target capital",
+  "meta:author": "Chiyong Kim | BT Cycle operator",
+  "meta:og:title": "Dividend Calculator: Capital for a Target Monthly Income After Tax | BT Cycle",
+  "meta:og:description": "Work back from a target monthly income to the capital you need at each yield, after tax, with a DRIP projection and a year-by-year table. Free.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "Dividend &amp; Monthly Cashflow Calculator",
+  "meta:twitter:description": "Work back from a target monthly income to the capital you need at each yield, after tax, with a DRIP projection and a year-by-year table. Free."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Account and tax preset",
+  "Tax basis",
+  "Adjust expected yield",
+  "Adjust projection yield",
+  "Adjust growth rate",
+  "Dividend reinvestment",
+  "Adjust period"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "\n      <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n      BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n    "
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Strategies"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Monthly Cash Flow"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "Monthly dividend <span class=\"hl\">cashflow</span> goal calculator"
+  },
+  {
+   "id": 16,
+   "tag": "p",
+   "en": "\n        Start with “$5,000 a month”. Work backwards to the capital you need at different yields,\n        then project when your current portfolio and monthly contributions get there.\n        USD by default, with a tax rate you control.\n      "
+  },
+  {
+   "id": 17,
+   "tag": "div",
+   "en": "\n        <span class=\"cf-fact\">Default tax <strong>15%</strong>, editable</span>\n        <span class=\"cf-fact\">Amounts in <strong>USD</strong></span>\n        <span class=\"cf-fact\">US presets <strong>401(k) · Roth · LTCG</strong></span>\n        <span class=\"cf-fact\">Inputs <strong>saved locally</strong></span>\n        <span class=\"cf-fact\">No sign-up <strong>required</strong></span>\n      "
+  },
+  {
+   "id": 18,
+   "tag": "span",
+   "en": "01 · Reverse"
+  },
+  {
+   "id": 19,
+   "tag": "h2",
+   "en": "Capital needed for your target cashflow"
+  },
+  {
+   "id": 20,
+   "tag": "p",
+   "en": "Enter a monthly target and a yield to see the principal required after tax."
+  },
+  {
+   "id": 21,
+   "tag": "label",
+   "en": "Target monthly cashflow (USD)"
+  },
+  {
+   "id": 22,
+   "tag": "div",
+   "en": "\n              <input class=\"input\" id=\"targetUsd\" type=\"number\" inputmode=\"numeric\" min=\"100\" max=\"10000000\" step=\"100\" value=\"5000\">\n              <span class=\"unit\">/ month</span>\n            "
+  },
+  {
+   "id": 23,
+   "tag": "p",
+   "en": "What you want to receive each month. $5,000 a month is $60,000 a year."
+  },
+  {
+   "id": 24,
+   "tag": "label",
+   "en": "Account &amp; tax preset"
+  },
+  {
+   "id": 25,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"taxPreset\" id=\"presetLtcg\" value=\"ltcg\" checked><span>Long-term 15%</span>"
+  },
+  {
+   "id": 26,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"taxPreset\" id=\"presetStcg\" value=\"stcg\"><span>Short-term 24%</span>"
+  },
+  {
+   "id": 27,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"taxPreset\" id=\"preset401k\" value=\"k401\"><span>401(k)</span>"
+  },
+  {
+   "id": 28,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"taxPreset\" id=\"presetRoth\" value=\"roth\"><span>Roth IRA</span>"
+  },
+  {
+   "id": 29,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"taxPreset\" id=\"presetEtf\" value=\"dividend\"><span>Dividend ETF</span>"
+  },
+  {
+   "id": 30,
+   "tag": "p",
+   "en": "Long-term capital gains: 15% federal, the middle of the 0/15/20% range for assets held more than a year."
+  },
+  {
+   "id": 31,
+   "tag": "label",
+   "en": "Tax basis"
+  },
+  {
+   "id": 32,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"taxMode\" id=\"taxNet\" value=\"net\" checked><span>After tax</span>"
+  },
+  {
+   "id": 33,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"taxMode\" id=\"taxGross\" value=\"gross\"><span>Before tax</span>"
+  },
+  {
+   "id": 34,
+   "tag": "p",
+   "en": "After tax means the target is what actually lands in your account."
+  },
+  {
+   "id": 35,
+   "tag": "label",
+   "en": "Dividend tax rate (%)"
+  },
+  {
+   "id": 36,
+   "tag": "p",
+   "en": "Default 15%. Use your own effective rate: 15.4% in Korea, 15–23.8% for US qualified dividends depending on bracket, or 0% inside a tax-free account."
+  },
+  {
+   "id": 37,
+   "tag": "label",
+   "en": "Expected annual yield (%)"
+  },
+  {
+   "id": 38,
+   "tag": "p",
+   "en": "Yield = annual dividend ÷ invested capital. Broad dividend ETFs are often 2–4%; high-yield strategies 5–7% with more risk."
+  },
+  {
+   "id": 39,
+   "tag": "button",
+   "en": "Reset to defaults"
+  },
+  {
+   "id": 40,
+   "tag": "div",
+   "en": "Capital required"
+  },
+  {
+   "id": 41,
+   "tag": "div",
+   "en": "<span>Annual dividend before tax</span><span id=\"annualGross\">—</span>"
+  },
+  {
+   "id": 42,
+   "tag": "div",
+   "en": "<span>Tax withheld</span><span id=\"taxAmount\">—</span>"
+  },
+  {
+   "id": 43,
+   "tag": "div",
+   "en": "<span>Annual dividend after tax</span><span id=\"annualNet\">—</span>"
+  },
+  {
+   "id": 44,
+   "tag": "div",
+   "en": "<span>Monthly after tax</span><span id=\"monthlyNet\">—</span>"
+  },
+  {
+   "id": 45,
+   "tag": "div",
+   "en": "Capital ÷ annual after-tax income"
+  },
+  {
+   "id": 46,
+   "tag": "div",
+   "en": "Per day"
+  },
+  {
+   "id": 47,
+   "tag": "p",
+   "en": "\n            A higher yield lowers the capital required — and usually raises the risk. Compare the yields in the table below.\n          "
+  },
+  {
+   "id": 48,
+   "tag": "caption",
+   "en": "Capital required for the same target cashflow at 3%, 4%, 5% and 6% yields"
+  },
+  {
+   "id": 49,
+   "tag": "th",
+   "en": "Yield"
+  },
+  {
+   "id": 50,
+   "tag": "th",
+   "en": "Capital needed"
+  },
+  {
+   "id": 51,
+   "tag": "th",
+   "en": "Annual dividend (gross)"
+  },
+  {
+   "id": 52,
+   "tag": "th",
+   "en": "Annual dividend (net)"
+  },
+  {
+   "id": 53,
+   "tag": "th",
+   "en": "vs 4% base"
+  },
+  {
+   "id": 54,
+   "tag": "td",
+   "en": "Calculating…"
+  },
+  {
+   "id": 55,
+   "tag": "div",
+   "en": "\n            Net figures apply your tax rate. A higher yield reduces the capital needed, but also usually means a\n            falling price or a payout at risk of being cut.\n          "
+  },
+  {
+   "id": 56,
+   "tag": "p",
+   "en": "Swipe sideways to see the net dividend and the difference →"
+  },
+  {
+   "id": 57,
+   "tag": "p",
+   "en": "\n          Note: your yield on cost is fixed when you buy, while new buyers get the current yield. A yield that looks\n          high usually reflects a lower price or a dividend that may be reduced.\n        "
+  },
+  {
+   "id": 58,
+   "tag": "h3",
+   "en": "What each preset assumes"
+  },
+  {
+   "id": 59,
+   "tag": "caption",
+   "en": "The tax rate each US account preset applies"
+  },
+  {
+   "id": 60,
+   "tag": "th",
+   "en": "Preset"
+  },
+  {
+   "id": 61,
+   "tag": "th",
+   "en": "Rate applied"
+  },
+  {
+   "id": 62,
+   "tag": "th",
+   "en": "What it means"
+  },
+  {
+   "id": 63,
+   "tag": "td",
+   "en": "<strong>Long-term 15%</strong>"
+  },
+  {
+   "id": 64,
+   "tag": "td",
+   "en": "A taxable account holding the asset more than a year. Federal long-term rates are 0%, 15% or 20% by bracket; 15% is the middle case, and the 3.8% net investment income tax may apply above the thresholds."
+  },
+  {
+   "id": 65,
+   "tag": "td",
+   "en": "<strong>Short-term 24%</strong>"
+  },
+  {
+   "id": 66,
+   "tag": "td",
+   "en": "A taxable account holding for a year or less: gains are ordinary income. 24% is an example of a middle bracket — your own marginal rate decides it."
+  },
+  {
+   "id": 67,
+   "tag": "td",
+   "en": "<strong>401(k)</strong>"
+  },
+  {
+   "id": 68,
+   "tag": "td",
+   "en": "Nothing is taxed while the money is inside. Withdrawals are ordinary income, so 22% is used here as a stand-in for the tax you eventually pay; it makes the capital figure deliberately conservative."
+  },
+  {
+   "id": 69,
+   "tag": "td",
+   "en": "<strong>Roth IRA</strong>"
+  },
+  {
+   "id": 70,
+   "tag": "td",
+   "en": "Qualified withdrawals are tax-free, so nothing is taken from the cashflow. Contributions can be withdrawn at any time; earnings need the account to be five years old and the holder 59½."
+  },
+  {
+   "id": 71,
+   "tag": "td",
+   "en": "<strong>Dividend ETF</strong>"
+  },
+  {
+   "id": 72,
+   "tag": "td",
+   "en": "15%, target $3,000"
+  },
+  {
+   "id": 73,
+   "tag": "td",
+   "en": "Sets the goal to $3,000 a month after tax at a 4% yield in a taxable account — the starting point of the dividend ETF guide."
+  },
+  {
+   "id": 74,
+   "tag": "div",
+   "en": "\n            A preset fills the tax rate (and, for the dividend ETF, the target and yield). Edit any field afterwards and the\n            calculator switches to your own numbers. It models a single flat rate, not bracket stacking, state tax or the\n            3.8% surtax.\n            The account rules behind each preset are in the <a href=\"/en/guides/dividend-tax-isa.html\">dividend tax and\n            account guide</a>.\n          "
+  },
+  {
+   "id": 75,
+   "tag": "span",
+   "en": "02 · Projection"
+  },
+  {
+   "id": 76,
+   "tag": "h2",
+   "en": "How long until the target?"
+  },
+  {
+   "id": 77,
+   "tag": "p",
+   "en": "Project year by year with your current portfolio and monthly contributions."
+  },
+  {
+   "id": 78,
+   "tag": "label",
+   "en": "Current portfolio (USD)"
+  },
+  {
+   "id": 79,
+   "tag": "label",
+   "en": "Monthly contribution (USD)"
+  },
+  {
+   "id": 80,
+   "tag": "label",
+   "en": "Annual yield (%)"
+  },
+  {
+   "id": 81,
+   "tag": "label",
+   "en": "Annual price / dividend growth (%)"
+  },
+  {
+   "id": 82,
+   "tag": "label",
+   "en": "Dividend reinvestment (DRIP)"
+  },
+  {
+   "id": 83,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"drip\" id=\"dripOn\" value=\"on\" checked><span>DRIP on</span>"
+  },
+  {
+   "id": 84,
+   "tag": "label",
+   "en": "<input type=\"radio\" name=\"drip\" id=\"dripOff\" value=\"off\"><span>DRIP off · take cash</span>"
+  },
+  {
+   "id": 85,
+   "tag": "p",
+   "en": "Reinvesting after-tax dividends grows the principal, so the next dividend is larger."
+  },
+  {
+   "id": 86,
+   "tag": "label",
+   "en": "Period (years)"
+  },
+  {
+   "id": 87,
+   "tag": "button",
+   "en": "Clear saved inputs"
+  },
+  {
+   "id": 88,
+   "tag": "span",
+   "en": "Saved automatically in this browser"
+  },
+  {
+   "id": 89,
+   "tag": "div",
+   "en": "Projected portfolio after 10 years"
+  },
+  {
+   "id": 90,
+   "tag": "div",
+   "en": "<span>Dividend that year (gross)</span><span id=\"endDivGross\">—</span>"
+  },
+  {
+   "id": 91,
+   "tag": "div",
+   "en": "<span>Monthly cashflow after tax</span><span id=\"endMonthly\">—</span>"
+  },
+  {
+   "id": 92,
+   "tag": "div",
+   "en": "<span>Target monthly cashflow</span><span id=\"goalMonthlyOut\">—</span>"
+  },
+  {
+   "id": 93,
+   "tag": "div",
+   "en": "<span>DRIP effect</span><span id=\"dripEffect\">—</span>"
+  },
+  {
+   "id": 94,
+   "tag": "div",
+   "en": "\n              <strong id=\"goalTitle\">Calculating…</strong>\n              <span id=\"goalDesc\">One moment.</span>\n            "
+  },
+  {
+   "id": 95,
+   "tag": "h3",
+   "en": "Portfolio value and monthly cashflow by year"
+  },
+  {
+   "id": 96,
+   "tag": "p",
+   "en": "Bars are year-end portfolio value; the line is that year's after-tax monthly cashflow."
+  },
+  {
+   "id": 97,
+   "tag": "div",
+   "en": "\n          <span class=\"lg-asset\"><i></i>Portfolio value (left axis)</span>\n          <span class=\"lg-div\"><i></i>After-tax monthly cashflow (right axis)</span>\n          <span class=\"lg-goal\"><i></i>Target cashflow</span>\n        "
+  },
+  {
+   "id": 98,
+   "tag": "p",
+   "en": "Drawing chart…"
+  },
+  {
+   "id": 99,
+   "tag": "caption",
+   "en": "Year by year: portfolio value, annual dividend, after-tax monthly cashflow and progress to target"
+  },
+  {
+   "id": 100,
+   "tag": "th",
+   "en": "Year"
+  },
+  {
+   "id": 101,
+   "tag": "th",
+   "en": "Portfolio value"
+  },
+  {
+   "id": 102,
+   "tag": "th",
+   "en": "Annual dividend (gross)"
+  },
+  {
+   "id": 103,
+   "tag": "th",
+   "en": "Monthly after tax"
+  },
+  {
+   "id": 104,
+   "tag": "th",
+   "en": "Target"
+  },
+  {
+   "id": 105,
+   "tag": "td",
+   "en": "Calculating…"
+  },
+  {
+   "id": 106,
+   "tag": "p",
+   "en": "Swipe sideways to see cashflow and target progress →"
+  },
+  {
+   "id": 107,
+   "tag": "p",
+   "en": "\n          Method: the monthly contribution is added each month and the asset compounds at the annual growth rate\n          divided by twelve. The year's dividend is the average asset × yield, taxed at your rate, then reinvested\n          or taken as cash. Fees, transaction taxes and FX are not included.\n        "
+  },
+  {
+   "id": 108,
+   "tag": "span",
+   "en": "Formula &amp; reading"
+  },
+  {
+   "id": 109,
+   "tag": "h2",
+   "en": "How the required capital is calculated"
+  },
+  {
+   "id": 110,
+   "tag": "p",
+   "en": "The formulas and the default example, so you can check the screen by hand."
+  },
+  {
+   "id": 111,
+   "tag": "h3",
+   "en": "① Formulas"
+  },
+  {
+   "id": 112,
+   "tag": "p",
+   "en": "Capital required"
+  },
+  {
+   "id": 113,
+   "tag": "p",
+   "en": "target monthly × 12 ÷ (1 − tax) ÷ yield"
+  },
+  {
+   "id": 114,
+   "tag": "p",
+   "en": "Dividend needed before tax"
+  },
+  {
+   "id": 115,
+   "tag": "p",
+   "en": "target monthly × 12 ÷ (1 − tax rate)"
+  },
+  {
+   "id": 116,
+   "tag": "p",
+   "en": "Next year's dividend with DRIP"
+  },
+  {
+   "id": 117,
+   "tag": "p",
+   "en": "(year-end value + reinvested) × yield"
+  },
+  {
+   "id": 118,
+   "tag": "h3",
+   "en": "② Worked example"
+  },
+  {
+   "id": 119,
+   "tag": "div",
+   "en": "<span>Target $5,000/month after tax</span><span>$60,000 a year</span>"
+  },
+  {
+   "id": 120,
+   "tag": "div",
+   "en": "<span>At a 15% tax rate</span><span>$70,588 before tax</span>"
+  },
+  {
+   "id": 121,
+   "tag": "div",
+   "en": "<span>At a 4% yield</span><span>capital of $1,764,706</span>"
+  },
+  {
+   "id": 122,
+   "tag": "div",
+   "en": "<span>At 3%</span><span>$2,352,941</span>"
+  },
+  {
+   "id": 123,
+   "tag": "div",
+   "en": "<span>At 5%</span><span>$1,411,765</span>"
+  },
+  {
+   "id": 124,
+   "tag": "p",
+   "en": "Enter the same target and yield above and the reverse calculation matches."
+  },
+  {
+   "id": 125,
+   "tag": "h3",
+   "en": "③ Where the reading goes wrong"
+  },
+  {
+   "id": 126,
+   "tag": "li",
+   "en": "<strong>The tax rate is a flat assumption.</strong> Withholding, foreign tax credits and account type (401k, Roth, ISA) all change the after-tax number."
+  },
+  {
+   "id": 127,
+   "tag": "li",
+   "en": "<strong>Yield is not total return.</strong> A 5% dividend with a 10% price fall is a −5% total return."
+  },
+  {
+   "id": 128,
+   "tag": "li",
+   "en": "<strong>Dividends can be cut.</strong> Neither a company nor an ETF distributes a fixed amount."
+  },
+  {
+   "id": 129,
+   "tag": "li",
+   "en": "<strong>Inflation and FX are missing.</strong> $5,000 in ten years buys less than it does today."
+  },
+  {
+   "id": 130,
+   "tag": "h3",
+   "en": "Next tool and guides"
+  },
+  {
+   "id": 131,
+   "tag": "p",
+   "en": "\n          For after-tax dividend maths in Korea, read the\n          <a href=\"/en/guides/dividend-etf-monthly-income.html\">after-tax dividend guide</a>; for account design, the\n          <a href=\"/en/guides/pension-isa-sp500-vs-btc-etf.html\">pension and ISA comparison</a>. To put a dividend\n          portfolio next to Bitcoin on return and drawdown, use the\n          <a href=\"/en/strategies.html\">strategy backtester</a>.\n        "
+  },
+  {
+   "id": 132,
+   "tag": "span",
+   "en": "03 · Practical notes"
+  },
+  {
+   "id": 133,
+   "tag": "h2",
+   "en": "Four things to know before you plan"
+  },
+  {
+   "id": 134,
+   "tag": "p",
+   "en": "Tax, reinvestment, and what this model leaves out."
+  },
+  {
+   "id": 135,
+   "tag": "h3",
+   "en": "1. Why the tax rate matters more than the yield"
+  },
+  {
+   "id": 136,
+   "tag": "p",
+   "en": "\n            A 15% withholding rate turns a $60,000 gross dividend into $51,000. In Korea the rate is 15.4% and a\n            separate comprehensive-income tax can apply above ₩20 million of interest and dividends. In the US,\n            qualified dividends are taxed at 0/15/20% plus the 3.8% net investment income tax for higher earners.\n            Change the field to your own rate rather than trusting the default.\n          "
+  },
+  {
+   "id": 137,
+   "tag": "div",
+   "en": "<span>$60,000 gross at 15%</span><span>$9,000 tax</span>"
+  },
+  {
+   "id": 138,
+   "tag": "div",
+   "en": "<span>After tax</span><span>$51,000 / year</span>"
+  },
+  {
+   "id": 139,
+   "tag": "p",
+   "en": "\n            Worked end to end: <a href=\"/en/guides/dividend-etf-monthly-income.html\">what $3,000 a month after tax needs\n            from SCHD or JEPI</a>, and how the threshold changes the answer.\n          "
+  },
+  {
+   "id": 140,
+   "tag": "h3",
+   "en": "2. A high yield is not free money"
+  },
+  {
+   "id": 141,
+   "tag": "p",
+   "en": "\n            Yield is dividend ÷ price. It rises when the price falls or the payout increases. A 7% yield often means\n            the market expects a cut. The capital figure here assumes the yield holds forever — a strong assumption.\n          "
+  },
+  {
+   "id": 142,
+   "tag": "div",
+   "en": "<span>4% yield, $5,000/mo after 15% tax</span><span>≈ $1.76M</span>"
+  },
+  {
+   "id": 143,
+   "tag": "div",
+   "en": "<span>6% yield, same target</span><span>≈ $1.18M</span>"
+  },
+  {
+   "id": 144,
+   "tag": "p",
+   "en": "The lower capital requirement at 6% is paid for with higher risk, not a discount."
+  },
+  {
+   "id": 145,
+   "tag": "h3",
+   "en": "3. What DRIP does over ten years"
+  },
+  {
+   "id": 146,
+   "tag": "p",
+   "en": "\n            Reinvesting dividends grows the base, so each year's dividend is calculated on a larger portfolio.\n            The difference compounds. The card above compares DRIP on and off with your current inputs.\n          "
+  },
+  {
+   "id": 147,
+   "tag": "div",
+   "en": "<span>After the period · DRIP on</span><span id=\"dripOnOut\">—</span>"
+  },
+  {
+   "id": 148,
+   "tag": "div",
+   "en": "<span>After the period · DRIP off</span><span id=\"dripOffOut\">—</span>"
+  },
+  {
+   "id": 149,
+   "tag": "div",
+   "en": "<span>Difference</span><span id=\"dripGapOut\">—</span>"
+  },
+  {
+   "id": 150,
+   "tag": "p",
+   "en": "Taking cash today stops the compounding. Which is right depends on your living costs."
+  },
+  {
+   "id": 151,
+   "tag": "h3",
+   "en": "4. What this calculator leaves out"
+  },
+  {
+   "id": 152,
+   "tag": "li",
+   "en": "<strong>Dividends are not promises.</strong> Companies and funds can cut or suspend payouts."
+  },
+  {
+   "id": 153,
+   "tag": "li",
+   "en": "<strong>Yield ≠ total return.</strong> A 5% dividend with a 10% price fall is a -5% total return."
+  },
+  {
+   "id": 154,
+   "tag": "li",
+   "en": "<strong>Tax law changes.</strong> Rates, thresholds and account rules move with policy."
+  },
+  {
+   "id": 155,
+   "tag": "li",
+   "en": "<strong>FX and fees are excluded.</strong> For non-US assets the exchange rate changes what you receive."
+  },
+  {
+   "id": 156,
+   "tag": "li",
+   "en": "<strong>Inflation is excluded.</strong> $5,000 in ten years buys less than $5,000 today."
+  },
+  {
+   "id": 157,
+   "tag": "span",
+   "en": "FAQ"
+  },
+  {
+   "id": 158,
+   "tag": "h2",
+   "en": "Frequently asked"
+  },
+  {
+   "id": 159,
+   "tag": "h3",
+   "en": "How much capital do I need for $5,000 a month?"
+  },
+  {
+   "id": 160,
+   "tag": "p",
+   "en": "\n            After tax at a 4% yield and a 15% rate, about <strong>$1.76 million</strong>. Before tax it is $1.5 million;\n            at a 5% yield about $1.41 million. Change the inputs above and it recalculates.\n          "
+  },
+  {
+   "id": 161,
+   "tag": "h3",
+   "en": "Why is the tax rate adjustable?"
+  },
+  {
+   "id": 162,
+   "tag": "p",
+   "en": "\n            Dividend tax depends on residency and account type. 15% is a useful default (US qualified rate,\n            close to Korea's 15.4%), but your effective rate may be 0% in a tax-free account or above 20% with\n            surtaxes. Enter your own.\n          "
+  },
+  {
+   "id": 163,
+   "tag": "h3",
+   "en": "What about the 4% rule?"
+  },
+  {
+   "id": 164,
+   "tag": "p",
+   "en": "\n            The 4% rule comes from withdrawing from a balanced portfolio, not from dividend yield alone.\n            It is a planning heuristic, not a guarantee. This calculator uses dividend yield, which is a\n            different mechanism.\n          "
+  },
+  {
+   "id": 165,
+   "tag": "h3",
+   "en": "Does DRIP change the result much?"
+  },
+  {
+   "id": 166,
+   "tag": "p",
+   "en": "\n            At the default inputs over ten years, reinvesting adds 20–30% to the final portfolio value.\n            The longer the period, the wider the gap. If you need the cash now, DRIP is not an option.\n          "
+  },
+  {
+   "id": 167,
+   "tag": "h3",
+   "en": "Should I trust the projection?"
+  },
+  {
+   "id": 168,
+   "tag": "p",
+   "en": "\n            No. It assumes a constant yield and constant growth, which never happens. Dividends get cut, prices\n            fall, taxes change. Use it to set a target, not to promise an outcome.\n          "
+  },
+  {
+   "id": 169,
+   "tag": "h3",
+   "en": "401(k), Roth or a taxable account?"
+  },
+  {
+   "id": 170,
+   "tag": "p",
+   "en": "\n            Use the account you will actually draw from. A Roth IRA pays nothing on qualified withdrawals, so its\n            cashflow is untaxed; a 401(k) taxes withdrawals as ordinary income, which is why the preset applies 22% as a\n            stand-in. A taxable account uses 15% for long-term gains and your own marginal rate for short-term ones.\n          "
+  },
+  {
+   "id": 171,
+   "tag": "h3",
+   "en": "How does this relate to the Bitcoin tools?"
+  },
+  {
+   "id": 172,
+   "tag": "p",
+   "en": "\n            They are separate tools from the same operator. This one projects dividend cashflow; the\n            <a href=\"/en/\">Bitcoin dashboard</a> covers drawdown, Fibonacci and cycle indicators.\n            Do not mix the two sets of numbers.\n          "
+  },
+  {
+   "id": 173,
+   "tag": "h3",
+   "en": "How much capital do I need for 3 million won a month in dividends?"
+  },
+  {
+   "id": 174,
+   "tag": "p",
+   "en": "\n            For 3,000,000 won a month after tax, gross annual dividends are 3,000,000 × 12 ÷ (1 − 0.154) ≈ 42.55 million won. At a 3% yield that is about 1.42 billion won of capital; 4% about 1.06 billion; 5% about 851 million.\n          "
+  },
+  {
+   "id": 175,
+   "tag": "div",
+   "en": "\n      <strong>Not investment advice</strong> — This is a simple simulator for information only and not a recommendation\n      to buy or sell any product. Yields and growth rates do not guarantee future returns, and tax rates and rules\n      change. Inputs are stored only in your browser and are never sent to a server. All decisions and their\n      consequences are yours.\n      <a href=\"/en/about.html#disclaimer\">Full disclaimer</a>\n    "
+  },
+  {
+   "id": 176,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 177,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 178,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 179,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html\">Bottom dashboard</a>"
+  },
+  {
+   "id": 180,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak predictor</a>"
+  },
+  {
+   "id": 181,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
+  },
+  {
+   "id": 182,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html#mdd\">Drawdown calculator</a>"
+  },
+  {
+   "id": 183,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html#bottom-score\">Bottom checklist</a>"
+  },
+  {
+   "id": 184,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 185,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 186,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 187,
+   "tag": "h4",
+   "en": "Site"
+  },
+  {
+   "id": 188,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">Guides</a>"
+  },
+  {
+   "id": 189,
+   "tag": "li",
+   "en": "<a href=\"/en/about.html\">About &amp; data sources</a>"
+  },
+  {
+   "id": 190,
+   "tag": "li",
+   "en": "<a href=\"/contact.html\">Contact</a>"
+  },
+  {
+   "id": 191,
+   "tag": "li",
+   "en": "<a href=\"/en/privacy.html\">Privacy policy</a>"
+  },
+  {
+   "id": 192,
+   "tag": "li",
+   "en": "<a href=\"/en/terms.html\">Terms of use</a>"
+  },
+  {
+   "id": 193,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Projections may be inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 194,
+   "tag": "div",
+   "en": "\n      <span>Model: monthly contributions, constant yield and growth, configurable tax</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/about.html\">Operator</a></span>\n    "
+  }
+ ]
+}

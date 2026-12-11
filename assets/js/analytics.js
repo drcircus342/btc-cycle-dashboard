@@ -10,12 +10,13 @@
   "use strict";
 
   var dl = (window.dataLayer = window.dataLayer || []);
-  var LANG = String(document.documentElement.lang || "ko").toLowerCase().indexOf("en") === 0 ? "en" : "ko";
+  var _L = String(document.documentElement.lang || "ko").toLowerCase();
+  var LANG = _L.indexOf("en") === 0 ? "en" : _L.indexOf("de") === 0 ? "de" : _L.indexOf("ja") === 0 ? "ja" : "ko";
 
   /* 도구 페이지 식별자: 언어 접두어(/en)를 떼고 파일명으로만 구분한다. */
   function toolOf(path) {
     var p = String(path || location.pathname).split("#")[0].split("?")[0];
-    p = p.replace(/^\/en(?=\/|$)/, "");
+    p = p.replace(/^\/(en|de|ja)(?=\/|$)/, "");
     if (p === "/" || p === "" || p === "/index.html") return "bottom-dashboard";
     var m = p.match(/\/(peak|cashflow|halving|altcoins|strategies|why-bitcoin)\.html$/);
     if (m) return m[1];

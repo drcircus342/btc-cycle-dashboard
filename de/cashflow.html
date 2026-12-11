@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>Monatlicher Dividenden-Cashflow: Zielrechner (USD, nach Steuern) | BT Cycle</title>
+<meta name="description" content="Rechnen Sie von einem monatlichen Ziel-Cashflow rückwärts auf das nötige Kapital bei 3–6% Rendite, nach Steuern. Dazu eine Jahresprojektion mit monatlichen Einzahlungen und DRIP-Effekt.">
+<meta name="keywords" content="dividenden cashflow, monatliches einkommen, dividendenrechner, 4 prozent rendite, kapitalbedarf, drip, 401k, roth ira">
+<meta name="author" content="Chiyong Kim | Betreiber von BT Cycle">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/de/cashflow.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/cashflow.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/cashflow.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/cashflow.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/cashflow.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/cashflow.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="Monatlicher Dividenden-Cashflow-Rechner | BT Cycle">
+<meta property="og:description" content="Ziel-Cashflow → nötiges Kapital nach Steuern, Renditevergleich und Jahresprojektion mit DRIP.">
+<meta property="og:url" content="https://www.bitcyclelab.com/de/cashflow.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dividend &amp; Monthly Cashflow Calculator">
+<meta name="twitter:description" content="Work back from a target monthly income to the capital you need at each yield, after tax, with a DRIP projection and a year-by-year table. Free.">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.bitcyclelab.com/de/#website",
+      "url": "https://www.bitcyclelab.com/de/",
+      "name": "BT Cycle",
+      "inLanguage": "de",
+      "description": "Free Bitcoin cycle dashboards and calculators"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.bitcyclelab.com/de/cashflow.html#app",
+      "name": "Dividend & Monthly Cashflow Calculator",
+      "url": "https://www.bitcyclelab.com/de/cashflow.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Works back from a target monthly cashflow to the principal needed at 3–6% yields, with a configurable tax rate, a DRIP projection chart and a year-by-year table.",
+      "featureList": [
+        "Target monthly cashflow → required capital",
+        "Yield comparison at 3–6%",
+        "Configurable tax rate",
+        "DRIP on/off comparison",
+        "Year-by-year projection chart"
+      ],
+      "author": {
+        "@id": "https://www.bitcyclelab.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.bitcyclelab.com/de/#website"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.bitcyclelab.com/#person",
+      "name": "Chiyong Kim",
+      "alternateName": "김치용",
+      "url": "https://www.bitcyclelab.com/de/about.html",
+      "jobTitle": "Operator, BT Cycle"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/de/cashflow.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dividend Calculator",
+          "item": "https://www.bitcyclelab.com/de/cashflow.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much capital do I need for 3 million won a month in dividends?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For 3,000,000 won a month after tax, gross annual dividends are 3,000,000 × 12 ÷ (1 − 0.154) ≈ 42.55 million won. At a 3% yield that is about 1.42 billion won of capital; 4% about 1.06 billion; 5% about 851 million."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much capital do I need for $5,000 a month in dividends?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At a 4% yield and a 15% tax rate, after-tax $5,000 a month needs roughly $1.76 million. Before tax it is $1.5 million, and at a 5% yield it falls to about $1.41 million. The calculator recalculates as you change the inputs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the tax rate adjustable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dividend tax depends on where you live and what account you use: withholding rates, local surtaxes and tax-advantaged accounts all change the effective rate. The default is 15%, close to the US qualified-dividend rate and Korea's 15.4%; set it to your own rate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does DRIP change?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Reinvesting after-tax dividends grows the principal, so next year's dividend is larger. Over ten years the gap is typically 20–30% of final portfolio value at these assumptions. Taking the cash stops that compounding."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a high yield always better?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A high yield often reflects a falling price or a payout that may be cut. The calculator shows the capital required, not the risk taken to get the yield."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use the 401(k), Roth IRA or long-term capital gains preset?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the account you will actually withdraw from. A Roth IRA is tax-free on qualified withdrawals so the preset applies 0%. A 401(k) is untaxed inside the account and taxed as ordinary income on withdrawal, so the preset uses 22% as a stand-in. A taxable account uses 15% for long-term capital gains and your marginal rate, roughly 22-24%, for short-term gains."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the projection include inflation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. $5,000 in ten years buys less than $5,000 today. Treat the result as a planning reference, not a promise."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/de/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="Hauptmenü">
+      <a href="/de/">Dashboard</a>
+      <a href="/de/bottom.html">Boden</a>
+      <a href="/de/peak.html">Top</a>
+      <a href="/de/halving.html">Halving</a>
+      <a href="/en/strategies.html">Strategien</a>
+      <a href="/en/altcoins.html">Altcoins</a>
+      <a href="/de/cashflow.html">Cashflow</a>
+      <a href="/en/why-bitcoin.html">Warum Bitcoin</a>
+      <a href="/en/guides/">Guides</a>
+      <a href="/de/about.html">Über</a>
+      <a href="/contact.html">Kontakt</a>
+    </nav>
+    <div class="lang-switch" aria-label="Sprache"><a href="https://www.bitcyclelab.com/cashflow.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/cashflow.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/cashflow.html" hreflang="de" lang="de" aria-label="Deutsch" aria-current="true" class="is-active">DE</a><a href="https://www.bitcyclelab.com/ja/cashflow.html" hreflang="ja" lang="ja" aria-label="日本語">JA</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Monatlicher Cashflow</span>
+      <h1>Rechner für ein monatliches <span class="hl">Dividenden-Cashflow</span>-Ziel</h1>
+      <p class="hero-lead">Starten Sie mit „5.000 $ pro Monat“. Rechnen Sie rückwärts auf das Kapital, das Sie bei verschiedenen Renditen brauchen, und projizieren Sie, wann Ihr aktuelles Portfolio plus monatliche Einzahlungen dort ankommt. Standard in USD, mit einem Steuersatz, den Sie selbst setzen.</p>
+      <div class="cf-hero-facts"><span class="cf-fact">Standardsteuer <strong>15%</strong>, änderbar</span> <span class="cf-fact">Beträge in <strong>USD</strong></span> <span class="cf-fact">US-Voreinstellungen <strong>401(k) · Roth · LTCG</strong></span> <span class="cf-fact">Eingaben <strong>lokal gespeichert</strong></span> <span class="cf-fact">Keine Anmeldung <strong>nötig</strong></span></div>
+    </div>
+  </section>
+
+  <section class="section" id="goal">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 · Rückwärts</span>
+          <h2>Kapitalbedarf für Ihren Ziel-Cashflow</h2>
+          <p>Geben Sie ein Monatsziel und eine Rendite ein, um das nötige Kapital nach Steuern zu sehen.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="field">
+            <label for="targetUsd">Ziel-Cashflow pro Monat (USD)</label>
+            <div class="slider-row"><input class="input" id="targetUsd" type="number" inputmode="numeric" min="100" max="10000000" step="100" value="5000"> <span class="unit">/ Monat</span></div>
+            <p class="help">Was Sie jeden Monat erhalten möchten. 5.000 $ pro Monat sind 60.000 $ im Jahr.</p>
+          </div>
+
+          <div class="field">
+            <label>Konto- &amp; Steuer-Voreinstellung</label>
+            <div class="seg" role="radiogroup" aria-label="Account and tax preset">
+              <label><input type="radio" name="taxPreset" id="presetLtcg" value="ltcg" checked><span>Langfristig 15%</span></label>
+              <label><input type="radio" name="taxPreset" id="presetStcg" value="stcg"><span>Kurzfristig 24%</span></label>
+              <label><input type="radio" name="taxPreset" id="preset401k" value="k401"><span>401(k)</span></label>
+              <label><input type="radio" name="taxPreset" id="presetRoth" value="roth"><span>Roth IRA</span></label>
+              <label><input type="radio" name="taxPreset" id="presetEtf" value="dividend"><span>Dividenden-ETF</span></label>
+            </div>
+            <p class="help" id="presetNote">Langfristige Kapitalgewinne: 15% Bundessteuer, die Mitte der Spanne 0/15/20% für Assets, die länger als ein Jahr gehalten werden.</p>
+          </div>
+
+          <div class="field">
+            <label>Steuerbasis</label>
+            <div class="seg" role="radiogroup" aria-label="Tax basis">
+              <label><input type="radio" name="taxMode" id="taxNet" value="net" checked><span>Nach Steuern</span></label>
+              <label><input type="radio" name="taxMode" id="taxGross" value="gross"><span>Vor Steuern</span></label>
+            </div>
+            <p class="help">„Nach Steuern“ bedeutet: Das Ziel ist der Betrag, der tatsächlich auf Ihrem Konto ankommt.</p>
+          </div>
+
+          <div class="field">
+            <label for="taxRate">Dividendensteuersatz (%)</label>
+            <input class="input" id="taxRate" type="number" inputmode="decimal" min="0" max="60" step="0.1" value="15">
+            <p class="help">Standard 15%. Nutzen Sie Ihren effektiven Satz: 15.4% in Korea, 15–23.8% für qualifizierte US-Dividenden je nach Stufe, oder 0% in einem steuerfreien Konto.</p>
+          </div>
+
+          <div class="field">
+            <label for="yieldNum">Erwartete Jahresrendite (%)</label>
+            <div class="slider-row">
+              <input type="range" id="yieldRange" min="1" max="15" step="0.1" value="4" aria-label="Adjust expected yield">
+              <input class="input" id="yieldNum" type="number" inputmode="decimal" min="1" max="15" step="0.1" value="4">
+            </div>
+            <p class="help">Rendite = Jahresdividende ÷ investiertes Kapital. Breite Dividenden-ETFs liegen oft bei 2–4%; Hochzinsstrategien bei 5–7% mit mehr Risiko.</p>
+          </div>
+
+          <button class="btn btn-sm btn-ghost" id="presetBtn" type="button">Auf Standardwerte zurücksetzen</button>
+        </div>
+
+        <div class="card">
+          <div class="result-label">Nötiges Kapital</div>
+          <div class="big-money" id="needPrincipal">—</div>
+          <div class="big-money-sub" id="needPrincipalSub">—</div>
+
+          <div class="mt-2">
+            <div class="kv"><span>Jahresdividende vor Steuern</span><span id="annualGross">—</span></div>
+            <div class="kv"><span>Einbehaltene Steuer</span><span id="taxAmount">—</span></div>
+            <div class="kv"><span>Jahresdividende nach Steuern</span><span id="annualNet">—</span></div>
+            <div class="kv"><span>Monatlich nach Steuern</span><span id="monthlyNet">—</span></div>
+          </div>
+
+          <div class="cf-kpis">
+            <div class="cf-kpi">
+              <div class="k">Kapital ÷ Jahresertrag nach Steuern</div>
+              <div class="v" id="multipleOut">—</div>
+            </div>
+            <div class="cf-kpi">
+              <div class="k">Pro Tag</div>
+              <div class="v" id="dailyOut">—</div>
+            </div>
+          </div>
+
+          <p class="small muted mt-2 mb-0" id="reverseNote">Eine höhere Rendite senkt den Kapitalbedarf — und erhöht meist das Risiko. Vergleichen Sie die Renditen in der Tabelle unten.</p>
+        </div>
+      </div>
+
+      <div class="mt-2">
+        <div class="table-wrap">
+          <table class="data">
+            <caption class="visually-hidden">Nötiges Kapital für denselben Ziel-Cashflow bei Renditen von 3%, 4%, 5% und 6%</caption>
+            <thead>
+              <tr>
+                <th scope="col">Rendite</th>
+                <th scope="col">Nötiges Kapital</th>
+                <th scope="col">Jahresdividende (brutto)</th>
+                <th scope="col">Jahresdividende (netto)</th>
+                <th scope="col">ggü. 4%-Basis</th>
+              </tr>
+            </thead>
+            <tbody id="compareBody">
+              <tr><td colspan="5">Wird berechnet…</td></tr>
+            </tbody>
+          </table>
+          <div class="table-note" id="compareNote">Netto-Werte berücksichtigen Ihren Steuersatz. Eine höhere Rendite senkt den Kapitalbedarf, bedeutet aber meist einen fallenden Kurs oder eine ausschüttungsgefährdete Dividende.</div>
+        </div>
+        <p class="table-hint">Seitlich wischen, um Nettodividende und Differenz zu sehen →</p>
+        <p class="small muted mt-2 mb-0">Hinweis: Ihre Rendite auf die Kosten steht beim Kauf fest, neue Käufer bekommen die aktuelle Rendite. Eine hoch wirkende Rendite spiegelt meist einen niedrigeren Kurs oder eine kürzbare Dividende.</p>
+
+      <div class="card mt-2" id="presetGuide">
+        <h3>Was die einzelnen Voreinstellungen annehmen</h3>
+        <div class="table-wrap">
+          <table class="data prose">
+            <caption class="visually-hidden">Der Steuersatz, den jede US-Konto-Voreinstellung verwendet</caption>
+            <thead>
+              <tr><th scope="col">Voreinstellung</th><th scope="col">Angewandter Satz</th><th scope="col">Bedeutung</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Langfristig 15%</strong></td><td>15%</td>
+                <td>Ein steuerpflichtiges Konto, das das Asset länger als ein Jahr hält. Die langfristigen Bundessätze sind 0%, 15% oder 20% je nach Stufe; 15% ist der mittlere Fall, und oberhalb der Schwellen kann die 3.8%-Nettoinvestitionssteuer greifen.</td>
+              </tr>
+              <tr>
+                <td><strong>Kurzfristig 24%</strong></td><td>24%</td>
+                <td>Ein steuerpflichtiges Konto mit Haltedauer bis zu einem Jahr: Gewinne sind ordentliches Einkommen. 24% ist ein Beispiel für eine mittlere Stufe — Ihr eigener Grenzsteuersatz entscheidet.</td>
+              </tr>
+              <tr>
+                <td><strong>401(k)</strong></td><td>22%</td>
+                <td>Solange das Geld im Konto ist, wird nichts besteuert. Auszahlungen sind ordentliches Einkommen, daher werden hier 22% als Platzhalter für die später fällige Steuer angesetzt; das macht den Kapitalwert bewusst konservativ.</td>
+              </tr>
+              <tr>
+                <td><strong>Roth IRA</strong></td><td>0%</td>
+                <td>Qualifizierte Auszahlungen sind steuerfrei, also wird nichts vom Cashflow abgezogen. Einzahlungen können jederzeit entnommen werden; Gewinne setzen ein mindestens fünf Jahre altes Konto und ein Alter von 59½ voraus.</td>
+              </tr>
+              <tr>
+                <td><strong>Dividenden-ETF</strong></td><td>15%, Ziel 3.000 $</td>
+                <td>Setzt das Ziel auf 3.000 $ pro Monat nach Steuern bei 4% Rendite in einem steuerpflichtigen Konto — der Ausgangspunkt des Dividenden-ETF-Guides.</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-note">Eine Voreinstellung füllt den Steuersatz (beim Dividenden-ETF auch Ziel und Rendite). Ändern Sie danach ein Feld, rechnet der Rechner mit Ihren Zahlen. Er bildet einen einheitlichen Satz ab, keine Stufenprogression, keine Staatssteuer und keine 3.8%-Zusatzabgabe. Die Kontoregeln hinter jeder Voreinstellung stehen im <a href="/en/guides/dividend-tax-isa.html">Guide zu Dividendensteuer und Konten</a>.</div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="simulator">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02 · Projektion</span>
+          <h2>Wie lange bis zum Ziel?</h2>
+          <p>Projizieren Sie Jahr für Jahr mit Ihrem aktuellen Portfolio und monatlichen Einzahlungen.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="field-row">
+            <div class="field">
+              <label for="startUsd">Aktuelles Portfolio (USD)</label>
+              <input class="input" id="startUsd" type="number" inputmode="numeric" min="0" max="1000000000" step="1000" value="50000">
+            </div>
+            <div class="field">
+              <label for="monthlyUsd">Monatliche Einzahlung (USD)</label>
+              <input class="input" id="monthlyUsd" type="number" inputmode="numeric" min="0" max="10000000" step="100" value="2000">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="simYieldNum">Jahresrendite (%)</label>
+              <div class="slider-row">
+                <input type="range" id="simYieldRange" min="1" max="15" step="0.1" value="4" aria-label="Adjust projection yield">
+                <input class="input" id="simYieldNum" type="number" inputmode="decimal" min="1" max="15" step="0.1" value="4">
+              </div>
+            </div>
+            <div class="field">
+              <label for="growthRate">Jährliches Kurs- / Dividendenwachstum (%)</label>
+              <div class="slider-row">
+                <input type="range" id="growthRange" min="0" max="15" step="0.1" value="5" aria-label="Adjust growth rate">
+                <input class="input" id="growthRate" type="number" inputmode="decimal" min="0" max="15" step="0.1" value="5">
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Dividenden-Reinvestition (DRIP)</label>
+            <div class="seg" role="radiogroup" aria-label="Dividend reinvestment">
+              <label><input type="radio" name="drip" id="dripOn" value="on" checked><span>DRIP an</span></label>
+              <label><input type="radio" name="drip" id="dripOff" value="off"><span>DRIP aus · Bargeld nehmen</span></label>
+            </div>
+            <p class="help">Die Reinvestition von Nettodividenden vergrößert das Kapital, sodass die nächste Dividende höher ausfällt.</p>
+          </div>
+
+          <div class="field">
+            <label for="yearsNum">Zeitraum (Jahre)</label>
+            <div class="slider-row">
+              <input type="range" id="yearsRange" min="1" max="30" step="1" value="10" aria-label="Adjust period">
+              <input class="input" id="yearsNum" type="number" inputmode="numeric" min="1" max="30" step="1" value="10">
+            </div>
+          </div>
+
+          <button class="btn btn-sm btn-ghost" id="cfReset" type="button">Gespeicherte Eingaben löschen</button>
+          <span class="save-hint" id="saveHint">Automatisch in diesem Browser gespeichert</span>
+        </div>
+
+        <div class="card">
+          <div class="result-label" id="endAssetLabel">Prognostiziertes Portfolio nach 10 Jahren</div>
+          <div class="big-money" id="endAsset">—</div>
+          <div class="big-money-sub" id="endAssetSub">—</div>
+
+          <div class="mt-2">
+            <div class="kv"><span>Dividende in jenem Jahr (brutto)</span><span id="endDivGross">—</span></div>
+            <div class="kv"><span>Monatlicher Cashflow nach Steuern</span><span id="endMonthly">—</span></div>
+            <div class="kv"><span>Ziel-Cashflow pro Monat</span><span id="goalMonthlyOut">—</span></div>
+            <div class="kv"><span>DRIP-Effekt</span><span id="dripEffect">—</span></div>
+          </div>
+
+          <div class="goal-banner" id="goalBanner">
+            <div><strong id="goalTitle">Wird berechnet…</strong> <span id="goalDesc">Einen Moment.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SNS share bar (Instagram 1:1 · wide · Threads · Facebook) -->
+      <div class="sns-share" data-sns="cashflow"></div>
+
+      <div class="card chart-card mt-2">
+        <div class="section-head">
+          <div>
+            <h3 class="mb-0">Portfoliowert und monatlicher Cashflow je Jahr</h3>
+            <p>Balken sind der Portfoliowert zum Jahresende; die Linie ist der Cashflow jenes Jahres nach Steuern pro Monat.</p>
+          </div>
+        </div>
+        <div class="chart-legend"><span class="lg-asset"><i></i>Portfoliowert (linke Achse)</span> <span class="lg-div"><i></i>Monatlicher Cashflow nach Steuern (rechte Achse)</span> <span class="lg-goal"><i></i>Ziel-Cashflow</span></div>
+        <div id="cfChartBox" class="chart-box">
+          <p class="small muted mb-0">Chart wird gezeichnet…</p>
+        </div>
+      </div>
+
+      <div class="mt-2">
+        <div class="table-wrap">
+          <table class="data">
+            <caption class="visually-hidden">Jahr für Jahr: Portfoliowert, Jahresdividende, monatlicher Cashflow nach Steuern und Fortschritt zum Ziel</caption>
+            <thead>
+              <tr>
+                <th scope="col">Jahr</th>
+                <th scope="col">Portfoliowert</th>
+                <th scope="col">Jahresdividende (brutto)</th>
+                <th scope="col">Monatlich nach Steuern</th>
+                <th scope="col">Ziel</th>
+              </tr>
+            </thead>
+            <tbody id="simTableBody">
+              <tr><td colspan="5">Wird berechnet…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-hint">Seitlich wischen, um Cashflow und Zielfortschritt zu sehen →</p>
+        <p class="small muted mt-2 mb-0">Methode: Die Monatseinzahlung wird jeden Monat addiert, das Asset wächst mit der Jahresrate geteilt durch zwölf. Die Dividende des Jahres ist das durchschnittliche Vermögen × Rendite, mit Ihrem Satz versteuert und dann reinvestiert oder als Bargeld entnommen. Gebühren, Transaktionssteuern und Wechselkurs sind nicht enthalten.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="formula">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Formel &amp; Lesart</span>
+          <h2>Wie das nötige Kapital berechnet wird</h2>
+          <p>Die Formeln und das Standardbeispiel, damit Sie den Bildschirm von Hand prüfen können.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>① Formeln</h3>
+          <p class="small muted mb-0">Nötiges Kapital</p>
+          <p class="mono small">Monatsziel × 12 ÷ (1 − Steuer) ÷ Rendite</p>
+          <p class="small muted mb-0">Nötige Dividende vor Steuern</p>
+          <p class="mono small">Monatsziel × 12 ÷ (1 − Steuersatz)</p>
+          <p class="small muted mb-0">Dividende des Folgejahres mit DRIP</p>
+          <p class="mono small mb-0">(Jahresendwert + reinvestiert) × Rendite</p>
+        </div>
+
+        <div class="card">
+          <h3>② Rechenbeispiel</h3>
+          <div class="kv"><span>Ziel 5.000 $/Monat nach Steuern</span><span>60.000 $ im Jahr</span></div>
+          <div class="kv"><span>Bei 15% Steuersatz</span><span>70.588 $ vor Steuern</span></div>
+          <div class="kv"><span>Bei 4% Rendite</span><span>Kapital von 1.764.706 $</span></div>
+          <div class="kv"><span>Bei 3%</span><span>2.352.941 $</span></div>
+          <div class="kv"><span>Bei 5%</span><span>1.411.765 $</span></div>
+          <p class="small muted mt-2 mb-0">Geben Sie dasselbe Ziel und dieselbe Rendite oben ein, stimmt die Rückrechnung.</p>
+        </div>
+
+        <div class="card">
+          <h3>③ Wo die Deutung schiefgeht</h3>
+          <ul class="small muted">
+            <li><strong>Der Steuersatz ist eine pauschale Annahme.</strong> Quellensteuer, Anrechnung ausländischer Steuern und Kontotyp (401k, Roth, ISA) verändern den Nettobetrag.</li>
+            <li><strong>Rendite ist nicht Gesamtrendite.</strong> 5% Dividende bei 10% Kursrückgang ergibt −5% Gesamtrendite.</li>
+            <li><strong>Dividenden können gekürzt werden.</strong> Weder ein Unternehmen noch ein ETF schüttet einen festen Betrag aus.</li>
+            <li><strong>Inflation und Wechselkurs fehlen.</strong> 5.000 $ kaufen in zehn Jahren weniger als heute.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout mt-2">
+        <h3>Nächstes Werkzeug und Guides</h3>
+        <p>Für die Dividendenrechnung nach Steuern in Korea lesen Sie den <a href="/en/guides/dividend-etf-monthly-income.html">Guide zur Nettodividende</a>; für die Kontogestaltung den <a href="/en/guides/pension-isa-sp500-vs-btc-etf.html">Vergleich Rente und ISA</a>. Um ein Dividendenportfolio gegen Bitcoin bei Rendite und Drawdown zu stellen, nutzen Sie den <a href="/en/strategies.html">Strategie-Backtester</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guide">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">03 · Praxishinweise</span>
+          <h2>Vier Dinge, die Sie vor der Planung wissen sollten</h2>
+          <p>Steuer, Reinvestition und was dieses Modell auslässt.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>1. Warum der Steuersatz mehr zählt als die Rendite</h3>
+          <p class="small muted">Ein Quellensteuersatz von 15% macht aus 60.000 $ Bruttodividende 51.000 $. In Korea liegt der Satz bei 15.4%, und oberhalb von 20 Millionen ₩ an Zinsen und Dividenden kann eine separate Einkommensteuer greifen. In den USA werden qualifizierte Dividenden mit 0/15/20% besteuert, plus 3.8% Nettoinvestitionssteuer für höhere Einkommen. Ändern Sie das Feld auf Ihren eigenen Satz, statt dem Standard zu vertrauen.</p>
+          <div class="kv"><span>60.000 $ brutto bei 15%</span><span>9.000 $ Steuer</span></div>
+          <div class="kv"><span>Nach Steuern</span><span>51.000 $ / Jahr</span></div>
+          <p class="small muted mt-2 mb-0">Von Anfang bis Ende gerechnet: <a href="/en/guides/dividend-etf-monthly-income.html">was 3.000 $ netto im Monat bei SCHD oder JEPI erfordern</a> und wie die Schwelle die Antwort verändert.</p>
+        </div>
+
+        <div class="card">
+          <h3>2. Eine hohe Rendite ist kein geschenktes Geld</h3>
+          <p class="small muted">Rendite ist Dividende ÷ Kurs. Sie steigt, wenn der Kurs fällt oder die Ausschüttung erhöht wird. 7% Rendite heißt oft, dass der Markt eine Kürzung erwartet. Die Kapitalzahl hier unterstellt, dass die Rendite ewig hält — eine starke Annahme.</p>
+          <div class="kv"><span>4% Rendite, 5.000 $/Mon. nach 15% Steuer</span><span>≈ 1.76M $</span></div>
+          <div class="kv"><span>6% Rendite, gleiches Ziel</span><span>≈ 1.18M $</span></div>
+          <p class="small muted mt-2 mb-0">Der niedrigere Kapitalbedarf bei 6% wird mit höherem Risiko bezahlt, nicht mit einem Rabatt.</p>
+        </div>
+
+        <div class="card">
+          <h3>3. Was DRIP über zehn Jahre bewirkt</h3>
+          <p class="small muted">Die Reinvestition von Dividenden vergrößert die Basis, sodass jede Jahresdividende auf ein größeres Portfolio berechnet wird. Der Unterschied kumuliert sich. Die Kachel oben vergleicht DRIP an und aus mit Ihren aktuellen Eingaben.</p>
+          <div class="kv"><span>Nach dem Zeitraum · DRIP an</span><span id="dripOnOut">—</span></div>
+          <div class="kv"><span>Nach dem Zeitraum · DRIP aus</span><span id="dripOffOut">—</span></div>
+          <div class="kv"><span>Differenz</span><span id="dripGapOut">—</span></div>
+          <p class="small muted mt-2 mb-0">Bargeld heute zu nehmen stoppt den Zinseszinseffekt. Was richtig ist, hängt von Ihren Lebenshaltungskosten ab.</p>
+        </div>
+
+        <div class="card">
+          <h3>4. Was dieser Rechner auslässt</h3>
+          <ul class="small muted">
+            <li><strong>Dividenden sind keine Versprechen.</strong> Unternehmen und Fonds können Ausschüttungen kürzen oder aussetzen.</li>
+            <li><strong>Rendite ≠ Gesamtrendite.</strong> 5% Dividende bei 10% Kursrückgang ergibt −5% Gesamtrendite.</li>
+            <li><strong>Steuerrecht ändert sich.</strong> Sätze, Schwellen und Kontoregeln folgen der Politik.</li>
+            <li><strong>Wechselkurs und Gebühren fehlen.</strong> Bei Nicht-US-Assets verändert der Kurs, was Sie erhalten.</li>
+            <li><strong>Inflation fehlt.</strong> 5.000 $ kaufen in zehn Jahren weniger als 5.000 $ heute.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">FAQ</span>
+          <h2>Häufige Fragen</h2>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Wie viel Kapital brauche ich für 5.000 $ im Monat?</h3>
+          <p class="small muted mb-0">Nach Steuern bei 4% Rendite und 15% Satz etwa <strong>1.76 Millionen $</strong>. Vor Steuern sind es 1.5 Millionen $; bei 5% Rendite etwa 1.41 Millionen $. Ändern Sie die Eingaben oben, wird neu gerechnet.</p>
+        </div>
+        <div class="card">
+          <h3>Warum ist der Steuersatz einstellbar?</h3>
+          <p class="small muted mb-0">Die Dividendensteuer hängt von Wohnsitz und Kontotyp ab. 15% ist ein brauchbarer Standard (US-Satz für qualifizierte Dividenden, nahe an Koreas 15.4%), Ihr effektiver Satz kann aber 0% in einem steuerfreien Konto oder über 20% mit Zuschlägen sein. Geben Sie Ihren eigenen ein.</p>
+        </div>
+        <div class="card">
+          <h3>Und die 4%-Regel?</h3>
+          <p class="small muted mb-0">Die 4%-Regel stammt aus Entnahmen aus einem ausgewogenen Portfolio, nicht aus der Dividendenrendite allein. Sie ist eine Planungsheuristik, keine Garantie. Dieser Rechner nutzt die Dividendenrendite, einen anderen Mechanismus.</p>
+        </div>
+        <div class="card">
+          <h3>Ändert DRIP das Ergebnis stark?</h3>
+          <p class="small muted mb-0">Bei den Standardeingaben über zehn Jahre erhöht die Reinvestition den Endwert um 20–30%. Je länger der Zeitraum, desto größer der Abstand. Wer das Geld jetzt braucht, kann DRIP nicht nutzen.</p>
+        </div>
+        <div class="card">
+          <h3>Sollte ich der Projektion vertrauen?</h3>
+          <p class="small muted mb-0">Nein. Sie unterstellt konstante Rendite und konstantes Wachstum, was nie passiert. Dividenden werden gekürzt, Kurse fallen, Steuern ändern sich. Nutzen Sie sie, um ein Ziel zu setzen, nicht als Versprechen.</p>
+        </div>
+        <div class="card">
+          <h3>401(k), Roth oder steuerpflichtiges Konto?</h3>
+          <p class="small muted mb-0">Nutzen Sie das Konto, aus dem Sie tatsächlich entnehmen werden. Ein Roth IRA zahlt bei qualifizierten Entnahmen nichts, der Cashflow ist also steuerfrei; ein 401(k) besteuert Entnahmen als ordentliches Einkommen, weshalb die Voreinstellung 22% als Platzhalter ansetzt. Ein steuerpflichtiges Konto nutzt 15% für langfristige und Ihren Grenzsatz für kurzfristige Gewinne.</p>
+        </div>
+        <div class="card">
+          <h3>Wie hängt das mit den Bitcoin-Werkzeugen zusammen?</h3>
+          <p class="small muted mb-0">Es sind getrennte Werkzeuge desselben Betreibers. Dieses projiziert Dividenden-Cashflow; das <a href="/de/">Bitcoin-Dashboard</a> behandelt Drawdown, Fibonacci und Zyklusindikatoren. Mischen Sie die beiden Zahlensätze nicht.</p>
+        </div>
+      
+        <div class="card">
+          <h3>Wie viel Kapital brauche ich für 3 Millionen Won Dividende im Monat?</h3>
+          <p class="small muted mb-0">Für 3.000.000 Won netto im Monat sind die Bruttodividenden 3.000.000 × 12 ÷ (1 − 0.154) ≈ 42.55 Millionen Won. Bei 3% Rendite sind das etwa 1.42 Milliarden Won Kapital; bei 4% etwa 1.06 Milliarden; bei 5% etwa 851 Millionen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-hidden="true"></div>
+
+    <div class="disclaimer-box"><strong>Keine Anlageberatung</strong> — Dies ist ein einfacher Simulator nur zur Information und keine Empfehlung, ein Produkt zu kaufen oder zu verkaufen. Renditen und Wachstumsraten garantieren keine künftigen Erträge, und Steuersätze und Regeln ändern sich. Eingaben werden nur in Ihrem Browser gespeichert und nie an einen Server gesendet. Alle Entscheidungen und ihre Folgen liegen bei Ihnen. <a href="/de/about.html#disclaimer">Vollständiger Haftungshinweis</a></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/de/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+        <p>Kostenlose Werkzeuge und Guides, um den Bitcoin-Zyklus in Zahlen zu lesen. Kein Kaufsignal — ein Rechner, damit Sie selbst entscheiden können.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Werkzeuge</h4>
+        <ul>
+          <li><a href="/de/bottom.html">Boden-Dashboard</a></li>
+          <li><a href="/de/peak.html">Top-Prognose</a></li>
+          <li><a href="/en/strategies.html">Strategien &amp; Backtest</a></li>
+          <li><a href="/de/bottom.html#mdd">Drawdown-Rechner</a></li>
+          <li><a href="/de/bottom.html#bottom-score">Boden-Checkliste</a></li>
+          <li><a href="/de/halving.html">Halving &amp; Zyklus</a></li>
+          <li><a href="/en/altcoins.html">Altcoins Top 30</a></li>
+        
+          <li><a href="/en/why-bitcoin.html">Warum Bitcoin</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Seite</h4>
+        <ul>
+          <li><a href="/en/guides/">Guides</a></li>
+          <li><a href="/de/about.html">Über die Seite &amp; Datenquellen</a></li>
+          <li><a href="/contact.html">Kontakt</a></li>
+          <li><a href="/de/privacy.html">Datenschutzerklärung</a></li>
+          <li><a href="/de/terms.html">Nutzungsbedingungen</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">Nur zu Informationszwecken, keine Anlageberatung. Prognosen können ungenau sein. © <span data-year>2026</span> BT Cycle. Alle Rechte vorbehalten.</p>
+    <div class="footer-bottom"><span>Modell: monatliche Einzahlungen, konstante Rendite und Wachstum, einstellbare Steuer</span> <span><a href="/de/privacy.html">Datenschutz</a> · <a href="/de/about.html">Betreiber</a></span></div>
+  </div>
+</footer>
+
+<script src="assets/js/common.js" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
+<script src="assets/js/cashflow.js" defer></script>
+<script src="assets/js/sns-share.js" defer></script>
+</body>
+</html>
