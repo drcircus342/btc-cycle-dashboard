@@ -2,6 +2,16 @@
 """altcoins.js — テキスト部品（日本語）。"""
 
 LIT = {
+    "updated": "更新",
+    "up out of 30": "30銘柄中",
+    "median": "中央値",
+    "higher is worse for altcoins": "高いほどアルトに不利",
+    "circulating": "流通",
+    "10-day trend": "10日間の推移",
+    "10d": "10日",
+    "24h": "24時間",
+    "no baseline": "基準なし",
+    "reference data synced": "基準データを同期",
     "Loading prices…": "価格を読み込み中…",
     "Live": "リアルタイム",
     "Saved snapshot": "保存済みスナップショット",

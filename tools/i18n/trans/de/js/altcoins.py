@@ -2,6 +2,16 @@
 """altcoins.js — Textbausteine (Deutsch)."""
 
 LIT = {
+    "updated": "aktualisiert",
+    "up out of 30": "im Plus von 30",
+    "median": "Median",
+    "higher is worse for altcoins": "höher ist schlechter für Altcoins",
+    "circulating": "Umlauf",
+    "10-day trend": "10-Tage-Trend",
+    "10d": "10 T.",
+    "24h": "24 Std.",
+    "no baseline": "keine Basis",
+    "reference data synced": "Referenzdaten synchronisiert",
     "Loading prices…": "Kurse werden geladen …",
     "Live": "Live",
     "Saved snapshot": "Gespeicherter Schnappschuss",
