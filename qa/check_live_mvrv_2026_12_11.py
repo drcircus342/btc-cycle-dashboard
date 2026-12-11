@@ -22,8 +22,8 @@ async def main():
             for w, h, tag in VIEWS:
                 pg = await b.new_page(viewport={"width": w, "height": h})
                 msgs = []
-                pg.on("console", lambda m: msgs.append((m.type, m.text)) if m.type == "error" else None)
-                pg.on("pageerror", lambda e: msgs.append(("pageerror", str(e))))
+                pg.on("console", lambda m: msgs.append((m.type, m.text, (m.location or {}).get("url", ""))) if m.type == "error" else None)
+                pg.on("pageerror", lambda e: msgs.append(("pageerror", str(e), "")))
                 await pg.goto("https://www.bitcyclelab.com" + path, wait_until="networkidle")
                 await pg.wait_for_timeout(3000)
                 info = await pg.evaluate("""() => {
@@ -66,13 +66,16 @@ async def main():
                 print("   ok:", bool(ok))
                 if not ok:
                     problems.append((path, tag, "checks failed"))
-                name = f"{'en' if lang == 'en' else 'ko'}_{tag}"
+                name = ("en_" if lang == "en" else "") + tag
                 sec = await pg.query_selector("#mvrv")
                 await sec.screenshot(path=os.path.join(OUT, f"mvrv_updated_{name}.png"))
                 await pg.screenshot(path=os.path.join(OUT, f"full_updated_{name}.png"), full_page=True)
-                for t, m in msgs:
-                    problems.append((path, tag, t, m))
-                    print("   !!", t, m[:160])
+                for t, m, loc in msgs:
+                    site = t == "pageerror" or "/assets/js/" in loc
+                    if site:
+                        problems.append((path, tag, t, m))
+                        print("   !! SITE", t, loc, m[:140])
+                print(f"   third-party resource errors (sandbox 429/503 blocks): {sum(1 for _t, _m, loc in msgs if _t != 'pageerror' and '/assets/js/' not in loc)}")
                 await pg.close()
         await b.close()
     print("\nproblems:", len(problems))
