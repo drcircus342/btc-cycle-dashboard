@@ -225,8 +225,8 @@
   }
 
   function renderMaHeat(host, w) {
-    var h = w < 520 ? 250 : 330;
-    var m = { l: w < 520 ? 40 : 52, r: 12, t: 12, b: 40 };
+    var h = w < 470 ? 240 : 330;
+    var m = { l: w < 470 ? 40 : 52, r: 12, t: 12, b: 40 };
     var o = { w: w, h: h, m: m };
     var g = makeLog(parseD("2011-06-01"), lastT(), 1, 200000, o);
     var s = svgOpen(w, h);
@@ -284,8 +284,8 @@
 
   /* --------------------------------------------------- 3. Mayer Multiple */
   function renderMayer(host, w) {
-    var h = w < 520 ? 240 : 320;
-    var m = { l: w < 520 ? 34 : 44, r: 12, t: 12, b: 22 };
+    var h = w < 470 ? 240 : 320;
+    var m = { l: w < 470 ? 34 : 44, r: 12, t: 12, b: 22 };
     var o = { w: w, h: h, m: m };
     var g = makeLin(parseD("2012-01-01"), lastT(), 0, 6, o);
     var s = svgOpen(w, h);
@@ -348,8 +348,8 @@
 
   /* --------------------------------------------------------- 5. Pi Cycle */
   function renderPi(host, w) {
-    var h = w < 520 ? 250 : 330;
-    var m = { l: w < 520 ? 40 : 52, r: 12, t: 12, b: 22 };
+    var h = w < 470 ? 250 : 330;
+    var m = { l: w < 470 ? 40 : 52, r: 12, t: 12, b: 22 };
     var o = { w: w, h: h, m: m };
     var g = makeLog(parseD("2011-06-01"), lastT(), 1, 300000, o);
     var s = svgOpen(w, h);
