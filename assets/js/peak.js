@@ -574,10 +574,23 @@
     try { localStorage.setItem(STORE_MA, JSON.stringify({ ma: ma, at: Date.now() })); } catch (e) {}
   }
 
-  /* Coinbase 공개 일봉(최대 300개)을 5번 나눠 받아 200주 이동평균을 만든다.
-     공개 API에 부담을 주지 않도록 한 번에 하나씩, 120ms 간격으로 받는다. */
+  /* 200주 이동평균은 사이트 공통 데이터(cycle-metrics.json, CoinMetrics 1,400일선)를 먼저 쓴다.
+     대시보드·바닥 페이지와 같은 값이 되고, 실패하면 Coinbase 일봉으로 직접 계산한다. */
+  var CYCLE_URL = "assets/data/cycle-metrics.json";
+
   function loadMa() {
     if (!window.fetch) { applyMa(MA_FALLBACK, "기준 데이터 반영 (자동 동기화)", false); return; }
+    fetch(CYCLE_URL, { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (j) {
+        var ma = j && j.now && j.now.ma1400;
+        if (!isNum(ma) || ma <= 0) throw new Error("no ma1400");
+        applyMa(ma, "자동 계산(CoinMetrics 1,400일선)", true);
+      })
+      .catch(function () { loadMaFromCoinbase(); });
+  }
+
+  function loadMaFromCoinbase() {
     var cached = readMaCache();
     if (cached) {
       applyMa(cached.ma, "자동 계산(저장값)", true);

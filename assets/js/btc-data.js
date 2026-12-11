@@ -264,7 +264,8 @@
     var a = new Date(fromIso).getTime();
     var b = (toDate ? new Date(toDate) : new Date()).getTime();
     if (isNaN(a) || isNaN(b)) return null;
-    return Math.floor((b - a) / 86400000);
+    /* 날짜 기준으로 세도록 반올림한다(장중 시각 차이로 하루가 어긋나지 않게). */
+    return Math.round((b - a) / 86400000);
   }
 
   window.BTCData = {

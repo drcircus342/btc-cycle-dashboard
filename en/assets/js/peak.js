@@ -567,10 +567,23 @@
     try { localStorage.setItem(STORE_MA, JSON.stringify({ ma: ma, at: Date.now() })); } catch (e) {}
   }
 
-  /* Fetch Coinbase daily candles (300 max) in five windows to build the 200-week MA.
-     One window at a time, 120ms apart, to stay light on the public API. */
+  /* The 200-week MA uses the site's shared data first (cycle-metrics.json, CoinMetrics 1,400-day),
+     which keeps it equal to the dashboard and bottom pages; on failure it computes from Coinbase daily candles. */
+  var CYCLE_URL = "../assets/data/cycle-metrics.json";
+
   function loadMa() {
     if (!window.fetch) { applyMa(MA_FALLBACK, "Reference data synced", false); return; }
+    fetch(CYCLE_URL, { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (j) {
+        var ma = j && j.now && j.now.ma1400;
+        if (!isNum(ma) || ma <= 0) throw new Error("no ma1400");
+        applyMa(ma, "computed (CoinMetrics 1,400-day)", true);
+      })
+      .catch(function () { loadMaFromCoinbase(); });
+  }
+
+  function loadMaFromCoinbase() {
     var cached = readMaCache();
     if (cached) {
       applyMa(cached.ma, "computed (cached)", true);

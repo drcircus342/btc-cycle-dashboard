@@ -175,6 +175,12 @@ PEAK = [
     return "$" + Math.round(v);
   }'''),
     # indicator definitions
+    ("  /* 200주 이동평균은 사이트 공통 데이터(cycle-metrics.json, CoinMetrics 1,400일선)를 먼저 쓴다.",
+     "  /* The 200-week MA uses the site's shared data first (cycle-metrics.json, CoinMetrics 1,400-day),"),
+    ("     대시보드·바닥 페이지와 같은 값이 되고, 실패하면 Coinbase 일봉으로 직접 계산한다. */",
+     "     which keeps it equal to the dashboard and bottom pages; on failure it computes from Coinbase daily candles. */"),
+    ('  var CYCLE_URL = "assets/data/cycle-metrics.json";', '  var CYCLE_URL = "../assets/data/cycle-metrics.json";'),
+    ('applyMa(ma, "자동 계산(CoinMetrics 1,400일선)", true);', 'applyMa(ma, "computed (CoinMetrics 1,400-day)", true);'),
     ('guide: "0 이하 저평가 · 2~3 분할 매도 검토 · 3 이상 강한 과열",', 'guide: "Below 0 undervalued · 2–3 consider staged selling · 3+ overheated",'),
     ('>원리</a> · <a href="https://www.bitcoinmagazinepro.com/charts/mvrv-zscore/"', '>How it works</a> · <a href="https://www.bitcoinmagazinepro.com/charts/mvrv-zscore/"'),
     ('<a href="guides/mvrv-z-score.html">', '<a href="guides/">'),
