@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>Pi Cycle Bottom：150日EMAと471日SMA | BT Cycle</title>
+<meta name="description" content="Pi Cycle Bottomは150日EMAが471日SMAの0.745倍を下回ると発火します。過去3回のシグナル、過剰適合と遅行の問題を解説します。">
+<meta name="author" content="Chiyong Kim | BitCycleLab">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/ja/guides/pi-cycle-bottom.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/pi-cycle-bottom.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/pi-cycle-bottom.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/pi-cycle-bottom.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/pi-cycle-bottom.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/pi-cycle-bottom.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="Pi Cycle Bottom：計算方法と、失敗する場面">
+<meta property="og:description" content="Pi Cycle Bottomは150日EMAが471日SMAの0.745倍を下回ると発火します。過去3回のシグナル、過剰適合と遅行の問題を解説します。">
+<meta property="og:url" content="https://www.bitcyclelab.com/ja/guides/pi-cycle-bottom.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pi Cycle Bottom：計算方法と、失敗する場面">
+<meta name="twitter:description" content="Pi Cycle Bottomは150日EMAが471日SMAの0.745倍を下回ると発火します。過去3回のシグナル、過剰適合と遅行の問題を解説します。">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Pi Cycle Bottom：計算方法と、失敗する場面",
+      "description": "Pi Cycle Bottomは150日EMAが471日SMAの0.745倍を下回ると発火します。過去3回のシグナル、過剰適合と遅行の問題を解説します。",
+      "inLanguage": "ja",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": {
+        "@type": "Person",
+        "name": "Chiyong Kim",
+        "url": "https://www.bitcyclelab.com/ja/about.html",
+        "jobTitle": "BitCycleLab 運営"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BT Cycle"
+      },
+      "mainEntityOfPage": "https://www.bitcyclelab.com/ja/guides/pi-cycle-bottom.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.bitcyclelab.com/ja/#website",
+        "name": "BT Cycle",
+        "url": "https://www.bitcyclelab.com/ja/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/ja/guides/pi-cycle-bottom.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://www.bitcyclelab.com/ja/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Pi Cycle Bottom：計算方法と、失敗する場面",
+          "item": "https://www.bitcyclelab.com/ja/guides/pi-cycle-bottom.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ja/"><span class="brand-mark" aria-hidden="true">₿</span>BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="メインメニュー">
+      <a href="/ja/">ダッシュボード</a>
+      <a href="/ja/bottom.html">底値</a>
+      <a href="/ja/peak.html">天井</a>
+      <a href="/ja/halving.html">半減期</a>
+      <a href="/ja/strategies.html">戦略</a>
+      <a href="/ja/altcoins.html">アルトコイン</a>
+      <a href="/ja/cashflow.html">キャッシュフロー</a>
+      <a href="/ja/why-bitcoin.html">ビットコイン入門</a>
+      <a href="/ja/guides/">ガイド</a>
+      <a href="/ja/about.html">このサイト</a>
+      <a href="/contact.html">お問い合わせ</a>
+    </nav>
+    <div class="lang-switch" aria-label="言語"><a href="https://www.bitcyclelab.com/guides/pi-cycle-bottom.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/guides/pi-cycle-bottom.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/guides/pi-cycle-bottom.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="https://www.bitcyclelab.com/ja/guides/pi-cycle-bottom.html" hreflang="ja" lang="ja" aria-label="日本語" aria-current="true" class="is-active">JA</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">サイクル指標</span>
+          <h1>Pi Cycle Bottom：計算方法と、失敗する場面</h1>
+          <div class="article-meta"><span><a class="article-author" href="/ja/about.html">Chiyong Kim | BitCycleLab</a></span><span>·</span> <time datetime="2026-12-08">2026年12月8日</time><span>·</span> <span>約7分</span></div>
+          <p class="article-updated">最終更新: 2026年12月8日</p>
+          <p class="article-note-line">学習用の参考情報です。金融・投資助言ではありません。</p>
+        </header>
+
+        <div class="article-body">
+          <p>
+            Pi Cycle Bottomは、<strong>150日EMAが471日SMAの0.745倍を下回る</strong>ことを底値シグナルとして扱います。
+            名前は 471 ÷ 150 ≈ 3.14 から来ており、0.745という係数は過去の安値に線が触れるように逆算されたものです。
+            このガイドでは、この指標が何を計算しているのか、そして何を計算していないのかを正確に示します。
+          </p>
+
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="/ja/bottom.html#bottom-score">底値類似度スコアで確認 →</a>
+            <a class="btn btn-sm btn-ghost" href="/ja/guides/puell-multiple.html">Puell Multipleのガイドを読む →</a>
+          </div>
+
+          <h2 id="origin">1. Pi Cycle TopからBottomへ</h2>
+          <p>
+            2019年、アナリストのPhilip Swiftはビットコインの天井を捉える方法として<strong>Pi Cycle Top</strong>を発表しました。構造は次のとおりです。
+          </p>
+          <ul>
+            <li>111日SMAが350日SMAの<strong>2倍</strong>を上回ると天井シグナル</li>
+            <li>350 ÷ 111 = 3.153 — πに近いことが「Pi Cycle」の名の由来です</li>
+          </ul>
+          <p>
+            2021年6月、トレーダーのDončićが同じ考えを<strong>底値</strong>に応用し、<strong>Pi Cycle Bottom</strong>を発表しました。
+            最初の試みは350/111の組を単純に反転させたものですが、2015年と2018年の安値では2本の線がまったく交差せず、遅れて追いつくだけでした。
+            そこで短期側を150日、長期側を π × 150 ≈ 471日としました。
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="visually-hidden">Pi Cycle TopとPi Cycle Bottomの比較</caption>
+              <thead>
+                <tr><th scope="col">指標</th><th scope="col">短期平均</th><th scope="col">長期平均</th><th scope="col">シグナル</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Pi Cycle Top</td><td>111日SMA</td><td>350日SMA × 2</td><td>短期線 &gt; 長期線（天井）</td></tr>
+                <tr><td>Pi Cycle Bottom</td><td>150日EMA</td><td>471日SMA × 0.745</td><td>短期線 &lt; 長期線（底値）</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">底値指標の0.745は理論的な定数ではなく、過去の安値に合わせて逆算された値です。</div>
+          </div>
+
+          <h2 id="how">2. なぜこの2本の交差が底値になるのか</h2>
+          <p>
+            長期平均（471日）は約15か月の価格の平均なので、長い下落でもゆっくり下がります。150日EMAは直近の価格を重く見るため、
+            急落に素早く反応します。
+          </p>
+          <p>
+            下落が長く深いと、速い線が遅い線を下抜けます。それがシグナルです。遅い線に0.745を掛けて — 値のおよそ4分の3に下げて —
+            いるため、交差は<strong>かなり深い下落の後にしか</strong>起きません。この指標は「価格が1年以上、長期平均を大きく下回っていた」
+            ことを数学的に捉える方法です。
+          </p>
+
+          <h2 id="history">3. 過去のシグナルはどうだったか</h2>
+          <p>
+            公開データによれば、指標が計算可能になった2011年末以降の交差は<strong>片手で数えられるほど珍しい</strong>ものです。
+            ある公開集計では交差は3回で、2本の線が逆転していたのは全期間のおよそ12%でした。
+          </p>
+          <ul>
+            <li><strong>2015年1月</strong> — 2013〜2015年の弱気相場の安値近くでの交差。当初の設計で最も正確な例です。</li>
+            <li><strong>2018年12月</strong> — 2017〜2018年の安値近くでの交差で、数日以内に安値が形成されました。</li>
+            <li><strong>2022年</strong> — 交差は起きましたが、実際の安値との距離が大きく、「3日以内」という評価に傷がつきました。</li>
+          </ul>
+          <p>
+            大事なのは<strong>サンプルが3件</strong>だということです。3件では「この指標は底を捉える」と言うにはあまりに少なすぎます。
+            指標の作者も2022年以降この点を認めています。
+          </p>
+
+          <h2 id="limits">4. 知っておくべき4つの限界</h2>
+          <h3>① パラメータが過去に合わせて作られている（過剰適合）</h3>
+          <p>
+            471日と0.745は自然な定数ではなく、線が2015年と2018年の安値に合うように調整された値です。古いデータに合わせて選んだ
+            パラメータはそのデータにはよく合いますが、新しいサイクルに対する保証はありません。
+          </p>
+          <h3>② シグナルが遅い</h3>
+          <p>
+            どちらの線も数百日の平均です。交差するころには、下落の大部分はすでに過ぎています。これを底値を予測する指標ではなく、
+            <strong>深い下落が起きたことを確認する</strong>指標として読むほうが正確です。
+          </p>
+          <h3>③ 行動するには遅すぎるシグナルになり得る</h3>
+          <p>
+            交差の後も価格が下がり続けることがあります。機械的な買いシグナルとして扱うと、その後の下落で損失が深くなり得ます。
+          </p>
+          <h3>④ ETF時代の移動平均</h3>
+          <p>
+            現物ETFと機関マネーがボラティリティの構造を変えました。移動平均は過去の価格の算術平均にすぎず、参加者が変わったことを
+            反映できません。4年サイクルが弱まっているなら、この指標の前提も一緒に弱まります。
+          </p>
+
+          <div class="callout">
+            <h3>名前につられないこと</h3>
+            <p>
+              「Pi」は便利さのために選ばれた比率です（471 ÷ 150 ≈ 3.14）。円周率が市場を支配しているという意味ではありません。
+              この名前の象徴性は、実際に検証された以上の評価をこの指標に与えがちです。
+            </p>
+          </div>
+
+          <h2 id="where">5. どこで確認できるか</h2>
+          <ul>
+            <li><strong>TradingView</strong> — 公開スクリプト「Pi Cycle Bottom Indicator」をチャートに直接追加できます。</li>
+            <li><strong>Bitbo、CryptoKeyhole</strong> など — 2本の線と交差の履歴を示す無料ページ。</li>
+            <li>手計算 — 日足終値から150日EMAと471日SMAを計算し、後者に0.745を掛けて比べます。表計算ソフトで十分です。</li>
+          </ul>
+
+          <h2 id="summary">6. まとめ：どう使うか</h2>
+          <p>
+            Pi Cycle Bottomの利点は<strong>計算が単純で透明</strong>なことで、深く長い下落を1枚の絵で示します。3つの限界を
+            知ったうえで使ってください。サンプル3件、過去に合わせたパラメータ、そして遅行です。
+          </p>
+          <p>
+            実践では単独で使わず、<a href="/en/guides/bitcoin-mdd-bear-market.html">MDD</a>、
+            <a href="/ja/guides/puell-multiple.html">Puell Multiple</a>、200週移動平均、Fear & Greed指数と
+            <strong>同時に</strong>発火しているかを確認してください。いずれもダッシュボードの
+            <a href="/ja/bottom.html#bottom-score">底値類似度スコア</a>に入っています。シグナルが出た日付とそのときの価格を書き留めれば、
+            次のサイクルに良い材料になります。
+          </p>
+
+          <div class="disclaimer-box">
+            <strong>重要</strong> — この記事は情報提供のみを目的としており、投資助言ではありません。
+            過去の的中は将来の結果を保証しません。すべての判断とその結果はご自身のものです。
+          </div>
+
+          <p class="article-foot-meta"><span class="upd">最終更新: 2026年12月8日</span><span>学習用の参考情報です — 金融・投資助言ではありません。</span></p>
+        </div>
+
+        <div class="related">
+          <h2>次に読む</h2>
+          <div class="related-list">
+            <a class="related-item" href="/ja/guides/puell-multiple.html"><span>ガイド 03</span><strong>Puell Multiple：マイナー収益と投げ売りゾーン</strong></a>
+            <a class="related-item" href="/en/guides/halving-cycle-etf.html"><span>ガイド 05</span><strong>4年半減期サイクルはETF時代にも成り立つのか</strong></a>
+            <a class="related-item" href="/ja/bottom.html#bottom-score"><span>ツール</span><strong>他の底値指標とあわせて確認する</strong></a>
+          </div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="Contents">
+          <h4>目次</h4>
+          <ul>
+            <li><a href="#origin">1. Pi Cycle TopからBottomへ</a></li>
+            <li><a href="#how">2. 交差が底値になる理由</a></li>
+            <li><a href="#history">3. 過去のシグナル</a></li>
+            <li><a href="#limits">4. 4つの限界</a></li>
+            <li><a href="#where">5. どこで確認するか</a></li>
+            <li><a href="#summary">6. まとめ：使い方</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>Every bottom indicator on one screen</strong>
+          <p class="small muted mt-1 mb-0">ドローダウン、Puell、Pi Cycle、200週線を1つのチェックリストに。</p>
+          <p class="mt-1 mb-0"><a href="/ja/bottom.html#bottom-score">類似度スコアを開く →</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/ja/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+        <p>ビットコインのサイクルを数字で読むための無料ツールとガイド。買いシグナルではなく、ご自身で判断するための計算機です。</p>
+      </div>
+      <div class="footer-col">
+        <h4>ツール</h4>
+        <ul>
+          <li><a href="/ja/peak.html">天井ダッシュボード</a></li>
+          <li><a href="/ja/cashflow.html">キャッシュフロー計算機</a></li>
+          <li><a href="/ja/why-bitcoin.html">ビットコイン入門</a></li>
+          <li><a href="/ja/strategies.html">戦略比較とバックテスト</a></li>
+          <li><a href="/ja/halving.html">半減期とサイクル</a></li>
+          <li><a href="/ja/altcoins.html">アルトコイン TOP30</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>ガイド</h4>
+        <ul>
+          <li><a href="/ja/guides/">ガイド一覧</a></li>
+          <li><a href="/en/guides/bitcoin-mdd-bear-market.html">ドローダウンと弱気相場</a></li>
+          <li><a href="/ja/guides/200-week-moving-average.html">200週移動平均</a></li>
+          <li><a href="/ja/guides/fibonacci-retracement.html">フィボナッチ・リトレースメント</a></li>
+          <li><a href="/en/guides/halving-cycle-timing.html">半減期サイクルのタイミング</a></li>
+          <li><a href="/en/guides/profit-taking-playbook.html">段階的な利確</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">情報提供のみを目的としており、投資勧誘ではありません。価格は遅延したり不正確な場合があります。© <span data-year>2026</span> BT Cycle. All rights reserved.</p>
+    <div class="footer-bottom"><span>運営: Kim Chiyong · データ: CoinGecko, alternative.me, mempool.space, Coinbase</span> <span><a href="/ja/privacy.html">プライバシー</a> · <a href="/ja/terms.html">利用規約</a> · <a href="/ja/about.html">このサイト</a></span></div>
+  </div>
+</footer>
+<script src="../assets/js/common.js" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>Pi Cycle Bottom: 150-Tage-EMA und 471-Tage-SMA | BT Cycle</title>
+<meta name="description" content="Das Pi Cycle Bottom löst aus, wenn der 150-Tage-EMA unter 0,745 des 471-Tage-SMA fällt — die drei bisherigen Signale, das Overfitting und der Verzug dahinter.">
+<meta name="author" content="Chiyong Kim | BitCycleLab">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/de/guides/pi-cycle-bottom.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/pi-cycle-bottom.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/pi-cycle-bottom.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/pi-cycle-bottom.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/pi-cycle-bottom.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="Der Pi Cycle Bottom: wie er berechnet wird und wo er versagt">
+<meta property="og:description" content="Das Pi Cycle Bottom löst aus, wenn der 150-Tage-EMA unter 0,745 des 471-Tage-SMA fällt — die drei bisherigen Signale, das Overfitting und der Verzug dahinter.">
+<meta property="og:url" content="https://www.bitcyclelab.com/de/guides/pi-cycle-bottom.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Der Pi Cycle Bottom: wie er berechnet wird und wo er versagt">
+<meta name="twitter:description" content="Das Pi Cycle Bottom löst aus, wenn der 150-Tage-EMA unter 0,745 des 471-Tage-SMA fällt — die drei bisherigen Signale, das Overfitting und der Verzug dahinter.">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Der Pi Cycle Bottom: wie er berechnet wird und wo er versagt",
+      "description": "Das Pi Cycle Bottom löst aus, wenn der 150-Tage-EMA unter 0,745 des 471-Tage-SMA fällt — die drei bisherigen Signale, das Overfitting und der Verzug dahinter.",
+      "inLanguage": "de",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": {
+        "@type": "Person",
+        "name": "Chiyong Kim",
+        "url": "https://www.bitcyclelab.com/de/about.html",
+        "jobTitle": "Betreiber von BitCycleLab"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BT Cycle"
+      },
+      "mainEntityOfPage": "https://www.bitcyclelab.com/de/guides/pi-cycle-bottom.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.bitcyclelab.com/de/#website",
+        "name": "BT Cycle",
+        "url": "https://www.bitcyclelab.com/de/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/de/guides/pi-cycle-bottom.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://www.bitcyclelab.com/de/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Der Pi Cycle Bottom: wie er berechnet wird und wo er versagt",
+          "item": "https://www.bitcyclelab.com/de/guides/pi-cycle-bottom.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/de/"><span class="brand-mark" aria-hidden="true">₿</span>BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="Hauptmenü">
+      <a href="/de/">Dashboard</a>
+      <a href="/de/bottom.html">Boden</a>
+      <a href="/de/peak.html">Top</a>
+      <a href="/de/halving.html">Halving</a>
+      <a href="/de/strategies.html">Strategien</a>
+      <a href="/de/altcoins.html">Altcoins</a>
+      <a href="/de/cashflow.html">Cashflow</a>
+      <a href="/de/why-bitcoin.html">Warum Bitcoin</a>
+      <a href="/de/guides/">Guides</a>
+      <a href="/de/about.html">Über</a>
+      <a href="/contact.html">Kontakt</a>
+    </nav>
+    <div class="lang-switch" aria-label="Sprache"><a href="https://www.bitcyclelab.com/guides/pi-cycle-bottom.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/guides/pi-cycle-bottom.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/guides/pi-cycle-bottom.html" hreflang="de" lang="de" aria-label="Deutsch" aria-current="true" class="is-active">DE</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">Zyklusindikator</span>
+          <h1>Der Pi Cycle Bottom: wie er berechnet wird und wo er versagt</h1>
+          <div class="article-meta"><span><a class="article-author" href="/de/about.html">Chiyong Kim | BitCycleLab</a></span><span>·</span> <time datetime="2026-12-08">8. Dezember 2026</time><span>·</span> <span>Etwa 7 Minuten</span></div>
+          <p class="article-updated">Zuletzt aktualisiert: 08.12.2026</p>
+          <p class="article-note-line">Nur als Lernreferenz — keine Finanz- oder Anlageberatung.</p>
+        </header>
+
+        <div class="article-body">
+          <p>
+            Der Pi Cycle Bottom behandelt einen <strong>150-Tage-EMA, der unter 0,745 × den 471-Tage-SMA fällt</strong>, als Bodensignal.
+            Der Name kommt von 471 ÷ 150 ≈ 3,14; der Faktor 0,745 wurde rückwärts so bestimmt, dass die Linie frühere Tiefs berührte.
+            Dieser Guide legt genau dar, was der Indikator berechnet — und was nicht.
+          </p>
+
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="/de/bottom.html#bottom-score">Im Bodenähnlichkeits-Score prüfen →</a>
+            <a class="btn btn-sm btn-ghost" href="/de/guides/puell-multiple.html">Den Puell-Multiple-Guide lesen →</a>
+          </div>
+
+          <h2 id="origin">1. Vom Pi Cycle Top zum Bottom</h2>
+          <p>
+            2019 veröffentlichte der Analyst Philip Swift den <strong>Pi Cycle Top</strong>, um Bitcoins Hochs zu erwischen. Der Aufbau ist so.
+          </p>
+          <ul>
+            <li>Steigt der 111-Tage-SMA über <strong>2×</strong> den 350-Tage-SMA, ist das ein Top-Signal</li>
+            <li>350 ÷ 111 = 3,153 — nahe an π, daher der Name „Pi Cycle“</li>
+          </ul>
+          <p>
+            Im Juni 2021 übertrug der Trader Dončić dieselbe Idee auf <strong>Böden</strong> und veröffentlichte den
+            <strong>Pi Cycle Bottom</strong>. Der erste Versuch drehte einfach das Paar 350/111 um, doch an den Tiefs 2015 und 2018
+            kreuzten sich die Linien überhaupt nicht — sie holten erst spät auf. Also wurde die kurze Seite 150 Tage und die lange
+            Seite π × 150 ≈ 471 Tage.
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="visually-hidden">Pi Cycle Top und Pi Cycle Bottom im Vergleich</caption>
+              <thead>
+                <tr><th scope="col">Indikator</th><th scope="col">Kurzer Durchschnitt</th><th scope="col">Langer Durchschnitt</th><th scope="col">Signal</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Pi Cycle Top</td><td>111-Tage-SMA</td><td>350-Tage-SMA × 2</td><td>Kurze Linie &gt; lange Linie (Top)</td></tr>
+                <tr><td>Pi Cycle Bottom</td><td>150-Tage-EMA</td><td>471-Tage-SMA × 0,745</td><td>Kurze Linie &lt; lange Linie (Boden)</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">Die 0,745 im Boden-Indikator ist keine theoretische Konstante; sie wurde rückwärts an frühere Tiefs angepasst.</div>
+          </div>
+
+          <h2 id="how">2. Warum eine Kreuzung dieser zwei Linien einen Boden bedeutet</h2>
+          <p>
+            Der lange Durchschnitt (471 Tage) ist der Mittelwert von etwa fünfzehn Monaten Kursen, er sinkt also auch in einem langen
+            Abschwung langsam. Der 150-Tage-EMA gewichtet junge Kurse stärker und reagiert schnell auf einen scharfen Fall.
+          </p>
+          <p>
+            Ist der Rückgang lang und tief, schneidet die schnelle Linie unter die langsame. Das ist das Signal. Weil die langsame Linie mit
+            0,745 multipliziert — auf etwa drei Viertel ihres Werts gesenkt — wird, geschieht die Kreuzung erst <strong>nach einem
+            ziemlich tiefen Rückgang</strong>. Der Indikator ist ein mathematischer Weg, „der Kurs lag über ein Jahr deutlich unter seinem
+            langen Durchschnitt“ zu erfassen.
+          </p>
+
+          <h2 id="history">3. Wie die bisherigen Signale aussahen</h2>
+          <p>
+            Nach öffentlichen Daten sind die Kreuzungen seit Ende 2011 — als der Indikator erstmals berechenbar wurde —
+            <strong>selten genug für eine Hand</strong>. Eine öffentliche Zählung findet drei Kreuzungen, wobei die beiden Linien an rund
+            12 % aller Tage invertiert waren.
+          </p>
+          <ul>
+            <li><strong>Januar 2015</strong> — eine Kreuzung nahe dem Tief des Bärenmarkts 2013–2015, der genaueste Fall im ursprünglichen Entwurf.</li>
+            <li><strong>Dezember 2018</strong> — eine Kreuzung nahe dem Tief 2017–2018, das sich binnen Tagen bildete.</li>
+            <li><strong>2022</strong> — die Kreuzung kam, doch der Abstand zum tatsächlichen Tief war groß, was dem Ruf der „Drei-Tage-Genauigkeit“ schadete.</li>
+          </ul>
+          <p>
+            Entscheidend ist, dass <strong>die Stichprobe drei Ereignisse</strong> umfasst. Drei Ergebnisse sind viel zu wenige für „dieser
+            Indikator fängt Böden“. Der Autor des Indikators hat den Punkt seit 2022 eingeräumt.
+          </p>
+
+          <h2 id="limits">4. Vier Grenzen, die Sie kennen müssen</h2>
+          <h3>① Die Parameter wurden an die Vergangenheit angepasst (Overfitting)</h3>
+          <p>
+            471 Tage und 0,745 sind keine natürlichen Konstanten; sie wurden so eingestellt, dass die Linie die Tiefs 2015 und 2018 traf.
+            Parameter, die zu alten Daten passen, passen zu diesen Daten gut und geben keine Garantie für einen neuen Zyklus.
+          </p>
+          <h3>② Das Signal ist spät</h3>
+          <p>
+            Beide Linien sind Durchschnitte über Hunderte von Tagen. Wenn sie sich kreuzen, liegt ein großer Teil des Rückgangs hinter Ihnen.
+            Es ist treffender, ihn als Indikator zu lesen, der <strong>bestätigt, dass ein tiefer Rückgang stattfand</strong>, denn als einen,
+            der einen Boden vorhersagt.
+          </p>
+          <h3>③ Das Signal kann zu spät zum Handeln kommen</h3>
+          <p>
+            Manchmal fällt der Kurs nach der Kreuzung weiter. Es als mechanisches Kaufsignal zu behandeln, kann den Verlust im folgenden
+            weiteren Rückgang vertiefen.
+          </p>
+          <h3>④ Gleitende Durchschnitte im ETF-Zeitalter</h3>
+          <p>
+            Spot-ETFs und institutionelles Geld haben die Struktur der Volatilität verändert. Ein gleitender Durchschnitt ist nur das
+            arithmetische Mittel vergangener Kurse und kann nicht abbilden, dass sich die Teilnehmer geändert haben. Ist der Vier-Jahres-Zyklus
+            schwächer geworden, schwächt sich die Prämisse dieses Indikators mit ihm.
+          </p>
+
+          <div class="callout">
+            <h3>Lassen Sie sich vom Namen nicht täuschen</h3>
+            <p>
+              „Pi“ ist ein Verhältnis, das man der Bequemlichkeit halber wählte (471 ÷ 150 ≈ 3,14). Es bedeutet nicht, dass die
+              Kreiskonstante die Märkte regiert. Die Symbolik des Namens bläht diesen Indikator meist über das hinaus auf, was tatsächlich
+              getestet wurde.
+            </p>
+          </div>
+
+          <h2 id="where">5. Wo man ihn prüfen kann</h2>
+          <ul>
+            <li><strong>TradingView</strong> — das öffentliche Skript „Pi Cycle Bottom Indicator“ lässt sich direkt auf einen Chart legen.</li>
+            <li><strong>Bitbo, CryptoKeyhole</strong> und ähnliche — kostenlose Seiten mit beiden Linien und der Kreuzungshistorie.</li>
+            <li>Von Hand — Tagesschlusskurse nehmen, den 150-Tage-EMA und den 471-Tage-SMA berechnen, letzteren mit 0,745 multiplizieren und vergleichen. Eine Tabellenkalkulation genügt.</li>
+          </ul>
+
+          <h2 id="summary">6. Zusammenfassung: wie man ihn nutzt</h2>
+          <p>
+            Der Pi Cycle Bottom hat den Vorzug einer <strong>einfachen, transparenten Berechnung</strong>, und er zeigt einen tiefen, langen
+            Rückgang in einem Bild. Nutzen Sie ihn mit drei Grenzen im Kopf: eine Stichprobe von drei, an die Vergangenheit angepasste
+            Parameter und Verzug.
+          </p>
+          <p>
+            In der Praxis nicht allein verwenden — prüfen Sie, ob er <strong>gleichzeitig</strong> mit
+            <a href="/en/guides/bitcoin-mdd-bear-market.html">MDD</a>,
+            <a href="/de/guides/puell-multiple.html">dem Puell Multiple</a>, dem 200-Wochen-Durchschnitt und dem Fear-&-Greed-Index auslöst.
+            Alle stehen im <a href="/de/bottom.html#bottom-score">Bodenähnlichkeits-Score</a> des Dashboards; notieren Sie das Datum des Signals und
+            den damaligen Kurs, und Sie haben gutes Material für den nächsten Zyklus.
+          </p>
+
+          <div class="disclaimer-box">
+            <strong>Wichtig</strong> — Dieser Artikel dient nur der Information und ist keine Anlageberatung.
+            Frühere Treffer garantieren keine künftigen Ergebnisse. Jede Entscheidung und ihre Folgen liegen bei Ihnen.
+          </div>
+
+          <p class="article-foot-meta"><span class="upd">Zuletzt aktualisiert: 08.12.2026</span><span>Nur als Lernreferenz — keine Finanz- oder Anlageberatung.</span></p>
+        </div>
+
+        <div class="related">
+          <h2>Weiterlesen</h2>
+          <div class="related-list">
+            <a class="related-item" href="/de/guides/puell-multiple.html"><span>GUIDE 03</span><strong>Das Puell Multiple: Miner-Erlöse und die Kapitulationszone</strong></a>
+            <a class="related-item" href="/en/guides/halving-cycle-etf.html"><span>GUIDE 05</span><strong>Gilt der Vier-Jahres-Halving-Zyklus im ETF-Zeitalter noch?</strong></a>
+            <a class="related-item" href="/de/bottom.html#bottom-score"><span>TOOL</span><strong>Zusammen mit den anderen Bodenindikatoren prüfen</strong></a>
+          </div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="Contents">
+          <h4>Inhalt</h4>
+          <ul>
+            <li><a href="#origin">1. Vom Pi Cycle Top zum Bottom</a></li>
+            <li><a href="#how">2. Warum die Kreuzung einen Boden bedeutet</a></li>
+            <li><a href="#history">3. Wie die bisherigen Signale aussahen</a></li>
+            <li><a href="#limits">4. Vier Grenzen</a></li>
+            <li><a href="#where">5. Wo man ihn prüft</a></li>
+            <li><a href="#summary">6. Zusammenfassung: die Nutzung</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>Every bottom indicator on one screen</strong>
+          <p class="small muted mt-1 mb-0">Drawdown, Puell, Pi Cycle und die 200-Wochen-Linie in einer Checkliste.</p>
+          <p class="mt-1 mb-0"><a href="/de/bottom.html#bottom-score">Den Ähnlichkeits-Score öffnen →</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/de/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+        <p>Kostenlose Werkzeuge und Guides, um den Bitcoin-Zyklus in Zahlen zu lesen. Kein Kaufsignal — ein Rechner, damit Sie selbst entscheiden können.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Werkzeuge</h4>
+        <ul>
+          <li><a href="/de/peak.html">Top-Dashboard</a></li>
+          <li><a href="/de/cashflow.html">Cashflow-Rechner</a></li>
+          <li><a href="/de/why-bitcoin.html">Warum Bitcoin</a></li>
+          <li><a href="/de/strategies.html">Strategien &amp; Backtest</a></li>
+          <li><a href="/de/halving.html">Halving &amp; Zyklus</a></li>
+          <li><a href="/de/altcoins.html">Altcoins Top 30</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="/de/guides/">Alle Guides</a></li>
+          <li><a href="/en/guides/bitcoin-mdd-bear-market.html">Drawdown &amp; Bärenmärkte</a></li>
+          <li><a href="/de/guides/200-week-moving-average.html">200-Wochen-Durchschnitt</a></li>
+          <li><a href="/de/guides/fibonacci-retracement.html">Fibonacci-Retracement</a></li>
+          <li><a href="/en/guides/halving-cycle-timing.html">Halving-Zyklus-Timing</a></li>
+          <li><a href="/en/guides/profit-taking-playbook.html">Gewinnmitnahme in Stufen</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">Nur zu Informationszwecken, keine Anlageberatung. Preise können verzögert oder ungenau sein. © <span data-year>2026</span> BT Cycle. Alle Rechte vorbehalten.</p>
+    <div class="footer-bottom"><span>Betreiber: Kim Chiyong · Daten: CoinGecko, alternative.me, mempool.space, Coinbase</span> <span><a href="/de/privacy.html">Datenschutz</a> · <a href="/de/terms.html">AGB</a> · <a href="/de/about.html">Über</a></span></div>
+  </div>
+</footer>
+<script src="../assets/js/common.js" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
+</body>
+</html>
