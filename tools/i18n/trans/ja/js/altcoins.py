@@ -2,6 +2,7 @@
 """altcoins.js — テキスト部品（日本語）。"""
 
 LIT = {
+    "daily close": "終値",
     "updated": "更新",
     "up out of 30": "30銘柄中",
     "median": "中央値",

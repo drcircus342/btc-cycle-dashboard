@@ -534,7 +534,7 @@
     var d = S.snap && S.snap.basis_date;
     if (!d) return;
     setText("altBasisNote", ymd(d));
-    setText("altBasisFact", ymd(d) + " " + "daily close");
+    setText("altBasisFact", ymd(d) + " " + "終値");
   }
 
   /* ---------------- events ---------------- */

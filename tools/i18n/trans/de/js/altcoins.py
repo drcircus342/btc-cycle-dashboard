@@ -2,6 +2,7 @@
 """altcoins.js — Textbausteine (Deutsch)."""
 
 LIT = {
+    "daily close": "Schluss",
     "updated": "aktualisiert",
     "up out of 30": "im Plus von 30",
     "median": "Median",
