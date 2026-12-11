@@ -59,6 +59,7 @@
     lblAsset: "예상 총자산",
     lblMonthly: "그해 월 현금흐름",
     lblDominance: "BTC 도미넌스",
+    peakLowCoverage: "지표 4종 미만 · 참고 점수 숨김",
     kinds: {
       bottom: {
         label: "비트코인 저점 유사도 점수",
@@ -218,6 +219,27 @@
     var score = numOf(txt("pkScore"));
     var band = txt("pkVerdict");
     if (!isNum(score) || !band) return null;
+    /* 화면에서 점수를 숨긴 상태(반영 지표 4종 미만)면 이미지에도 숫자를 넣지 않는다. */
+    var card = document.querySelector(".pk-score-card");
+    var lowCov = !!(card && card.classList.contains("is-lowcov"));
+    if (lowCov) {
+      return finish({
+        title: TX.kinds.peak.label,
+        main: "—",
+        unit: "",
+        band: TX.peakLowCoverage,
+        tone: "#eab308",
+        gauge: null,
+        rows: [
+          { label: TX.lblMa, value: txt("ind-ma") ? (parseFloat($("ind-ma").value) || 0).toFixed(2) + "×" : "—" },
+          { label: TX.lblTarget, value: txt("multTargetUsd") },
+          { label: TX.lblProgress, value: txt("pkProgress") },
+          { label: TX.lblVsAth, value: txt("pkAthGap"), tone: (txt("pkAthGap").charAt(0) === "-" ? "neg" : "pos") }
+        ],
+        map: { main: "—", band: TX.peakLowCoverage, ma: $("ind-ma") ? (parseFloat($("ind-ma").value) || 0).toFixed(2) + "×" : "—",
+               target: txt("multTargetUsd"), price: txt("pkPriceUsd") }
+      }, "peak");
+    }
     var maEl = $("ind-ma");
     var ma = maEl && maEl.value !== "" ? parseFloat(maEl.value) : null;
     if (!isNum(ma)) ma = null;

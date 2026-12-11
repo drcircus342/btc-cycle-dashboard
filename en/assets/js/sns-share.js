@@ -59,6 +59,7 @@
     lblAsset: "Portfolio in 10y",
     lblMonthly: "Monthly that year",
     lblDominance: "BTC dominance",
+    peakLowCoverage: "Under 4 metrics · score hidden",
     kinds: {
       bottom: {
         label: "Bitcoin bottom similarity score",
@@ -218,6 +219,27 @@
     var score = numOf(txt("pkScore"));
     var band = txt("pkVerdict");
     if (!isNum(score) || !band) return null;
+    /* When the page hides the score (under four filled metrics), the image does not show it either. */
+    var card = document.querySelector(".pk-score-card");
+    var lowCov = !!(card && card.classList.contains("is-lowcov"));
+    if (lowCov) {
+      return finish({
+        title: TX.kinds.peak.label,
+        main: "—",
+        unit: "",
+        band: TX.peakLowCoverage,
+        tone: "#eab308",
+        gauge: null,
+        rows: [
+          { label: TX.lblMa, value: txt("ind-ma") ? (parseFloat($("ind-ma").value) || 0).toFixed(2) + "×" : "—" },
+          { label: TX.lblTarget, value: txt("multTargetUsd") },
+          { label: TX.lblProgress, value: txt("pkProgress") },
+          { label: TX.lblVsAth, value: txt("pkAthGap"), tone: (txt("pkAthGap").charAt(0) === "-" ? "neg" : "pos") }
+        ],
+        map: { main: "—", band: TX.peakLowCoverage, ma: $("ind-ma") ? (parseFloat($("ind-ma").value) || 0).toFixed(2) + "×" : "—",
+               target: txt("multTargetUsd"), price: txt("pkPriceUsd") }
+      }, "peak");
+    }
     var maEl = $("ind-ma");
     var ma = maEl && maEl.value !== "" ? parseFloat(maEl.value) : null;
     if (!isNum(ma)) ma = null;
@@ -254,7 +276,7 @@
     return finish({
       title: TX.kinds.halving.label,
       main: days,
-      unit: "일",
+      unit: "days",
       band: phase,
       tone: "#f7931a",
       gauge: { pct: isNum(prog) ? clamp(prog, 0, 100) : 0, kind: "bar" },

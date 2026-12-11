@@ -1004,6 +1004,7 @@ SNS_TX = '''  /* @@SNS-TX@@ */
     lblAsset: "Portfolio in 10y",
     lblMonthly: "Monthly that year",
     lblDominance: "BTC dominance",
+    peakLowCoverage: "Under 4 metrics · score hidden",
     kinds: {
       bottom: {
         label: "Bitcoin bottom similarity score",
@@ -1109,6 +1110,9 @@ SNS = [
     ("    /* 수치 상자 */", "    /* figures panel */"),
     ("    /* 주의 문구 */", "    /* caveat */"),
     ('      unit: "블록",', '      unit: "blocks",'),
+    ("    /* 화면에서 점수를 숨긴 상태(반영 지표 4종 미만)면 이미지에도 숫자를 넣지 않는다. */",
+     "    /* When the page hides the score (under four filled metrics), the image does not show it either. */"),
+    ('      unit: "일",', '      unit: "days",'),
     ("    } catch (e) { /* 아래 대체 경로 */ }", "    } catch (e) { /* fall through to the fallback below */ }"),
     ("  /* 클립보드 복사: 최신 API를 먼저 쓰고, 막히면 예전 방식(textarea + execCommand)으로 내려간다. */",
      "  /* copy: try the modern async API first, then fall back to a hidden textarea + execCommand. */"),
