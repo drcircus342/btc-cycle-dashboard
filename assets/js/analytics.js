@@ -17,7 +17,7 @@
     var p = String(path || location.pathname).split("#")[0].split("?")[0];
     p = p.replace(/^\/en(?=\/|$)/, "");
     if (p === "/" || p === "" || p === "/index.html") return "bottom-dashboard";
-    var m = p.match(/\/(peak|cashflow|halving|altcoins|strategies)\.html$/);
+    var m = p.match(/\/(peak|cashflow|halving|altcoins|strategies|why-bitcoin)\.html$/);
     if (m) return m[1];
     if (/^\/guides\//.test(p) || p === "/guides") return "guides";
     if (/^\/(about|privacy|contact)/.test(p)) return "info";

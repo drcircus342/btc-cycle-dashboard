@@ -45,3 +45,6 @@ tools/.cache/
 
 # QA 산출물 (2026-12 사이클 대시보드 개편)
 qa/cycle/
+
+# QA 산출물 (2026-12 비트코인 입문 페이지 점검)
+qa/why-bitcoin/

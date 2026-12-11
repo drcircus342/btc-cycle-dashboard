@@ -1559,6 +1559,81 @@ CYCLE_TX = """  /* @@CYC-TX@@ */
   };
   /* @@CYC-TX-END@@ */"""
 
+WB_TX = """  /* @@WB-TX@@ */
+  var TX = {
+    /* shared */
+    unitMan: "% of today",
+    yearUnit: "y",
+    nowShort: "Now",
+    fail: "Could not load the data. Please reload.",
+    srcWeekly: "Source: CoinMetrics Community weekly closes · as of {d}",
+    /* 01 purchasing power */
+    cashTitle: "Purchasing power of $1,000",
+    cashSub: "{r}% a year · {y} years",
+    cashAria: "Line chart of the real value of $1,000 falling to {v}% over {y} years at {r}% annual inflation",
+    cashEnd: "{v}%",
+    cashLoss: "−{p}% purchasing power",
+    keepPower: "Earn over {r}% a year",
+    keepPowerSub: "after tax · assumption",
+    capK: "Bitcoin supply cap",
+    capV: "21 million",
+    capS: "{v}M issued so far ({p}%)",
+    multTitle: "How much more supply after the same period?",
+    multSub: "Supply multiple after {y} years · today = 1.0x",
+    multAria: "Bar chart of supply growth over {y} years for cash at {r}%, gold at 1.7% and bitcoin",
+    multCash: "Cash",
+    multGold: "Gold",
+    multBtc: "Bitcoin",
+    multCashSub: "{r}% a year assumed",
+    multGoldSub: "~1.7% mined a year (est.)",
+    multBtcSub: "fixed cap · issuance falling",
+    multX: "{v}x",
+    /* 02 radar */
+    radarAria: "Radar chart comparing cash, gold, real estate and bitcoin on scarcity, portability, divisibility, verifiability and seizure resistance",
+    axScarcity: "Scarcity",
+    axPortable: "Portability",
+    axDivisible: "Divisibility",
+    axVerifiable: "Verifiability",
+    axSeizure: "Seizure resistance",
+    asCash: "Cash",
+    asGold: "Gold",
+    asRE: "Real estate",
+    asBtc: "Bitcoin",
+    /* 03 halving */
+    rewardTitle: "The block reward halves every 4 years",
+    rewardSub: "Bars = reward per block (BTC) · dashed = issuance rate (%)",
+    rewardAria: "Step chart of the block reward falling from 50 to 0.78 BTC and the annual issuance rate falling from 12.5% to 0.2%",
+    rewardY: "BTC / block",
+    rateY: "Issuance rate (%)",
+    supplyTitle: "Issuance converges on 21 million",
+    supplySub: "Started 2009 · cap reached around 2140",
+    supplyAria: "Chart of cumulative bitcoin issuance from 2009 converging on 21 million by 2140",
+    supplyY: "Cumulative supply",
+    supplyCap: "21 million cap",
+    supplyNow: "{v}M issued",
+    supplyEnd: "2140 · {v}M",
+    /* 04 simulator */
+    simTitle: "Principal vs value",
+    simSub: "Weekly closes · {a} to {b}",
+    simAria: "Chart of principal and value when {m} is contributed monthly from {a} to {b}",
+    simPrincipal: "Principal",
+    simValue: "Value",
+    simPnl: "Return",
+    simBtc: "Bitcoin held",
+    simAvg: "Average cost",
+    simLump: "Same money invested at the start",
+    simLumpDiff: "DCA ahead by {v}",
+    simLumpDiffMinus: "Lump sum ahead by {v}",
+    simBuys: "Purchases",
+    simBuysV: "{n}",
+    simMonths: "Period",
+    simMonthsV: "{n} months",
+    simErr: "Could not load price data, so the simulator cannot calculate. Please reload.",
+    dca: "DCA",
+    lump: "Lump sum"
+  };
+  /* @@WB-TX-END@@ */"""
+
 NEW_MODULES = [
     ("price-chart.js", "TX1", PRICE_TX),
     ("bottom-chart.js", "BC-TX", BOTTOM_CHART_TX),
@@ -1567,6 +1642,7 @@ NEW_MODULES = [
     ("peak-comic.js", "PCX-TX", COMIC_TX),
     ("gold-btc.js", "GB-TX", GOLD_TX),
     ("cycle-charts.js", "CYC-TX", CYCLE_TX),
+    ("why-bitcoin.js", "WB-TX", WB_TX),
 ]
 
 
@@ -1576,6 +1652,68 @@ def build_new_modules():
             src = fh.read()
         out = swap_block(src, marker, block)
         write(name, out)
+
+# ---------------------------------------------------------------- why-bitcoin.js
+# why-bitcoin.js는 문구(TX)뿐 아니라 주석까지 영문으로 바꾼다.
+WB_COMMENTS = [
+    ("""   why-bitcoin.js — 비트코인 입문 페이지(why-bitcoin.html) 4개 섹션
+   01 법정화폐 구매력 vs 비트코인 공급 상한   (슬라이더 → 곡선·막대)
+   02 현금·금·부동산·비트코인 레이더 비교     (5축 · 자산 토글)
+   03 반감기 계단 · 누적 발행량 수렴
+   04 적립식 체감 시뮬레이터                  (assets/data/cycle-metrics.json 주간 종가)
+   · 모든 그림은 외부 라이브러리 없이 SVG로 그린다(BCChart 공용 도우미 사용).
+   · 문구는 아래 TX 블록에서만 바꾼다. tools/build-en-js.py가 이 블록을 영문으로 바꿔
+     en/assets/js/why-bitcoin.js를 만든다.""",
+     """   why-bitcoin.js — the Why Bitcoin page (en/why-bitcoin.html), four sections
+   01 fiat purchasing power vs a fixed bitcoin supply  (slider -> curve / bars)
+   02 cash, gold, real estate and bitcoin radar chart  (five axes, asset toggles)
+   03 halving steps and the convergence of issuance
+   04 monthly-buying simulator                          (assets/data/cycle-metrics.json weekly closes)
+   · Every chart is hand-drawn SVG with the shared BCChart helpers; no chart library.
+   · Wording lives only in the TX block below. tools/build-en-js.py swaps it for English
+     and writes en/assets/js/why-bitcoin.js."""),
+    ("공통 */", "shared */"),
+    ("/* 금액: 원화는 억·만 단위, 영문은 달러 */", "/* Amounts: won in 억/만 units for Korean, dollars for English */"),
+    ("""비트코인 발행 일정
+     · 21만 블록(약 4년)마다 보상이 절반. 실제 반감기 날짜는 알려진 값을 쓰고,
+       그 뒤는 21만 블록 ÷ 하루 144블록(약 4년) 간격으로 이어 붙인다.
+     · 이론값이다. 실제 발행량은 블록 생성 간격에 따라 조금씩 다르다. */""",
+     """bitcoin issuance schedule
+     · The reward halves every 210,000 blocks (about four years). Known halving dates
+       are used as anchors; later eras repeat at 210,000 blocks / 144 blocks a day.
+     · Theoretical: actual issuance varies with block timing. */"""),
+    ("/* 그 시점까지 발행된 총량(BTC) */", "/* cumulative issuance (BTC) up to that moment */"),
+    ("01 · 구매력과 공급", "01 · purchasing power and supply"),
+    ("/* 같은 기간에 공급량이 몇 배가 되는지 — 현금 · 금 · 비트코인 */", "/* supply multiple over the same period — cash, gold, bitcoin */"),
+    ("""02 · 4대 자산 레이더 (10점 만점 · 운영자의 상대 평가)
+     why-bitcoin.html의 표 숫자와 같아야 한다.""",
+     """02 · four-asset radar (out of 10, the operator's relative rating)
+     Must match the numbers in the en/why-bitcoin.html table."""),
+    ("/* 모두 끄지는 않는다 */", "/* never let every layer switch off */"),
+    ("03 · 반감기 계단과 누적 발행량", "03 · halving steps and cumulative issuance"),
+    ("/* 상한(21) 위로 여유를 둬 점선이 보이게 한다 */", "/* headroom above the cap (21) so the dashed line stays visible */"),
+    ("/* 지금 */", "/* now */"),
+    ("04 · 적립식 체감 시뮬레이터 (cycle-metrics.json 주간 종가)", "04 · monthly-buying simulator (weekly closes from cycle-metrics.json)"),
+    ("/* 내장 기준값 */", "/* built-in fallback */"),
+    ("/* 표시 통화 기준 */", "/* in the display currency */"),
+    ("/* 구형 브라우저 */", "/* older browsers */"),
+    ("/* 범례: 겹치지 않게 끝값 라벨 대신 선 두 개를 위쪽에 표시한다 */", "/* legend: two swatches at the top instead of end labels that would collide */"),
+]
+
+
+def build_why_bitcoin():
+    path = os.path.join(DST, "why-bitcoin.js")
+    with open(path, encoding="utf-8") as fh:
+        src = fh.read()
+    for ko, en in WB_COMMENTS:
+        if ko not in src:
+            print(f"  ! [comments:why-bitcoin.js] pattern not found: {ko[:50]!r}")
+        src = src.replace(ko, en)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(src)
+    left = [ln for ln in src.splitlines() if re.search(r"[\uac00-\ud7a3]", ln)]
+    print(f"why-bitcoin.js: {len(left)} Korean lines left (dead Korean branches in money()/labels)")
+
 
 if __name__ == "__main__":
     build_common()
@@ -1590,3 +1728,4 @@ if __name__ == "__main__":
     build_altcoins()
     build_new_modules()
     translate_comments_all()
+    build_why_bitcoin()
