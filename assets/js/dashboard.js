@@ -54,7 +54,10 @@
     if (ui.athUsd) ui.athUsd.textContent = D.fmtUsd(d.athUsd);
     if (ui.athMdd) {
       ui.athMdd.textContent = D.fmtPct(d.athChange);
-      ui.athMdd.className = "stat-value " + signClass(d.athChange);
+      /* 카드마다 미리 붙어 있는 클래스(stat-value 등)를 지우지 않고 색만 바꾼다. */
+      ui.athMdd.classList.remove("up", "down");
+      var ac = signClass(d.athChange);
+      if (ac) ui.athMdd.classList.add(ac);
     }
     if (ui.athDate) ui.athDate.textContent = D.fmtDate(d.athDate) + " 고점";
     if (ui.athDays) {

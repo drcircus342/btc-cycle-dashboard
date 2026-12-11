@@ -3740,3 +3740,157 @@ table.data.gb-table td:nth-child(2) { text-align: right; }
   .wb-figure-scroll img { min-width: 720px; }
   .wb-figure-hint { display: block; font-size: 0.76rem; color: var(--muted-2); margin-top: 6px; }
 }
+
+/* ==========================================================================
+   대시보드 상단 3개 박스 — "지금 사이클의 어디쯤인가" (index.html · en/index.html)
+   1) 종합 위치 게이지 + 시세  2) 반감기 타임라인  3) 파워법칙 추세선 대비
+   ========================================================================== */
+.price-panel.cycle-top { grid-template-columns: 1.06fr 1fr 1fr; }
+.cyc-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 17px 18px 15px;
+  min-width: 0;
+}
+.cyc-pl-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 6px 10px; flex-wrap: wrap;
+}
+.cyc-pl-label { font-size: .8rem; font-weight: 700; color: var(--muted); letter-spacing: .01em; }
+.cyc-pl-tag { font-size: .62rem; font-weight: 700; color: var(--muted-2); white-space: nowrap; }
+.cyc-pl-link { font-size: .66rem; font-weight: 700; color: #f8b04d; text-decoration: none; white-space: nowrap; }
+.cyc-pl-link:hover { text-decoration: underline; }
+.cyc-pl-big {
+  display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+  font-size: 1.52rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.cyc-pl-big.is-stack { flex-direction: column; align-items: flex-start; gap: 1px; }
+.cyc-pl-big.is-stack em { font-size: .72rem; }
+.cyc-pl-big em { font-style: normal; font-size: .72rem; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+.cyc-pl-big em b { color: var(--text); font-size: .84rem; font-variant-numeric: tabular-nums; }
+.cyc-pl-ref {
+  display: flex; flex-wrap: wrap; gap: 3px 12px; margin-top: 2px;
+  font-size: .66rem; color: var(--muted-2); line-height: 1.4;
+}
+.cyc-pl-auto { margin-top: auto; }
+.cyc-pl-ref b { color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+.cyc-pl-sub {
+  display: flex; flex-wrap: wrap; gap: 2px 10px;
+  font-size: .64rem; color: var(--muted-2); line-height: 1.4;
+}
+.cyc-pl-sub b { color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* 1번 박스 — 종합 위치 배지 */
+.cyc-pos-badge {
+  align-self: flex-start; display: inline-flex; align-items: center;
+  padding: 4px 11px; border-radius: 9px;
+  font-size: .95rem; font-weight: 800; letter-spacing: -.01em;
+}
+.cyc-pos-badge.is-green { color: #86efac; background: rgba(34, 197, 94, .13); border: 1px solid rgba(34, 197, 94, .42); }
+.cyc-pos-badge.is-yellow { color: #fde68a; background: rgba(234, 179, 8, .12); border: 1px solid rgba(234, 179, 8, .4); }
+.cyc-pos-badge.is-orange { color: #fdba74; background: rgba(249, 115, 22, .13); border: 1px solid rgba(249, 115, 22, .42); }
+.cyc-pos-badge.is-red { color: #fca5a5; background: rgba(239, 68, 68, .13); border: 1px solid rgba(239, 68, 68, .42); }
+.cyc-pos-sub { font-size: .68rem; color: var(--muted); line-height: 1.4; }
+
+/* 4구간 컬러 게이지 (1·3번 박스 공통) */
+.cyc-gauge { position: relative; margin-top: 15px; }
+.cyc-gauge-track {
+  display: flex; height: 12px; border-radius: 999px; overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(226, 232, 240, .09);
+}
+.cyc-gauge-track i { flex: 1 1 0; min-width: 0; }
+.cyc-gauge-track i.g1 { background: linear-gradient(90deg, #15803d, #22c55e); }
+.cyc-gauge-track i.g2 { background: linear-gradient(90deg, #a3e635, #eab308); }
+.cyc-gauge-track i.g3 { background: linear-gradient(90deg, #f59e0b, #f97316); }
+.cyc-gauge-track i.g4 { background: linear-gradient(90deg, #ef4444, #b91c1c); }
+.cyc-gauge-keys { display: flex; margin-top: 5px; }
+.cyc-gauge-keys span {
+  flex: 1 1 0; min-width: 0; text-align: center;
+  font-size: .58rem; color: var(--muted-2); line-height: 1.25; letter-spacing: -.02em;
+}
+.cyc-gauge-pin {
+  position: absolute; top: -15px; left: 12%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center;
+  pointer-events: none; z-index: 1;
+}
+.cyc-gauge-pin b {
+  font-size: .56rem; font-weight: 800; color: #0b0f17; background: #fff;
+  border-radius: 999px; padding: 0 5px; line-height: 1.35; white-space: nowrap;
+}
+.cyc-gauge-pin i { width: 2px; height: 15px; background: #fff; box-shadow: 0 0 6px rgba(255, 255, 255, .8); }
+.cyc-gauge-mark {
+  position: absolute; top: 15px; transform: translateX(-50%);
+  font-size: .56rem; color: var(--muted-2); white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.cyc-gauge-mark::before {
+  content: ""; position: absolute; left: 50%; top: -4px; width: 1px; height: 5px;
+  background: rgba(226, 232, 240, .55);
+}
+.cyc-gauge-mark.is-on { color: #cbd5e1; font-weight: 700; }
+.cyc-gauge-track.pl-bar {
+  background: linear-gradient(90deg, #0284c7 0%, #0ea5e9 22%, #22c55e 43%, #a3e635 55%, #eab308 71%, #f97316 87%, #ef4444 100%);
+}
+.cyc-gauge.has-marks { padding-bottom: 15px; }
+.cyc-panel .cyc-gauge.has-marks { margin-top: 15px; margin-bottom: auto; padding-top: 0; }
+
+/* 1번 박스 — 하단 컴팩트 시세 */
+.cyc-pos-price {
+  display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap;
+  margin-top: auto; padding-top: 11px; border-top: 1px solid var(--line-soft);
+}
+.cyc-pos-price .v { font-size: 1.32rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.cyc-pos-price .k { font-size: .8rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cyc-pos-price .badge { font-size: .68rem; padding: 2px 8px; }
+.cyc-pos-price .btn { font-size: .68rem; padding: 3px 9px; margin-left: auto; }
+.cyc-panel .data-status { margin-top: 0; font-size: .66rem; }
+
+/* 2번 박스 — 반감기 타임라인 */
+.cyc-tl { margin-top: auto; margin-bottom: auto; padding-top: 6px; }
+.cyc-tl-track { position: relative; height: 14px; border-radius: 999px; background: rgba(148, 163, 184, .18); }
+.cyc-tl-fill {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 66%;
+  border-radius: 999px; background: linear-gradient(90deg, #22c55e, #84cc16 45%, #eab308 80%, #f7931a);
+}
+.cyc-tl-tick {
+  position: absolute; top: -4px; left: 0; width: 2px; height: 22px;
+  background: #94a3b8; border-radius: 2px; transform: translateX(-50%);
+}
+.cyc-tl-tick.is-peak { background: #e2e8f0; }
+.cyc-tl-tick.is-end { left: 100%; }
+.cyc-tl-now {
+  position: absolute; top: -8px; left: 66%; width: 4px; height: 30px;
+  background: #fff; border-radius: 2px; transform: translateX(-50%);
+  box-shadow: 0 0 8px rgba(255, 255, 255, .85); z-index: 1;
+}
+.cyc-tl-now b {
+  position: absolute; left: 50%; top: -15px; transform: translateX(-50%);
+  font-size: .56rem; font-weight: 800; color: #0b0f17; background: #fff;
+  border-radius: 999px; padding: 0 5px; line-height: 1.35; white-space: nowrap;
+}
+.cyc-tl-labels { position: relative; height: 32px; margin-top: 10px; }
+.cyc-tl-lb {
+  position: absolute; top: 0; left: 0; transform: translateX(-50%);
+  font-size: .66rem; color: var(--muted); white-space: nowrap; text-align: center; line-height: 1.35;
+}
+.cyc-tl-lb em { display: block; font-style: normal; font-size: .58rem; color: var(--muted-2); font-variant-numeric: tabular-nums; }
+.cyc-tl-lb.is-start { transform: none; text-align: left; }
+.cyc-tl-lb.is-end { left: 100%; transform: translateX(-100%); text-align: right; }
+.cyc-tl-lb.is-peak { left: 36.6%; }
+.cyc-tl-lb.is-now { color: #fff; font-weight: 800; }
+.cyc-tl-lb.is-now em { color: #f8b04d; font-weight: 700; }
+
+@media (max-width: 1020px) {
+  .price-panel.cycle-top { grid-template-columns: 1fr 1fr; }
+  .price-panel.cycle-top .cyc-pos { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .price-panel.cycle-top { grid-template-columns: 1fr; }
+  .price-panel.cycle-top .cyc-pos { grid-column: auto; }
+  .cyc-panel { padding: 16px 15px 14px; }
+  .cyc-pl-big { font-size: 1.42rem; }
+  .cyc-tl-lb { font-size: .62rem; }
+  .cyc-tl-lb em { font-size: .55rem; }
+}

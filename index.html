@@ -187,14 +187,29 @@
         <a class="btn btn-sm btn-ghost" href="#rainbow">차트 6종 바로 보기 →</a>
       </div>
 
-      <div class="price-panel">
-        <div class="card price-main">
-          <div class="price-label">비트코인(BTC) 현재가</div>
-          <div class="price-value" id="btcUsd">$47,010</div>
-          <div class="price-krw" id="btcKrw">₩62,314,583</div>
-          <div class="price-meta">
+      <div class="price-panel cycle-top">
+        <!-- 1 · 지금 사이클 종합 위치 — 6개 지표 신호등을 하나로 모은 게이지 -->
+        <div class="card cyc-panel cyc-pos" id="cyclePosition">
+          <div class="cyc-pl-head">
+            <span class="cyc-pl-label">지금 사이클 종합 위치</span>
+            <span class="cyc-pl-tag">6개 지표 신호등</span>
+          </div>
+          <div class="cyc-pos-badge is-green" id="posBadge">바닥·저평가 구간</div>
+          <div class="cyc-pos-sub" id="posBadgeSub">6개 지표 중 초록 5 · 공포·탐욕 확인 중</div>
+          <div class="cyc-gauge" role="img" aria-label="사이클 위치 게이지 — 저평가·축적, 중립, 매도 검토, 과열 4구간 중 현재 위치">
+            <span class="cyc-gauge-pin" id="posPin" style="left:12.5%"><b>지금</b><i></i></span>
+            <div class="cyc-gauge-track">
+              <i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i>
+            </div>
+            <div class="cyc-gauge-keys">
+              <span>저평가·축적</span><span>중립</span><span>매도 검토</span><span>과열</span>
+            </div>
+          </div>
+          <div class="cyc-pos-price">
+            <span class="v" id="btcUsd">$47,010</span>
+            <span class="k" id="btcKrw">₩62,314,583</span>
             <span class="badge badge-down" id="btcChange">— (24시간)</span>
-            <button class="btn btn-sm btn-ghost" id="refreshBtn" type="button" data-refresh>↻ 새로고침</button>
+            <button class="btn btn-ghost" id="refreshBtn" type="button" data-refresh>↻ 새로고침</button>
           </div>
           <div class="data-status">
             <span class="dot stale" id="dataStatus"></span>
@@ -202,22 +217,64 @@
           </div>
         </div>
 
-        <div class="card stat">
-          <div class="stat-label">현재가 기준 ATH 대비 낙폭</div>
-          <div class="stat-value down" id="athMdd">-62.7%</div>
-          <div class="kv"><span>최고가</span><span id="athUsd">$126,080</span></div>
-          <div class="kv"><span>고점 시점</span><span id="athDate">2025.10.06 고점</span></div>
-          <div class="kv"><span>경과</span><span id="athDays">431일</span></div>
-          <p class="stat-ref">현재가 기준 · <span id="athRefAt">2026.12.10 종가</span> 시세</p>
+        <!-- 2 · 4년 반감기 사이클 타임라인 -->
+        <div class="card cyc-panel" id="cycleTimeline">
+          <div class="cyc-pl-head">
+            <span class="cyc-pl-label">4년 반감기 사이클</span>
+            <a class="cyc-pl-link" href="/halving.html">반감기 자세히 →</a>
+          </div>
+          <div class="cyc-pl-big"><span id="cycDays">966일</span><em>사이클 진행 <b id="cycHalvingPct">66%</b></em></div>
+          <div class="cyc-tl" role="img" aria-label="4차 반감기부터 5차 반감기까지 사이클 타임라인 — 직전 고점과 현재 위치">
+            <div class="cyc-tl-track">
+              <span class="cyc-tl-fill" id="tlFill" style="width:66.3%"></span>
+              <span class="cyc-tl-tick" style="left:0"></span>
+              <span class="cyc-tl-tick is-peak" id="tlPeakTick" style="left:36.6%"></span>
+              <span class="cyc-tl-now" id="tlNow" style="left:66.3%"><b>지금</b></span>
+              <span class="cyc-tl-tick is-end"></span>
+            </div>
+            <div class="cyc-tl-labels">
+              <span class="cyc-tl-lb is-start">4차 반감기<em>2024.04.20</em></span>
+              <span class="cyc-tl-lb is-peak" id="tlPeakLb" style="left:36.6%">직전 고점<em>2025.10.06</em></span>
+              <span class="cyc-tl-lb is-now" id="tlNowLb" style="left:66.3%">지금<em id="tlNowText">966일 · 66%</em></span>
+              <span class="cyc-tl-lb is-end">5차 반감기<em>2028.05.16</em></span>
+            </div>
+          </div>
+          <div class="cyc-pl-sub cyc-pl-auto">
+            <span>이번 사이클 최저 <b id="tlLow">$40,832</b> · <span id="tlLowDate">2026.12.05</span></span>
+            <span>고점 대비 <b id="tlLowMdd">−67.6%</b></span>
+          </div>
+          <div class="cyc-pl-ref">
+            <span>직전 고점 후 <b id="athDays">432일</b></span>
+            <span>다음 반감기 <b>2028.05.16</b></span>
+            <span>남은 <b id="cycToHalving">521일</b></span>
+          </div>
         </div>
 
-        <div class="card stat">
-          <div class="stat-label">4차 반감기 이후 경과</div>
-          <div class="stat-value" id="cycDays">965일</div>
-          <div class="kv"><span>4년 사이클 진행</span><span id="cycHalvingPct">66%</span></div>
-          <div class="kv"><span>다음 반감기</span><span>2028.05.16</span></div>
-          <div class="kv"><span>남은 기간</span><span id="cycToHalving">522일</span></div>
-          <p class="stat-ref"><a href="/halving.html">반감기 사이클 자세히 보기 →</a></p>
+        <!-- 3 · 파워법칙 추세선 대비 위치 -->
+        <div class="card cyc-panel" id="trendPosition">
+          <div class="cyc-pl-head">
+            <span class="cyc-pl-label">장기 추세선(파워법칙) 대비</span>
+            <a class="cyc-pl-link" href="#rainbow">레인보우 →</a>
+          </div>
+          <div class="cyc-pl-big is-stack"><span id="plRatio">0.32배</span><em id="plWhere">지지선 아래</em></div>
+          <div class="cyc-gauge has-marks" role="img" aria-label="파워법칙 추세선과 지지선 대비 현재 가격 위치">
+            <span class="cyc-gauge-pin" id="plPin" style="left:18.4%"><b>지금</b><i></i></span>
+            <div class="cyc-gauge-track pl-bar"></div>
+            <span class="cyc-gauge-mark" id="plLowMark" style="left:33.9%">지지선 0.47배</span>
+            <span class="cyc-gauge-mark is-on" id="plModelMark" style="left:63.7%">추세선 1.00배</span>
+          </div>
+          <div class="cyc-pl-sub cyc-pl-auto">
+            <span>지지선까지 <b id="plUpLow">+48%</b></span>
+            <span>추세선까지 <b id="plUpModel">+214%</b></span>
+          </div>
+          <div class="cyc-pl-ref">
+            <span>추세선 <b id="plModel">$147,727</b></span>
+            <span>지지선 <b id="plLow">$69,474</b></span>
+          </div>
+          <div class="cyc-pl-sub">
+            <span>ATH <b id="athUsd">$126,080</b> 대비 <b id="athMdd">-62.7%</b></span>
+            <span>200주선 <b id="posMa200w">0.69배</b></span>
+          </div>
         </div>
       </div>
 

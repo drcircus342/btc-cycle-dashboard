@@ -63,7 +63,22 @@
     year: "yr",
     rank: "Lower {p}% of all weekly closes",
     x: "x",
-    price: "Price"
+    price: "Price",
+    /* top three boxes — cycle position */
+    posKeyGreen: "Bottom · cheap zone",
+    posKeyCheap: "Cheap to neutral",
+    posKeyNeutral: "Neutral zone",
+    posKeySell: "Sell-review zone",
+    posKeyHot: "Overheated zone",
+    posSub: "{g} of 6 green · {r} in sell review or overheated",
+    posSubPending: "{g} of 6 green · loading Fear & Greed",
+    tlNow: "{d} days · {p}%",
+    plBelow: "below the Low line",
+    plIn: "between Low and trend",
+    plAbove: "above the trend line",
+    plHot: "overheated",
+    plMarkLow: "Low {v}x",
+    plMarkModel: "Trend {v}x"
   };
   /* @@CYC-TX-END@@ */
 
@@ -575,7 +590,10 @@
      공포·탐욕 지수         25 이하 초록(극단적 공포) · 25~75 노랑 · 75 이상 빨강(극단적 탐욕) */
   var LEVEL_TEXT = { green: "lvCheap", yellow: "lvNeutral", orange: "lvSell", red: "lvHot" };
 
+  var LIGHTS = {};        /* tile id → green/yellow/orange/red, read by the composite gauge on top */
+
   function setLight(tileId, tagId, lv, textKey) {
+    LIGHTS[tileId] = lv;
     var el = document.getElementById(tileId);
     if (el) {
       el.classList.remove("is-green", "is-yellow", "is-orange", "is-red");
@@ -653,9 +671,122 @@
     setText("sumBandPct", TX.rank.replace("{p}", String(100 - Math.round(pct / cnt * 100))));
 
     paintSignals(n);
+    paintTop(n);
   }
 
-  /* --------------------------------------------------------------- 공포·탐욕 */
+  /* -------------------------------------- top three boxes (cycle position) */
+  /* 1) average the six traffic lights as 0–3 and place it on the four-zone gauge
+     2) 4th halving -> last peak -> now -> 5th halving timeline
+     3) price vs the power law trend line and Low line (log axis, 0.2x–2.5x) */
+  var LV_VAL = { green: 0, yellow: 1, orange: 2, red: 3 };
+  var PL_LO = 0.2, PL_HI = 2.5;      /* power law gauge axis: multiple of the model (log) */
+  var H4_MS = Date.UTC(2024, 3, 20); /* 4th halving 2024-04-20 */
+  var PEAK_MS = Date.UTC(2025, 9, 6);/* this cycle peak 2025-10-06 */
+  var PEAK_USD = 126080;             /* peak price (site-wide reference) */
+  /* this cycle low (site-wide reference); a lower live price takes its place. */
+  var CYC_LOW_USD = 40832;
+  var CYC_LOW_ISO = "2026-12-05";
+  var CYC_SPAN = 1458;               /* the site-wide four-year cycle length */
+
+  function logX(r) {
+    var lo = Math.log(PL_LO) / Math.LN10, hi = Math.log(PL_HI) / Math.LN10;
+    var v = (Math.log(Math.max(r, 0.0001)) / Math.LN10 - lo) / (hi - lo) * 100;
+    return Math.max(2, Math.min(97, v));
+  }
+
+  function setLeft(id, v) {
+    var el = document.getElementById(id);
+    if (el) el.style.left = v.toFixed(1) + "%";
+  }
+
+  function setWidth(id, v) {
+    var el = document.getElementById(id);
+    if (el) el.style.width = v.toFixed(1) + "%";
+  }
+
+  function usdText(v) {
+    if (!isFinite(v)) return "—";
+    if (D && D.fmtUsd) return D.fmtUsd(v);
+    return "$" + Math.round(v).toLocaleString("en-US");
+  }
+
+  /* render a UTC data date (YYYY.MM.DD on the Korean pages, "Dec 5, 2026" here) */
+  function dateText(ms) {
+    var d = new Date(ms);
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+  }
+
+  function pctText(v) {
+    if (!isFinite(v)) return "—";
+    return (v > 0 ? "+" : "") + Math.round(v) + "%";
+  }
+
+  function paintTop(n) {
+    /* 1 · composite position */
+    var keys = ["tile-rainbow", "tile-ma200w", "tile-mayer", "tile-mvrv", "tile-pi", "tile-fng"];
+    var sum = 0, known = 0, cnt = { green: 0, yellow: 0, orange: 0, red: 0 };
+    keys.forEach(function (k) {
+      var lv = LIGHTS[k];
+      if (!lv || !(lv in LV_VAL)) return;
+      sum += LV_VAL[lv]; known++; cnt[lv]++;
+    });
+    if (known) {
+      var avg = sum / known;
+      var st = avg < 0.5 ? ["green", "posKeyGreen"]
+        : avg < 1.25 ? ["green", "posKeyCheap"]
+        : avg < 1.75 ? ["yellow", "posKeyNeutral"]
+        : avg < 2.5 ? ["orange", "posKeySell"]
+        : ["red", "posKeyHot"];
+      var badge = document.getElementById("posBadge");
+      if (badge) {
+        badge.textContent = TX[st[1]];
+        badge.className = "cyc-pos-badge is-" + st[0];
+      }
+      setText("posBadgeSub", known < keys.length
+        ? TX.posSubPending.replace("{g}", String(cnt.green))
+        : TX.posSub.replace("{g}", String(cnt.green)).replace("{r}", String(cnt.orange + cnt.red)));
+      setLeft("posPin", 12.5 + avg * 25);
+    }
+
+    /* 2 · halving timeline + this cycle low (site-wide reference) */
+    var since = -daysTo(H4_MS);
+    var nowX = Math.max(2, Math.min(99, since / CYC_SPAN * 100));
+    var peakX = Math.max(2, Math.min(99, -daysTo(PEAK_MS) / CYC_SPAN * 100));
+    setWidth("tlFill", nowX);
+    setLeft("tlNow", nowX);
+    setLeft("tlNowLb", nowX);
+    setLeft("tlPeakTick", peakX);
+    setLeft("tlPeakLb", peakX);
+    setText("tlNowText", TX.tlNow
+      .replace("{d}", since.toLocaleString("en-US"))
+      .replace("{p}", String(Math.round(since / CYC_SPAN * 100))));
+    var lowP = n.price && n.price > 0 ? Math.min(CYC_LOW_USD, n.price) : CYC_LOW_USD;
+    setText("tlLow", usdText(lowP));
+    setText("tlLowDate", lowP < CYC_LOW_USD ? dateText(kstTodayMs()) : dateText(parseD(CYC_LOW_ISO)));
+    setText("tlLowMdd", ((lowP / PEAK_USD - 1) * 100).toFixed(1).replace("-", "−") + "%");
+
+    /* 3 · price vs the power law trend line and Low line */
+    var lowMult = (n.low && n.model) ? n.low / n.model : 0.47;
+    setLeft("plPin", logX(n.ratioTrend));
+    setLeft("plLowMark", logX(lowMult));
+    setLeft("plModelMark", logX(1));
+    setText("plRatio", n.ratioTrend.toFixed(2) + TX.x);
+    setText("plWhere", n.ratioLow < 1 ? TX.plBelow
+      : n.ratioTrend < 1 ? TX.plIn
+      : n.ratioTrend < 1.6 ? TX.plAbove : TX.plHot);
+    setText("plLowMark", TX.plMarkLow.replace("{v}", lowMult.toFixed(2)));
+    setText("plModelMark", TX.plMarkModel.replace("{v}", "1.00"));
+    setText("plModel", usdText(n.model));
+    setText("plLow", usdText(n.low));
+    setText("posMa200w", n.ratio200w.toFixed(2) + TX.x);
+    if (n.price > 0) {
+      /* distance from the current price up to the Low line and the trend line */
+      setText("plUpLow", pctText((n.low / n.price - 1) * 100));
+      setText("plUpModel", pctText((n.model / n.price - 1) * 100));
+    }
+  }
+
+  /* --------------------------------------------------------------- fear & greed */
   var FNG_LABEL = {
     ko: {
       "Extreme Fear": "극단적 공포", "Fear": "공포", "Neutral": "중립",
@@ -690,6 +821,8 @@
         paintFng();
         setText("sumFng", fngState.v + " · " + fngState.label);
         setText("fngNote", TX.fngNote.replace("{l}", fngState.label));
+        /* once Fear & Greed arrives, redraw the composite gauge with all six signals */
+        if (DATA && DATA.now) paintTop(view(DATA.now));
       })
       .catch(function () { /* 게이지는 빈 상태로 둔다 */ });
   }

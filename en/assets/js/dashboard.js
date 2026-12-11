@@ -54,7 +54,10 @@
     if (ui.athUsd) ui.athUsd.textContent = D.fmtUsd(d.athUsd);
     if (ui.athMdd) {
       ui.athMdd.textContent = D.fmtPct(d.athChange);
-      ui.athMdd.className = "stat-value " + signClass(d.athChange);
+      /* keep whatever classes the card already carries (stat-value etc.) and only switch the colour */
+      ui.athMdd.classList.remove("up", "down");
+      var ac = signClass(d.athChange);
+      if (ac) ui.athMdd.classList.add(ac);
     }
     if (ui.athDate) ui.athDate.textContent = D.fmtDate(d.athDate) + " peak";
     if (ui.athDays) {

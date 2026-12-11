@@ -62,7 +62,22 @@
     year: "년",
     rank: "역대 주간 종가 중 하위 {p}% 수준",
     x: "배",
-    price: "가격"
+    price: "가격",
+    /* 상단 3개 박스 — 사이클 위치 */
+    posKeyGreen: "바닥·저평가 구간",
+    posKeyCheap: "저평가~중립 구간",
+    posKeyNeutral: "중립 구간",
+    posKeySell: "매도 검토 구간",
+    posKeyHot: "과열 구간",
+    posSub: "6개 지표 중 초록 {g} · 매도 검토·과열 {r}개",
+    posSubPending: "6개 지표 중 초록 {g} · 공포·탐욕 확인 중",
+    tlNow: "{d}일 · {p}%",
+    plBelow: "지지선 아래",
+    plIn: "지지선~추세선 사이",
+    plAbove: "추세선 위",
+    plHot: "과열권",
+    plMarkLow: "지지선 {v}배",
+    plMarkModel: "추세선 {v}배"
   };
   /* @@CYC-TX-END@@ */
 
@@ -574,7 +589,10 @@
      공포·탐욕 지수         25 이하 초록(극단적 공포) · 25~75 노랑 · 75 이상 빨강(극단적 탐욕) */
   var LEVEL_TEXT = { green: "lvCheap", yellow: "lvNeutral", orange: "lvSell", red: "lvHot" };
 
+  var LIGHTS = {};        /* 타일 id → green·yellow·orange·red (상단 종합 게이지가 함께 읽는다) */
+
   function setLight(tileId, tagId, lv, textKey) {
+    LIGHTS[tileId] = lv;
     var el = document.getElementById(tileId);
     if (el) {
       el.classList.remove("is-green", "is-yellow", "is-orange", "is-red");
@@ -652,6 +670,121 @@
     setText("sumBandPct", TX.rank.replace("{p}", String(100 - Math.round(pct / cnt * 100))));
 
     paintSignals(n);
+    paintTop(n);
+  }
+
+  /* ------------------------------------------- 상단 3개 박스 (사이클 위치) */
+  /* 1) 6개 신호등을 0~3으로 평균 → 4구간 게이지 위 위치
+     2) 4차 반감기 → 직전 고점 → 지금 → 5차 반감기 타임라인
+     3) 파워법칙 추세선·지지선 대비 가격 위치(로그 0.2~2.5배 축) */
+  var LV_VAL = { green: 0, yellow: 1, orange: 2, red: 3 };
+  var PL_LO = 0.2, PL_HI = 2.5;      /* 파워법칙 게이지 축: 모델 대비 배수(로그) */
+  var H4_MS = Date.UTC(2024, 3, 20); /* 4차 반감기 2024-04-20 */
+  var PEAK_MS = Date.UTC(2025, 9, 6);/* 이번 사이클 고점 2025-10-06 */
+  var PEAK_USD = 126080;             /* 고점 가격(사이트 공통 기준값) */
+  /* 이번 사이클 최저(사이트 공통 기준값). 더 낮은 값이 나오면 현재가가 그 자리를 대신한다. */
+  var CYC_LOW_USD = 40832;
+  var CYC_LOW_ISO = "2026-12-05";
+  var CYC_SPAN = 1458;               /* 사이트 공통 4년 사이클 길이 */
+
+  function logX(r) {
+    var lo = Math.log(PL_LO) / Math.LN10, hi = Math.log(PL_HI) / Math.LN10;
+    var v = (Math.log(Math.max(r, 0.0001)) / Math.LN10 - lo) / (hi - lo) * 100;
+    return Math.max(2, Math.min(97, v));
+  }
+
+  function setLeft(id, v) {
+    var el = document.getElementById(id);
+    if (el) el.style.left = v.toFixed(1) + "%";
+  }
+
+  function setWidth(id, v) {
+    var el = document.getElementById(id);
+    if (el) el.style.width = v.toFixed(1) + "%";
+  }
+
+  function usdText(v) {
+    if (!isFinite(v)) return "—";
+    if (D && D.fmtUsd) return D.fmtUsd(v);
+    return "$" + Math.round(v).toLocaleString("en-US");
+  }
+
+  /* 데이터 기준일(UTC)을 한국은 2026.12.05, 영문은 Dec 5, 2026으로 쓴다. */
+  function dateText(ms) {
+    var d = new Date(ms);
+    if (EN) return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+    var p = function (n) { return String(n).padStart(2, "0"); };
+    return d.getUTCFullYear() + "." + p(d.getUTCMonth() + 1) + "." + p(d.getUTCDate());
+  }
+
+  function pctText(v) {
+    if (!isFinite(v)) return "—";
+    return (v > 0 ? "+" : "") + Math.round(v) + "%";
+  }
+
+  function paintTop(n) {
+    /* 1 · 종합 위치 */
+    var keys = ["tile-rainbow", "tile-ma200w", "tile-mayer", "tile-mvrv", "tile-pi", "tile-fng"];
+    var sum = 0, known = 0, cnt = { green: 0, yellow: 0, orange: 0, red: 0 };
+    keys.forEach(function (k) {
+      var lv = LIGHTS[k];
+      if (!lv || !(lv in LV_VAL)) return;
+      sum += LV_VAL[lv]; known++; cnt[lv]++;
+    });
+    if (known) {
+      var avg = sum / known;
+      var st = avg < 0.5 ? ["green", "posKeyGreen"]
+        : avg < 1.25 ? ["green", "posKeyCheap"]
+        : avg < 1.75 ? ["yellow", "posKeyNeutral"]
+        : avg < 2.5 ? ["orange", "posKeySell"]
+        : ["red", "posKeyHot"];
+      var badge = document.getElementById("posBadge");
+      if (badge) {
+        badge.textContent = TX[st[1]];
+        badge.className = "cyc-pos-badge is-" + st[0];
+      }
+      setText("posBadgeSub", known < keys.length
+        ? TX.posSubPending.replace("{g}", String(cnt.green))
+        : TX.posSub.replace("{g}", String(cnt.green)).replace("{r}", String(cnt.orange + cnt.red)));
+      setLeft("posPin", 12.5 + avg * 25);
+    }
+
+    /* 2 · 반감기 타임라인 + 이번 사이클 최저(사이트 공통 기준값) */
+    var since = -daysTo(H4_MS);
+    var nowX = Math.max(2, Math.min(99, since / CYC_SPAN * 100));
+    var peakX = Math.max(2, Math.min(99, -daysTo(PEAK_MS) / CYC_SPAN * 100));
+    setWidth("tlFill", nowX);
+    setLeft("tlNow", nowX);
+    setLeft("tlNowLb", nowX);
+    setLeft("tlPeakTick", peakX);
+    setLeft("tlPeakLb", peakX);
+    setText("tlNowText", TX.tlNow
+      .replace("{d}", since.toLocaleString(EN ? "en-US" : "ko-KR"))
+      .replace("{p}", String(Math.round(since / CYC_SPAN * 100))));
+    var lowP = n.price && n.price > 0 ? Math.min(CYC_LOW_USD, n.price) : CYC_LOW_USD;
+    setText("tlLow", usdText(lowP));
+    setText("tlLowDate", lowP < CYC_LOW_USD ? dateText(kstTodayMs()) : dateText(parseD(CYC_LOW_ISO)));
+    setText("tlLowMdd", ((lowP / PEAK_USD - 1) * 100).toFixed(1).replace("-", "−") + "%");
+
+    /* 3 · 파워법칙 추세선·지지선 대비 */
+    var lowMult = (n.low && n.model) ? n.low / n.model : 0.47;
+    setLeft("plPin", logX(n.ratioTrend));
+    setLeft("plLowMark", logX(lowMult));
+    setLeft("plModelMark", logX(1));
+    setText("plRatio", n.ratioTrend.toFixed(2) + TX.x);
+    setText("plWhere", n.ratioLow < 1 ? TX.plBelow
+      : n.ratioTrend < 1 ? TX.plIn
+      : n.ratioTrend < 1.6 ? TX.plAbove : TX.plHot);
+    setText("plLowMark", TX.plMarkLow.replace("{v}", lowMult.toFixed(2)));
+    setText("plModelMark", TX.plMarkModel.replace("{v}", "1.00"));
+    setText("plModel", usdText(n.model));
+    setText("plLow", usdText(n.low));
+    setText("posMa200w", n.ratio200w.toFixed(2) + TX.x);
+    if (n.price > 0) {
+      /* 지금 가격에서 지지선·추세선까지 남은 거리(둘 다 위에 있으면 +) */
+      setText("plUpLow", pctText((n.low / n.price - 1) * 100));
+      setText("plUpModel", pctText((n.model / n.price - 1) * 100));
+    }
   }
 
   /* --------------------------------------------------------------- 공포·탐욕 */
@@ -689,6 +822,8 @@
         paintFng();
         setText("sumFng", fngState.v + " · " + fngState.label);
         setText("fngNote", TX.fngNote.replace("{l}", fngState.label));
+        /* 공포·탐욕이 도착하면 상단 종합 게이지를 6개 지표 기준으로 다시 그린다 */
+        if (DATA && DATA.now) paintTop(view(DATA.now));
       })
       .catch(function () { /* 게이지는 빈 상태로 둔다 */ });
   }

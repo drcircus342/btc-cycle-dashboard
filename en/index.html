@@ -185,14 +185,29 @@
         <a class="btn btn-sm btn-ghost" href="#rainbow">Jump to the six charts →</a>
       </div>
 
-      <div class="price-panel">
-        <div class="card price-main">
-          <div class="price-label">Bitcoin (BTC) price</div>
-          <div class="price-value" id="btcUsd">$47,010</div>
-          <div class="price-krw" id="btcKrw">₩62,314,583</div>
-          <div class="price-meta">
+      <div class="price-panel cycle-top">
+        <!-- 1 · Composite cycle position — six signal tiles in one gauge -->
+        <div class="card cyc-panel cyc-pos" id="cyclePosition">
+          <div class="cyc-pl-head">
+            <span class="cyc-pl-label">Where the cycle stands</span>
+            <span class="cyc-pl-tag">6 signal tiles</span>
+          </div>
+          <div class="cyc-pos-badge is-green" id="posBadge">Bottom · cheap zone</div>
+          <div class="cyc-pos-sub" id="posBadgeSub">5 of 6 green · loading Fear & Greed</div>
+          <div class="cyc-gauge" role="img" aria-label="Cycle position gauge across four zones: accumulation, neutral, sell review, overheated">
+            <span class="cyc-gauge-pin" id="posPin" style="left:12.5%"><b>Now</b><i></i></span>
+            <div class="cyc-gauge-track">
+              <i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i>
+            </div>
+            <div class="cyc-gauge-keys">
+              <span>Accumulate</span><span>Neutral</span><span>Sell review</span><span>Overheated</span>
+            </div>
+          </div>
+          <div class="cyc-pos-price">
+            <span class="v" id="btcUsd">$47,010</span>
+            <span class="k" id="btcKrw">₩62,314,583</span>
             <span class="badge badge-down" id="btcChange">— (24h)</span>
-            <button class="btn btn-sm btn-ghost" id="refreshBtn" type="button" data-refresh>↻ Refresh</button>
+            <button class="btn btn-ghost" id="refreshBtn" type="button" data-refresh>↻ Refresh</button>
           </div>
           <div class="data-status">
             <span class="dot stale" id="dataStatus"></span>
@@ -200,22 +215,64 @@
           </div>
         </div>
 
-        <div class="card stat">
-          <div class="stat-label">Current drawdown vs ATH</div>
-          <div class="stat-value down" id="athMdd">-62.7%</div>
-          <div class="kv"><span>ATH</span><span id="athUsd">$126,080</span></div>
-          <div class="kv"><span>Peak date</span><span id="athDate">2025.10.06 peak</span></div>
-          <div class="kv"><span>Elapsed</span><span id="athDays">431 days</span></div>
-          <p class="stat-ref">From the current price · <span id="athRefAt">Dec 10, 2026 close</span></p>
+        <!-- 2 · Four-year halving cycle timeline -->
+        <div class="card cyc-panel" id="cycleTimeline">
+          <div class="cyc-pl-head">
+            <span class="cyc-pl-label">Four-year halving cycle</span>
+            <a class="cyc-pl-link" href="/en/halving.html">Halving details →</a>
+          </div>
+          <div class="cyc-pl-big"><span id="cycDays">966 days</span><em>cycle <b id="cycHalvingPct">66%</b> done</em></div>
+          <div class="cyc-tl" role="img" aria-label="Timeline from the 4th to the 5th halving showing the last peak and where we are now">
+            <div class="cyc-tl-track">
+              <span class="cyc-tl-fill" id="tlFill" style="width:66.3%"></span>
+              <span class="cyc-tl-tick" style="left:0"></span>
+              <span class="cyc-tl-tick is-peak" id="tlPeakTick" style="left:36.6%"></span>
+              <span class="cyc-tl-now" id="tlNow" style="left:66.3%"><b>Now</b></span>
+              <span class="cyc-tl-tick is-end"></span>
+            </div>
+            <div class="cyc-tl-labels">
+              <span class="cyc-tl-lb is-start">4th halving<em>Apr 20, 2024</em></span>
+              <span class="cyc-tl-lb is-peak" id="tlPeakLb" style="left:36.6%">Last peak<em>Oct 6, 2025</em></span>
+              <span class="cyc-tl-lb is-now" id="tlNowLb" style="left:66.3%">Now<em id="tlNowText">966 days · 66%</em></span>
+              <span class="cyc-tl-lb is-end">5th halving<em>May 16, 2028</em></span>
+            </div>
+          </div>
+          <div class="cyc-pl-sub cyc-pl-auto">
+            <span>Cycle low <b id="tlLow">$40,832</b> · <span id="tlLowDate">Dec 5, 2026</span></span>
+            <span>vs the peak <b id="tlLowMdd">−67.6%</b></span>
+          </div>
+          <div class="cyc-pl-ref">
+            <span>Since the peak <b id="athDays">432 days</b></span>
+            <span>Next halving <b>May 16, 2028</b></span>
+            <span>Left <b id="cycToHalving">521 days</b></span>
+          </div>
         </div>
 
-        <div class="card stat">
-          <div class="stat-label">Since the 4th halving</div>
-          <div class="stat-value" id="cycDays">965 days</div>
-          <div class="kv"><span>4-year cycle</span><span id="cycHalvingPct">66%</span></div>
-          <div class="kv"><span>Next halving</span><span>2028.05.16</span></div>
-          <div class="kv"><span>Remaining</span><span id="cycToHalving">522 days</span></div>
-          <p class="stat-ref"><a href="/en/halving.html">Halving cycle details →</a></p>
+        <!-- 3 · Price vs the power law trend line -->
+        <div class="card cyc-panel" id="trendPosition">
+          <div class="cyc-pl-head">
+            <span class="cyc-pl-label">vs the long-term power law</span>
+            <a class="cyc-pl-link" href="#rainbow">Rainbow →</a>
+          </div>
+          <div class="cyc-pl-big is-stack"><span id="plRatio">0.32x</span><em id="plWhere">below the Low line</em></div>
+          <div class="cyc-gauge has-marks" role="img" aria-label="Where the current price sits against the power law trend line and the Low support line">
+            <span class="cyc-gauge-pin" id="plPin" style="left:18.4%"><b>Now</b><i></i></span>
+            <div class="cyc-gauge-track pl-bar"></div>
+            <span class="cyc-gauge-mark" id="plLowMark" style="left:33.9%">Low 0.47x</span>
+            <span class="cyc-gauge-mark is-on" id="plModelMark" style="left:63.7%">Trend 1.00x</span>
+          </div>
+          <div class="cyc-pl-sub cyc-pl-auto">
+            <span>To the Low <b id="plUpLow">+48%</b></span>
+            <span>To the trend <b id="plUpModel">+214%</b></span>
+          </div>
+          <div class="cyc-pl-ref">
+            <span>Trend line <b id="plModel">$147,727</b></span>
+            <span>Low line <b id="plLow">$69,474</b></span>
+          </div>
+          <div class="cyc-pl-sub">
+            <span>ATH <b id="athUsd">$126,080</b> · <b id="athMdd">-62.7%</b></span>
+            <span>200-week <b id="posMa200w">0.69x</b></span>
+          </div>
         </div>
       </div>
 

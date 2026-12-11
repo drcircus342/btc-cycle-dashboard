@@ -1555,7 +1555,22 @@ CYCLE_TX = """  /* @@CYC-TX@@ */
     year: "yr",
     rank: "Lower {p}% of all weekly closes",
     x: "x",
-    price: "Price"
+    price: "Price",
+    /* top three boxes — cycle position */
+    posKeyGreen: "Bottom · cheap zone",
+    posKeyCheap: "Cheap to neutral",
+    posKeyNeutral: "Neutral zone",
+    posKeySell: "Sell-review zone",
+    posKeyHot: "Overheated zone",
+    posSub: "{g} of 6 green · {r} in sell review or overheated",
+    posSubPending: "{g} of 6 green · loading Fear & Greed",
+    tlNow: "{d} days · {p}%",
+    plBelow: "below the Low line",
+    plIn: "between Low and trend",
+    plAbove: "above the trend line",
+    plHot: "overheated",
+    plMarkLow: "Low {v}x",
+    plMarkModel: "Trend {v}x"
   };
   /* @@CYC-TX-END@@ */"""
 

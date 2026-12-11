@@ -15,6 +15,7 @@ Vercel이 다시 배포한다. 기준일은 실행일(한국 시간)이며, 가�
 """
 import datetime as dt
 import json
+import math
 import os
 import re
 import sys
@@ -233,6 +234,15 @@ def set_span(html, el_id, text, tag=None):
     return new
 
 
+def set_left(html, el_id, val, prop="left"):
+    """id가 붙은 요소의 인라인 style 안 left/width 퍼센트 값을 바꾼다."""
+    pat = re.compile(r'(id="%s"[^>]*?style="[^"]*?%s:\s*)[0-9.]+%%' % (re.escape(el_id), prop))
+    out, n = pat.subn(lambda m: m.group(1) + f"{val:.1f}%", html)
+    if not n:
+        print(f"  ! style '{prop}' not found: {el_id}")
+    return out
+
+
 def set_text(html, old, new, count=0):
     if old not in html:
         print(f"  ! text not found: {old[:60]!r}")
@@ -267,6 +277,101 @@ def patch_altcoins(path, lang):
     return len(ALT["coins"][:30])
 
 
+# 상단 3개 박스(지금 사이클 위치·반감기 타임라인·파워법칙 대비)의 정적 값.
+# JS(cycle-charts.js paintTop)와 같은 기준·같은 식으로 계산한다.
+CYC_BAND = CYCLE["now"]["band"]
+CYC_MODEL = CYCLE["now"]["model"]
+CYC_LOW = CYCLE["now"]["low"]
+CYC_RTREND = CYCLE["now"]["ratioTrend"]
+CYC_RLOW = CYCLE["now"]["ratioLow"]
+CYC_SPAN = 1458
+CYC_LOW_USD = 40832          # 이번 사이클 최저(장중, 2026-12-05)
+CYC_LOW_ISO = "2026-12-05"
+
+
+def _lv_band(b):
+    return 0 if b < 2 else (1 if b < 4 else 3)
+
+
+def _lv_gt2(v, a, b):
+    return 0 if v < a else (1 if v < b else 3)
+
+
+def _lv_gt3(v, a, b, c):
+    return 0 if v <= a else (1 if v < b else (2 if v < c else 3))
+
+
+def _logx(r):
+    lo, hi = math.log10(0.2), math.log10(2.5)
+    v = (math.log10(max(r, 0.0001)) - lo) / (hi - lo) * 100
+    return max(2.0, min(97.0, v))
+
+
+def patch_cycle_top(s, ko):
+    """index.html·en/index.html 상단 3개 박스의 초기값을 최신 데이터로 다시 쓴다."""
+    lv = [
+        _lv_band(CYC_BAND),
+        _lv_gt2(R200, 1, 2),
+        _lv_gt3(MAYER, 0.8, 2.4, 2.4),
+        _lv_gt3(Z, 0.5, 2, 3),
+        _lv_gt2(PI, 0, 10),
+    ]
+    avg = sum(lv) / len(lv)
+    green = lv.count(0)
+    txt = ["바닥·저평가 구간", "저평가~중립 구간", "중립 구간", "매도 검토 구간", "과열 구간"] if ko else \
+          ["Bottom · cheap zone", "Cheap to neutral", "Neutral zone", "Sell-review zone", "Overheated zone"]
+    css = ["green", "green", "yellow", "orange", "red"]
+    i = 0 if avg < 0.5 else 1 if avg < 1.25 else 2 if avg < 1.75 else 3 if avg < 2.5 else 4
+    s = re.sub(r'(<div class="cyc-pos-badge)( is-[a-z]+)?"?( id="posBadge")',
+               lambda m: m.group(1) + " is-" + css[i] + '"' + m.group(3), s, count=1)
+    s = set_span(s, "posBadge", txt[i])
+    s = set_span(s, "posBadgeSub", (f"6개 지표 중 초록 {green} · 공포·탐욕 확인 중" if ko
+                                    else f"{green} of 6 green · loading Fear & Greed"))
+    s = set_left(s, "posPin", 12.5 + avg * 25)
+
+    since_x = DAYS_H4 / CYC_SPAN * 100
+    peak_x = (ATH_DATE - H4).days / CYC_SPAN * 100
+    s = set_left(s, "tlFill", since_x, "width")
+    s = set_left(s, "tlNow", since_x)
+    s = set_left(s, "tlNowLb", since_x)
+    s = set_left(s, "tlPeakTick", peak_x)
+    s = set_left(s, "tlPeakLb", peak_x)
+    s = set_span(s, "tlNowText", f"{DAYS_H4:,}일 · {PROGRESS}%" if ko else f"{DAYS_H4:,} days · {PROGRESS}%")
+
+    low_mult = CYC_LOW / CYC_MODEL
+    s = set_left(s, "plPin", _logx(CYC_RTREND))
+    s = set_left(s, "plLowMark", _logx(low_mult))
+    s = set_left(s, "plModelMark", _logx(1))
+    s = set_span(s, "plRatio", f"{CYC_RTREND:.2f}배" if ko else f"{CYC_RTREND:.2f}x")
+    where = ("지지선 아래" if ko else "below the Low line") if CYC_RLOW < 1 else \
+            (("지지선~추세선 사이" if ko else "between Low and trend") if CYC_RTREND < 1 else
+             (("추세선 위" if ko else "above the trend line") if CYC_RTREND < 1.6 else
+              ("과열권" if ko else "overheated")))
+    s = set_span(s, "plWhere", where)
+    s = set_span(s, "plLowMark", f"지지선 {low_mult:.2f}배" if ko else f"Low {low_mult:.2f}x")
+    s = set_span(s, "plModelMark", "추세선 1.00배" if ko else "Trend 1.00x")
+    s = set_span(s, "plModel", fmt_usd(CYC_MODEL))
+    s = set_span(s, "plLow", fmt_usd(CYC_LOW))
+    s = set_span(s, "posMa200w", f"{R200:.2f}배" if ko else f"{R200:.2f}x")
+
+    # 지지선·추세선까지 남은 거리
+    if PRICE > 0:
+        up_low = (CYC_LOW / PRICE - 1) * 100
+        up_model = (CYC_MODEL / PRICE - 1) * 100
+        s = set_span(s, "plUpLow", f"{up_low:+.0f}%")
+        s = set_span(s, "plUpModel", f"{up_model:+.0f}%")
+
+    # 이번 사이클 최저(사이트 공통 기준값 40,832 · 2026-12-05)와 고점 대비 낙폭.
+    # 더 낮은 값이 찍히면 그 값이 최저가 된다(cycle-charts.js paintTop과 같은 규칙).
+    low_p = min(CYC_LOW_USD, PRICE)
+    low_iso = f"{TODAY:%Y-%m-%d}" if low_p < CYC_LOW_USD else CYC_LOW_ISO
+    low_dt = dt.date.fromisoformat(low_iso)
+    s = set_span(s, "tlLow", usd(low_p))
+    s = set_span(s, "tlLowDate", f"{low_dt:%Y.%m.%d}" if ko else f"{low_dt:%b} {low_dt.day}, {low_dt.year}")
+    s = set_span(s, "tlLowMdd", f"{(low_p / ATH - 1) * 100:+.1f}%".replace("-", "−"))
+    return s
+
+
 def patch_index(path, lang):
     s = open(path, encoding="utf-8").read()
     ko = lang == "ko"
@@ -282,9 +387,10 @@ def patch_index(path, lang):
     s = set_span(s, "sumZ", f"{Z:.2f}")
     s = set_span(s, "sumMvrv", f"{MVRV:.2f}")
     s = set_span(s, "sumPi", f"{PI:.0f}%")
-    s = set_span(s, "athRefAt", KO_REF if ko else EN_REF)
+    s = set_span(s, "athUsd", usd(ATH))
     s = set_span(s, "dataStatusText", KO_STAMP if ko else EN_STAMP)
     s = set_span(s, "cycSrcDate", f"{AS_OF:%Y.%m.%d}" if ko else f"{AS_OF:%b} {AS_OF.day}, {AS_OF.year}")
+    s = patch_cycle_top(s, ko)
     s = re.sub(r'(data-cyc-badge="ma200w">).*?(</)', lambda m: m.group(1) + (f"{R200:.2f}배" if ko else f"{R200:.2f}×") + m.group(2), s)
     s = re.sub(r'(data-cyc-badge="mayer">).*?(</)', lambda m: m.group(1) + (f"{MAYER:.2f}배" if ko else f"{MAYER:.2f}×") + m.group(2), s)
     s = re.sub(r'(data-cyc-badge="z">).*?(</)', lambda m: m.group(1) + f"{Z:.2f}" + m.group(2), s)
