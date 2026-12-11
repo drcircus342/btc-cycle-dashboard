@@ -38,6 +38,14 @@
 
   function signClass(v) { return v > 0 ? "up" : v < 0 ? "down" : ""; }
 
+  /* 경과일은 한국 시간 날짜 기준으로 센다(정적 값·반감기 페이지와 같은 날짜가 되도록). */
+  function kstDaysSince(iso) {
+    var t = Date.parse(iso);
+    if (!isFinite(t)) return null;
+    var day = function (ms) { return Math.floor((ms + 9 * 3600000) / 86400000); };
+    return day(Date.now()) - day(t);
+  }
+
   function renderPrice(state) {
     var d = state.data;
 
@@ -61,7 +69,7 @@
     }
     if (ui.athDate) ui.athDate.textContent = D.fmtDate(d.athDate) + " 고점";
     if (ui.athDays) {
-      var days = D.daysBetween(d.athDate);
+      var days = kstDaysSince(d.athDate);
       ui.athDays.textContent = days !== null ? days + "일" : "—";
     }
     if (ui.marketCap) ui.marketCap.textContent = "$" + (d.marketCapUsd / 1e9).toFixed(1) + "B";
