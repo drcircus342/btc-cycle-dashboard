@@ -359,15 +359,17 @@
     s += '<path d="' + linePath(pts("pi350x2"), g.X, g.Y) + '" fill="none" stroke="#ef4444" stroke-width="1.7"/>';
     s += '<path d="' + linePath(pts("pi111"), g.X, g.Y) + '" fill="none" stroke="#f7931a" stroke-width="1.7"/>';
 
-    DATA.piCross.forEach(function (c, idx) {
+    var upIdx = 0;
+    DATA.piCross.forEach(function (c) {
       if (c.type !== "up") return;
       var t = parseD(c.d);
       if (t < g.t0) return;
       var x = g.X(t);
-      var yy = idx % 2 ? 26 : 46;
+      var yy = (upIdx++ % 2) ? 24 : 42;
       s += '<line x1="' + x.toFixed(1) + '" y1="' + m.t + '" x2="' + x.toFixed(1) + '" y2="' + (h - m.b) + '" stroke="#ef4444" stroke-width="1" stroke-dasharray="3 4" stroke-opacity=".55"/>';
-      s += '<g><rect x="' + (x - 30).toFixed(1) + '" y="' + yy + '" width="60" height="16" rx="8" fill="#7f1d1d" fill-opacity=".85"/>' +
-        '<text x="' + x.toFixed(1) + '" y="' + (yy + 11.5) + '" fill="#fecaca" font-size="9.5" text-anchor="middle">' + c.d.slice(0, 7) + "</text></g>";
+      var cw = 44;
+      s += '<g><rect x="' + (x - cw / 2).toFixed(1) + '" y="' + yy + '" width="' + cw + '" height="15" rx="7.5" fill="#7f1d1d" fill-opacity=".85"/>' +
+        '<text x="' + x.toFixed(1) + '" y="' + (yy + 10.8) + '" fill="#fecaca" font-size="8.6" text-anchor="middle">' + c.d.slice(0, 7) + "</text></g>";
     });
     s += "</svg>";
     host.innerHTML = s;
