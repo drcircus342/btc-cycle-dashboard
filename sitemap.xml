@@ -521,6 +521,8 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/fibonacci-retracement.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/fibonacci-retracement.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/fibonacci-retracement.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/fibonacci-retracement.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/fibonacci-retracement.html"/>
   </url>
   <url>
@@ -530,6 +532,30 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/fibonacci-retracement.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/fibonacci-retracement.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/fibonacci-retracement.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/fibonacci-retracement.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/fibonacci-retracement.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/de/guides/fibonacci-retracement.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/fibonacci-retracement.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/fibonacci-retracement.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/fibonacci-retracement.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/fibonacci-retracement.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/fibonacci-retracement.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/ja/guides/fibonacci-retracement.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/fibonacci-retracement.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/fibonacci-retracement.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/fibonacci-retracement.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/fibonacci-retracement.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/fibonacci-retracement.html"/>
   </url>
   <url>
@@ -655,6 +681,8 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/mvrv-z-score.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/mvrv-z-score.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/mvrv-z-score.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/mvrv-z-score.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/mvrv-z-score.html"/>
   </url>
   <url>
@@ -664,6 +692,30 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/mvrv-z-score.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/mvrv-z-score.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/mvrv-z-score.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/mvrv-z-score.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/mvrv-z-score.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/de/guides/mvrv-z-score.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/mvrv-z-score.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/mvrv-z-score.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/mvrv-z-score.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/mvrv-z-score.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/mvrv-z-score.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/ja/guides/mvrv-z-score.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/mvrv-z-score.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/mvrv-z-score.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/mvrv-z-score.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/mvrv-z-score.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/mvrv-z-score.html"/>
   </url>
   <url>

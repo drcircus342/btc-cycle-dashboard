@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>MVRV Z-Score: Formel, Werte und dieser Zyklus | BT Cycle</title>
+<meta name="description" content="Der MVRV Z-Score ist Marktkapitalisierung minus realisierte Kapitalisierung geteilt durch deren Standardabweichung. Was 0, 2–3 und 3 im Dashboard bedeuten und warum der Höchstwert von 10,7 auf 3,4 fiel.">
+<meta name="author" content="Chiyong Kim | BitCycleLab">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/de/guides/mvrv-z-score.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/mvrv-z-score.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/mvrv-z-score.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/mvrv-z-score.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/mvrv-z-score.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/mvrv-z-score.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="MVRV Z-Score: wie er berechnet und wie er gelesen wird">
+<meta property="og:description" content="Der MVRV Z-Score ist Marktkapitalisierung minus realisierte Kapitalisierung geteilt durch deren Standardabweichung. Was 0 und 7 bedeutet haben und warum der Höchstwert von 10,7 auf 3,4 fiel.">
+<meta property="og:url" content="https://www.bitcyclelab.com/de/guides/mvrv-z-score.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MVRV Z-Score: wie er berechnet und wie er gelesen wird">
+<meta name="twitter:description" content="Der MVRV Z-Score ist Marktkapitalisierung minus realisierte Kapitalisierung geteilt durch deren Standardabweichung. Was 0 und 7 bedeutet haben und warum der Höchstwert von 10,7 auf 3,4 fiel.">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "MVRV Z-Score: wie er berechnet und wie er gelesen wird",
+      "description": "MVRV Z-Score is market cap minus realized cap over its standard deviation. What 0 and 7 have meant, and why the peak reading fell from 10.7 to 3.4.",
+      "inLanguage": "de",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": {
+        "@type": "Person",
+        "name": "Chiyong Kim",
+        "url": "https://www.bitcyclelab.com/de/about.html",
+        "jobTitle": "Betreiber von BitCycleLab"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BT Cycle"
+      },
+      "mainEntityOfPage": "https://www.bitcyclelab.com/de/guides/mvrv-z-score.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.bitcyclelab.com/de/#website",
+        "name": "BT Cycle",
+        "url": "https://www.bitcyclelab.com/de/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/de/guides/mvrv-z-score.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://www.bitcyclelab.com/de/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MVRV Z-Score: wie er berechnet und wie er gelesen wird",
+          "item": "https://www.bitcyclelab.com/de/guides/mvrv-z-score.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/de/"><span class="brand-mark" aria-hidden="true">₿</span>BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="Hauptmenü">
+      <a href="/de/">Dashboard</a>
+      <a href="/de/bottom.html">Boden</a>
+      <a href="/de/peak.html">Top</a>
+      <a href="/de/halving.html">Halving</a>
+      <a href="/de/strategies.html">Strategien</a>
+      <a href="/de/altcoins.html">Altcoins</a>
+      <a href="/de/cashflow.html">Cashflow</a>
+      <a href="/de/why-bitcoin.html">Warum Bitcoin</a>
+      <a href="/de/guides/">Guides</a>
+      <a href="/de/about.html">Über</a>
+      <a href="/contact.html">Kontakt</a>
+    </nav>
+    <div class="lang-switch" aria-label="Sprache"><a href="https://www.bitcyclelab.com/guides/mvrv-z-score.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/guides/mvrv-z-score.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/guides/mvrv-z-score.html" hreflang="de" lang="de" aria-label="Deutsch" aria-current="true" class="is-active">DE</a><a href="https://www.bitcyclelab.com/ja/guides/mvrv-z-score.html" hreflang="ja" lang="ja" aria-label="日本語">JA</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">On-Chain-Indikator</span>
+          <h1>MVRV Z-Score: wie er berechnet und wie er gelesen wird</h1>
+          <div class="article-meta"><span><a class="article-author" href="/de/about.html">Chiyong Kim | BitCycleLab</a></span><span>·</span> <time datetime="2026-12-08">8. Dezember 2026</time><span>·</span> <span>Etwa 9 Minuten</span></div>
+          <p class="article-updated">Zuletzt aktualisiert: 08.12.2026</p>
+          <p class="article-note-line">Nur als Lernreferenz — keine Finanz- oder Anlageberatung.</p>
+        </header>
+
+        <div class="article-body">
+          <p>
+            Der MVRV Z-Score ist <strong>(Marktkapitalisierung − realisierte Kapitalisierung) ÷ Standardabweichung der Marktkapitalisierung</strong>.
+            Unter 0 liegt der ganze Markt unter seinen Einstandskosten; bei 2–3 wurde gestaffelter Verkauf erwogen, und 3+ ist die starke
+            Überhitzungszone, die an früheren Bullenmarkt-Hochs zu sehen war. Die Arithmetik ist einfach; bei der Deutung geht es schief.
+            Der häufigste Fehler ist, „unter 0 heißt Boden“ auf einen Zyklus anzuwenden, der nie dort ankam. Dieser Guide behandelt die
+            Berechnung, die historischen Werte und warum das Top-Signal schwächer geworden ist.
+          </p>
+
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="/de/bottom.html#bottom-score">Die aktuellen Werte ansehen →</a>
+            <a class="btn btn-sm btn-ghost" href="/de/peak.html">Den Überhitzungs-Score öffnen →</a>
+          </div>
+
+          <h2 id="what">1. Was er misst: zwei Preise</h2>
+          <p>
+            Jeder Bitcoin wurde zuletzt an einem bestimmten Datum on-chain bewegt. Die Preise aller Coins an diesen Daten summiert ergeben
+            die <strong>realisierte Kapitalisierung</strong>. Die <strong>Marktkapitalisierung</strong>, die Zahl aus den Nachrichten,
+            bewertet jeden Coin zum heutigen Kurs. Die Differenz zwischen beiden ist der unrealisierte Gewinn oder Verlust, den der Markt
+            als Ganzes mit sich trägt.
+          </p>
+          <p>
+            Liegt die Marktkapitalisierung über der realisierten, ist der durchschnittliche Halter im Gewinn; liegt sie darunter, ist er im Minus.
+            Teilt man die Lücke durch die realisierte Kapitalisierung, erhält man das MVRV-Verhältnis; teilt man sie durch die
+            Standardabweichung der Marktkapitalisierung, den Z-Score. Die Standardabweichung sorgt dafür, dass der Wert vergleichbar bleibt,
+            während der Markt wächst. Eine Lücke von 500 Mio. $ im Jahr 2013 und im Jahr 2026 sind völlig verschiedene Ereignisse; die
+            Division durch die Standardabweichung bringt sie auf eine Skala.
+          </p>
+
+          <h2 id="formula">2. Die Formel und was die Zahl sagt</h2>
+          <blockquote>
+            <p>MVRV Z-Score = (Marktkapitalisierung − realisierte Kapitalisierung) ÷ Standardabweichung der Marktkapitalisierung</p>
+          </blockquote>
+          <p>
+            Ein hoher Wert bedeutet, dass der unrealisierte Gewinn des Marktes ungewöhnlich groß ist gegenüber seiner normalen Streuung;
+            ein niedriger, dass unrealisierte Verluste ungewöhnlich sind. Zwei Linien werden seit Jahren praktisch verwendet.
+          </p>
+          <div class="callout callout-accent">
+            <h3>Die drei Linien, die das Dashboard nutzt</h3>
+            <p>
+              <strong>0 und darunter</strong> — unterbewertet / Bodenzone. Marktkapitalisierung unter der realisierten, der durchschnittliche
+              Halter im Minus. Gesehen an den Tiefs 2015, 2018, März 2020 und 2022.<br>
+              <strong>2–3</strong> — gestaffelten Verkauf erwägen; hier stand der Markt in der Spätphase früherer Bullenmärkte oft.<br>
+              <strong>3 und mehr</strong> — starke Überhitzung. Dezember 2024 (3,4) und das Hoch im Oktober 2025 (3,9) lagen hier.
+            </p>
+            <p class="small muted mb-0">
+              Die feste 7 stammt aus der Zeit, als die Hochs 2013 und 2017 über 7 lagen. Dieser Zyklus toppte bei 3–4, deshalb nutzt das
+              Dashboard (<a href="/de/peak.html">Top-Seite</a>) 0, 2–3 und 3 als Grenzen und vergleicht sie mit der Historie.
+            </p>
+          </div>
+          <p>
+            Entscheidend ist, dass diese Linien keine Regeln des Marktes sind, sondern <em>Zusammenfassungen früherer Beobachtung</em>.
+            Anbieter berechnen die realisierte Kapitalisierung etwas anders und wählen andere Fenster für die Standardabweichung, derselbe
+            Tag kann also auf zwei Seiten unterschiedlich stehen. Deshalb präsentiert das Dashboard hier nie einen Wert als die Antwort und
+            nutzt ihn zur Richtungsbestätigung zusammen mit anderen Indikatoren.
+          </p>
+
+          <h2 id="history">3. Werte über frühere Zyklen</h2>
+          <p>
+            Aus öffentlichen On-Chain-Daten zusammengestellt sieht das Muster so aus. Die Werte unterscheiden sich je Methode, daher sind
+            repräsentative Zahlen und Spannen angegeben.
+          </p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">MVRV-Z-Score-Hochs und -Tiefs je Bitcoin-Zyklus</caption>
+              <thead>
+                <tr><th scope="col">Zyklus</th><th scope="col">Hoch im Bullenmarkt</th><th scope="col">Tief im Bärenmarkt</th><th scope="col">Hinweis</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2011–2012</td><td>7–8</td><td>Etwa -0,6</td><td>Wenige Börsen; grobe Daten</td></tr>
+                <tr><td>2012–2016</td><td>Etwa 10 (2013)</td><td>-0.6</td><td>Als „7+ = Top“ gängig wurde</td></tr>
+                <tr><td>2016–2020</td><td>Etwa 10 (2017)</td><td>-0.5</td><td>Der Höchstwert des Indikators fast gleich dem Kurshoch</td></tr>
+                <tr><td>2020–2024</td><td>Etwa 7 (Februar 2021)</td><td>-0.35</td><td>Der Indikator toppte neun Monate vor dem Kurs</td></tr>
+                <tr><td>2024–heute</td><td>3,4–3,9 (Dez. 2024, Okt. 2025)</td><td>Nie unter 0</td><td>Nur 3–4 selbst am Kurshoch</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">Werte unterscheiden sich je Anbieter und je Fenster der Standardabweichung. Ein Zehntel hin oder her ist normal.</div>
+          </div>
+          <p>Aus der Tabelle folgt zweierlei.</p>
+          <ul>
+            <li><strong>Das Bodensignal funktionierte wiederholt.</strong> Alle vier großen Tiefs von 2015 bis 2022 brachten den Wert unter 0, nur Tage vom Kurstief entfernt.</li>
+            <li><strong>Das Top-Signal wurde in jedem Zyklus schwächer.</strong> 10,7 (2013) → 10,1 (2017) → 7,2 (Februar 2021) → 3,4–3,9 (Dezember 2024 und Oktober 2025).</li>
+          </ul>
+
+          <h2 id="this-cycle">4. Was sich in diesem Zyklus geändert hat</h2>
+          <p>
+            Der Zyklus 2021 warnte schon. Der Wert toppte im Februar 2021, während der Kurs im November toppte. Wer „über 7 verkaufen“
+            folgte, verkaufte im Februar und verpasste neun Monate Gewinn. 2024–2026 ist die Neigung noch klarer: 3,4 im Dezember 2024 war
+            das Hoch des Zyklus, und der Wert am Kurshoch im Oktober 2025 lag darunter.
+          </p>
+          <p>
+            Der Grund ist, dass die realisierte Kapitalisierung ihren Charakter geändert hat. Coins, die über Spot-ETFs und institutionelle
+            Verwahrung gehalten werden, bewegen sich lange nicht. Die realisierte Kapitalisierung fixiert sie zum damaligen Kurs, also wächst
+            mit steigendem Kurs die Marktkapitalisierung, während die realisierte langsam folgt. In diesem Zyklus war diese langsam folgende
+            Größe bereits enorm, derselbe Kursanstieg erzeugte also eine kleinere Lücke gegenüber der Standardabweichung.
+            <strong>Der Indikator ist nicht kaputt; die Struktur dessen, was er misst, hat sich geändert.</strong>
+          </p>
+          <div class="callout">
+            <h3>Die Merkwürdigkeit dieses Rückgangs</h3>
+            <p>
+              Durch den Rückgang nach dem Hoch vom Oktober 2025 ging der Z-Score nie unter 0. Selbst rund um das Tief 2026 nennen die
+              meisten Analysen eine kleine positive Zahl. Da alle vier früheren Tiefs unter 0 gingen, <strong>hat eine Strategie „warte auf
+              unter 0“ in diesem Zyklus vielleicht nie einen Kaufpunkt gegeben.</strong> Genau deshalb muss der Wert relativ genutzt werden,
+              nicht als absolute Linie.
+            </p>
+          </div>
+
+          <h2 id="how-to-use">5. Vier Wege, ihn praktisch zu nutzen</h2>
+          <h3>① Die Richtung beobachten, nicht das Band</h3>
+          <p>
+            Ob der Wert nahe 0, 3 oder 5 liegt, ist weniger wichtig als die Frage, ob er über die letzten Monate gestiegen oder gefallen ist.
+            Ein fallender Wert bei steigendem Kurs erschien oft nahe Hochs und liest sich als nachlassender Auftrieb.
+          </p>
+          <h3>② Gegen die Linie des realisierten Preises lesen</h3>
+          <p>
+            Realisierte Kapitalisierung geteilt durch den Umlauf ist der <strong>realisierte Preis</strong> — die durchschnittlichen
+            Einstandskosten des Marktes. Ob der Kurs über oder unter dieser Linie liegt, ist oft intuitiver als der Z-Score, weil es der Punkt
+            ist, an dem der durchschnittliche Halter vom Gewinn in den Verlust dreht.
+          </p>
+          <h3>③ Die Zeitachse hinzufügen</h3>
+          <p>
+            Phasen unter 0 dauerten von einer Woche bis zu mehreren Monaten. Schließen Sie nicht aus einem oder zwei Tagen; prüfen Sie, ob der
+            Wert mehrere Tage oder Wochen hält.
+          </p>
+          <h3>④ Mit unabhängigen Indikatoren gegenprüfen</h3>
+          <p>
+            Prüfen Sie, ob Indikatoren mit völlig anderer Arithmetik — das
+            <a href="/de/guides/puell-multiple.html">Puell Multiple</a>,
+            <a href="/en/guides/pi-cycle-bottom.html">Pi Cycle Bottom</a>, der
+            <a href="/de/guides/200-week-moving-average.html">200-Wochen-Durchschnitt</a> — in dieselbe Richtung zeigen. Die Wahrscheinlichkeit
+            verbessert sich nur, wenn Indikatoren mit unterschiedlicher Logik gemeinsam auslösen.
+          </p>
+
+          <h2 id="limits">6. Grenzen, die Sie kennen müssen</h2>
+          <ul>
+            <li><strong>Werte unterscheiden sich je Anbieter.</strong> Die realisierte Kapitalisierung wird aus UTXOs berechnet, und wie verlorene oder sehr alte Coins behandelt werden, ändert das Ergebnis.</li>
+            <li><strong>Die Stichprobe ist klein.</strong> „Boden unter 0“ sind vier oder fünf nicht unabhängige Beobachtungen. Eine Tendenz, keine Wahrscheinlichkeit.</li>
+            <li><strong>Transfers innerhalb von Börsen sind unsichtbar.</strong> Handelsgeschäfte, die nie on-chain wandern, ändern den realisierten Preis nicht. Auch Derivate liegen außerhalb der Kennzahl.</li>
+            <li><strong>Er enthält keine Zukunft.</strong> Nichts garantiert, dass ein niedriger Wert nicht noch tiefer geht.</li>
+            <li><strong>Er hinkt hinterher.</strong> Das Bodensignal kommt tendenziell mit dem Tief, wird aber meist erst bestätigt, wenn die Erholung begonnen hat.</li>
+          </ul>
+
+          <h2 id="checklist">7. Die Reihenfolge, in der man ihn prüft</h2>
+          <p>
+            Schließen Sie nicht aus einer Zahl. ① In welchem Band liegt der Z-Score, ② wohin hat er sich über drei Monate bewegt,
+            ③ liegt der Kurs über oder unter der Linie des realisierten Preises, ④ erzählen Puell, die 200-Wochen-Linie und der Drawdown
+            dieselbe Geschichte — und schreiben Sie es dann im <a href="/de/bottom.html#bottom-score">Bodenähnlichkeits-Score</a> auf.
+            Diese Reihenfolge verringert Fehler.
+          </p>
+          <p>
+            Der eigentliche Nutzen des Indikators ist nicht, den Boden zu treffen, sondern <strong>den Zustand des Marktes ohne Übertreibung
+            zu beschreiben</strong>. Aus dieser Beschreibung legen Sie Betrag und Gewicht fest, die Sie wirklich tragen können.
+          </p>
+
+          <div class="disclaimer-box">
+            <strong>Wichtig</strong> — Dieser Artikel ist eine Analyse nur zur Information und keine Empfehlung, einen Vermögenswert zu kaufen
+            oder zu verkaufen. MVRV-Z-Score-Werte unterscheiden sich je Anbieter und Methode; die Zahlen hier sind Referenzwerte aus
+            öffentlichen Quellen. Krypto-Werte können ihren gesamten Wert verlieren; jede Entscheidung liegt bei Ihnen.
+          </div>
+
+          <p class="article-foot-meta"><span class="upd">Zuletzt aktualisiert: 08.12.2026</span><span>Nur als Lernreferenz — keine Finanz- oder Anlageberatung.</span></p>
+        </div>
+
+        <div class="related">
+          <h2>Weiterlesen</h2>
+          <div class="related-list">
+            <a class="related-item" href="/de/guides/puell-multiple.html"><span>GUIDE 03</span><strong>Das Puell Multiple: Miner-Erlöse und die Kapitulationszone</strong></a>
+            <a class="related-item" href="/de/guides/200-week-moving-average.html"><span>GUIDE 07</span><strong>Der 200-Wochen-Durchschnitt von Bitcoin, richtig gelesen</strong></a>
+            <a class="related-item" href="/en/guides/exchange-reserve-lth.html"><span>GUIDE 13</span><strong>Börsenreserven und der Bestand langfristiger Halter</strong></a>
+          </div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="Contents">
+          <h4>Inhalt</h4>
+          <ul>
+            <li><a href="#what">1. Was er misst: zwei Preise</a></li>
+            <li><a href="#formula">2. Die Formel und was die Zahl sagt</a></li>
+            <li><a href="#history">3. Werte über frühere Zyklen</a></li>
+            <li><a href="#this-cycle">4. Was sich in diesem Zyklus änderte</a></li>
+            <li><a href="#how-to-use">5. Vier Wege der Praxis</a></li>
+            <li><a href="#limits">6. Grenzen</a></li>
+            <li><a href="#checklist">7. Die Reihenfolge der Prüfung</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>Read it next to the others</strong>
+          <p class="small muted mt-1 mb-0">MVRV steht in der Boden-Checkliste neben Drawdown, Puell und der 200-Wochen-Linie.</p>
+          <p class="mt-1 mb-0"><a href="/de/bottom.html#bottom-score">Den Ähnlichkeits-Score öffnen →</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/de/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+        <p>Kostenlose Werkzeuge und Guides, um den Bitcoin-Zyklus in Zahlen zu lesen. Kein Kaufsignal — ein Rechner, damit Sie selbst entscheiden können.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Werkzeuge</h4>
+        <ul>
+          <li><a href="/de/peak.html">Top-Dashboard</a></li>
+          <li><a href="/de/cashflow.html">Cashflow-Rechner</a></li>
+          <li><a href="/de/why-bitcoin.html">Warum Bitcoin</a></li>
+          <li><a href="/de/strategies.html">Strategien &amp; Backtest</a></li>
+          <li><a href="/de/halving.html">Halving &amp; Zyklus</a></li>
+          <li><a href="/de/altcoins.html">Altcoins Top 30</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="/de/guides/">Alle Guides</a></li>
+          <li><a href="/en/guides/bitcoin-mdd-bear-market.html">Drawdown &amp; Bärenmärkte</a></li>
+          <li><a href="/de/guides/200-week-moving-average.html">200-Wochen-Durchschnitt</a></li>
+          <li><a href="/de/guides/fibonacci-retracement.html">Fibonacci-Retracement</a></li>
+          <li><a href="/en/guides/halving-cycle-timing.html">Halving-Zyklus-Timing</a></li>
+          <li><a href="/en/guides/profit-taking-playbook.html">Gewinnmitnahme in Stufen</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">Nur zu Informationszwecken, keine Anlageberatung. Preise können verzögert oder ungenau sein. © <span data-year>2026</span> BT Cycle. Alle Rechte vorbehalten.</p>
+    <div class="footer-bottom"><span>Betreiber: Kim Chiyong · Daten: CoinGecko, alternative.me, mempool.space, Coinbase</span> <span><a href="/de/privacy.html">Datenschutz</a> · <a href="/de/terms.html">AGB</a> · <a href="/de/about.html">Über</a></span></div>
+  </div>
+</footer>
+<script src="../assets/js/common.js" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
+</body>
+</html>

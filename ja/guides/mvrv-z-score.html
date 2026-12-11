@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>MVRV Zスコア：計算式・読み方・今回のサイクル | BT Cycle</title>
+<meta name="description" content="MVRV Zスコアは（時価総額 − 実現時価総額）÷ 標準偏差。ダッシュボードの0、2〜3、3の意味と、ピーク値が10.7から3.4へ下がった理由を解説します。">
+<meta name="author" content="Chiyong Kim | BitCycleLab">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/ja/guides/mvrv-z-score.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/mvrv-z-score.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/mvrv-z-score.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/mvrv-z-score.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/mvrv-z-score.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/mvrv-z-score.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="MVRV Zスコア：計算方法と読み方">
+<meta property="og:description" content="MVRV Zスコアは（時価総額 − 実現時価総額）÷ 標準偏差。0と7がこれまで何を意味したか、ピーク値が10.7から3.4へ下がった理由。">
+<meta property="og:url" content="https://www.bitcyclelab.com/ja/guides/mvrv-z-score.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MVRV Zスコア：計算方法と読み方">
+<meta name="twitter:description" content="MVRV Zスコアは（時価総額 − 実現時価総額）÷ 標準偏差。0と7がこれまで何を意味したか、ピーク値が10.7から3.4へ下がった理由。">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "MVRV Zスコア：計算方法と読み方",
+      "description": "MVRV Z-Score is market cap minus realized cap over its standard deviation. What 0 and 7 have meant, and why the peak reading fell from 10.7 to 3.4.",
+      "inLanguage": "ja",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": {
+        "@type": "Person",
+        "name": "Chiyong Kim",
+        "url": "https://www.bitcyclelab.com/ja/about.html",
+        "jobTitle": "BitCycleLab 運営"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BT Cycle"
+      },
+      "mainEntityOfPage": "https://www.bitcyclelab.com/ja/guides/mvrv-z-score.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.bitcyclelab.com/ja/#website",
+        "name": "BT Cycle",
+        "url": "https://www.bitcyclelab.com/ja/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/ja/guides/mvrv-z-score.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://www.bitcyclelab.com/ja/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MVRV Zスコア：計算方法と読み方",
+          "item": "https://www.bitcyclelab.com/ja/guides/mvrv-z-score.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ja/"><span class="brand-mark" aria-hidden="true">₿</span>BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="メインメニュー">
+      <a href="/ja/">ダッシュボード</a>
+      <a href="/ja/bottom.html">底値</a>
+      <a href="/ja/peak.html">天井</a>
+      <a href="/ja/halving.html">半減期</a>
+      <a href="/ja/strategies.html">戦略</a>
+      <a href="/ja/altcoins.html">アルトコイン</a>
+      <a href="/ja/cashflow.html">キャッシュフロー</a>
+      <a href="/ja/why-bitcoin.html">ビットコイン入門</a>
+      <a href="/ja/guides/">ガイド</a>
+      <a href="/ja/about.html">このサイト</a>
+      <a href="/contact.html">お問い合わせ</a>
+    </nav>
+    <div class="lang-switch" aria-label="言語"><a href="https://www.bitcyclelab.com/guides/mvrv-z-score.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/guides/mvrv-z-score.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/guides/mvrv-z-score.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="https://www.bitcyclelab.com/ja/guides/mvrv-z-score.html" hreflang="ja" lang="ja" aria-label="日本語" aria-current="true" class="is-active">JA</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">オンチェーン指標</span>
+          <h1>MVRV Zスコア：計算方法と読み方</h1>
+          <div class="article-meta"><span><a class="article-author" href="/ja/about.html">Chiyong Kim | BitCycleLab</a></span><span>·</span> <time datetime="2026-12-08">2026年12月8日</time><span>·</span> <span>約9分</span></div>
+          <p class="article-updated">最終更新: 2026年12月8日</p>
+          <p class="article-note-line">学習用の参考情報です。金融・投資助言ではありません。</p>
+        </header>
+
+        <div class="article-body">
+          <p>
+            MVRV Zスコアは<strong>（時価総額 − 実現時価総額）÷ 時価総額の標準偏差</strong>です。0を下回ると市場全体が取得原価を
+            下回り、2〜3は段階的な売却が検討されてきた領域、3以上は過去の強気相場の天井で見られた強い過熱ゾーンです。
+            計算は簡単で、間違えるのは解釈のほうです。最も多い誤りは「0未満は底」を、そこまで行かなかったサイクルに当てはめること。
+            このガイドでは計算、過去の値、そして天井シグナルが弱くなった理由を扱います。
+          </p>
+
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="/ja/bottom.html#bottom-score">現在の値を見る →</a>
+            <a class="btn btn-sm btn-ghost" href="/ja/peak.html">過熱度スコアを開く →</a>
+          </div>
+
+          <h2 id="what">1. 何を測るか：2つの価格</h2>
+          <p>
+            すべてのビットコインは、最後に動いた日がオンチェーンに記録されています。各コインのその日の価格を合計したものが
+            <strong>実現時価総額</strong>です。ニュースに出る<strong>時価総額</strong>は、すべてのコインを今日の価格で評価します。
+            両者の差が、市場全体が抱えている含み益または含み損です。
+          </p>
+          <p>
+            時価総額が実現時価総額を上回れば平均的な保有者は利益、下回れば損失です。差を実現時価総額で割るとMVRV比率、時価総額の
+            標準偏差で割るとZスコアになります。標準偏差で割るのは、市場が成長しても値が比較可能なままになるようにするためです。
+            2013年の5億ドルの差と2026年の5億ドルの差はまったく別の出来事ですが、標準偏差で割れば同じ尺度に載ります。
+          </p>
+
+          <h2 id="formula">2. 計算式と、その数字が示すもの</h2>
+          <blockquote>
+            <p>MVRV Zスコア =（時価総額 − 実現時価総額）÷ 時価総額の標準偏差</p>
+          </blockquote>
+          <p>
+            高い値は市場の含み益が通常のばらつきに比べて異常に大きいことを、低い値は含み損が異常であることを意味します。
+            実務では長年2つの線が使われてきました。
+          </p>
+          <div class="callout callout-accent">
+            <h3>ダッシュボードが使う3本の線</h3>
+            <p>
+              <strong>0以下</strong> — 割安／底値ゾーン。時価総額が実現時価総額を下回り、平均的な保有者が含み損。2015年、2018年、
+              2020年3月、2022年の安値で見られました。<br>
+              <strong>2〜3</strong> — 段階的な売却を検討。過去の強気相場の終盤にここにいたことがよくあります。<br>
+              <strong>3以上</strong> — 強い過熱。2024年12月（3.4）と2025年10月の天井（3.9）がここでした。
+            </p>
+            <p class="small muted mb-0">
+              固定値7は、2013年と2017年の天井が7を超えていた時代のものです。今回のサイクルは3〜4で天井を打ったため、
+              ダッシュボード（<a href="/ja/peak.html">天井ページ</a>）は0、2〜3、3を境界として使い、歴史と比較します。
+            </p>
+          </div>
+          <p>
+            大事なのは、これらの線が市場が決めたルールではなく、<em>過去の観察の要約</em>だということです。提供元によって実現時価総額の
+            計算が少し違い、標準偏差の期間も異なるため、同じ日でも2つのサイトで違う値になります。だからこのダッシュボードは1つの値を
+            答えとして提示せず、他の指標と合わせて方向を確認する材料として使います。
+          </p>
+
+          <h2 id="history">3. 過去のサイクルの値</h2>
+          <p>
+            公開のオンチェーンデータからまとめると、パターンは次のとおりです。値は方法によって変わるため、代表値と範囲を示します。
+          </p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">ビットコインのサイクル別MVRV Zスコアの高値と安値</caption>
+              <thead>
+                <tr><th scope="col">サイクル</th><th scope="col">強気相場の高値</th><th scope="col">弱気相場の安値</th><th scope="col">注記</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2011–2012</td><td>7–8</td><td>約-0.6</td><td>取引所が少なくデータは粗い</td></tr>
+                <tr><td>2012–2016</td><td>約10（2013年）</td><td>-0.6</td><td>「7以上＝天井」が定着した時期</td></tr>
+                <tr><td>2016–2020</td><td>約10（2017年）</td><td>-0.5</td><td>指標のピークがほぼ価格のピークと一致</td></tr>
+                <tr><td>2020–2024</td><td>約7（2021年2月）</td><td>-0.35</td><td>指標は価格より9か月早くピーク</td></tr>
+                <tr><td>2024年〜現在</td><td>3.4〜3.9（2024年12月、2025年10月）</td><td>0を下回らず</td><td>価格の天井でも3〜4</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">値は提供元と標準偏差の期間で異なります。0.1程度の差は普通です。</div>
+          </div>
+          <p>表から2つのことが言えます。</p>
+          <ul>
+            <li><strong>底値シグナルは繰り返し機能しました。</strong>2015年から2022年までの4つの大きな安値はすべて、価格の安値から数日以内に値を0未満にしました。</li>
+            <li><strong>天井シグナルはサイクルごとに弱まりました。</strong>10.7（2013年）→ 10.1（2017年）→ 7.2（2021年2月）→ 3.4〜3.9（2024年12月と2025年10月）。</li>
+          </ul>
+
+          <h2 id="this-cycle">4. 今回のサイクルで変わったこと</h2>
+          <p>
+            2021年のサイクルですでに警告は出ていました。指標は2021年2月にピークを打ち、価格はその11月にピークでした。「7以上で売る」に
+            従った人は2月に売り、9か月分の上昇を逃しました。2024〜2026年は傾向がさらに明確です。2024年12月の3.4がサイクルの高値で、
+            2025年10月の価格天井での値はそれより低いままでした。
+          </p>
+          <p>
+            理由は実現時価総額の性格が変わったことです。現物ETFや機関のカストディで保有されるコインは長期間動きません。実現時価総額は
+            それらを取得時の価格に固定するので、価格が上がると時価総額は増え、実現時価総額はゆっくり追います。今回のサイクルではその
+            ゆっくり追う値がすでに巨大だったため、同じ価格上昇でも標準偏差に対する差が小さくなりました。
+            <strong>指標が壊れたのではなく、測っている対象の構造が変わったのです。</strong>
+          </p>
+          <div class="callout">
+            <h3>今回の下落の奇妙さ</h3>
+            <p>
+              2025年10月の天井後の下落を通じて、Zスコアは一度も0を下回りませんでした。2026年の安値前後でも、多くの分析は小さな正の数と
+              しています。過去4つの安値がすべて0を下回ったことを思えば、<strong>「0未満を待つ」戦略は今回のサイクルでは買い場を
+              一度も与えなかった可能性があります。</strong>だからこの値は絶対的な線ではなく、相対的に使う必要があります。
+            </p>
+          </div>
+
+          <h2 id="how-to-use">5. 実務での4つの使い方</h2>
+          <h3>① 帯ではなく方向を見る</h3>
+          <p>
+            値が0の近くか3か5かより、この数か月に上がってきたか下がってきたかのほうが重要です。価格が上がるのに値が下がる形は
+            天井近くで何度も現れ、上昇の勢いが弱まっていると読めます。
+          </p>
+          <h3>② 実現価格の線と比べて読む</h3>
+          <p>
+            実現時価総額を流通供給量で割ったものが<strong>実現価格</strong>、つまり市場の平均取得原価です。価格がその線の上か下かは
+            Zスコアより直感的なことが多く、平均的な保有者が利益から損失に転じる境界だからです。
+          </p>
+          <h3>③ 時間軸を加える</h3>
+          <p>
+            0未満の期間は1週間から数か月までありました。1日や2日で結論を出さず、数日あるいは数週間その値が続くかを見てください。
+          </p>
+          <h3>④ 無関係な指標と突き合わせる</h3>
+          <p>
+            計算のまったく違う指標 — <a href="/ja/guides/puell-multiple.html">Puell Multiple</a>、
+            <a href="/en/guides/pi-cycle-bottom.html">Pi Cycle Bottom</a>、
+            <a href="/ja/guides/200-week-moving-average.html">200週移動平均</a> — が同じ方向を指しているか確認してください。
+            異なる論理で作られた指標が同時に反応したときだけ、確度は上がります。
+          </p>
+
+          <h2 id="limits">6. 知っておくべき限界</h2>
+          <ul>
+            <li><strong>値は提供元で違う。</strong>実現時価総額はUTXOから計算され、失われたコインや非常に古いコインの扱いで結果が変わります。</li>
+            <li><strong>サンプルが小さい。</strong>「0未満が底」は独立でない4〜5件の観察です。傾向であって確率ではありません。</li>
+            <li><strong>取引所内の移動は見えない。</strong>オンチェーンを動かない取引は実現価格を変えません。デリバティブも指標の外です。</li>
+            <li><strong>未来は入っていない。</strong>低い値がさらに下がらない保証はありません。</li>
+            <li><strong>遅行する。</strong>底値シグナルは安値とともに来る傾向がありますが、確認できるのは上昇が始まってからが普通です。</li>
+          </ul>
+
+          <h2 id="checklist">7. 確認する順番</h2>
+          <p>
+            1つの数字で結論を出さないでください。①Zスコアはどの帯か、②3か月でどちらへ動いたか、③価格は実現価格の線の上か下か、
+            ④Puell、200週線、ドローダウンが同じ話をしているか — そして<a href="/ja/bottom.html#bottom-score">底値類似度スコア</a>に
+            書き留めます。この順番が誤りを減らします。
+          </p>
+          <p>
+            この指標の本当の用途は底を当てることではなく、<strong>市場の状態を誇張せずに描写すること</strong>です。その描写から、
+            実際に背負える金額と比率を決めてください。
+          </p>
+
+          <div class="disclaimer-box">
+            <strong>重要</strong> — この記事は情報提供のみを目的とした分析であり、いずれの資産の売買を推奨するものではありません。
+            MVRV Zスコアの値は提供元と方法で異なり、ここに載せた数字は公開ソースによる参考値です。暗号資産は価値をすべて失うことが
+            あります。すべての判断はご自身のものです。
+          </div>
+
+          <p class="article-foot-meta"><span class="upd">最終更新: 2026年12月8日</span><span>学習用の参考情報です — 金融・投資助言ではありません。</span></p>
+        </div>
+
+        <div class="related">
+          <h2>次に読む</h2>
+          <div class="related-list">
+            <a class="related-item" href="/ja/guides/puell-multiple.html"><span>ガイド 03</span><strong>Puell Multiple：マイナー収益と投げ売りゾーン</strong></a>
+            <a class="related-item" href="/ja/guides/200-week-moving-average.html"><span>ガイド 07</span><strong>ビットコインの200週移動平均を正しく読む</strong></a>
+            <a class="related-item" href="/en/guides/exchange-reserve-lth.html"><span>ガイド 13</span><strong>取引所残高と長期保有者の供給</strong></a>
+          </div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="Contents">
+          <h4>目次</h4>
+          <ul>
+            <li><a href="#what">1. 何を測るか：2つの価格</a></li>
+            <li><a href="#formula">2. 計算式と数字の意味</a></li>
+            <li><a href="#history">3. 過去のサイクルの値</a></li>
+            <li><a href="#this-cycle">4. 今回変わったこと</a></li>
+            <li><a href="#how-to-use">5. 実務での4つの使い方</a></li>
+            <li><a href="#limits">6. 限界</a></li>
+            <li><a href="#checklist">7. 確認の順番</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>Read it next to the others</strong>
+          <p class="small muted mt-1 mb-0">MVRVはドローダウン、Puell、200週線と並んで底値チェックリストに入っています。</p>
+          <p class="mt-1 mb-0"><a href="/ja/bottom.html#bottom-score">類似度スコアを開く →</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/ja/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+        <p>ビットコインのサイクルを数字で読むための無料ツールとガイド。買いシグナルではなく、ご自身で判断するための計算機です。</p>
+      </div>
+      <div class="footer-col">
+        <h4>ツール</h4>
+        <ul>
+          <li><a href="/ja/peak.html">天井ダッシュボード</a></li>
+          <li><a href="/ja/cashflow.html">キャッシュフロー計算機</a></li>
+          <li><a href="/ja/why-bitcoin.html">ビットコイン入門</a></li>
+          <li><a href="/ja/strategies.html">戦略比較とバックテスト</a></li>
+          <li><a href="/ja/halving.html">半減期とサイクル</a></li>
+          <li><a href="/ja/altcoins.html">アルトコイン TOP30</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>ガイド</h4>
+        <ul>
+          <li><a href="/ja/guides/">ガイド一覧</a></li>
+          <li><a href="/en/guides/bitcoin-mdd-bear-market.html">ドローダウンと弱気相場</a></li>
+          <li><a href="/ja/guides/200-week-moving-average.html">200週移動平均</a></li>
+          <li><a href="/ja/guides/fibonacci-retracement.html">フィボナッチ・リトレースメント</a></li>
+          <li><a href="/en/guides/halving-cycle-timing.html">半減期サイクルのタイミング</a></li>
+          <li><a href="/en/guides/profit-taking-playbook.html">段階的な利確</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">情報提供のみを目的としており、投資勧誘ではありません。価格は遅延したり不正確な場合があります。© <span data-year>2026</span> BT Cycle. All rights reserved.</p>
+    <div class="footer-bottom"><span>運営: Kim Chiyong · データ: CoinGecko, alternative.me, mempool.space, Coinbase</span> <span><a href="/ja/privacy.html">プライバシー</a> · <a href="/ja/terms.html">利用規約</a> · <a href="/ja/about.html">このサイト</a></span></div>
+  </div>
+</footer>
+<script src="../assets/js/common.js" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
+</body>
+</html>
