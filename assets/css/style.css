@@ -3901,3 +3901,5 @@ table.data.gb-table td:nth-child(2) { text-align: right; }
    ========================================================================== */
 .section-head > *, .sec-body > *, .grid > *, .split > *, .cards > *, .related > * { min-width: 0; }
 h1, h2, h3, h4 { overflow-wrap: anywhere; }
+.footer-grid, .footer-grid > *, .footer-col, .footer-brand { min-width: 0; }
+.footer-disclaimer, .footer-bottom { overflow-wrap: anywhere; }
