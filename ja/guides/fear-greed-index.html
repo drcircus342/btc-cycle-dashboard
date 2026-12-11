@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>暗号資産Fear and Greed指数：過去のバックテスト | BT Cycle</title>
+<meta name="description" content="Fear and Greed指数が測るもの、2018年以降の毎年の極値、両方の天井が75と71だった理由、過去のバックテストが裏づける範囲。">
+<meta name="author" content="Chiyong Kim | BitCycleLab">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/ja/guides/fear-greed-">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/fear-greed-">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/fear-greed-">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/fear-greed-">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/fear-greed-">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/fear-greed-">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="暗号資産Fear &amp; Greed指数：読み方と限界">
+<meta property="og:description" content="Fear and Greed指数が測るもの、2018年以降の毎年の極値、両方の天井が75と71だった理由、過去のバックテストが裏づける範囲。">
+<meta property="og:url" content="https://www.bitcyclelab.com/ja/guides/fear-greed-">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="暗号資産Fear &amp; Greed指数：読み方と限界">
+<meta name="twitter:description" content="Fear and Greed指数が測るもの、2018年以降の毎年の極値、両方の天井が75と71だった理由、過去のバックテストが裏づける範囲。">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "暗号資産Fear & Greed指数：読み方と限界",
+      "description": "Fear and Greed指数が測るもの、2018年以降の毎年の極値、両方の天井が75と71だった理由、過去のバックテストが裏づける範囲。",
+      "inLanguage": "ja",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-10",
+      "author": {
+        "@type": "Person",
+        "name": "Chiyong Kim",
+        "url": "https://www.bitcyclelab.com/ja/about.html",
+        "jobTitle": "BitCycleLab 運営"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BT Cycle"
+      },
+      "mainEntityOfPage": "https://www.bitcyclelab.com/ja/guides/fear-greed-index.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.bitcyclelab.com/ja/#website",
+        "name": "BT Cycle",
+        "url": "https://www.bitcyclelab.com/ja/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/ja/guides/fear-greed-index.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://www.bitcyclelab.com/ja/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "暗号資産Fear & Greed指数：読み方と限界",
+          "item": "https://www.bitcyclelab.com/ja/guides/fear-greed-index.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.bitcyclelab.com/ja/guides/fear-greed-index.html#faq",
+      "inLanguage": "ja",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does a reading of 5 mean the bottom is in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A 5 means fear is extreme, and on 12 February 2026 a 5 was followed by lower prices. The index does not locate a bottom; it only becomes evidence when read alongside drawdown, the 200-week line and on-chain measures."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the index never reach 90 at a top?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because it measures the violence of the move, not the level of price. Near a top, volatility falls and momentum flattens. The 2021 peak read 75 and the 2025 peak 71."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use the daily value or a multi-day average?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Average for band judgements, daily for spotting shocks. A single day flips bands at boundaries like 25/26. Watching how many days a band has held, plus the direction of the 7-day average, avoids most noise."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I trade on the index alone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not advised. Neither recent cycle top produced an extreme-greed reading, and extreme fear can last months. It measures one dimension — sentiment — so pair it with at least one price measure and one on-chain measure."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ja/"><span class="brand-mark" aria-hidden="true">₿</span>BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="メインメニュー">
+      <a href="/ja/">ダッシュボード</a>
+      <a href="/ja/bottom.html">底値</a>
+      <a href="/ja/peak.html">天井</a>
+      <a href="/ja/halving.html">半減期</a>
+      <a href="/ja/strategies.html">戦略</a>
+      <a href="/ja/altcoins.html">アルトコイン</a>
+      <a href="/ja/cashflow.html">キャッシュフロー</a>
+      <a href="/ja/why-bitcoin.html">ビットコイン入門</a>
+      <a href="/ja/guides/">ガイド</a>
+      <a href="/ja/about.html">このサイト</a>
+      <a href="/contact.html">お問い合わせ</a>
+    </nav>
+    <div class="lang-switch" aria-label="言語"><a href="https://www.bitcyclelab.com/guides/fear-greed-" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/guides/fear-greed-" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/guides/fear-greed-" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="https://www.bitcyclelab.com/ja/guides/fear-greed-" hreflang="ja" lang="ja" aria-label="日本語" aria-current="true" class="is-active">JA</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">センチメント</span>
+          <h1>暗号資産Fear &amp; Greed指数：読み方と限界</h1>
+          <div class="article-meta"><span><a class="article-author" href="/ja/about.html">Chiyong Kim | BitCycleLab</a></span><span>·</span> <time datetime="2026-12-08">2026年12月8日</time><span>·</span> <span>約11分</span></div>
+          <p class="article-updated">最終更新: 2026年12月10日</p>
+          <p class="article-note-line">学習用の参考情報です。金融・投資助言ではありません。</p>
+        </header>
+
+        <div class="article-body">
+          <p>
+            Fear &amp; Greed指数は市場の空気を<strong>0〜100の1つの数字</strong>に変えます。1日1回の更新です。0に近ければ極度の恐怖、
+            100に近ければ極度の強欲。逆張り戦略との相性で人気になりましたが、記録を見ると<strong>片方向にしか使えない</strong>指標です。
+            このガイドでは、2018年以降の数字でその理由を示し、再現できる複合チェックを計算し、値が誤解を招く場面を整理します。
+          </p>
+
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="/ja/bottom.html#bottom-score">今日の値を見る →</a>
+            <a class="btn btn-sm btn-ghost" href="/ja/peak.html">過熱度スコアを開く →</a>
+          </div>
+
+          <h2 id="what">1. この指数が測っているもの</h2>
+          <p>
+            価格そのものではなく<em>価格への反応</em>を測ります。ボラティリティ（最近の振れ幅）、モメンタムと出来高（平均に対してどれだけ
+            動いたか）、SNSでの言及、ビットコイン・ドミナンス、検索量を1つの数字にまとめます。提供元の説明ではボラティリティと、
+            モメンタム・出来高の比重が最も大きくなっています。オンチェーンデータや取引所への入出金のように実際に動いたお金の指標ではなく、
+            <strong>参加者がいまどう感じているか</strong>を測ります。
+          </p>
+          <p>
+            系列は2018年2月1日から始まります。それ以前のサイクルはこれでは読めません。これは見た目以上に重要で、2013年と2017年の熱狂は
+            この指数に含まれていません。
+          </p>
+          <div class="callout">
+            <h3>なぜ比重はあまり問題にならないか</h3>
+            <p>
+              構成要素と比重は提供元が決め、予告なく調整され得ます。「ボラティリティが25%」を前提に計算を組むのは脆いやり方です。
+              この指数から必要なのは<strong>過去の分布</strong>と<strong>価格との関係</strong>であって、レシピではありません。
+            </p>
+          </div>
+
+          <h2 id="bands">2. 帯の読み方</h2>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">Fear & Greedの帯とよくある誤読</caption>
+              <thead>
+                <tr><th scope="col">帯</th><th scope="col">意味</th><th scope="col">よくある誤読</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>0–25</td><td>極度の恐怖</td><td>「底」ではなく「恐怖が極端」</td></tr>
+                <tr><td>26–46</td><td>恐怖</td><td>下降トレンドでは数か月続く</td></tr>
+                <tr><td>47–53</td><td>中立</td><td>最も情報の少ない帯</td></tr>
+                <tr><td>54–74</td><td>強欲</td><td>強気相場の平常状態に近い</td></tr>
+                <tr><td>75–100</td><td>極度の強欲</td><td>単独の天井シグナルとしては、たいてい外す</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">帯の境界は提供元の表示に従います。他のサイトでは少し違う線を引きます。</div>
+          </div>
+          <p>
+            1日の値はノイズが多いものです。指数は数週間で恐怖から強欲へ、また戻ることがあります。25と26は1ポイント差でも別の帯なので、
+            大事なのは<strong>同じ帯が何日続いたか</strong>です。2026年2月のように一桁の値が数週間続くほうが、1日だけ20だった値より
+            はるかに情報量があります。
+          </p>
+
+          <h2 id="history">3. 2018年以降の年間の極値</h2>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">暗号資産Fear and Greed指数の年間安値と高値</caption>
+              <thead>
+                <tr><th scope="col">年</th><th scope="col">安値</th><th scope="col">高値</th><th scope="col">性格</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2018</td><td>8（2月6日）</td><td>74（2月17日）</td><td>恐怖が優勢</td></tr>
+                <tr><td>2019</td><td>5（8月22日）</td><td>95（6月26日）</td><td>中立</td></tr>
+                <tr><td>2020</td><td>8（3月14日）</td><td>95（12月1日）</td><td>中立</td></tr>
+                <tr><td>2021</td><td>10（5月24日）</td><td>95（1月6日）</td><td>中立</td></tr>
+                <tr><td>2022</td><td>6（6月18日）</td><td>60（3月28日）</td><td>恐怖が優勢</td></tr>
+                <tr><td>2023</td><td>25（1月7日）</td><td>75（12月5日）</td><td>中立</td></tr>
+                <tr><td>2024</td><td>17（8月6日）</td><td>94（11月22日）</td><td>強欲が優勢</td></tr>
+                <tr><td>2025</td><td>10（2月27日）</td><td>84（1月22日）</td><td>中立</td></tr>
+                <tr><td>2026</td><td>5（2月12日）</td><td>78（9月22日）</td><td>恐怖が優勢</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">alternative.meの公開履歴から作成。2026年の値は年初来で、変わり得ます。</div>
+          </div>
+          <p>
+            パターンは<strong>非対称</strong>です。極度の恐怖はずっと頻繁に現れ、ずっと深くまで行きます。一桁の値は9年のうち5年
+            （2018、2019、2020、2022、2026年）で出ており、90超は2019年と2020〜2021年に集中しています。2026年は2月に一桁へ戻り、
+            12月もそこにあります。
+          </p>
+          <p>
+            表への注意：その年の安値と高値は、その年を描写しません。2019年と2020年はどちらも5〜95型の値幅で、平均して50としても
+            意味がありません。「恐怖が優勢」は、極値の位置と持続期間を添えて初めて意味を持ちます。
+          </p>
+          <p>
+            系列は毎日改訂されるため、先月の記事の「現在7」が今日は12かもしれません。引用するときは必ず<strong>読み取った時刻</strong>を
+            添えてください。「現在は極度の恐怖」だけでは読者を誤らせます。このサイトのダッシュボードが数字の横に時刻と出典を出すのは
+            そのためです。
+          </p>
+
+          <h2 id="tops">4. 天井で指数は「極端」と言わなかった</h2>
+          <div class="callout callout-accent">
+            <h3>2つの天井、2つの平凡な数字</h3>
+            <p>
+              2021年11月10日にビットコインが最高値を付けたとき、指数は<strong>75</strong>でした。2025年10月6日の天井では<strong>71</strong>。
+              どちらも強欲で、極端ではありません。「90超で売る」ルールはどちらの天井でも何も売らず、「75で売り始める」ルールは
+              2回とも発動しました。
+            </p>
+          </div>
+          <p>
+            理由は機械的です。天井の近くでは価格はすでに長く上がっており、ボラティリティは落ち着き、モメンタムは平坦になります。
+            価格が最高値にあるのに、ボラティリティとモメンタムは中立へ戻る。指数は<em>動きの激しさ</em>を測るのであって、
+            価格の高さを測るのではないからです。
+          </p>
+          <p>
+            底では逆になります。暴落と戻りがボラティリティを押し上げ、恐怖がSNSと検索を埋め尽くし、指数を一桁へ押し込みます。
+            この<strong>構造的な非対称</strong>を理解していれば、天井で対称的な90を待つことはなくなります。歴史はそれが来ないと
+            示しています。
+          </p>
+
+          <h2 id="stats">5. バックテストを引用する前に確認すること</h2>
+          <p>
+            「極度の恐怖の後、次の12か月は平均X%」という記述を見かけます。まず3点を確認してください。
+          </p>
+          <ul>
+            <li><strong>重複するサンプル。</strong>極度の恐怖が3か月続けば、1つの出来事の日次観測が90件できます。それを独立として数えると確信が膨らみます。</li>
+            <li><strong>分母。</strong>10以下だった日が全体の何%かを示さない統計は再現できません。</li>
+            <li><strong>期間。</strong>30日と365日のリターンは別の主張です。短い期間はノイズが多く、長い期間は他の変数が混ざります。</li>
+          </ul>
+          <p>
+            平均より役に立つのは<strong>分布</strong>です。極度の恐怖の3か月後、6か月後に価格が下だった頻度。これで「待つことには
+            コストがある」が計画できる数字になります。平均はそれを完全に隠します。
+          </p>
+
+          <h2 id="how-to-use">6. 実務の4ルール</h2>
+          <h3>① 恐怖は買いゾーンの目印、それ以上ではない</h3>
+          <p>
+            極度の恐怖は段階的な計画を実行する場所であって、全部買う引き金ではありません。2026年は一桁の恐怖が数か月続くことを
+            示しました。<strong>持続条件</strong>を添えてください。「25以下が10日続いたら、予定数量の3分の1」のように。
+          </p>
+          <h3>② 強欲は確認用で、全部売るためではない</h3>
+          <p>
+            75を超えたら、<a href="/ja/guides/mvrv-z-score.html">MVRV Zスコア</a>と
+            <a href="/ja/guides/btc-dominance.html">ドミナンス</a>が市場の伸びを裏づけるか確認します。単独では直近2つの天井を外しましたが、
+            75での第1段階の引き金としては2回機能しました。
+          </p>
+          <h3>③ 連続日数を数える</h3>
+          <p>
+            1回の6と、20以下が30日続くのは別の出来事です。連続が長いほど、恐怖はすでに織り込まれている可能性が高い。日付・値・帯・
+            連続日数の4列のログをつければ可視化できます。
+          </p>
+          <h3>④ 必ず価格条件を添える</h3>
+          <p>
+            「指数10以下、ドローダウン50%超、200週平均以下」でシグナルの数は減り、質は上がります。2026年12月は3つとも該当します。
+            一桁の恐怖、<a href="/en/guides/bitcoin-mdd-bear-market.html">-63%のドローダウン</a>、そして長期平均を下回る価格。
+            ここは計画を実行するゾーンであり、計画のない人にはただ怖い日です。
+          </p>
+
+          <h2 id="combo">7. 再現できる複合チェック</h2>
+          <p>
+            判断を3列に分けて点数化すると、単純で繰り返せます。例は2026年12月10日の値を使います。
+          </p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">センチメント・価格・トレンドを採点する</caption>
+              <thead>
+                <tr><th scope="col">条件</th><th scope="col">値</th><th scope="col">該当</th><th scope="col">点</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>センチメント：Fear &amp; Greedが10以下</td><td>一桁</td><td>あり</td><td>14 / 14</td></tr>
+                <tr><td>価格：ドローダウン60%以上</td><td>-67.6%</td><td>あり</td><td>16 / 20</td></tr>
+                <tr><td>トレンド：200週平均以下</td><td>0.63×</td><td>あり</td><td>14 / 16</td></tr>
+                <tr class="is-current"><td><strong>合計</strong></td><td>—</td><td>3 / 3</td><td><strong>44 / 50</strong></td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">重みは例示です。ダッシュボードの<a href="/ja/bottom.html#bottom-score">底値類似度スコア</a>は8つの指標を0〜100の合計にします。</div>
+          </div>
+          <p>
+            大事なのは合計ではなく<strong>何列が点灯したか</strong>です。1列だけで全部買うのがよくある誤りで、3列点灯でも段階的に買います。
+            条件が消えたとき — 例えばドローダウンが-55%まで回復したら — どうするかを、起きる前に決めて書いておいてください。
+          </p>
+
+          <h2 id="limits">8. 注意すべきとき — 限界と例外</h2>
+          <ul>
+            <li><strong>極端な帯は数か月続く。</strong>2022年と2026年、一桁の恐怖はそれで買う人を疲れさせるほど長く続きました。資金は時間で分けてください。</li>
+            <li><strong>2018年以前のデータがない。</strong>2013年と2017年の天井で指数が何だったかはわかりません。4回目のために3サイクル分の証拠しかありません。</li>
+            <li><strong>一部の構成要素と比重は非公開。</strong>提供元が変更すると過去値との比較が崩れます。</li>
+            <li><strong>SNSと検索の入力は操作され得る。</strong>ボット、キャンペーン、広告が短期的な値を歪めます。</li>
+            <li><strong>ETF以降、センチメントと資金フローは分離した。</strong>体系的な機関流入は、センチメントが極端でも価格を支え得ます。</li>
+            <li><strong>他の資産に移さない。</strong>アルトコイン向けの指数は別にあり、動きも違います。これはBTCの指標です。</li>
+          </ul>
+
+          <h2 id="faq">9. よくある質問</h2>
+          <div class="faq-block">
+            <div class="faq-item">
+              <h3>5という値は底が入ったという意味ですか？</h3>
+              <p>いいえ。5は恐怖が極端という意味で、2026年2月12日の5の後にもっと安い価格が来ました。指数は底を特定しません。ドローダウン、200週線、オンチェーンと並べて初めて証拠になります。</p>
+            </div>
+            <div class="faq-item">
+              <h3>なぜ天井で指数は90に届かないのですか？</h3>
+              <p>動きの激しさを測るのであって価格の高さを測らないからです。天井の近くではボラティリティが下がり、モメンタムは平坦になります。2021年の天井は75、2025年の天井は71でした。</p>
+            </div>
+            <div class="faq-item">
+              <h3>日次値と複数日の平均、どちらを使うべきですか？</h3>
+              <p>帯の判断は平均、ショックの把握は日次です。1日で25/26のような境界をまたぎます。帯が何日続いたかと、7日平均の方向を併せて見れば、大半のノイズを避けられます。</p>
+            </div>
+            <div class="faq-item">
+              <h3>指数だけで売買できますか？</h3>
+              <p>おすすめしません。直近のサイクル天井はいずれも極度の強欲を示さず、極度の恐怖は数か月続き得ます。測るのは1つの次元 — センチメント — だけなので、少なくとも価格指標1つとオンチェーン指標1つと組み合わせてください。</p>
+            </div>
+          </div>
+
+          <h2 id="checklist">10. いま確認すること</h2>
+          <p>
+            2025年10月の天井から14か月、指数は一桁の極度の恐怖にとどまっています。①この帯が何日続いているか、
+            ②高値からのドローダウン（<a href="/ja/bottom.html#mdd">MDD計算機</a>が直接出します）、③オンチェーン指標が同時に底値水準か、
+            を確認してください。3つがそろって初めて段階的な買いを検討し、それまでは計画を守ってください。
+          </p>
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="/ja/bottom.html#bottom-score">底値類似度スコアを開く →</a>
+            <a class="btn btn-sm btn-ghost" href="/ja/peak.html">過熱度スコアと段階的売却 →</a>
+            <a class="btn btn-sm btn-ghost" href="/ja/strategies.html">8つの戦略を比較 →</a>
+          </div>
+
+          <div class="disclaimer-box">
+            <strong>重要</strong> — この記事は情報提供のみを目的とした分析であり、いずれの資産の売買を推奨するものではありません。
+            指数は毎日変わり、ここに載せた数字は公開記録による参考値です。暗号資産は価値をすべて失うことがあります。すべての判断は
+            ご自身のものです。
+          </div>
+
+          <div class="card card-quiet" style="margin-top:18px">
+            <h3>運営者メモ — 私たち自身が確認したこと</h3>
+            <p class="small muted mb-0">
+              Fear &amp; Greed指数は1日1回更新され、週末は空になることがあります。値を取得できないとき、このサイトは最後に確認した値と
+              その時刻を表示します。2026年12月11日、指数は5（極度の恐怖）、MVRV Zは-0.14でした。2つの指標が同じ方向（割安）を
+              指しているかの確認に使っています。
+            </p>
+          </div>
+
+          <p class="article-foot-meta"><span class="upd">最終更新: 2026年12月10日</span><span>学習用の参考情報です — 金融・投資助言ではありません。</span></p>
+        </div>
+
+        <div class="related">
+          <h2>次に読む</h2>
+          <div class="related-list">
+            <a class="related-item" href="/ja/guides/mvrv-z-score.html"><span>ガイド 06</span><strong>MVRV Zスコア：計算方法と読み方</strong></a>
+            <a class="related-item" href="/ja/guides/btc-dominance.html"><span>ガイド 12</span><strong>ビットコイン・ドミナンス：BTC.Dでローテーションを読む</strong></a>
+            <a class="related-item" href="/ja/guides/200-week-moving-average.html"><span>ガイド 07</span><strong>200週移動平均を正しく読む</strong></a>
+            <a class="related-item" href="/en/guides/bitcoin-mdd-bear-market.html"><span>ガイド 01</span><strong>ビットコインMDD：ドローダウンと回復に必要なもの</strong></a>
+            <a class="related-item" href="/ja/bottom.html#bottom-score"><span>ツール</span><strong>他の底値指標とあわせて確認する</strong></a>
+          </div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="Contents">
+          <h4>目次</h4>
+          <ul>
+            <li><a href="#what">1. 指数が測るもの</a></li>
+            <li><a href="#bands">2. 帯の読み方</a></li>
+            <li><a href="#history">3. 2018年以降の年間の極値</a></li>
+            <li><a href="#tops">4. 天井で「極端」と言わなかった</a></li>
+            <li><a href="#stats">5. バックテスト引用前の確認</a></li>
+            <li><a href="#how-to-use">6. 実務の4ルール</a></li>
+            <li><a href="#combo">7. 再現できる複合チェック</a></li>
+            <li><a href="#limits">8. 注意すべきとき — 限界と例外</a></li>
+            <li><a href="#faq">9. よくある質問</a></li>
+            <li><a href="#checklist">10. いま確認すること</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>Sentiment plus numbers</strong>
+          <p class="small muted mt-1 mb-0">指数はドローダウン、MVRV、200週線と同じチェックリストに並びます。</p>
+          <p class="mt-1 mb-0"><a href="/ja/bottom.html#bottom-score">類似度スコアを開く →</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/ja/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+        <p>ビットコインのサイクルを数字で読むための無料ツールとガイド。買いシグナルではなく、ご自身で判断するための計算機です。</p>
+      </div>
+      <div class="footer-col">
+        <h4>ツール</h4>
+        <ul>
+          <li><a href="/ja/peak.html">天井ダッシュボード</a></li>
+          <li><a href="/ja/cashflow.html">キャッシュフロー計算機</a></li>
+          <li><a href="/ja/why-bitcoin.html">ビットコイン入門</a></li>
+          <li><a href="/ja/strategies.html">戦略比較とバックテスト</a></li>
+          <li><a href="/ja/halving.html">半減期とサイクル</a></li>
+          <li><a href="/ja/altcoins.html">アルトコイン TOP30</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>ガイド</h4>
+        <ul>
+          <li><a href="/ja/guides/">ガイド一覧</a></li>
+          <li><a href="/en/guides/bitcoin-mdd-bear-market.html">ドローダウンと弱気相場</a></li>
+          <li><a href="/ja/guides/200-week-moving-average.html">200週移動平均</a></li>
+          <li><a href="/ja/guides/fibonacci-retracement.html">フィボナッチ・リトレースメント</a></li>
+          <li><a href="/en/guides/halving-cycle-timing.html">半減期サイクルのタイミング</a></li>
+          <li><a href="/en/guides/profit-taking-playbook.html">段階的な利確</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">情報提供のみを目的としており、投資勧誘ではありません。価格は遅延したり不正確な場合があります。© <span data-year>2026</span> BT Cycle. All rights reserved.</p>
+    <div class="footer-bottom"><span>運営: Kim Chiyong · データ: CoinGecko, alternative.me, mempool.space, Coinbase</span> <span><a href="/ja/privacy.html">プライバシー</a> · <a href="/ja/terms.html">利用規約</a> · <a href="/ja/about.html">このサイト</a></span></div>
+  </div>
+</footer>
+<script src="../assets/js/common.js" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
+</body>
+</html>

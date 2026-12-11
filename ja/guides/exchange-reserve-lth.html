@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>取引所残高と長期保有者の供給 | BT Cycle</title>
+<meta name="description" content="残高は2020年以降350万BTCから240万BTCへ減り、その多くはETFのカストディへ。LTH供給が示すものと、供給ショックの論拠が崩れる場所。">
+<meta name="author" content="Chiyong Kim | BitCycleLab">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/ja/guides/exchange-reserve-lth.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/exchange-reserve-lth.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/exchange-reserve-lth.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/exchange-reserve-lth.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/exchange-reserve-lth.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/exchange-reserve-lth.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="取引所残高と長期保有者の供給を正しく読む">
+<meta property="og:description" content="残高は2020年以降350万BTCから240万BTCへ減り、その多くはETFのカストディへ。LTH供給が示すものと、供給ショックの論拠が崩れる場所。">
+<meta property="og:url" content="https://www.bitcyclelab.com/ja/guides/exchange-reserve-lth.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="取引所残高と長期保有者の供給を正しく読む">
+<meta name="twitter:description" content="残高は2020年以降350万BTCから240万BTCへ減り、その多くはETFのカストディへ。LTH供給が示すものと、供給ショックの論拠が崩れる場所。">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "取引所残高と長期保有者の供給を正しく読む",
+      "description": "残高は2020年以降350万BTCから240万BTCへ減り、その多くはETFのカストディへ。LTH供給が示すものと、供給ショックの論拠が崩れる場所。",
+      "inLanguage": "ja",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": {
+        "@type": "Person",
+        "name": "Chiyong Kim",
+        "url": "https://www.bitcyclelab.com/ja/about.html",
+        "jobTitle": "BitCycleLab 運営"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BT Cycle"
+      },
+      "mainEntityOfPage": "https://www.bitcyclelab.com/ja/guides/exchange-reserve-lth.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.bitcyclelab.com/ja/#website",
+        "name": "BT Cycle",
+        "url": "https://www.bitcyclelab.com/ja/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/ja/guides/exchange-reserve-lth.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://www.bitcyclelab.com/ja/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "取引所残高と長期保有者の供給を正しく読む",
+          "item": "https://www.bitcyclelab.com/ja/guides/exchange-reserve-lth.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ja/"><span class="brand-mark" aria-hidden="true">₿</span>BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="メインメニュー">
+      <a href="/ja/">ダッシュボード</a>
+      <a href="/ja/bottom.html">底値</a>
+      <a href="/ja/peak.html">天井</a>
+      <a href="/ja/halving.html">半減期</a>
+      <a href="/ja/strategies.html">戦略</a>
+      <a href="/ja/altcoins.html">アルトコイン</a>
+      <a href="/ja/cashflow.html">キャッシュフロー</a>
+      <a href="/ja/why-bitcoin.html">ビットコイン入門</a>
+      <a href="/ja/guides/">ガイド</a>
+      <a href="/ja/about.html">このサイト</a>
+      <a href="/contact.html">お問い合わせ</a>
+    </nav>
+    <div class="lang-switch" aria-label="言語"><a href="https://www.bitcyclelab.com/guides/exchange-reserve-lth.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/guides/exchange-reserve-lth.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/guides/exchange-reserve-lth.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="https://www.bitcyclelab.com/ja/guides/exchange-reserve-lth.html" hreflang="ja" lang="ja" aria-label="日本語" aria-current="true" class="is-active">JA</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">オンチェーンの資金フロー</span>
+          <h1>取引所残高と長期保有者の供給を正しく読む</h1>
+          <div class="article-meta"><span><a class="article-author" href="/ja/about.html">Chiyong Kim | BitCycleLab</a></span><span>·</span> <time datetime="2026-12-08">2026年12月8日</time><span>·</span> <span>約9分</span></div>
+          <p class="article-updated">最終更新: 2026年12月8日</p>
+          <p class="article-note-line">学習用の参考情報です。金融・投資助言ではありません。</p>
+        </header>
+
+        <div class="article-body">
+          <p>
+            「取引所のビットコインが過去最低、供給が枯れている」という話は強気相場でも弱気相場でも出てきます。取引所残高は2020年以降
+            確かに減りましたが、その減少を<strong>長期的な個人保有</strong>とだけ読むのは誤りです。多くはETFのカストディへ移りました。
+            このガイドでは、2つの指標がそれぞれ実際に何を語るのかを整理します。
+          </p>
+
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="/ja/bottom.html#bottom-score">現在のオンチェーン値を見る →</a>
+            <a class="btn btn-sm btn-ghost" href="/en/guides/spot-etf-flows.html">ETFフローのガイドを読む →</a>
+          </div>
+
+          <h2 id="what">1. 定義</h2>
+          <p>
+            <strong>取引所残高</strong>は、取引所が管理するウォレットに置かれたビットコインです。すぐ売れる供給、つまり最も流動性の
+            高い部分です。残高の減少は、目先の売り圧力の低下として読まれます。
+          </p>
+          <p>
+            <strong>長期保有者の供給</strong>は、一定期間（多くは155日）動いていないコインの数です。動かずにいたコインは短期売買用では
+            ないとみなされ、売られにくいと分類されます。155日未満のコインは短期保有者（STH）の供給です。
+          </p>
+
+          <h2 id="numbers">2. 実際の数字</h2>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">主要日付の取引所残高と長期保有者供給</caption>
+              <thead>
+                <tr><th scope="col">指標</th><th scope="col">日付</th><th scope="col">値</th><th scope="col">注記</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>取引所残高</td><td>2020</td><td>約350万BTC</td><td>供給の約16%</td></tr>
+                <tr><td>取引所残高</td><td>2024年7月</td><td>約310万BTC</td><td>減少が継続</td></tr>
+                <tr><td>取引所残高</td><td>2025年1月</td><td>約270万BTC</td><td>ETF設定のピーク期</td></tr>
+                <tr><td>取引所残高</td><td>2025年10月</td><td>約240万BTC</td><td>供給の約11%</td></tr>
+                <tr><td>長期保有者供給</td><td>2023年12月</td><td>約1,430万BTC</td><td>過去最高</td></tr>
+                <tr><td>LTH → STH への移動</td><td>2023年12月〜2025年1月</td><td>約120万BTC</td><td>強気相場での利確</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">アドレスのラベル付けとエンティティ調整は提供元で異なり、これらの値は数十万BTC動き得ます。</div>
+          </div>
+          <p>
+            表面的には、取引所残高は5年で30%以上減り、供給の16%から11%になりました。これは実際の構造変化です。問題は<em>なぜ</em>かです。
+          </p>
+
+          <h2 id="supply-shock">3. 供給ショック論の穴</h2>
+          <div class="callout callout-accent">
+            <h3>コインは動いたのであって、消えたのではない</h3>
+            <p>
+              2024年1月に現物ETFが始まると、米国上場の多くのファンドはCoinbaseをカストディに選びました。ETFがビットコインを買うと、
+              そのコインは<strong>機関のカストディウォレット</strong>へ入り、取引所の顧客ウォレットには入りません。データ提供元がその
+              ウォレットを取引所の集計から外せば、残高は減るのに市場に出回る供給は変わりません。
+            </p>
+            <p>
+              実際、取引所残高とETF保有の合計は2024年以降<strong>約300万BTC</strong>からほとんど動いていません。2024年1月に取引所が
+              持っていた量とほぼ同じです。何も縮んでおらず、<em>性格</em>が変わったのです。
+            </p>
+          </div>
+          <p>
+            この区別が重要なのは、取引が変わるからです。本当の供給ショックなら売れる供給が減り、価格が跳ねます。カストディへの移動は、
+            ETFに解約が出ればそのコインが市場へ戻ることを意味します。2026年11月の大きなETF流出がその例です。解約されたコインは
+            カストディを出て、再び流動的になります。
+          </p>
+
+          <h2 id="lth">4. 長期保有者供給の読み方</h2>
+          <p>長期保有者供給はサイクルの<strong>位置</strong>を特定するのに使います。</p>
+          <ul>
+            <li><strong>供給が増加</strong> — 古いコインが動かず、売り圧力は低い。下落の終盤や横ばい相場でよく見られます。</li>
+            <li><strong>供給が減少</strong> — 長期保有者が利確している。強気相場の中盤から終盤に集中します。</li>
+            <li><strong>比率（LTH ÷ STH）</strong> — 2つの集団の相対的な大きさ。上昇は長期保有が優勢、低下は短期売買が優勢を意味します。</li>
+          </ul>
+          <p>
+            2023年12月の1,430万BTCをピークに、2025年1月までに約120万BTCが長期保有者から短期保有者へ移りました。2017年末や2021年初めと
+            同程度の分配です。どちらの場合もその後需要が尽き、価格は横ばいか下落に転じました。
+          </p>
+
+          <h2 id="how-to-use">5. どう使うか</h2>
+          <h3>① 絶対値ではなく割合と方向を見る</h3>
+          <p>総供給は増えるので、240万BTCの意味は2020年と2026年で違います。供給に占める割合と、直近3か月の方向を見てください。</p>
+          <h3>② 取引所残高とETF保有を足す</h3>
+          <p>取引所残高が減ったという見出しを見たら、同じ期間にETF保有がどれだけ増えたかを確認します。同程度なら流動性は変わっていません。</p>
+          <h3>③ LTHの反転を待つ</h3>
+          <p>下落局面で長期保有者供給が再び上向けば、売りが尽きたと読めます。この反転は安値より数か月早く現れることが多かったものです。</p>
+
+          <h2 id="this-cycle">6. 今回のサイクル</h2>
+          <p>
+            2025年10月の天井後の下落を通じて、長期保有者供給は再び上向きました。2026年11月の大きなETF流出は、短期保有者の投げ売りと
+            同時でした。この組み合わせは2018年末や2022年末に似ています。ただし今回はETFという新しい経路があり、流出が止まる時点を
+            遅らせる可能性があります。
+          </p>
+
+          <h2 id="limits">7. 注意と限界</h2>
+          <ul>
+            <li><strong>アドレスラベルは推計。</strong>取引所のウォレットは推定であり、新しいウォレットは見落とされ得ます。</li>
+            <li><strong>自己管理は見えない。</strong>個人がハードウェアウォレットへ移すのも、機関がカストディへ移すのも同じに見えます。</li>
+            <li><strong>デリバティブは除外。</strong>無期限先物やオプションのポジションはオンチェーンの量には現れません。</li>
+            <li><strong>155日は慣例。</strong>提供元によっては150日や6か月を使います。</li>
+            <li><strong>指標は原因を示しません。</strong>残高の減少が積み上げなのか移動なのかは、突き合わせが必要です。</li>
+          </ul>
+
+          <h2 id="checklist">8. いま確認すること</h2>
+          <p>
+            順番は、①取引所残高とETF保有の合計が減っているか、②長期保有者供給が上昇トレンドへ転じたか、
+            ③<a href="/en/guides/spot-etf-flows.html">ETFの純流出</a>が止まっているか、④
+            <a href="/ja/guides/mvrv-z-score.html">MVRV Zスコア</a>が底値水準か。4つのうち3つ以上が同じ方向を指したときだけ、
+            意味のあるシグナルとして扱ってください。
+          </p>
+
+          <div class="disclaimer-box">
+            <strong>重要</strong> — この記事は情報提供のみを目的とした分析であり、いずれの資産の売買を推奨するものではありません。
+            オンチェーンの値はアドレスラベルと集計方法に依存し、ここに載せた数字は公開ソースによる参考値です。暗号資産は価値をすべて
+            失うことがあります。すべての判断はご自身のものです。
+          </div>
+
+          <p class="article-foot-meta"><span class="upd">最終更新: 2026年12月8日</span><span>学習用の参考情報です — 金融・投資助言ではありません。</span></p>
+        </div>
+
+        <div class="related">
+          <h2>次に読む</h2>
+          <div class="related-list">
+            <a class="related-item" href="/en/guides/spot-etf-flows.html"><span>ガイド 09</span><strong>ビットコイン現物ETFの資金フローを読む</strong></a>
+            <a class="related-item" href="/ja/guides/mvrv-z-score.html"><span>ガイド 06</span><strong>MVRV Zスコア：計算方法と読み方</strong></a>
+            <a class="related-item" href="/ja/guides/puell-multiple.html"><span>ガイド 03</span><strong>Puell Multiple：マイナー収益と投げ売りゾーン</strong></a>
+          </div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="Contents">
+          <h4>目次</h4>
+          <ul>
+            <li><a href="#what">1. 定義</a></li>
+            <li><a href="#numbers">2. 実際の数字</a></li>
+            <li><a href="#supply-shock">3. 供給ショック論の穴</a></li>
+            <li><a href="#lth">4. 長期保有者供給の読み方</a></li>
+            <li><a href="#how-to-use">5. どう使うか</a></li>
+            <li><a href="#this-cycle">6. 今回のサイクル</a></li>
+            <li><a href="#limits">7. 注意と限界</a></li>
+            <li><a href="#checklist">8. いま確認すること</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>Supply is only half the story</strong>
+          <p class="small muted mt-1 mb-0">需要と合わせて見る：ETFフロー、ステーブルコイン供給、恐怖のゲージ。</p>
+          <p class="mt-1 mb-0"><a href="/en/guides/spot-etf-flows.html">ETFフローのガイドを読む →</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/ja/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+        <p>ビットコインのサイクルを数字で読むための無料ツールとガイド。買いシグナルではなく、ご自身で判断するための計算機です。</p>
+      </div>
+      <div class="footer-col">
+        <h4>ツール</h4>
+        <ul>
+          <li><a href="/ja/peak.html">天井ダッシュボード</a></li>
+          <li><a href="/ja/cashflow.html">キャッシュフロー計算機</a></li>
+          <li><a href="/ja/why-bitcoin.html">ビットコイン入門</a></li>
+          <li><a href="/ja/strategies.html">戦略比較とバックテスト</a></li>
+          <li><a href="/ja/halving.html">半減期とサイクル</a></li>
+          <li><a href="/ja/altcoins.html">アルトコイン TOP30</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>ガイド</h4>
+        <ul>
+          <li><a href="/ja/guides/">ガイド一覧</a></li>
+          <li><a href="/en/guides/bitcoin-mdd-bear-market.html">ドローダウンと弱気相場</a></li>
+          <li><a href="/ja/guides/200-week-moving-average.html">200週移動平均</a></li>
+          <li><a href="/ja/guides/fibonacci-retracement.html">フィボナッチ・リトレースメント</a></li>
+          <li><a href="/en/guides/halving-cycle-timing.html">半減期サイクルのタイミング</a></li>
+          <li><a href="/en/guides/profit-taking-playbook.html">段階的な利確</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">情報提供のみを目的としており、投資勧誘ではありません。価格は遅延したり不正確な場合があります。© <span data-year>2026</span> BT Cycle. All rights reserved.</p>
+    <div class="footer-bottom"><span>運営: Kim Chiyong · データ: CoinGecko, alternative.me, mempool.space, Coinbase</span> <span><a href="/ja/privacy.html">プライバシー</a> · <a href="/ja/terms.html">利用規約</a> · <a href="/ja/about.html">このサイト</a></span></div>
+  </div>
+</footer>
+<script src="../assets/js/common.js" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
+</body>
+</html>

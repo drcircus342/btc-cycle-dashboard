@@ -493,6 +493,8 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/dxy-bitcoin.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/dxy-bitcoin.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/dxy-bitcoin.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/dxy-bitcoin.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/dxy-bitcoin.html"/>
   </url>
   <url>
@@ -502,6 +504,30 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/dxy-bitcoin.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/dxy-bitcoin.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/dxy-bitcoin.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/dxy-bitcoin.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/dxy-bitcoin.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/de/guides/dxy-bitcoin.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/dxy-bitcoin.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/dxy-bitcoin.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/dxy-bitcoin.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/dxy-bitcoin.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/dxy-bitcoin.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/ja/guides/dxy-bitcoin.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/dxy-bitcoin.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/dxy-bitcoin.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/dxy-bitcoin.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/dxy-bitcoin.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/dxy-bitcoin.html"/>
   </url>
   <url>
@@ -511,6 +537,8 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/exchange-reserve-lth.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/exchange-reserve-lth.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/exchange-reserve-lth.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/exchange-reserve-lth.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/exchange-reserve-lth.html"/>
   </url>
   <url>
@@ -520,6 +548,30 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/exchange-reserve-lth.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/exchange-reserve-lth.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/exchange-reserve-lth.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/exchange-reserve-lth.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/exchange-reserve-lth.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/de/guides/exchange-reserve-lth.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/exchange-reserve-lth.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/exchange-reserve-lth.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/exchange-reserve-lth.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/exchange-reserve-lth.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/exchange-reserve-lth.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/ja/guides/exchange-reserve-lth.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/exchange-reserve-lth.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/exchange-reserve-lth.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/exchange-reserve-lth.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/exchange-reserve-lth.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/exchange-reserve-lth.html"/>
   </url>
   <url>
@@ -529,6 +581,8 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/fear-greed-"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/fear-greed-"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/fear-greed-"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/fear-greed-"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/fear-greed-"/>
   </url>
   <url>
@@ -538,6 +592,30 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/fear-greed-"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/fear-greed-"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/fear-greed-"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/fear-greed-"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/fear-greed-"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/de/guides/fear-greed-</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/fear-greed-"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/fear-greed-"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/fear-greed-"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/fear-greed-"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/fear-greed-"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/ja/guides/fear-greed-</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/fear-greed-"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/fear-greed-"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/fear-greed-"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/fear-greed-"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/fear-greed-"/>
   </url>
   <url>

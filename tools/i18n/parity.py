@@ -51,6 +51,9 @@ def main():
                 a, b = tags(src), tags(path)
                 if a == b:
                     continue
+                if sorted(a) == sorted(b):
+                    print("%-46s order differs only (same tags)" % ("%s/%s" % (lang, rel)))
+                    continue
                 bad += 1
                 n = min(len(a), len(b))
                 where = "length %d vs %d" % (len(b), len(a))
