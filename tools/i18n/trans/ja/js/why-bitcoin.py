@@ -2,6 +2,17 @@
 """why-bitcoin.js — テキスト部品（日本語）。"""
 
 LIT = {
+    "% of today": "現在比",
+    "21 million": "2,100万枚",
+    "{r}% a year assumed": "年{r}%と仮定",
+    "21 million cap": "上限2,100万枚",
+    "about 0.82% / year": "約0.82% / 年",
+    "{n} months": "{n}か月",
+    "2y": "2年",
+    "4y": "4年",
+    "6y": "6年",
+    "8y": "8年",
+    "10y": "10年",
     "Now": "現在",
     "Could not load the data. Please reload.": "データを読み込めませんでした。再読み込みしてください。",
     "Source: CoinMetrics Community weekly closes · as of {d}": "出典: CoinMetrics Community 週次終値 · {d}現在",

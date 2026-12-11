@@ -2,6 +2,17 @@
 """why-bitcoin.js — Textbausteine (Deutsch)."""
 
 LIT = {
+    "% of today": "% von heute",
+    "21 million": "21 Millionen",
+    "{r}% a year assumed": "{r} % pro Jahr angenommen",
+    "21 million cap": "Obergrenze 21 Millionen",
+    "about 0.82% / year": "etwa 0,82 % / Jahr",
+    "{n} months": "{n} Monate",
+    "2y": "2 J.",
+    "4y": "4 J.",
+    "6y": "6 J.",
+    "8y": "8 J.",
+    "10y": "10 J.",
     "Now": "Jetzt",
     "Could not load the data. Please reload.": "Die Daten konnten nicht geladen werden. Bitte neu laden.",
     "Source: CoinMetrics Community weekly closes · as of {d}": "Quelle: CoinMetrics Community, Wochenschlusskurse · Stand {d}",

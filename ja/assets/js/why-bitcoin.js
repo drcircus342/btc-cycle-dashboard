@@ -19,7 +19,7 @@
     /* @@WB-TX@@ */
   var TX = {
     /* shared */
-    unitMan: "% of today",
+    unitMan: "現在比",
     yearUnit: "y",
     nowShort: "現在",
     fail: "データを読み込めませんでした。再読み込みしてください。",
@@ -33,7 +33,7 @@
     keepPower: "年{r}%以上で運用する",
     keepPowerSub: "税引後 · 前提",
     capK: "ビットコインの供給上限",
-    capV: "21 million",
+    capV: "2,100万枚",
     capS: "これまで{v}百万枚を発行（{p}%）",
     multTitle: "同じ期間の後、供給はどれだけ増えるか",
     multSub: "{y}年後の供給倍率 · 現在 = 1.0倍",
@@ -41,7 +41,7 @@
     multCash: "現金",
     multGold: "金",
     multBtc: "ビットコイン",
-    multCashSub: "{r}% a year assumed",
+    multCashSub: "年{r}%と仮定",
     multGoldSub: "年約1.7%を採掘（推計）",
     multBtcSub: "固定の上限 · 発行は減少",
     multX: "{v}x",
@@ -66,7 +66,7 @@
     supplySub: "2009年開始 · 上限到達は2140年ごろ",
     supplyAria: "2009年からの累計発行量が2140年までに2,100万枚へ収束するグラフ",
     supplyY: "累計供給",
-    supplyCap: "21 million cap",
+    supplyCap: "上限2,100万枚",
     supplyNow: "{v}百万枚を発行",
     supplyEnd: "2140 · {v}M",
     /* 04 simulator */
@@ -84,7 +84,7 @@
     simBuys: "購入回数",
     simBuysV: "{n}",
     simMonths: "期間",
-    simMonthsV: "{n} months",
+    simMonthsV: "{n}か月",
     simErr: "価格データを読み込めないため、シミュレーターで計算できません。再読み込みしてください。",
     dca: "DCA",
     lump: "一括投資"
@@ -304,7 +304,7 @@
     txt("wbMultChartSub", rep(TX.multSub, { y: yrs }));
 
     var sup = supplyBtc(NOW_MS);
-    txt("wbCapValue", KRW ? "2,100만 개" : "21 million");
+    txt("wbCapValue", KRW ? "2,100만 개" : "2,100万枚");
     txt("wbCapSub", rep(TX.capS, {
       v: KRW ? nf(sup / 1e4, 0) : nf(sup / 1e6, 0),   /* 국문 '만 개', 영문 'M' */
       p: nf(sup / 21e6 * 100, 1)
@@ -563,7 +563,7 @@
   function init3() {
     var sup = supplyBtc(NOW_MS);
     txt("wbNowReward", KRW ? "3.125 BTC" : "3.125 BTC");
-    txt("wbNowRate", KRW ? "약 0.82% / 년" : "about 0.82% / year");
+    txt("wbNowRate", KRW ? "약 0.82% / 년" : "約0.82% / 年");
     txt("wbNowSupply", KRW ? nf(sup / 1e4, 0) + "만 개" : (sup / 1e6).toFixed(2) + "M");
     C.watch(el("wbRewardChart"), function (w) { drawReward(w); });
     C.watch(el("wbSupply2Chart"), function (w) { drawSupply2(w); });

@@ -19,7 +19,7 @@
     /* @@WB-TX@@ */
   var TX = {
     /* shared */
-    unitMan: "% of today",
+    unitMan: "% von heute",
     yearUnit: "y",
     nowShort: "Jetzt",
     fail: "Die Daten konnten nicht geladen werden. Bitte neu laden.",
@@ -33,7 +33,7 @@
     keepPower: "Über {r} % pro Jahr erwirtschaften",
     keepPowerSub: "nach Steuern · Annahme",
     capK: "Obergrenze des Bitcoin-Angebots",
-    capV: "21 million",
+    capV: "21 Millionen",
     capS: "bisher {v} Mio. ausgegeben ({p} %)",
     multTitle: "Wie viel mehr Angebot nach demselben Zeitraum?",
     multSub: "Angebots-Multiple nach {y} Jahren · heute = 1,0×",
@@ -41,7 +41,7 @@
     multCash: "Bargeld",
     multGold: "Gold",
     multBtc: "Bitcoin",
-    multCashSub: "{r}% a year assumed",
+    multCashSub: "{r} % pro Jahr angenommen",
     multGoldSub: "~1,7 % pro Jahr geschürft (geschätzt)",
     multBtcSub: "feste Obergrenze · sinkende Ausgabe",
     multX: "{v}x",
@@ -66,7 +66,7 @@
     supplySub: "Start 2009 · Obergrenze etwa 2140 erreicht",
     supplyAria: "Diagramm der kumulierten Bitcoin-Ausgabe ab 2009, die bis 2140 auf 21 Millionen zuläuft",
     supplyY: "Kumuliertes Angebot",
-    supplyCap: "21 million cap",
+    supplyCap: "Obergrenze 21 Millionen",
     supplyNow: "{v} Mio. ausgegeben",
     supplyEnd: "2140 · {v}M",
     /* 04 simulator */
@@ -84,7 +84,7 @@
     simBuys: "Käufe",
     simBuysV: "{n}",
     simMonths: "Zeitraum",
-    simMonthsV: "{n} months",
+    simMonthsV: "{n} Monate",
     simErr: "Die Kurstdaten konnten nicht geladen werden, daher kann der Simulator nicht rechnen. Bitte neu laden.",
     dca: "DCA",
     lump: "Einmalanlage"
@@ -304,7 +304,7 @@
     txt("wbMultChartSub", rep(TX.multSub, { y: yrs }));
 
     var sup = supplyBtc(NOW_MS);
-    txt("wbCapValue", KRW ? "2,100만 개" : "21 million");
+    txt("wbCapValue", KRW ? "2,100만 개" : "21 Millionen");
     txt("wbCapSub", rep(TX.capS, {
       v: KRW ? nf(sup / 1e4, 0) : nf(sup / 1e6, 0),   /* 국문 '만 개', 영문 'M' */
       p: nf(sup / 21e6 * 100, 1)
@@ -563,7 +563,7 @@
   function init3() {
     var sup = supplyBtc(NOW_MS);
     txt("wbNowReward", KRW ? "3,125 BTC" : "3,125 BTC");
-    txt("wbNowRate", KRW ? "약 0.82% / 년" : "about 0.82% / year");
+    txt("wbNowRate", KRW ? "약 0.82% / 년" : "etwa 0,82 % / Jahr");
     txt("wbNowSupply", KRW ? nf(sup / 1e4, 0) + "만 개" : (sup / 1e6).toFixed(2) + "M");
     C.watch(el("wbRewardChart"), function (w) { drawReward(w); });
     C.watch(el("wbSupply2Chart"), function (w) { drawSupply2(w); });
