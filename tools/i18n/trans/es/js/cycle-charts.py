@@ -83,3 +83,11 @@ LIT = {
     "4th": "4.º",
     "Halving ": "Halving ",
 }
+
+REPLACE = [
+    # 날짜는 스페인식(5 dic 2026), 레인보우 밴드 이름도 스페인어로
+    ('    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });',
+     '    return d.toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });'),
+    ('    var list = EN && DATA.rainbow.bandsEn ? DATA.rainbow.bandsEn : DATA.rainbow.bands;',
+     '    var list = ["Morado", "Azul", "Verde", "Amarillo", "Naranja", "Rojo"];'),
+]

@@ -19,4 +19,5 @@ LIT = {
 
     ' days': '日',
     ' days (ongoing)': '日（進行中）',
+    "24h range ": "24時間レンジ ",
 }

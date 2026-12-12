@@ -50,7 +50,7 @@
     var d = state.data;
 
     if (ui.usd) ui.usd.textContent = D.fmtUsd(d.usd);
-    if (ui.krw) ui.krw.textContent = "24h range " + D.fmtUsd(d.low24h) + " – " + D.fmtUsd(d.high24h);
+    if (ui.krw) ui.krw.textContent = "24時間レンジ " + D.fmtUsd(d.low24h) + " – " + D.fmtUsd(d.high24h);
     if (ui.change) {
       ui.change.textContent = D.fmtPct(d.change24h) + " (24h)";
       ui.change.className = "badge " + (d.change24h >= 0 ? "badge-up" : "badge-down");

@@ -194,7 +194,7 @@
 
   function bandLabel(i) {
     if (i < 0) return TX.bandBelow;
-    var list = EN && DATA.rainbow.bandsEn ? DATA.rainbow.bandsEn : DATA.rainbow.bands;
+    var list = ["紫", "青", "緑", "黄", "オレンジ", "赤"];
     return list[i] || TX.bandAbove;
   }
 
@@ -713,7 +713,7 @@
   /* render a UTC data date (YYYY.MM.DD on the Korean pages, "2026.12.05" here) */
   function dateText(ms) {
     var d = new Date(ms);
-    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+    return d.toLocaleDateString("ja-JP", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
   }
 
   function pctText(v) {

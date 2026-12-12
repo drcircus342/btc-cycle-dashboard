@@ -117,4 +117,6 @@ LIT = {
     'Sell ': 'Verkauf ',
     'Contribution': 'Beitrag',
     '% at an average of ': '% zu einem Durchschnittspreis von ',
+    "24h range ": "24-Std.-Spanne ",
+    '<span class="pk-ind-tr-label">Contribution</span>': '<span class="pk-ind-tr-label">Beitrag</span>',
 }

@@ -19,4 +19,5 @@ LIT = {
 
     ' days': ' Tage',
     ' days (ongoing)': ' Tage (laufend)',
+    "24h range ": "24-Std.-Spanne ",
 }

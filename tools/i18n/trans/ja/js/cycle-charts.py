@@ -91,3 +91,11 @@ LIT = {
     '4th': '第4',
     'Halving ': '半減期 ',
 }
+
+REPLACE = [
+    # 날짜는 일본식(2026年12月5日), 레인보우 밴드 이름도 일본어로
+    ('    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });',
+     '    return d.toLocaleDateString("ja-JP", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });'),
+    ('    var list = EN && DATA.rainbow.bandsEn ? DATA.rainbow.bandsEn : DATA.rainbow.bands;',
+     '    var list = ["紫", "青", "緑", "黄", "オレンジ", "赤"];'),
+]

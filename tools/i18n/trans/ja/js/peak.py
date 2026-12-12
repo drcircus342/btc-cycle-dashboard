@@ -117,4 +117,6 @@ LIT = {
     'Sell ': '売却 ',
     'Contribution': '寄与',
     '% at an average of ': '% · 平均単価 ',
+    "24h range ": "24時間レンジ ",
+    '<span class="pk-ind-tr-label">Contribution</span>': '<span class="pk-ind-tr-label">寄与</span>',
 }

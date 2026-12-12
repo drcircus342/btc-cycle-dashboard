@@ -290,7 +290,7 @@
             '<span class="pk-ind-pts" id="pts-' + ind.id + '">' + (has ? "0 / " + ind.w + " pts" : "excluido") + '</span>' +
           '</div>' +
           '<div class="pk-ind-track-row">' +
-            '<span class="pk-ind-tr-label">Contribution</span>' +
+            '<span class="pk-ind-tr-label">Aportación</span>' +
             '<div class="pk-ind-track"><i id="bar-' + ind.id + '" style="width:0%"></i></div>' +
           '</div>' +
           '<div class="pk-ind-foot">' +

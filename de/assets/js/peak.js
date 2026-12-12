@@ -290,7 +290,7 @@
             '<span class="pk-ind-pts" id="pts-' + ind.id + '">' + (has ? "0 / " + ind.w + " Pkt." : "ausgeschlossen") + '</span>' +
           '</div>' +
           '<div class="pk-ind-track-row">' +
-            '<span class="pk-ind-tr-label">Contribution</span>' +
+            '<span class="pk-ind-tr-label">Beitrag</span>' +
             '<div class="pk-ind-track"><i id="bar-' + ind.id + '" style="width:0%"></i></div>' +
           '</div>' +
           '<div class="pk-ind-foot">' +
@@ -818,7 +818,7 @@
     setText("pkPriceUsd", usd(u));
     if (LANG === "en") {
       var dd = (D && D.state && D.state.data) || {};
-      setText("pkPriceKrw", "24h range " + usd(dd.low24h) + " – " + usd(dd.high24h));
+      setText("pkPriceKrw", "24-Std.-Spanne " + usd(dd.low24h) + " – " + usd(dd.high24h));
     } else {
       setText("pkPriceKrw", krw(state.krw) + " · 1달러 " + Math.round(state.fx) + "원");
       setText("fxHint", Math.round(state.fx).toLocaleString("ko-KR"));

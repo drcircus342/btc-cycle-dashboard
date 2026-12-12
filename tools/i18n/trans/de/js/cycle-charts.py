@@ -91,3 +91,11 @@ LIT = {
     '4th': '4.',
     'Halving ': 'Halving ',
 }
+
+REPLACE = [
+    # 날짜는 독일식(05.12.2026), 레인보우 밴드 이름도 독일어로
+    ('    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });',
+     '    return d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" });'),
+    ('    var list = EN && DATA.rainbow.bandsEn ? DATA.rainbow.bandsEn : DATA.rainbow.bands;',
+     '    var list = ["Violett", "Blau", "Grün", "Gelb", "Orange", "Rot"];'),
+]
