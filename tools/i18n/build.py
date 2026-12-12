@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build /de/ and /ja/ pages from /en/ + translations, and unify the 4-way language switcher
+"""Build /de/, /ja/ and /es/ pages from /en/ + translations, and unify the 4-way language switcher
 plus hreflang across KO / EN / DE / JA.
 
 Translations live in tools/i18n/trans/<lang>/:
@@ -9,7 +9,7 @@ Translations live in tools/i18n/trans/<lang>/:
                ALTS   = {"Open menu": "...", ...}
                LD     = {"English JSON-LD string": "..."}
 
-Usage:  python3 tools/i18n/build.py [--langs de,ja] [--dry]
+Usage:  python3 tools/i18n/build.py [--langs de,ja,es] [--dry]
         After a build, run `python3 tools/prerender-static.py` — build rewrites de/ja pages from
         templates and would otherwise leave their static figures at the previous data reference.
 """
@@ -28,10 +28,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SEG_DIR = os.path.join(HERE, "segments")
 TRANS = os.path.join(HERE, "trans")
 BASE = "https://www.bitcyclelab.com"
-LANGS = ["ko", "en", "de", "ja"]
+LANGS = ["ko", "en", "de", "ja", "es"]
 CFG = {
     "de": {"html": "de", "locale": "de_DE", "ld": "de-DE"},
     "ja": {"html": "ja", "locale": "ja_JP", "ld": "ja-JP"},
+    "es": {"html": "es", "locale": "es_ES", "ld": "es-ES"},
 }
 
 
@@ -91,7 +92,7 @@ def all_pages():
     for lang in LANGS:
         root = ROOT if lang == "ko" else os.path.join(ROOT, lang)
         for base, dirs, fs in os.walk(root):
-            dirs[:] = [d for d in dirs if d not in ("assets", ".git", "tools", "qa", "en", "de", "ja")]
+            dirs[:] = [d for d in dirs if d not in ("assets", ".git", "tools", "qa", "en", "de", "ja", "es")]
             for f in sorted(fs):
                 if f.endswith(".html"):
                     out.append(os.path.relpath(os.path.join(base, f), ROOT).replace(os.sep, "/"))
@@ -100,11 +101,11 @@ def all_pages():
 
 def lang_of(rel):
     head = rel.split("/", 1)[0]
-    return head if head in ("en", "de", "ja") else "ko"
+    return head if head in ("en", "de", "ja", "es") else "ko"
 
 
 def log_of(rel):
-    if rel == "en/index.html" or rel == "de/index.html" or rel == "ja/index.html":
+    if rel == "en/index.html" or rel == "de/index.html" or rel == "ja/index.html" or rel == "es/index.html":
         return ""
     if rel == "index.html":
         return ""
@@ -247,11 +248,11 @@ def apply_segments(text, page, shared, label, missing, page_str=None, allow=None
 
 
 # ---------------------------------------------------------------- lang switch
-SWITCH_LABEL = {"ko": "Language", "en": "Language", "de": "Sprache", "ja": "言語"}
+SWITCH_LABEL = {"ko": "Language", "en": "Language", "de": "Sprache", "ja": "言語", "es": "Idioma"}
 
 
 def switch_html(lang, log):
-    items = [("ko", "한국어", "KO"), ("en", "English", "EN"), ("de", "Deutsch", "DE"), ("ja", "日本語", "JA")]
+    items = [("ko", "한국어", "KO"), ("en", "English", "EN"), ("de", "Deutsch", "DE"), ("ja", "日本語", "JA"), ("es", "Español", "ES")]
     parts = []
     for code, name, short in items:
         if code != lang and not exists(code, log):

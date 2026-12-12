@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>MVRV Z-Score: fórmula, lecturas y este ciclo | BT Cycle</title>
+<meta name="description" content="El MVRV Z-Score es la capitalización menos la realizada dividido por su desviación estándar. Qué significan 0, 2-3 y 3 en el panel y por qué la lectura del techo cayó de 10.7 a 3.4.">
+<meta name="author" content="Chiyong Kim | BitCycleLab">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/es/guides/mvrv-z-score.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/mvrv-z-score.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/mvrv-z-score.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/mvrv-z-score.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/mvrv-z-score.html">
+<link rel="alternate" hreflang="es" href="https://www.bitcyclelab.com/es/guides/mvrv-z-score.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/mvrv-z-score.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="MVRV Z-Score: cómo se calcula y cómo se lee">
+<meta property="og:description" content="El MVRV Z-Score es la capitalización menos la realizada dividido por su desviación estándar. Qué han significado 0 y 7 y por qué la lectura del techo cayó de 10.7 a 3.4.">
+<meta property="og:url" content="https://www.bitcyclelab.com/es/guides/mvrv-z-score.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MVRV Z-Score: cómo se calcula y cómo se lee">
+<meta name="twitter:description" content="El MVRV Z-Score es la capitalización menos la realizada dividido por su desviación estándar. Qué han significado 0 y 7 y por qué la lectura del techo cayó de 10.7 a 3.4.">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "MVRV Z-Score: how it is calculated, and how to read it",
+      "description": "El MVRV Z-Score es la capitalización menos la realizada dividido por su desviación estándar. Qué han significado 0 y 7 y por qué la lectura del techo cayó de 10.7 a 3.4.",
+      "inLanguage": "es",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": {
+        "@type": "Person",
+        "name": "Chiyong Kim",
+        "url": "https://www.bitcyclelab.com/es/about.html",
+        "jobTitle": "BitCycleLab operator"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BT Cycle"
+      },
+      "mainEntityOfPage": "https://www.bitcyclelab.com/es/guides/mvrv-z-score.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.bitcyclelab.com/es/#website",
+        "name": "BT Cycle",
+        "url": "https://www.bitcyclelab.com/es/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/es/guides/mvrv-z-score.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://www.bitcyclelab.com/es/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MVRV Z-Score: how it is calculated, and how to read it",
+          "item": "https://www.bitcyclelab.com/es/guides/mvrv-z-score.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/es/"><span class="brand-mark" aria-hidden="true">₿</span>BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="Menú principal">
+      <a href="/es/">Panel</a>
+      <a href="/es/bottom.html">Suelo</a>
+      <a href="/es/peak.html">Techo</a>
+      <a href="/es/halving.html">Halving</a>
+      <a href="/es/strategies.html">Estrategias</a>
+      <a href="/es/altcoins.html">Altcoins</a>
+      <a href="/es/cashflow.html">Flujo de caja</a>
+      <a href="/es/why-bitcoin.html">Por qué Bitcoin</a>
+      <a href="/es/guides/">Guías</a>
+      <a href="/es/about.html">Acerca de</a>
+      <a href="/contact.html">Contacto</a>
+    </nav>
+    <div class="lang-switch" aria-label="Idioma"><a href="https://www.bitcyclelab.com/guides/mvrv-z-score.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/guides/mvrv-z-score.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/guides/mvrv-z-score.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="https://www.bitcyclelab.com/ja/guides/mvrv-z-score.html" hreflang="ja" lang="ja" aria-label="日本語">JA</a><a href="https://www.bitcyclelab.com/es/guides/mvrv-z-score.html" hreflang="es" lang="es" aria-label="Español" aria-current="true" class="is-active">ES</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">Indicador on-chain</span>
+          <h1>MVRV Z-Score: cómo se calcula y cómo se lee</h1>
+          <div class="article-meta"><span><a class="article-author" href="/es/about.html">Chiyong Kim | BitCycleLab</a></span><span>·</span> <time datetime="2026-12-08">8 de diciembre de 2026</time><span>·</span> <span>Unos 9 minutos</span></div>
+          <p class="article-updated">Última actualización: 2026-12-08</p>
+          <p class="article-note-line">Solo como referencia educativa: no es asesoramiento financiero ni de inversión.</p>
+        </header>
+
+        <div class="article-body">
+          <p>El MVRV Z-Score es <strong>(capitalización − capitalización realizada) ÷ la desviación estándar de la capitalización</strong>. Por debajo de 0 todo el mercado cotiza bajo su coste base; entre 2 y 3 es donde se ha considerado vender por etapas, y 3 o más es la zona de sobrecalentamiento fuerte que se vio en techos alcistas pasados. La aritmética es simple; la interpretación es donde la gente se equivoca. El error más habitual es aplicar «por debajo de 0 significa suelo» a un ciclo que nunca llegó ahí. Esta guía cubre el cálculo, las lecturas históricas y por qué la señal de techo se ha debilitado.</p>
+
+          <div class="guide-cta"><a class="btn btn-sm" href="/es/bottom.html#bottom-score">Ver las lecturas actuales →</a> <a class="btn btn-sm btn-ghost" href="/es/peak.html">Abrir la puntuación de sobrecalentamiento →</a></div>
+
+          <h2 id="what">1. Qué mide: dos precios</h2>
+          <p>Cada Bitcoin se movió por última vez on-chain en alguna fecha. Sumar el precio de esa fecha para cada moneda da la <strong>capitalización realizada</strong>. La <strong>capitalización de mercado</strong>, la cifra de las noticias, valora cada moneda al precio de hoy. La diferencia entre ambas es el beneficio o pérdida latente que arrastra el mercado en conjunto.</p>
+          <p>Cuando la capitalización supera la realizada, el poseedor medio está en beneficio; cuando es menor, está bajo el agua. Dividir la brecha entre la capitalización realizada da el ratio MVRV; dividirla entre la desviación estándar de la capitalización da el Z-Score. La desviación estándar está ahí para que la lectura siga siendo comparable a medida que el mercado crece. Una brecha de $500 millones en 2013 y otra de $500 millones en 2026 son sucesos completamente distintos, pero dividirlas por la desviación estándar las pone en una misma escala.</p>
+
+          <h2 id="formula">2. La fórmula y qué dice el número</h2>
+          <blockquote>
+            <p>MVRV Z-Score = (capitalización − capitalización realizada) ÷ desviación estándar de la capitalización</p>
+          </blockquote>
+          <p>Un valor alto significa que el beneficio latente del mercado es inusualmente grande respecto a su dispersión normal; un valor bajo significa que las pérdidas latentes son inusuales. Hace años que se usan dos líneas en la práctica.</p>
+          <div class="callout callout-accent">
+            <h3>Las tres líneas que usa el panel</h3>
+            <p><strong>0 y por debajo</strong>: infravalorado / zona de suelo. Capitalización por debajo de la realizada y el poseedor medio bajo el agua. Visto en los mínimos de 2015, 2018, marzo de 2020 y 2022.<br> <strong>2-3</strong>: considerar venta por etapas; el mercado se quedó a menudo aquí en la fase final de subidas pasadas.<br> <strong>3 y por encima</strong>: sobrecalentamiento fuerte. Diciembre de 2024 (3.4) y el techo de octubre de 2025 (3.9) estuvieron aquí.</p>
+            <p class="small muted mb-0">El 7 fijo viene de la época en que los techos de 2013 y 2017 imprimieron por encima de 7. Este ciclo tocó techo en 3-4, así que el panel (<a href="/es/peak.html">página del techo</a>) usa 0, 2-3 y 3 como fronteras y las compara con el historial.</p>
+          </div>
+          <p>Lo importante es que estas líneas no son reglas que fije el mercado sino <em>resúmenes de observación pasada</em>. Los proveedores calculan la capitalización realizada de forma algo distinta y eligen ventanas distintas para la desviación estándar, así que el mismo día puede imprimir distinto en dos sitios. Por eso el panel de aquí nunca presenta un solo valor como la respuesta y usa la lectura para confirmar dirección junto a otros indicadores.</p>
+
+          <h2 id="history">3. Lecturas en los ciclos pasados</h2>
+          <p>Recopilado de datos on-chain públicos, el patrón es así. Los valores varían según el método, así que se dan cifras y rangos representativos.</p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">Máximos y mínimos del MVRV Z-Score por ciclo de Bitcoin</caption>
+              <thead>
+                <tr><th scope="col">Ciclo</th><th scope="col">Máximo alcista</th><th scope="col">Mínimo del oso</th><th scope="col">Nota</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2011–2012</td><td>7–8</td><td>En torno a -0.6</td><td>Pocos exchanges; datos gruesos</td></tr>
+                <tr><td>2012–2016</td><td>En torno a 10 (2013)</td><td>-0.6</td><td>Cuando se estableció «7+ = techo»</td></tr>
+                <tr><td>2016–2020</td><td>En torno a 10 (2017)</td><td>-0.5</td><td>El máximo de la lectura casi coincidió con el del precio</td></tr>
+                <tr><td>2020–2024</td><td>En torno a 7 (febrero de 2021)</td><td>-0.35</td><td>La lectura tocó techo nueve meses antes que el precio</td></tr>
+                <tr><td>2024-ahora</td><td>3.4-3.9 (dic 2024, oct 2025)</td><td>Nunca por debajo de 0</td><td>Solo 3-4 incluso en el máximo de precio</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">Los valores difieren según el proveedor y la ventana usada para la desviación estándar. Una décima arriba o abajo es normal.</div>
+          </div>
+          <p>De la tabla salen dos cosas.</p>
+          <ul>
+            <li><strong>La señal de suelo funcionó repetidamente.</strong> Los cuatro mínimos principales de 2015 a 2022 llevaron la lectura por debajo de 0, a días del mínimo de precio.</li>
+            <li><strong>La señal de techo se debilitó en cada ciclo.</strong> 10.7 (2013) → 10.1 (2017) → 7.2 (febrero de 2021) → 3.4-3.9 (diciembre de 2024 y octubre de 2025).</li>
+          </ul>
+
+          <h2 id="this-cycle">4. Qué cambió en este ciclo</h2>
+          <p>El ciclo de 2021 ya avisó. La lectura tocó techo en febrero de 2021 mientras el precio lo hacía en noviembre. Quien siguió «vender por encima de 7» vendió en febrero y se perdió nueve meses de subida. En 2024-2026 la tendencia es aún más clara: 3.4 en diciembre de 2024 fue el máximo del ciclo, y la lectura en el máximo de precio de octubre de 2025 fue menor.</p>
+          <p>La razón es que la capitalización realizada cambió de carácter. Las monedas tenidas a través de ETF al contado y de custodia institucional no se mueven durante largos periodos. La capitalización realizada las fija al precio al que entraron, así que cuando el precio sube la capitalización crece mientras la realizada sigue despacio. En este ciclo esa cifra que sigue despacio ya era enorme, así que la misma subida de precio produjo una brecha menor respecto a la desviación estándar. <strong>El indicador no se rompió; lo que mide cambió de estructura.</strong></p>
+          <div class="callout">
+            <h3>La rareza de esta caída</h3>
+            <p>A lo largo de la caída posterior al techo de octubre de 2025 el Z-Score nunca bajó de 0. Incluso cerca del mínimo de 2026 la mayoría de los análisis lo sitúan en un pequeño número positivo. Dado que los cuatro mínimos anteriores bajaron de 0, <strong>una estrategia de «esperar a que baje de 0» puede que nunca diera un punto de compra en este ciclo.</strong> Ese solo hecho explica por qué la lectura hay que usarla de forma relativa y no como una línea absoluta.</p>
+          </div>
+
+          <h2 id="how-to-use">5. Cuatro formas de usarlo en la práctica</h2>
+          <h3>① Mira la dirección, no la banda</h3>
+          <p>Que la lectura esté cerca de 0, 3 o 5 importa menos que si ha subido o bajado en los últimos meses. Una lectura que baja mientras el precio sube ha aparecido muchas veces cerca de techos y se lee como un impulso que se apaga.</p>
+          <h3>② Léelo contra la línea del precio realizado</h3>
+          <p>La capitalización realizada dividida por la oferta circulante es el <strong>precio realizado</strong>, el coste medio del mercado. Que el precio esté por encima o por debajo de esa línea suele ser más intuitivo que el Z-Score, porque es el punto en el que el poseedor medio pasa de beneficio a pérdida.</p>
+          <h3>③ Añade el eje temporal</h3>
+          <p>Las rachas por debajo de 0 han durado desde una semana hasta varios meses. No concluyas de un día o dos; comprueba si la lectura se mantiene varios días o semanas.</p>
+          <h3>④ Contrasta con indicadores no relacionados</h3>
+          <p>Mira si indicadores con aritmética completamente distinta —el <a href="/es/guides/puell-multiple.html">Puell Multiple</a>, el <a href="/es/guides/pi-cycle-bottom.html">Pi Cycle Bottom</a>, la <a href="/es/guides/200-week-moving-average.html">media móvil de 200 semanas</a>— apuntan en el mismo sentido. Las probabilidades solo mejoran cuando coinciden indicadores construidos con lógicas distintas.</p>
+
+          <h2 id="limits">6. Límites que debes conocer</h2>
+          <ul>
+            <li><strong>Los valores difieren según el proveedor.</strong> La capitalización realizada se calcula con UTXOs, y cómo se tratan las monedas perdidas o muy antiguas cambia el resultado.</li>
+            <li><strong>La muestra es pequeña.</strong> «Un suelo por debajo de 0» son cuatro o cinco observaciones no independientes. Es una tendencia, no una probabilidad.</li>
+            <li><strong>Las transferencias internas de exchange son invisibles.</strong> Las operaciones que nunca se mueven on-chain no cambian el precio realizado. Los derivados también quedan fuera de la métrica.</li>
+            <li><strong>No contiene futuro.</strong> Nada garantiza que una lectura baja no pueda bajar más.</li>
+            <li><strong>Va con retraso.</strong> La señal de suelo tiende a llegar con el mínimo, pero normalmente se confirma solo cuando el rebote ya ha empezado.</li>
+          </ul>
+
+          <h2 id="checklist">7. El orden para comprobarlo</h2>
+          <p>No concluyas de un solo número. ① ¿En qué banda está el Z-Score? ② ¿Hacia dónde se ha movido en tres meses? ③ ¿Está el precio por encima o por debajo de la línea del precio realizado? ④ ¿Cuentan lo mismo Puell, la línea de 200 semanas y la caída? Después escríbelo en la <a href="/es/bottom.html#bottom-score">puntuación de similitud con el suelo</a>. Ese orden recorta errores.</p>
+          <p>El uso real del indicador no es atrapar el suelo sino <strong>describir el estado del mercado sin exagerar</strong>. A partir de esa descripción, fija el importe y el peso que de verdad puedes sostener.</p>
+
+          <div class="disclaimer-box"><strong>Importante</strong> — Este artículo es análisis solo informativo y no una recomendación de compra o venta de ningún activo. Los valores del MVRV Z-Score varían según proveedor y método; las cifras de aquí son valores de referencia de fuentes públicas. Los criptoactivos pueden perder todo su valor; cada decisión es tuya.</div>
+
+          <p class="article-foot-meta"><span class="upd">Última actualización: 2026-12-08</span><span>Solo como referencia educativa: no es asesoramiento financiero ni de inversión.</span></p>
+        </div>
+
+        <div class="related">
+          <h2>Lee a continuación</h2>
+          <div class="related-list"><a class="related-item" href="/es/guides/puell-multiple.html"><span>GUÍA 03</span><strong>El Puell Multiple: ingresos de mineros y la zona de capitulación</strong></a> <a class="related-item" href="/es/guides/200-week-moving-average.html"><span>GUÍA 07</span><strong>La media móvil de 200 semanas de Bitcoin, bien leída</strong></a> <a class="related-item" href="/es/guides/exchange-reserve-lth.html"><span>GUÍA 13</span><strong>Reservas en exchanges y oferta de largo plazo</strong></a></div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="Contenido">
+          <h4>Contenido</h4>
+          <ul>
+            <li><a href="#what">1. Qué mide: dos precios</a></li>
+            <li><a href="#formula">2. La fórmula y el número</a></li>
+            <li><a href="#history">3. Lecturas en ciclos pasados</a></li>
+            <li><a href="#this-cycle">4. Qué cambió en este ciclo</a></li>
+            <li><a href="#how-to-use">5. Cuatro formas de usarlo</a></li>
+            <li><a href="#limits">6. Límites que debes conocer</a></li>
+            <li><a href="#checklist">7. El orden para comprobarlo</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>Léelo junto a los demás</strong>
+          <p class="small muted mt-1 mb-0">El MVRV está en la lista de suelo junto a la caída, Puell y la línea de 200 semanas.</p>
+          <p class="mt-1 mb-0"><a href="/es/bottom.html#bottom-score">Abrir la puntuación de similitud →</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/es/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+        <p>Herramientas y guías gratuitas para leer el ciclo de Bitcoin en cifras. No es una señal de compra: es una calculadora para que decidas tú.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Herramientas</h4>
+        <ul>
+          <li><a href="/es/peak.html">Panel de techo</a></li>
+          <li><a href="/es/cashflow.html">Calculadora de flujo de caja</a></li>
+          <li><a href="/es/why-bitcoin.html">Por qué Bitcoin</a></li>
+          <li><a href="/es/strategies.html">Estrategias y backtest</a></li>
+          <li><a href="/es/halving.html">Halving y ciclo</a></li>
+          <li><a href="/es/altcoins.html">Top 30 altcoins</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Guías</h4>
+        <ul>
+          <li><a href="/es/guides/">Todas las guías</a></li>
+          <li><a href="/es/guides/bitcoin-mdd-bear-market.html">Caídas y mercados osos</a></li>
+          <li><a href="/es/guides/200-week-moving-average.html">Media móvil de 200 semanas</a></li>
+          <li><a href="/es/guides/fibonacci-retracement.html">Retroceso de Fibonacci</a></li>
+          <li><a href="/es/guides/halving-cycle-timing.html">Calendario del ciclo del halving</a></li>
+          <li><a href="/es/guides/profit-taking-playbook.html">Toma de beneficios por etapas</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">Solo información; no es asesoramiento de inversión. Los precios pueden ir con retraso o ser inexactos. © <span data-year>2026</span> BT Cycle. Todos los derechos reservados.</p>
+    <div class="footer-bottom"><span>Operador: Kim Chiyong · Datos: CoinGecko, alternative.me, mempool.space, Coinbase</span> <span><a href="/es/privacy.html">Privacidad</a> · <a href="/es/terms.html">Términos</a> · <a href="/es/about.html">Acerca de</a></span></div>
+  </div>
+</footer>
+<script src="../assets/js/common.js" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
+</body>
+</html>

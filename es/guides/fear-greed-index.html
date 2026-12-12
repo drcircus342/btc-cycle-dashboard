@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>Índice de Miedo y Codicia cripto: backtest histórico | BT Cycle</title>
+<meta name="description" content="Qué mide el Índice de Miedo y Codicia cripto, cada extremo anual desde 2018, por qué los dos techos marcaron 75 y 71 y qué puede sostener un backtest histórico.">
+<meta name="author" content="Chiyong Kim | BitCycleLab">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/es/guides/fear-greed-">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/fear-greed-">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/fear-greed-">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/fear-greed-">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/fear-greed-">
+<link rel="alternate" hreflang="es" href="https://www.bitcyclelab.com/es/guides/fear-greed-">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/fear-greed-">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="El Índice de Miedo y Codicia cripto: cómo leerlo y sus límites">
+<meta property="og:description" content="Qué mide el Índice de Miedo y Codicia cripto, cada extremo anual desde 2018, por qué los dos techos marcaron 75 y 71 y qué puede sostener un backtest histórico.">
+<meta property="og:url" content="https://www.bitcyclelab.com/es/guides/fear-greed-">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="El Índice de Miedo y Codicia cripto y sus límites">
+<meta name="twitter:description" content="Qué mide el Índice de Miedo y Codicia cripto, cada extremo anual desde 2018, por qué los dos techos marcaron 75 y 71 y qué puede sostener un backtest histórico.">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "The Crypto Fear & Greed Index: how to read it, and its limits",
+      "description": "Qué mide el Índice de Miedo y Codicia cripto, cada extremo anual desde 2018, por qué los dos techos marcaron 75 y 71 y qué puede sostener un backtest histórico.",
+      "inLanguage": "es",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-10",
+      "author": {
+        "@type": "Person",
+        "name": "Chiyong Kim",
+        "url": "https://www.bitcyclelab.com/es/about.html",
+        "jobTitle": "BitCycleLab operator"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BT Cycle"
+      },
+      "mainEntityOfPage": "https://www.bitcyclelab.com/es/guides/fear-greed-index.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.bitcyclelab.com/es/#website",
+        "name": "BT Cycle",
+        "url": "https://www.bitcyclelab.com/es/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/es/guides/fear-greed-index.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://www.bitcyclelab.com/es/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The Crypto Fear & Greed Index: how to read it, and its limits",
+          "item": "https://www.bitcyclelab.com/es/guides/fear-greed-index.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.bitcyclelab.com/es/guides/fear-greed-index.html#faq",
+      "inLanguage": "es",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does a reading of 5 mean the bottom is in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A 5 means fear is extreme, and on 12 February 2026 a 5 was followed by lower prices. The index does not locate a bottom; it only becomes evidence when read alongside drawdown, the 200-week line and on-chain measures."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the index never reach 90 at a top?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because it measures the violence of the move, not the level of price. Near a top, volatility falls and momentum flattens. The 2021 peak read 75 and the 2025 peak 71."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use the daily value or a multi-day average?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Average for band judgements, daily for spotting shocks. A single day flips bands at boundaries like 25/26. Watching how many days a band has held, plus the direction of the 7-day average, avoids most noise."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I trade on the index alone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not advised. Neither recent cycle top produced an extreme-greed reading, and extreme fear can last months. It measures one dimension — sentiment — so pair it with at least one price measure and one on-chain measure."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/es/"><span class="brand-mark" aria-hidden="true">₿</span>BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="Menú principal">
+      <a href="/es/">Panel</a>
+      <a href="/es/bottom.html">Suelo</a>
+      <a href="/es/peak.html">Techo</a>
+      <a href="/es/halving.html">Halving</a>
+      <a href="/es/strategies.html">Estrategias</a>
+      <a href="/es/altcoins.html">Altcoins</a>
+      <a href="/es/cashflow.html">Flujo de caja</a>
+      <a href="/es/why-bitcoin.html">Por qué Bitcoin</a>
+      <a href="/es/guides/">Guías</a>
+      <a href="/es/about.html">Acerca de</a>
+      <a href="/contact.html">Contacto</a>
+    </nav>
+    <div class="lang-switch" aria-label="Idioma"><a href="https://www.bitcyclelab.com/guides/fear-greed-" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/guides/fear-greed-" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/guides/fear-greed-" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="https://www.bitcyclelab.com/ja/guides/fear-greed-" hreflang="ja" lang="ja" aria-label="日本語">JA</a><a href="https://www.bitcyclelab.com/es/guides/fear-greed-" hreflang="es" lang="es" aria-label="Español" aria-current="true" class="is-active">ES</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">Sentimiento</span>
+          <h1>El Índice de Miedo y Codicia cripto: cómo leerlo y sus límites</h1>
+          <div class="article-meta"><span><a class="article-author" href="/es/about.html">Chiyong Kim | BitCycleLab</a></span><span>·</span> <time datetime="2026-12-08">8 de diciembre de 2026</time><span>·</span> <span>Unos 11 minutos</span></div>
+          <p class="article-updated">Última actualización: 2026-12-10</p>
+          <p class="article-note-line">Solo como referencia educativa: no es asesoramiento financiero ni de inversión.</p>
+        </header>
+
+        <div class="article-body">
+          <p>El Índice de Miedo y Codicia cripto convierte el ánimo del mercado en <strong>un número entre 0 y 100</strong>, una vez al día. Cerca de 0 es miedo extremo; cerca de 100, codicia extrema. Su encaje con estrategias contrarias lo hizo popular, pero el registro muestra que solo es utilizable <strong>en una dirección</strong>. Esta guía explica por qué, con las cifras desde 2018, desarrolla una comprobación compuesta que puedes reproducir y expone cuándo engaña la lectura.</p>
+
+          <div class="guide-cta"><a class="btn btn-sm" href="/es/bottom.html#bottom-score">Ver la lectura de hoy →</a> <a class="btn btn-sm btn-ghost" href="/es/peak.html">Abrir la puntuación de sobrecalentamiento →</a></div>
+
+          <h2 id="what">1. Qué mide el índice</h2>
+          <p>No mide el precio en sí sino <em>la reacción al precio</em>: volatilidad (con qué fuerza ha oscilado el precio últimamente), impulso y volumen de mercado (con qué fuerza se ha movido frente a su media), menciones en redes sociales, dominancia de Bitcoin y volumen de búsqueda se combinan en un solo número. La descripción publicada del proveedor da los mayores pesos a la volatilidad y al impulso con volumen. No es un indicador de dinero que se movió de verdad, como los datos on-chain o los flujos de exchanges; mide <strong>cómo se sienten los participantes ahora mismo</strong>.</p>
+          <p>La serie empieza el 1 de febrero de 2018. Los ciclos anteriores no pueden leerse con él, y eso importa más de lo que parece: las manías de 2013 y 2017 no están en este índice.</p>
+          <div class="callout">
+            <h3>Por qué los pesos no importan mucho</h3>
+            <p>Los componentes y sus pesos los fija el proveedor y pueden ajustarse sin aviso. Construir un cálculo sobre «la volatilidad es el 25%» es, por tanto, frágil. Lo que necesitas de este índice es la <strong>distribución histórica</strong> y su <strong>relación con el precio</strong>, no la receta.</p>
+          </div>
+
+          <h2 id="bands">2. Leer las bandas</h2>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">Bandas de miedo y codicia y lecturas equivocadas habituales</caption>
+              <thead>
+                <tr><th scope="col">Banda</th><th scope="col">Significado</th><th scope="col">Lectura equivocada habitual</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>0–25</td><td>Miedo extremo</td><td>No «el suelo» sino «el miedo es extremo»</td></tr>
+                <tr><td>26–46</td><td>Miedo</td><td>Persiste meses en una tendencia bajista</td></tr>
+                <tr><td>47–53</td><td>Neutral</td><td>La banda menos informativa</td></tr>
+                <tr><td>54–74</td><td>Codicia</td><td>Cerca del estado habitual de un mercado alcista</td></tr>
+                <tr><td>75–100</td><td>Codicia extrema</td><td>Usada sola como señal de techo, suele fallar</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">Los bordes de las bandas siguen las etiquetas del proveedor; otros sitios las dibujan algo distinto.</div>
+          </div>
+          <p>La cifra de un día hace ruido. El índice puede pasar de miedo a codicia y volver en pocas semanas. Un 25 y un 26 difieren en un punto pero están en bandas distintas, así que lo que importa es <strong>cuántos días lleva mantenida la misma banda</strong>. Una lectura de un dígito que persiste semanas, como en febrero de 2026, lleva mucha más información que un solo día en 20.</p>
+
+          <h2 id="history">3. Extremos anuales desde 2018</h2>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">Mínimo y máximo anual del Índice de Miedo y Codicia cripto</caption>
+              <thead>
+                <tr><th scope="col">Año</th><th scope="col">Mínimo</th><th scope="col">Máximo</th><th scope="col">Carácter</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2018</td><td>8 (6 feb)</td><td>74 (17 feb)</td><td>Dominado por el miedo</td></tr>
+                <tr><td>2019</td><td>5 (22 ago)</td><td>95 (26 jun)</td><td>Neutral</td></tr>
+                <tr><td>2020</td><td>8 (14 mar)</td><td>95 (1 dic)</td><td>Neutral</td></tr>
+                <tr><td>2021</td><td>10 (24 may)</td><td>95 (6 ene)</td><td>Neutral</td></tr>
+                <tr><td>2022</td><td>6 (18 jun)</td><td>60 (28 mar)</td><td>Dominado por el miedo</td></tr>
+                <tr><td>2023</td><td>25 (7 ene)</td><td>75 (5 dic)</td><td>Neutral</td></tr>
+                <tr><td>2024</td><td>17 (6 ago)</td><td>94 (22 nov)</td><td>Dominado por la codicia</td></tr>
+                <tr><td>2025</td><td>10 (27 feb)</td><td>84 (22 ene)</td><td>Neutral</td></tr>
+                <tr><td>2026</td><td>5 (12 feb)</td><td>78 (22 sep)</td><td>Dominado por el miedo</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">Recopilado del historial público de alternative.me. Las cifras de 2026 son del año en curso y pueden cambiar.</div>
+          </div>
+          <p>El patrón es <strong>asimétrico</strong>: el miedo extremo aparece mucho más a menudo y llega mucho más lejos que la codicia extrema. Los dígitos únicos se imprimen en cinco de los nueve años (2018, 2019, 2020, 2022 y 2026), mientras que las lecturas por encima de 90 se agrupan en 2019 y 2020-2021. En 2026 el índice volvió a un dígito en febrero y sigue ahí en diciembre.</p>
+          <p>Una advertencia sobre la tabla: el mínimo y el máximo de un año no describen el año. 2019 y 2020 imprimieron rangos tipo 5 y 95; promediarlos a 50 no dice nada útil. «Dominado por el miedo» solo tiene sentido con la posición y la duración de los extremos adjuntas.</p>
+          <p>La serie además se revisa a diario, así que un «7 actual» de un artículo del mes pasado puede ser 12 hoy. Cita siempre la <strong>hora de lectura</strong>; un «actualmente en miedo extremo» a secas engaña al lector. Por eso el panel de este sitio imprime la marca de tiempo y la fuente junto al número.</p>
+
+          <h2 id="tops">4. En los techos, el índice nunca dijo «extremo»</h2>
+          <div class="callout callout-accent">
+            <h3>Dos techos de ciclo, dos números corrientes</h3>
+            <p>Cuando Bitcoin marcó su máximo histórico el 10 de noviembre de 2021 el índice leía <strong>75</strong>. En el techo del 6 de octubre de 2025 leía <strong>71</strong>. Los dos son codicia, ninguno extremo. Una regla de «vender por encima de 90» no vendió nada en ninguno de los dos techos; una regla de «empezar a vender en 75» disparó las dos veces.</p>
+          </div>
+          <p>La razón es mecánica. Cerca de un techo el precio lleva mucho tiempo subiendo, así que la volatilidad cede y el impulso se aplana. Volatilidad e impulso vuelven hacia neutral mientras el precio está en su máximo, porque el índice mide <em>la violencia del movimiento</em>, no la altura del precio.</p>
+          <p>En los suelos pasa lo contrario: los cracs y los rebotes bruscos elevan la volatilidad, y el miedo inunda redes y búsquedas, empujando el índice a un dígito. Entender esta <strong>asimetría estructural</strong> te evita esperar un 90 simétrico en el techo, que la historia dice que no llega.</p>
+
+          <h2 id="stats">5. Qué comprobar antes de citar un backtest</h2>
+          <p>Verás «tras el miedo extremo, los siguientes 12 meses promediaron X%». Comprueba tres cosas primero.</p>
+          <ul>
+            <li><strong>Muestras solapadas.</strong> Si el miedo extremo dura tres meses, eso produce 90 observaciones diarias de un solo suceso. Contarlas como independientes infla la confianza.</li>
+            <li><strong>El denominador.</strong> Una estadística que no dice qué parte de los días estuvo en 10 o menos no se puede reproducir.</li>
+            <li><strong>El horizonte.</strong> Los rendimientos a 30 y a 365 días son afirmaciones distintas; las ventanas cortas hacen ruido y las largas mezclan otras variables.</li>
+          </ul>
+          <p>Más útil que una media es la <strong>distribución</strong>: con qué frecuencia el precio fue menor a tres y seis meses del miedo extremo. Eso convierte «esperar tiene un coste» en un número con el que planificar. Una media lo esconde por completo.</p>
+
+          <h2 id="how-to-use">6. Cuatro reglas de trabajo</h2>
+          <h3>① El miedo marca una zona de compra, nada más</h3>
+          <p>El miedo extremo es donde ejecutas un plan por etapas, no un gatillo para comprarlo todo. 2026 muestra que el miedo de un dígito puede durar meses. Añade una <strong>condición de duración</strong>: «25 o menos durante diez días → un tercio del tamaño previsto».</p>
+          <h3>② La codicia sirve para confirmar, no para venderlo todo</h3>
+          <p>Por encima de 75, comprueba si el <a href="/es/guides/mvrv-z-score.html">MVRV Z-Score</a> y la <a href="/es/guides/btc-dominance.html">dominancia</a> coinciden en que el mercado está estirado. Usado solo, el índice falló en los dos techos recientes; como primer gatillo en 75 funcionó dos veces.</p>
+          <h3>③ Cuenta días consecutivos</h3>
+          <p>Un 6 suelto y treinta días seguidos en 20 o menos son sucesos distintos. Cuanto más larga la racha, más probable es que el miedo ya esté en el precio. Un registro de cuatro columnas —fecha, valor, banda, duración de la racha— lo hace visible.</p>
+          <h3>④ Añade siempre condiciones de precio</h3>
+          <p>«Índice en 10 o menos, caída superior al 50%, precio por debajo de la media de 200 semanas» reduce el número de señales y sube su calidad. En diciembre de 2026 se cumplen las tres: miedo de un dígito, una <a href="/es/guides/bitcoin-mdd-bear-market.html">caída del -63%</a> y precio bajo la media larga. Esa es la zona en la que se ejecuta un plan y, para quien no tiene plan, solo un día que asusta.</p>
+
+          <h2 id="combo">7. Una comprobación compuesta que puedes reproducir</h2>
+          <p>Dividir la decisión en tres columnas con puntos es simple y repetible. El ejemplo usa las lecturas del 10 de diciembre de 2026.</p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">Puntuación de condiciones de sentimiento, precio y tendencia</caption>
+              <thead>
+                <tr><th scope="col">Condición</th><th scope="col">Lectura</th><th scope="col">Cumple</th><th scope="col">Puntos</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Sentimiento: Miedo y Codicia en 10 o menos</td><td>Un dígito</td><td>Sí</td><td>14 / 14</td></tr>
+                <tr><td>Precio: caída del 60% o más</td><td>-67.6%</td><td>Sí</td><td>16 / 20</td></tr>
+                <tr><td>Tendencia: por debajo de la media de 200 semanas</td><td>0.63×</td><td>Sí</td><td>14 / 16</td></tr>
+                <tr class="is-current"><td><strong>Total</strong></td><td>—</td><td>3 / 3</td><td><strong>44 / 50</strong></td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">Pesos ilustrativos. La <a href="/es/bottom.html#bottom-score">puntuación de similitud con el suelo</a> del panel suma ocho indicadores en un total de 0 a 100.</div>
+          </div>
+          <p>El punto no es el total sino <strong>cuántas columnas están encendidas</strong>. Comprarlo todo con una sola columna encendida es el error habitual, y aun con tres encendidas se compra por etapas. Escribe qué pasa cuando una condición se apaga —una caída que se recupera hasta el -55%, por ejemplo— antes de que ocurra.</p>
+
+          <h2 id="limits">8. Cuándo tener cuidado: límites y excepciones</h2>
+          <ul>
+            <li><strong>Las bandas extremas duran meses.</strong> En 2022 y 2026 el miedo de un dígito duró lo suficiente como para agotar a cualquiera que comprara con él. Reparte el dinero en el tiempo.</li>
+            <li><strong>No hay datos antes de 2018.</strong> No podemos saber qué leía el índice en los techos de 2013 y 2017: tres ciclos de evidencia para un cuarto.</li>
+            <li><strong>Algunos componentes y pesos no se divulgan.</strong> Un cambio del proveedor rompe la comparación con valores pasados.</li>
+            <li><strong>Las entradas sociales y de búsqueda se pueden manipular.</strong> Bots, campañas y publicidad distorsionan las lecturas de corto plazo.</li>
+            <li><strong>Desde los ETF, sentimiento y flujos se han separado.</strong> Las entradas institucionales sistemáticas pueden sostener el precio mientras el sentimiento es extremo.</li>
+            <li><strong>No lo traslades entre activos.</strong> Existen índices de altcoins y se comportan distinto; este es una medida de BTC.</li>
+          </ul>
+
+          <h2 id="faq">9. Preguntas frecuentes</h2>
+          <div class="faq-block">
+            <div class="faq-item">
+              <h3>¿Una lectura de 5 significa que el suelo está hecho?</h3>
+              <p>No. Un 5 significa que el miedo es extremo, y el 12 de febrero de 2026 un 5 fue seguido de precios más bajos. El índice no localiza un suelo; solo se convierte en evidencia cuando se lee junto a la caída, la línea de 200 semanas y medidas on-chain.</p>
+            </div>
+            <div class="faq-item">
+              <h3>¿Por qué el índice nunca llega a 90 en un techo?</h3>
+              <p>Porque mide la violencia del movimiento, no el nivel del precio. Cerca de un techo, la volatilidad cae y el impulso se aplana. El techo de 2021 leyó 75 y el de 2025, 71.</p>
+            </div>
+            <div class="faq-item">
+              <h3>¿Debo usar el valor diario o una media de varios días?</h3>
+              <p>Media para juzgar bandas, diario para detectar shocks. Un solo día cambia de banda en los bordes tipo 25/26. Vigilar cuántos días lleva una banda, más la dirección de la media de 7 días, evita casi todo el ruido.</p>
+            </div>
+            <div class="faq-item">
+              <h3>¿Puedo operar solo con el índice?</h3>
+              <p>No es aconsejable. Ninguno de los dos techos recientes dio una lectura de codicia extrema, y el miedo extremo puede durar meses. Mide una dimensión —el sentimiento—, así que combínalo con al menos una medida de precio y una on-chain.</p>
+            </div>
+          </div>
+
+          <h2 id="checklist">10. Qué comprobar ahora</h2>
+          <p>Catorce meses después del techo de octubre de 2025 el índice está atascado en miedo extremo de un dígito. Comprueba ① cuántos días lleva en esta banda, ② la caída desde el máximo (la <a href="/es/bottom.html#mdd">calculadora de MDD</a> la da directamente) y ③ si los indicadores on-chain están en niveles de suelo al mismo tiempo. Considera comprar por etapas solo cuando las tres coincidan; hasta entonces, mantén el plan.</p>
+          <div class="guide-cta"><a class="btn btn-sm" href="/es/bottom.html#bottom-score">Abrir la puntuación de similitud con el suelo →</a> <a class="btn btn-sm btn-ghost" href="/es/peak.html">Sobrecalentamiento y venta por etapas →</a> <a class="btn btn-sm btn-ghost" href="/es/strategies.html">Comparar ocho estrategias →</a></div>
+
+          <div class="disclaimer-box"><strong>Importante</strong> — Este artículo es análisis solo informativo y no una recomendación de compra o venta de ningún activo. El índice cambia a diario y las cifras de aquí son valores de referencia de registros públicos. Los criptoactivos pueden perder todo su valor; cada decisión es tuya.</div>
+
+          <div class="card card-quiet" style="margin-top:18px">
+            <h3>Nota del operador: lo que comprobamos nosotros</h3>
+            <p class="small muted mb-0">El Índice de Miedo y Codicia se actualiza una vez al día y puede quedar vacío los fines de semana. Cuando un valor no se puede obtener, este sitio muestra el último confirmado con la hora de confirmación. El 11 de diciembre de 2026 el índice leía 5 (miedo extremo) y el MVRV Z, -0.14; los usamos para comprobar si dos indicadores apuntan en el mismo sentido (infravalorado).</p>
+          </div>
+
+          <p class="article-foot-meta"><span class="upd">Última actualización: 2026-12-10</span><span>Solo como referencia educativa: no es asesoramiento financiero ni de inversión.</span></p>
+        </div>
+
+        <div class="related">
+          <h2>Lee a continuación</h2>
+          <div class="related-list"><a class="related-item" href="/es/guides/mvrv-z-score.html"><span>GUÍA 06</span><strong>MVRV Z-Score: cómo se calcula y cómo se lee</strong></a> <a class="related-item" href="/es/guides/btc-dominance.html"><span>GUÍA 12</span><strong>Dominancia de Bitcoin: cómo leer la rotación con BTC.D</strong></a> <a class="related-item" href="/es/guides/200-week-moving-average.html"><span>GUÍA 07</span><strong>La media móvil de 200 semanas, bien leída</strong></a> <a class="related-item" href="/es/guides/bitcoin-mdd-bear-market.html"><span>GUÍA 01</span><strong>MDD de Bitcoin: la caída y lo que exige recuperarla</strong></a> <a class="related-item" href="/es/bottom.html#bottom-score"><span>HERRAMIENTA</span><strong>Compruébalo junto a los demás indicadores de suelo</strong></a></div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="Contenido">
+          <h4>Contenido</h4>
+          <ul>
+            <li><a href="#what">1. Qué mide el índice</a></li>
+            <li><a href="#bands">2. Leer las bandas</a></li>
+            <li><a href="#history">3. Extremos anuales desde 2018</a></li>
+            <li><a href="#tops">4. En los techos, el índice nunca dijo «extremo»</a></li>
+            <li><a href="#stats">5. Qué comprobar antes de citar un backtest</a></li>
+            <li><a href="#how-to-use">6. Cuatro reglas de trabajo</a></li>
+            <li><a href="#combo">7. Una comprobación compuesta</a></li>
+            <li><a href="#limits">8. Cuándo tener cuidado</a></li>
+            <li><a href="#faq">9. Preguntas frecuentes</a></li>
+            <li><a href="#checklist">10. Qué comprobar ahora</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>Sentimiento más cifras</strong>
+          <p class="small muted mt-1 mb-0">El índice está junto a la caída, el MVRV y la línea de 200 semanas en una sola lista.</p>
+          <p class="mt-1 mb-0"><a href="/es/bottom.html#bottom-score">Abrir la puntuación de similitud →</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/es/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+        <p>Herramientas y guías gratuitas para leer el ciclo de Bitcoin en cifras. No es una señal de compra: es una calculadora para que decidas tú.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Herramientas</h4>
+        <ul>
+          <li><a href="/es/peak.html">Panel de techo</a></li>
+          <li><a href="/es/cashflow.html">Calculadora de flujo de caja</a></li>
+          <li><a href="/es/why-bitcoin.html">Por qué Bitcoin</a></li>
+          <li><a href="/es/strategies.html">Estrategias y backtest</a></li>
+          <li><a href="/es/halving.html">Halving y ciclo</a></li>
+          <li><a href="/es/altcoins.html">Top 30 altcoins</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Guías</h4>
+        <ul>
+          <li><a href="/es/guides/">Todas las guías</a></li>
+          <li><a href="/es/guides/bitcoin-mdd-bear-market.html">Caídas y mercados osos</a></li>
+          <li><a href="/es/guides/200-week-moving-average.html">Media móvil de 200 semanas</a></li>
+          <li><a href="/es/guides/fibonacci-retracement.html">Retroceso de Fibonacci</a></li>
+          <li><a href="/es/guides/halving-cycle-timing.html">Calendario del ciclo del halving</a></li>
+          <li><a href="/es/guides/profit-taking-playbook.html">Toma de beneficios por etapas</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">Solo información; no es asesoramiento de inversión. Los precios pueden ir con retraso o ser inexactos. © <span data-year>2026</span> BT Cycle. Todos los derechos reservados.</p>
+    <div class="footer-bottom"><span>Operador: Kim Chiyong · Datos: CoinGecko, alternative.me, mempool.space, Coinbase</span> <span><a href="/es/privacy.html">Privacidad</a> · <a href="/es/terms.html">Términos</a> · <a href="/es/about.html">Acerca de</a></span></div>
+  </div>
+</footer>
+<script src="../assets/js/common.js" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
+</body>
+</html>

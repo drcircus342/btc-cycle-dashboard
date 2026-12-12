@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate sitemap.xml for KO / EN / DE / JA from the pages that actually exist.
+"""Regenerate sitemap.xml for KO / EN / DE / JA / ES from the pages that actually exist.
 
   python3 tools/i18n/sitemap.py [--date 2026-12-12]
 """
@@ -9,7 +9,7 @@ import re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 BASE = "https://www.bitcyclelab.com"
-SKIP_DIRS = {"assets", "tools", "qa", "en", "de", "ja", ".git", ".github", "node_modules"}
+SKIP_DIRS = {"assets", "tools", "qa", "en", "de", "ja", "es", ".git", ".github", "node_modules"}
 
 PRIORITY = {
     "": ("daily", "1.0"),
@@ -31,7 +31,7 @@ PRIORITY = {
 def pages():
     """logical path -> set of languages that have the page"""
     out = {}
-    for lang in ("ko", "en", "de", "ja"):
+    for lang in ("ko", "en", "de", "ja", "es"):
         root = ROOT if lang == "ko" else os.path.join(ROOT, lang)
         if not os.path.isdir(root):
             continue
@@ -64,7 +64,7 @@ def main():
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for log in sorted(items, key=lambda p: (p != "", p)):
-        langs = [l for l in ("ko", "en", "de", "ja") if l in items[log]]
+        langs = [l for l in ("ko", "en", "de", "ja", "es") if l in items[log]]
         freq, prio = PRIORITY.get(log, ("monthly", "0.5"))
         for lang in langs:
             lines.append("  <url>")

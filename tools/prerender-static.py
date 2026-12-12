@@ -57,12 +57,15 @@ KO_REF = f"{AS_OF:%Y.%m.%d} 종가"
 EN_REF = f"{AS_OF:%b} {AS_OF.day}, {AS_OF.year} close"
 KO_STAMP = f"기준 데이터(마지막 성공값) · {KO_REF} 기준"
 EN_STAMP = f"Reference data (last successful value) · {EN_REF}"
+ES_MON = ["", "ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 DE_REF = f"{AS_OF:%d.%m.%Y} Schluss"
+ES_REF = f"{AS_OF.day} {ES_MON[AS_OF.month]} {AS_OF.year} cierre"
 JA_REF = f"{AS_OF.year}年{AS_OF.month}月{AS_OF.day}日 終値"
-REF = {"ko": KO_REF, "en": EN_REF, "de": DE_REF, "ja": JA_REF}
+REF = {"ko": KO_REF, "en": EN_REF, "de": DE_REF, "ja": JA_REF, "es": ES_REF}
 STAMP = {"ko": KO_STAMP, "en": EN_STAMP,
          "de": f"Referenzdaten (letzter bestätigter Wert) · Stand {DE_REF}",
-         "ja": f"基準データ（最後に取得できた値）・{JA_REF}時点"}
+         "ja": f"基準データ（最後に取得できた値）・{JA_REF}時点",
+         "es": f"Datos de referencia (último valor correcto) · cierre del {ES_REF}"}
 L10N = {
     "ko": {"marcap": "시가총액", "fdv": "FDV", "circ": "유통", "h24": "24시간", "d10": "10일",
            "vsath": "고점 대비", "trend": "10일 흐름", "days": "일", "month": "개월",
@@ -76,6 +79,9 @@ L10N = {
     "ja": {"marcap": "時価総額", "fdv": "FDV", "circ": "流通", "h24": "24時間", "d10": "10日",
            "vsath": "高値比", "trend": "10日の推移", "days": "日", "month": "か月",
            "monthsuf": "か月目", "upof30": "30銘柄中", "domworse": "高いほどアルトに不利"},
+    "es": {"marcap": "Capitalización", "fdv": "FDV", "circ": "circ", "h24": "24 h", "d10": "10 d",
+           "vsath": "vs ATH", "trend": "tendencia a 10 días", "days": "días", "month": "meses",
+           "monthsuf": "mes", "upof30": "suben de 30", "domworse": "cuanto más alta, peor para las altcoins"},
 }
 
 
@@ -87,7 +93,7 @@ def days_txt(n, lang):
     return f"{n:,} " + LANG_DAYS[lang]
 
 
-LANG_DAYS = {"en": "days", "de": "Tage", "ja": "日"}
+LANG_DAYS = {"en": "days", "de": "Tage", "ja": "日", "es": "días"}
 
 
 def fx_line(lang):
@@ -97,6 +103,8 @@ def fx_line(lang):
         return f"1 USD = {FX:,.0f} ₩ · laut CoinGecko-Kursen · Stand {DE_REF}"
     if lang == "ja":
         return f"1ドル = {FX:,.0f}ウォン・CoinGeckoのレート・{JA_REF}時点"
+    if lang == "es":
+        return f"₩{FX:,.0f} por USD · cotizaciones de CoinGecko · cierre del {ES_REF}"
     return f"₩{FX:,.0f} per USD · from CoinGecko quotes · {EN_REF}"
 
 
@@ -165,9 +173,9 @@ def spark_svg(series, label):
             % (lx_, ly_))
 
 
-RISK = {"meme": {"ko": "밈·고변동", "en": "meme · high vol", "de": "Meme · hohe Vola", "ja": "ミーム・高変動"},
-        "low-liq": {"ko": "유동성 낮음", "en": "thin liquidity", "de": "geringe Liquidität", "ja": "流動性が薄い"},
-        "high": {"ko": "고위험", "en": "high risk", "de": "hohes Risiko", "ja": "高リスク"}}
+RISK = {"meme": {"ko": "밈·고변동", "en": "meme · high vol", "de": "Meme · hohe Vola", "ja": "ミーム・高変動", "es": "meme · alta volatilidad"},
+        "low-liq": {"ko": "유동성 낮음", "en": "thin liquidity", "de": "geringe Liquidität", "ja": "流動性が薄い", "es": "liquidez baja"},
+        "high": {"ko": "고위험", "en": "high risk", "de": "hohes Risiko", "ja": "高リスク", "es": "alto riesgo"}}
 
 
 def alt_rows(lang):
@@ -305,7 +313,8 @@ def patch_altcoins(path, lang):
     basis_txt = "—"
     if b:
         basis_txt = {"ko": f"{b:%Y-%m-%d} 일봉", "en": f"{b:%b} {b.day}, {b.year} close",
-                     "de": f"{b.day}. {b.month}. {b.year} Schluss", "ja": f"{b.year}年{b.month}月{b.day}日 終値"}[lang]
+                     "de": f"{b.day}. {b.month}. {b.year} Schluss", "ja": f"{b.year}年{b.month}月{b.day}日 終値",
+                     "es": f"cierre del {b.day} {ES_MON[b.month]} {b.year}"}[lang]
     s = set_span(s, "altBasisFact", basis_txt)
     s = set_span(s, "altKpiUp", k["up"])
     s = set_span(s, "altKpiUpSub", L10N[lang]["upof30"])
@@ -318,7 +327,8 @@ def patch_altcoins(path, lang):
     s = set_span(s, "altStatusText", {"ko": f"기준 데이터 · {ALT.get('as_of_utc')} 갱신 · 저장된 스냅샷",
                                       "en": f"Saved snapshot · updated {ALT.get('as_of_utc')}",
                                       "de": f"Gespeicherter Snapshot · aktualisiert {ALT.get('as_of_utc')}",
-                                      "ja": f"保存されたスナップショット・{ALT.get('as_of_utc')} 更新"}[lang])
+                                      "ja": f"保存されたスナップショット・{ALT.get('as_of_utc')} 更新",
+                                      "es": f"Instantánea guardada · actualizada {ALT.get('as_of_utc')}"}[lang])
     s = set_span(s, "fxSource", fx_line(lang))
     open(path, "w", encoding="utf-8").write(s)
     return len(ALT["coins"][:30])
@@ -371,20 +381,23 @@ def patch_cycle_top(s, lang):
         "en": ["Bottom · cheap zone", "Cheap to neutral", "Neutral zone", "Sell-review zone", "Overheated zone"],
         "de": ["Boden · günstige Zone", "Günstig bis neutral", "Neutral", "Verkauf prüfen", "Überhitzt"],
         "ja": ["底値 · 割安ゾーン", "割安〜中立", "中立", "売却検討ゾーン", "過熱ゾーン"],
+        "es": ["Suelo · zona barata", "Barato a neutral", "Zona neutral", "Zona de revisar venta", "Zona de sobrecalentamiento"],
     }
     U6 = {"ko": f"6개 지표 중 초록 {0} · 공포·탐욕 확인 중", "en": "{0} of 6 green · loading Fear & Greed",
-          "de": "{0} von 6 grün · Fear &amp; Greed lädt", "ja": "6つ中{0}つが緑 · 恐怖強欲指数を読み込み中"}
-    NOWT = {"ko": "{0:,}일 · {1}%", "en": "{0:,} days · {1}%", "de": "{0:,} Tage · {1}%", "ja": "{0:,}日 · {1}%"}
-    MULT = {"ko": "배", "en": "x", "de": "×", "ja": "倍"}
+          "de": "{0} von 6 grün · Fear &amp; Greed lädt", "ja": "6つ中{0}つが緑 · 恐怖強欲指数を読み込み中",
+          "es": "{0} de 6 en verde · cargando Miedo y Codicia"}
+    NOWT = {"ko": "{0:,}일 · {1}%", "en": "{0:,} days · {1}%", "de": "{0:,} Tage · {1}%", "ja": "{0:,}日 · {1}%", "es": "{0:,} días · {1}%"}
+    MULT = {"ko": "배", "en": "x", "de": "×", "ja": "倍", "es": "×"}
     WHERE = {
         "ko": ("지지선 아래", "지지선~추세선 사이", "추세선 위", "과열권"),
         "en": ("below the Low line", "between Low and trend", "above the trend line", "overheated"),
         "de": ("unter der Low-Linie", "zwischen Low und Trend", "über der Trendlinie", "überhitzt"),
         "ja": ("サポート線の下", "サポート線とトレンド線の間", "トレンド線の上", "過熱圏"),
+        "es": ("por debajo de la línea Low", "entre Low y la tendencia", "por encima de la línea de tendencia", "sobrecalentado"),
     }
-    LOWL = {"ko": "지지선 {0:.2f}배", "en": "Low {0:.2f}x", "de": "Low {0:.2f}×", "ja": "サポート線 {0:.2f}倍"}
-    MODL = {"ko": "추세선 1.00배", "en": "Trend 1.00x", "de": "Trend 1.00×", "ja": "トレンド線 1.00倍"}
-    LOWD = {"ko": "%Y.%m.%d", "en": "%b %-d, %Y", "de": "%d.%m.%Y", "ja": "%Y年%-m月%-d日"}
+    LOWL = {"ko": "지지선 {0:.2f}배", "en": "Low {0:.2f}x", "de": "Low {0:.2f}×", "ja": "サポート線 {0:.2f}倍", "es": "Low {0:.2f}x"}
+    MODL = {"ko": "추세선 1.00배", "en": "Trend 1.00x", "de": "Trend 1.00×", "ja": "トレンド線 1.00倍", "es": "Tendencia 1.00x"}
+    LOWD = {"ko": "%Y.%m.%d", "en": "%b %-d, %Y", "de": "%d.%m.%Y", "ja": "%Y年%-m月%-d日", "es": "d MMM YYYY"}
     txt = ZONE[lang]
     css = ["green", "green", "yellow", "orange", "red"]
     i = 0 if avg < 0.5 else 1 if avg < 1.25 else 2 if avg < 1.75 else 3 if avg < 2.5 else 4
@@ -431,7 +444,8 @@ def patch_cycle_top(s, lang):
     low_dt = dt.date.fromisoformat(low_iso)
     s = set_span(s, "tlLow", usd(low_p))
     s = set_span(s, "tlLowDate", {"ko": f"{low_dt:%Y.%m.%d}", "en": f"{low_dt:%b} {low_dt.day}, {low_dt.year}",
-                                  "de": f"{low_dt:%d.%m.%Y}", "ja": f"{low_dt.year}年{low_dt.month}月{low_dt.day}日"}[lang])
+                                  "de": f"{low_dt:%d.%m.%Y}", "ja": f"{low_dt.year}年{low_dt.month}月{low_dt.day}日",
+                                  "es": f"{low_dt.day} {ES_MON[low_dt.month]} {low_dt.year}"}[lang])
     s = set_span(s, "tlLowMdd", f"{(low_p / ATH - 1) * 100:+.1f}%".replace("-", "−"))
     return s
 
@@ -455,7 +469,8 @@ def patch_index(path, lang):
     s = set_span(s, "dataStatusText", STAMP[lang])
     s = set_span(s, "cycSrcDate", {"ko": f"{AS_OF:%Y.%m.%d}", "en": f"{AS_OF:%b} {AS_OF.day}, {AS_OF.year}",
                                    "de": f"{AS_OF.day}. {AS_OF.month}. {AS_OF.year}",
-                                   "ja": f"{AS_OF.year}年{AS_OF.month}月{AS_OF.day}日"}[lang])
+                                   "ja": f"{AS_OF.year}年{AS_OF.month}月{AS_OF.day}日",
+                                   "es": f"{AS_OF.day} {ES_MON[AS_OF.month]} {AS_OF.year}"}[lang])
     s = patch_cycle_top(s, lang)
     s = re.sub(r'(data-cyc-badge="ma200w">).*?(</)', lambda m: m.group(1) + (f"{R200:.2f}배" if ko else f"{R200:.2f}×") + m.group(2), s)
     s = re.sub(r'(data-cyc-badge="mayer">).*?(</)', lambda m: m.group(1) + (f"{MAYER:.2f}배" if ko else f"{MAYER:.2f}×") + m.group(2), s)
@@ -474,7 +489,8 @@ def patch_bottom(path, lang):
     s = set_span(s, "athRefAt", REF[lang])
     s = set_span(s, "bsUpdated", {"ko": f"{NOW:%Y.%m.%d %H:%M} 갱신", "en": "updated " + NOW.strftime("%b %d, %H:%M"),
                                   "de": "aktualisiert " + NOW.strftime("%d.%m., %H:%M"),
-                                  "ja": NOW.strftime("%m/%d %H:%M") + " 更新"}[lang])
+                                  "ja": NOW.strftime("%m/%d %H:%M") + " 更新",
+                                  "es": "actualizado " + NOW.strftime("%d/%m, %H:%M")}[lang])
     s = set_span(s, "bsFresh", STAMP[lang])
     s = set_span(s, "cycleRefAt", REF[lang])
     s = set_span(s, "fxSource", fx_line(lang))
@@ -497,6 +513,8 @@ def patch_bottom(path, lang):
                ["Mayer Multiple (200-Tage-MA)"], f"{MAYER:.2f}×"),
         "ja": (["200週移動平均の倍率", "200週移動平均"], f"{R200:.2f}倍",
                ["マイヤー・マルチプル（200日MA）", "マイヤー・マルチプル"], f"{MAYER:.2f}倍"),
+        "es": (["Múltiplo de la media móvil de 200 semanas", "media móvil de 200 semanas"], f"{R200:.2f}×",
+               ["Mayer Multiple (MM de 200 días)"], f"{MAYER:.2f}×"),
     }
     m1, v1, m2, v2 = LBL[lang]
     for cand in m1:
@@ -578,6 +596,10 @@ PEAK_TXT = {
            "coverage": "反映 {n}/7 · 未入力 {miss} は計算から除外",
            "warn": "一部: {n}/7指標 — 過去の天井（7指標）と直接は比較できません",
            "badge": "自動 {n} · 入力 0 · 未入力 {miss}", "minn": "{n}/7指標"},
+    "es": {"pts": " pts", "auto_ph": "auto", "auto_tag": "Auto",
+           "coverage": "Usando {n}/7 · {miss} sin definir, excluidos",
+           "warn": "Parcial: {n}/7 métricas — no comparable directamente con los techos históricos de 7 métricas",
+           "badge": "Auto {n} · introducido 0 · sin definir {miss}", "minn": "{n}/7 métricas"},
 }
 PEAK_BAND_TXT = {
     "de": {
@@ -592,12 +614,19 @@ PEAK_BAND_TXT = {
         "band_65": ("過熱入り", "過熱の組み合わせが形成されつつあります。段階的な売却計画を見直す局面です。"),
         "band_101": ("天井警戒", "過去の天井で見られた過熱の組み合わせに近い状態です。ただし天井を確定するシグナルではありません。"),
     },
+    "es": {
+        "band_25": ("Suelo / acumulación", "Casi ninguna señal de sobrecalentamiento. Esto se parece más a un debate de suelo que de techo."),
+        "band_45": ("Neutral / avanzando", "Algunos indicadores se están calentando. Es pronto para llamarlo señal de techo."),
+        "band_65": ("Empieza el sobrecalentamiento", "Se está formando una combinación sobrecalentada. Es momento de revisar tu plan de venta por etapas."),
+        "band_101": ("Zona de aviso de techo", "Similar a las combinaciones sobrecalentadas de techos pasados, pero no una confirmación de techo."),
+    },
 }
 for _b in PEAK_BANDS:
     PEAK_TXT["ko"]["band_" + str(_b[0])] = (_b[2], _b[3])
     PEAK_TXT["en"]["band_" + str(_b[0])] = (_b[4], _b[5])
     PEAK_TXT["de"]["band_" + str(_b[0])] = PEAK_BAND_TXT["de"]["band_" + str(_b[0])]
     PEAK_TXT["ja"]["band_" + str(_b[0])] = PEAK_BAND_TXT["ja"]["band_" + str(_b[0])]
+    PEAK_TXT["es"]["band_" + str(_b[0])] = PEAK_BAND_TXT["es"]["band_" + str(_b[0])]
 
 
 def clampv(n, a, b):
@@ -642,6 +671,7 @@ def patch_peak_indicators(s, ko, lang=None):
         "en": f"Auto {Z:.2f} (MVRV Z-Score) · {dot} close",
         "de": f"Autom. Wert {Z:.2f} (MVRV Z-Score) · Schluss {DE_REF}",
         "ja": f"自動取得 {Z:.2f}（MVRV Zスコア）・{JA_REF}",
+        "es": f"Auto {Z:.2f} (MVRV Z-Score) · cierre del {ES_REF}",
     }[lang])
     if PUELL is not None:
         vals["puell"] = (f"{PUELL:.2f}", {
@@ -649,18 +679,21 @@ def patch_peak_indicators(s, ko, lang=None):
             "en": f"Auto {PUELL:.2f} (Puell) · miner revenue ÷ prior 365-day mean · {puell_dot:%Y.%m.%d} data",
             "de": f"Autom. Wert {PUELL:.2f} (Puell) · Miner-Erlös ÷ Durchschnitt der letzten 365 Tage · Stand {puell_dot:%d.%m.%Y}",
             "ja": f"自動取得 {PUELL:.2f}（Puell）・採掘者の収益 ÷ 直近365日平均・{puell_dot.year}年{puell_dot.month}月{puell_dot.day}日時点",
+            "es": f"Auto {PUELL:.2f} (Puell) · ingresos de mineros ÷ media de los 365 días previos · datos a {puell_dot.day} {ES_MON[puell_dot.month]} {puell_dot.year}",
         }[lang])
     vals["pi"] = (f"{PI_RATIO:.2f}", {
         "ko": f"자동 조회 {PI_RATIO:.2f} · Pi 스프레드 {PI:.1f}% · {dot} 종가 기준",
         "en": f"Auto {PI_RATIO:.2f} · Pi spread {PI:.1f}% · {dot} close",
         "de": f"Autom. Wert {PI_RATIO:.2f} · Pi-Spanne {PI:.1f}% · Schluss {DE_REF}",
         "ja": f"自動取得 {PI_RATIO:.2f}・Piスプレッド {PI:.1f}%・{JA_REF}",
+        "es": f"Auto {PI_RATIO:.2f} · diferencial Pi {PI:.1f}% · cierre del {ES_REF}",
     }[lang])
     vals["ma"] = (f"{R200:.2f}", {
         "ko": f"200주선 ${MA200W:,.0f} · 자동 계산(CoinMetrics 1,400일선) · 3배 이상 과열",
         "en": f"200-week MA ${MA200W:,.0f} · computed (CoinMetrics 1,400-day) · 3× or more = overheated",
         "de": f"200-Wochen-MA ${MA200W:,.0f} · berechnet (CoinMetrics 1,400 Tage) · 3× oder mehr = überhitzt",
         "ja": f"200週移動平均 ${MA200W:,.0f}・自動計算（CoinMetrics 1,400日）・3倍以上で過熱",
+        "es": f"MM de 200 semanas ${MA200W:,.0f} · calculado (CoinMetrics, 1.400 días) · 3× o más = sobrecalentado",
     }[lang])
     if NUPL is not None:
         vals["nupl"] = (f"{NUPL:.3f}", {
@@ -668,6 +701,7 @@ def patch_peak_indicators(s, ko, lang=None):
             "en": f"Auto {NUPL:.3f} (NUPL = 1 − 1/MVRV) · {dot} close",
             "de": f"Autom. Wert {NUPL:.3f} (NUPL = 1 − 1/MVRV) · Schluss {DE_REF}",
             "ja": f"自動取得 {NUPL:.3f}（NUPL = 1 − 1/MVRV）・{JA_REF}",
+            "es": f"Auto {NUPL:.3f} (NUPL = 1 − 1/MVRV) · cierre del {ES_REF}",
         }[lang])
     if FUNDING is not None:
         vals["funding"] = (f"{FUNDING:.4f}", {
@@ -675,6 +709,7 @@ def patch_peak_indicators(s, ko, lang=None):
             "en": f"Auto {FUNDING:.4f}% (OKX 8h) · {annual:.1f}% annualized",
             "de": f"Autom. Wert {FUNDING:.4f}% (OKX 8h) · {annual:.1f}% p. a.",
             "ja": f"自動取得 {FUNDING:.4f}%（OKX 8時間）・年率 {annual:.1f}%",
+            "es": f"Auto {FUNDING:.4f}% (OKX 8 h) · {annual:.1f}% anualizado",
         }[lang])
 
     for ind_id, (val, hint) in vals.items():
@@ -693,7 +728,8 @@ def patch_peak_indicators(s, ko, lang=None):
                    '<div class="pk-ind" data-ind="%s">' % ind_id, s, count=1)
     s = set_text(s, "auto-ma", (f"자동값 {R200:.2f}배" if ko else
                                 f"Auto {R200:.2f}×" if lang == "en" else
-                                f"Auto {R200:.2f}×" if lang == "de" else f"自動 {R200:.2f}倍"))
+                                f"Auto {R200:.2f}×" if lang == "de" else
+                                f"Auto {R200:.2f}×" if lang == "es" else f"自動 {R200:.2f}倍"))
 
     # 점수 카드(정적 값)
     s = set_text(s, "pkScore", score)
@@ -751,13 +787,17 @@ def patch_halving(path, lang):
     s = set_span(s, "hvExDday", f"D-{DAYS_H5:,}")
     s = set_span(s, "hvSinceDays", days_txt(DAYS_H4, lang))
     s = set_span(s, "hvSinceMonths", {"ko": f"{MONTHS_H4:.1f}개월차", "en": f"month {MONTHS_H4:.1f}",
-                                      "de": f"Monat {MONTHS_H4:.1f}", "ja": f"{MONTHS_H4:.1f}か月目"}[lang])
+                                      "de": f"Monat {MONTHS_H4:.1f}", "ja": f"{MONTHS_H4:.1f}か月目",
+                                      "es": f"mes {MONTHS_H4:.1f}"}[lang])
     s = set_span(s, "hvNowMonth", {"ko": f"{MONTHS_H4:.1f}개월", "en": f"{MONTHS_H4:.1f} months",
-                                   "de": f"{MONTHS_H4:.1f} Monate", "ja": f"{MONTHS_H4:.1f}か月"}[lang])
+                                   "de": f"{MONTHS_H4:.1f} Monate", "ja": f"{MONTHS_H4:.1f}か月",
+                                   "es": f"{MONTHS_H4:.1f} meses"}[lang])
     s = set_span(s, "cycNow", {"ko": f"{MONTHS_H4:.1f}개월차", "en": f"{MONTHS_H4:.1f} months",
-                               "de": f"{MONTHS_H4:.1f} Monate", "ja": f"{MONTHS_H4:.1f}か月"}[lang])
+                               "de": f"{MONTHS_H4:.1f} Monate", "ja": f"{MONTHS_H4:.1f}か月",
+                               "es": f"{MONTHS_H4:.1f} meses"}[lang])
     s = set_span(s, "hvBlockEst", {"ko": "2028.04.13 · D-491 (블록 보정)", "en": "2028.04.13 · D-491 (block-adjusted)",
-                                   "de": "13.04.2028 · D-491 (blockkorrigiert)", "ja": "2028.04.13 · D-491（ブロック補正）"}[lang])
+                                   "de": "13.04.2028 · D-491 (blockkorrigiert)", "ja": "2028.04.13 · D-491（ブロック補正）",
+                                   "es": "2028.04.13 · D-491 (ajustado por bloques)"}[lang])
     s = s.replace("현재 낙폭</span><span class=\"down\">-67.6%", "사이클 최저가 기준 낙폭</span><span class=\"down\">-67.6%")
     s = s.replace(">Current drawdown<", ">Drawdown at cycle low<")
     s = s.replace("963일 · 약 31.6개월", f"{DAYS_H4:,}일 · 약 {MONTHS_H4:.1f}개월")
@@ -780,7 +820,7 @@ def main():
     patch_peak(os.path.join(ROOT, "en/peak.html"), "en")
     patch_halving(os.path.join(ROOT, "halving.html"), "ko")
     patch_halving(os.path.join(ROOT, "en/halving.html"), "en")
-    for code in ("de", "ja"):
+    for code in ("de", "ja", "es"):
         patch_altcoins(os.path.join(ROOT, code, "altcoins.html"), code)
         patch_index(os.path.join(ROOT, code, "index.html"), code)
         patch_bottom(os.path.join(ROOT, code, "bottom.html"), code)

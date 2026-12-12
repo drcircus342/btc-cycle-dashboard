@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>Mapa de calor de la media móvil de 200 semanas y Mayer Multiple | BT Cycle</title>
+<meta name="description" content="Qué promedia la media móvil de 200 semanas, un mapa de calor de cada ruptura por debajo, en qué se diferencia el Mayer Multiple y por qué es un marcador de zona y no una señal.">
+<meta name="author" content="Chiyong Kim | BitCycleLab">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/es/guides/200-week-moving-average.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/200-week-moving-average.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/200-week-moving-average.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/200-week-moving-average.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/200-week-moving-average.html">
+<link rel="alternate" hreflang="es" href="https://www.bitcyclelab.com/es/guides/200-week-moving-average.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/200-week-moving-average.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="La media móvil de 200 semanas de Bitcoin, bien leída">
+<meta property="og:description" content="Qué promedia la media móvil de 200 semanas, un mapa de calor de cada ruptura por debajo, en qué se diferencia el Mayer Multiple y por qué es un marcador de zona y no una señal.">
+<meta property="og:url" content="https://www.bitcyclelab.com/es/guides/200-week-moving-average.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="La media móvil de 200 semanas de Bitcoin, bien leída">
+<meta name="twitter:description" content="Qué promedia la media móvil de 200 semanas, un mapa de calor de cada ruptura por debajo, en qué se diferencia el Mayer Multiple y por qué es un marcador de zona y no una señal.">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "The Bitcoin 200-week moving average, read properly",
+      "description": "Qué promedia la media móvil de 200 semanas, un mapa de calor de cada ruptura por debajo, en qué se diferencia el Mayer Multiple y por qué es un marcador de zona y no una señal.",
+      "inLanguage": "es",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-10",
+      "author": {
+        "@type": "Person",
+        "name": "Chiyong Kim",
+        "url": "https://www.bitcyclelab.com/es/about.html",
+        "jobTitle": "BitCycleLab operator"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BT Cycle"
+      },
+      "mainEntityOfPage": "https://www.bitcyclelab.com/es/guides/200-week-moving-average.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.bitcyclelab.com/es/#website",
+        "name": "BT Cycle",
+        "url": "https://www.bitcyclelab.com/es/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/es/guides/200-week-moving-average.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://www.bitcyclelab.com/es/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The Bitcoin 200-week moving average, read properly",
+          "item": "https://www.bitcyclelab.com/es/guides/200-week-moving-average.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.bitcyclelab.com/es/guides/200-week-moving-average.html#faq",
+      "inLanguage": "es",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the 200-week moving average support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a reference zone, not support. It held briefly in 2015 and 2020, but from August 2022 to March 2023 price stayed below it for about 30 weeks and went more than 30% below at the worst point. \"Buy on the touch\" lost heavily in 2022."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What multiple marks a top?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no fixed number. The peaks printed about 15× in 2017, 3.8× in 2021 and 2.31× in 2025. Higher means more stretched, but the ceiling has fallen each cycle, so a fixed \"sell at 3×\" rule did not work in the last two."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is this different from the Mayer Multiple?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The window: 1,400 days versus 200 days. The 200-week multiple places the price within the whole cycle, the Mayer Multiple measures six to seven months of heat. Their thresholds differ too — 3× versus 2.4× for overheated."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is buying below the 200-week line always profitable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It usually worked in the past, but the sample is about three episodes and the statistic counts overlapping weeks. In 2022 price fell another 30% below the line and took more than a year to recover. Buy in stages, with money you can leave alone."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/es/"><span class="brand-mark" aria-hidden="true">₿</span>BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="Menú principal">
+      <a href="/es/">Panel</a>
+      <a href="/es/bottom.html">Suelo</a>
+      <a href="/es/peak.html">Techo</a>
+      <a href="/es/halving.html">Halving</a>
+      <a href="/es/strategies.html">Estrategias</a>
+      <a href="/es/altcoins.html">Altcoins</a>
+      <a href="/es/cashflow.html">Flujo de caja</a>
+      <a href="/es/why-bitcoin.html">Por qué Bitcoin</a>
+      <a href="/es/guides/">Guías</a>
+      <a href="/es/about.html">Acerca de</a>
+      <a href="/contact.html">Contacto</a>
+    </nav>
+    <div class="lang-switch" aria-label="Idioma"><a href="https://www.bitcyclelab.com/guides/200-week-moving-average.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/guides/200-week-moving-average.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/guides/200-week-moving-average.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="https://www.bitcyclelab.com/ja/guides/200-week-moving-average.html" hreflang="ja" lang="ja" aria-label="日本語">JA</a><a href="https://www.bitcyclelab.com/es/guides/200-week-moving-average.html" hreflang="es" lang="es" aria-label="Español" aria-current="true" class="is-active">ES</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">Análisis técnico</span>
+          <h1>La media móvil de 200 semanas de Bitcoin, bien leída</h1>
+          <div class="article-meta"><span><a class="article-author" href="/es/about.html">Chiyong Kim | BitCycleLab</a></span><span>·</span> <time datetime="2026-12-09">9 de diciembre de 2026</time><span>·</span> <span>Unos 11 minutos</span></div>
+          <p class="article-updated">Última actualización: 2026-12-10</p>
+          <p class="article-note-line">Solo como referencia educativa: no es asesoramiento financiero ni de inversión.</p>
+        </header>
+
+        <div class="article-body">
+          <p>La media móvil de 200 semanas de Bitcoin es <strong>la media de 200 cierres semanales</strong>, unos tres años y diez meses de precio: la línea más lenta del gráfico. Pon el gráfico en semanal y la media en 200 y la verás. Lo difícil es la interpretación. Tocar la línea se vende como una compra única por ciclo, pero en el registro real el precio ha cruzado por debajo muchas veces, a veces durante meses y a veces un 30%. Esta guía cubre la aritmética, los múltiplos que se usan para leer la distancia, todas las rupturas pasadas y la lectura que no se puede sacar de ella.</p>
+
+          <div class="guide-cta"><a class="btn btn-sm" href="/es/bottom.html#bottom-score">Ver el múltiplo de hoy →</a> <a class="btn btn-sm btn-ghost" href="/es/bottom.html#mdd">Abrir la calculadora de MDD →</a> <a class="btn btn-sm btn-ghost" href="/es/peak.html">Puntuación de sobrecalentamiento →</a></div>
+
+          <h2 id="what">1. Qué promedia la línea</h2>
+          <p>La media móvil de 200 semanas es la media simple de los últimos 200 cierres semanales. 200 semanas son 1.400 días, unos tres años y diez meses: casi exactamente un ciclo de halving. Por eso limpia el ruido de corto plazo y muestra el precio central de todo el ciclo. En diciembre de 2026 la línea está cerca de <strong>$68,500</strong> y sigue subiendo despacio.</p>
+          <blockquote>
+            <p>MM 200 semanas = suma de los últimos 200 cierres semanales ÷ 200</p>
+          </blockquote>
+          <p>Hay una propiedad que importa más que ninguna otra: <strong>cada semana sale el cierre de hace 200 semanas y entra el cierre de esta semana.</strong> El cambio semanal es, por tanto:</p>
+          <blockquote>
+            <p>Cambio semanal = (cierre de esta semana − cierre de hace 200 semanas) ÷ 200</p>
+          </blockquote>
+          <p>En diciembre de 2026 el cierre que sale es de principios de 2023, alrededor de $25,000. Si el cierre de esta semana es $46,000, la línea sube (46,000 − 25,000) ÷ 200 = <strong>$105</strong> en una semana, y unos <strong>$5,460</strong> al año a ese ritmo. Compruébalo al revés: el precio puede quedarse quieto en $46,000 mientras la línea sube de $68,500 hacia $70,000. Desde 2020 la línea prácticamente nunca ha bajado.</p>
+          <div class="callout">
+            <h3>La trampa que esto crea</h3>
+            <p>Como la línea sube, <strong>el precio puede quedar por debajo de ella sin caer.</strong> «Compra cuando el precio toque la línea» puede activarse con el precio plano. La mitad de la razón por la que la línea parece soporte es esta subida mecánica, y el mismo mecanismo puede poner fin a una «ruptura» sin ningún rebote.</p>
+          </div>
+
+          <h2 id="multiple">2. Leerla como múltiplo: 0.69× y 2.31×</h2>
+          <p>En un gráfico lineal, quince años de una subida por cien aplanan el rango reciente y distorsionan la distancia. Por eso se usa el <strong>precio ÷ MM de 200 semanas</strong>, el múltiplo de 200 semanas.</p>
+          <blockquote>
+            <p>Múltiplo de 200 semanas = precio ÷ media móvil de 200 semanas</p>
+          </blockquote>
+          <p>Ejemplo resuelto: el 10 de diciembre de 2026 la línea está en <strong>$68,544</strong> y el precio en $47,010 → 47,010 ÷ 68,544 = <strong>0.69×</strong>. La distancia por debajo de la línea es 1 − 0.69 = <strong>-31%</strong>. Si el precio fuera $150,000, el múltiplo sería 2.31×, y 2.31× es exactamente lo que había en el máximo de octubre de 2025, $126,080.</p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">Múltiplo de 200 semanas en cada techo de ciclo</caption>
+              <thead>
+                <tr><th scope="col">Punto</th><th scope="col">Precio</th><th scope="col">Múltiplo 200 semanas</th><th scope="col">Qué vino después</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Techo de diciembre de 2017</td><td>$19,783</td><td>Unas 15×</td><td>-84% en diciembre de 2018</td></tr>
+                <tr><td>Techo de noviembre de 2021</td><td>$69,000</td><td>Unas 3.8×</td><td>-78% en noviembre de 2022</td></tr>
+                <tr><td>Techo de octubre de 2025</td><td>$126,080</td><td>2.31×</td><td>-67.6% hasta ahora</td></tr>
+                <tr class="is-current"><td>10 de diciembre de 2026</td><td>$47,010</td><td>0.69×</td><td>31% por debajo de la línea</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">Los múltiplos se mueven con el valor de la propia línea y con el exchange y el corte semanal que uses; cabe esperar unos puntos porcentuales de diferencia entre fuentes.</div>
+          </div>
+          <p>El extremo superior de esta tabla bajó tres ciclos seguidos: 15× → 3.8× → 2.31×. El extremo inferior es igual de importante. En diciembre de 2018 el precio tocó la línea (unas 1×) y giró; en 2022 se fue más de un 30% por debajo. El suelo no es fijo, así que «por debajo de 1× está el suelo» fue, en 2022, una regla que te pedía aguantar otra caída del 30%.</p>
+
+          <h2 id="history">3. Todas las rupturas por debajo de la línea</h2>
+          <p>En cierres semanales, cerca del 9% de todas las semanas han cerrado por debajo de la media de 200 semanas, y esas semanas se agrupan en unos pocos episodios.</p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">Episodios en que Bitcoin cerró por debajo de su media móvil de 200 semanas</caption>
+              <thead>
+                <tr><th scope="col">Periodo</th><th scope="col">Duración</th><th scope="col">Ruptura más profunda</th><th scope="col">Resultado</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2015</td><td>Dos rachas de 2-3 semanas</td><td>Dentro del -2%</td><td>Fin del oso y después un rebote</td></tr>
+                <tr><td>Diciembre de 2018</td><td>Prácticamente un roce</td><td>A la altura de la línea</td><td>El mínimo pasó sin una ruptura real</td></tr>
+                <tr><td>Marzo de 2020</td><td>1 semana</td><td>Un -3%</td><td>Crac del COVID, recuperado en semanas</td></tr>
+                <tr><td>Junio-julio de 2022</td><td>Unas 6 semanas</td><td>Zona del -20%</td><td>Antesala de más caídas</td></tr>
+                <tr><td>Ago 2022 – mar 2023</td><td>Unas 30 semanas</td><td>Más del -30%</td><td>La ruptura más larga y profunda registrada</td></tr>
+                <tr><td>2.º semestre de 2023</td><td>Tres rachas de 2-6 semanas</td><td>Dentro del -7%</td><td>Rupturas cortas repetidas</td></tr>
+                <tr class="is-current"><td>2026</td><td>Varias</td><td>Dos dígitos por debajo en el mínimo de noviembre</td><td>En curso</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">Cierres semanales. La posición de la línea y el tamaño de cada ruptura varían un poco según el exchange usado.</div>
+          </div>
+          <p>De aquí salen tres cosas.</p>
+          <ul>
+            <li><strong>La línea no garantiza un suelo.</strong> De agosto de 2022 a marzo de 2023 el precio se quedó por debajo unas 30 semanas y llegó a estar más de un 30% por debajo en el peor momento. Quien compró «porque es la línea» esperó meses.</li>
+            <li><strong>Las rupturas cortas son frecuentes.</strong> Las de 2015, 2020 y 2023 terminaron en semanas. El problema es que no hay forma de distinguir los dos tipos por adelantado.</li>
+            <li><strong>El mínimo de 2018 es el único caso de soporte que todos citan</strong>: un roce y un giro marginales. Un ejemplo se convirtió en regla, y la regla en «la de 200 semanas nunca se rompe».</li>
+          </ul>
+
+          <h2 id="why">4. Por qué se hizo famosa, y la trampa estadística</h2>
+          <p>Porque funcionó, visto en retrospectiva. Comprar por debajo de la línea y esperar un año solía dar un precio más alto, y algunos análisis sitúan el resultado mediano cerca del doble. Pero esa estadística cuenta cierres semanales que se solapan por días, no sucesos independientes. Lo que de verdad se ha probado son un puñado de episodios en tres periodos distintos: una muestra de menos de cinco.</p>
+          <p>La segunda trampa es la <strong>supervivencia</strong>. La estadística solo se sostiene porque Bitcoin sobrevivió. En 2014 existían decenas de activos estructuralmente parecidos y la mayoría desapareció. Sus resultados de «comprar por debajo de la de 200 semanas» no están en la muestra.</p>
+
+          <h2 id="mayer">5. No es lo mismo que el Mayer Multiple</h2>
+          <p>El <strong>Mayer Multiple</strong> divide el precio entre la media de 200 <em>días</em>. La línea de 200 semanas cubre tres años y diez meses; la de 200 días, seis o siete meses. Por eso el Mayer Multiple se mueve mucho más rápido y usa umbrales distintos.</p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">Múltiplo de 200 semanas comparado con el Mayer Multiple</caption>
+              <thead>
+                <tr><th scope="col">Medida</th><th scope="col">Múltiplo 200 semanas</th><th scope="col">Mayer Multiple (200 días)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Ventana de promedio</td><td>1.400 días</td><td>200 días</td></tr>
+                <tr><td>Sobrecalentado</td><td>3× o más (15× en 2017)</td><td>2.4× o más</td></tr>
+                <tr><td>Barato</td><td>Por debajo de 1×</td><td>0.8× o menos</td></tr>
+                <tr><td>10 de diciembre de 2026</td><td>0.69×</td><td>0.67×</td></tr>
+                <tr><td>Uso</td><td>Posición en todo el ciclo</td><td>Calor o frío de corto plazo</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">El Mayer Multiple es la medida de Trace Mayer, con 2.4× como umbral de sobrecalentamiento desde hace años.</div>
+          </div>
+          <p>Que las dos lecturas estén bajas a la vez —como ahora— significa que las medias larga y corta coinciden en que el precio está por debajo de su tendencia. Es poco habitual, pero no marca un giro: la misma combinación se mantuvo meses en 2022.</p>
+
+          <h2 id="how-to-use">6. Usarla en la práctica</h2>
+          <h3>① Un marcador de zona, no una señal de compra</h3>
+          <p>Estar por debajo de la línea no significa «barato»; significa «históricamente poco habitual». Cuenta con que la zona dure 30 semanas. Contar las <strong>semanas por debajo de la línea</strong> es más útil que el roce en sí: la semana dos y la semana treinta son situaciones distintas.</p>
+          <h3>② Anotar profundidad y duración juntas</h3>
+          <p>Anota si la ruptura es del -5% o del -30%, y si es la semana dos o la treinta. El <a href="/es/guides/bitcoin-mdd-bear-market.html">MDD</a> mide la profundidad desde el máximo; la ruptura de 200 semanas mide lo poco habitual de esa caída frente a la media. Juntos separan «poco profundo pero largo» de «corto y violento».</p>
+          <h3>③ Mantener el contado y el apalancamiento separados</h3>
+          <p>Usar esta línea como motivo para apalancarse es peligroso. En una ruptura tipo 2022 la liquidación llega primero y la recuperación después. Un producto de 3× se borra con un -33%, así que una ruptura del -30% ya está fuera de su rango de supervivencia. Comprar al contado por etapas y entrar con apalancamiento pueden usar la misma señal y acabar en sitios opuestos.</p>
+          <h3>④ Vigilar la pendiente</h3>
+          <p>Si la línea sube, el mismo precio da un múltiplo menor el mes que viene. Si se aplana, recuperar el múltiplo depende por completo del precio. En 2026 la línea sigue subiendo, pero con menos pendiente que en 2021.</p>
+          <h3>⑤ Llevar un registro de cinco columnas</h3>
+          <p>Fecha / precio / MM 200 semanas / múltiplo / semanas por debajo. Dos filas lo resumen: 21 de noviembre de 2026 (precio $55,149, 0.81×, semana 3) y 5 de diciembre de 2026 (precio $40,832, 0.60×, semana 7). El múltiplo empeoró mientras la línea subía unos $280; un registro hace visible algo que una sola cifra no puede.</p>
+
+          <h2 id="limits">7. Límites y excepciones</h2>
+          <ul>
+            <li><strong>La muestra es de unas cinco.</strong> Bitcoin apenas tiene quince años, así que solo tres osos han puesto a prueba esta línea.</li>
+            <li><strong>Las definiciones varían.</strong> Los cierres del exchange y los cortes semanales mueven la línea unos puntos porcentuales.</li>
+            <li><strong>Va con retraso.</strong> Una media de cuatro años describe lo que ya pasó; no anuncia un giro.</li>
+            <li><strong>Su propia subida crea señales.</strong> Un mercado plano puede producir una «ruptura», así que «el precio cayó a través de la línea» puede ser una descripción equivocada.</li>
+            <li><strong>Los ETF pueden cambiar la comparación.</strong> Las entradas institucionales pueden mantener el precio por encima de la media más tiempo de lo que sugiere la muestra antigua.</li>
+            <li><strong>No se transfiere.</strong> Las estadísticas vienen de la estructura de precios temprana de un activo en crecimiento.</li>
+          </ul>
+
+          <h2 id="faq">8. Preguntas frecuentes</h2>
+          <div class="faq-block">
+            <div class="faq-item">
+              <h3>¿La media móvil de 200 semanas es un soporte?</h3>
+              <p>Es una zona de referencia, no un soporte. Aguantó brevemente en 2015 y 2020, pero de agosto de 2022 a marzo de 2023 el precio se quedó por debajo unas 30 semanas y llegó a estar más de un 30% por debajo en el peor momento. «Comprar al toque» perdió mucho en 2022.</p>
+            </div>
+            <div class="faq-item">
+              <h3>¿Qué múltiplo marca un techo?</h3>
+              <p>No hay una cifra fija. Los techos marcaron unas 15× en 2017, 3.8× en 2021 y 2.31× en 2025. Más alto significa más estirado, pero el techo ha bajado en cada ciclo, así que una regla fija de «vender a 3×» no funcionó en los dos últimos.</p>
+            </div>
+            <div class="faq-item">
+              <h3>¿En qué se diferencia del Mayer Multiple?</h3>
+              <p>En la ventana: 1.400 días frente a 200 días. El múltiplo de 200 semanas sitúa el precio dentro de todo el ciclo; el Mayer Multiple mide seis o siete meses de calor. Sus umbrales también difieren: 3× frente a 2.4× para sobrecalentado.</p>
+            </div>
+            <div class="faq-item">
+              <h3>¿Comprar por debajo de la línea de 200 semanas es siempre rentable?</h3>
+              <p>No. En el pasado solía funcionar, pero la muestra son unos tres episodios y la estadística cuenta semanas solapadas. En 2022 el precio cayó otro 30% por debajo de la línea y tardó más de un año en recuperarse. Compra por etapas, con dinero que puedas dejar quieto.</p>
+            </div>
+          </div>
+
+          <h2 id="checklist">9. Qué comprobar en este ciclo</h2>
+          <p>Después del techo de octubre de 2025 ($126,080) el precio cerró por debajo de la línea varias veces, y el mínimo de diciembre de 2026 ($40,832) está un 40% por debajo (unos $68,544 el 10 de diciembre de 2026). Una vez más la línea no actuó como soporte. Cuatro cosas que comprobar ahora: ① la distancia entre precio y línea (%), ② las semanas pasadas por debajo, ③ si la línea sigue subiendo, ④ si el <a href="/es/guides/mvrv-z-score.html">MVRV Z-Score</a> y el <a href="/es/guides/puell-multiple.html">Puell Multiple</a> apuntan en la misma dirección.</p>
+          <div class="guide-cta"><a class="btn btn-sm" href="/es/bottom.html#bottom-score">Ver el múltiplo en vivo →</a> <a class="btn btn-sm btn-ghost" href="/es/halving.html">Halving y reloj de cuatro años →</a> <a class="btn btn-sm btn-ghost" href="/es/strategies.html">Backtests de estrategias →</a></div>
+          <p>La conclusión es sencilla. La línea de 200 semanas te dice <strong>cuánto se ha estirado el mercado respecto a su media</strong>; no te dice dónde está el suelo. Mantener esa distinción basta para usarla con seguridad.</p>
+
+          <div class="card card-quiet" style="margin-top:18px">
+            <h3>Nota del operador: lo que calculamos nosotros</h3>
+            <p class="small muted mb-0">Calcular la media móvil simple de 1.400 días con precios diarios de CoinMetrics da <strong>$68,544</strong> el 10 de diciembre de 2026, un 5% por encima de los ~$65,000 que suelen citarse en otros gráficos: diferencia de ventana (200 semanas frente a 1.400 días) y de horario de cierre semanal. Con el precio de ese mismo día, $47,010, el múltiplo es 0.69×; en el mínimo del 5 de diciembre, $40,832, era 0.60×.</p>
+          </div>
+
+          <p class="article-foot-meta"><span class="upd">Última actualización: 2026-12-10</span><span>Solo como referencia educativa: no es asesoramiento financiero ni de inversión.</span></p>
+
+          <div class="disclaimer-box"><strong>Importante</strong> — Este artículo es análisis solo informativo, no una recomendación de compra o venta de ningún activo. Las medias móviles y la profundidad de las rupturas varían según el exchange y el proveedor de datos; las cifras de aquí son valores de referencia de fuentes públicas. Los criptoactivos pueden perder todo su valor; cada decisión y sus consecuencias son tuyas.</div>
+        </div>
+
+        <div class="related">
+          <h2>Lee a continuación</h2>
+          <div class="related-list"><a class="related-item" href="/es/guides/bitcoin-mdd-bear-market.html"><span>GUÍA 01</span><strong>MDD de Bitcoin: la caída y la subida que exige recuperarla</strong></a> <a class="related-item" href="/es/guides/mvrv-z-score.html"><span>GUÍA 06</span><strong>MVRV Z-Score: fórmula, lecturas y este ciclo</strong></a> <a class="related-item" href="/es/guides/puell-multiple.html"><span>GUÍA 03</span><strong>Puell Multiple y capitulación de mineros</strong></a> <a class="related-item" href="/es/guides/dca-vs-dip-buying.html"><span>GUÍA 20</span><strong>DCA frente a comprar el crac: 624 semanas de datos</strong></a> <a class="related-item" href="/es/bottom.html#bottom-score"><span>HERRAMIENTA</span><strong>Ver el múltiplo en la puntuación de suelo</strong></a></div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="Contenido">
+          <h4>Contenido</h4>
+          <ul>
+            <li><a href="#what">1. Qué promedia</a></li>
+            <li><a href="#multiple">2. Leer el múltiplo</a></li>
+            <li><a href="#history">3. Todas las rupturas</a></li>
+            <li><a href="#why">4. La trampa estadística</a></li>
+            <li><a href="#mayer">5. Frente al Mayer Multiple</a></li>
+            <li><a href="#how-to-use">6. En la práctica</a></li>
+            <li><a href="#limits">7. Límites y excepciones</a></li>
+            <li><a href="#faq">8. Preguntas frecuentes</a></li>
+            <li><a href="#checklist">9. Qué comprobar ahora</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>¿A qué distancia de la media?</strong>
+          <p class="small muted mt-1 mb-0">La puntuación de suelo muestra el precio ÷ media de 200 semanas junto a la caída, el MVRV y el sentimiento.</p>
+          <p class="mt-1 mb-0"><a href="/es/bottom.html#bottom-score">Abrir la puntuación de suelo →</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/es/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span></a>
+        <p>Herramientas y guías gratuitas para leer el ciclo de Bitcoin en cifras. No es una señal de compra: es una calculadora para que decidas tú.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Herramientas</h4>
+        <ul>
+          <li><a href="/es/peak.html">Panel de techo</a></li>
+          <li><a href="/es/cashflow.html">Calculadora de flujo de caja</a></li>
+          <li><a href="/es/why-bitcoin.html">Por qué Bitcoin</a></li>
+          <li><a href="/es/strategies.html">Estrategias y backtest</a></li>
+          <li><a href="/es/halving.html">Halving y ciclo</a></li>
+          <li><a href="/es/altcoins.html">Top 30 altcoins</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Guías</h4>
+        <ul>
+          <li><a href="/es/guides/">Todas las guías</a></li>
+          <li><a href="/es/guides/bitcoin-mdd-bear-market.html">Caídas y mercados osos</a></li>
+          <li><a href="/es/guides/200-week-moving-average.html">Media móvil de 200 semanas</a></li>
+          <li><a href="/es/guides/fibonacci-retracement.html">Retroceso de Fibonacci</a></li>
+          <li><a href="/es/guides/halving-cycle-timing.html">Calendario del ciclo del halving</a></li>
+          <li><a href="/es/guides/profit-taking-playbook.html">Toma de beneficios por etapas</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">Solo información; no es asesoramiento de inversión. Los precios pueden ir con retraso o ser inexactos. © <span data-year>2026</span> BT Cycle. Todos los derechos reservados.</p>
+    <div class="footer-bottom"><span>Operador: Kim Chiyong · Datos: CoinGecko, alternative.me, mempool.space, Coinbase</span> <span><a href="/es/privacy.html">Privacidad</a> · <a href="/es/terms.html">Términos</a> · <a href="/es/about.html">Acerca de</a></span></div>
+  </div>
+</footer>
+<script src="../assets/js/common.js" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
+</body>
+</html>

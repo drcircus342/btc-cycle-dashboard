@@ -2093,15 +2093,42 @@ table.data.bt-table td:first-child { min-width: 190px; }
 .lang-switch a:hover { color: var(--text); background: var(--card-2); text-decoration: none; }
 .lang-switch a[aria-current="true"] { color: var(--btc); background: var(--btc-soft); }
 
-@media (max-width: 1120px) {
+@media (min-width: 1101px) {
+  /* 5개 언어 버튼이 들어가는 폭에서는 메뉴 이름을 한 줄로 유지한다(줄바꿈 방지). */
+  .site-nav a { white-space: nowrap; }
+}
+
+@media (max-width: 1560px) {
+  /* 5개 언어 버튼(KO·EN·DE·JA·ES)이 1440px 헤더에서도 한 줄에 들어오도록 여백을 줄인다. */
+  .site-nav a { padding: 8px 8px; }
+  .lang-switch { gap: 0; }
+  .lang-switch a { padding: 2px 5px; letter-spacing: 0.01em; }
+}
+
+@media (max-width: 1400px) {
+  /* 언어 버튼이 5개가 되면서 1121~1360px 구간에서도 헤더가 넘치지 않도록 한 단계 더 줄인다. */
+  .header-inner { gap: 10px; }
+  .brand-sub { display: none; }
+  .site-nav a { font-size: 0.86rem; padding: 7px 7px; }
+  .lang-switch a { font-size: 0.64rem; padding: 2px 5px; }
+}
+
+@media (max-width: 1000px) {
+  /* 태블릿 폭에서도 5개 언어 버튼과 11개 메뉴가 한 줄에 남도록 더 줄인다. */
+  .site-nav { gap: 2px; }
+  .site-nav a { font-size: 0.8rem; padding: 6px 6px; }
+  .lang-switch a { font-size: 0.6rem; padding: 2px 4px; }
+}
+
+@media (max-width: 1130px) {
   .header-inner { gap: 10px; }
   .site-nav { gap: 0; }
-  .site-nav a { padding: 7px 9px; font-size: 0.86rem; }
+  .site-nav a { padding: 7px 7px; font-size: 0.86rem; }
 }
 @media (max-width: 940px) {
   .site-nav a { padding: 7px 7px; font-size: 0.82rem; }
   .brand { font-size: 1.02rem; }
-  .lang-switch a { padding: 2px 6px; font-size: 0.66rem; }
+  .lang-switch a { padding: 2px 5px; font-size: 0.64rem; }
 }
 @media (max-width: 760px) {
   .lang-switch { margin-left: auto; }

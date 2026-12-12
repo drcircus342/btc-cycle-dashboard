@@ -43,6 +43,18 @@ def load(path, name):
     return mod
 
 
+# 스페인어: Fear & Greed 등급 맵은 '영어 키 → 스페인어 값'이어야 조회가 살아 있다.
+# (키까지 번역되면 원본 분류값을 못 찾아 영어가 그대로 노출된다.)
+FNG_MAP = ('{ "Extreme Fear": "Miedo extremo", "Fear": "Miedo", "Neutral": "Neutral", '
+           '"Greed": "Codicia", "Extreme Greed": "Codicia extrema" }')
+FNG_POST = {
+    "cycle-charts.js": [(r'en: \{\s*"Miedo extremo"[\s\S]*?\}', "en: " + FNG_MAP)],
+    "bottom-score.js": [(r'fng: \{[^}]*"Codicia extrema"\s*\}', "fng: " + FNG_MAP)],
+    "peak.js": [(r'function koreanFng\(cls\) \{\s*return cls \|\| "";\s*\}',
+                 'function koreanFng(cls) {\n    var map = ' + FNG_MAP + ';\n    return map[cls] || cls || "";\n  }')],
+}
+
+
 def build(lang, fname):
     src = open(os.path.join(SRC, fname), encoding="utf-8").read()
     for a, b in IDIOM:
@@ -65,6 +77,11 @@ def build(lang, fname):
             print("  ! %s: REPLACE pattern not found: %s" % (fname, a[:60]))
         pre = pre.replace(a, b)
     out = LIT.sub(rep, pre)
+    if lang == "es":
+        for pat, sub in FNG_POST.get(fname, []):
+            out, n = re.subn(pat, sub, out, count=1)
+            if not n:
+                print("  ! %s: FNG map pattern not found" % fname)
     dst_dir = os.path.join(ROOT, lang, "assets", "js")
     os.makedirs(dst_dir, exist_ok=True)
     open(os.path.join(dst_dir, fname), "w", encoding="utf-8").write(out)

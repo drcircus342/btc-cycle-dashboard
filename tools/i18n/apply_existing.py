@@ -15,7 +15,7 @@ def pages():
     for lang in ("ko", "en"):
         root = B.ROOT if lang == "ko" else os.path.join(B.ROOT, lang)
         for base, dirs, fs in os.walk(root):
-            dirs[:] = [d for d in dirs if d not in ("assets", "tools", "qa", ".git", ".github", "en", "de", "ja")]
+            dirs[:] = [d for d in dirs if d not in ("assets", "tools", "qa", ".git", ".github", "en", "de", "ja", "es")]
             for f in sorted(fs):
                 if f.endswith(".html"):
                     out.append(os.path.relpath(os.path.join(base, f), B.ROOT).replace(os.sep, "/"))
