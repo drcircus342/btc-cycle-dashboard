@@ -1,12 +1,8 @@
 name: Refresh market data and static values
 
-# 6시간마다 시세·지표 데이터를 다시 받아 JSON과 초기 HTML의 정적 값을 갱신하고 커밋한다.
-# 커밋이 푸시되면 Vercel이 자동으로 다시 배포하므로, 자바스크립트 없이 보는 크롤러와
-# 방문자에게도 같은 기준일의 값이 보인다.
-
 on:
   schedule:
-    - cron: "17 */6 * * *"   # UTC 00:17, 06:17, 12:17, 18:17 (KST 09:17, 15:17, 21:17, 03:17)
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -35,7 +31,7 @@ jobs:
 
       - name: Build altcoin TOP 30 snapshot
         run: python3 tools/build-altcoins-snapshot.py
-        continue-on-error: true   # CoinGecko 요청 제한(429) 시 기존 스냅샷 유지
+        continue-on-error: true
 
       - name: Build BTC dominance history
         run: python3 tools/build-btc-dominance.py
@@ -48,11 +44,24 @@ jobs:
         run: |
           git config user.name  "btcycle-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add assets/data altcoins.html en/altcoins.html index.html en/index.html \
-                  bottom.html en/bottom.html peak.html en/peak.html halving.html en/halving.html
+          git add assets/data \
+                  altcoins.html en/altcoins.html de/altcoins.html ja/altcoins.html es/altcoins.html \
+                  index.html en/index.html de/index.html ja/index.html es/index.html \
+                  bottom.html en/bottom.html de/bottom.html ja/bottom.html es/bottom.html \
+                  peak.html en/peak.html de/peak.html ja/peak.html es/peak.html \
+                  halving.html en/halving.html de/halving.html ja/halving.html es/halving.html
           if git diff --cached --quiet; then
             echo "No data change; nothing to commit."
             exit 0
           fi
           git commit -m "data: 시세·지표 스냅샷 자동 갱신 ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST'))"
-          git push
+          for i in 1 2 3 4 5; do
+            if git push; then
+              echo "pushed on attempt $i"
+              exit 0
+            fi
+            echo "push rejected — rebasing on origin/main (attempt $i)"
+            git pull --rebase --autostash origin main || true
+          done
+          echo "push failed after 5 attempts" >&2
+          exit 1
