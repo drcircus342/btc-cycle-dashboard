@@ -202,25 +202,25 @@
       <div class="price-panel">
         <div class="card price-main">
           <div class="price-label">Bitcoin (BTC) price</div>
-          <div class="price-value" id="btcUsd">$47,010</div>
-          <div class="price-krw" id="btcKrw">₩62,311,762</div>
+          <div class="price-value" id="btcUsd">$46,900</div>
+          <div class="price-krw" id="btcKrw">₩62,164,964</div>
           <div class="price-meta">
             <span class="badge badge-up" id="btcChange">— (24h)</span>
             <button class="btn btn-sm btn-ghost" id="refreshBtn" type="button" data-refresh>↻ Refresh</button>
           </div>
           <div class="data-status">
             <span class="dot stale" id="dataStatus"></span>
-            <span id="dataStatusText">Reference data (last successful value) · Dec 10, 2026 close</span>
+            <span id="dataStatusText">Reference data (last successful value) · Dec 11, 2026 close</span>
           </div>
         </div>
 
         <div class="card stat">
           <div class="stat-label">Current drawdown vs ATH</div>
-          <div class="stat-value down" id="athMdd">-62.71%</div>
+          <div class="stat-value down" id="athMdd">-62.80%</div>
           <div class="kv"><span>ATH</span><span id="athUsd">$126,080</span></div>
           <div class="kv"><span>Peak date</span><span id="athDate">2025.10.06 peak</span></div>
           <div class="kv"><span>Elapsed</span><span id="athDays">432 days</span></div>
-          <p class="stat-ref">Measured from the current price · <span id="athRefAt">Dec 10, 2026 close</span></p>
+          <p class="stat-ref">Measured from the current price · <span id="athRefAt">Dec 11, 2026 close</span></p>
         </div>
 
         <div class="card stat">
@@ -262,7 +262,7 @@
           <p>Eight on-chain and market indicators, each mapped to 0–100 and weighted into one score. The higher the score and the greener the gauge, the closer conditions sit to the combination seen at past bottoms.</p>
         </div>
         <div class="bs-clock">
-          <span>Last update <strong id="bsUpdated">updated Dec 12, 11:27</strong></span>
+          <span>Last update <strong id="bsUpdated">updated Dec 12, 17:04</strong></span>
           <span class="bs-cd">Next in <strong id="bsCountdown">60</strong>s</span>
         </div>
       </div>
@@ -290,7 +290,7 @@
 
           <div class="bs-bands" id="bsBands"><div class="bs-band"><i style="background:#ef4444"></i><span class="r">0–20</span><span>Overheated · near a top</span></div><div class="bs-band"><i style="background:#f97316"></i><span class="r">20–40</span><span>Early correction</span></div><div class="bs-band"><i style="background:#facc15"></i><span class="r">40–60</span><span>Neutral · watching</span></div><div class="bs-band"><i style="background:#84cc16"></i><span class="r">60–80</span><span>Approaching a bottom</span></div><div class="bs-band is-on"><i style="background:#22c55e"></i><span class="r">80–100</span><span>Similar to past bottom conditions</span></div></div>
 
-          <div class="bs-fresh is-off" id="bsFresh">Reference data (last successful value) · Dec 10, 2026 close</div>
+          <div class="bs-fresh is-off" id="bsFresh">Reference data (last successful value) · Dec 11, 2026 close</div>
 
           <div class="bs-actions">
             <button class="btn btn-sm btn-ghost" id="bsRefresh" type="button" data-refresh>↻ Refresh now</button>
@@ -306,7 +306,7 @@
             <h3>8 market &amp; on-chain indicators · weighted</h3>
             <span class="badge" id="bsSourceBadge">8 indicators</span>
           </div>
-          <div id="bsIndicators"><div class="bs-ind is-stale"><div class="bs-ind-top"><span class="bs-ind-nm">Drawdown from ATH (MDD)<em class="bs-src">CoinGecko · last value</em><a class="bs-ind-link" href="/en/guides/bitcoin-mdd-bear-market.html">Guide</a></span><span class="bs-ind-val">-62.7%</span></div><div class="bs-ind-track"><i style="width:72.5%;background:rgb(144,204,22)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">How far price sits below the peak. Past bottoms: -75% to -87%</span><span class="bs-ind-pts">14.5 / 20 pts</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">200-week moving average multiple<em class="bs-src">Coinbase daily</em><a class="bs-ind-link" href="/en/guides/200-week-moving-average.html">Guide</a></span><span class="bs-ind-val">0.69×</span></div><div class="bs-ind-track"><i style="width:90.1%;background:rgb(73,200,65)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">Price ÷ 200W MA. Below 1× is a reading often seen near past lows</span><span class="bs-ind-pts">14.4 / 16 pts</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">Mayer Multiple (200-day MA)<em class="bs-src">Coinbase daily</em><a class="bs-ind-link" href="/en/guides/200-week-moving-average.html">Guide</a></span><span class="bs-ind-val">0.67×</span></div><div class="bs-ind-track"><i style="width:95.0%;background:rgb(54,198,80)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">Price ÷ 200D MA. Above 2.4× overheated, below 0.8× undervalued</span><span class="bs-ind-pts">11.4 / 12 pts</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">Fear &amp; Greed Index<em class="bs-src">alternative.me</em><a class="bs-ind-link" href="/en/guides/fear-greed-index.html">Guide</a></span><span class="bs-ind-val">5 · Extreme fear</span></div><div class="bs-ind-track"><i style="width:100.0%;background:rgb(34,197,94)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">Crowd sentiment. A higher score at extreme fear of 10 or below</span><span class="bs-ind-pts">14.0 / 14 pts</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">Mining hashrate (vs 1-year high)<em class="bs-src">mempool.space</em><a class="bs-ind-link" href="/en/guides/puell-multiple.html">Guide</a></span><span class="bs-ind-val">985 EH/s · 79% of the 1-year high</span></div><div class="bs-ind-track"><i style="width:59.1%;background:rgb(207,204,21)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">A shrinking network is a miner-capitulation signal</span><span class="bs-ind-pts">7.1 / 12 pts</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">Difficulty adjustment (estimated)<em class="bs-src">mempool.space</em><a class="bs-ind-link" href="/en/guides/puell-multiple.html">Guide</a></span><span class="bs-ind-val">-6.19% (est.)</span></div><div class="bs-ind-track"><i style="width:75.8%;background:rgb(129,204,24)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">Negative means miners are leaving</span><span class="bs-ind-pts">4.5 / 6 pts</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">Capitulation volume (30d ÷ 1-year average)<em class="bs-src">Coinbase daily</em><a class="bs-ind-link" href="/en/guides/exchange-reserve-lth.html">Guide</a></span><span class="bs-ind-val">2.20×</span></div><div class="bs-ind-track"><i style="width:99.8%;background:rgb(35,197,93)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">A surge above average marks forced selling</span><span class="bs-ind-pts">12.0 / 12 pts</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">BTC dominance<em class="bs-src">CoinPaprika</em><a class="bs-ind-link" href="/en/guides/btc-dominance.html">Guide</a></span><span class="bs-ind-val">53.3%</span></div><div class="bs-ind-track"><i style="width:53.3%;background:rgb(234,204,21)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">Bitcoin's share of total market cap (reference weight)</span><span class="bs-ind-pts">4.3 / 8 pts</span></div></div></div>
+          <div id="bsIndicators"><div class="bs-ind is-stale"><div class="bs-ind-top"><span class="bs-ind-nm">Drawdown from ATH (MDD)<em class="bs-src">CoinGecko · last value</em><a class="bs-ind-link" href="/en/guides/bitcoin-mdd-bear-market.html">Guide</a></span><span class="bs-ind-val">-62.7%</span></div><div class="bs-ind-track"><i style="width:72.5%;background:rgb(144,204,22)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">How far price sits below the peak. Past bottoms: -75% to -87%</span><span class="bs-ind-pts">14.5 / 20 pts</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">200-week moving average multiple<em class="bs-src">Coinbase daily</em><a class="bs-ind-link" href="/en/guides/200-week-moving-average.html">Guide</a></span><span class="bs-ind-val">0.68×</span></div><div class="bs-ind-track"><i style="width:90.1%;background:rgb(73,200,65)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">Price ÷ 200W MA. Below 1× is a reading often seen near past lows</span><span class="bs-ind-pts">14.4 / 16 pts</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">Mayer Multiple (200-day MA)<em class="bs-src">Coinbase daily</em><a class="bs-ind-link" href="/en/guides/200-week-moving-average.html">Guide</a></span><span class="bs-ind-val">0.67×</span></div><div class="bs-ind-track"><i style="width:95.0%;background:rgb(54,198,80)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">Price ÷ 200D MA. Above 2.4× overheated, below 0.8× undervalued</span><span class="bs-ind-pts">11.4 / 12 pts</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">Fear &amp; Greed Index<em class="bs-src">alternative.me</em><a class="bs-ind-link" href="/en/guides/fear-greed-index.html">Guide</a></span><span class="bs-ind-val">5 · Extreme fear</span></div><div class="bs-ind-track"><i style="width:100.0%;background:rgb(34,197,94)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">Crowd sentiment. A higher score at extreme fear of 10 or below</span><span class="bs-ind-pts">14.0 / 14 pts</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">Mining hashrate (vs 1-year high)<em class="bs-src">mempool.space</em><a class="bs-ind-link" href="/en/guides/puell-multiple.html">Guide</a></span><span class="bs-ind-val">985 EH/s · 79% of the 1-year high</span></div><div class="bs-ind-track"><i style="width:59.1%;background:rgb(207,204,21)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">A shrinking network is a miner-capitulation signal</span><span class="bs-ind-pts">7.1 / 12 pts</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">Difficulty adjustment (estimated)<em class="bs-src">mempool.space</em><a class="bs-ind-link" href="/en/guides/puell-multiple.html">Guide</a></span><span class="bs-ind-val">-6.19% (est.)</span></div><div class="bs-ind-track"><i style="width:75.8%;background:rgb(129,204,24)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">Negative means miners are leaving</span><span class="bs-ind-pts">4.5 / 6 pts</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">Capitulation volume (30d ÷ 1-year average)<em class="bs-src">Coinbase daily</em><a class="bs-ind-link" href="/en/guides/exchange-reserve-lth.html">Guide</a></span><span class="bs-ind-val">2.20×</span></div><div class="bs-ind-track"><i style="width:99.8%;background:rgb(35,197,93)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">A surge above average marks forced selling</span><span class="bs-ind-pts">12.0 / 12 pts</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">BTC dominance<em class="bs-src">CoinPaprika</em><a class="bs-ind-link" href="/en/guides/btc-dominance.html">Guide</a></span><span class="bs-ind-val">53.3%</span></div><div class="bs-ind-track"><i style="width:53.3%;background:rgb(234,204,21)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">Bitcoin's share of total market cap (reference weight)</span><span class="bs-ind-pts">4.3 / 8 pts</span></div></div></div>
           <p class="bs-model-note">
             <strong>Weights</strong> — MDD 20 · 200W MA 16 · Fear &amp; Greed 14 · Mayer Multiple 12 · hashrate 12 ·
             capitulation volume 12 · dominance 8 · difficulty 6 = 100. Each indicator is mapped to 0–100 across its own range
@@ -379,7 +379,7 @@
           <div class="result-label">Drawdown from the peak</div>
           <div class="result-big is-down" id="mddResult">-62.6%</div>
           <div class="kv"><span>Amount lost</span><span id="mddAbs">$78,896</span></div>
-          <div class="kv"><span>Gain needed to recover</span><span id="mddRecover">+168.2%</span></div>
+          <div class="kv"><span>Gain needed to recover</span><span id="mddRecover">+168.8%</span></div>
           <div class="kv"><span>Price / peak</span><span id="mddRatio">0.374×</span></div>
 
           <div class="gauge" aria-hidden="true">
@@ -460,7 +460,7 @@
         </table>
         <div class="table-note">
           This column is the <strong>maximum drawdown of this cycle's low</strong>; the card at the top measures the <strong>current price</strong>, so the two numbers differ.
-          The current-cycle row is recalculated on load (<span id="cycleRefAt">Dec 10, 2026 close</span>); a lower low deepens the drawdown.
+          The current-cycle row is recalculated on load (<span id="cycleRefAt">Dec 11, 2026 close</span>); a lower low deepens the drawdown.
         </div>
       </div>
       <p class="table-hint">Swipe sideways to see the drawdown and duration →</p>

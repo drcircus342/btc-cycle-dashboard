@@ -204,12 +204,12 @@
             <div class="cyc-gauge-keys"><span>Akkumulieren</span><span>Neutral</span><span>Verkauf prüfen</span><span>Überhitzt</span></div>
           </div>
           <div class="cyc-pos-price">
-            <span class="v" id="btcUsd">$47,010</span>
-            <span class="k" id="btcKrw">₩62,314,583</span>
+            <span class="v" id="btcUsd">$46,900</span>
+            <span class="k" id="btcKrw">₩62,164,964</span>
             <span class="badge badge-down" id="btcChange">(24h)</span>
             <button class="btn btn-ghost" id="refreshBtn" type="button" data-refresh>↻ Aktualisieren</button>
           </div>
-          <div class="data-status"><span class="dot stale" id="dataStatus"></span> <span id="dataStatusText">Referenzdaten (letzter bestätigter Wert) · Stand 10.12.2026 Schluss</span></div>
+          <div class="data-status"><span class="dot stale" id="dataStatus"></span> <span id="dataStatusText">Referenzdaten (letzter bestätigter Wert) · Stand 11.12.2026 Schluss</span></div>
         </div>
 
         <!-- 2 · Four-year halving cycle timeline -->
@@ -229,14 +229,14 @@
           <div class="cyc-pl-head"><span class="cyc-pl-label">ggü. dem langfristigen Power Law</span> <a class="cyc-pl-link" href="#rainbow">Regenbogen →</a></div>
           <div class="cyc-pl-big is-stack"><span id="plRatio">0.32×</span><em id="plWhere">unter der Low-Linie</em></div>
           <div class="cyc-gauge has-marks" role="img" aria-label="Wo der aktuelle Preis zur Power-Law-Trendlinie und zur Low-Unterstützung steht">
-            <span class="cyc-gauge-pin" id="plPin" style="left:18.4%"><b>Jetzt</b><i></i></span>
+            <span class="cyc-gauge-pin" id="plPin" style="left:18.2%"><b>Jetzt</b><i></i></span>
             <div class="cyc-gauge-track pl-bar"></div>
             <span class="cyc-gauge-mark" id="plLowMark" style="left:33.9%">Low 0.47×</span>
             <span class="cyc-gauge-mark is-on" id="plModelMark" style="left:63.7%">Trend 1.00×</span>
           </div>
-          <div class="cyc-pl-sub cyc-pl-auto"><span>Zum Low <b id="plUpLow">+48%</b></span> <span>Zum Trend <b id="plUpModel">+214%</b></span></div>
-          <div class="cyc-pl-ref"><span>Trendlinie <b id="plModel">$147,727</b></span> <span>Low-Linie <b id="plLow">$69,474</b></span></div>
-          <div class="cyc-pl-sub"><span>ATH <b id="athUsd">$126,080</b> · <b id="athMdd">-62.7%</b></span> <span>200-Woche <b id="posMa200w">0.69×</b></span></div>
+          <div class="cyc-pl-sub cyc-pl-auto"><span>Zum Low <b id="plUpLow">+48%</b></span> <span>Zum Trend <b id="plUpModel">+215%</b></span></div>
+          <div class="cyc-pl-ref"><span>Trendlinie <b id="plModel">$147,782</b></span> <span>Low-Linie <b id="plLow">$69,511</b></span></div>
+          <div class="cyc-pl-sub"><span>ATH <b id="athUsd">$126,080</b> · <b id="athMdd">-62.8%</b></span> <span>200-Woche <b id="posMa200w">0.68×</b></span></div>
         </div>
       </div>
 
@@ -248,7 +248,7 @@
         </a>
         <a class="cyc-sum" id="tile-ma200w" href="#ma-heat">
           <span class="cyc-sum-k"><i class="cyc-dot"></i>ggü. 200-Wochen-MA<em class="cyc-tag" id="tagMa200w">Günstig</em></span>
-          <span class="cyc-sum-v" id="sumMa200w">0.69×</span>
+          <span class="cyc-sum-v" id="sumMa200w">0.68×</span>
           <span class="cyc-sum-n">Preis ÷ 200-Wochen-Durchschnitt</span>
         </a>
         <a class="cyc-sum" id="tile-mayer" href="#mayer">
@@ -258,7 +258,7 @@
         </a>
         <a class="cyc-sum" id="tile-mvrv" href="#mvrv">
           <span class="cyc-sum-k"><i class="cyc-dot"></i>MVRV Z-Score<em class="cyc-tag" id="tagZ">Günstig</em></span>
-          <span class="cyc-sum-v" id="sumZ">-0.14</span>
+          <span class="cyc-sum-v" id="sumZ">-0.13</span>
           <span class="cyc-sum-n">MVRV <span id="sumMvrv">0.92</span> · unter 0 = unrealisierter Verlust</span>
         </a>
         <a class="cyc-sum" id="tile-pi" href="#pi">
@@ -289,7 +289,7 @@
         <div class="cyc-band-line"><span class="cyc-band-chip" id="bandChip">Band: unter Low</span> <span class="cyc-band-sub" id="bandChipSub">0.32× des Modells · 0.68× der Low-Linie</span></div>
         <div class="chart-box cyc-box" id="rainbowChart" role="img" aria-label="Bitcoin-Power-Law-Regenbogen mit sechs zeitverschobenen Bändern, Halving-Linien und Projektion bis 2030"></div>
         <div class="cyc-legend" id="rainbowLegend"></div>
-        <p class="small muted mb-0 mt-2">Die Bänder sind nicht von einer anderen Seite kopiert: Wir fitten die Power-Law-Regression auf Tagesschlusskurse vom 18.07.2010 bis <span id="cycSrcDate">10. 12. 2026</span> und verschieben dieselbe Linie um <strong>9 · 27 · 45 · 63 · 81 Monate</strong> auf der Zeitachse. Low ist das Modell, 27 Monate zurückversetzt; jedes Band läuft bis Ende 2030. Die gestrichelten senkrechten Linien sind Halvings (09.07.2016 · 11.05.2020 · 20.04.2024 · 16.05.2028 geschätzt). Aktuelle Position: <strong id="sumBandPct">—</strong>.</p>
+        <p class="small muted mb-0 mt-2">Die Bänder sind nicht von einer anderen Seite kopiert: Wir fitten die Power-Law-Regression auf Tagesschlusskurse vom 18.07.2010 bis <span id="cycSrcDate">11. 12. 2026</span> und verschieben dieselbe Linie um <strong>9 · 27 · 45 · 63 · 81 Monate</strong> auf der Zeitachse. Low ist das Modell, 27 Monate zurückversetzt; jedes Band läuft bis Ende 2030. Die gestrichelten senkrechten Linien sind Halvings (09.07.2016 · 11.05.2020 · 20.04.2024 · 16.05.2028 geschätzt). Aktuelle Position: <strong id="sumBandPct">—</strong>.</p>
       </div>
     </div>
   </section>
@@ -305,7 +305,7 @@
       </div>
       <div class="grid grid-2">
         <div class="card">
-          <h3 class="cyc-h3">Preis · 200-Wochen-MA · 4-Jahres-SMA <span class="badge" data-cyc-badge="ma200w">0.69×</span></h3>
+          <h3 class="cyc-h3">Preis · 200-Wochen-MA · 4-Jahres-SMA <span class="badge" data-cyc-badge="ma200w">0.68×</span></h3>
           <div class="chart-box cyc-box" id="maHeatChart" role="img" aria-label="Bitcoin-Preis mit 200-Wochen- und 1.458-Tage-Durchschnitt und einem Hitzestreifen des Preis/200-Wochen-Verhältnisses"></div>
           <div class="cyc-legend" id="maHeatLegend"></div>
           <p class="small muted mb-0 mt-2">Der Streifen färbt jeden Monat nach <strong>Preis ÷ 200-Wochen-MA</strong>. Blaue und grüne Felder sind Monate unter der Linie.</p>
@@ -330,7 +330,7 @@
       </div>
       <div class="grid grid-2">
         <div class="card">
-          <h3 class="cyc-h3">MVRV Z-Score <span class="badge" data-cyc-badge="z">-0.14</span></h3>
+          <h3 class="cyc-h3">MVRV Z-Score <span class="badge" data-cyc-badge="z">-0.13</span></h3>
           <div class="chart-box cyc-box" id="mvrvChart" role="img" aria-label="Bitcoin MVRV Z-Score-Verlauf: grüne Zone unter 0 (günstig), oranges Band 2–3 (Verkauf prüfen), rote Zone ab 3 (überhitzt) und eine Markierung am tiefsten Stand jedes Zyklus"></div>
           <div class="cyc-legend" id="mvrvLegend"><span class="cyc-lg"><i style="background:rgba(34,197,94,.75)"></i>Unter 0 · günstig (Bodenzone)</span> <span class="cyc-lg"><i style="background:rgba(245,158,11,.85)"></i>2-3 · Verkauf prüfen (reduzieren)</span> <span class="cyc-lg"><i style="background:rgba(239,68,68,.8)"></i>3+ · stark überhitzt</span> <span class="cyc-lg"><i style="background:#4ade80;border-radius:50%"></i>Tiefster Z je Zyklus</span></div>
           <p class="small muted mb-0 mt-2">Marktkapitalisierung ist CoinMetrics <span class="mono">CapMrktCurUSD</span>, MVRV ist <span class="mono">CapMVRVCur</span>, also realisierte Kapitalisierung = Marktkap. ÷ MVRV. Z = (Marktkap. − realisierte Kap.) ÷ Standardabweichung aller täglichen Marktkapitalisierungen bis zu diesem Tag. Unter 0 bedeutet: Der Markt handelt unter seinen durchschnittlichen Kosten.</p>

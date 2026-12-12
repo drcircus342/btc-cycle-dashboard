@@ -204,12 +204,12 @@
             <div class="cyc-gauge-keys"><span>積立</span><span>中立</span><span>売却検討</span><span>過熱</span></div>
           </div>
           <div class="cyc-pos-price">
-            <span class="v" id="btcUsd">$47,010</span>
-            <span class="k" id="btcKrw">₩62,314,583</span>
+            <span class="v" id="btcUsd">$46,900</span>
+            <span class="k" id="btcKrw">₩62,164,964</span>
             <span class="badge badge-down" id="btcChange">（24時間）</span>
             <button class="btn btn-ghost" id="refreshBtn" type="button" data-refresh>↻ 更新</button>
           </div>
-          <div class="data-status"><span class="dot stale" id="dataStatus"></span> <span id="dataStatusText">基準データ（最後に取得できた値）・2026年12月10日 終値時点</span></div>
+          <div class="data-status"><span class="dot stale" id="dataStatus"></span> <span id="dataStatusText">基準データ（最後に取得できた値）・2026年12月11日 終値時点</span></div>
         </div>
 
         <!-- 2 · Four-year halving cycle timeline -->
@@ -229,14 +229,14 @@
           <div class="cyc-pl-head"><span class="cyc-pl-label">長期パワーローとの比較</span> <a class="cyc-pl-link" href="#rainbow">レインボー →</a></div>
           <div class="cyc-pl-big is-stack"><span id="plRatio">0.32倍</span><em id="plWhere">サポート線の下</em></div>
           <div class="cyc-gauge has-marks" role="img" aria-label="現在価格がパワーローのトレンド線とLow支持線に対してどこにあるか">
-            <span class="cyc-gauge-pin" id="plPin" style="left:18.4%"><b>現在</b><i></i></span>
+            <span class="cyc-gauge-pin" id="plPin" style="left:18.2%"><b>現在</b><i></i></span>
             <div class="cyc-gauge-track pl-bar"></div>
             <span class="cyc-gauge-mark" id="plLowMark" style="left:33.9%">サポート線 0.47倍</span>
             <span class="cyc-gauge-mark is-on" id="plModelMark" style="left:63.7%">トレンド線 1.00倍</span>
           </div>
-          <div class="cyc-pl-sub cyc-pl-auto"><span>Lowまで <b id="plUpLow">+48%</b></span> <span>トレンドまで <b id="plUpModel">+214%</b></span></div>
-          <div class="cyc-pl-ref"><span>トレンド線 <b id="plModel">$147,727</b></span> <span>Low線 <b id="plLow">$69,474</b></span></div>
-          <div class="cyc-pl-sub"><span>ATH <b id="athUsd">$126,080</b> · <b id="athMdd">-62.7%</b></span> <span>200週 <b id="posMa200w">0.69倍</b></span></div>
+          <div class="cyc-pl-sub cyc-pl-auto"><span>Lowまで <b id="plUpLow">+48%</b></span> <span>トレンドまで <b id="plUpModel">+215%</b></span></div>
+          <div class="cyc-pl-ref"><span>トレンド線 <b id="plModel">$147,782</b></span> <span>Low線 <b id="plLow">$69,511</b></span></div>
+          <div class="cyc-pl-sub"><span>ATH <b id="athUsd">$126,080</b> · <b id="athMdd">-62.8%</b></span> <span>200週 <b id="posMa200w">0.68倍</b></span></div>
         </div>
       </div>
 
@@ -248,7 +248,7 @@
         </a>
         <a class="cyc-sum" id="tile-ma200w" href="#ma-heat">
           <span class="cyc-sum-k"><i class="cyc-dot"></i>200週MA比<em class="cyc-tag" id="tagMa200w">割安</em></span>
-          <span class="cyc-sum-v" id="sumMa200w">0.69×</span>
+          <span class="cyc-sum-v" id="sumMa200w">0.68×</span>
           <span class="cyc-sum-n">価格 ÷ 200週平均</span>
         </a>
         <a class="cyc-sum" id="tile-mayer" href="#mayer">
@@ -258,7 +258,7 @@
         </a>
         <a class="cyc-sum" id="tile-mvrv" href="#mvrv">
           <span class="cyc-sum-k"><i class="cyc-dot"></i>MVRV Zスコア<em class="cyc-tag" id="tagZ">割安</em></span>
-          <span class="cyc-sum-v" id="sumZ">-0.14</span>
+          <span class="cyc-sum-v" id="sumZ">-0.13</span>
           <span class="cyc-sum-n">MVRV <span id="sumMvrv">0.92</span> · 0未満 = 含み損</span>
         </a>
         <a class="cyc-sum" id="tile-pi" href="#pi">
@@ -289,7 +289,7 @@
         <div class="cyc-band-line"><span class="cyc-band-chip" id="bandChip">帯: Low 未満</span> <span class="cyc-band-sub" id="bandChipSub">モデルの 0.32× · Low線の 0.68×</span></div>
         <div class="chart-box cyc-box" id="rainbowChart" role="img" aria-label="6本の時間シフトした帯、半減期ライン、2030年までの予測を描いたビットコイン・パワーロー・レインボー"></div>
         <div class="cyc-legend" id="rainbowLegend"></div>
-        <p class="small muted mb-0 mt-2">この帯は他サイトからの転用ではありません。2010-07-18から<span id="cycSrcDate">2026年12月10日</span>までの終値にパワーロー回帰を当てはめ、同じ線を<strong>9 · 27 · 45 · 63 · 81か月</strong>ずつ時間軸で前後に動かしています。Lowはモデルを27か月前に戻した線で、すべての帯は2030年末まで続きます。点線の縦線は半減期（2016.07.09 · 2020.05.11 · 2024.04.20 · 2028.05.16 推定）です。現在位置：<strong id="sumBandPct">—</strong>。</p>
+        <p class="small muted mb-0 mt-2">この帯は他サイトからの転用ではありません。2010-07-18から<span id="cycSrcDate">2026年12月11日</span>までの終値にパワーロー回帰を当てはめ、同じ線を<strong>9 · 27 · 45 · 63 · 81か月</strong>ずつ時間軸で前後に動かしています。Lowはモデルを27か月前に戻した線で、すべての帯は2030年末まで続きます。点線の縦線は半減期（2016.07.09 · 2020.05.11 · 2024.04.20 · 2028.05.16 推定）です。現在位置：<strong id="sumBandPct">—</strong>。</p>
       </div>
     </div>
   </section>
@@ -305,7 +305,7 @@
       </div>
       <div class="grid grid-2">
         <div class="card">
-          <h3 class="cyc-h3">価格 · 200週MA · 4年SMA <span class="badge" data-cyc-badge="ma200w">0.69×</span></h3>
+          <h3 class="cyc-h3">価格 · 200週MA · 4年SMA <span class="badge" data-cyc-badge="ma200w">0.68×</span></h3>
           <div class="chart-box cyc-box" id="maHeatChart" role="img" aria-label="200週移動平均・1,458日移動平均と、価格÷200週比率のヒートストリップを重ねたビットコイン価格"></div>
           <div class="cyc-legend" id="maHeatLegend"></div>
           <p class="small muted mb-0 mt-2">各月を<strong>価格 ÷ 200週MA</strong>で色分けしています。青と緑のマスは線の下で過ごした月です。</p>
@@ -330,7 +330,7 @@
       </div>
       <div class="grid grid-2">
         <div class="card">
-          <h3 class="cyc-h3">MVRV Zスコア <span class="badge" data-cyc-badge="z">-0.14</span></h3>
+          <h3 class="cyc-h3">MVRV Zスコア <span class="badge" data-cyc-badge="z">-0.13</span></h3>
           <div class="chart-box cyc-box" id="mvrvChart" role="img" aria-label="MVRV Zスコアの推移。0未満の緑（割安ゾーン）、2〜3の橙（売却検討）、3以上の赤（過熱）、そして各サイクル最低値のピン"></div>
           <div class="cyc-legend" id="mvrvLegend"><span class="cyc-lg"><i style="background:rgba(34,197,94,.75)"></i>0未満 · 割安（底値ゾーン）</span> <span class="cyc-lg"><i style="background:rgba(245,158,11,.85)"></i>2〜3 · 売却検討（一部利確）</span> <span class="cyc-lg"><i style="background:rgba(239,68,68,.8)"></i>3以上 · 強い過熱</span> <span class="cyc-lg"><i style="background:#4ade80;border-radius:50%"></i>各サイクルの最低Z</span></div>
           <p class="small muted mb-0 mt-2">時価総額はCoinMetricsの<span class="mono">CapMrktCurUSD</span>、MVRVは<span class="mono">CapMVRVCur</span>なので、実現時価総額 = 時価総額 ÷ MVRV です。Z = (時価総額 − 実現時価総額) ÷ その日までの毎日の時価総額の標準偏差。0未満は市場が平均コストを下回って取引されている状態です。</p>

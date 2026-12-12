@@ -193,22 +193,22 @@
       <div class="price-panel">
         <div class="card price-main">
           <div class="price-label">ビットコイン（BTC）価格</div>
-          <div class="price-value" id="btcUsd">$47,010</div>
-          <div class="price-krw" id="btcKrw">₩62,314,583</div>
+          <div class="price-value" id="btcUsd">$46,900</div>
+          <div class="price-krw" id="btcKrw">₩62,164,964</div>
           <div class="price-meta">
             <span class="badge badge-up" id="btcChange">（24時間）</span>
             <button class="btn btn-sm btn-ghost" id="refreshBtn" type="button" data-refresh>↻ 更新</button>
           </div>
-          <div class="data-status"><span class="dot stale" id="dataStatus"></span> <span id="dataStatusText">基準データ（最後に取得できた値）・2026年12月10日 終値時点</span></div>
+          <div class="data-status"><span class="dot stale" id="dataStatus"></span> <span id="dataStatusText">基準データ（最後に取得できた値）・2026年12月11日 終値時点</span></div>
         </div>
 
         <div class="card stat">
           <div class="stat-label">ATHからの現在のドローダウン</div>
-          <div class="stat-value down" id="athMdd">-62.71%</div>
+          <div class="stat-value down" id="athMdd">-62.80%</div>
           <div class="kv"><span>ATH</span><span id="athUsd">$126,080</span></div>
           <div class="kv"><span>高値の日付</span><span id="athDate">2025.10.06 高値</span></div>
           <div class="kv"><span>経過</span><span id="athDays">432日</span></div>
-          <p class="stat-ref">現在価格を基準に計測 · <span id="athRefAt">2026年12月10日 終値</span></p>
+          <p class="stat-ref">現在価格を基準に計測 · <span id="athRefAt">2026年12月11日 終値</span></p>
         </div>
 
         <div class="card stat">
@@ -249,7 +249,7 @@
           <h2>底値類似度スコア <span class="badge">0 = 赤 · 100 = 緑</span></h2>
           <p>8つのオンチェーン・市場指標をそれぞれ0〜100に変換し、重み付けして1つのスコアにします。スコアが高くゲージが緑に近いほど、過去の底値で見られた組み合わせに近い状態です。</p>
         </div>
-        <div class="bs-clock"><span>最終更新 <strong id="bsUpdated">12/12 10:38 更新</strong></span> <span class="bs-cd">次回まで <strong id="bsCountdown">60</strong>秒</span></div>
+        <div class="bs-clock"><span>最終更新 <strong id="bsUpdated">12/12 17:04 更新</strong></span> <span class="bs-cd">次回まで <strong id="bsCountdown">60</strong>秒</span></div>
       </div>
 
       <div class="grid grid-2">
@@ -268,7 +268,7 @@
 
           <div class="bs-bands" id="bsBands"><div class="bs-band"><i style="background:#ef4444"></i><span class="r">0–20</span><span>過熱 · 天井が近い</span></div><div class="bs-band"><i style="background:#f97316"></i><span class="r">20–40</span><span>調整の初期</span></div><div class="bs-band"><i style="background:#facc15"></i><span class="r">40–60</span><span>中立 · 様子見</span></div><div class="bs-band"><i style="background:#84cc16"></i><span class="r">60–80</span><span>底値に接近</span></div><div class="bs-band is-on"><i style="background:#22c55e"></i><span class="r">80–100</span><span>過去の底値の状態に近い</span></div></div>
 
-          <div class="bs-fresh is-off" id="bsFresh">基準データ（最後に取得できた値）・2026年12月10日 終値時点</div>
+          <div class="bs-fresh is-off" id="bsFresh">基準データ（最後に取得できた値）・2026年12月11日 終値時点</div>
 
           <div class="bs-actions">
             <button class="btn btn-sm btn-ghost" id="bsRefresh" type="button" data-refresh>↻ 今すぐ更新</button>
@@ -284,7 +284,7 @@
             <h3>市場・オンチェーン指標8つ · 加重</h3>
             <span class="badge" id="bsSourceBadge">8つの指標</span>
           </div>
-          <div id="bsIndicators"><div class="bs-ind is-stale"><div class="bs-ind-top"><span class="bs-ind-nm">ATHからのドローダウン（MDD）<em class="bs-src">CoinGecko · 最新値</em><a class="bs-ind-link" href="/ja/guides/bitcoin-mdd-bear-market.html">ガイド</a></span><span class="bs-ind-val">-62.7%</span></div><div class="bs-ind-track"><i style="width:72.5%;background:rgb(144,204,22)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">価格が高値からどれだけ下か。過去の底値は -75%〜-87%</span><span class="bs-ind-pts">14.5 / 20点</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">200週移動平均の倍率<em class="bs-src">Coinbase 日次</em><a class="bs-ind-link" href="/ja/guides/200-week-moving-average.html">ガイド</a></span><span class="bs-ind-val">0.69倍</span></div><div class="bs-ind-track"><i style="width:90.1%;background:rgb(73,200,65)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">価格 ÷ 200週MA。1倍未満は過去の安値付近でよく見られた値</span><span class="bs-ind-pts">14.4 / 16点</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">マイヤー・マルチプル（200日MA）<em class="bs-src">Coinbase 日次</em><a class="bs-ind-link" href="/ja/guides/200-week-moving-average.html">ガイド</a></span><span class="bs-ind-val">0.67倍</span></div><div class="bs-ind-track"><i style="width:95.0%;background:rgb(54,198,80)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">価格 ÷ 200日MA。2.4倍超は過熱、0.8倍未満は割安</span><span class="bs-ind-pts">11.4 / 12点</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">恐怖強欲指数<em class="bs-src">alternative.me</em><a class="bs-ind-link" href="/ja/guides/fear-greed-index.html">ガイド</a></span><span class="bs-ind-val">5 · 極度の恐怖</span></div><div class="bs-ind-track"><i style="width:100.0%;background:rgb(34,197,94)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">群集心理。極度の恐怖（10以下）でスコアが高くなります</span><span class="bs-ind-pts">14.0 / 14点</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">マイニングハッシュレート（1年高値比）<em class="bs-src">mempool.space</em><a class="bs-ind-link" href="/ja/guides/puell-multiple.html">ガイド</a></span><span class="bs-ind-val">985 EH/s · 1年高値の79%</span></div><div class="bs-ind-track"><i style="width:59.1%;background:rgb(207,204,21)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">ネットワークの縮小はマイナー撤退のシグナル</span><span class="bs-ind-pts">7.1 / 12点</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">難易度調整（推定）<em class="bs-src">mempool.space</em><a class="bs-ind-link" href="/ja/guides/puell-multiple.html">ガイド</a></span><span class="bs-ind-val">-6.19%（推定）</span></div><div class="bs-ind-track"><i style="width:75.8%;background:rgb(129,204,24)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">マイナスはマイナーが離れている状態</span><span class="bs-ind-pts">4.5 / 6点</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">投げ売り出来高（30日 ÷ 1年平均）<em class="bs-src">Coinbase 日次</em><a class="bs-ind-link" href="/ja/guides/exchange-reserve-lth.html">ガイド</a></span><span class="bs-ind-val">2.20×</span></div><div class="bs-ind-track"><i style="width:99.8%;background:rgb(35,197,93)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">平均を大きく上回る出来高は投げ売りを示します</span><span class="bs-ind-pts">12.0 / 12点</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">BTCドミナンス<em class="bs-src">CoinPaprika</em><a class="bs-ind-link" href="/ja/guides/btc-dominance.html">ガイド</a></span><span class="bs-ind-val">53.3%</span></div><div class="bs-ind-track"><i style="width:53.3%;background:rgb(234,204,21)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">時価総額全体に占めるビットコインの比率（参照ウェイト）</span><span class="bs-ind-pts">4.3 / 8点</span></div></div></div>
+          <div id="bsIndicators"><div class="bs-ind is-stale"><div class="bs-ind-top"><span class="bs-ind-nm">ATHからのドローダウン（MDD）<em class="bs-src">CoinGecko · 最新値</em><a class="bs-ind-link" href="/ja/guides/bitcoin-mdd-bear-market.html">ガイド</a></span><span class="bs-ind-val">-62.7%</span></div><div class="bs-ind-track"><i style="width:72.5%;background:rgb(144,204,22)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">価格が高値からどれだけ下か。過去の底値は -75%〜-87%</span><span class="bs-ind-pts">14.5 / 20点</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">200週移動平均の倍率<em class="bs-src">Coinbase 日次</em><a class="bs-ind-link" href="/ja/guides/200-week-moving-average.html">ガイド</a></span><span class="bs-ind-val">0.68倍</span></div><div class="bs-ind-track"><i style="width:90.1%;background:rgb(73,200,65)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">価格 ÷ 200週MA。1倍未満は過去の安値付近でよく見られた値</span><span class="bs-ind-pts">14.4 / 16点</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">マイヤー・マルチプル（200日MA）<em class="bs-src">Coinbase 日次</em><a class="bs-ind-link" href="/ja/guides/200-week-moving-average.html">ガイド</a></span><span class="bs-ind-val">0.67倍</span></div><div class="bs-ind-track"><i style="width:95.0%;background:rgb(54,198,80)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">価格 ÷ 200日MA。2.4倍超は過熱、0.8倍未満は割安</span><span class="bs-ind-pts">11.4 / 12点</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">恐怖強欲指数<em class="bs-src">alternative.me</em><a class="bs-ind-link" href="/ja/guides/fear-greed-index.html">ガイド</a></span><span class="bs-ind-val">5 · 極度の恐怖</span></div><div class="bs-ind-track"><i style="width:100.0%;background:rgb(34,197,94)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">群集心理。極度の恐怖（10以下）でスコアが高くなります</span><span class="bs-ind-pts">14.0 / 14点</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">マイニングハッシュレート（1年高値比）<em class="bs-src">mempool.space</em><a class="bs-ind-link" href="/ja/guides/puell-multiple.html">ガイド</a></span><span class="bs-ind-val">985 EH/s · 1年高値の79%</span></div><div class="bs-ind-track"><i style="width:59.1%;background:rgb(207,204,21)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">ネットワークの縮小はマイナー撤退のシグナル</span><span class="bs-ind-pts">7.1 / 12点</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">難易度調整（推定）<em class="bs-src">mempool.space</em><a class="bs-ind-link" href="/ja/guides/puell-multiple.html">ガイド</a></span><span class="bs-ind-val">-6.19%（推定）</span></div><div class="bs-ind-track"><i style="width:75.8%;background:rgb(129,204,24)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">マイナスはマイナーが離れている状態</span><span class="bs-ind-pts">4.5 / 6点</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">投げ売り出来高（30日 ÷ 1年平均）<em class="bs-src">Coinbase 日次</em><a class="bs-ind-link" href="/ja/guides/exchange-reserve-lth.html">ガイド</a></span><span class="bs-ind-val">2.20×</span></div><div class="bs-ind-track"><i style="width:99.8%;background:rgb(35,197,93)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">平均を大きく上回る出来高は投げ売りを示します</span><span class="bs-ind-pts">12.0 / 12点</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">BTCドミナンス<em class="bs-src">CoinPaprika</em><a class="bs-ind-link" href="/ja/guides/btc-dominance.html">ガイド</a></span><span class="bs-ind-val">53.3%</span></div><div class="bs-ind-track"><i style="width:53.3%;background:rgb(234,204,21)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">時価総額全体に占めるビットコインの比率（参照ウェイト）</span><span class="bs-ind-pts">4.3 / 8点</span></div></div></div>
           <p class="bs-model-note"><strong>ウェイト</strong> — MDD 20 · 200週MA 16 · 恐怖強欲 14 · マイヤー 12 · ハッシュレート 12 · 投げ売り出来高 12 · ドミナンス 8 · 難易度 6 = 100。各指標をそれぞれのレンジで0〜100に変換してから重み付けします。これは比較用のスコアで、統計的に校正された確率ではありません。</p>
         </div>
       </div>
@@ -348,7 +348,7 @@
           <div class="result-label">高値からのドローダウン</div>
           <div class="result-big is-down" id="mddResult">-62.6%</div>
           <div class="kv"><span>損失額</span><span id="mddAbs">$78,896</span></div>
-          <div class="kv"><span>回復に必要な上昇率</span><span id="mddRecover">+168.2%</span></div>
+          <div class="kv"><span>回復に必要な上昇率</span><span id="mddRecover">+168.8%</span></div>
           <div class="kv"><span>価格 / 高値</span><span id="mddRatio">0.374×</span></div>
 
           <div class="gauge" aria-hidden="true">
@@ -422,7 +422,7 @@
             </tr>
           </tbody>
         </table>
-        <div class="table-note">この列は<strong>今回のサイクル安値での最大ドローダウン</strong>、上のカードは<strong>現在価格</strong>を測っているため、2つの数字は一致しません。進行中サイクルの行は読み込み時に再計算されます（<span id="cycleRefAt">2026年12月10日 終値</span>）。安値が切り下がるとドローダウンは深くなります。</div>
+        <div class="table-note">この列は<strong>今回のサイクル安値での最大ドローダウン</strong>、上のカードは<strong>現在価格</strong>を測っているため、2つの数字は一致しません。進行中サイクルの行は読み込み時に再計算されます（<span id="cycleRefAt">2026年12月11日 終値</span>）。安値が切り下がるとドローダウンは深くなります。</div>
       </div>
       <p class="table-hint">横にスクロールするとドローダウンと期間が見られます →</p>
       <p class="small muted mt-2">注記：終値ベースだとドローダウンは少し小さくなります（2017–2018 -83.8%、2021–2022 -76.7%）。2つの基準を混ぜないでください。出典は<a href="/ja/about.html#sources">データ出典</a>にまとめています。</p>
