@@ -2,6 +2,11 @@
 """%s"""
 
 LIT = {
+    "gold": "oro",
+    "{p} vs now": "{p} frente a ahora",
+    "{p} vs the all-time high of {n}": "{p} frente al máximo histórico de {n}",
+    "{d} days": "{d} días",
+    "{p}% of the median": "{p}% de la mediana",
     "Live": "En vivo",
     "Reference data": "Datos de referencia",
     "Manual": "Manual",

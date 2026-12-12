@@ -1007,7 +1007,7 @@
     }
 
     setText("exitBannerTitle", soldQty > 0
-      ? "Vender " + (soldQty / (qty || 1) * 100).toFixed(0) + "% at an average of " + usd(avg)
+      ? "Vender " + (soldQty / (qty || 1) * 100).toFixed(0) + "% a un precio medio de " + usd(avg)
       : "Introduce objetivos y pesos");
     setText("exitBannerDesc", over || sumW > 100
       ? "Los pesos superan el 100%; el exceso se limitó a la cantidad restante."

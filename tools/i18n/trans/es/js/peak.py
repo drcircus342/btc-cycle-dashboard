@@ -92,4 +92,5 @@ LIT = {
     "avg ": "media ",
     "Contribution": "Aportación",
     "24h range ": "rango 24 h ",
+    "% at an average of ": "% a un precio medio de ",
 }
