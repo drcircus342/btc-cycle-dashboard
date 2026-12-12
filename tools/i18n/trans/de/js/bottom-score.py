@@ -58,4 +58,5 @@ LIT = {
     "Live · {d} updated": "Live · {d} aktualisiert",
 
     '{p} / {w} pts': '{p} / {w} Pkt.',
+    "200-week moving average multiple": "200-Wochen-Durchschnitts-Multiple",
 }

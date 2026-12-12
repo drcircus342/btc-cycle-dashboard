@@ -49,4 +49,5 @@ LIT = {
     "Fear & Greed": "Miedo y Codicia",
     "Live · {d} updated": "En vivo · {d} actualizado",
     "{p} / {w} pts": "{p} / {w} pts",
+    "200-week moving average multiple": "Múltiplo de la MM de 200 semanas",
 }

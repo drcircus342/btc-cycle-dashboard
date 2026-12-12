@@ -26,7 +26,7 @@
   var TX = {
     ind: {
       mdd:    { name: "Caída desde el ATH (MDD)", desc: "Cuánto está el precio bajo el máximo. Suelos pasados: -75% a -87%", src: "CoinGecko", guide: "bitcoin-mdd-bear-market.html" },
-      ma200w: { name: "200-week moving average multiple", desc: "Precio ÷ MM de 200 semanas. Por debajo de 1× es una lectura habitual cerca de mínimos pasados", src: "Coinbase diario", guide: "200-week-moving-average.html" },
+      ma200w: { name: "Múltiplo de la MM de 200 semanas", desc: "Precio ÷ MM de 200 semanas. Por debajo de 1× es una lectura habitual cerca de mínimos pasados", src: "Coinbase diario", guide: "200-week-moving-average.html" },
       mayer:  { name: "Mayer Multiple (MM de 200 días)", desc: "Precio ÷ MM de 200 días. Por encima de 2.4× sobrecalentado, por debajo de 0.8× infravalorado", src: "Coinbase diario", guide: "200-week-moving-average.html" },
       fng:    { name: "Índice de Miedo y Codicia", desc: "Sentimiento de la masa. Mejor puntuación con miedo extremo de 10 o menos", src: "alternative.me", guide: "" },
       hash:   { name: "Hashrate de minería (frente al máximo de 1 año)", desc: "Una red que se encoge es señal de capitulación de mineros", src: "mempool.space", guide: "" },

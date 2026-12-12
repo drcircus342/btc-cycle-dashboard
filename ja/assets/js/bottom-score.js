@@ -26,7 +26,7 @@
   var TX = {
     ind: {
       mdd:    { name: "ATHからのドローダウン（MDD）", desc: "価格が高値からどれだけ下か。過去の底値は -75%〜-87%", src: "CoinGecko", guide: "bitcoin-mdd-bear-market.html" },
-      ma200w: { name: "200-week moving average multiple", desc: "価格 ÷ 200週MA。1倍未満は過去の安値付近でよく見られた値", src: "Coinbase 日次", guide: "200-week-moving-average.html" },
+      ma200w: { name: "200週移動平均倍率", desc: "価格 ÷ 200週MA。1倍未満は過去の安値付近でよく見られた値", src: "Coinbase 日次", guide: "200-week-moving-average.html" },
       mayer:  { name: "マイヤー・マルチプル（200日MA）", desc: "価格 ÷ 200日MA。2.4倍超は過熱、0.8倍未満は割安", src: "Coinbase 日次", guide: "200-week-moving-average.html" },
       fng:    { name: "恐怖強欲指数", desc: "群集心理。極度の恐怖（10以下）でスコアが高くなります", src: "alternative.me", guide: "" },
       hash:   { name: "マイニングハッシュレート（1年高値比）", desc: "ネットワークの縮小はマイナー撤退のシグナル", src: "mempool.space", guide: "" },

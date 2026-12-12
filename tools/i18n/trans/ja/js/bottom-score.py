@@ -60,4 +60,5 @@ LIT = {
     "Live · {d} updated": "リアルタイム · {d} 更新",
 
     '{p} / {w} pts': '{p} / {w}点',
+    "200-week moving average multiple": "200週移動平均倍率",
 }
