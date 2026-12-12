@@ -67,7 +67,7 @@
       var ac = signClass(d.athChange);
       if (ac) ui.athMdd.classList.add(ac);
     }
-    if (ui.athDate) ui.athDate.textContent = D.fmtDate(d.athDate) + " peak";
+    if (ui.athDate) ui.athDate.textContent = D.fmtDate(d.athDate) + " 高値";
     if (ui.athDays) {
       var days = kstDaysSince(d.athDate);
       ui.athDays.textContent = days !== null ? days + "日" : "—";

@@ -17,4 +17,5 @@ LIT = {
     "% vs now": "% vs ahora",
     " days": " días",
     " days (ongoing)": " días (en curso)",
+    " peak": " techo",
 }
