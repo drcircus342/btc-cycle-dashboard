@@ -488,7 +488,8 @@
 
   /* ---------- automatic fetching ---------- */
   function koreanFng(cls) {
-    return cls || "";
+    var map = { "Extreme Fear": "Extreme Angst", "Fear": "Angst", "Neutral": "Neutral", "Greed": "Gier", "Extreme Greed": "Extreme Gier" };
+    return map[cls] || cls || "";
   }
 
   function setTag(id, text, cls) {
@@ -1006,7 +1007,7 @@
     }
 
     setText("exitBannerTitle", soldQty > 0
-      ? "Verkauf " + (soldQty / (qty || 1) * 100).toFixed(0) + "% at an average of " + usd(avg)
+      ? "Verkauf " + (soldQty / (qty || 1) * 100).toFixed(0) + "% zu einem Durchschnittspreis von " + usd(avg)
       : "Geben Sie Ziele und Gewichte ein");
     setText("exitBannerDesc", over || sumW > 100
       ? "Die Gewichte übersteigen 100%; der Überschuss wurde auf Ihre Restmenge begrenzt."

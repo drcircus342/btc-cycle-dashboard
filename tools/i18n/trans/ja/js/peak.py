@@ -116,4 +116,5 @@ LIT = {
     'avg ': '平均 ',
     'Sell ': '売却 ',
     'Contribution': '寄与',
+    '% at an average of ': '% · 平均単価 ',
 }

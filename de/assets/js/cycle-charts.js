@@ -792,10 +792,7 @@
       "Extreme Angst": "극단적 공포", "Angst": "공포", "Neutral": "중립",
       "Gier": "탐욕", "Extreme Gier": "극단적 탐욕"
     },
-    en: {
-      "Extreme Angst": "Extreme Angst", "Angst": "Angst", "Neutral": "Neutral",
-      "Gier": "Gier", "Extreme Gier": "Extreme Gier"
-    }
+    en: { "Extreme Fear": "Extreme Angst", "Fear": "Angst", "Neutral": "Neutral", "Greed": "Gier", "Extreme Greed": "Extreme Gier" }
   };
 
   var fngState = { v: NaN, label: "" };

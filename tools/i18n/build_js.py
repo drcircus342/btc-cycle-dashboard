@@ -43,16 +43,30 @@ def load(path, name):
     return mod
 
 
-# 스페인어: Fear & Greed 등급 맵은 '영어 키 → 스페인어 값'이어야 조회가 살아 있다.
-# (키까지 번역되면 원본 분류값을 못 찾아 영어가 그대로 노출된다.)
-FNG_MAP = ('{ "Extreme Fear": "Miedo extremo", "Fear": "Miedo", "Neutral": "Neutral", '
-           '"Greed": "Codicia", "Extreme Greed": "Codicia extrema" }')
-FNG_POST = {
-    "cycle-charts.js": [(r'en: \{\s*"Miedo extremo"[\s\S]*?\}', "en: " + FNG_MAP)],
-    "bottom-score.js": [(r'fng: \{[^}]*"Codicia extrema"\s*\}', "fng: " + FNG_MAP)],
-    "peak.js": [(r'function koreanFng\(cls\) \{\s*return cls \|\| "";\s*\}',
-                 'function koreanFng(cls) {\n    var map = ' + FNG_MAP + ';\n    return map[cls] || cls || "";\n  }')],
+# Fear & Greed 등급 맵은 '영어 키 → 해당 언어 값'이어야 조회가 살아 있다.
+# (키까지 번역되면 API의 원본 분류값을 못 찾아 영어가 그대로 노출된다.)
+FNG_LABELS = {
+    "es": [("Extreme Fear", "Miedo extremo"), ("Fear", "Miedo"), ("Neutral", "Neutral"),
+           ("Greed", "Codicia"), ("Extreme Greed", "Codicia extrema")],
+    "de": [("Extreme Fear", "Extreme Angst"), ("Fear", "Angst"), ("Neutral", "Neutral"),
+           ("Greed", "Gier"), ("Extreme Greed", "Extreme Gier")],
+    "ja": [("Extreme Fear", "極度の恐怖"), ("Fear", "恐怖"), ("Neutral", "中立"),
+           ("Greed", "強欲"), ("Extreme Greed", "極度の強欲")],
 }
+
+
+def fng_map(lang):
+    return "{ " + ", ".join('"%s": "%s"' % kv for kv in FNG_LABELS[lang]) + " }"
+
+
+def fng_post(lang):
+    m = fng_map(lang)
+    return {
+        "cycle-charts.js": [(r'en: \{\s*[^}]*\}', "en: " + m)],
+        "bottom-score.js": [(r'fng: \{[^}]*\}', "fng: " + m)],
+        "peak.js": [(r'function koreanFng\(cls\) \{\s*return cls \|\| "";\s*\}',
+                     'function koreanFng(cls) {\n    var map = ' + m + ';\n    return map[cls] || cls || "";\n  }')],
+    }
 
 
 def build(lang, fname):
@@ -77,8 +91,8 @@ def build(lang, fname):
             print("  ! %s: REPLACE pattern not found: %s" % (fname, a[:60]))
         pre = pre.replace(a, b)
     out = LIT.sub(rep, pre)
-    if lang == "es":
-        for pat, sub in FNG_POST.get(fname, []):
+    if lang in FNG_LABELS:
+        for pat, sub in fng_post(lang).get(fname, []):
             out, n = re.subn(pat, sub, out, count=1)
             if not n:
                 print("  ! %s: FNG map pattern not found" % fname)

@@ -116,4 +116,5 @@ LIT = {
     'avg ': 'Ø ',
     'Sell ': 'Verkauf ',
     'Contribution': 'Beitrag',
+    '% at an average of ': '% zu einem Durchschnittspreis von ',
 }

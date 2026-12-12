@@ -53,12 +53,16 @@ LIT = {
     "BTC $": "BTC $",
     "Could not load the price data. Please reload.": "価格データを読み込めませんでした。再読み込みしてください。",
 
+    # 金 × ビットコインのラベル — 原文は英語、表示は日本語
+    '{p} vs now': '現在価格比 {p}',
+    '{p} vs the all-time high of {n}': '史上最高値 {n} 比 {p}',
+    'gold': '金',
     'about {m} months': '約{m}か月',
     'under a month': '1か月未満',
     '{p} vs the record': '最高値比 {p}',
     '{x} the current price of {n}': '現在価格 {n} の {x}',
-    'now ': '現在 ',
-    'gold $': '金 $',
+    '{d} days': '{d}日',
+    '{p}% of the median': '中央値の {p}%',
 
     'now': '現在',
     'now {d} days': '現在 {d}日',

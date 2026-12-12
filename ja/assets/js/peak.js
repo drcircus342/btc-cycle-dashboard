@@ -488,7 +488,8 @@
 
   /* ---------- automatic fetching ---------- */
   function koreanFng(cls) {
-    return cls || "";
+    var map = { "Extreme Fear": "極度の恐怖", "Fear": "恐怖", "Neutral": "中立", "Greed": "強欲", "Extreme Greed": "極度の強欲" };
+    return map[cls] || cls || "";
   }
 
   function setTag(id, text, cls) {
@@ -1006,7 +1007,7 @@
     }
 
     setText("exitBannerTitle", soldQty > 0
-      ? "売却 " + (soldQty / (qty || 1) * 100).toFixed(0) + "% at an average of " + usd(avg)
+      ? "売却 " + (soldQty / (qty || 1) * 100).toFixed(0) + "% · 平均単価 " + usd(avg)
       : "目標と比率を入力してください");
     setText("exitBannerDesc", over || sumW > 100
       ? "比率が100%を超えています。超過分は残りの数量までに抑えました。"

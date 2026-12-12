@@ -41,7 +41,7 @@
       { max: 80, cls: "b4", name: "Nähert sich einem Boden", desc: "Mehrere Indikatoren liegen nahe den Werten früherer Tiefs." },
       { max: 101, cls: "b5", name: "Ähnlich früheren Bodenbedingungen", desc: "Tiefer Drawdown, extreme Angst und ein Bruch unter die Durchschnitte fallen zusammen — dennoch bestätigt keine Signalkombination einen Boden." }
     ],
-    fng: { "Extreme Angst": "Extreme Angst", "Angst": "Angst", "Neutral": "Neutral", "Gier": "Gier", "Extreme Gier": "Extreme Gier" },
+    fng: { "Extreme Fear": "Extreme Angst", "Fear": "Angst", "Neutral": "Neutral", "Greed": "Gier", "Extreme Greed": "Extreme Gier" },
     ui: {
       loading: "Indikatoren werden abgeglichen…",
       live: "Live · {d}",

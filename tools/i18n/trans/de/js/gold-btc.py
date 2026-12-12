@@ -53,12 +53,16 @@ LIT = {
     "BTC $": "BTC $",
     "Could not load the price data. Please reload.": "Die Preisdaten konnten nicht geladen werden. Bitte neu laden.",
 
-    'about {m} months': '約 {m} か月',
-    'under a month': '1か月未満',
-    '{p} vs the record': '最高値比 {p}',
-    '{x} the current price of {n}': '現在価格 {n} の {x}',
-    'now ': '現在 ',
-    'gold $': '金 $',
+    # 금 × 비트코인 라벨 — 원본은 영어, 화면은 독일어
+    '{p} vs now': '{p} gegenüber jetzt',
+    '{p} vs the all-time high of {n}': '{p} gegenüber dem Allzeithoch von {n}',
+    'gold': 'Gold',
+    'about {m} months': 'etwa {m} Monate',
+    'under a month': 'weniger als ein Monat',
+    '{p} vs the record': '{p} gegenüber dem Rekord',
+    '{x} the current price of {n}': '{x} des aktuellen Preises von {n}',
+    '{d} days': '{d} Tage',
+    '{p}% of the median': '{p}% des Medians',
 
     'now': 'jetzt',
     'now {d} days': 'jetzt {d} Tage',
