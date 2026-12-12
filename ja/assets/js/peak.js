@@ -2,9 +2,9 @@
    peak.js — Bitcoin peak dashboard
    1) Seven overheat indicators → weighted overheat score (0~100) and band
       · Fear & Greed: fetched from the public alternative.me API
-      · 200W MA multiple, MVRV Z-Score, Pi Cycle ratio: site data
-        (assets/data/cycle-metrics.json, CoinMetrics daily closes / realised cap) applied automatically
-      · Puell, NUPL, funding: no free API, entered by hand
+      · 200W MA multiple, MVRV Z-Score, Pi Cycle ratio, NUPL, Puell: site data
+        (assets/data/cycle-metrics.json — CoinMetrics daily closes / realised cap, blockchain.info miner revenue) applied automatically
+      · Funding: OKX public API, live on load (falls back to the stored value)
       · indicators left empty are excluded; remaining weights are rescaled to 100
    2) cycle multiple simulator
    3) Fibonacci extension targets
@@ -24,7 +24,10 @@
   var MA_FALLBACK = 68467;          // 200-week MA from Coinbase daily candles (weekly closes), as of 2026-12-09
   var FNG_FALLBACK = 5;             // 2026-12-09 18:13 KST alternative.me
   var MVZ_FALLBACK = -0.14;         // 2026-12-10 cycle-metrics.json (MVRV Z-Score)
-  var PI_RATIO_FALLBACK = 0.51;     // 2026-12-10 Pi 스프레드 -49.0% → 111일선 ÷ (350일선×2)
+  var PI_RATIO_FALLBACK = 0.51;     // 2026-12-10 Pi spread -49.0% → 111-day ÷ (350-day × 2)
+  var PUELL_FALLBACK = 0.60;        // 2026-12-08 blockchain.info miner revenue ÷ prior 365-day mean
+  var NUPL_FALLBACK = -0.09;        // 2026-12-10 1 − 1/MVRV (MVRV 0.916)
+  var FUNDING_FALLBACK = -0.0064;   // 2026-12-12 08:00 UTC OKX BTC-USDT-SWAP 8h funding
 
   var STORE = "btcycle.peak.v1";
   var STORE_MA = "btcycle.ma200w.v1";
@@ -90,9 +93,9 @@
       name: "プエル・マルチプル",
       unit: "×",
       w: 14,
-      min: 0.2, max: 6, step: 0.1, dec: 1,
+      min: 0.2, max: 6, step: 0.01, dec: 2,
       def: 0.8,
-      auto: false,
+      auto: true,
       score: function (v) { return clamp((v - 0.4) / 4.1 * 100, 0, 100); },
       guide: "0.5以下は投げ売り · 4以上は過熱",
       src: '<a href="guides/">計算方法</a> · <a href="https://www.bitcoinmagazinepro.com/charts/puell-multiple/" target="_blank" rel="noopener noreferrer">値を確認</a>',
@@ -142,9 +145,9 @@
       name: "NUPL（長期保有者の含み益）",
       unit: "",
       w: 14,
-      min: -0.5, max: 1, step: 0.01, dec: 2,
+      min: -0.5, max: 1, step: 0.01, dec: 3,
       def: 0.05,
-      auto: false,
+      auto: true,
       score: function (v) { return clamp((v + 0.2) / 1.1 * 100, 0, 100); },
       guide: "0以下は投げ売り · 0.75以上は過熱（LTH-SOPRも概ね一致）",
       src: '<a href="https://www.bitcoinmagazinepro.com/charts/relative-unrealized-profit--loss/" target="_blank" rel="noopener noreferrer">値を確認</a>',
@@ -155,9 +158,9 @@
       name: "先物ファンディング（8時間）",
       unit: "%",
       w: 12,
-      min: -0.05, max: 0.2, step: 0.005, dec: 3,
+      min: -0.05, max: 0.2, step: 0.001, dec: 4,
       def: 0.01,
-      auto: false,
+      auto: true,
       score: function (v) { return clamp((v + 0.02) / 0.1 * 100, 0, 100); },
       guide: "0.05%以上はロングの過熱 · 年率およそ50%",
       src: '<a href="https://www.coinglass.com/FundingRate" target="_blank" rel="noopener noreferrer">値を確認</a>',
@@ -409,7 +412,7 @@
     if (lowCov) setText("pkScoreMinN", LANG === "en" ? n + "/" + IND.length + " metrics" : n + "/" + IND.length + " metrics");
 
     setText("pkCoverage", LANG === "en"
-      ? "使用中 " + n + "/" + IND.length + " · " + (IND.length - n) + " not set, excluded"
+      ? "使用中 " + n + "/" + IND.length + " · " + (IND.length - n) + " は未入力（計算から除外）"
       : "반영 " + n + "/" + IND.length + "종 · 미입력 " + (IND.length - n) + "종은 계산 제외");
 
     /* 일부 지표만 넣은 점수는 7개 모두 반영한 과거 고점 점수와 직접 비교할 수 없다. */
@@ -477,7 +480,7 @@
 
   function formatInd(ind, v) {
     if (!isNum(v)) return "—";
-    if (ind.id === "funding") return v.toFixed(2) + "%";
+    if (ind.id === "funding") return v.toFixed(4) + "%";
     if (ind.id === "fng") return String(Math.round(v));
     if (ind.id === "ma") return v.toFixed(1) + "×";
     return Number(v).toFixed(ind.dec) + (ind.unit === "%" ? "%" : "");
@@ -523,10 +526,11 @@
   }
 
   function updateBadge() {
+    /* count a filled value as auto unless the user edited it, otherwise as entered */
     var autoOk = 0, manual = 0;
     IND.forEach(function (ind) {
       if (!isNum(state.values[ind.id])) return;
-      if (ind.auto) autoOk++; else manual++;
+      if (state.manual[ind.id]) manual++; else autoOk++;
     });
     var total = autoOk + manual;
     setText("pkSourceBadge", "自動 " + autoOk + " · 入力 " + manual + " · 未入力 " + (IND.length - total));
@@ -580,7 +584,10 @@
      (cycle-metrics.json, CoinMetrics daily closes / realised cap) first.
      This keeps it equal to the dashboard and bottom pages; if the 200-week MA is missing it computes from Coinbase daily candles. */
   var CYCLE_URL = "../assets/data/cycle-metrics.json";
+  var OKX_URL = "https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP";
   var cycleDate = "";   // latest daily close date in cycle-metrics.json (YYYY-MM-DD)
+  var puellDate = "";   // latest day in the blockchain.info miner-revenue series
+  var fundingFromOkx = false;
 
   function refDateLabel() {
     return cycleDate ? cycleDate.replace(/-/g, ".") : "";
@@ -609,11 +616,49 @@
     applyAuto("pi", round(ratio, 2), note, isLive);
   }
 
+  /* Puell, NUPL and funding use the same applyAuto path.
+     Once the user edits a value the automatic one stops overwriting it; the "自動を使う" button restores it. */
+  function applyPuell(v, isLive) {
+    var note;
+    if (isLive) {
+      note = "自動 " + Number(v).toFixed(2) + "（Puell）・採掘者の収益 ÷ 直近365日平均" +
+        (puellDate ? " · " + puellDate.replace(/-/g, ".") + " データ" : "");
+    } else {
+      note = "自動同期の参照 " + PUELL_FALLBACK + " · 変更可";
+    }
+    applyAuto("puell", round(v, 2), note, isLive);
+  }
+
+  function applyNupl(v, isLive) {
+    var note;
+    if (isLive) {
+      note = "自動 " + Number(v).toFixed(3) + "（NUPL = 1 − 1/MVRV）" +
+        (refDateLabel() ? " · " + refDateLabel() + " 終値" : "");
+    } else {
+      note = "自動同期の参照 " + NUPL_FALLBACK + " · 変更可";
+    }
+    applyAuto("nupl", round(v, 3), note, isLive);
+  }
+
+  function applyFunding(v, isLive) {
+    var note;
+    if (isLive) {
+      note = "自動 " + Number(v).toFixed(4) + "%（OKX 8時間）・" +
+        (v * 3 * 365).toFixed(1) + "%（年率）";
+    } else {
+      note = "自動同期の参照 " + FUNDING_FALLBACK + "% · editable";
+    }
+    applyAuto("funding", round(v, 4), note, isLive);
+  }
+
   function loadCycleMetrics() {
     if (!window.fetch) {
       applyMa(MA_FALLBACK, "参照データを同期しました", false);
       applyMvrv(MVZ_FALLBACK, false);
       applyPi(PI_RATIO_FALLBACK, null, false);
+      applyPuell(PUELL_FALLBACK, false);
+      applyNupl(NUPL_FALLBACK, false);
+      applyFunding(FUNDING_FALLBACK, false);
       return;
     }
     fetch(CYCLE_URL, { cache: "no-store" })
@@ -632,12 +677,46 @@
         else applyMvrv(MVZ_FALLBACK, false);
         if (isNum(now.piSpread)) applyPi(1 + now.piSpread / 100, now.piSpread, true);
         else applyPi(PI_RATIO_FALLBACK, null, false);
+        if (now.puellDate) puellDate = String(now.puellDate);
+        if (isNum(now.puell)) applyPuell(now.puell, true);
+        else applyPuell(PUELL_FALLBACK, false);
+        if (isNum(now.nupl)) applyNupl(now.nupl, true);
+        else applyNupl(NUPL_FALLBACK, false);
+        /* keep a live OKX value if that request already returned */
+        if (isNum(now.fundingRatePct) && !fundingFromOkx) applyFunding(now.fundingRatePct, true);
+        else if (!isNum(now.fundingRatePct) && !fundingFromOkx) applyFunding(FUNDING_FALLBACK, false);
       })
       .catch(function () {
         applyMvrv(MVZ_FALLBACK, false);
         applyPi(PI_RATIO_FALLBACK, null, false);
+        applyPuell(PUELL_FALLBACK, false);
+        applyNupl(NUPL_FALLBACK, false);
+        if (!fundingFromOkx) applyFunding(FUNDING_FALLBACK, false);
         loadMaFromCoinbase();
       });
+  }
+
+  /* Funding comes straight from OKX: its public API allows this origin (CORS).
+     If it fails, the value from cycle-metrics.json is already in place. */
+  function loadFunding() {
+    if (!window.fetch) return;
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 8000);
+    fetch(OKX_URL, { signal: ctrl.signal, cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (j) {
+        var d = j && j.data && j.data[0];
+        if (!d) throw new Error("no data");
+        var rate = parseFloat(d.fundingRate);
+        if (!isFinite(rate)) throw new Error("bad value");
+        fundingFromOkx = true;
+        applyFunding(rate * 100, true);
+      })
+      .catch(function () {
+        /* only fill the reference value when no stored value arrived */
+        if (!isNum(state.values.funding)) applyFunding(FUNDING_FALLBACK, false);
+      })
+      .finally(function () { clearTimeout(timer); });
   }
 
   function loadMaFromCoinbase() {
@@ -1074,6 +1153,9 @@
   }
   if (!isNum(state.values.mvrv)) { state.values.mvrv = MVZ_FALLBACK; state.autoValues.mvrv = MVZ_FALLBACK; }
   if (!isNum(state.values.pi)) { state.values.pi = PI_RATIO_FALLBACK; state.autoValues.pi = PI_RATIO_FALLBACK; }
+  if (!isNum(state.values.puell)) { state.values.puell = PUELL_FALLBACK; state.autoValues.puell = PUELL_FALLBACK; }
+  if (!isNum(state.values.nupl)) { state.values.nupl = NUPL_FALLBACK; state.autoValues.nupl = NUPL_FALLBACK; }
+  if (!isNum(state.values.funding)) { state.values.funding = FUNDING_FALLBACK; state.autoValues.funding = FUNDING_FALLBACK; }
   buildIndicators();
   renderRefTable();
   recalcScore();
@@ -1084,4 +1166,5 @@
   if (D && D.load) D.load();
   loadFng();
   loadCycleMetrics();
+  loadFunding();
 })();

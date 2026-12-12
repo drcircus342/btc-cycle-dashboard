@@ -2,9 +2,9 @@
    peak.js — 비트코인 고점 예측 대시보드
    1) 과열 지표 7종 가중 합산 → 과열 점수(0~100) + 구간 판정
       · 공포·탐욕지수: alternative.me 공개 API 자동 조회
-      · 200주선 배수·MVRV Z-Score·Pi Cycle 비율: 사이트 공통 데이터
-        (assets/data/cycle-metrics.json, CoinMetrics 일봉·실현시총 기준) 자동 반영
-      · Puell·NUPL·펀딩비: 무료 API가 없어 직접 입력
+      · 200주선 배수·MVRV Z-Score·Pi Cycle 비율·NUPL·Puell: 사이트 공통 데이터
+        (assets/data/cycle-metrics.json — CoinMetrics 일봉·실현시총, blockchain.info 채굴자 수익) 자동 반영
+      · 선물 펀딩비: OKX 공개 API에서 실시간 조회(실패하면 저장값 사용)
       · 입력되지 않은 지표는 계산에서 빼고, 남은 지표 가중치로 100점 만점 환산
    2) 사이클 상승 배수 시뮬레이터
    3) 피보나치 확장 목표가
@@ -25,6 +25,9 @@
   var FNG_FALLBACK = 5;             // 2026-12-09 18:13 KST alternative.me
   var MVZ_FALLBACK = -0.14;         // 2026-12-10 cycle-metrics.json (MVRV Z-Score)
   var PI_RATIO_FALLBACK = 0.51;     // 2026-12-10 Pi 스프레드 -49.0% → 111일선 ÷ (350일선×2)
+  var PUELL_FALLBACK = 0.60;        // 2026-12-08 blockchain.info 채굴자 수익 ÷ 직전 365일 평균
+  var NUPL_FALLBACK = -0.09;        // 2026-12-10 1 − 1/MVRV (MVRV 0.916)
+  var FUNDING_FALLBACK = -0.0064;   // 2026-12-12 08:00 UTC OKX BTC-USDT-SWAP 8시간 펀딩비
 
   var STORE = "btcycle.peak.v1";
   var STORE_MA = "btcycle.ma200w.v1";
@@ -90,9 +93,9 @@
       name: "Puell Multiple",
       unit: "×",
       w: 14,
-      min: 0.2, max: 6, step: 0.1, dec: 1,
+      min: 0.2, max: 6, step: 0.01, dec: 2,
       def: 0.8,
-      auto: false,
+      auto: true,
       score: function (v) { return clamp((v - 0.4) / 4.1 * 100, 0, 100); },
       guide: "0.5 이하 항복 · 4 이상 과열",
       src: '<a href="guides/puell-multiple.html">원리</a> · <a href="https://www.bitcoinmagazinepro.com/charts/puell-multiple/" target="_blank" rel="noopener noreferrer">값 확인</a>',
@@ -142,9 +145,9 @@
       name: "NUPL (장기보유자 수익성)",
       unit: "",
       w: 14,
-      min: -0.5, max: 1, step: 0.01, dec: 2,
+      min: -0.5, max: 1, step: 0.01, dec: 3,
       def: 0.05,
-      auto: false,
+      auto: true,
       score: function (v) { return clamp((v + 0.2) / 1.1 * 100, 0, 100); },
       guide: "0 이하 항복 · 0.75 이상 과열 (LTH-SOPR도 같은 방향)",
       src: '<a href="https://www.bitcoinmagazinepro.com/charts/relative-unrealized-profit--loss/" target="_blank" rel="noopener noreferrer">값 확인</a>',
@@ -155,9 +158,9 @@
       name: "선물 펀딩비 (8시간)",
       unit: "%",
       w: 12,
-      min: -0.05, max: 0.2, step: 0.005, dec: 3,
+      min: -0.05, max: 0.2, step: 0.001, dec: 4,
       def: 0.01,
-      auto: false,
+      auto: true,
       score: function (v) { return clamp((v + 0.02) / 0.1 * 100, 0, 100); },
       guide: "0.05% 이상이면 롱 과열 · 연환산 50% 수준",
       src: '<a href="https://www.coinglass.com/FundingRate" target="_blank" rel="noopener noreferrer">값 확인</a>',
@@ -477,7 +480,7 @@
 
   function formatInd(ind, v) {
     if (!isNum(v)) return "—";
-    if (ind.id === "funding") return v.toFixed(2) + "%";
+    if (ind.id === "funding") return v.toFixed(4) + "%";
     if (ind.id === "fng") return String(Math.round(v));
     if (ind.id === "ma") return v.toFixed(1) + "배";
     return Number(v).toFixed(ind.dec) + (ind.unit === "%" ? "%" : "");
@@ -530,10 +533,11 @@
   }
 
   function updateBadge() {
+    /* 값이 있고 자동값 그대로면 '자동', 직접 고쳤으면 '입력', 비어 있으면 '미입력'으로 센다. */
     var autoOk = 0, manual = 0;
     IND.forEach(function (ind) {
       if (!isNum(state.values[ind.id])) return;
-      if (ind.auto) autoOk++; else manual++;
+      if (state.manual[ind.id]) manual++; else autoOk++;
     });
     var total = autoOk + manual;
     setText("pkSourceBadge", "자동 " + autoOk + "종 · 입력 " + manual + "종 · 미입력 " + (IND.length - total) + "종");
@@ -587,7 +591,10 @@
      (cycle-metrics.json, CoinMetrics 일봉·실현시총 기준)를 먼저 쓴다.
      대시보드·바닥 페이지와 같은 값이 되고, 200주선만 실패하면 Coinbase 일봉으로 직접 계산한다. */
   var CYCLE_URL = "assets/data/cycle-metrics.json";
+  var OKX_URL = "https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP";
   var cycleDate = "";   // cycle-metrics.json의 최신 일봉 날짜 (YYYY-MM-DD)
+  var puellDate = "";   // 채굴자 수익(blockchain.info)의 최신 날짜
+  var fundingFromOkx = false;
 
   function refDateLabel() {
     return cycleDate ? cycleDate.replace(/-/g, ".") : "";
@@ -616,11 +623,49 @@
     applyAuto("pi", round(ratio, 2), note, isLive);
   }
 
+  /* Puell·NUPL·펀딩비도 같은 자동값 흐름(applyAuto)을 쓴다.
+     사용자가 직접 고친 뒤에는 자동값이 덮어쓰지 않고, '자동값' 버튼으로 되돌린다. */
+  function applyPuell(v, isLive) {
+    var note;
+    if (isLive) {
+      note = "자동 조회 " + Number(v).toFixed(2) + " (Puell) · 채굴자 수익 ÷ 직전 365일 평균" +
+        (puellDate ? " · " + puellDate.replace(/-/g, ".") + " 기준" : "");
+    } else {
+      note = "자동 동기화 기준값 " + PUELL_FALLBACK + " · 직접 고칠 수 있습니다";
+    }
+    applyAuto("puell", round(v, 2), note, isLive);
+  }
+
+  function applyNupl(v, isLive) {
+    var note;
+    if (isLive) {
+      note = "자동 조회 " + Number(v).toFixed(3) + " (NUPL = 1 − 1/MVRV)" +
+        (refDateLabel() ? " · " + refDateLabel() + " 종가 기준" : "");
+    } else {
+      note = "자동 동기화 기준값 " + NUPL_FALLBACK + " · 직접 고칠 수 있습니다";
+    }
+    applyAuto("nupl", round(v, 3), note, isLive);
+  }
+
+  function applyFunding(v, isLive) {
+    var note;
+    if (isLive) {
+      note = "자동 조회 " + Number(v).toFixed(4) + "% (OKX 8시간) · 연환산 " +
+        (v * 3 * 365).toFixed(1) + "%";
+    } else {
+      note = "자동 동기화 기준값 " + FUNDING_FALLBACK + "% · 직접 고칠 수 있습니다";
+    }
+    applyAuto("funding", round(v, 4), note, isLive);
+  }
+
   function loadCycleMetrics() {
     if (!window.fetch) {
       applyMa(MA_FALLBACK, "기준 데이터 반영 (자동 동기화)", false);
       applyMvrv(MVZ_FALLBACK, false);
       applyPi(PI_RATIO_FALLBACK, null, false);
+      applyPuell(PUELL_FALLBACK, false);
+      applyNupl(NUPL_FALLBACK, false);
+      applyFunding(FUNDING_FALLBACK, false);
       return;
     }
     fetch(CYCLE_URL, { cache: "no-store" })
@@ -639,12 +684,46 @@
         else applyMvrv(MVZ_FALLBACK, false);
         if (isNum(now.piSpread)) applyPi(1 + now.piSpread / 100, now.piSpread, true);
         else applyPi(PI_RATIO_FALLBACK, null, false);
+        if (now.puellDate) puellDate = String(now.puellDate);
+        if (isNum(now.puell)) applyPuell(now.puell, true);
+        else applyPuell(PUELL_FALLBACK, false);
+        if (isNum(now.nupl)) applyNupl(now.nupl, true);
+        else applyNupl(NUPL_FALLBACK, false);
+        /* OKX 실시간 조회가 먼저 성공했으면 저장값으로 되돌리지 않는다. */
+        if (isNum(now.fundingRatePct) && !fundingFromOkx) applyFunding(now.fundingRatePct, true);
+        else if (!isNum(now.fundingRatePct) && !fundingFromOkx) applyFunding(FUNDING_FALLBACK, false);
       })
       .catch(function () {
         applyMvrv(MVZ_FALLBACK, false);
         applyPi(PI_RATIO_FALLBACK, null, false);
+        applyPuell(PUELL_FALLBACK, false);
+        applyNupl(NUPL_FALLBACK, false);
+        if (!fundingFromOkx) applyFunding(FUNDING_FALLBACK, false);
         loadMaFromCoinbase();
       });
+  }
+
+  /* 펀딩비는 OKX 공개 API가 CORS를 허용해 브라우저에서 바로 받는다.
+     실패하면 cycle-metrics.json의 값이 이미 들어가 있으므로 그대로 둔다. */
+  function loadFunding() {
+    if (!window.fetch) return;
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 8000);
+    fetch(OKX_URL, { signal: ctrl.signal, cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (j) {
+        var d = j && j.data && j.data[0];
+        if (!d) throw new Error("no data");
+        var rate = parseFloat(d.fundingRate);
+        if (!isFinite(rate)) throw new Error("bad value");
+        fundingFromOkx = true;
+        applyFunding(rate * 100, true);
+      })
+      .catch(function () {
+        /* 저장값(cycle-metrics.json)이 없을 때만 기준값으로 채운다. */
+        if (!isNum(state.values.funding)) applyFunding(FUNDING_FALLBACK, false);
+      })
+      .finally(function () { clearTimeout(timer); });
   }
 
   function loadMaFromCoinbase() {
@@ -1082,6 +1161,9 @@
   }
   if (!isNum(state.values.mvrv)) { state.values.mvrv = MVZ_FALLBACK; state.autoValues.mvrv = MVZ_FALLBACK; }
   if (!isNum(state.values.pi)) { state.values.pi = PI_RATIO_FALLBACK; state.autoValues.pi = PI_RATIO_FALLBACK; }
+  if (!isNum(state.values.puell)) { state.values.puell = PUELL_FALLBACK; state.autoValues.puell = PUELL_FALLBACK; }
+  if (!isNum(state.values.nupl)) { state.values.nupl = NUPL_FALLBACK; state.autoValues.nupl = NUPL_FALLBACK; }
+  if (!isNum(state.values.funding)) { state.values.funding = FUNDING_FALLBACK; state.autoValues.funding = FUNDING_FALLBACK; }
   buildIndicators();
   renderRefTable();
   recalcScore();
@@ -1092,4 +1174,5 @@
   if (D && D.load) D.load();
   loadFng();
   loadCycleMetrics();
+  loadFunding();
 })();

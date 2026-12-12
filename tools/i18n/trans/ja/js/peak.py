@@ -52,6 +52,7 @@ LIT = {
     "Use auto": "自動を使う",
     "Manual": "手入力",
     "Using ": "使用中 ",
+    " not set, excluded": " は未入力（計算から除外）",
     "Partial: ": "一部: ",
     " metrics — not directly comparable to historical 7-metric peaks":
         "指標 — 過去の天井（7指標）と直接は比較できません",
@@ -63,6 +64,12 @@ LIT = {
     "Auto · ": "自動 · ",
     "Auto-synced · reference value 5 (2026.12.09)": "自動同期 · 参照値 5（2026.12.09）",
     " (MVRV Z-Score)": "（MVRV Zスコア）",
+    " (NUPL = 1 − 1/MVRV)": "（NUPL = 1 − 1/MVRV）",
+    " (Puell) · miner revenue ÷ prior 365-day mean":
+        "（Puell）・採掘者の収益 ÷ 直近365日平均",
+    " data": " データ",
+    "% (OKX 8h) · ": "%（OKX 8時間）・",
+    "% annualized": "%（年率）",
     "Auto-synced reference ": "自動同期の参照 ",
     " · editable": " · 変更可",
     " · Pi spread ": " · パイ乖離 ",

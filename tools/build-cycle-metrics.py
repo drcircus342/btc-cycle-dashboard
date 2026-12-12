@@ -15,6 +15,10 @@ What is computed (all from daily CoinMetrics data, then sampled once a week):
                          reproduces the well-known history (2015 −0.6, 2018 −0.5, 2022 −0.3)
                          The chart gets the daily track (zDaily) so cycle-bottom dips are not
                          lost between weekly samples, plus each cycle's lowest day (zLows).
+  · NUPL                 1 − (1 / MVRV) from the same CapMVRVCur — no extra API call
+  · Puell Multiple       latest miners' revenue (blockchain.info, USD/day) ÷ mean of the
+                         previous 365 days; needs extras.minersRevenue in the raw cache
+  · Funding (8h, %)      OKX public BTC-USDT-SWAP funding rate × 100 (extras.fundingRate)
   · Power-law rainbow    log10(price) = a + b·log10(days since 2009-01-03 genesis), fitted on
                          all daily closes; the seven band edges are the same model moved
                          ±9/27/45/63/81 months in time (band = time shift, not a price multiple)
@@ -183,6 +187,27 @@ def main():
     last = pts[-1]
     h4 = dt.date.fromisoformat(HALVINGS[-1][0])
     ma1400 = sma(price, 1400, n - 1)
+
+    # ---- NUPL: 1 − 1/MVRV (같은 MVRV 비율에서 바로 나온다) ----
+    nupl = r(1 - 1 / last["mv"], 3) if last["mv"] else None
+
+    # ---- Puell Multiple: 최신 채굴자 수익 ÷ 직전 365일 평균 ----
+    extras = raw.get("extras") or {}
+    mr = extras.get("minersRevenue") or {}
+    mr_vals = [p["y"] for p in mr.get("values", []) if p.get("y")]
+    puell = puell_date = mr_now = puell_avg = None
+    if len(mr_vals) >= 366:
+        puell_avg = sum(mr_vals[-366:-1]) / 365
+        if puell_avg > 0:
+            puell = r(mr_vals[-1] / puell_avg, 3)
+            mr_now = r(mr_vals[-1], 0)
+            puell_date = dt.datetime.fromtimestamp(
+                mr["values"][-1]["x"], dt.timezone.utc).date().isoformat()
+
+    # ---- 선물 펀딩비(8시간, %) ----
+    fr = extras.get("fundingRate") or {}
+    funding_pct = r(fr.get("ratePct"), 4) if fr.get("ratePct") is not None else None
+
     now = {
         "date": last["d"].isoformat(),
         "price": r(last["p"], 2),
@@ -197,6 +222,13 @@ def main():
         "piSpread": r((sma(price, 111, n - 1) / (2 * sma(price, 350, n - 1)) - 1) * 100, 1),
         "mvrv": r(last["mv"], 3),
         "z": r(z[-1], 2),
+        "nupl": nupl,
+        "puell": puell,
+        "puellDate": puell_date,
+        "puellAvg365": puell_avg,
+        "minersRevenueUsd": mr_now,
+        "fundingRatePct": funding_pct,
+        "fundingAt": fr.get("fundingTime"),
         "trend": r(trend(last["d"]), 0),
         "model": r(trend(last["d"]), 0),
         "low": r(months_later(last["d"], LOW_MONTHS), 0),
@@ -228,7 +260,14 @@ def main():
                 "z": "(시가총액 − 실현시가총액) ÷ 해당일까지 전체 일별 시가총액의 표준편차(확장 창)",
                 "rainbow": "log10(가격) = a + b·log10(제네시스부터 경과일). 밴드 경계는 같은 모델을 시간축으로 ±9·27·45·63·81개월 옮긴 가격",
                 "rainbowBand": "Low = 모델(−27개월), 퍼플 상단 = 모델(−9개월), 블루 +9, 그린 +27, 옐로 +45, 오렌지 +63, 레드 +81개월",
-                "cycle": "각 반감기 당일 가격을 1.0으로 두고 경과일별 가격 배수"
+                "cycle": "각 반감기 당일 가격을 1.0으로 두고 경과일별 가격 배수",
+                "nupl": "1 − (1 ÷ MVRV). MVRV는 같은 CoinMetrics CapMVRVCur 값",
+                "puell": "최신 채굴자 수익(USD/일) ÷ 직전 365일 평균. blockchain.info miners-revenue",
+                "funding": "OKX BTC-USDT-SWAP 8시간 펀딩비 × 100 (%). 양수면 롱이 숏에게 지불"
+            },
+            "extraSources": {
+                "minersRevenue": mr.get("source"),
+                "fundingRate": fr.get("source")
             },
             "notes": "MVRV·시가총액은 CoinMetrics Community API의 무료 제공 지표입니다. 파워법칙 레인보우의 회귀선·밴드는 외부 차트를 옮겨 온 값이 아니라 이 사이트가 2009-01-03 제네시스부터의 경과일과 2010-07-18~현재 일별 종가로 직접 적합한 모델과 시간 이동 구간입니다."
         },

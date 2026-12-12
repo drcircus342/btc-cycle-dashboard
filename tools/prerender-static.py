@@ -521,18 +521,34 @@ def patch_peak(path, lang):
     s = set_span(s, "pkRecover", f"+{RECOVER:.1f}%")
     s = set_span(s, "pkStatusText", STAMP[lang])
     s = set_span(s, "fxSource", fx_line(lang))
-    s = patch_peak_indicators(s, ko)
+    s = patch_peak_indicators(s, ko, lang)
     s = s.replace("0 이하 저평가 · 4 이상 과열 · 7 이상 극단 과열", "0 이하 저평가 · 2~3 분할 매도 검토 · 3 이상 강한 과열")
     s = s.replace("Below 0 undervalued · 4+ overheated · 7+ extreme", "Below 0 undervalued · 2–3 consider staged selling · 3+ strongly overheated")
     open(path, "w", encoding="utf-8").write(s)
 
 
-# ---------------------------------------------------------------- peak 과열 점수(자동 4종)
-# peak.js와 같은 식으로 4종(MVRV Z · Pi Cycle · 200주선 · 공포·탐욕 기준값)을 계산해
-# 자바스크립트가 없어도 4/7종 점수가 보이게 한다. FNG_REF는 peak.js의 FNG_FALLBACK과 같은 값.
+# ---------------------------------------------------------------- peak 과열 점수(자동 7종)
+# peak.js와 같은 식으로 7종(MVRV Z · Puell · Pi Cycle · 200주선 · NUPL · 공포·탐욕 기준값 · 펀딩비)을
+# 계산해 자바스크립트가 없어도 7/7종 점수가 보이게 한다. FNG_REF는 peak.js의 FNG_FALLBACK과 같은 값.
 FNG_REF = 5
 PI_RATIO = 1 + PI / 100.0
-PEAK_W = {"mvrv": 20, "pi": 14, "ma": 14, "fng": 12}
+PUELL = CYCLE["now"].get("puell")
+PUELL_DATE = CYCLE["now"].get("puellDate") or ""
+NUPL = CYCLE["now"].get("nupl")
+FUNDING = CYCLE["now"].get("fundingRatePct")
+PEAK_W = {"mvrv": 20, "puell": 14, "pi": 14, "ma": 14, "nupl": 14, "fng": 12, "funding": 12}
+PEAK_ORDER = ["mvrv", "puell", "pi", "ma", "fng", "nupl", "funding"]
+PEAK_NOW = {"mvrv": Z, "puell": PUELL, "pi": PI_RATIO, "ma": R200,
+            "nupl": NUPL, "fng": FNG_REF, "funding": FUNDING}
+PEAK_SCORE = {
+    "mvrv": lambda v: (v + 1) / 8 * 100,
+    "puell": lambda v: (v - 0.4) / 4.1 * 100,
+    "pi": lambda v: (v - 0.4) / 0.6 * 100,
+    "ma": lambda v: (v - 0.5) / 4 * 100,
+    "nupl": lambda v: (v + 0.2) / 1.1 * 100,
+    "fng": lambda v: (v - 10) / 80 * 100,
+    "funding": lambda v: (v + 0.02) / 0.1 * 100,
+}
 PEAK_BANDS = [
     (25, "is-1", "저점·축적 구간", "과열 신호가 거의 없습니다. 지금은 고점보다 바닥을 논의하는 구간에 가깝습니다.",
      "Bottom / accumulation", "Almost no overheating signals. This looks closer to a bottom debate than a top."),
@@ -544,19 +560,55 @@ PEAK_BANDS = [
      "Top warning zone", "Similar to the overheated combinations seen at past peaks — but not a confirmation of a top."),
 ]
 
+# 언어별 정적 문구(지표 카드·점수 카드·기준 표). peak.js의 화면 문구와 같은 값을 쓴다.
+PEAK_TXT = {
+    "ko": {"pts": "점", "auto_ph": "자동 조회", "auto_tag": "자동",
+           "coverage": "반영 {n}/7종 · 미입력 {miss}종은 계산 제외",
+           "warn": "{n}/7 지표 반영 — 과거 7개 지표 점수와 직접 비교 불가",
+           "badge": "자동 {n}종 · 입력 0종 · 미입력 {miss}종", "minn": "{n}/7종"},
+    "en": {"pts": " pts", "auto_ph": "auto", "auto_tag": "Auto",
+           "coverage": "Using {n}/7 · {miss} not set, excluded",
+           "warn": "Partial: {n}/7 metrics — not directly comparable to historical 7-metric peaks",
+           "badge": "Auto {n} · entered 0 · not set {miss}", "minn": "{n}/7 metrics"},
+    "de": {"pts": " Pkt.", "auto_ph": "automatisch", "auto_tag": "Auto",
+           "coverage": "Verwendet {n}/7 · {miss} nicht gesetzt, ausgeschlossen",
+           "warn": "Teilweise: {n}/7 Kennzahlen — nicht direkt vergleichbar mit historischen Hochs aus 7 Kennzahlen",
+           "badge": "Auto {n} · eingegeben 0 · nicht gesetzt {miss}", "minn": "{n}/7 Kennzahlen"},
+    "ja": {"pts": "点", "auto_ph": "自動", "auto_tag": "自動",
+           "coverage": "反映 {n}/7 · 未入力 {miss} は計算から除外",
+           "warn": "一部: {n}/7指標 — 過去の天井（7指標）と直接は比較できません",
+           "badge": "自動 {n} · 入力 0 · 未入力 {miss}", "minn": "{n}/7指標"},
+}
+PEAK_BAND_TXT = {
+    "de": {
+        "band_25": ("Boden / Akkumulation", "Fast keine Überhitzungssignale. Das sieht eher nach einer Bodendebatte aus als nach einem Top."),
+        "band_45": ("Neutral / voranschreitend", "Einige Indikatoren ziehen an. Zu früh, um von einem Top-Signal zu sprechen."),
+        "band_65": ("Überhitzung beginnt", "Eine überhitzte Kombination bildet sich. Zeit, den Plan für stufenweises Verkaufen zu prüfen."),
+        "band_101": ("Top-Warnzone", "Ähnlich den überhitzten Kombinationen früherer Hochs — aber keine Bestätigung eines Tops."),
+    },
+    "ja": {
+        "band_25": ("底値 / 積立", "過熱シグナルはほとんどありません。今は天井よりも底値を議論する局面に近い状態です。"),
+        "band_45": ("中立 / 上昇", "一部の指標が温まってきています。天井シグナルと呼ぶにはまだ早いです。"),
+        "band_65": ("過熱入り", "過熱の組み合わせが形成されつつあります。段階的な売却計画を見直す局面です。"),
+        "band_101": ("天井警戒", "過去の天井で見られた過熱の組み合わせに近い状態です。ただし天井を確定するシグナルではありません。"),
+    },
+}
+for _b in PEAK_BANDS:
+    PEAK_TXT["ko"]["band_" + str(_b[0])] = (_b[2], _b[3])
+    PEAK_TXT["en"]["band_" + str(_b[0])] = (_b[4], _b[5])
+    PEAK_TXT["de"]["band_" + str(_b[0])] = PEAK_BAND_TXT["de"]["band_" + str(_b[0])]
+    PEAK_TXT["ja"]["band_" + str(_b[0])] = PEAK_BAND_TXT["ja"]["band_" + str(_b[0])]
+
 
 def clampv(n, a, b):
     return a if n < a else b if n > b else n
 
 
 def peak_score():
-    sc = {
-        "mvrv": clampv((Z + 1) / 8 * 100, 0, 100),
-        "pi": clampv((PI_RATIO - 0.4) / 0.6 * 100, 0, 100),
-        "ma": clampv((R200 - 0.5) / 4 * 100, 0, 100),
-        "fng": clampv((FNG_REF - 10) / 80 * 100, 0, 100),
-    }
-    total = round(sum(sc[k] * PEAK_W[k] / 100 for k in PEAK_W) * 100 / sum(PEAK_W.values()), 1)
+    sc = {k: clampv(PEAK_SCORE[k](PEAK_NOW[k]), 0, 100)
+          for k in PEAK_ORDER if PEAK_NOW[k] is not None}
+    weight = sum(PEAK_W[k] for k in sc)
+    total = round(sum(sc[k] * PEAK_W[k] / 100 for k in sc) * 100 / weight, 1)
     return sc, total
 
 
@@ -570,52 +622,123 @@ def set_text(s, elem_id, text):
                   lambda m: m.group(1) + text, s, count=1)
 
 
-def patch_peak_indicators(s, ko):
+def patch_peak_indicators(s, ko, lang=None):
+    """peak 지표 카드·점수 카드·기준 표의 정적 값을 7종 모두의 최신 값으로 다시 쓴다."""
+    lang = lang or ("ko" if ko else "en")
+    ko = lang == "ko"
     sc, total = peak_score()
     score = str(int(round(total)))
-    n = 4
+    n = len(sc)
     band = next(b for b in PEAK_BANDS if total < b[0])
-    band_name, band_desc = (band[2], band[3]) if ko else (band[4], band[5])
+    band_name, band_desc = PEAK_TXT[lang]["band_" + str(band[0])]
     dot = f"{AS_OF:%Y.%m.%d}"
+    puell_dot = dt.date.fromisoformat(PUELL_DATE) if PUELL_DATE else AS_OF
+    annual = (FUNDING * 3 * 365) if FUNDING is not None else 0.0
 
-    vals = {
-        "mvrv": (f"{Z:.2f}", f"자동 조회 {Z:.2f} (MVRV Z-Score) · {dot} 종가 기준" if ko else
-                 f"Auto {Z:.2f} (MVRV Z-Score) · {dot} close"),
-        "pi": (f"{PI_RATIO:.2f}", f"자동 조회 {PI_RATIO:.2f} · Pi 스프레드 {PI:.1f}% · {dot} 종가 기준" if ko else
-               f"Auto {PI_RATIO:.2f} · Pi spread {PI:.1f}% · {dot} close"),
-        "ma": (f"{R200:.2f}", f"200주선 ${MA200W:,.0f} · 자동 계산(CoinMetrics 1,400일선) · 3배 이상 과열" if ko else
-               f"200-week MA ${MA200W:,.0f} · computed (CoinMetrics 1,400-day) · 3× or more = overheated"),
-    }
+    # 지표별 (입력값 표기, 자동값 안내문)
+    vals = {}
+    vals["mvrv"] = (f"{Z:.2f}", {
+        "ko": f"자동 조회 {Z:.2f} (MVRV Z-Score) · {dot} 종가 기준",
+        "en": f"Auto {Z:.2f} (MVRV Z-Score) · {dot} close",
+        "de": f"Autom. Wert {Z:.2f} (MVRV Z-Score) · Schluss {DE_REF}",
+        "ja": f"自動取得 {Z:.2f}（MVRV Zスコア）・{JA_REF}",
+    }[lang])
+    if PUELL is not None:
+        vals["puell"] = (f"{PUELL:.2f}", {
+            "ko": f"자동 조회 {PUELL:.2f} (Puell) · 채굴자 수익 ÷ 직전 365일 평균 · {puell_dot:%Y.%m.%d} 기준",
+            "en": f"Auto {PUELL:.2f} (Puell) · miner revenue ÷ prior 365-day mean · {puell_dot:%Y.%m.%d} data",
+            "de": f"Autom. Wert {PUELL:.2f} (Puell) · Miner-Erlös ÷ Durchschnitt der letzten 365 Tage · Stand {puell_dot:%d.%m.%Y}",
+            "ja": f"自動取得 {PUELL:.2f}（Puell）・採掘者の収益 ÷ 直近365日平均・{puell_dot.year}年{puell_dot.month}月{puell_dot.day}日時点",
+        }[lang])
+    vals["pi"] = (f"{PI_RATIO:.2f}", {
+        "ko": f"자동 조회 {PI_RATIO:.2f} · Pi 스프레드 {PI:.1f}% · {dot} 종가 기준",
+        "en": f"Auto {PI_RATIO:.2f} · Pi spread {PI:.1f}% · {dot} close",
+        "de": f"Autom. Wert {PI_RATIO:.2f} · Pi-Spanne {PI:.1f}% · Schluss {DE_REF}",
+        "ja": f"自動取得 {PI_RATIO:.2f}・Piスプレッド {PI:.1f}%・{JA_REF}",
+    }[lang])
+    vals["ma"] = (f"{R200:.2f}", {
+        "ko": f"200주선 ${MA200W:,.0f} · 자동 계산(CoinMetrics 1,400일선) · 3배 이상 과열",
+        "en": f"200-week MA ${MA200W:,.0f} · computed (CoinMetrics 1,400-day) · 3× or more = overheated",
+        "de": f"200-Wochen-MA ${MA200W:,.0f} · berechnet (CoinMetrics 1,400 Tage) · 3× oder mehr = überhitzt",
+        "ja": f"200週移動平均 ${MA200W:,.0f}・自動計算（CoinMetrics 1,400日）・3倍以上で過熱",
+    }[lang])
+    if NUPL is not None:
+        vals["nupl"] = (f"{NUPL:.3f}", {
+            "ko": f"자동 조회 {NUPL:.3f} (NUPL = 1 − 1/MVRV) · {dot} 종가 기준",
+            "en": f"Auto {NUPL:.3f} (NUPL = 1 − 1/MVRV) · {dot} close",
+            "de": f"Autom. Wert {NUPL:.3f} (NUPL = 1 − 1/MVRV) · Schluss {DE_REF}",
+            "ja": f"自動取得 {NUPL:.3f}（NUPL = 1 − 1/MVRV）・{JA_REF}",
+        }[lang])
+    if FUNDING is not None:
+        vals["funding"] = (f"{FUNDING:.4f}", {
+            "ko": f"자동 조회 {FUNDING:.4f}% (OKX 8시간) · 연환산 {annual:.1f}%",
+            "en": f"Auto {FUNDING:.4f}% (OKX 8h) · {annual:.1f}% annualized",
+            "de": f"Autom. Wert {FUNDING:.4f}% (OKX 8h) · {annual:.1f}% p. a.",
+            "ja": f"自動取得 {FUNDING:.4f}%（OKX 8時間）・年率 {annual:.1f}%",
+        }[lang])
+
     for ind_id, (val, hint) in vals.items():
-        pts = f"{sc[ind_id] * PEAK_W[ind_id] / 100:.1f} / {PEAK_W[ind_id]}" + ("점" if ko else " pts")
+        pts = f"{sc[ind_id] * PEAK_W[ind_id] / 100:.1f} / {PEAK_W[ind_id]}" + PEAK_TXT[lang]["pts"]
         s = set_attr(s, f"ind-{ind_id}", "value", val)
         s = set_attr(s, f"rng-{ind_id}", "value", val)
+        s = set_attr(s, f"ind-{ind_id}", "placeholder", PEAK_TXT[lang]["auto_ph"])
         s = set_text(s, f"pts-{ind_id}", pts)
         s = set_attr(s, f"bar-{ind_id}", "style", f"width:{sc[ind_id]:.1f}%")
         s = set_text(s, f"hint-{ind_id}", hint)
-    s = set_text(s, "auto-ma", (f"자동값 {R200:.2f}배" if ko else f"Auto {R200:.2f}×"))
+        # 자동 지표는 '자동' 태그와 빈 카드 아님으로 되돌린다.
+        s = re.sub(r'<span class="pk-tag[^"]*" data-tag="%s">[^<]*</span>' % ind_id,
+                   '<span class="pk-tag pk-tag-auto" data-tag="%s">%s</span>' %
+                   (ind_id, PEAK_TXT[lang]["auto_tag"]), s, count=1)
+        s = re.sub(r'<div class="pk-ind is-empty" data-ind="%s">' % ind_id,
+                   '<div class="pk-ind" data-ind="%s">' % ind_id, s, count=1)
+    s = set_text(s, "auto-ma", (f"자동값 {R200:.2f}배" if ko else
+                                f"Auto {R200:.2f}×" if lang == "en" else
+                                f"Auto {R200:.2f}×" if lang == "de" else f"自動 {R200:.2f}倍"))
 
     # 점수 카드(정적 값)
     s = set_text(s, "pkScore", score)
     s = set_attr(s, "pkMeterPin", "style", f"left:{score}%")
-    s = set_text(s, "pkCoverage", (f"반영 {n}/7종 · 미입력 {7 - n}종은 계산 제외" if ko else
-                                   f"Using {n}/7 · {7 - n} not set, excluded"))
+    s = set_text(s, "pkCoverage", PEAK_TXT[lang]["coverage"].format(n=n, miss=7 - n))
     s = re.sub(r'<p class="pk-coverage-warn[^"]*" id="pkCoverageWarn"',
-               '<p class="pk-coverage-warn%s" id="pkCoverageWarn"' % ("" if n > 3 else " is-strong"), s, count=1)
-    s = set_text(s, "pkCoverageWarn", (f"{n}/7 지표 반영 — 과거 7개 지표 점수와 직접 비교 불가" if ko else
-                                       f"Partial: {n}/7 metrics — not directly comparable to historical 7-metric peaks"))
-    s = set_text(s, "pkSourceBadge", (f"자동 {n}종 · 입력 0종 · 미입력 {7 - n}종" if ko else
-                                      f"Auto {n} · entered 0 · not set {7 - n}"))
+               '<p class="pk-coverage-warn%s" id="pkCoverageWarn"' % ("" if n <= 3 else ""), s, count=1)
+    s = set_text(s, "pkCoverageWarn", PEAK_TXT[lang]["warn"].format(n=n))
+    s = set_text(s, "pkSourceBadge", PEAK_TXT[lang]["badge"].format(n=n, miss=7 - n))
     s = re.sub(r'<div class="pk-verdict [^"]*" id="pkVerdict">[^<]*</div>',
                '<div class="pk-verdict %s" id="pkVerdict">%s</div>' % (band[1], band_name), s, count=1)
     s = set_text(s, "pkScoreDesc", band_desc)
     s = set_text(s, "pkRefScoreNow", score)
-    s = set_text(s, "pkScoreMinN", f"{n}/7종" if ko else f"{n}/7 metrics")
+    s = set_text(s, "pkScoreMinN", PEAK_TXT[lang]["minn"].format(n=n))
+    # 7/7이면 부분 반영 경고를 숨긴다.
+    if n >= 7:
+        s = re.sub(r'(<p class="pk-coverage-warn[^"]*" id="pkCoverageWarn"[^>]*?)( hidden)?(>)',
+                   r'\1 hidden\3', s, count=1)
+        s = re.sub(r'<div class="card pk-score-card is-lowcov"', '<div class="card pk-score-card"', s, count=1)
 
-    # 기준 표(현재 열)도 같은 값으로
-    s = re.sub(r'(<tr><td>(?:MVRV Z-Score|Pi Cycle Top \S+(?: ratio)?)</td>(?:<td class="muted">[^<]*</td>){3})<td>.*?</td></tr>',
-               lambda m: m.group(1) + '<td><strong>%s</strong></td></tr>' % (
-                   f"{Z:.2f}" if "MVRV" in m.group(1) else f"{PI_RATIO:.2f}"), s)
+    # 기준 표의 '이 페이지' 열을 지표 순서대로 다시 쓴다.
+    fmt = {"mvrv": f"{Z:.2f}", "puell": f"{PUELL:.2f}" if PUELL is not None else "—",
+           "pi": f"{PI_RATIO:.2f}", "ma": (f"{R200:.1f}배" if ko else f"{R200:.1f}×"),
+           "fng": f"{FNG_REF:.0f}", "nupl": f"{NUPL:.3f}" if NUPL is not None else "—",
+           "funding": f"{FUNDING:.4f}%" if FUNDING is not None else "—"}
+
+    def ref_rows(m):
+        rows = m.group(2).split("</tr>")
+        out = []
+        k = 0
+        for r in rows:
+            if "<td" not in r:
+                out.append(r)
+                continue
+            ind = PEAK_ORDER[k] if k < len(PEAK_ORDER) else None
+            k += 1
+            if ind is None:
+                out.append(r)
+                continue
+            r = re.sub(r'<td>(?:(?!</td>).)*</td>\s*$',
+                       "<td><strong>%s</strong></td>" % fmt[ind], r, flags=re.S)
+            out.append(r)
+        return m.group(1) + "</tr>".join(out) + m.group(3)
+
+    s = re.sub(r'(<tbody id="pkRefBody">)(.*?)(</tbody>)', ref_rows, s, count=1, flags=re.S)
     return s
 
 

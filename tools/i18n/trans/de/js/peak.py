@@ -52,6 +52,7 @@ LIT = {
     "Use auto": "Auto verwenden",
     "Manual": "Manuell",
     "Using ": "Verwendet ",
+    " not set, excluded": " nicht gesetzt, ausgeschlossen",
     "Partial: ": "Teilweise: ",
     " metrics — not directly comparable to historical 7-metric peaks":
         " Kennzahlen — nicht direkt vergleichbar mit historischen Hochs aus 7 Kennzahlen",
@@ -63,6 +64,12 @@ LIT = {
     "Auto · ": "Auto · ",
     "Auto-synced · reference value 5 (2026.12.09)": "Automatisch abgeglichen · Referenzwert 5 (09.12.2026)",
     " (MVRV Z-Score)": " (MVRV Z-Score)",
+    " (NUPL = 1 − 1/MVRV)": " (NUPL = 1 − 1/MVRV)",
+    " (Puell) · miner revenue ÷ prior 365-day mean":
+        " (Puell) · Miner-Erlös ÷ Durchschnitt der letzten 365 Tage",
+    " data": " Daten",
+    "% (OKX 8h) · ": "% (OKX 8h) · ",
+    "% annualized": "% p. a.",
     "Auto-synced reference ": "Automatisch abgeglichene Referenz ",
     " · editable": " · änderbar",
     " · Pi spread ": " · Pi-Spanne ",
