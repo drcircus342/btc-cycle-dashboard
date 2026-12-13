@@ -238,8 +238,30 @@
     return true;
   }
 
+  /* 같은 방문 안에서 페이지를 옮겨 다닐 때 같은 시세를 다시 받지 않는다
+     (업비트 공개 API는 호출 제한이 있어 429가 날 수 있다). */
+  var CACHE_KEY = "bcFlowLive1";
+
+  function cachedPrices() {
+    try {
+      var raw = window.sessionStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      return (o && Date.now() - o.t < 120000) ? o : null;
+    } catch (e) { return null; }
+  }
+
+  function keepPrices(px) {
+    try {
+      window.sessionStorage.setItem(CACHE_KEY, JSON.stringify({
+        t: Date.now(), cb: px.cb, bn: px.bn, up: px.up
+      }));
+    } catch (e) { /* 저장할 수 없는 브라우저 */ }
+  }
+
   function liveOverlay(data) {
-    var px = { cb: null, bn: null, up: null };
+    var px = cachedPrices() || { cb: null, bn: null, up: null };
+    if (px.cb || px.bn || px.up) { applyPrices(data, px); return; }
     var jobs = [
       getJSON("https://api.exchange.coinbase.com/products/BTC-USD/ticker")
         .then(function (t) { px.cb = parseFloat(t.price); }, function () { }),
@@ -249,20 +271,25 @@
         .then(function (t) { px.up = parseFloat(t[0].trade_price); }, function () { })
     ];
     Promise.all(jobs).then(function () {
-      var today = new Date().toISOString().slice(0, 10);
-      var fx = data.kimchi && data.kimchi.fx ? data.kimchi.fx.usdkrw : null;
-      var cb = METRICS[0], ki = METRICS[1];
-      if (px.cb && px.bn && applyLive(data.coinbase, (px.cb / px.bn - 1) * 100, today)) {
-        paint(cb, data.coinbase);
-        var chip = el("flowCbLive");
-        if (chip) { chip.hidden = false; chip.textContent = TX.live; }
-      }
-      if (px.up && px.bn && fx && applyLive(data.kimchi, (px.up / (px.bn * fx) - 1) * 100, today)) {
-        paint(ki, data.kimchi);
-        var chip2 = el("flowKiLive");
-        if (chip2) { chip2.hidden = false; chip2.textContent = TX.live; }
-      }
+      if (px.cb || px.bn || px.up) keepPrices(px);
+      applyPrices(data, px);
     });
+  }
+
+  function applyPrices(data, px) {
+    var today = new Date().toISOString().slice(0, 10);
+    var fx = data.kimchi && data.kimchi.fx ? data.kimchi.fx.usdkrw : null;
+    var cb = METRICS[0], ki = METRICS[1];
+    if (px.cb && px.bn && applyLive(data.coinbase, (px.cb / px.bn - 1) * 100, today)) {
+      paint(cb, data.coinbase);
+      var chip = el("flowCbLive");
+      if (chip) { chip.hidden = false; chip.textContent = TX.live; }
+    }
+    if (px.up && px.bn && fx && applyLive(data.kimchi, (px.up / (px.bn * fx) - 1) * 100, today)) {
+      paint(ki, data.kimchi);
+      var chip2 = el("flowKiLive");
+      if (chip2) { chip2.hidden = false; chip2.textContent = TX.live; }
+    }
   }
 
   /* ------------------------------------------------------------------ 시작 */
