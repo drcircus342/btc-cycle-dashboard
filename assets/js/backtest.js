@@ -1,124 +1,135 @@
 /* ==========================================================================
-   backtest.js — 비트코인 단기 트레이딩 백테스트 (strategies.html #backtest)
-   · 데이터: assets/data/st-1d.json / st-4h.json / st-1h.json
-     (Binance BTCUSDT OHLC + 코인베이스·김치 프리미엄 + 미국 현물 ETF 순유입,
-      tools/build-short-term-metrics.py 로 생성)
-   · 원/달러 환율: assets/data/btc-history.json 의 주간 ECB 값(구간 시작 환율 고정)
-   · 모든 계산은 브라우저에서만 수행합니다. 서버로 아무것도 보내지 않습니다.
+   backtest.js — 비트사이클 단기 전략 백테스트 엔진 (strategies.html)
+   4대 결합 전략 + 단순 보유 + 내 전략을 실제 봉으로 동시에 돌립니다.
+
+   · 데이터: assets/data/st-1d.json · st-4h.json · st-1h.json
+     (Binance BTCUSDT OHLC + 코인베이스 프리미엄 + 김치 프리미엄 + 미국 현물 ETF 순유입)
+   · 사이클 국면: assets/data/cycle-metrics.json 의 MVRV Z 일별 값
+   · 환율: assets/data/btc-history.json 주간 ECB(구간 시작 환율 고정)
+   · 모든 계산은 브라우저에서만. 서버로 아무것도 보내지 않습니다.
    ========================================================================== */
 (function () {
   "use strict";
 
-  var DATA_PATH = { "1d": "assets/data/st-1d.json", "4h": "assets/data/st-4h.json", "1h": "assets/data/st-1h.json" };
+  var PATH = {
+    "1d": "assets/data/st-1d.json",
+    "4h": "assets/data/st-4h.json",
+    "1h": "assets/data/st-1h.json"
+  };
+  var CYCLE_PATH = "assets/data/cycle-metrics.json";
   var FX_PATH = "assets/data/btc-history.json";
-  var LS_SETTINGS = "btc.bt.settings.v2";
-  var LS_ACTIVE = "btc.st.active.v1";
+  var LS = "btc.bt.v3";
 
-  var TF_INFO = {
-    "1d": { label: "일봉", short: "1D", note: "일봉은 최근 3년(1,095봉)입니다. 봉이 짧을수록 신호가 잦아 거래 횟수와 수수료가 늘어납니다." },
-    "4h": { label: "4시간봉", short: "4H", note: "4시간봉은 최근 1년(2,190봉)입니다. 일봉보다 신호가 6배 자주 나오고, 같은 기간의 일봉 결과와 직접 비교할 수는 없습니다." },
-    "1h": { label: "1시간봉", short: "1H", note: "1시간봉은 최근 180일(4,320봉)입니다. 신호가 가장 잦아 거래 횟수·수수료 부담이 크고, 수수료를 0%로 두면 결과가 크게 달라집니다." }
+  var TF = {
+    "1d": { label: "일봉", short: "1D", span: "3년", note: "일봉 · 최근 3년" },
+    "4h": { label: "4시간봉", short: "4H", span: "1년", note: "4시간봉 · 최근 1년" },
+    "1h": { label: "1시간봉", short: "1H", span: "180일", note: "1시간봉 · 최근 180일" }
   };
 
-  var COLORS = {
-    bench: "#93a3b8",
-    macd: "#f7931a",
-    stoch: "#38bdf8",
-    ma120: "#a78bfa",
-    etf: "#34d399",
-    cbprem: "#f472b6",
-    kimp: "#fbbf24",
-    mine: "#ef4444"
+  var COLOR = {
+    bench: "#64748b",
+    pullback: "#22c55e",
+    squeeze: "#38bdf8",
+    flow: "#a78bfa",
+    cycle: "#f7931a",
+    custom: "#f472b6"
   };
 
-  /* 6대 전략 정의 — 카드의 '백테스트 규칙'과 같은 문구를 씁니다. */
-  var STRATS = [
-    { id: "macd", name: "MACD 골든·데드크로스", rule: "EMA 12/26/9 교차 · 다음 봉 시가 체결", p: {} },
-    { id: "stoch", name: "스토캐스틱 과매도·과매수", rule: "Slow Stoch 14/3/3 · %K<20 교차 매수 / %K>80 교차 매도", p: { buy: 20, sell: 80 } },
-    { id: "ma120", name: "120일 이평선 추세", rule: "종가와 MA120 상·하향 교차", p: { period: 120 } },
-    { id: "etf", name: "현물 ETF 순유입 모멘텀", rule: "일별 순유입 3일 합계의 0선 교차", p: { buy: 0, sell: 0 } },
-    { id: "cbprem", name: "코인베이스 프리미엄", rule: "3봉 평균 z점수 +0.5 매수 / -0.5 매도", p: { buy: 0.5, sell: -0.5 } },
-    { id: "kimp", name: "김치 프리미엄 역발상", rule: "3봉 평균 z점수 -0.5 매수 / +0.5 매도", p: { buy: -0.5, sell: 0.5 } }
+  /* 4대 전략 — 카드의 문구와 같은 규칙을 씁니다. */
+  var SPEC = [
+    {
+      id: "pullback", name: "추세 눌림목 돌파", icon: "🟢", color: COLOR.pullback,
+      tf: ["1D", "4H"], rule: "120일선 상승 + 스토캐스틱 과매도 골든크로스 · 1.5ATR 손절 · 2R 익절 · 120선 이탈 청산",
+      stop: { type: "atr", mult: 1.5 }, rr: 2
+    },
+    {
+      id: "squeeze", name: "변동성 스퀴즈 돌파", icon: "📦", color: COLOR.squeeze,
+      tf: ["1D", "4H"], rule: "볼린저 밴드 폭 하위 25% 수축 + 폭 확장 + 상단 돌파 · 1.5ATR 손절 · 중심선 이탈 익절",
+      stop: { type: "atr", mult: 1.5 }, rr: null
+    },
+    {
+      id: "flow", name: "기관 수급 추종", icon: "🏦", color: COLOR.flow,
+      tf: ["1D"], rule: "미국 현물 ETF 3일 누적 순유입 + 코인베이스 프리미엄 플러스 동시 충족 · 수급 이탈 시 매도",
+      stop: { type: "none" }, rr: null
+    },
+    {
+      id: "cycle", name: "사이클 스윙", icon: "🧭", color: COLOR.cycle,
+      tf: ["4H", "1D"], rule: "MVRV Z 2 미만(저평가·중립) + EMA20/60 골든크로스 · Z≥2 절반 익절 · Z≥3 전량 청산",
+      stop: { type: "none" }, rr: null
+    }
   ];
 
   var state = {
     tf: "1d",
     preset: "all",
-    start: null,          // YYYY-MM-DD (직접 입력)
+    start: null,
     end: null,
     currency: "krw",
     initial: { krw: 10000000, usd: 10000 },
     fee: 0.0005,
-    stop: 0,
     scale: "linear",
-    includeMine: true,
+    focus: "pullback",
     visible: {},
-    mine: null
+    custom: null
   };
 
   var cache = {};        // tf -> {meta, candles, ind}
+  var cycleZ = null;     // {startDay, v}
   var fxRows = null;
+  var last = null;
+  var range = null;
   var results = [];
-  var range = null;      // {i0, i1, dates...}
+  var cardStats = null;
   var els = {};
-  var lastData = null;
-  var hoverIdx = null;
+  var hover = null;
 
-  /* ------------------------------------------------------------ 작은 도우미 */
+  /* ------------------------------------------------------------ 도우미 */
   function $(id) { return document.getElementById(id); }
   function isNum(v) { return typeof v === "number" && isFinite(v); }
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
   function esc(s) { return window.BCChart ? window.BCChart.esc(s) : String(s == null ? "" : s); }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
   function group(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
-
+  function num(v, d) {
+    var n = parseFloat(String(v == null ? "" : v).replace(/,/g, ""));
+    return isFinite(n) ? n : d;
+  }
   function dateOf(ts) {
     var d = new Date(ts * 1000);
     return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
   }
   function timeOf(ts) {
-    var d = new Date(ts * 1000);
-    var kst = new Date(d.getTime() + 9 * 3600 * 1000);
-    return kst.getUTCFullYear() + "-" + pad2(kst.getUTCMonth() + 1) + "-" + pad2(kst.getUTCDate()) +
-      " " + pad2(kst.getUTCHours()) + ":" + pad2(kst.getUTCMinutes());
+    var d = new Date((ts + 9 * 3600) * 1000);
+    return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate()) +
+      " " + pad2(d.getUTCHours()) + ":" + pad2(d.getUTCMinutes());
   }
-  function fmtPct(v, digits) {
+  function pct(v, d) {
     if (!isNum(v)) return "—";
-    var d = digits === undefined ? 1 : digits;
-    return (v > 0 ? "+" : "") + v.toFixed(d) + "%";
+    var n = d === undefined ? 1 : d;
+    return (v > 0 ? "+" : "") + v.toFixed(n) + "%";
   }
-  function fmtMoney(v, digits) {
+  function money(v) {
     if (!isNum(v)) return "—";
-    if (state.currency === "usd") {
-      return "$" + group(Math.round(v).toString());
-    }
-    return group(Math.round(v).toString()) + "원";
+    if (state.currency === "usd") return "$" + group(Math.round(v));
+    return "₩" + group(Math.round(v));
   }
-  function fmtAxis(v) {
-    var a = Math.abs(v);
+  function axisMoney(v) {
     if (state.currency === "usd") {
-      if (a >= 1e6) return "$" + (v / 1e6).toFixed(a >= 1e7 ? 0 : 1) + "M";
-      if (a >= 1e3) return "$" + Math.round(v / 1e3) + "K";
+      if (Math.abs(v) >= 1e6) return "$" + (v / 1e6).toFixed(1) + "M";
+      if (Math.abs(v) >= 1e3) return "$" + Math.round(v / 1e3) + "K";
       return "$" + Math.round(v);
     }
-    if (a >= 1e8) return (v / 1e8).toFixed(a >= 1e9 ? 0 : 1) + "억";
-    if (a >= 1e4) return Math.round(v / 1e4) + "만";
-    return Math.round(v).toString();
-  }
-  function ymLabel(ts, tf) {
-    var d = new Date(ts * 1000);
-    var ym = d.getUTCFullYear() + "." + pad2(d.getUTCMonth() + 1);
-    if (tf === "1h") return ym + "." + pad2(d.getUTCDate());
-    return ym;
+    if (Math.abs(v) >= 1e8) return (v / 1e8).toFixed(1) + "억";
+    if (Math.abs(v) >= 1e4) return Math.round(v / 1e4) + "만";
+    return String(Math.round(v));
   }
 
-  /* ------------------------------------------------------------ 지표 계산 */
+  /* ------------------------------------------------------------ 지표 */
   function ema(values, n) {
-    var out = new Array(values.length);
-    var k = 2 / (n + 1), seed = 0, cnt = 0, prev = null;
+    var out = new Array(values.length), k = 2 / (n + 1), seed = 0, cnt = 0, prev = null;
     for (var i = 0; i < values.length; i++) {
-      var v = values[i];
       out[i] = null;
+      var v = values[i];
       if (!isNum(v)) continue;
       if (prev === null) {
         seed += v; cnt++;
@@ -131,9 +142,8 @@
     return out;
   }
 
-  function smaSkip(values, n) {
-    var out = new Array(values.length);
-    var q = [], sum = 0;
+  function sma(values, n) {
+    var out = new Array(values.length), q = [], sum = 0;
     for (var i = 0; i < values.length; i++) {
       out[i] = null;
       var v = values[i];
@@ -145,50 +155,75 @@
     return out;
   }
 
-  function smooth3(values) {
-    var out = new Array(values.length);
-    for (var i = 0; i < values.length; i++) {
-      out[i] = null;
-      if (i < 2) continue;
-      var a = values[i], b = values[i - 1], c = values[i - 2];
-      if (isNum(a) && isNum(b) && isNum(c)) out[i] = (a + b + c) / 3;
+  function atr(high, low, close, n) {
+    var out = new Array(close.length), trs = [];
+    for (var i = 0; i < close.length; i++) {
+      var tr = i === 0 ? high[i] - low[i]
+        : Math.max(high[i] - low[i], Math.abs(high[i] - close[i - 1]), Math.abs(low[i] - close[i - 1]));
+      trs.push(tr);
+      if (i === n - 1) out[i] = trs.reduce(function (a, b) { return a + b; }, 0) / n;
+      else if (i >= n) out[i] = (out[i - 1] * (n - 1) + tr) / n;
+      else out[i] = null;
     }
     return out;
   }
 
-  /* 최근 win개 값의 평균·표준편차로 표준화한 z점수 (창을 채우기 전에는 null) */
-  function rollingZ(values, win) {
-    var out = new Array(values.length);
-    var q = [], sum = 0, sum2 = 0;
-    for (var i = 0; i < values.length; i++) {
+  function stochastic(high, low, close, n, ks, ds) {
+    var raw = new Array(close.length);
+    for (var i = 0; i < close.length; i++) {
+      raw[i] = null;
+      if (i < n - 1) continue;
+      var hh = -Infinity, ll = Infinity;
+      for (var j = i - n + 1; j <= i; j++) {
+        if (high[j] > hh) hh = high[j];
+        if (low[j] < ll) ll = low[j];
+      }
+      raw[i] = hh === ll ? 50 : (close[i] - ll) / (hh - ll) * 100;
+    }
+    var k = sma(raw, ks);
+    return { k: k, d: sma(k, ds) };
+  }
+
+  function bollinger(close, n, mult) {
+    var mid = sma(close, n);
+    var up = new Array(close.length), lo = new Array(close.length), bw = new Array(close.length);
+    for (var i = 0; i < close.length; i++) {
+      up[i] = null; lo[i] = null; bw[i] = null;
+      if (!isNum(mid[i])) continue;
+      var m = mid[i], sum = 0;
+      for (var j = i - n + 1; j <= i; j++) { var d = close[j] - m; sum += d * d; }
+      var sd = Math.sqrt(sum / n);
+      up[i] = m + mult * sd;
+      lo[i] = m - mult * sd;
+      bw[i] = m ? (up[i] - lo[i]) / m : null;
+    }
+    return { mid: mid, up: up, lo: lo, bw: bw };
+  }
+
+  /* 볼린저 밴드 폭이 최근 120봉 안에서 차지하는 백분위(0=가장 좁음) */
+  function bandPercentile(bw, win) {
+    var out = new Array(bw.length);
+    for (var i = 0; i < bw.length; i++) {
       out[i] = null;
-      var v = values[i];
-      if (!isNum(v)) { q = []; sum = 0; sum2 = 0; continue; }
-      q.push(v); sum += v; sum2 += v * v;
-      if (q.length > win) {
-        var old = q.shift();
-        sum -= old; sum2 -= old * old;
+      if (!isNum(bw[i])) continue;
+      var from = Math.max(0, i - win + 1), cnt = 0, below = 0;
+      for (var j = from; j <= i; j++) {
+        if (!isNum(bw[j])) continue;
+        cnt++;
+        if (bw[j] <= bw[i]) below++;
       }
-      if (q.length === win) {
-        var m = sum / win;
-        var varv = Math.max(0, sum2 / win - m * m);
-        var sd = Math.sqrt(varv);
-        if (sd > 1e-12) out[i] = (v - m) / sd;
-        else out[i] = 0;
-      }
+      if (cnt >= 60) out[i] = below / cnt;
     }
     return out;
   }
 
-  /* 일별 순유입: 같은 값이 반복되는 봉(공시 전 구간)은 1회로 세어 3일 합계를 만든다. */
-  function etfFlow3(flows) {
-    var out = new Array(flows.length);
-    var hist = [], prev = null;
+  /* 미국 현물 ETF 일별 순유입 3일 합계 — 같은 값이 반복되는 봉은 1회로 셉니다. */
+  function flow3(flows) {
+    var out = new Array(flows.length), hist = [], prev = null;
     for (var i = 0; i < flows.length; i++) {
       var v = flows[i];
       if (isNum(v) && v !== prev) {
-        hist.push(v);
-        prev = v;
+        hist.push(v); prev = v;
         if (hist.length > 3) hist.shift();
       }
       out[i] = hist.length >= 3 ? hist[0] + hist[1] + hist[2] : null;
@@ -196,10 +231,36 @@
     return out;
   }
 
-  function fill(n, v) {
-    var out = new Array(n);
-    for (var i = 0; i < n; i++) out[i] = v;
-    return out;
+  function buildIndicators(candles) {
+    var n = candles.length, i;
+    var open = new Array(n), high = new Array(n), low = new Array(n), close = new Array(n), vol = new Array(n);
+    var cb = new Array(n), kimp = new Array(n), flow = new Array(n), etfCum = new Array(n);
+    for (i = 0; i < n; i++) {
+      var c = candles[i];
+      open[i] = c[1]; high[i] = c[2]; low[i] = c[3]; close[i] = c[4];
+      vol[i] = isNum(c[5]) ? c[5] : null;
+      cb[i] = isNum(c[6]) ? c[6] : null;
+      kimp[i] = isNum(c[7]) ? c[7] : null;
+      flow[i] = isNum(c[8]) ? c[8] : null;
+      etfCum[i] = isNum(c[9]) ? c[9] : null;
+    }
+    var e12 = ema(close, 12), e26 = ema(close, 26);
+    var macd = new Array(n);
+    for (i = 0; i < n; i++) macd[i] = (isNum(e12[i]) && isNum(e26[i])) ? e12[i] - e26[i] : null;
+    var st = stochastic(high, low, close, 14, 3, 3);
+    var bb = bollinger(close, 20, 2);
+
+    return {
+      n: n, open: open, high: high, low: low, close: close, vol: vol,
+      ma20: sma(close, 20), ma120: sma(close, 120), ma200: sma(close, 200),
+      ema20: ema(close, 20), ema60: ema(close, 60),
+      macd: macd, macdSig: ema(macd, 9),
+      stochK: st.k, stochD: st.d,
+      bbMid: bb.mid, bbUp: bb.up, bbLo: bb.lo, bw: bb.bw, bwPct: bandPercentile(bb.bw, 120),
+      atr14: atr(high, low, close, 14),
+      etf3: flow3(flow), cbPrem: cb, kimp: kimp, etfCum: etfCum,
+      z: null
+    };
   }
 
   function crossesUp(a, b, i) {
@@ -209,274 +270,336 @@
     return isNum(a[i]) && isNum(b[i]) && isNum(a[i - 1]) && isNum(b[i - 1]) && a[i - 1] >= b[i - 1] && a[i] < b[i];
   }
 
-  function makeSignals(kind, p, s) {
-    var n = s.close.length;
-    var buy = new Array(n), sell = new Array(n), i;
-    for (i = 0; i < n; i++) { buy[i] = false; sell[i] = false; }
-
-    if (kind === "macd") {
-      for (i = 1; i < n; i++) {
-        if (crossesUp(s.macd, s.macdSignal, i)) buy[i] = true;
-        else if (crossesDown(s.macd, s.macdSignal, i)) sell[i] = true;
-      }
-    } else if (kind === "stoch") {
-      for (i = 1; i < n; i++) {
-        if (crossesUp(s.stochK, s.stochD, i) && isNum(s.stochK[i]) && s.stochK[i] < p.buy) buy[i] = true;
-        else if (crossesDown(s.stochK, s.stochD, i) && isNum(s.stochK[i]) && s.stochK[i] > p.sell) sell[i] = true;
-      }
-    } else if (kind === "ma" || kind === "ma120") {
-      var ma = p.period === 120 ? s.ma120 : smaSkip(s.close, p.period);
-      for (i = 1; i < n; i++) {
-        if (crossesUp(s.close, ma, i)) buy[i] = true;
-        else if (crossesDown(s.close, ma, i)) sell[i] = true;
-      }
-    } else if (kind === "etf") {
-      var etfBuy = fill(n, p.buy), etfSell = fill(n, p.sell);
-      for (i = 1; i < n; i++) {
-        if (crossesUp(s.etf3, etfBuy, i)) buy[i] = true;
-        else if (crossesDown(s.etf3, etfSell, i)) sell[i] = true;
-      }
-    } else if (kind === "cbprem") {
-      var cbBuy = fill(n, p.buy), cbSell = fill(n, p.sell);
-      for (i = 1; i < n; i++) {
-        if (crossesUp(s.cbZ, cbBuy, i)) buy[i] = true;
-        else if (crossesDown(s.cbZ, cbSell, i)) sell[i] = true;
-      }
-    } else if (kind === "kimp") {
-      var kBuy = fill(n, p.buy), kSell = fill(n, p.sell);
-      for (i = 1; i < n; i++) {
-        if (crossesDown(s.kimpZ, kBuy, i)) buy[i] = true;
-        else if (crossesUp(s.kimpZ, kSell, i)) sell[i] = true;
-      }
-    }
-    return { buy: buy, sell: sell };
+  /* ------------------------------------------------------------ 전략 훅 */
+  function cycleZAt(ind, i) {
+    if (!cycleZ || !ind.z) return null;
+    return ind.z[i];
   }
 
-  function buildIndicators(candles) {
-    var n = candles.length, i;
-    var open = new Array(n), high = new Array(n), low = new Array(n), close = new Array(n);
-    var cbPrem = new Array(n), kimp = new Array(n), flow = new Array(n);
-    for (i = 0; i < n; i++) {
-      var c = candles[i];
-      open[i] = c[1]; high[i] = c[2]; low[i] = c[3]; close[i] = c[4];
-      cbPrem[i] = isNum(c[6]) ? c[6] : null;
-      kimp[i] = isNum(c[7]) ? c[7] : null;
-      flow[i] = isNum(c[8]) ? c[8] : null;
+  function hooksFor(id, ind) {
+    if (id === "pullback") {
+      return {
+        entry: function (i) {
+          if (i < 130) return false;
+          var ma = ind.ma120;
+          if (!isNum(ma[i]) || !isNum(ma[i - 10])) return false;
+          if (!(ind.close[i] > ma[i] && ma[i] > ma[i - 10])) return false;
+          if (!crossesUp(ind.stochK, ind.stochD, i)) return false;
+          for (var j = i - 2; j <= i; j++) if (isNum(ind.stochK[j]) && ind.stochK[j] < 20) return true;
+          return false;
+        },
+        exit: function (i) {
+          var ma = ind.ma120;
+          return (isNum(ma[i]) && ind.close[i] < ma[i]) ? 1 : 0;
+        }
+      };
     }
-    var e12 = ema(close, 12), e26 = ema(close, 26);
-    var macd = new Array(n);
-    for (i = 0; i < n; i++) macd[i] = (isNum(e12[i]) && isNum(e26[i])) ? e12[i] - e26[i] : null;
-    var macdSignal = ema(macd, 9);
-
-    var rawK = new Array(n);
-    for (i = 0; i < n; i++) {
-      rawK[i] = null;
-      if (i < 13) continue;
-      var hh = -Infinity, ll = Infinity;
-      for (var j = i - 13; j <= i; j++) { if (high[j] > hh) hh = high[j]; if (low[j] < ll) ll = low[j]; }
-      rawK[i] = hh === ll ? 50 : (close[i] - ll) / (hh - ll) * 100;
+    if (id === "squeeze") {
+      return {
+        entry: function (i) {
+          if (i < 1 || !isNum(ind.bwPct[i]) || !isNum(ind.bbUp[i]) || !isNum(ind.bbUp[i - 1])) return false;
+          if (!(ind.bwPct[i] <= 0.25)) return false;
+          if (!(isNum(ind.bw[i - 1]) && ind.bw[i] > ind.bw[i - 1])) return false;
+          return ind.close[i] > ind.bbUp[i] && ind.close[i - 1] <= ind.bbUp[i - 1];
+        },
+        exit: function (i) {
+          return (isNum(ind.bbMid[i]) && ind.close[i] < ind.bbMid[i]) ? 1 : 0;
+        }
+      };
     }
-    var stochK = smaSkip(rawK, 3);
-    var stochD = smaSkip(stochK, 3);
+    if (id === "flow") {
+      return {
+        entry: function (i) {
+          return isNum(ind.etf3[i]) && isNum(ind.cbPrem[i]) && ind.etf3[i] > 0 && ind.cbPrem[i] > 0;
+        },
+        exit: function (i) {
+          if (isNum(ind.etf3[i]) && ind.etf3[i] < 0) return 1;
+          if (isNum(ind.cbPrem[i]) && ind.cbPrem[i] < 0) return 1;
+          return 0;
+        }
+      };
+    }
+    if (id === "cycle") {
+      return {
+        entry: function (i) {
+          var z = cycleZAt(ind, i);
+          if (!isNum(z)) return false;
+          return z < 2 && crossesUp(ind.ema20, ind.ema60, i);
+        },
+        exit: function (i, pos) {
+          var z = cycleZAt(ind, i);
+          if (isNum(z) && z >= 3) return 1;
+          if (isNum(z) && z >= 2 && !pos.scaled) { pos.scaled = true; return 0.5; }
+          if (crossesDown(ind.ema20, ind.ema60, i)) return 1;
+          return 0;
+        }
+      };
+    }
+    return { entry: function () { return false; }, exit: function () { return 0; } };
+  }
 
-    var zero = new Array(n);
-    for (i = 0; i < n; i++) zero[i] = 0;
-
-    var cbMean = smooth3(cbPrem), kimpMean = smooth3(kimp);
+  /* 내 전략 — 블록 조립 규칙을 같은 훅 형태로 바꿉니다. */
+  function customHooks(c, ind) {
+    var FILTER = {
+      none: function () { return true; },
+      ma120up: function (i) {
+        var ma = ind.ma120;
+        return isNum(ma[i]) && isNum(ma[i - 10]) && ind.close[i] > ma[i] && ma[i] > ma[i - 10];
+      },
+      ma120above: function (i) {
+        return isNum(ind.ma120[i]) && ind.close[i] > ind.ma120[i];
+      },
+      ema20above60: function (i) {
+        return isNum(ind.ema20[i]) && isNum(ind.ema60[i]) && ind.ema20[i] > ind.ema60[i];
+      }
+    };
+    var ENTRY = {
+      stoch: function (i) {
+        if (!crossesUp(ind.stochK, ind.stochD, i)) return false;
+        for (var j = i - 2; j <= i; j++) if (isNum(ind.stochK[j]) && ind.stochK[j] < 20) return true;
+        return false;
+      },
+      squeeze: function (i) {
+        if (i < 1 || !isNum(ind.bwPct[i]) || !isNum(ind.bbUp[i]) || !isNum(ind.bbUp[i - 1])) return false;
+        return ind.bwPct[i] <= 0.25 && ind.bw[i] > ind.bw[i - 1] &&
+          ind.close[i] > ind.bbUp[i] && ind.close[i - 1] <= ind.bbUp[i - 1];
+      },
+      macd: function (i) { return crossesUp(ind.macd, ind.macdSig, i); },
+      cross: function (i) { return crossesUp(ind.ema20, ind.ema60, i); },
+      flow: function (i) {
+        return isNum(ind.etf3[i]) && isNum(ind.cbPrem[i]) && ind.etf3[i] > 0 && ind.cbPrem[i] > 0;
+      }
+    };
+    var OPPOSITE = {
+      stoch: function (i) { return crossesDown(ind.stochK, ind.stochD, i) && isNum(ind.stochK[i]) && ind.stochK[i] > 80; },
+      squeeze: function (i) { return isNum(ind.bbMid[i]) && ind.close[i] < ind.bbMid[i]; },
+      macd: function (i) { return crossesDown(ind.macd, ind.macdSig, i); },
+      cross: function (i) { return crossesDown(ind.ema20, ind.ema60, i); },
+      flow: function (i) {
+        return (isNum(ind.etf3[i]) && ind.etf3[i] < 0) || (isNum(ind.cbPrem[i]) && ind.cbPrem[i] < 0);
+      }
+    };
+    var f = FILTER[c.filter] || FILTER.none;
+    var e = ENTRY[c.entry] || ENTRY.stoch;
+    var o = OPPOSITE[c.entry] || OPPOSITE.stoch;
 
     return {
-      open: open, high: high, low: low, close: close,
-      macd: macd, macdSignal: macdSignal,
-      stochK: stochK, stochD: stochD,
-      ma120: smaSkip(close, 120),
-      etf3: etfFlow3(flow), zero: zero,
-      cbZ: rollingZ(cbMean, 200), cbMean: cbMean,
-      kimpZ: rollingZ(kimpMean, 200), kimpMean: kimpMean,
-      cbPrem: cbPrem, kimp: kimp, flow: flow
+      entry: function (i) { return f(i) && e(i); },
+      exit: function (i, pos) {
+        if (o(i)) return 1;
+        if (c.exit === "trend" && isNum(ind.ma120[i]) && ind.close[i] < ind.ma120[i]) return 1;
+        return 0;
+      }
     };
+  }
+
+  function stopOf(cfg, ind, i, price) {
+    if (!cfg.stop || cfg.stop.type === "none") return { px: 0, risk: 0 };
+    var risk;
+    if (cfg.stop.type === "atr") {
+      var a = isNum(ind.atr14[i - 1]) ? ind.atr14[i - 1] : price * 0.05;
+      risk = clamp(a * (cfg.stop.mult || 1.5), price * 0.02, price * 0.15);
+    } else {
+      risk = price * (cfg.stop.pct || 0.08);
+    }
+    return { px: price - risk, risk: risk };
   }
 
   /* ------------------------------------------------------------ 시뮬레이션 */
-  function simulate(s, sig, i0, i1, cfg) {
-    var cash = cfg.initial, btc = 0, entryPx = 0, entryIdx = -1, cost = 0;
-    var pending = 0, points = [], trades = [], open = null;
-    var fee = cfg.fee, stop = cfg.stop;
+  function simulate(ind, cfg, hooks, i0, i1, initial) {
+    var cash = initial, pos = null, pts = [], trades = [];
+    var pendBuy = false, pendSell = 0, held = 0;
+    var fee = cfg.fee;
+
+    function closeAll(price, reason, idx) {
+      var got = pos.qty * price * (1 - fee);
+      pos.proceeds += got;
+      cash += got;
+      trades.push({
+        ret: pos.proceeds / pos.cost - 1,
+        r: pos.riskPct > 0 ? (pos.proceeds / pos.cost - 1) / pos.riskPct : null,
+        entryIdx: pos.entryIdx, exitIdx: idx, reason: reason
+      });
+      pos = null;
+    }
 
     for (var i = i0; i <= i1; i++) {
-      var o = s.open[i], l = s.low[i], cl = s.close[i];
+      var op = ind.open[i];
 
-      if (pending === 1 && btc === 0 && cash > 0) {
-        cost = cash;
-        btc = cash * (1 - fee) / o;
+      if (pendBuy && !pos && cash > 0) {
+        var qty = cash * (1 - fee) / op;
+        var st = stopOf(cfg, ind, i, op);
+        pos = {
+          qty: qty, cost: cash, proceeds: 0, entryPx: op, entryIdx: i,
+          stopPx: st.px, riskPct: st.risk > 0 ? st.risk / op : 0,
+          tgtPx: (cfg.rr && st.risk > 0) ? op + st.risk * cfg.rr : 0,
+          scaled: false
+        };
         cash = 0;
-        entryPx = o;
-        entryIdx = i;
-      } else if (pending === -1 && btc > 0) {
-        var proceeds = btc * o * (1 - fee);
-        trades.push({ ret: proceeds / cost - 1, entryIdx: entryIdx, exitIdx: i, reason: "signal" });
-        cash = proceeds;
-        btc = 0;
-        entryPx = 0;
       }
-      pending = 0;
+      pendBuy = false;
 
-      if (btc > 0 && stop > 0 && entryPx > 0 && l <= entryPx * (1 - stop)) {
-        var px = entryPx * (1 - stop);
-        var out = btc * px * (1 - fee);
-        trades.push({ ret: out / cost - 1, entryIdx: entryIdx, exitIdx: i, reason: "stop" });
-        cash = out;
-        btc = 0;
-        entryPx = 0;
+      if (pendSell > 0 && pos) {
+        var frac = Math.min(1, pendSell);
+        var sold = pos.qty * frac;
+        var got = sold * op * (1 - fee);
+        pos.proceeds += got;
+        pos.qty -= sold;
+        cash += got;
+        if (pos.qty * op < initial * 1e-7) {
+          trades.push({
+            ret: pos.proceeds / pos.cost - 1,
+            r: pos.riskPct > 0 ? (pos.proceeds / pos.cost - 1) / pos.riskPct : null,
+            entryIdx: pos.entryIdx, exitIdx: i, reason: "signal"
+          });
+          pos = null;
+        }
+      }
+      pendSell = 0;
+
+      if (pos && pos.stopPx > 0 && ind.low[i] <= pos.stopPx) {
+        closeAll(pos.stopPx, "stop", i);
+      } else if (pos && pos.tgtPx > 0 && ind.high[i] >= pos.tgtPx) {
+        closeAll(pos.tgtPx, "target", i);
       }
 
-      points.push({ i: i, v: cash + btc * cl });
+      if (pos) held++;
+      pts.push(cash + (pos ? pos.qty * ind.close[i] : 0));
 
       if (i < i1) {
-        if (btc === 0 && sig.buy[i]) pending = 1;
-        else if (btc > 0 && sig.sell[i]) pending = -1;
+        if (!pos && hooks.entry(i)) pendBuy = true;
+        else if (pos) {
+          var act = hooks.exit(i, pos);
+          if (act) pendSell = act;
+        }
       }
     }
 
-    if (btc > 0) open = { entryIdx: entryIdx, entryPx: entryPx, unreal: btc * s.close[i1] / cost - 1 };
-    return { points: points, trades: trades, open: open, final: points[points.length - 1].v };
+    var openPos = null;
+    if (pos) {
+      openPos = {
+        entryIdx: pos.entryIdx,
+        unreal: (pos.proceeds + pos.qty * ind.close[i1]) / pos.cost - 1
+      };
+    }
+    return { pts: pts, trades: trades, final: pts[pts.length - 1], open: openPos, held: held };
   }
 
-  function maxDrawdown(points) {
-    var peak = -Infinity, mdd = 0;
-    for (var i = 0; i < points.length; i++) {
-      var v = points[i].v;
+  function summarize(run, initial, bars) {
+    var peak = initial, mdd = 0;
+    for (var i = 0; i < run.pts.length; i++) {
+      var v = run.pts[i];
       if (v > peak) peak = v;
-      var dd = peak > 0 ? (peak - v) / peak : 0;
-      if (dd > mdd) mdd = dd;
+      if (peak > 0) {
+        var dd = (peak - v) / peak;
+        if (dd > mdd) mdd = dd;
+      }
     }
-    return mdd;
-  }
-
-  function metrics(sim, initial) {
-    var wins = 0, loss = 0, sumW = 0, sumL = 0;
-    for (var i = 0; i < sim.trades.length; i++) {
-      var r = sim.trades[i].ret;
-      if (r >= 0) { wins++; sumW += r; } else { loss++; sumL += r; }
-    }
-    var closed = sim.trades.length;
+    var wins = [], losses = [];
+    run.trades.forEach(function (t) {
+      if (t.ret >= 0) wins.push(t.ret); else losses.push(t.ret);
+    });
+    var avgW = wins.length ? wins.reduce(function (a, b) { return a + b; }, 0) / wins.length : null;
+    var avgL = losses.length ? losses.reduce(function (a, b) { return a + b; }, 0) / losses.length : null;
+    var rr = (isNum(avgW) && isNum(avgL) && avgL < 0) ? avgW / Math.abs(avgL) : null;
     return {
-      final: sim.final,
-      ret: sim.final / initial - 1,
-      mdd: maxDrawdown(sim.points),
-      trades: closed,
-      winRate: closed ? wins / closed : null,
-      pl: (wins && loss && sumL < 0) ? (sumW / wins) / Math.abs(sumL / loss) : null,
-      open: sim.open,
-      wins: wins
+      final: run.final, ret: run.final / initial - 1, mdd: mdd,
+      trades: run.trades.length, wins: wins.length, losses: losses.length,
+      winRate: run.trades.length ? wins.length / run.trades.length : null,
+      rr: rr, avgWin: avgW, avgLoss: avgL,
+      best: run.trades.length ? Math.max.apply(null, run.trades.map(function (t) { return t.ret; })) : null,
+      worst: run.trades.length ? Math.min.apply(null, run.trades.map(function (t) { return t.ret; })) : null,
+      open: run.open, exposure: bars ? run.held / bars : null
     };
   }
 
-  function runBacktest() {
-    if (!lastData) return;
-    var s = lastData.ind;
-    var n = s.close.length;
-    var i1 = range ? range.i1 : n - 1;
-    var i0 = range ? range.i0 : 0;
-    var cfg = {
-      initial: state.currency === "usd" ? state.initial.usd : state.initial.krw,
-      fee: state.fee,
-      stop: state.stop
-    };
+  function benchRun(ind, i0, i1, initial, fee) {
+    var qty = initial * (1 - fee) / ind.open[i0];
+    var pts = [];
+    for (var i = i0; i <= i1; i++) pts.push(qty * ind.close[i]);
+    return { pts: pts, trades: [], final: pts[pts.length - 1], open: null, held: i1 - i0 + 1 };
+  }
 
-    var out = [];
+  function runAll() {
+    if (!last || !range) return;
+    var ind = last.ind, i0 = range.i0, i1 = range.i1;
+    var initial = state.currency === "usd" ? state.initial.usd : state.initial.krw;
+    var cfgBase = { fee: state.fee };
 
-    /* 단순 보유 */
-    var openPx = s.open[i0];
-    var holdBtc = cfg.initial * (1 - cfg.fee) / openPx;
-    var holdPoints = [];
-    for (var i = i0; i <= i1; i++) holdPoints.push({ i: i, v: holdBtc * s.close[i] });
-    var benchM = metrics({ points: holdPoints, trades: [], final: holdPoints[holdPoints.length - 1].v }, cfg.initial);
-    out.push({
-      id: "bench", name: "단순 보유 (Buy & Hold)", rule: "첫 봉 시가에 전액 매수 후 마지막 봉 종가까지 보유",
-      color: COLORS.bench, points: holdPoints, bench: true,
-      final: benchM.final, ret: benchM.ret, mdd: benchM.mdd, trades: 0,
-      winRate: null, pl: null, open: null
+    results = [];
+
+    var b = benchRun(ind, i0, i1, initial, state.fee);
+    results.push({
+      id: "bench", name: "단순 보유", short: "보유", icon: "💎", color: COLOR.bench,
+      rule: "첫 봉 시가 매수 후 마지막 봉까지 보유", bench: true,
+      pts: b.pts, m: summarize(b, initial, i1 - i0 + 1)
     });
 
-    STRATS.forEach(function (st) {
-      var sig = makeSignals(st.id, st.p, s);
-      var sim = simulate(s, sig, i0, i1, cfg);
-      var m = metrics(sim, cfg.initial);
-      out.push({
-        id: st.id, name: st.name, rule: st.rule, color: COLORS[st.id],
-        points: sim.points, bench: false,
-        final: m.final, ret: m.ret, mdd: m.mdd, trades: m.trades,
-        winRate: m.winRate, pl: m.pl, open: m.open
+    SPEC.forEach(function (sp) {
+      var hooks = hooksFor(sp.id, ind);
+      var cfg = { fee: state.fee, stop: sp.stop, rr: sp.rr };
+      var run = simulate(ind, cfg, hooks, i0, i1, initial);
+      results.push({
+        id: sp.id, name: sp.name, short: sp.name, icon: sp.icon, color: sp.color,
+        rule: sp.rule, bench: false, pts: run.pts, m: summarize(run, initial, i1 - i0 + 1)
       });
     });
 
-    if (state.mine && state.includeMine) {
-      var p = paramsOf(state.mine);
-      var sig2 = makeSignals(state.mine.ind, p, s);
-      var sim2 = simulate(s, sig2, i0, i1, cfg);
-      var m2 = metrics(sim2, cfg.initial);
-      out.push({
-        id: "mine", name: state.mine.name || "내 단기 전략", rule: ruleText(state.mine),
-        color: COLORS.mine, points: sim2.points, bench: false, mine: true,
-        final: m2.final, ret: m2.ret, mdd: m2.mdd, trades: m2.trades,
-        winRate: m2.winRate, pl: m2.pl, open: m2.open
+    if (state.custom) {
+      var ch = customHooks(state.custom, ind);
+      var cstop = customStop(state.custom);
+      var ccfg = { fee: state.fee, stop: cstop, rr: state.custom.exit === "rr3" ? 3 : (state.custom.exit === "rr2" ? 2 : null) };
+      var crun = simulate(ind, ccfg, ch, i0, i1, initial);
+      results.push({
+        id: "custom", name: state.custom.name || "내 전략", short: state.custom.name || "내 전략",
+        icon: "🧩", color: COLOR.custom, rule: customRuleText(state.custom),
+        bench: false, mine: true, pts: crun.pts, m: summarize(crun, initial, i1 - i0 + 1)
       });
     }
 
-    results = out;
+    results.forEach(function (r) {
+      if (state.visible[r.id] === undefined) state.visible[r.id] = true;
+    });
+
     renderAll();
   }
 
-  /* ------------------------------------------------------------ 내 전략 규칙 */
-  function paramsOf(m) {
-    if (m.ind === "macd") return {};
-    if (m.ind === "stoch") return { buy: num(m.buy, 20), sell: num(m.sell, 80) };
-    if (m.ind === "ma120") return { period: Math.max(5, Math.round(num(m.buy, 120))) };
-    if (m.ind === "etf") return { buy: num(m.buy, 0), sell: num(m.sell, 0) };
-    if (m.ind === "cbprem") return { buy: num(m.buy, 0.5), sell: num(m.sell, -0.5) };
-    if (m.ind === "kimp") return { buy: num(m.buy, -0.5), sell: num(m.sell, 0.5) };
-    return {};
+  function customStop(c) {
+    if (c.stop === "atr") return { type: "atr", mult: 1.5 };
+    if (c.stop === "pct5") return { type: "pct", pct: 0.05 };
+    if (c.stop === "pct8") return { type: "pct", pct: 0.08 };
+    return { type: "none" };
   }
-  function num(v, d) {
-    var n = parseFloat(String(v == null ? "" : v).replace(/,/g, ""));
-    return isFinite(n) ? n : d;
+
+  var CUSTOM_TEXT = {
+    filter: { none: "필터 없음", ma120up: "120선 상승", ma120above: "120선 위", ema20above60: "EMA20>60" },
+    entry: { stoch: "스토캐스틱 과매도 반등", squeeze: "볼린저 스퀴즈 돌파", macd: "MACD 골든크로스", cross: "EMA20/60 골든크로스", flow: "ETF+CB 동시 양전환" },
+    stop: { atr: "1.5ATR 손절", pct5: "-5% 손절", pct8: "-8% 손절", none: "손절 없음" },
+    exit: { rr2: "2R 익절", rr3: "3R 익절", trend: "120선 이탈까지", signal: "반대 신호까지" }
+  };
+  function customRuleText(c) {
+    return (CUSTOM_TEXT.filter[c.filter] || "") + " → " + (CUSTOM_TEXT.entry[c.entry] || "") +
+      " · " + (CUSTOM_TEXT.stop[c.stop] || "") + " · " + (CUSTOM_TEXT.exit[c.exit] || "");
   }
-  function ruleText(m) {
-    var p = paramsOf(m);
-    if (m.ind === "macd") return "EMA 12/26/9 골든크로스 매수 · 데드크로스 매도";
-    if (m.ind === "stoch") return "Slow Stoch 14/3/3 · %K<" + round1(p.buy) + " 교차 매수 / %K>" + round1(p.sell) + " 교차 매도";
-    if (m.ind === "ma120") return "종가와 MA" + p.period + " 상·하향 교차";
-    if (m.ind === "etf") return "ETF 순유입 3일 합계 " + round1(p.buy) + " 초과 매수 / " + round1(p.sell) + " 미만 매도 (백만 달러)";
-    if (m.ind === "cbprem") return "코인베이스 프리미엄 3봉 평균 z " + round1(p.buy) + " 이상 매수 / " + round1(p.sell) + " 이하 매도";
-    if (m.ind === "kimp") return "김치 프리미엄 3봉 평균 z " + round1(p.buy) + " 이하 매수 / " + round1(p.sell) + " 이상 매도";
-    return "";
-  }
-  function round1(v) { return String(Math.round(v * 100) / 100); }
 
   /* ------------------------------------------------------------ 기간 */
-  function dataMeta() { return cache[state.tf] ? cache[state.tf].meta : null; }
-
   function resolveRange() {
     var d = cache[state.tf];
     if (!d) return null;
     var c = d.candles, n = c.length;
-    var endTs = c[n - 1][0];
-
-    if (state.start && state.end) {
+    if (state.preset === "custom" && state.start && state.end) {
       var st = Math.floor(Date.parse(state.start + "T00:00:00Z") / 1000);
       var en = Math.floor(Date.parse(state.end + "T23:59:59Z") / 1000);
-      var i0 = 0, i1 = n - 1, k;
+      var i0 = -1, i1 = -1, k;
       for (k = 0; k < n; k++) { if (c[k][0] >= st) { i0 = k; break; } }
       for (k = n - 1; k >= 0; k--) { if (c[k][0] <= en) { i1 = k; break; } }
-      if (i1 - i0 < 5) return { error: "선택한 기간에 봉이 6개 미만입니다. 기간을 넓혀 주세요." };
+      if (i0 < 0 || i1 < 0 || i1 - i0 < 5) return { error: "선택한 기간에 봉이 6개 미만입니다. 기간을 넓혀 주세요." };
       return { i0: i0, i1: i1 };
     }
-
-    if (state.preset === "all") return { i0: 0, i1: n - 1 };
+    if (state.preset === "all" || state.preset === "custom") return { i0: 0, i1: n - 1 };
     var days = parseInt(state.preset, 10);
     if (!(days > 0)) return { i0: 0, i1: n - 1 };
-    var from = endTs - days * 86400;
-    var i0b = 0;
+    var from = c[n - 1][0] - days * 86400, i0b = 0;
     for (var m = 0; m < n; m++) { if (c[m][0] >= from) { i0b = m; break; } }
     if (n - i0b < 6) i0b = Math.max(0, n - 6);
     return { i0: i0b, i1: n - 1 };
@@ -484,42 +607,12 @@
 
   /* ------------------------------------------------------------ 렌더 */
   function renderAll() {
-    renderKpis();
+    renderFocus();
     renderLegend();
+    renderKpis();
     renderChart();
-    renderTable();
-    renderRangeSummary();
-  }
-
-  function renderKpis() {
-    var box = els.kpis;
-    if (!box) return;
-    var list = results.filter(function (r) { return !r.bench && r.trades > 0; });
-    var best = null, safe = null;
-    list.forEach(function (r) {
-      if (!best || r.ret > best.ret) best = r;
-      if (!safe || r.mdd < safe.mdd) safe = r;
-    });
-    var bench = results[0];
-    var totalTrades = results.filter(function (r) { return !r.bench && !r.mine; }).reduce(function (a, r) { return a + r.trades; }, 0);
-    var d = cache[state.tf];
-    var from = range ? dateOf(d.candles[range.i0][0]) : "—";
-    var to = range ? dateOf(d.candles[range.i1][0]) : "—";
-    var count = range ? (range.i1 - range.i0 + 1) : 0;
-
-    var html = "";
-    html += kpi("최고 수익률", best ? fmtPct(best.ret * 100) : "—", best ? best.name : "", best && best.ret > 0 ? "up" : "down");
-    html += kpi("최저 MDD", safe ? fmtPct(-safe.mdd * 100) : "—", safe ? safe.name : "", "flat");
-    html += kpi("단순 보유", bench ? fmtPct(bench.ret * 100) : "—", "같은 기간 벤치마크", bench && bench.ret > 0 ? "up" : "down");
-    html += kpi("6개 전략 매매 합계", list.length ? group(totalTrades) + "회" : "—", "완료된 왕복 매매 기준", "flat");
-    html += '<div class="bt-kpi bt-kpi-wide"><span class="k">기간 · 표본</span><span class="v">' +
-      esc(from) + " ~ " + esc(to) + " · " + group(count) + "봉</span></div>";
-    box.innerHTML = html;
-
-    function kpi(k, v, sub, cls) {
-      return '<div class="bt-kpi"><span class="k">' + esc(k) + '</span><span class="v ' + (cls === "up" ? "bt-up" : cls === "down" ? "bt-down" : "") + '">' + esc(v) +
-        '</span>' + (sub ? '<span class="k bt-kpi-sub">' + esc(sub) + '</span>' : "") + '</div>';
-    }
+    renderCards();
+    renderRangeNote();
   }
 
   function renderLegend() {
@@ -527,172 +620,297 @@
     if (!box) return;
     box.innerHTML = results.map(function (r) {
       var on = state.visible[r.id] !== false;
-      return '<label class="bt-lg"><input type="checkbox" data-vis="' + r.id + '"' + (on ? " checked" : "") +
-        '><i style="background:' + r.color + '"></i><span>' + esc(r.name) + "</span></label>";
+      return '<button type="button" class="sx-chip is-mini' + (on ? " is-on" : "") + '" data-vis="' + r.id + '"' +
+        ' aria-pressed="' + (on ? "true" : "false") + '" style="--c:' + r.color + '">' +
+        '<i></i><span>' + esc(r.bench ? "단순 보유" : r.short) + "</span></button>";
     }).join("");
-    Array.prototype.forEach.call(box.querySelectorAll("input[data-vis]"), function (cb) {
-      cb.addEventListener("change", function () {
-        var id = cb.getAttribute("data-vis");
-        if (state.visible[id] === false && !cb.checked) { /* 이미 꺼짐 */ }
-        state.visible[id] = cb.checked;
-        saveSettings();
+    Array.prototype.forEach.call(box.querySelectorAll("[data-vis]"), function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-vis");
+        state.visible[id] = state.visible[id] === false;
+        save();
+        renderLegend();
         renderChart();
       });
     });
   }
 
-  function renderRangeSummary() {
-    if (!els.rangeSummary) return;
+  function focused() {
+    return results.filter(function (r) { return r.id === state.focus; })[0] || results[1] || results[0];
+  }
+
+  function renderFocus() {
+    var box = els.focus;
+    if (!box) return;
+    box.innerHTML = results.map(function (r) {
+      var on = r.id === state.focus;
+      var ret = r.bench ? "기준" : pct(r.m.ret * 100);
+      return '<button type="button" class="sx-chip' + (on ? " is-on" : "") + '" data-focus="' + r.id + '"' +
+        ' aria-pressed="' + (on ? "true" : "false") + '" style="--c:' + r.color + '">' +
+        '<i></i><span>' + esc(r.icon + " " + (r.bench ? "단순 보유" : r.short)) + "</span><b>" + esc(ret) + "</b></button>";
+    }).join("");
+    Array.prototype.forEach.call(box.querySelectorAll("[data-focus]"), function (btn) {
+      btn.addEventListener("click", function () { setFocus(btn.getAttribute("data-focus")); });
+    });
+  }
+
+  function setFocus(id) {
+    state.focus = id;
+    save();
+    renderFocus();
+    renderKpis();
+    renderChart();
+    renderCards();
+    var row = document.querySelector('.sx-perf[data-perf="' + id + '"]');
+    if (row) {
+      row.classList.add("is-flash");
+      setTimeout(function () { row.classList.remove("is-flash"); }, 1600);
+    }
+  }
+
+  function renderKpis() {
+    var box = els.kpis;
+    if (!box) return;
+    var r = focused();
+    if (!r) return;
+    var m = r.m;
+    var up = m.ret >= 0;
+    var wrn = isNum(m.winRate) ? Math.round(m.winRate * 100) : null;
+    var rr = isNum(m.rr) ? m.rr : null;
+    if (r.bench) { box.innerHTML = benchKpis(r); if (els.summary) els.summary.innerHTML = summaryLine(r, results[0]); return; }
+
+    var html = "";
+    html += '<div class="sx-kpi sx-kpi-main ' + (up ? "is-up" : "is-down") + '">' +
+      '<span class="k">총 수익률</span><b class="v">' + esc(pct(m.ret * 100)) + "</b>" +
+      '<span class="s">' + esc(money(m.final)) + "</span>" +
+      '<div class="sx-kpi-spark">' + spark(r.pts, r.color) + "</div></div>";
+
+    html += '<div class="sx-kpi"><span class="k">최대 낙폭 MDD</span><b class="v down">-' +
+      (m.mdd * 100).toFixed(1) + "%</b>" +
+      '<div class="sx-meter"><i style="width:' + clamp(m.mdd * 100 / 70 * 100, 2, 100).toFixed(1) + '%"></i></div>' +
+      '<span class="s">고점 대비 가장 깊은 하락</span></div>';
+
+    html += '<div class="sx-kpi"><span class="k">손익비 (평균 익절 ÷ 손실)</span>' +
+      '<b class="v">' + (rr ? "1 : " + rr.toFixed(2) : "—") + "</b>" +
+      '<div class="sx-rr"><span class="loss" style="flex:' + 1 + '">1</span><span class="gain" style="flex:' +
+      (rr ? clamp(rr, 0.2, 5).toFixed(2) : 1) + '">' + (rr ? rr.toFixed(2) : "—") + "</span></div>" +
+      '<span class="s">' + ((isNum(m.avgWin) && isNum(m.avgLoss)) ? "평균 +" + (m.avgWin * 100).toFixed(1) + "% / " + (m.avgLoss * 100).toFixed(1) + "%" : "완료된 매매 없음") + "</span></div>";
+
+    html += '<div class="sx-kpi"><span class="k">승률</span><b class="v">' + (wrn === null ? "—" : wrn + "%") + "</b>" +
+      '<div class="sx-meter is-up"><i style="width:' + (wrn === null ? 0 : clamp(wrn, 1, 100)) + '%"></i></div>' +
+      '<span class="s">' + esc(m.trades + "번 중 " + m.wins + "번 익절") + " · " +
+      (m.open ? "보유 중" : "청산 완료") + "</span></div>";
+
+    box.innerHTML = html;
+
+    if (els.summary) {
+      els.summary.innerHTML = summaryLine(r, results[0]);
+    }
+  }
+
+  function benchKpis(r) {
+    var m = r.m;
+    return '<div class="sx-kpi sx-kpi-main ' + (m.ret >= 0 ? "is-up" : "is-down") + '">' +
+      '<span class="k">총 수익률 (사고 팔지 않음)</span><b class="v">' + esc(pct(m.ret * 100)) + "</b>" +
+      '<span class="s">' + esc(money(m.final)) + "</span>" +
+      '<div class="sx-kpi-spark">' + spark(r.pts, r.color) + "</div></div>" +
+      '<div class="sx-kpi"><span class="k">최대 낙폭 MDD</span><b class="v down">-' + (m.mdd * 100).toFixed(1) + "%</b>" +
+      '<div class="sx-meter"><i style="width:' + clamp(m.mdd * 100 / 70 * 100, 2, 100).toFixed(1) + '%"></i></div>' +
+      '<span class="s">고점 대비 가장 깊은 하락</span></div>' +
+      '<div class="sx-kpi"><span class="k">손익비</span><b class="v">—</b>' +
+      '<span class="s">매매를 하지 않으니 해당 없음</span></div>' +
+      '<div class="sx-kpi"><span class="k">승률</span><b class="v">—</b>' +
+      '<span class="s">전략들이 이 보유를 이겼는지 비교해 보세요</span></div>';
+  }
+
+  function spark(pts, color) {
+    if (!pts || pts.length < 2) return "";
+    var W = 120, H = 34, min = Infinity, max = -Infinity;
+    for (var i = 0; i < pts.length; i++) { if (pts[i] < min) min = pts[i]; if (pts[i] > max) max = pts[i]; }
+    if (!(max > min)) return "";
+    var d = "", step = Math.max(1, Math.ceil(pts.length / 90));
+    for (var k = 0; k < pts.length; k += step) {
+      var x = (W - 2) * k / (pts.length - 1) + 1;
+      var y = H - 2 - (pts[k] - min) / (max - min) * (H - 4);
+      d += (k === 0 ? "M" : " L") + x.toFixed(1) + " " + y.toFixed(1);
+    }
+    return '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="2" stroke-linejoin="round"/></svg>';
+  }
+
+  function summaryLine(r, bench) {
+    var m = r.m;
+    if (r.bench) {
+      return '<b>그냥 사서 들고 있었습니다</b> — 같은 기간 <b>' + esc(pct(m.ret * 100)) +
+        '</b>, 최대 낙폭 <b>-' + (m.mdd * 100).toFixed(1) + '%</b>. 전략들이 이 선을 넘었는지 보세요.';
+    }
+    if (!m.trades && !m.open) {
+      return '<b>이 구간엔 신호가 없었습니다.</b> 기간을 넓히거나 타임프레임을 바꿔 보세요.';
+    }
+    var wr = isNum(m.winRate) ? Math.round(m.winRate * 100) : null;
+    var rr = isNum(m.rr) ? m.rr.toFixed(1) : null;
+    var head = [];
+    if (wr !== null) head.push("승률 " + wr + "%");
+    if (rr) head.push("손익비 " + rr + "배");
+    head.push(m.trades + "번 매매");
+
+    var tail;
+    var bret = bench && bench.m ? bench.m.ret : null;
+    var diff = isNum(bret) ? m.ret - bret : null;
+    if (m.ret > 0) {
+      if (isNum(diff) && diff > 0) tail = "같은 기간 단순 보유(" + pct(bret * 100) + ")보다 <b>" + pct(diff * 100) + "</b> 앞섰습니다.";
+      else tail = "수익은 냈지만 같은 기간 단순 보유(" + pct(bret * 100) + ")보다는 뒤졌습니다.";
+    } else {
+      tail = "이 구간은 손실 구간입니다. 손절이 없으면 낙폭이 더 커집니다.";
+    }
+    if (rr && Number(rr) >= 1.8 && wr !== null && wr < 50) {
+      tail += " 절반은 틀려도 이길 때 " + rr + "배를 가져가는 구조입니다.";
+    }
+    return '<b>' + esc(head.join(" · ")) + "</b> — " + tail;
+  }
+
+  function renderRangeNote() {
+    if (!els.rangeNote || !range) return;
     var d = cache[state.tf];
-    if (!d || !range) return;
-    var txt = dateOf(d.candles[range.i0][0]) + " ~ " + dateOf(d.candles[range.i1][0]) +
-      " · " + group(range.i1 - range.i0 + 1) + "봉 · " + TF_INFO[state.tf].label +
-      " · 전략 " + STRATS.length + "개" + (state.mine && state.includeMine ? " + 내 전략" : "") + " + 단순 보유";
-    els.rangeSummary.textContent = txt;
+    els.rangeNote.textContent = dateOf(d.candles[range.i0][0]) + " ~ " + dateOf(d.candles[range.i1][0]) +
+      " · " + group(range.i1 - range.i0 + 1) + "봉 · 수수료 편도 " +
+      (state.fee * 100).toFixed(2).replace(/\.?0+$/, "") + "%";
   }
 
   /* ------------------------------------------------------------ 차트 */
   function renderChart() {
-    var box = els.chartBox;
-    if (!box || !results.length) return;
-    var W = Math.max(320, Math.round(box.clientWidth || 900));
-    var H = W < 560 ? 300 : 380;
-    var pad = { l: W < 560 ? 44 : 58, r: 14, t: 14, b: 28 };
+    var box = els.chart;
+    if (!box || !results.length || !range) return;
+    var W = Math.max(300, Math.round(box.clientWidth || 900));
+    var H = W < 560 ? 280 : 360;
+    var pad = { l: W < 560 ? 46 : 62, r: 12, t: 12, b: 26 };
     var pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
 
     var series = results.filter(function (r) { return state.visible[r.id] !== false; });
     if (!series.length) {
-      box.innerHTML = '<div class="bt-chart-empty">표시할 전략을 범례에서 하나 이상 켜 주세요.</div>';
+      box.innerHTML = '<div class="sx-chart-empty">표시할 전략 칩을 하나 이상 켜 주세요.</div>';
       return;
     }
 
-    var initial = results[0].points[0].v;
+    var base = results[0].pts[0];
     var all = [];
-    series.forEach(function (r) {
-      r.points.forEach(function (p) { all.push(p.v / initial * 100); });
-    });
+    series.forEach(function (r) { r.pts.forEach(function (v) { all.push(v / base * 100); }); });
     var min = Math.min.apply(null, all), max = Math.max.apply(null, all);
     if (!isFinite(min) || !isFinite(max)) { min = 90; max = 110; }
-
     var isLog = state.scale === "log";
     function T(v) { return isLog ? Math.log(Math.max(v, 1e-6)) : v; }
-    var tMin = T(Math.max(min * 0.98, isLog ? min * 0.98 : 1e-6));
-    var tMax = T(max * 1.02);
+    var tMin = T(Math.max(min * 0.98, 1e-6)), tMax = T(max * 1.02);
     if (tMax - tMin < 1e-6) { tMin -= 1; tMax += 1; }
 
     var n = range.i1 - range.i0 + 1;
-    function xOf(k) { return pad.l + (n === 1 ? pw / 2 : pw * k / (n - 1)); }
-    function yOf(v) { return pad.t + ph - (T(v) - tMin) / (tMax - tMin) * ph; }
+    function X(k) { return pad.l + (n === 1 ? pw / 2 : pw * k / (n - 1)); }
+    function Y(v) { return pad.t + ph - (T(v) - tMin) / (tMax - tMin) * ph; }
 
     var ticks = isLog ? logTicks(min * 0.98, max * 1.02) : linTicks(min * 0.98, max * 1.02);
     if (!ticks.length) ticks = [min, max];
 
     var svg = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" height="' + H + '" role="img" aria-label="전략별 자산 곡선">';
-    /* 그리드 + y축 */
     ticks.forEach(function (tv) {
-      var y = yOf(tv);
+      var y = Y(tv);
       if (y < pad.t - 2 || y > pad.t + ph + 2) return;
-      svg += '<line x1="' + pad.l + '" y1="' + y.toFixed(1) + '" x2="' + (W - pad.r) + '" y2="' + y.toFixed(1) + '" stroke="#1b2436" stroke-width="1"/>';
+      svg += '<line x1="' + pad.l + '" y1="' + y.toFixed(1) + '" x2="' + (W - pad.r) + '" y2="' + y.toFixed(1) + '" stroke="#1b2436"/>';
       svg += '<text x="' + (pad.l - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#7b8aa3">' + tv.toFixed(0) + "</text>";
     });
-    /* x축 날짜 */
+
     var xTicks = W < 560 ? 3 : 5;
     for (var t = 0; t <= xTicks; t++) {
-      var k = Math.round((n - 1) * t / xTicks);
-      var x = xOf(k);
-      var ts = cache[state.tf].candles[range.i0 + k][0];
+      var kk = Math.round((n - 1) * t / xTicks);
+      var x = X(kk);
+      var ts = cache[state.tf].candles[range.i0 + kk][0];
       var anchor = t === 0 ? "start" : (t === xTicks ? "end" : "middle");
-      svg += '<text x="' + x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + anchor + '" font-size="11" fill="#7b8aa3">' + esc(ymLabel(ts, state.tf)) + "</text>";
-    }
-    /* 100선 */
-    if (!isLog && 100 >= min * 0.98 && 100 <= max * 1.02) {
-      var y100 = yOf(100);
-      svg += '<line x1="' + pad.l + '" y1="' + y100.toFixed(1) + '" x2="' + (W - pad.r) + '" y2="' + y100.toFixed(1) + '" stroke="#2c3d5a" stroke-dasharray="4 4" stroke-width="1"/>';
+      var lab = state.tf === "1h" ? dateOf(ts).slice(2) : dateOf(ts).slice(0, 7).replace("-", ".");
+      svg += '<text x="' + x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + anchor + '" font-size="11" fill="#7b8aa3">' + esc(lab) + "</text>";
     }
 
-    var step = Math.max(1, Math.ceil(n / (W < 560 ? 480 : 1100)));
+    if (!isLog && 100 >= min * 0.98 && 100 <= max * 1.02) {
+      var y100 = Y(100);
+      svg += '<line x1="' + pad.l + '" y1="' + y100.toFixed(1) + '" x2="' + (W - pad.r) + '" y2="' + y100.toFixed(1) + '" stroke="#2c3d5a" stroke-dasharray="4 4"/>';
+    }
+
+    var step = Math.max(1, Math.ceil(n / (W < 560 ? 420 : 1000)));
     series.forEach(function (r) {
+      var isFocus = r.id === state.focus;
       var d = "", started = false;
       for (var k = 0; k < n; k += step) {
-        var v = r.points[k].v / initial * 100;
-        d += (started ? " L" : "M") + xOf(k).toFixed(1) + " " + clamp(yOf(v), pad.t, pad.t + ph).toFixed(1);
+        var v = r.pts[k] / base * 100;
+        d += (started ? " L" : "M") + X(k).toFixed(1) + " " + clamp(Y(v), pad.t, pad.t + ph).toFixed(1);
         started = true;
       }
-      var lastV = r.points[n - 1].v / initial * 100;
-      d += " L" + xOf(n - 1).toFixed(1) + " " + clamp(yOf(lastV), pad.t, pad.t + ph).toFixed(1);
-      svg += '<path d="' + d + '" fill="none" stroke="' + r.color + '" stroke-width="' + (r.bench ? 1.6 : 2) + '"' +
+      d += " L" + X(n - 1).toFixed(1) + " " + clamp(Y(r.pts[n - 1] / base * 100), pad.t, pad.t + ph).toFixed(1);
+      svg += '<path d="' + d + '" fill="none" stroke="' + r.color + '" stroke-width="' +
+        (isFocus ? 2.6 : 1.5) + '" opacity="' + (isFocus ? 1 : 0.55) + '"' +
         (r.bench ? ' stroke-dasharray="5 4"' : "") + ' stroke-linejoin="round" stroke-linecap="round"/>';
     });
 
-    svg += '<line id="btCross" x1="0" y1="' + pad.t + '" x2="0" y2="' + (pad.t + ph) + '" stroke="#5a6f8f" stroke-width="1" opacity="0"/>';
-    svg += '<g id="btDots"></g>';
-    svg += '<rect id="btOverlay" x="' + pad.l + '" y="' + pad.t + '" width="' + pw + '" height="' + ph + '" fill="transparent" style="cursor:crosshair"/>';
+    svg += '<line id="sxCross" x1="0" y1="' + pad.t + '" x2="0" y2="' + (pad.t + ph) + '" stroke="#5a6f8f" opacity="0"/>';
+    svg += '<g id="sxDots"></g>';
+    svg += '<rect id="sxOverlay" x="' + pad.l + '" y="' + pad.t + '" width="' + pw + '" height="' + ph + '" fill="transparent" style="cursor:crosshair"/>';
     svg += "</svg>";
     box.innerHTML = svg;
 
     var svgEl = box.querySelector("svg");
-    var overlay = box.querySelector("#btOverlay");
-    var cross = box.querySelector("#btCross");
-    var dots = box.querySelector("#btDots");
+    var overlay = box.querySelector("#sxOverlay");
+    var cross = box.querySelector("#sxCross");
+    var dots = box.querySelector("#sxDots");
 
-    function hideTip() {
+    function hide() {
       if (els.tip) els.tip.hidden = true;
       if (cross) cross.setAttribute("opacity", "0");
       if (dots) dots.innerHTML = "";
-      hoverIdx = null;
+      hover = null;
     }
 
-    function showAt(clientX) {
+    function show(clientX) {
       var rect = svgEl.getBoundingClientRect();
       var x = (clientX - rect.left) / rect.width * W;
-      var k = Math.round((x - pad.l) / pw * (n - 1));
-      k = clamp(k, 0, n - 1);
-      var px = xOf(k);
-      hoverIdx = k;
-      cross.setAttribute("x1", px.toFixed(1));
-      cross.setAttribute("x2", px.toFixed(1));
+      var k = clamp(Math.round((x - pad.l) / pw * (n - 1)), 0, n - 1);
+      var px = X(k);
+      hover = k;
+      cross.setAttribute("x1", px.toFixed(1)); cross.setAttribute("x2", px.toFixed(1));
       cross.setAttribute("opacity", "0.6");
       var dotHtml = "";
       series.forEach(function (r) {
-        var v = r.points[k].v;
-        dotHtml += '<circle cx="' + px.toFixed(1) + '" cy="' + clamp(yOf(v / initial * 100), pad.t, pad.t + ph).toFixed(1) + '" r="3" fill="' + r.color + '"/>';
+        dotHtml += '<circle cx="' + px.toFixed(1) + '" cy="' + clamp(Y(r.pts[k] / base * 100), pad.t, pad.t + ph).toFixed(1) +
+          '" r="' + (r.id === state.focus ? 3.4 : 2.4) + '" fill="' + r.color + '"/>';
       });
       dots.innerHTML = dotHtml;
 
       var ts = cache[state.tf].candles[range.i0 + k][0];
-      var rows = series.map(function (r) {
-        return { r: r, v: r.points[k].v };
-      }).sort(function (a, b) { return b.v - a.v; });
+      var sorted = series.slice().sort(function (a, b) { return b.pts[k] - a.pts[k]; });
       var html = "<strong>" + esc(state.tf === "1d" ? dateOf(ts) : timeOf(ts)) + "</strong>";
-      rows.forEach(function (o) {
-        html += '<div class="bt-tip-row"><i style="background:' + o.r.color + '"></i><em>' + esc(o.r.name) + "</em><b>" +
-          esc(fmtMoney(o.v)) + "</b></div>";
+      sorted.forEach(function (r) {
+        html += '<div class="sx-tip-row"><i style="background:' + r.color + '"></i><em>' +
+          esc((r.bench ? "단순 보유" : r.short)) + "</em><b>" + esc(money(r.pts[k])) +
+          ' <span class="' + (r.pts[k] >= base ? "up" : "down") + '">' + esc(pct((r.pts[k] / base - 1) * 100)) + "</span></b></div>";
       });
       if (els.tip) {
         els.tip.innerHTML = html;
         els.tip.hidden = false;
-        var left = px / W * rect.width + 14;
-        if (left > rect.width - 190) left = Math.max(4, px / W * rect.width - 200);
+        var left = px / W * rect.width + 12;
+        if (left > rect.width - 200) left = Math.max(4, px / W * rect.width - 208);
         els.tip.style.left = left + "px";
-        els.tip.style.top = "6px";
+        els.tip.style.top = "4px";
       }
     }
 
-    overlay.addEventListener("pointermove", function (e) { showAt(e.clientX); });
-    overlay.addEventListener("pointerdown", function (e) { showAt(e.clientX); });
-    overlay.addEventListener("pointerleave", hideTip);
+    overlay.addEventListener("pointermove", function (e) { show(e.clientX); });
+    overlay.addEventListener("pointerdown", function (e) { show(e.clientX); });
+    overlay.addEventListener("pointerleave", hide);
   }
 
   function linTicks(min, max) {
     var span = max - min;
     if (!(span > 0)) return [min];
-    var steps = 6;
-    var raw = span / steps;
+    var raw = span / 5;
     var mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
     var norm = raw / mag;
     var mult = norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10;
-    var step = mult * mag;
-    var out = [];
+    var step = mult * mag, out = [];
     for (var v = Math.ceil(min / step) * step; v <= max + 1e-9; v += step) out.push(Number(v.toFixed(6)));
     return out;
   }
@@ -707,58 +925,54 @@
     return out;
   }
 
-  /* ------------------------------------------------------------ 표 */
-  function renderTable() {
-    var tbody = els.rows;
-    if (!tbody) return;
-    var best = results.reduce(function (a, r) {
-      if (r.bench) return a;
-      return (!a || r.ret > a.ret) ? r : a;
-    }, null);
+  /* ------------------------------------------------------------ 성과 카드 */
+  function renderCards() {
+    var box = els.cards;
+    if (!box || !results.length) return;
+    var best = results.filter(function (r) { return !r.bench; })
+      .reduce(function (a, r) { return (!a || r.m.ret > a.m.ret) ? r : a; }, null);
+    var maxAbs = 0.01;
+    results.forEach(function (r) { maxAbs = Math.max(maxAbs, Math.abs(r.m.ret)); });
 
-    tbody.innerHTML = results.map(function (r) {
-      var cls = (best && r.id === best.id ? "is-best " : "") + (r.mine ? "bt-row-mine" : (r.bench ? "bt-row-bench" : ""));
-      var wr = isNum(r.winRate) ? Math.round(r.winRate * 100) + "%" : (r.open ? "보유중" : "—");
-      var pl = isNum(r.pl) ? r.pl.toFixed(2) : "—";
-      var trades = r.bench ? "—" : (group(r.trades) + "회" + (r.open ? " · 보유중" : ""));
-      return '<tr class="' + cls.trim() + '" data-row="' + r.id + '">' +
-        '<td><strong>' + esc(r.name) + "</strong>" + (best && r.id === best.id ? '<span class="badge badge-up bt-best">최고</span>' : "") +
-        '<span class="bt-rule">' + esc(r.rule) + "</span></td>" +
-        "<td>" + esc(fmtMoney(r.final)) + "</td>" +
-        '<td class="' + (r.ret > 0 ? "bt-up" : r.ret < 0 ? "bt-down" : "") + '">' + esc(fmtPct(r.ret * 100)) + "</td>" +
-        "<td>" + esc(fmtPct(-r.mdd * 100)) + "</td>" +
-        "<td>" + esc(trades) + "</td>" +
-        "<td>" + esc(wr) + "</td>" +
-        "<td>" + esc(pl) + "</td>" +
-        "</tr>";
+    box.innerHTML = results.map(function (r) {
+      var m = r.m, on = r.id === state.focus;
+      var wrn = isNum(m.winRate) ? Math.round(m.winRate * 100) : null;
+      var rr = isNum(m.rr) ? m.rr.toFixed(2) : "—";
+      var w = clamp(Math.abs(m.ret) / maxAbs * 100, 1, 100);
+      return '<button type="button" class="sx-perf' + (on ? " is-on" : "") + (r.bench ? " is-bench" : "") +
+        (r.id === best.id ? " is-best" : "") + '" data-perf="' + r.id + '" style="--c:' + r.color + '">' +
+        '<span class="sx-perf-top"><i></i><em>' + esc(r.icon + " " + (r.bench ? "단순 보유" : r.short)) + "</em>" +
+        (r.id === best.id ? '<span class="sx-best">최고</span>' : "") + "</span>" +
+        '<span class="sx-perf-ret ' + (m.ret >= 0 ? "up" : "down") + '">' + esc(pct(m.ret * 100)) + "</span>" +
+        '<span class="sx-perf-bar"><i class="' + (m.ret >= 0 ? "up" : "down") + '" style="width:' + w.toFixed(1) + '%"></i></span>' +
+        '<span class="sx-perf-meta"><span>MDD <b>-' + (m.mdd * 100).toFixed(1) + "%</b></span>" +
+        "<span>승률 <b>" + (wrn === null ? "—" : wrn + "%") + "</b></span>" +
+        "<span>손익비 <b>" + rr + "</b></span>" +
+        "<span>매매 <b>" + m.trades + "회</b></span></span>" +
+        "</button>";
     }).join("");
 
-    if (els.tableNote) {
-      var d = cache[state.tf];
-      els.tableNote.innerHTML = "표본 " + group(range.i1 - range.i0 + 1) + "봉 · " + esc(dateOf(d.candles[range.i0][0])) + " ~ " + esc(dateOf(d.candles[range.i1][0])) +
-        " · 수수료 편도 " + (state.fee * 100).toFixed(2).replace(/\.?0+$/, "") + "%" +
-        (state.stop ? " · 손절 -" + Math.round(state.stop * 100) + "%" : " · 손절 없음") +
-        " · 손익비는 평균 이익 ÷ 평균 손실입니다.";
-    }
+    Array.prototype.forEach.call(box.querySelectorAll("[data-perf]"), function (btn) {
+      btn.addEventListener("click", function () { setFocus(btn.getAttribute("data-perf")); });
+    });
   }
 
-  /* ------------------------------------------------------------ 상태 저장 */
-  function saveSettings() {
+  /* ------------------------------------------------------------ 저장 */
+  function save() {
     try {
-      localStorage.setItem(LS_SETTINGS, JSON.stringify({
+      localStorage.setItem(LS, JSON.stringify({
         tf: state.tf, preset: state.preset, start: state.start, end: state.end,
-        currency: state.currency, initial: state.initial, fee: state.fee, stop: state.stop,
-        scale: state.scale, includeMine: state.includeMine, visible: state.visible
+        currency: state.currency, initial: state.initial, fee: state.fee,
+        scale: state.scale, focus: state.focus, visible: state.visible, custom: state.custom
       }));
-    } catch (e) { /* 저장 불가 시 무시 */ }
+    } catch (e) { /* 무시 */ }
   }
-  function loadSettings() {
+  function load() {
     try {
-      var raw = localStorage.getItem(LS_SETTINGS);
+      var raw = localStorage.getItem(LS);
       if (!raw) return;
       var v = JSON.parse(raw);
-      if (!v) return;
-      if (v.tf && DATA_PATH[v.tf]) state.tf = v.tf;
+      if (v.tf && PATH[v.tf]) state.tf = v.tf;
       if (v.preset) state.preset = String(v.preset);
       state.start = v.start || null;
       state.end = v.end || null;
@@ -768,115 +982,113 @@
         state.initial.usd = num(v.initial.usd, 10000);
       }
       if (isNum(v.fee)) state.fee = v.fee;
-      if (isNum(v.stop)) state.stop = v.stop;
       if (v.scale === "log" || v.scale === "linear") state.scale = v.scale;
-      if (typeof v.includeMine === "boolean") state.includeMine = v.includeMine;
+      if (typeof v.focus === "string") state.focus = v.focus;
       if (v.visible && typeof v.visible === "object") state.visible = v.visible;
+      if (v.custom && v.custom.entry) state.custom = v.custom;
     } catch (e) { /* 무시 */ }
   }
 
-  function loadMine() {
-    try {
-      var raw = localStorage.getItem(LS_ACTIVE);
-      state.mine = raw ? JSON.parse(raw) : null;
-    } catch (e) { state.mine = null; }
-    updateCustomUi();
-  }
-
-  function updateCustomUi() {
-    if (els.customInclude) els.customInclude.checked = state.includeMine;
-    if (els.customName) els.customName.textContent = state.mine ? (state.mine.name || "내 단기 전략") : "내 단기 전략";
-    if (els.customRule) {
-      els.customRule.textContent = state.mine
-        ? "규칙 — " + ruleText(state.mine)
-        : "아직 저장한 내 전략이 없습니다. 아래 내 단기 전략 만들기에서 지표와 기준값을 정하면 표에 함께 나옵니다.";
-    }
-  }
-
-  /* ------------------------------------------------------------ 데이터 로드 */
-  function loadFx() {
-    if (fxRows) return Promise.resolve(fxRows);
-    return window.BCChart.fetchJson(window.BCChart.dataUrl(FX_PATH))
-      .then(function (d) {
-        fxRows = (d.weeks || []).map(function (w) { return { t: Date.parse(w.w + "T00:00:00Z") / 1000, x: w.x }; });
-        return fxRows;
-      })
-      .catch(function () { fxRows = []; return fxRows; });
-  }
-
-  function fxAt(ts) {
-    if (!fxRows || !fxRows.length) return 1312.32;
-    var lo = 0, hi = fxRows.length - 1, pick = fxRows[0].x;
-    while (lo <= hi) {
-      var mid = (lo + hi) >> 1;
-      if (fxRows[mid].t <= ts) { pick = fxRows[mid].x; lo = mid + 1; }
-      else hi = mid - 1;
-    }
-    return pick;
+  /* ------------------------------------------------------------ 데이터 */
+  function loadJson(path) {
+    return window.BCChart.fetchJson(window.BCChart.dataUrl(path));
   }
 
   function loadTf(tf) {
     if (cache[tf]) return Promise.resolve(cache[tf]);
-    return window.BCChart.fetchJson(window.BCChart.dataUrl(DATA_PATH[tf])).then(function (d) {
+    return loadJson(PATH[tf]).then(function (d) {
       cache[tf] = { meta: d.meta, candles: d.candles, ind: buildIndicators(d.candles) };
       return cache[tf];
     });
   }
 
+  function loadCycle() {
+    if (cycleZ) return Promise.resolve(cycleZ);
+    return loadJson(CYCLE_PATH).then(function (d) {
+      var start = d.zDaily.start, v = d.zDaily.v;
+      var day = Math.floor(Date.parse(start + "T00:00:00Z") / 86400000);
+      cycleZ = { day: day, v: v };
+      return cycleZ;
+    }).catch(function () { cycleZ = { day: 0, v: [] }; return cycleZ; });
+  }
+
+  function attachCycle(ind, candles) {
+    var z = new Array(candles.length);
+    for (var i = 0; i < candles.length; i++) {
+      var day = Math.floor(candles[i][0] / 86400);
+      var k = day - cycleZ.day;
+      z[i] = (k >= 0 && k < cycleZ.v.length) ? cycleZ.v[k] : null;
+    }
+    ind.z = z;
+  }
+
+  function loadFx() {
+    if (fxRows) return Promise.resolve(fxRows);
+    return loadJson(FX_PATH).then(function (d) {
+      fxRows = (d.weeks || []).map(function (w) {
+        return { t: Date.parse(w.w + "T00:00:00Z") / 1000, x: w.x };
+      });
+      return fxRows;
+    }).catch(function () { fxRows = []; return fxRows; });
+  }
+
+  /* ------------------------------------------------------------ UI 동기화 */
   function refresh() {
     if (!cache[state.tf]) return;
-    lastData = cache[state.tf];
+    last = cache[state.tf];
+    if (cycleZ && !last.ind.z) attachCycle(last.ind, last.candles);
     range = resolveRange();
     if (range && range.error) {
-      if (els.rangeSummary) els.rangeSummary.textContent = range.error;
+      if (els.rangeNote) els.rangeNote.textContent = range.error;
       return;
     }
-    results = [];
-    runBacktest();
+    runAll();
     renderTfUi();
     syncInputs();
   }
 
   function renderTfUi() {
-    Array.prototype.forEach.call(document.querySelectorAll(".bt-tf-btn"), function (b) {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-tf]"), function (b) {
       var on = b.getAttribute("data-tf") === state.tf;
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
+      var span = b.querySelector("[data-span]");
+      if (span) span.textContent = TF[b.getAttribute("data-tf")].span;
     });
-    if (els.tfNote) els.tfNote.textContent = TF_INFO[state.tf].note;
-    if (!cache[state.tf]) return;
-    var m = cache[state.tf].meta;
-    if (els.badge) {
-      els.badge.textContent = TF_INFO[state.tf].short + " · " + group(m.count) + "봉 · " + dateOf(Date.parse(m.end) / 1000) + " 기준";
+    if (els.badge && cache[state.tf]) {
+      var m = cache[state.tf].meta;
+      els.badge.textContent = TF[state.tf].short + " · " + group(m.count) + "봉 · " + dateOf(Date.parse(m.end) / 1000) + " 기준";
     }
-    if (els.lastDate) els.lastDate.textContent = dateOf(Date.parse(m.end) / 1000);
-    if (els.etfNote) els.etfNote.hidden = (state.tf === "1d");
+    if (cache[state.tf]) {
+      var lastDay = dateOf(Date.parse(cache[state.tf].meta.end) / 1000);
+      if (els.lastDate) els.lastDate.textContent = lastDay;
+      Array.prototype.forEach.call(document.querySelectorAll("[data-last-date]"), function (el) {
+        el.textContent = lastDay;
+      });
+    }
   }
 
   function syncInputs() {
-    if (!cache[state.tf]) return;
+    if (!cache[state.tf] || !range) return;
     var c = cache[state.tf].candles;
-    var minD = dateOf(c[0][0]), maxD = dateOf(c[c.length - 1][0]);
-    if (els.start) { els.start.min = minD; els.start.max = maxD; }
-    if (els.end) { els.end.min = minD; els.end.max = maxD; }
-    if (els.start) els.start.value = dateOf(c[range.i0][0]);
-    if (els.end) els.end.value = dateOf(c[range.i1][0]);
+    if (els.start) { els.start.min = dateOf(c[0][0]); els.start.max = dateOf(c[c.length - 1][0]); els.start.value = dateOf(c[range.i0][0]); }
+    if (els.end) { els.end.min = dateOf(c[0][0]); els.end.max = dateOf(c[c.length - 1][0]); els.end.value = dateOf(c[range.i1][0]); }
     if (els.preset) els.preset.value = state.preset;
-    if (els.currency) els.currency.value = state.currency;
-    if (els.initial) els.initial.value = group(String(Math.round(state.currency === "usd" ? state.initial.usd : state.initial.krw)));
+    if (els.dates) els.dates.hidden = state.preset !== "custom";
     if (els.fee) els.fee.value = String(state.fee);
-    if (els.stop) els.stop.value = String(state.stop);
-    Array.prototype.forEach.call(document.querySelectorAll('input[name="btScale"]'), function (r) {
+    if (els.initial) els.initial.value = group(String(Math.round(state.currency === "usd" ? state.initial.usd : state.initial.krw)));
+    if (els.currency) els.currency.value = state.currency;
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="sxScale"]'), function (r) {
       r.checked = r.value === state.scale;
     });
-    if (els.chartSub) {
-      els.chartSub.textContent = "초기 자본 " + fmtMoney(state.currency === "usd" ? state.initial.usd : state.initial.krw) + "을 100으로 두고 비교합니다.";
-    }
+    if (els.custom) els.custom.hidden = !state.custom;
+    if (els.customName && state.custom) els.customName.textContent = state.custom.name || "내 전략";
+    if (els.customRule && state.custom) els.customRule.textContent = customRuleText(state.custom);
   }
 
   /* ------------------------------------------------------------ 이벤트 */
   function bind() {
-    Array.prototype.forEach.call(document.querySelectorAll(".bt-tf-btn"), function (b) {
+    Array.prototype.forEach.call(document.querySelectorAll(".sx-tf[data-tf]"), function (b) {
       b.addEventListener("click", function () {
         var tf = b.getAttribute("data-tf");
         if (tf === state.tf) return;
@@ -884,180 +1096,183 @@
         state.preset = "all";
         state.start = null;
         state.end = null;
-        saveSettings();
-        if (els.rangeSummary) els.rangeSummary.textContent = "데이터를 불러오는 중입니다.";
-        loadTf(tf).then(refresh).catch(fail);
+        save();
+        if (els.rangeNote) els.rangeNote.textContent = "데이터를 불러오는 중입니다.";
+        loadTf(tf).then(function () { refresh(); }).catch(fail);
       });
     });
 
     if (els.preset) {
       els.preset.addEventListener("change", function () {
         state.preset = els.preset.value;
-        state.start = null;
-        state.end = null;
-        saveSettings();
+        save();
+        if (els.dates) els.dates.hidden = state.preset !== "custom";
         refresh();
       });
     }
-    if (els.start) els.start.addEventListener("change", onDate);
-    if (els.end) els.end.addEventListener("change", onDate);
     function onDate() {
-      if (!els.start.value || !els.end.value) return;
+      if (!els.start || !els.end || !els.start.value || !els.end.value) return;
       if (els.start.value > els.end.value) {
-        var t = els.start.value;
-        els.start.value = els.end.value;
-        els.end.value = t;
+        var t = els.start.value; els.start.value = els.end.value; els.end.value = t;
       }
       state.start = els.start.value;
       state.end = els.end.value;
       state.preset = "custom";
-      els.preset.value = "custom";
-      saveSettings();
+      if (els.preset) els.preset.value = "custom";
+      save();
       refresh();
     }
+    if (els.start) els.start.addEventListener("change", onDate);
+    if (els.end) els.end.addEventListener("change", onDate);
 
+    if (els.fee) {
+      els.fee.addEventListener("change", function () {
+        state.fee = num(els.fee.value, 0.0005);
+        save();
+        refresh();
+      });
+    }
     if (els.currency) {
       els.currency.addEventListener("change", function () {
         state.currency = els.currency.value;
-        saveSettings();
+        save();
         syncInputs();
-        runBacktest();
+        runAll();
       });
     }
     if (els.initial) {
       els.initial.addEventListener("change", function () {
         var v = num(els.initial.value, 0);
         if (!(v > 0)) {
-          els.initial.value = group(String(state.currency === "usd" ? state.initial.usd : state.initial.krw));
+          els.initial.value = group(String(Math.round(state.currency === "usd" ? state.initial.usd : state.initial.krw)));
           return;
         }
         if (state.currency === "usd") state.initial.usd = v; else state.initial.krw = v;
         els.initial.value = group(String(Math.round(v)));
-        saveSettings();
-        runBacktest();
+        save();
+        runAll();
       });
     }
-    if (els.fee) {
-      els.fee.addEventListener("change", function () {
-        state.fee = num(els.fee.value, 0.0005);
-        saveSettings();
-        refresh();
-      });
-    }
-    if (els.stop) {
-      els.stop.addEventListener("change", function () {
-        state.stop = num(els.stop.value, 0);
-        saveSettings();
-        refresh();
-      });
-    }
-    Array.prototype.forEach.call(document.querySelectorAll('input[name="btScale"]'), function (r) {
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="sxScale"]'), function (r) {
       r.addEventListener("change", function () {
         if (!r.checked) return;
         state.scale = r.value;
-        saveSettings();
+        save();
         renderChart();
       });
     });
-    if (els.customInclude) {
-      els.customInclude.addEventListener("change", function () {
-        state.includeMine = els.customInclude.checked;
-        saveSettings();
-        runBacktest();
-      });
-    }
 
-    /* 카드의 '이 전략 백테스트' → 그 전략만 차트에 남기고 표 행을 강조 */
-    Array.prototype.forEach.call(document.querySelectorAll(".st-bt-jump"), function (btn) {
-      btn.addEventListener("click", function () {
-        focusStrategy(btn.getAttribute("data-strategy"));
-        var target = document.getElementById("backtest");
-        if (target) {
-          try { target.scrollIntoView({ behavior: "smooth", block: "start" }); }
-          catch (e) { target.scrollIntoView(); }
+    /* 전략 카드 · '이 전략 백테스트' → 해당 전략만 남기고 강조 */
+    Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        goStrategy(btn.getAttribute("data-go"));
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".sx-card[data-strat]"), function (card) {
+      card.addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest("button, a, select, input")) return;
+        goStrategy(card.getAttribute("data-strat"));
+      });
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          goStrategy(card.getAttribute("data-strat"));
         }
       });
     });
 
-    /* strategies.js 가 저장·삭제할 때 */
-    window.addEventListener("bc:strategy", function (e) {
-      state.mine = e.detail || null;
-      state.includeMine = !!state.mine;
-      updateCustomUi();
-      if (els.customRule && state.mine) els.customRule.textContent = "규칙 — " + ruleText(state.mine);
-      if (results.length) runBacktest();
-    });
-    window.addEventListener("bc:include", function (e) {
-      state.includeMine = !!e.detail;
-      if (els.customInclude) els.customInclude.checked = state.includeMine;
-      saveSettings();
-      if (results.length) runBacktest();
+    window.addEventListener("bc:custom", function (e) {
+      state.custom = e.detail || null;
+      save();
+      syncInputs();
+      if (state.custom) state.focus = "custom";
+      if (results.length) { runAll(); renderFocus(); }
     });
 
-    window.BCChart.watch(els.chartBox, function () { renderChart(); });
+    window.BCChart.watch(els.chart, function () { renderChart(); });
   }
 
-  function focusStrategy(id) {
+  function goStrategy(id) {
     if (!id) return;
-    state.visible = {};
-    results.forEach(function (r) { state.visible[r.id] = (r.id === id); });
-    state.visible["bench"] = true;
-    saveSettings();
+    state.focus = id;
+    results.forEach(function (r) { state.visible[r.id] = (r.id === id || r.id === "bench"); });
+    save();
+    renderFocus();
     renderLegend();
+    renderKpis();
     renderChart();
-    var row = document.querySelector('.bt-table tr[data-row="' + id + '"]');
-    if (row) {
-      row.classList.add("is-flash");
-      setTimeout(function () { row.classList.remove("is-flash"); }, 2400);
+    renderCards();
+    var target = document.getElementById("backtest");
+    if (target) {
+      try { target.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      catch (e) { target.scrollIntoView(); }
     }
   }
 
   function fail(err) {
     if (els.badge) { els.badge.textContent = "데이터 오류"; els.badge.classList.add("badge-down"); }
-    if (els.rows) els.rows.innerHTML = '<tr><td colspan="7" class="bt-error">데이터를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</td></tr>';
-    if (els.tableNote) els.tableNote.textContent = String(err && err.message ? err.message : err);
+    if (els.cards) els.cards.innerHTML = '<p class="sx-error">데이터를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+    if (els.rangeNote) els.rangeNote.textContent = String(err && err.message ? err.message : err);
+  }
+
+  /* ------------------------------------------------------------ 카드 지표 (1D 3년 고정) */
+  function computeCardStats() {
+    var d = cache["1d"];
+    if (!d) return null;
+    var ind = d.ind, i0 = 0, i1 = ind.n - 1, initial = 10000000;
+    var out = {};
+    SPEC.forEach(function (sp) {
+      var run = simulate(ind, { fee: 0.0005, stop: sp.stop, rr: sp.rr }, hooksFor(sp.id, ind), i0, i1, initial);
+      out[sp.id] = summarize(run, initial, i1 - i0 + 1);
+    });
+    return out;
+  }
+
+  function publishCardStats() {
+    cardStats = computeCardStats();
+    if (!cardStats) return;
+    window.dispatchEvent(new CustomEvent("bc:cardstats", { detail: { tf: "1D", span: "3년", stats: cardStats } }));
   }
 
   /* ------------------------------------------------------------ 시작 */
   function init() {
     els = {
-      badge: $("btDataBadge"), tfNote: $("btTfNote"), preset: $("btPreset"),
-      start: $("btStart"), end: $("btEnd"), currency: $("btCurrency"), initial: $("btInitial"),
-      fee: $("btFee"), stop: $("btStop"), rangeSummary: $("btRangeSummary"),
-      etfNote: $("btEtfNote"), customInclude: $("btCustomInclude"), customName: $("btCustomName"),
-      customRule: $("btCustomRule"), kpis: $("btKpis"), legend: $("btLegend"),
-      chartBox: $("btChartBox"), chartSub: $("btChartSub"), tip: $("btTip"),
-      rows: $("btRows"), tableNote: $("btTableNote"), lastDate: $("btLastDate")
+      badge: $("btDataBadge"), preset: $("btPreset"), start: $("btStart"), end: $("btEnd"),
+      fee: $("btFee"), initial: $("btInitial"), currency: $("btCurrency"),
+      rangeNote: $("btRangeSummary"), focus: $("btFocus"), kpis: $("btKpis"), summary: $("btSummary"),
+      chart: $("btChartBox"), tip: $("btTip"), cards: $("btCards"), legend: $("btLegend"),
+      dates: $("btDates"),
+      custom: $("btCustomBox"), customName: $("btCustomName"), customRule: $("btCustomRule"),
+      lastDate: $("btLastDate")
     };
-    if (!els.chartBox) return;
+    if (!els.chart) return;
 
-    loadSettings();
-    loadMine();
+    load();
     bind();
     renderTfUi();
 
-    Promise.all([loadTf(state.tf), loadFx()])
-      .then(function () { refresh(); })
+    Promise.all([loadTf("1d"), loadCycle(), loadFx()])
+      .then(function () {
+        if (cache["1d"]) attachCycle(cache["1d"].ind, cache["1d"].candles);
+        publishCardStats();
+        if (state.tf === "1d") return refresh();
+        return loadTf(state.tf).then(function () { refresh(); });
+      })
       .catch(fail);
   }
 
-  /* strategies.js / 테스트에서 쓰는 최소 API */
+  /* 전략 카드 · 테스트에서 쓰는 최소 API */
   window.BCBacktest = {
-    focus: focusStrategy,
-    refresh: function () { if (lastData) refresh(); },
-    setStrategy: function (s) {
-      state.mine = s || null;
-      state.includeMine = !!s;
-      updateCustomUi();
-      if (results.length) runBacktest();
-    },
     state: state,
-    results: function () { return results; }
+    results: function () { return results; },
+    focus: goStrategy,
+    refresh: function () { if (last) refresh(); },
+    cardStats: function () { return cardStats; },
+    CUSTOM_TEXT: CUSTOM_TEXT
   };
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
 })();
