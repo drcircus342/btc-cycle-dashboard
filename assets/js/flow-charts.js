@@ -38,8 +38,10 @@
     noteEtfIn: "최근 5일 합계 {a} 순유입이에요. 펀드 자금이 다시 들어오는 중입니다.",
     noteEtfOut: "최근 5일 합계 {a} 순유출이에요. 펀드 자금이 빠져나가고 있어요.",
     noteEtfMix: "최근 5일 합계 {a} — 유입과 유출이 섞여 있어요.",
-    footCb: "5일 평균 {a} · 30일 중 {n}일 프리미엄",
-    footKi: "5일 평균 {a} · 30일 최고 {h}",
+    footCb: "5일 평균 {a}{s} · 30일 중 {n}일 프리미엄",,
+    footKi: "5일 평균 {a}{s} · 30일 최고 {h}",
+    streakPos: "{n}일 연속 플러스",
+    streakNeg: "{n}일 연속 마이너스",,
     footEtf: "30일 누적 {a} · 30일 중 {n}일 순유입",
     prev: "전일 대비 · 어제 {p} → 오늘 {v}",
     prevLive: "전일 대비 · 어제 {p} → 지금 {v}",
@@ -93,6 +95,14 @@
 
   function dLabel(iso) { return iso ? iso.slice(5, 7) + "." + iso.slice(8, 10) : ""; }
 
+  /* 며칠째 같은 부호인지 — 프리미엄 카드의 요약줄에 붙인다 */
+  function streakTxt(m) {
+    var st = m.streak || 0;
+    if (st < 2) return "";
+    var t = m.latest > 0 ? TX.streakPos : TX.streakNeg;
+    return " · " + t.replace("{n}", st);
+  }
+
   /* ------------------------------------------------------------- 카드 문구 */
   function describe(key, m, unit) {
     var v = m.latest, out = {};
@@ -102,13 +112,15 @@
       out.tag = up ? TX.tagCbUp : dn ? TX.tagCbDown : TX.tagCbFlat;
       out.tagCls = up ? "green" : dn ? "red" : "yellow";
       out.note = up ? TX.noteCbUp : dn ? TX.noteCbDown : TX.noteCbFlat;
-      out.foot = TX.footCb.replace("{a}", valText(m.avg5, unit)).replace("{n}", m.upDays30);
+      out.foot = TX.footCb.replace("{a}", valText(m.avg5, unit)).replace("{n}", m.upDays30)
+        .replace("{s}", streakTxt(m));
     } else if (key === "kimchi") {
       var hot = v >= 3, ahead = v >= 0.5, neg = v < -0.5;
       out.tag = hot ? TX.tagKiHot : ahead ? TX.tagKiUp : neg ? TX.tagKiNeg : TX.tagKiFlat;
       out.tagCls = hot ? "orange" : ahead ? "green" : neg ? "red" : "yellow";
       out.note = (hot ? TX.noteKiHot : ahead ? TX.noteKiUp : neg ? TX.noteKiNeg : TX.noteKiFlat).replace("{v}", av);
-      out.foot = TX.footKi.replace("{a}", valText(m.avg5, unit)).replace("{h}", valText(m.max30, unit));
+      out.foot = TX.footKi.replace("{a}", valText(m.avg5, unit)).replace("{h}", valText(m.max30, unit))
+        .replace("{s}", streakTxt(m));
     } else {
       var st = m.streak || 0, inflow = v > 0, outflow = v < 0;
       out.tag = inflow ? (st >= 2 ? TX.tagEtfIn.replace("{n}", st) : TX.tagEtfIn1)

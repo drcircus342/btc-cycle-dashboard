@@ -38,8 +38,10 @@
     noteEtfIn: "{a} de entrada neta en los últimos 5 días de negociación: el dinero de los fondos vuelve.",
     noteEtfOut: "{a} de salida neta en los últimos 5 días de negociación: el dinero de los fondos sale.",
     noteEtfMix: "{a} en los últimos 5 días de negociación: entradas y salidas mezcladas.",
-    footCb: "Media de 5 días {a} · {n} de 30 días con prima",
-    footKi: "Media de 5 días {a} · máximo de 30 días {h}",
+    footCb: "5-day average {a}{s} · {n} of 30 days at a premium",,
+    footKi: "5-day average {a}{s} · 30-day high {h}",
+    streakPos: "{n} días en positivo",
+    streakNeg: "{n} días en negativo",,
     footEtf: "Total de 30 días {a} · {n} de 30 días con entrada",
     prev: "vs ayer · {p} → {v}",
     prevLive: "vs ayer · {p} → {v} (en vivo)",
@@ -93,6 +95,14 @@
 
   function dLabel(iso) { return iso ? iso.slice(5, 7) + "." + iso.slice(8, 10) : ""; }
 
+  /* 며칠째 같은 부호인지 — 프리미엄 카드의 요약줄에 붙인다 */
+  function streakTxt(m) {
+    var st = m.streak || 0;
+    if (st < 2) return "";
+    var t = m.latest > 0 ? TX.streakPos : TX.streakNeg;
+    return " · " + t.replace("{n}", st);
+  }
+
   /* ------------------------------------------------------------- 카드 문구 */
   function describe(key, m, unit) {
     var v = m.latest, out = {};
@@ -102,13 +112,15 @@
       out.tag = up ? TX.tagCbUp : dn ? TX.tagCbDown : TX.tagCbFlat;
       out.tagCls = up ? "green" : dn ? "red" : "yellow";
       out.note = up ? TX.noteCbUp : dn ? TX.noteCbDown : TX.noteCbFlat;
-      out.foot = TX.footCb.replace("{a}", valText(m.avg5, unit)).replace("{n}", m.upDays30);
+      out.foot = TX.footCb.replace("{a}", valText(m.avg5, unit)).replace("{n}", m.upDays30)
+        .replace("{s}", streakTxt(m));
     } else if (key === "kimchi") {
       var hot = v >= 3, ahead = v >= 0.5, neg = v < -0.5;
       out.tag = hot ? TX.tagKiHot : ahead ? TX.tagKiUp : neg ? TX.tagKiNeg : TX.tagKiFlat;
       out.tagCls = hot ? "orange" : ahead ? "green" : neg ? "red" : "yellow";
       out.note = (hot ? TX.noteKiHot : ahead ? TX.noteKiUp : neg ? TX.noteKiNeg : TX.noteKiFlat).replace("{v}", av);
-      out.foot = TX.footKi.replace("{a}", valText(m.avg5, unit)).replace("{h}", valText(m.max30, unit));
+      out.foot = TX.footKi.replace("{a}", valText(m.avg5, unit)).replace("{h}", valText(m.max30, unit))
+        .replace("{s}", streakTxt(m));
     } else {
       var st = m.streak || 0, inflow = v > 0, outflow = v < 0;
       out.tag = inflow ? (st >= 2 ? TX.tagEtfIn.replace("{n}", st) : TX.tagEtfIn1)

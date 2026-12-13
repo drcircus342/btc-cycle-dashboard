@@ -34,8 +34,9 @@ LIT = {
         "{a} Nettoabfluss in den letzten 5 Handelstagen — Fondsgelder fließen ab.",
     "{a} over the last 5 trading days — inflows and outflows are mixed.":
         "{a} in den letzten 5 Handelstagen — Zu- und Abflüsse gemischt.",
-    "5-day average {a} · {n} of 30 days at a premium": "5-Tage-Schnitt {a} · {n} von 30 Tagen mit Premium",
-    "5-day average {a} · 30-day high {h}": "5-Tage-Schnitt {a} · 30-Tage-Hoch {h}",
+    "5-day average {a} · {n} of 30 days at a premium":
+        "5-Tage-Schnitt {a}{s} · {n} von 30 Tagen mit Premium",
+    "5-day average {a} · 30-day high {h}": "5-Tage-Schnitt {a}{s} · 30-Tage-Hoch {h}",
     "30-day total {a} · {n} of 30 days net inflows": "30-Tage-Summe {a} · {n} von 30 Tagen mit Zufluss",
     "vs yesterday · {p} → {v}": "ggü. gestern · {p} → {v}",
     "vs yesterday · {p} → {v} (live)": "ggü. gestern · {p} → {v} (live)",
@@ -46,4 +47,6 @@ LIT = {
     "%p": "%p",
     "The flow data could not be loaded. Please refresh the page.":
         "Die Flussdaten konnten nicht geladen werden. Bitte die Seite neu laden.",
+    "{n} days positive": "{n} Tage im Plus",
+    "{n} days negative": "{n} Tage im Minus",
 }

@@ -579,8 +579,9 @@ FLOW_L10N = {
         "noteEtfIn": "최근 5일 합계 {a} 순유입이에요. 펀드 자금이 다시 들어오는 중입니다.",
         "noteEtfOut": "최근 5일 합계 {a} 순유출이에요. 펀드 자금이 빠져나가고 있어요.",
         "noteEtfMix": "최근 5일 합계 {a} — 유입과 유출이 섞여 있어요.",
-        "footCb": "5일 평균 {a} · 30일 중 {n}일 프리미엄",
-        "footKi": "5일 평균 {a} · 30일 최고 {h}",
+        "footCb": "5일 평균 {a}{s} · 30일 중 {n}일 프리미엄",
+        "footKi": "5일 평균 {a}{s} · 30일 최고 {h}",
+        "streakPos": "{n}일 연속 플러스", "streakNeg": "{n}일 연속 마이너스",
         "footEtf": "30일 누적 {a} · 30일 중 {n}일 순유입",
         "prev": "전일 대비 · 어제 {p} → 오늘 {v}",
         "readAvg": "{n}일 평균 {a}",
@@ -603,8 +604,9 @@ FLOW_L10N = {
         "noteEtfIn": "{a} net inflow over the last 5 trading days — fund money is coming back in.",
         "noteEtfOut": "{a} net outflow over the last 5 trading days — fund money is leaving.",
         "noteEtfMix": "{a} over the last 5 trading days — inflows and outflows are mixed.",
-        "footCb": "5-day average {a} · {n} of 30 days at a premium",
-        "footKi": "5-day average {a} · 30-day high {h}",
+        "footCb": "5-day average {a}{s} · {n} of 30 days at a premium",
+        "footKi": "5-day average {a}{s} · 30-day high {h}",
+        "streakPos": "{n} days positive", "streakNeg": "{n} days negative",
         "footEtf": "30-day total {a} · {n} of 30 days net inflows",
         "prev": "vs yesterday · {p} → {v}",
         "readAvg": "{n}-day average {a}",
@@ -627,8 +629,9 @@ FLOW_L10N = {
         "noteEtfIn": "{a} Nettozufluss in den letzten 5 Handelstagen — Fondsgelder fließen wieder hinein.",
         "noteEtfOut": "{a} Nettoabfluss in den letzten 5 Handelstagen — Fondsgelder fließen ab.",
         "noteEtfMix": "{a} in den letzten 5 Handelstagen — Zu- und Abflüsse gemischt.",
-        "footCb": "5-Tage-Schnitt {a} · {n} von 30 Tagen mit Premium",
-        "footKi": "5-Tage-Schnitt {a} · 30-Tage-Hoch {h}",
+        "footCb": "5-Tage-Schnitt {a}{s} · {n} von 30 Tagen mit Premium",
+        "footKi": "5-Tage-Schnitt {a}{s} · 30-Tage-Hoch {h}",
+        "streakPos": "{n} Tage im Plus", "streakNeg": "{n} Tage im Minus",
         "footEtf": "30-Tage-Summe {a} · {n} von 30 Tagen mit Zufluss",
         "prev": "ggü. gestern · {p} → {v}",
         "readAvg": "{n}-Tage-Schnitt {a}",
@@ -651,8 +654,9 @@ FLOW_L10N = {
         "noteEtfIn": "直近5営業日で{a}の純流入。ファンド資金が戻っています。",
         "noteEtfOut": "直近5営業日で{a}の純流出。ファンド資金が出ていっています。",
         "noteEtfMix": "直近5営業日で{a}。流入と流出が混在しています。",
-        "footCb": "5日平均 {a} · 30日中{n}日がプレミアム",
-        "footKi": "5日平均 {a} · 30日高値 {h}",
+        "footCb": "5日平均 {a}{s} · 30日中{n}日がプレミアム",
+        "footKi": "5日平均 {a}{s} · 30日高値 {h}",
+        "streakPos": "{n}日連続プラス", "streakNeg": "{n}日連続マイナス",
         "footEtf": "30日累計 {a} · 30日中{n}日が純流入",
         "prev": "前日比 · {p} → {v}",
         "readAvg": "{n}日平均 {a}",
@@ -676,8 +680,9 @@ FLOW_L10N = {
         "noteEtfIn": "{a} de entrada neta en los últimos 5 días de negociación: el dinero de los fondos vuelve.",
         "noteEtfOut": "{a} de salida neta en los últimos 5 días de negociación: el dinero de los fondos sale.",
         "noteEtfMix": "{a} en los últimos 5 días de negociación: entradas y salidas mezcladas.",
-        "footCb": "Media de 5 días {a} · {n} de 30 días con prima",
-        "footKi": "Media de 5 días {a} · máximo de 30 días {h}",
+        "footCb": "Media de 5 días {a}{s} · {n} de 30 días con prima",
+        "footKi": "Media de 5 días {a}{s} · máximo de 30 días {h}",
+        "streakPos": "{n} días en positivo", "streakNeg": "{n} días en negativo",
         "footEtf": "Total de 30 días {a} · {n} de 30 días con entrada",
         "prev": "vs ayer · {p} → {v}",
         "readAvg": "Media de {n} días {a}",
@@ -743,6 +748,15 @@ def flow_delta(d, unit, tx):
     return ("▲ " if d > 0 else "▼ ") + flow_abs(d, unit, tx)
 
 
+def flow_streak(m, tx):
+    """며칠째 같은 부호인지 — 프리미엄 카드 요약줄에 붙인다."""
+    st = m.get("streak") or 0
+    if st < 2:
+        return ""
+    t = tx["streakPos"] if (m.get("latest") or 0) > 0 else tx["streakNeg"]
+    return " · " + t.replace("{n}", str(st))
+
+
 def flow_desc(key, m, unit, tx):
     """flow-charts.js의 describe()와 같은 판단·같은 문자열."""
     v = m.get("latest")
@@ -753,14 +767,16 @@ def flow_desc(key, m, unit, tx):
         out["tag"] = tx["tagCbUp"] if up else (tx["tagCbDown"] if dn else tx["tagCbFlat"])
         out["tagcls"] = "green" if up else ("red" if dn else "yellow")
         out["note"] = tx["noteCbUp"] if up else (tx["noteCbDown"] if dn else tx["noteCbFlat"])
-        out["foot"] = tx["footCb"].replace("{a}", flow_val(m.get("avg5"), unit)).replace("{n}", str(m.get("upDays30")))
+        out["foot"] = tx["footCb"].replace("{a}", flow_val(m.get("avg5"), unit)).replace("{n}", str(m.get("upDays30"))) \
+            .replace("{s}", flow_streak(m, tx))
     elif key == "kimchi":
         hot, ahead, neg = v >= 3, v >= 0.5, v < -0.5
         out["tag"] = tx["tagKiHot"] if hot else (tx["tagKiUp"] if ahead else (tx["tagKiNeg"] if neg else tx["tagKiFlat"]))
         out["tagcls"] = "orange" if hot else ("green" if ahead else ("red" if neg else "yellow"))
         out["note"] = (tx["noteKiHot"] if hot else (tx["noteKiUp"] if ahead else
                         (tx["noteKiNeg"] if neg else tx["noteKiFlat"]))).replace("{v}", av)
-        out["foot"] = tx["footKi"].replace("{a}", flow_val(m.get("avg5"), unit)).replace("{h}", flow_val(m.get("max30"), unit))
+        out["foot"] = tx["footKi"].replace("{a}", flow_val(m.get("avg5"), unit)).replace("{h}", flow_val(m.get("max30"), unit)) \
+            .replace("{s}", flow_streak(m, tx))
     else:
         st = m.get("streak") or 0
         inflow, outflow = v > 0, v < 0

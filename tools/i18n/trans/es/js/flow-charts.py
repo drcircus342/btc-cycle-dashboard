@@ -34,8 +34,10 @@ LIT = {
         "{a} de salida neta en los últimos 5 días de negociación: el dinero de los fondos sale.",
     "{a} over the last 5 trading days — inflows and outflows are mixed.":
         "{a} en los últimos 5 días de negociación: entradas y salidas mezcladas.",
-    "5-day average {a} · {n} of 30 days at a premium": "Media de 5 días {a} · {n} de 30 días con prima",
-    "5-day average {a} · 30-day high {h}": "Media de 5 días {a} · máximo de 30 días {h}",
+    "5-day average {a} · {n} of 30 days at a premium":
+        "Media de 5 días {a}{s} · {n} de 30 días con prima",
+    "5-day average {a} · 30-day high {h}":
+        "Media de 5 días {a}{s} · máximo de 30 días {h}",
     "30-day total {a} · {n} of 30 days net inflows": "Total de 30 días {a} · {n} de 30 días con entrada",
     "vs yesterday · {p} → {v}": "vs ayer · {p} → {v}",
     "vs yesterday · {p} → {v} (live)": "vs ayer · {p} → {v} (en vivo)",
@@ -46,4 +48,6 @@ LIT = {
     "%p": "p.p.",
     "The flow data could not be loaded. Please refresh the page.":
         "No se pudieron cargar los datos de flujo. Recarga la página.",
+    "{n} days positive": "{n} días en positivo",
+    "{n} days negative": "{n} días en negativo",
 }
