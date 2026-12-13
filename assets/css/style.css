@@ -3548,17 +3548,6 @@ table.data.gb-table td:nth-child(2) { text-align: right; }
   overflow-wrap: anywhere;
 }
 .cyc-sum-n { font-size: .72rem; color: var(--muted); line-height: 1.4; }
-/* 한 달 전(30일 전) 대비 변화 — 카드 맨 아래 한 줄. 오르면 과열 쪽(붉은빛), 내리면 저평가 쪽(초록빛) */
-.cyc-sum-d {
-  font-size: .7rem; font-weight: 600; line-height: 1.35; color: var(--muted-2);
-  margin-top: 2px; font-variant-numeric: tabular-nums; letter-spacing: .005em;
-  overflow-wrap: anywhere;
-}
-.cyc-sum-d.is-up { color: #fca5a5; }
-.cyc-sum-d.is-down { color: #86efac; }
-@media (max-width: 560px) {
-  .cyc-sum-d { font-size: .66rem; }
-}
 
 /* 요약 타일 신호등: 초록 = 저평가·매수 유리, 노랑 = 중립·관찰, 주황 = 매도 검토(2~3), 빨강 = 과열·주의 */
 .cyc-light-key {
@@ -3604,6 +3593,24 @@ table.data.gb-table td:nth-child(2) { text-align: right; }
 .cyc-sum.is-red .cyc-dot { background: #ef4444; box-shadow: 0 0 8px rgba(239, 68, 68, .8); }
 .cyc-sum.is-red .cyc-sum-v { color: #f87171; }
 .cyc-sum.is-red .cyc-tag { color: #fca5a5; background: rgba(239, 68, 68, .18); }
+/* 1개월 전(30일 전) 수치 줄 — 라벨은 흐리게, 숫자는 본문 색, 점이 그날의 신호등 색을 맡는다 */
+.cyc-sum-d {
+  font-size: .7rem; font-weight: 600; line-height: 1.35; color: var(--muted);
+  margin-top: 2px; font-variant-numeric: tabular-nums; letter-spacing: .005em;
+  overflow-wrap: anywhere; white-space: nowrap;
+}
+.cyc-sum-d .cyc-dl { color: var(--muted-2); margin-right: 1px; }
+/* 카드 자체의 신호등 점 색(.cyc-sum.is-green .cyc-dot)보다 우선하도록 한 단계 더 좁힌다 */
+.cyc-sum .cyc-sum-d .cyc-dot {
+  width: 7px; height: 7px; margin: 0 4px 0 5px; vertical-align: 0; box-shadow: none;
+}
+.cyc-sum .cyc-sum-d.is-green .cyc-dot { background: #22c55e; }
+.cyc-sum .cyc-sum-d.is-yellow .cyc-dot { background: #eab308; }
+.cyc-sum .cyc-sum-d.is-orange .cyc-dot { background: #f97316; }
+.cyc-sum .cyc-sum-d.is-red .cyc-dot { background: #ef4444; }
+@media (max-width: 560px) {
+  .cyc-sum-d { font-size: .66rem; }
+}
 .cyc-sum.is-green:hover { border-color: rgba(34, 197, 94, .8); }
 .cyc-sum.is-yellow:hover { border-color: rgba(234, 179, 8, .8); }
 .cyc-sum.is-orange:hover { border-color: rgba(249, 115, 22, .8); }

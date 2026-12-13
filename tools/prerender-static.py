@@ -450,49 +450,72 @@ def patch_cycle_top(s, lang):
     return s
 
 
-# ---------------------------------------------------------------- 한 달 전 대비
-# 6개 신호등 카드 맨 아래 줄 — cycle-metrics.json의 monthAgo(30일 전)와 now의 차이.
-DIFF_LINE = {
-    "ko": "1개월 전 대비 {d}", "en": "1m chg: {d}", "de": "vs. Vormonat: {d}",
-    "ja": "1か月前比 {d}", "es": "vs 1 mes: {d}",
-}
-DIFF_PP = {"ko": "%p", "en": "pp", "de": "%p", "ja": "%p", "es": "pp"}
-DIFF_UNIT = {"ko": "배", "en": "×", "de": "×", "ja": "倍", "es": "×"}
+# ---------------------------------------------------------------- 1개월 전 수치
+# 6개 신호등 카드 맨 아래 줄 — cycle-metrics.json의 monthAgo(30일 전) 그때 수치와 신호등 점.
+# cycle-charts.js의 monthLine()·paintDiffs()와 같은 마크업을 쓴다.
+MONTH_LABEL = {"ko": "1개월 전", "en": "1m ago", "de": "Vormonat", "ja": "1か月前", "es": "Hace 1 mes"}
+MONTH_UNIT = {"ko": "배", "en": "×", "de": "×", "ja": "倍", "es": "×"}
 
 
-def set_diff(html, el_id, v, dp, unit, tpl):
-    """한 달 전 대비 span의 글자와 색 클래스(is-up/is-down)를 함께 바꾼다."""
+def lv_band(band):
+    if band is None:
+        return None
+    return "green" if band < 2 else ("yellow" if band < 4 else "red")
+
+
+def lv_200w(r):
+    return None if r is None else ("green" if r < 1 else ("yellow" if r < 2 else "red"))
+
+
+def lv_mayer(v):
+    return None if v is None else ("green" if v <= 0.8 else ("yellow" if v < 2.4 else "red"))
+
+
+def lv_z(v):
     if v is None:
-        text, cls = "—", "cyc-sum-d"
+        return None
+    return "green" if v <= 0.5 else ("yellow" if v < 2 else ("orange" if v < 3 else "red"))
+
+
+def lv_pi(v):
+    return None if v is None else ("green" if v < 0 else ("yellow" if v < 10 else "red"))
+
+
+def set_month_ago(html, el_id, text, lv, label):
+    """카드 맨 아래 줄을 '1개월 전 + 신호등 점 + 그때 수치'로 바꾼다.
+    이 span은 카드(<a>)의 마지막 요소라 </span></a>까지를 경계로 삼아 안쪽 span을 안전하게 갈아 끼운다."""
+    if text is None:
+        inner, cls = "—", "cyc-sum-d"
     else:
-        eps = 10 ** (-dp) / 2
-        num = f"{0:.{dp}f}" if abs(v) < eps else (("+" if v > 0 else "") + f"{v:.{dp}f}")
-        text = tpl.replace("{d}", num + unit)
-        cls = "cyc-sum-d" + (" is-up" if v > eps else (" is-down" if v < -eps else ""))
-    pat = re.compile(r'<span class="cyc-sum-d(?: is-(?:up|down))?" id="%s">.*?</span>' % re.escape(el_id), re.S)
-    out, n = pat.subn(lambda _m: '<span class="%s" id="%s">%s</span>' % (cls, el_id, text), html, count=1)
+        inner = '<span class="cyc-dl">%s</span><i class="cyc-dot"></i>%s' % (label, text)
+        cls = "cyc-sum-d" + ((" is-" + lv) if lv else "")
+    pat = re.compile(r'<span class="cyc-sum-d[^"]*" id="%s">.*?</span>(\s*</a>)' % re.escape(el_id), re.S)
+    out, n = pat.subn(lambda m: '<span class="%s" id="%s">%s</span>%s' % (cls, el_id, inner, m.group(1)), html, count=1)
     if not n:
-        print(f"  ! diff span not found: {el_id}")
+        print(f"  ! month-ago span not found: {el_id}")
     return out
 
 
 def patch_diffs(s, lang):
-    now = CYCLE["now"]
     m1 = CYCLE.get("monthAgo")
     if not m1:
         print("  ! monthAgo missing in cycle-metrics.json")
         return s
-    tpl, pp, unit = DIFF_LINE[lang], DIFF_PP[lang], DIFF_UNIT[lang]
+    label, unit = MONTH_LABEL[lang], MONTH_UNIT[lang]
+
+    def num(v, dp, u=""):
+        return None if v is None else f"{v:.{dp}f}" + u
+
     rows = [
-        ("diffBand", "ratioTrend", 2, unit),
-        ("diffMa200w", "ratio200w", 2, unit),
-        ("diffMayer", "mayer", 2, unit),
-        ("diffZ", "z", 2, ""),
-        ("diffPi", "piSpread", 1, pp),
+        ("diffBand", num(m1.get("ratioTrend"), 2, unit), lv_band(m1.get("band"))),
+        ("diffMa200w", num(m1.get("ratio200w"), 2, unit), lv_200w(m1.get("ratio200w"))),
+        ("diffMayer", num(m1.get("mayer"), 2, unit), lv_mayer(m1.get("mayer"))),
+        ("diffZ", num(m1.get("z"), 2), lv_z(m1.get("z"))),
+        # 상단 카드 sumPi와 같은 정수 % (예: -49.5% → -50%)
+        ("diffPi", None if m1.get("piSpread") is None else f"{m1['piSpread']:.0f}%", lv_pi(m1.get("piSpread"))),
     ]
-    for el_id, key, dp, u in rows:
-        a, b = now.get(key), m1.get(key)
-        s = set_diff(s, el_id, None if a is None or b is None else a - b, dp, u, tpl)
+    for el_id, text, lv in rows:
+        s = set_month_ago(s, el_id, text, lv, label)
     return s
 
 

@@ -36,8 +36,7 @@
     piSignal: "고점 신호",
     fng: "공포·탐욕 {v}",
     fngNote: "{l} · 0(극단적 공포)~100(극단적 탐욕)",
-    diffMonth: "1개월 전 대비 {d}",
-    diffPP: "%p",
+    monthAgo: "1개월 전",
     legendPrice: "BTC 가격",
     trendNote: "파워법칙 모델 대비 {r}배",
     ma200wNote2: "가격 ÷ 200주(1,400일) 이동평균",
@@ -642,30 +641,40 @@
     return v;
   }
 
-  /* 한 달 전(30일 전) 대비 변화 — 6개 카드 맨 아래 줄.
-     오르면 과열 쪽(is-up), 내리면 저평가 쪽(is-down) 색을 쓴다. */
-  function diffLine(id, v, dp, unit) {
+  /* 1개월 전(30일 전) 그때의 수치와 신호등 — 6개 카드 맨 아래 줄.
+     라벨 + 신호등 점 + 그날 수치. 점 색은 지금 카드와 같은 판정 함수로 고른다. */
+  function numText(v, dp, unit) {
+    if (v === null || v === undefined || !isFinite(v)) return null;
+    return v.toFixed(dp) + (unit || "");
+  }
+
+  function monthLine(id, text, lv) {
     var el = document.getElementById(id);
     if (!el) return;
-    var eps = Math.pow(10, -dp) / 2;
-    if (v === null || v === undefined || !isFinite(v)) {
+    if (!text) {
       el.textContent = "—";
       el.className = "cyc-sum-d";
       return;
     }
-    var s = Math.abs(v) < eps ? (0).toFixed(dp) : (v > 0 ? "+" : "") + v.toFixed(dp);
-    el.textContent = TX.diffMonth.replace("{d}", s + (unit || ""));
-    el.className = "cyc-sum-d" + (v > eps ? " is-up" : (v < -eps ? " is-down" : ""));
+    el.className = "cyc-sum-d" + (lv ? " is-" + lv : "");
+    el.innerHTML = '<span class="cyc-dl">' + C.esc(TX.monthAgo) + '</span><i class="cyc-dot"></i>' + C.esc(text);
   }
 
-  function paintDiffs(n) {
+  /* 신호등 판정 — paintSignals와 완전히 같은 기준 */
+  function maLevel(r) { return r < 1 ? "green" : (r < 2 ? "yellow" : "red"); }
+  function mayerLevel(v) { return v <= 0.8 ? "green" : (v < 2.4 ? "yellow" : "red"); }
+  function zLevel(v) { return v <= 0.5 ? "green" : (v < 2 ? "yellow" : (v < 3 ? "orange" : "red")); }
+  function piLevel(v) { return v < 0 ? "green" : (v < 10 ? "yellow" : "red"); }
+  function fngLevel(v) { return v <= 25 ? "green" : (v < 75 ? "yellow" : "red"); }
+
+  function paintDiffs() {
     var m = DATA && DATA.monthAgo;
     if (!m) return;
-    diffLine("diffBand", n.ratioTrend - m.ratioTrend, 2, TX.x);
-    diffLine("diffMa200w", n.ratio200w - m.ratio200w, 2, TX.x);
-    diffLine("diffMayer", n.mayer - m.mayer, 2, TX.x);
-    diffLine("diffZ", n.z - m.z, 2, "");
-    diffLine("diffPi", n.piSpread - m.piSpread, 1, TX.diffPP);
+    monthLine("diffBand", numText(m.ratioTrend, 2, TX.x), isFinite(m.band) ? bandLevel(m.band) : null);
+    monthLine("diffMa200w", numText(m.ratio200w, 2, TX.x), isFinite(m.ratio200w) ? maLevel(m.ratio200w) : null);
+    monthLine("diffMayer", numText(m.mayer, 2, TX.x), isFinite(m.mayer) ? mayerLevel(m.mayer) : null);
+    monthLine("diffZ", numText(m.z, 2, ""), isFinite(m.z) ? zLevel(m.z) : null);
+    monthLine("diffPi", numText(m.piSpread, 0, "%"), isFinite(m.piSpread) ? piLevel(m.piSpread) : null);
   }
 
   function paintSummary() {
@@ -689,7 +698,7 @@
     setBadge("pi", n.piSpread.toFixed(0) + "%");
     setText("sumMvrv", n.mvrv.toFixed(2));
     setText("cycSrcDate", DATA.meta.lastDate.replace(/-/g, "."));
-    paintDiffs(n);
+    paintDiffs();
 
     var pct = 0, cnt = 0;
     for (var i = 0; i < S.p.length; i++) {
@@ -844,9 +853,12 @@
       .then(function (j) {
         var d = j && j.data && j.data[0];
         if (!d) return;
-        /* 30일 전(데이터 인덱스 30) 값과 비교해 마지막 줄에 변화량을 쓴다 */
+        /* 30일 전(데이터 인덱스 30) 값과 그때의 신호등을 마지막 줄에 쓴다 */
         var d30 = j.data[30];
-        if (d30) diffLine("diffFng", Number(d.value) - Number(d30.value), 0, "");
+        if (d30) {
+          var v30 = Number(d30.value);
+          monthLine("diffFng", isFinite(v30) ? String(v30) : null, isFinite(v30) ? fngLevel(v30) : null);
+        }
         fngState.v = Number(d.value);
         fngState.label = (FNG_LABEL[lang] || FNG_LABEL.ko)[d.value_classification] || d.value_classification;
         var lv = fngState.v <= 25 ? "green" : (fngState.v < 75 ? "yellow" : "red");

@@ -246,6 +246,7 @@ def main():
     m1_idx = min(range(n), key=lambda i: abs((pts[i]["d"] - m1_target).days))
     m1 = pts[m1_idx]
     m1_350 = sma(price, 350, m1_idx)
+    m1_low = months_later(m1["d"], LOW_MONTHS)
     month_ago = {
         "date": m1["d"].isoformat(),
         "daysAgo": (last["d"] - m1["d"]).days,
@@ -255,6 +256,10 @@ def main():
         "mayer": r(m1["p"] / sma(price, 200, m1_idx), 3),
         "z": r(z[m1_idx], 2),
         "piSpread": r((sma(price, 111, m1_idx) / (2 * m1_350) - 1) * 100, 1) if m1_350 else None,
+        "ratioLow": r(m1["p"] / m1_low, 3),
+        # 그날의 파워법칙 밴드 — now.band와 같은 계산식(지지선 아래 = -1).
+        "band": (-1 if m1["p"] < m1_low else
+                 next((i for i, bm in enumerate(BAND_MONTHS) if m1["p"] < months_later(m1["d"], bm)), len(BAND_MONTHS))),
     }
 
     out = {

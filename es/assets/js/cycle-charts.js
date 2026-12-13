@@ -39,8 +39,7 @@
     piSignal: "Señal de techo",
     fng: "Miedo y Codicia {v}",
     fngNote: "{l} · 0 (miedo extremo) a 100 (codicia extrema)",
-    diffMonth: "vs 1 mes: {d}",
-    diffPP: "pp",
+    monthAgo: "Hace 1 mes",
     legendPrice: "Precio de BTC",
     legendMa200w: "MM de 200 semanas (1.400 d)",
     legendSma1458: "MM de 4 años (1.458 d)",
@@ -643,30 +642,40 @@
     return v;
   }
 
-  /* change over the last month (30 days) — the last line of the six cards.
-     Rising values head towards overheat (is-up), falling ones towards cheap (is-down). */
-  function diffLine(id, v, dp, unit) {
+  /* the numbers a month ago (30 days) and the light they showed — the last line of the six cards.
+     Label + traffic-light dot + that day's value. The dot colour uses the same rules as the live cards. */
+  function numText(v, dp, unit) {
+    if (v === null || v === undefined || !isFinite(v)) return null;
+    return v.toFixed(dp) + (unit || "");
+  }
+
+  function monthLine(id, text, lv) {
     var el = document.getElementById(id);
     if (!el) return;
-    var eps = Math.pow(10, -dp) / 2;
-    if (v === null || v === undefined || !isFinite(v)) {
+    if (!text) {
       el.textContent = "—";
       el.className = "cyc-sum-d";
       return;
     }
-    var s = Math.abs(v) < eps ? (0).toFixed(dp) : (v > 0 ? "+" : "") + v.toFixed(dp);
-    el.textContent = TX.diffMonth.replace("{d}", s + (unit || ""));
-    el.className = "cyc-sum-d" + (v > eps ? " is-up" : (v < -eps ? " is-down" : ""));
+    el.className = "cyc-sum-d" + (lv ? " is-" + lv : "");
+    el.innerHTML = '<span class="cyc-dl">' + C.esc(TX.monthAgo) + '</span><i class="cyc-dot"></i>' + C.esc(text);
   }
 
-  function paintDiffs(n) {
+  /* traffic-light levels — exactly the rules paintSignals uses */
+  function maLevel(r) { return r < 1 ? "green" : (r < 2 ? "yellow" : "red"); }
+  function mayerLevel(v) { return v <= 0.8 ? "green" : (v < 2.4 ? "yellow" : "red"); }
+  function zLevel(v) { return v <= 0.5 ? "green" : (v < 2 ? "yellow" : (v < 3 ? "orange" : "red")); }
+  function piLevel(v) { return v < 0 ? "green" : (v < 10 ? "yellow" : "red"); }
+  function fngLevel(v) { return v <= 25 ? "green" : (v < 75 ? "yellow" : "red"); }
+
+  function paintDiffs() {
     var m = DATA && DATA.monthAgo;
     if (!m) return;
-    diffLine("diffBand", n.ratioTrend - m.ratioTrend, 2, TX.x);
-    diffLine("diffMa200w", n.ratio200w - m.ratio200w, 2, TX.x);
-    diffLine("diffMayer", n.mayer - m.mayer, 2, TX.x);
-    diffLine("diffZ", n.z - m.z, 2, "");
-    diffLine("diffPi", n.piSpread - m.piSpread, 1, TX.diffPP);
+    monthLine("diffBand", numText(m.ratioTrend, 2, TX.x), isFinite(m.band) ? bandLevel(m.band) : null);
+    monthLine("diffMa200w", numText(m.ratio200w, 2, TX.x), isFinite(m.ratio200w) ? maLevel(m.ratio200w) : null);
+    monthLine("diffMayer", numText(m.mayer, 2, TX.x), isFinite(m.mayer) ? mayerLevel(m.mayer) : null);
+    monthLine("diffZ", numText(m.z, 2, ""), isFinite(m.z) ? zLevel(m.z) : null);
+    monthLine("diffPi", numText(m.piSpread, 0, "%"), isFinite(m.piSpread) ? piLevel(m.piSpread) : null);
   }
 
   function paintSummary() {
@@ -690,7 +699,7 @@
     setBadge("pi", n.piSpread.toFixed(0) + "%");
     setText("sumMvrv", n.mvrv.toFixed(2));
     setText("cycSrcDate", DATA.meta.lastDate.replace(/-/g, "."));
-    paintDiffs(n);
+    paintDiffs();
 
     var pct = 0, cnt = 0;
     for (var i = 0; i < S.p.length; i++) {
@@ -840,9 +849,12 @@
       .then(function (j) {
         var d = j && j.data && j.data[0];
         if (!d) return;
-        /* compare against the value 30 days ago (index 30) for the last line */
+        /* the value 30 days ago (index 30) and the light it showed, for the last line */
         var d30 = j.data[30];
-        if (d30) diffLine("diffFng", Number(d.value) - Number(d30.value), 0, "");
+        if (d30) {
+          var v30 = Number(d30.value);
+          monthLine("diffFng", isFinite(v30) ? String(v30) : null, isFinite(v30) ? fngLevel(v30) : null);
+        }
         fngState.v = Number(d.value);
         fngState.label = (FNG_LABEL[lang] || FNG_LABEL.ko)[d.value_classification] || d.value_classification;
         var lv = fngState.v <= 25 ? "green" : (fngState.v < 75 ? "yellow" : "red");
