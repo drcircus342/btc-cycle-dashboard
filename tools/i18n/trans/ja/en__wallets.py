@@ -85,6 +85,10 @@ POST = [
     (r">Confirmed, then the rest<", ">着金を確認してから残り<"),
     (r">On paper, in two places<", ">紙に書いて2か所に<"),
     (re.escape('>$750–7,500</button>'), '>$750〜7,500</button>'),
+    # Kurzfassung in den drei Karten (steht in <b> neben einem <p>)
+    (re.escape('>Your coins sit in a ledger<'), '>コインは台帳にあります<'),
+    (re.escape('>A wallet is a key holder<'), '>ウォレットは鍵の保管庫<'),
+    (re.escape('>The spare key is the seed phrase<'), '>予備の鍵はリカバリーフレーズ<'),
 ]
 
 PAGE = {

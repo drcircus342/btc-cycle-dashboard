@@ -87,6 +87,10 @@ POST = [
     (r">Confirmed, then the rest<", ">Bestätigt, dann der Rest<"),
     (r">On paper, in two places<", ">Auf Papier, an zwei Orten<"),
     (re.escape('>$750–7,500</button>'), '>$750–7.500</button>'),
+    # Kurzfassung in den drei Karten (steht in <b> neben einem <p>)
+    (re.escape('>Your coins sit in a ledger<'), '>Ihre Coins stehen im Register<'),
+    (re.escape('>A wallet is a key holder<'), '>Eine Wallet ist ein Schlüsselkasten<'),
+    (re.escape('>The spare key is the seed phrase<'), '>Der Ersatzschlüssel ist die Seed-Phrase<'),
 ]
 
 PAGE = {
