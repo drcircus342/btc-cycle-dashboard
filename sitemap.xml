@@ -317,6 +317,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/contact.html"/>
   </url>
   <url>
+    <loc>https://www.bitcyclelab.com/guides/bitcoin-wallet-transfer.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/bitcoin-wallet-transfer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/bitcoin-wallet-transfer.html"/>
+  </url>
+  <url>
     <loc>https://www.bitcyclelab.com/guides/200-week-moving-average.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
@@ -2055,6 +2063,14 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.bitcyclelab.com/es/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/wallets.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/wallets.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/wallets.html"/>
   </url>
   <url>
     <loc>https://www.bitcyclelab.com/strategies.html</loc>
