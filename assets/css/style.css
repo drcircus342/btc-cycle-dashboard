@@ -4103,3 +4103,7 @@ table.data.bt-table td { overflow-wrap: anywhere; }
   table.data.bt-table th:nth-child(1) { width: 30%; }
   table.data.bt-table th:nth-child(2) { width: 17%; }
 }
+
+/* 섹션 머리 배지가 줄바꿈될 때 오른쪽에 붙게 */
+#board .section-head > .badge,
+#backtest .section-head > .badge { margin-left: auto; }

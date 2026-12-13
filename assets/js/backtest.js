@@ -686,7 +686,7 @@
   function linTicks(min, max) {
     var span = max - min;
     if (!(span > 0)) return [min];
-    var steps = 4;
+    var steps = 6;
     var raw = span / steps;
     var mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
     var norm = raw / mag;
