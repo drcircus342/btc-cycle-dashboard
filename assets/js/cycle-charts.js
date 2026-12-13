@@ -36,6 +36,8 @@
     piSignal: "고점 신호",
     fng: "공포·탐욕 {v}",
     fngNote: "{l} · 0(극단적 공포)~100(극단적 탐욕)",
+    diffMonth: "1개월 전 대비 {d}",
+    diffPP: "%p",
     legendPrice: "BTC 가격",
     trendNote: "파워법칙 모델 대비 {r}배",
     ma200wNote2: "가격 ÷ 200주(1,400일) 이동평균",
@@ -640,6 +642,32 @@
     return v;
   }
 
+  /* 한 달 전(30일 전) 대비 변화 — 6개 카드 맨 아래 줄.
+     오르면 과열 쪽(is-up), 내리면 저평가 쪽(is-down) 색을 쓴다. */
+  function diffLine(id, v, dp, unit) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var eps = Math.pow(10, -dp) / 2;
+    if (v === null || v === undefined || !isFinite(v)) {
+      el.textContent = "—";
+      el.className = "cyc-sum-d";
+      return;
+    }
+    var s = Math.abs(v) < eps ? (0).toFixed(dp) : (v > 0 ? "+" : "") + v.toFixed(dp);
+    el.textContent = TX.diffMonth.replace("{d}", s + (unit || ""));
+    el.className = "cyc-sum-d" + (v > eps ? " is-up" : (v < -eps ? " is-down" : ""));
+  }
+
+  function paintDiffs(n) {
+    var m = DATA && DATA.monthAgo;
+    if (!m) return;
+    diffLine("diffBand", n.ratioTrend - m.ratioTrend, 2, TX.x);
+    diffLine("diffMa200w", n.ratio200w - m.ratio200w, 2, TX.x);
+    diffLine("diffMayer", n.mayer - m.mayer, 2, TX.x);
+    diffLine("diffZ", n.z - m.z, 2, "");
+    diffLine("diffPi", n.piSpread - m.piSpread, 1, TX.diffPP);
+  }
+
   function paintSummary() {
     var n = view(DATA.now);
     var sinceDays = -daysTo(Date.UTC(2024, 3, 20));      /* 4차 반감기 2024-04-20 */
@@ -661,6 +689,7 @@
     setBadge("pi", n.piSpread.toFixed(0) + "%");
     setText("sumMvrv", n.mvrv.toFixed(2));
     setText("cycSrcDate", DATA.meta.lastDate.replace(/-/g, "."));
+    paintDiffs(n);
 
     var pct = 0, cnt = 0;
     for (var i = 0; i < S.p.length; i++) {
@@ -810,11 +839,14 @@
     if (!document.getElementById("fngGauge")) return;
     var lang = String(document.documentElement.lang || "ko").indexOf("en") === 0 ? "en" : "ko";
     paintFng();
-    fetch("https://api.alternative.me/fng/?limit=1", { cache: "no-store" })
+    fetch("https://api.alternative.me/fng/?limit=32", { cache: "no-store" })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         var d = j && j.data && j.data[0];
         if (!d) return;
+        /* 30일 전(데이터 인덱스 30) 값과 비교해 마지막 줄에 변화량을 쓴다 */
+        var d30 = j.data[30];
+        if (d30) diffLine("diffFng", Number(d.value) - Number(d30.value), 0, "");
         fngState.v = Number(d.value);
         fngState.label = (FNG_LABEL[lang] || FNG_LABEL.ko)[d.value_classification] || d.value_classification;
         var lv = fngState.v <= 25 ? "green" : (fngState.v < 75 ? "yellow" : "red");

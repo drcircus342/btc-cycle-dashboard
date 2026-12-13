@@ -3548,6 +3548,17 @@ table.data.gb-table td:nth-child(2) { text-align: right; }
   overflow-wrap: anywhere;
 }
 .cyc-sum-n { font-size: .72rem; color: var(--muted); line-height: 1.4; }
+/* 한 달 전(30일 전) 대비 변화 — 카드 맨 아래 한 줄. 오르면 과열 쪽(붉은빛), 내리면 저평가 쪽(초록빛) */
+.cyc-sum-d {
+  font-size: .7rem; font-weight: 600; line-height: 1.35; color: var(--muted-2);
+  margin-top: 2px; font-variant-numeric: tabular-nums; letter-spacing: .005em;
+  overflow-wrap: anywhere;
+}
+.cyc-sum-d.is-up { color: #fca5a5; }
+.cyc-sum-d.is-down { color: #86efac; }
+@media (max-width: 560px) {
+  .cyc-sum-d { font-size: .66rem; }
+}
 
 /* 요약 타일 신호등: 초록 = 저평가·매수 유리, 노랑 = 중립·관찰, 주황 = 매도 검토(2~3), 빨강 = 과열·주의 */
 .cyc-light-key {

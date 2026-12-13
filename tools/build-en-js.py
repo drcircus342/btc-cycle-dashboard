@@ -1534,6 +1534,8 @@ CYCLE_TX = """  /* @@CYC-TX@@ */
     piSignal: "Peak signal",
     fng: "Fear & Greed {v}",
     fngNote: "{l} · 0 (extreme fear) to 100 (extreme greed)",
+    diffMonth: "1m chg: {d}",
+    diffPP: "pp",
     legendPrice: "BTC price",
     legendMa200w: "200-week MA (1,400d)",
     legendSma1458: "4-year MA (1,458d)",

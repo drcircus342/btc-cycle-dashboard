@@ -450,6 +450,52 @@ def patch_cycle_top(s, lang):
     return s
 
 
+# ---------------------------------------------------------------- 한 달 전 대비
+# 6개 신호등 카드 맨 아래 줄 — cycle-metrics.json의 monthAgo(30일 전)와 now의 차이.
+DIFF_LINE = {
+    "ko": "1개월 전 대비 {d}", "en": "1m chg: {d}", "de": "vs. Vormonat: {d}",
+    "ja": "1か月前比 {d}", "es": "vs 1 mes: {d}",
+}
+DIFF_PP = {"ko": "%p", "en": "pp", "de": "%p", "ja": "%p", "es": "pp"}
+DIFF_UNIT = {"ko": "배", "en": "×", "de": "×", "ja": "倍", "es": "×"}
+
+
+def set_diff(html, el_id, v, dp, unit, tpl):
+    """한 달 전 대비 span의 글자와 색 클래스(is-up/is-down)를 함께 바꾼다."""
+    if v is None:
+        text, cls = "—", "cyc-sum-d"
+    else:
+        eps = 10 ** (-dp) / 2
+        num = f"{0:.{dp}f}" if abs(v) < eps else (("+" if v > 0 else "") + f"{v:.{dp}f}")
+        text = tpl.replace("{d}", num + unit)
+        cls = "cyc-sum-d" + (" is-up" if v > eps else (" is-down" if v < -eps else ""))
+    pat = re.compile(r'<span class="cyc-sum-d(?: is-(?:up|down))?" id="%s">.*?</span>' % re.escape(el_id), re.S)
+    out, n = pat.subn(lambda _m: '<span class="%s" id="%s">%s</span>' % (cls, el_id, text), html, count=1)
+    if not n:
+        print(f"  ! diff span not found: {el_id}")
+    return out
+
+
+def patch_diffs(s, lang):
+    now = CYCLE["now"]
+    m1 = CYCLE.get("monthAgo")
+    if not m1:
+        print("  ! monthAgo missing in cycle-metrics.json")
+        return s
+    tpl, pp, unit = DIFF_LINE[lang], DIFF_PP[lang], DIFF_UNIT[lang]
+    rows = [
+        ("diffBand", "ratioTrend", 2, unit),
+        ("diffMa200w", "ratio200w", 2, unit),
+        ("diffMayer", "mayer", 2, unit),
+        ("diffZ", "z", 2, ""),
+        ("diffPi", "piSpread", 1, pp),
+    ]
+    for el_id, key, dp, u in rows:
+        a, b = now.get(key), m1.get(key)
+        s = set_diff(s, el_id, None if a is None or b is None else a - b, dp, u, tpl)
+    return s
+
+
 def patch_index(path, lang):
     s = open(path, encoding="utf-8").read()
     ko = lang == "ko"
@@ -472,6 +518,7 @@ def patch_index(path, lang):
                                    "ja": f"{AS_OF.year}年{AS_OF.month}月{AS_OF.day}日",
                                    "es": f"{AS_OF.day} {ES_MON[AS_OF.month]} {AS_OF.year}"}[lang])
     s = patch_cycle_top(s, lang)
+    s = patch_diffs(s, lang)
     s = re.sub(r'(data-cyc-badge="ma200w">).*?(</)', lambda m: m.group(1) + (f"{R200:.2f}배" if ko else f"{R200:.2f}×") + m.group(2), s)
     s = re.sub(r'(data-cyc-badge="mayer">).*?(</)', lambda m: m.group(1) + (f"{MAYER:.2f}배" if ko else f"{MAYER:.2f}×") + m.group(2), s)
     s = re.sub(r'(data-cyc-badge="z">).*?(</)', lambda m: m.group(1) + f"{Z:.2f}" + m.group(2), s)

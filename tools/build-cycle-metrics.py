@@ -241,6 +241,22 @@ def main():
         "mvrvPeak": r(max(x["mv"] for x in pts), 3),
     }
 
+    # ---- 한 달 전(30일 전) 같은 지표 — 6개 신호등 카드의 '한 달 전 대비' 변화량 ----
+    m1_target = last["d"] - dt.timedelta(days=30)
+    m1_idx = min(range(n), key=lambda i: abs((pts[i]["d"] - m1_target).days))
+    m1 = pts[m1_idx]
+    m1_350 = sma(price, 350, m1_idx)
+    month_ago = {
+        "date": m1["d"].isoformat(),
+        "daysAgo": (last["d"] - m1["d"]).days,
+        "price": r(m1["p"], 2),
+        "ratioTrend": r(m1["p"] / trend(m1["d"]), 3),
+        "ratio200w": r(m1["p"] / sma(price, 1400, m1_idx), 3),
+        "mayer": r(m1["p"] / sma(price, 200, m1_idx), 3),
+        "z": r(z[m1_idx], 2),
+        "piSpread": r((sma(price, 111, m1_idx) / (2 * m1_350) - 1) * 100, 1) if m1_350 else None,
+    }
+
     out = {
         "meta": {
             "title": "비트코인 사이클 지표 (레인보우·200주선·Mayer·MVRV Z·파이 사이클)",
@@ -300,11 +316,13 @@ def main():
         "cycles": cycles,
         "piCross": crosses,
         "now": now,
+        "monthAgo": month_ago,
     }
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))
     print("wrote", OUT, os.path.getsize(OUT) // 1024, "KB", len(series["d"]), "weekly rows")
     print("now:", json.dumps(now, ensure_ascii=False))
+    print("monthAgo:", json.dumps(month_ago, ensure_ascii=False))
 
 
 if __name__ == "__main__":

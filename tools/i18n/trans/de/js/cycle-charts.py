@@ -90,6 +90,10 @@ LIT = {
     '3rd': '3.',
     '4th': '4.',
     'Halving ': 'Halving ',
+
+    # 한 달 전 대비 변화(카드 마지막 줄)
+    '1m chg: {d}': 'vs. Vormonat: {d}',
+    'pp': '%p',
 }
 
 REPLACE = [

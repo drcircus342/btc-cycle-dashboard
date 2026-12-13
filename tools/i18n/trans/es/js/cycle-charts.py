@@ -82,6 +82,10 @@ LIT = {
     "3rd": "3.º",
     "4th": "4.º",
     "Halving ": "Halving ",
+
+    # cambio frente a hace un mes (última línea de la tarjeta)
+    "1m chg: {d}": "vs 1 mes: {d}",
+    "pp": "pp",
 }
 
 REPLACE = [

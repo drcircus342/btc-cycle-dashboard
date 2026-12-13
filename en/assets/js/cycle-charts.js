@@ -39,6 +39,8 @@
     piSignal: "Peak signal",
     fng: "Fear & Greed {v}",
     fngNote: "{l} · 0 (extreme fear) to 100 (extreme greed)",
+    diffMonth: "1m chg: {d}",
+    diffPP: "pp",
     legendPrice: "BTC price",
     legendMa200w: "200-week MA (1,400d)",
     legendSma1458: "4-year MA (1,458d)",
@@ -641,6 +643,32 @@
     return v;
   }
 
+  /* change over the last month (30 days) — the last line of the six cards.
+     Rising values head towards overheat (is-up), falling ones towards cheap (is-down). */
+  function diffLine(id, v, dp, unit) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var eps = Math.pow(10, -dp) / 2;
+    if (v === null || v === undefined || !isFinite(v)) {
+      el.textContent = "—";
+      el.className = "cyc-sum-d";
+      return;
+    }
+    var s = Math.abs(v) < eps ? (0).toFixed(dp) : (v > 0 ? "+" : "") + v.toFixed(dp);
+    el.textContent = TX.diffMonth.replace("{d}", s + (unit || ""));
+    el.className = "cyc-sum-d" + (v > eps ? " is-up" : (v < -eps ? " is-down" : ""));
+  }
+
+  function paintDiffs(n) {
+    var m = DATA && DATA.monthAgo;
+    if (!m) return;
+    diffLine("diffBand", n.ratioTrend - m.ratioTrend, 2, TX.x);
+    diffLine("diffMa200w", n.ratio200w - m.ratio200w, 2, TX.x);
+    diffLine("diffMayer", n.mayer - m.mayer, 2, TX.x);
+    diffLine("diffZ", n.z - m.z, 2, "");
+    diffLine("diffPi", n.piSpread - m.piSpread, 1, TX.diffPP);
+  }
+
   function paintSummary() {
     var n = view(DATA.now);
     var sinceDays = -daysTo(Date.UTC(2024, 3, 20));      /* 4차 반감기 2024-04-20 */
@@ -662,6 +690,7 @@
     setBadge("pi", n.piSpread.toFixed(0) + "%");
     setText("sumMvrv", n.mvrv.toFixed(2));
     setText("cycSrcDate", DATA.meta.lastDate.replace(/-/g, "."));
+    paintDiffs(n);
 
     var pct = 0, cnt = 0;
     for (var i = 0; i < S.p.length; i++) {
@@ -809,11 +838,14 @@
     if (!document.getElementById("fngGauge")) return;
     var lang = String(document.documentElement.lang || "ko").indexOf("en") === 0 ? "en" : "ko";
     paintFng();
-    fetch("https://api.alternative.me/fng/?limit=1", { cache: "no-store" })
+    fetch("https://api.alternative.me/fng/?limit=32", { cache: "no-store" })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         var d = j && j.data && j.data[0];
         if (!d) return;
+        /* compare against the value 30 days ago (index 30) for the last line */
+        var d30 = j.data[30];
+        if (d30) diffLine("diffFng", Number(d.value) - Number(d30.value), 0, "");
         fngState.v = Number(d.value);
         fngState.label = (FNG_LABEL[lang] || FNG_LABEL.ko)[d.value_classification] || d.value_classification;
         var lv = fngState.v <= 25 ? "green" : (fngState.v < 75 ? "yellow" : "red");
