@@ -53,3 +53,6 @@ qa/why-bitcoin-live/
 # QA 스크린샷(재생성 가능)
 qa/wallets-shots/
 qa/wallets-live/
+
+# QA 산출물 (2026-12 실시간 수급 3종 점검)
+qa/flow/

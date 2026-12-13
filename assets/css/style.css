@@ -4937,3 +4937,95 @@ table.data.bt-table td { overflow-wrap: anywhere; }
   .tg-share { padding: 11px 12px; }
   .tg-share .btn { font-size: 0.82rem; }
 }
+
+/* ==========================================================================
+   실시간 수급 3종 (#market-flow · index.html / en/de/ja/es index.html)
+   코인베이스 프리미엄 · 김치 프리미엄 · 현물 ETF 순유입 카드
+   · 큰 수치 + 전일 대비 배지 + 0선 기준 양방향 막대(초록 위 / 빨강 아래)
+   ========================================================================== */
+.flow-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+.flow-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 16px 16px 14px;
+  min-width: 0;
+}
+.flow-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.flow-title { min-width: 0; }
+.flow-name { margin: 0; font-size: 0.96rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+.flow-sub { display: block; margin-top: 3px; font-size: 0.68rem; color: var(--muted-2); line-height: 1.35; }
+.flow-tag {
+  display: inline-flex; align-items: center; gap: 5px; flex: none;
+  padding: 3px 9px; border-radius: 999px; border: 1px solid transparent;
+  font-size: 0.64rem; font-weight: 800; letter-spacing: 0.005em; white-space: nowrap;
+}
+/* 태그의 점은 텍스트가 아니라 CSS로 그린다 — 프리렌더/JS가 글자만 바꿔도 점이 유지된다. */
+.flow-tag::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: currentColor; flex: none; display: inline-block;
+}
+.flow-tag.is-green { color: #86efac; background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.42); }
+.flow-tag.is-yellow { color: #fde68a; background: rgba(234, 179, 8, 0.14); border-color: rgba(234, 179, 8, 0.42); }
+.flow-tag.is-orange { color: #fdba74; background: rgba(249, 115, 22, 0.15); border-color: rgba(249, 115, 22, 0.45); }
+.flow-tag.is-red { color: #fca5a5; background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.42); }
+
+.flow-main { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 1px; }
+.flow-val {
+  font-size: 2rem; font-weight: 900; line-height: 1.02; letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.flow-val.is-up { color: #4ade80; }
+.flow-val.is-down { color: #f87171; }
+.flow-val.is-flat { color: var(--text); }
+.flow-delta {
+  display: inline-flex; align-items: center; gap: 2px;
+  padding: 2px 8px; border-radius: 8px;
+  font-size: 0.73rem; font-weight: 800; font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.flow-delta.is-up { color: #4ade80; background: rgba(34, 197, 94, 0.14); }
+.flow-delta.is-down { color: #f87171; background: rgba(239, 68, 68, 0.14); }
+.flow-delta.is-flat { color: var(--muted); background: rgba(148, 163, 184, 0.13); }
+.flow-live {
+  font-size: 0.6rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+  color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.5); border-radius: 999px;
+  padding: 1px 6px; align-self: center;
+}
+.flow-live[hidden] { display: none; }
+.flow-prev {
+  font-size: 0.7rem; color: var(--muted); font-variant-numeric: tabular-nums;
+  letter-spacing: -0.005em; line-height: 1.4;
+}
+.flow-chart { margin-top: 2px; }
+.flow-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.flow-chart .flow-bar { cursor: pointer; }
+.flow-chart .flow-bar:hover { fill-opacity: 1; }
+.flow-read {
+  font-size: 0.68rem; color: var(--muted-2); font-variant-numeric: tabular-nums;
+  min-height: 1.1em; line-height: 1.4;
+}
+.flow-note { margin: 0; font-size: 0.8rem; line-height: 1.55; color: var(--text); }
+.flow-foot {
+  margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line);
+  font-size: 0.69rem; color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1.45;
+}
+.flow-legend {
+  display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px;
+}
+.flow-legend .cyc-lg i { width: 10px; height: 10px; border-radius: 3px; }
+.flow-legend .flow-last-i {
+  width: 6px; height: 13px; border-radius: 2px; background: #e8eef8; opacity: 0.9;
+}
+@media (max-width: 980px) {
+  .flow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .flow-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .flow-val { font-size: 1.8rem; }
+}

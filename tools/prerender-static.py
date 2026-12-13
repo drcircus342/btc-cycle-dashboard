@@ -542,10 +542,333 @@ def patch_index(path, lang):
                                    "es": f"{AS_OF.day} {ES_MON[AS_OF.month]} {AS_OF.year}"}[lang])
     s = patch_cycle_top(s, lang)
     s = patch_diffs(s, lang)
+    s = patch_flow(s, lang)
     s = re.sub(r'(data-cyc-badge="ma200w">).*?(</)', lambda m: m.group(1) + (f"{R200:.2f}배" if ko else f"{R200:.2f}×") + m.group(2), s)
     s = re.sub(r'(data-cyc-badge="mayer">).*?(</)', lambda m: m.group(1) + (f"{MAYER:.2f}배" if ko else f"{MAYER:.2f}×") + m.group(2), s)
     s = re.sub(r'(data-cyc-badge="z">).*?(</)', lambda m: m.group(1) + f"{Z:.2f}" + m.group(2), s)
     open(path, "w", encoding="utf-8").write(s)
+
+
+# ---------------------------------------------------------------- 실시간 수급 3종
+# #market-flow 카드(코인베이스·김치 프리미엄·현물 ETF 순유입)의 정적 초기값.
+# 숫자·배지·한 줄 해석·막대 그래프를 flow-charts.js와 같은 규칙으로 미리 그려 둔다.
+try:
+    FLOW = json.load(open(os.path.join(ROOT, "assets/data/flow-metrics.json"), encoding="utf-8"))
+except Exception:  # noqa: BLE001
+    FLOW = {}
+
+FLOW_MON = {
+    "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "es": ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
+}
+
+FLOW_L10N = {
+    "ko": {
+        "tagCbUp": "미국 매수 우위", "tagCbDown": "미국 매도 우위", "tagCbFlat": "거의 없음",
+        "tagKiHot": "한국 과열 주의", "tagKiUp": "한국 수요 우위", "tagKiFlat": "거의 없음",
+        "tagKiNeg": "역프리미엄",
+        "tagEtfIn": "{n}일 연속 순유입", "tagEtfIn1": "순유입",
+        "tagEtfOut": "{n}일 연속 순유출", "tagEtfOut1": "순유출", "tagEtfFlat": "보합",
+        "noteCbUp": "미국 기관·개인이 글로벌 시세보다 더 비싸게 사고 있어요.",
+        "noteCbDown": "미국 쪽이 더 싸게 거래돼요 — 미국 수요가 약하다는 신호예요.",
+        "noteCbFlat": "미국과 글로벌 시세가 거의 같아요. 뚜렷한 수급 신호가 없어요.",
+        "noteKiHot": "한국이 글로벌 환산가보다 {v} 비싸요. 3% 이상은 단기 과열 신호로 읽습니다.",
+        "noteKiUp": "한국에서 글로벌 환산가보다 {v} 비싸게 거래되고 있어요.",
+        "noteKiFlat": "한국과 글로벌 가격이 거의 같아요 — 프리미엄이 사실상 사라졌어요.",
+        "noteKiNeg": "한국이 글로벌 환산가보다 {v} 싸요 — 국내 수요가 식었다는 뜻이에요.",
+        "noteEtfIn": "최근 5일 합계 {a} 순유입이에요. 펀드 자금이 다시 들어오는 중입니다.",
+        "noteEtfOut": "최근 5일 합계 {a} 순유출이에요. 펀드 자금이 빠져나가고 있어요.",
+        "noteEtfMix": "최근 5일 합계 {a} — 유입과 유출이 섞여 있어요.",
+        "footCb": "5일 평균 {a} · 30일 중 {n}일 프리미엄",
+        "footKi": "5일 평균 {a} · 30일 최고 {h}",
+        "footEtf": "30일 누적 {a} · 30일 중 {n}일 순유입",
+        "prev": "전일 대비 · 어제 {p} → 오늘 {v}",
+        "readAvg": "{n}일 평균 {a}",
+        "today": "오늘",
+        "asOf": "기준 {d}", "etfDate": "ETF {e}", "pp": "%p",
+    },
+    "en": {
+        "tagCbUp": "US buyers paying up", "tagCbDown": "US sellers in control", "tagCbFlat": "No clear premium",
+        "tagKiHot": "Korea overheated", "tagKiUp": "Korean demand ahead", "tagKiFlat": "Almost no premium",
+        "tagKiNeg": "Korea discount",
+        "tagEtfIn": "{n} days of inflows", "tagEtfIn1": "Net inflow",
+        "tagEtfOut": "{n} days of outflows", "tagEtfOut1": "Net outflow", "tagEtfFlat": "Flat",
+        "noteCbUp": "US institutions and individuals are paying more than the global price.",
+        "noteCbDown": "US traders are paying less than the global price — a sign that US demand is weak.",
+        "noteCbFlat": "The US price is in line with the global price — no strong signal either way.",
+        "noteKiHot": "Korea is {v} above the FX-converted global price. Above 3% has usually marked short-term overheating.",
+        "noteKiUp": "Korea is trading {v} above the FX-converted global price.",
+        "noteKiFlat": "Korea trades in line with the global price — the retail premium has all but gone.",
+        "noteKiNeg": "Korea is {v} below the FX-converted global price — domestic demand has cooled.",
+        "noteEtfIn": "{a} net inflow over the last 5 trading days — fund money is coming back in.",
+        "noteEtfOut": "{a} net outflow over the last 5 trading days — fund money is leaving.",
+        "noteEtfMix": "{a} over the last 5 trading days — inflows and outflows are mixed.",
+        "footCb": "5-day average {a} · {n} of 30 days at a premium",
+        "footKi": "5-day average {a} · 30-day high {h}",
+        "footEtf": "30-day total {a} · {n} of 30 days net inflows",
+        "prev": "vs yesterday · {p} → {v}",
+        "readAvg": "{n}-day average {a}",
+        "today": "today",
+        "asOf": "as of {d}", "etfDate": "ETF {e}", "pp": "%p",
+    },
+    "de": {
+        "tagCbUp": "US-Käufer zahlen mehr", "tagCbDown": "US-Verkäufer am Drücker", "tagCbFlat": "Kein klares Premium",
+        "tagKiHot": "Korea überhitzt", "tagKiUp": "Koreanische Nachfrage vorn", "tagKiFlat": "Fast kein Premium",
+        "tagKiNeg": "Korea-Discount",
+        "tagEtfIn": "{n} Tage Zuflüsse", "tagEtfIn1": "Nettozufluss",
+        "tagEtfOut": "{n} Tage Abflüsse", "tagEtfOut1": "Nettoabfluss", "tagEtfFlat": "Unverändert",
+        "noteCbUp": "US-Institutionen und Privatanleger zahlen mehr als den Weltmarktpreis.",
+        "noteCbDown": "US-Händler zahlen weniger als den Weltmarktpreis — ein Zeichen schwacher US-Nachfrage.",
+        "noteCbFlat": "Der US-Preis entspricht dem Weltmarktpreis — kein klares Signal.",
+        "noteKiHot": "Korea liegt {v} über dem umgerechneten Weltmarktpreis. Über 3% galt meist als kurzfristige Überhitzung.",
+        "noteKiUp": "Korea handelt {v} über dem umgerechneten Weltmarktpreis.",
+        "noteKiFlat": "Korea handelt auf Weltmarktniveau — das Retail-Premium ist praktisch verschwunden.",
+        "noteKiNeg": "Korea liegt {v} unter dem umgerechneten Weltmarktpreis — die Inlandsnachfrage ist abgekühlt.",
+        "noteEtfIn": "{a} Nettozufluss in den letzten 5 Handelstagen — Fondsgelder fließen wieder hinein.",
+        "noteEtfOut": "{a} Nettoabfluss in den letzten 5 Handelstagen — Fondsgelder fließen ab.",
+        "noteEtfMix": "{a} in den letzten 5 Handelstagen — Zu- und Abflüsse gemischt.",
+        "footCb": "5-Tage-Schnitt {a} · {n} von 30 Tagen mit Premium",
+        "footKi": "5-Tage-Schnitt {a} · 30-Tage-Hoch {h}",
+        "footEtf": "30-Tage-Summe {a} · {n} von 30 Tagen mit Zufluss",
+        "prev": "ggü. gestern · {p} → {v}",
+        "readAvg": "{n}-Tage-Schnitt {a}",
+        "today": "heute",
+        "asOf": "Stand {d}", "etfDate": "ETF {e}", "pp": "%p",
+    },
+    "ja": {
+        "tagCbUp": "米国の買い優勢", "tagCbDown": "米国の売り優勢", "tagCbFlat": "プレミアムなし",
+        "tagKiHot": "韓国は過熱", "tagKiUp": "韓国の需要が上回る", "tagKiFlat": "プレミアムほぼなし",
+        "tagKiNeg": "韓国ディスカウント",
+        "tagEtfIn": "{n}日連続の純流入", "tagEtfIn1": "純流入",
+        "tagEtfOut": "{n}日連続の純流出", "tagEtfOut1": "純流出", "tagEtfFlat": "横ばい",
+        "noteCbUp": "米国の機関・個人が世界価格より高く買っています。",
+        "noteCbDown": "米国は世界価格より安く取引されています。米国の需要が弱いというサインです。",
+        "noteCbFlat": "米国価格は世界価格とほぼ同じで、強いシグナルはありません。",
+        "noteKiHot": "韓国は為替換算した世界価格より{v}高い水準です。3%超は短期的な過熱のサインとされてきました。",
+        "noteKiUp": "韓国は為替換算した世界価格より{v}高く取引されています。",
+        "noteKiFlat": "韓国は世界価格とほぼ同じ水準で、個人需要のプレミアムはほぼ消えました。",
+        "noteKiNeg": "韓国は為替換算した世界価格より{v}安い水準で、国内需要が冷えています。",
+        "noteEtfIn": "直近5営業日で{a}の純流入。ファンド資金が戻っています。",
+        "noteEtfOut": "直近5営業日で{a}の純流出。ファンド資金が出ていっています。",
+        "noteEtfMix": "直近5営業日で{a}。流入と流出が混在しています。",
+        "footCb": "5日平均 {a} · 30日中{n}日がプレミアム",
+        "footKi": "5日平均 {a} · 30日高値 {h}",
+        "footEtf": "30日累計 {a} · 30日中{n}日が純流入",
+        "prev": "前日比 · {p} → {v}",
+        "readAvg": "{n}日平均 {a}",
+        "today": "今日",
+        "asOf": "{d} 時点", "etfDate": "ETF {e}", "pp": "%p",
+    },
+    "es": {
+        "tagCbUp": "Compradores de EE. UU. pagan más", "tagCbDown": "Vendedores de EE. UU. dominan",
+        "tagCbFlat": "Sin prima clara",
+        "tagKiHot": "Corea sobrecalentada", "tagKiUp": "Demanda coreana por delante", "tagKiFlat": "Casi sin prima",
+        "tagKiNeg": "Descuento en Corea",
+        "tagEtfIn": "{n} días de entradas", "tagEtfIn1": "Entrada neta",
+        "tagEtfOut": "{n} días de salidas", "tagEtfOut1": "Salida neta", "tagEtfFlat": "Sin cambios",
+        "noteCbUp": "Las instituciones y los particulares de EE. UU. pagan más que el precio global.",
+        "noteCbDown": "En EE. UU. se paga menos que el precio global: señal de demanda débil.",
+        "noteCbFlat": "El precio en EE. UU. está alineado con el global: ninguna señal clara.",
+        "noteKiHot": "Corea cotiza {v} por encima del precio global convertido. Más del 3% suele señalar sobrecalentamiento a corto plazo.",
+        "noteKiUp": "Corea cotiza {v} por encima del precio global convertido.",
+        "noteKiFlat": "Corea cotiza en línea con el precio global: la prima minorista casi ha desaparecido.",
+        "noteKiNeg": "Corea cotiza {v} por debajo del precio global convertido: la demanda local se ha enfriado.",
+        "noteEtfIn": "{a} de entrada neta en los últimos 5 días de negociación: el dinero de los fondos vuelve.",
+        "noteEtfOut": "{a} de salida neta en los últimos 5 días de negociación: el dinero de los fondos sale.",
+        "noteEtfMix": "{a} en los últimos 5 días de negociación: entradas y salidas mezcladas.",
+        "footCb": "Media de 5 días {a} · {n} de 30 días con prima",
+        "footKi": "Media de 5 días {a} · máximo de 30 días {h}",
+        "footEtf": "Total de 30 días {a} · {n} de 30 días con entrada",
+        "prev": "vs ayer · {p} → {v}",
+        "readAvg": "Media de {n} días {a}",
+        "today": "hoy",
+        "asOf": "al {d}", "etfDate": "ETF {e}", "pp": "p.p.",
+    },
+}
+
+MINUS = "−"
+
+
+def flow_date(iso, lang):
+    if not iso:
+        return ""
+    d = dt.date.fromisoformat(iso)
+    if lang == "en":
+        return f"{FLOW_MON['en'][d.month - 1]} {d.day}, {d.year}"
+    if lang == "es":
+        return f"{d.day} {FLOW_MON['es'][d.month - 1]} {d.year}"
+    if lang == "de":
+        return f"{d:%d.%m.%Y}"
+    if lang == "ja":
+        return f"{d.year}年{d.month}月{d.day}日"
+    return f"{d:%Y.%m.%d}"
+
+
+def flow_pct(v):
+    if v is None:
+        return "—"
+    s = "+" if v > 0 else (MINUS if v < 0 else "")
+    return f"{s}{abs(v):.2f}%"
+
+
+def flow_usd(m):
+    if m is None:
+        return "—"
+    a = abs(m)
+    s = "+" if m > 0 else (MINUS if m < 0 else "")
+    if a >= 1000:
+        return f"{s}${a / 1000:.1f}B"
+    return f"{s}${round(a):,}M"
+
+
+def flow_val(v, unit):
+    return flow_usd(v) if unit == "usd" else flow_pct(v)
+
+
+def flow_abs(v, unit, tx):
+    a = abs(v)
+    s = "+" if v > 0 else (MINUS if v < 0 else "")
+    if unit == "usd":
+        return f"{s}${a / 1000:.1f}B" if a >= 1000 else f"{s}${round(a):,}M"
+    return f"{s}{a:.2f}" + tx["pp"]
+
+
+def flow_zero(v, unit):
+    return abs(v) < (0.5 if unit == "usd" else 0.005)
+
+
+def flow_delta(d, unit, tx):
+    if d is None or flow_zero(d, unit):
+        return "— " + ("$0M" if unit == "usd" else "0.00" + tx["pp"])
+    return ("▲ " if d > 0 else "▼ ") + flow_abs(d, unit, tx)
+
+
+def flow_desc(key, m, unit, tx):
+    """flow-charts.js의 describe()와 같은 판단·같은 문자열."""
+    v = m.get("latest")
+    av = f"{abs(v):.1f}%"
+    out = {"val": flow_val(v, unit)}
+    if key == "coinbase":
+        up, dn = v >= 0.05, v <= -0.05
+        out["tag"] = tx["tagCbUp"] if up else (tx["tagCbDown"] if dn else tx["tagCbFlat"])
+        out["tagcls"] = "green" if up else ("red" if dn else "yellow")
+        out["note"] = tx["noteCbUp"] if up else (tx["noteCbDown"] if dn else tx["noteCbFlat"])
+        out["foot"] = tx["footCb"].replace("{a}", flow_val(m.get("avg5"), unit)).replace("{n}", str(m.get("upDays30")))
+    elif key == "kimchi":
+        hot, ahead, neg = v >= 3, v >= 0.5, v < -0.5
+        out["tag"] = tx["tagKiHot"] if hot else (tx["tagKiUp"] if ahead else (tx["tagKiNeg"] if neg else tx["tagKiFlat"]))
+        out["tagcls"] = "orange" if hot else ("green" if ahead else ("red" if neg else "yellow"))
+        out["note"] = (tx["noteKiHot"] if hot else (tx["noteKiUp"] if ahead else
+                        (tx["noteKiNeg"] if neg else tx["noteKiFlat"]))).replace("{v}", av)
+        out["foot"] = tx["footKi"].replace("{a}", flow_val(m.get("avg5"), unit)).replace("{h}", flow_val(m.get("max30"), unit))
+    else:
+        st = m.get("streak") or 0
+        inflow, outflow = v > 0, v < 0
+        if inflow:
+            out["tag"] = tx["tagEtfIn"].replace("{n}", str(st)) if st >= 2 else tx["tagEtfIn1"]
+        elif outflow:
+            out["tag"] = tx["tagEtfOut"].replace("{n}", str(st)) if st >= 2 else tx["tagEtfOut1"]
+        else:
+            out["tag"] = tx["tagEtfFlat"]
+        out["tagcls"] = "green" if inflow else ("red" if outflow else "yellow")
+        s5 = m.get("sum5") or 0
+        tpl = tx["noteEtfMix"] if abs(s5) < 1 else (tx["noteEtfIn"] if s5 > 0 else tx["noteEtfOut"])
+        out["note"] = tpl.replace("{a}", flow_usd(s5))
+        out["foot"] = tx["footEtf"].replace("{a}", flow_usd(m.get("sum30"))).replace("{n}", str(m.get("upDays30")))
+    out["valcls"] = "flat" if flow_zero(v, unit) else ("up" if v > 0 else "down")
+    out["deltatxt"] = flow_delta(m.get("delta"), unit, tx)
+    dl = m.get("delta")
+    out["deltacls"] = "flat" if dl is None or flow_zero(dl, unit) else ("up" if dl > 0 else "down")
+    prev = m.get("prev")
+    out["prev"] = "" if prev is None else tx["prev"].replace("{p}", flow_val(prev, unit)).replace("{v}", out["val"])
+    out["read"] = tx["readAvg"].replace("{n}", str(m.get("days"))).replace("{a}", flow_val(m.get("avg30"), unit))
+    return out
+
+
+def flow_svg(m, unit, tx):
+    """0선을 가운데 둔 양방향 막대(플러스 위 초록 · 마이너스 아래 빨강)."""
+    W, H, top, bot, left, right = 320, 106, 11, 17, 3, 40
+    vals, dates = m.get("values") or [], m.get("dates") or []
+    n = len(vals)
+    if not n:
+        return ""
+    max_abs = max(abs(v) for v in vals) or (100 if unit == "usd" else 0.1)
+    max_abs *= 1.08
+    pw, ph = W - left - right, H - top - bot
+    zero = top + ph / 2
+    step = pw / n
+    bw = min(9, max(2.4, step * 0.62))
+    parts = ['<svg viewBox="0 0 %d %d" width="100%%" height="%d" class="cyc-svg" aria-hidden="true" focusable="false">' % (W, H, H)]
+    parts.append('<rect x="%.1f" y="%d" width="%.1f" height="%.1f" fill="rgba(232,238,248,.055)" rx="2"/>'
+                 % (left + (n - 1) * step, top, step, ph))
+    parts.append('<line x1="%d" y1="%.1f" x2="%.1f" y2="%.1f" stroke="rgba(148,163,184,.42)" stroke-width="1"/>'
+                 % (left, zero, left + pw, zero))
+    for i, v in enumerate(vals):
+        x = left + i * step + (step - bw) / 2
+        h = max(1.3, abs(v) / max_abs * (ph / 2))
+        y = zero - h if v >= 0 else zero
+        last = i == n - 1
+        parts.append('<rect class="flow-bar" data-i="%d" x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="1.1" fill="%s" fill-opacity="%s"%s/>'
+                     % (i, x, y, bw, h, "#22c55e" if v >= 0 else "#ef4444", ".98" if last else ".7",
+                        ' stroke="#e8eef8" stroke-width=".85"' if last else ""))
+    tx0 = left + pw + 4
+    parts.append('<text x="%.1f" y="%d" fill="#6b7c93" font-size="8.5">%s</text>'
+                 % (tx0, top + 4, esc(flow_val(max_abs, unit))))
+    parts.append('<text x="%.1f" y="%.1f" fill="#4b5a70" font-size="8.5">0</text>' % (tx0, zero + 9))
+    parts.append('<text x="%.1f" y="%d" fill="#6b7c93" font-size="8.5">%s</text>'
+                 % (tx0, H - bot + 2, esc(flow_val(-max_abs, unit))))
+    parts.append('<text x="%d" y="%d" fill="#6b7c93" font-size="9">%s</text>'
+                 % (left, H - 3, esc(dates[0][5:7] + "." + dates[0][8:10])))
+    lastlbl = tx["today"] if m.get("provisional") else (dates[-1][5:7] + "." + dates[-1][8:10])
+    parts.append('<text x="%.1f" y="%d" text-anchor="end" fill="#93a3b8" font-size="9" font-weight="700">%s</text>'
+                 % (left + pw, H - 3, esc(lastlbl)))
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def set_flow_cls(html, el_id, base, cls, text):
+    cls_attr = base + ((" is-" + cls) if cls else "")
+    pat = re.compile(r'<span class="[^"]*" id="%s">.*?</span>' % re.escape(el_id), re.S)
+    out, n = pat.subn('<span class="%s" id="%s">%s</span>' % (cls_attr, el_id, text), html, count=1)
+    if not n:
+        print(f"  ! flow span not found: {el_id}")
+    return out
+
+
+def set_flow_chart(html, el_id, svg):
+    pat = re.compile(r'(<div class="flow-chart" id="%s"[^>]*>).*?(</div>)' % re.escape(el_id), re.S)
+    out, n = pat.subn(lambda m: m.group(1) + svg + m.group(2), html, count=1)
+    if not n:
+        print(f"  ! flow chart not found: {el_id}")
+    return out
+
+
+def patch_flow(s, lang):
+    if not FLOW:
+        print("  ! flow-metrics.json not found — #market-flow static values kept")
+        return s
+    tx = FLOW_L10N[lang]
+    for key, short, unit in (("coinbase", "Cb", "pct"), ("kimchi", "Ki", "pct"), ("etf", "Etf", "usd")):
+        m = FLOW.get(key)
+        if not m or m.get("latest") is None:
+            continue
+        d = flow_desc(key, m, unit, tx)
+        s = set_flow_cls(s, "flow%sVal" % short, "flow-val", d["valcls"], d["val"])
+        s = set_flow_cls(s, "flow%sDelta" % short, "flow-delta", d["deltacls"], d["deltatxt"])
+        s = set_flow_cls(s, "flow%sTag" % short, "flow-tag", d["tagcls"], esc(d["tag"]))
+        s = set_span(s, "flow%sPrev" % short, esc(d["prev"]))
+        s = set_span(s, "flow%sNote" % short, esc(d["note"]))
+        s = set_span(s, "flow%sFoot" % short, esc(d["foot"]))
+        s = set_flow_chart(s, "flow%sChart" % short, flow_svg(m, unit, tx))
+    dates = [FLOW.get(k, {}).get("latestDate") for k in ("coinbase", "kimchi")]
+    dates = sorted(x for x in dates if x)
+    etf_date = (FLOW.get("etf") or {}).get("latestDate")
+    if dates:
+        txt = tx["asOf"].replace("{d}", flow_date(dates[-1], lang))
+        if etf_date:
+            txt += " · " + tx["etfDate"].replace("{e}", flow_date(etf_date, lang))
+        s = set_span(s, "flowAsOf", esc(txt))
+    return s
 
 
 def patch_bottom(path, lang):

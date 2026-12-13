@@ -18,6 +18,9 @@
   "Cycle position gauge across four zones: accumulation, neutral, sell review, overheated",
   "Timeline from the 4th to the 5th halving showing the last peak and where we are now",
   "Where the current price sits against the power law trend line and the Low support line",
+  "Coinbase premium over the last 30 days as daily bars — above zero means a premium, below zero a discount",
+  "Kimchi premium over the last 30 days as daily bars — above zero means Korea trades higher, below zero a reverse premium",
+  "Daily net flow of the US spot bitcoin ETFs over the last 30 trading days — above zero is a net inflow, below zero a net outflow",
   "Bitcoin power law rainbow chart with six time-shifted bands, halving lines and the projection to 2030",
   "Bitcoin price with the 200-week and 1,458-day moving averages and a heat strip of the price/200-week ratio",
   "Bitcoin Mayer Multiple with 0.8 cheap and 2.4 overheated bands",
@@ -160,17 +163,17 @@
   {
    "id": 27,
    "tag": "div",
-   "en": "<span id=\"cycDays\">967 days</span><em>cycle <b id=\"cycHalvingPct\">66%</b> done</em>"
+   "en": "<span id=\"cycDays\">968 days</span><em>cycle <b id=\"cycHalvingPct\">66%</b> done</em>"
   },
   {
    "id": 28,
    "tag": "div",
-   "en": "\n              <span class=\"cyc-tl-fill\" id=\"tlFill\" style=\"width:66.3%\"></span>\n              <span class=\"cyc-tl-tick\" style=\"left:0\"></span>\n              <span class=\"cyc-tl-tick is-peak\" id=\"tlPeakTick\" style=\"left:36.6%\"></span>\n              <span class=\"cyc-tl-now\" id=\"tlNow\" style=\"left:66.3%\"><b>Now</b></span>\n              <span class=\"cyc-tl-tick is-end\"></span>\n            "
+   "en": "\n              <span class=\"cyc-tl-fill\" id=\"tlFill\" style=\"width:66.4%\"></span>\n              <span class=\"cyc-tl-tick\" style=\"left:0\"></span>\n              <span class=\"cyc-tl-tick is-peak\" id=\"tlPeakTick\" style=\"left:36.6%\"></span>\n              <span class=\"cyc-tl-now\" id=\"tlNow\" style=\"left:66.4%\"><b>Now</b></span>\n              <span class=\"cyc-tl-tick is-end\"></span>\n            "
   },
   {
    "id": 29,
    "tag": "div",
-   "en": "\n              <span class=\"cyc-tl-lb is-start\">4th halving<em>Apr 20, 2024</em></span>\n              <span class=\"cyc-tl-lb is-peak\" id=\"tlPeakLb\" style=\"left:36.6%\">Last peak<em>Oct 6, 2025</em></span>\n              <span class=\"cyc-tl-lb is-now\" id=\"tlNowLb\" style=\"left:66.3%\">Now<em id=\"tlNowText\">967 days · 66%</em></span>\n              <span class=\"cyc-tl-lb is-end\">5th halving<em>May 16, 2028</em></span>\n            "
+   "en": "\n              <span class=\"cyc-tl-lb is-start\">4th halving<em>Apr 20, 2024</em></span>\n              <span class=\"cyc-tl-lb is-peak\" id=\"tlPeakLb\" style=\"left:36.6%\">Last peak<em>Oct 6, 2025</em></span>\n              <span class=\"cyc-tl-lb is-now\" id=\"tlNowLb\" style=\"left:66.4%\">Now<em id=\"tlNowText\">968 days · 66%</em></span>\n              <span class=\"cyc-tl-lb is-end\">5th halving<em>May 16, 2028</em></span>\n            "
   },
   {
    "id": 30,
@@ -180,7 +183,7 @@
   {
    "id": 31,
    "tag": "div",
-   "en": "\n            <span>Since the peak <b id=\"athDays\">433 days</b></span>\n            <span>Next halving <b>May 16, 2028</b></span>\n            <span>Left <b id=\"cycToHalving\">520 days</b></span>\n          "
+   "en": "\n            <span>Since the peak <b id=\"athDays\">434 days</b></span>\n            <span>Next halving <b>May 16, 2028</b></span>\n            <span>Left <b id=\"cycToHalving\">519 days</b></span>\n          "
   },
   {
    "id": 32,
@@ -235,510 +238,670 @@
   {
    "id": 42,
    "tag": "span",
-   "en": "01 · Power Law Rainbow"
+   "en": "Market Flow · 3 Live Flow Signals"
   },
   {
    "id": 43,
    "tag": "h2",
-   "en": "Power law rainbow — where price sits against its long-term model"
+   "en": "Who is buying right now — premiums &amp; ETF money"
   },
   {
    "id": 44,
    "tag": "p",
-   "en": "We fit a power law (a log-log regression on days since genesis) to every daily close, then move that same line forward and back in time to draw six bands, projected to the end of 2030 so you can see where the floor and the overheat line are heading."
+   "en": "Price tells you <b>how much</b>; flow tells you <b>who is paying up</b>. Green bars above the zero line mean a premium or net inflow, red bars below mean a discount or net outflow, and the thick bar on the right is the most recent day."
   },
   {
    "id": 45,
-   "tag": "div",
-   "en": "\n          <span class=\"cyc-band-chip\" id=\"bandChip\">Band: below Low</span>\n          <span class=\"cyc-band-sub\" id=\"bandChipSub\">0.32x the model · 0.68x the Low line</span>\n        "
+   "tag": "h3",
+   "en": "Coinbase premium"
   },
   {
    "id": 46,
-   "tag": "p",
-   "en": "\n          The bands are not copied from another site: we fit the power law regression to daily closes from 2010-07-18 to <span id=\"cycSrcDate\">Dec 12, 2026</span>\n          and move that same line <strong>9 · 27 · 45 · 63 · 81 months</strong> forward and back along the time axis. Low is the model moved 27 months back, and every band runs to the end of 2030.\n          The dashed vertical lines are halvings (2016.07.09 · 2020.05.11 · 2024.04.20 · 2028.05.16 est.). Current position: <strong id=\"sumBandPct\">—</strong>.\n        "
+   "tag": "span",
+   "en": "US exchange − global price"
   },
   {
    "id": 47,
    "tag": "span",
-   "en": "02 · Long-term Floor"
+   "en": "US buyers paying up"
   },
   {
    "id": 48,
-   "tag": "h2",
-   "en": "200-week MA &amp; 4-year SMA — distance from the long-term floor"
+   "tag": "div",
+   "en": "\n            <span class=\"flow-val is-up\" id=\"flowCbVal\">+0.14%</span>\n            <span class=\"flow-delta is-up\" id=\"flowCbDelta\">▲ +0.18%p</span>\n            <span class=\"flow-live\" id=\"flowCbLive\" hidden>live</span>\n          "
   },
   {
    "id": 49,
-   "tag": "p",
-   "en": "The 200-week (1,400-day) average acts as the four-year cycle's cost line, and the 1,458-day average as the cycle-length mean price. The further below them, the deeper the colour."
+   "tag": "div",
+   "en": "vs yesterday · −0.04% → +0.14%"
   },
   {
    "id": 50,
-   "tag": "h3",
-   "en": "Price · 200-week MA · 4-year SMA <span class=\"badge\" data-cyc-badge=\"ma200w\">0.69×</span>"
+   "tag": "div",
+   "en": "<svg viewBox=\"0 0 320 106\" width=\"100%\" height=\"106\" class=\"cyc-svg\" aria-hidden=\"true\" focusable=\"false\"><line x1=\"3\" y1=\"50.0\" x2=\"280.0\" y2=\"50.0\" stroke=\"rgba(148,163,184,.42)\" stroke-width=\"1\"/><rect class=\"flow-bar\" data-i=\"0\" x=\"4.8\" y=\"50.0\" width=\"5.7\" height=\"7.6\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"1\" x=\"14.0\" y=\"50.0\" width=\"5.7\" height=\"8.6\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"2\" x=\"23.2\" y=\"50.0\" width=\"5.7\" height=\"15.9\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"3\" x=\"32.5\" y=\"50.0\" width=\"5.7\" height=\"17.7\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"4\" x=\"41.7\" y=\"50.0\" width=\"5.7\" height=\"21.3\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"5\" x=\"50.9\" y=\"50.0\" width=\"5.7\" height=\"18.5\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"6\" x=\"60.2\" y=\"50.0\" width=\"5.7\" height=\"36.1\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"7\" x=\"69.4\" y=\"50.0\" width=\"5.7\" height=\"33.6\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"8\" x=\"78.6\" y=\"50.0\" width=\"5.7\" height=\"27.4\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"9\" x=\"87.9\" y=\"50.0\" width=\"5.7\" height=\"20.5\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"10\" x=\"97.1\" y=\"50.0\" width=\"5.7\" height=\"23.7\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"11\" x=\"106.3\" y=\"50.0\" width=\"5.7\" height=\"19.1\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"12\" x=\"115.6\" y=\"50.0\" width=\"5.7\" height=\"21.0\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"13\" x=\"124.8\" y=\"50.0\" width=\"5.7\" height=\"16.8\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"14\" x=\"134.0\" y=\"50.0\" width=\"5.7\" height=\"15.1\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"15\" x=\"143.3\" y=\"50.0\" width=\"5.7\" height=\"19.3\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"16\" x=\"152.5\" y=\"50.0\" width=\"5.7\" height=\"19.1\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"17\" x=\"161.7\" y=\"50.0\" width=\"5.7\" height=\"18.2\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"18\" x=\"171.0\" y=\"50.0\" width=\"5.7\" height=\"20.7\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"19\" x=\"180.2\" y=\"50.0\" width=\"5.7\" height=\"29.6\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"20\" x=\"189.4\" y=\"50.0\" width=\"5.7\" height=\"24.3\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"21\" x=\"198.7\" y=\"50.0\" width=\"5.7\" height=\"20.7\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"22\" x=\"207.9\" y=\"50.0\" width=\"5.7\" height=\"12.8\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"23\" x=\"217.1\" y=\"50.0\" width=\"5.7\" height=\"9.5\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"24\" x=\"226.4\" y=\"50.0\" width=\"5.7\" height=\"14.6\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"25\" x=\"235.6\" y=\"48.1\" width=\"5.7\" height=\"1.9\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"26\" x=\"244.8\" y=\"50.0\" width=\"5.7\" height=\"12.0\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"27\" x=\"254.1\" y=\"50.0\" width=\"5.7\" height=\"9.3\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"28\" x=\"263.3\" y=\"50.0\" width=\"5.7\" height=\"6.2\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"29\" x=\"272.5\" y=\"28.7\" width=\"5.7\" height=\"21.3\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".98\" stroke=\"#e8eef8\" stroke-width=\".85\"/><text x=\"284.0\" y=\"15\" fill=\"#6b7c93\" font-size=\"8.5\">+0.25%</text><text x=\"284.0\" y=\"59.0\" fill=\"#4b5a70\" font-size=\"8.5\">0</text><text x=\"284.0\" y=\"91\" fill=\"#6b7c93\" font-size=\"8.5\">−0.25%</text><text x=\"3\" y=\"103\" fill=\"#6b7c93\" font-size=\"9\">11.14</text><text x=\"280.0\" y=\"103\" text-anchor=\"end\" fill=\"#93a3b8\" font-size=\"9\" font-weight=\"700\">today</text></svg>"
   },
   {
    "id": 51,
-   "tag": "p",
-   "en": "The strip colours each month by <strong>price ÷ 200-week MA</strong>. Blue and green cells are months spent below the line."
+   "tag": "div",
+   "en": "30-day average −0.11%"
   },
   {
    "id": 52,
-   "tag": "h3",
-   "en": "Mayer Multiple <span class=\"badge\" data-cyc-badge=\"mayer\">0.68×</span>"
+   "tag": "p",
+   "en": "US institutions and individuals are paying more than the global price."
   },
   {
    "id": 53,
-   "tag": "p",
-   "en": "Price ÷ 200-day MA. Below 0.8 has marked cheap conditions, above 2.4 overheating. The chart runs from 2012 and the axis reaches 6x; early 2011 peaked at 12x outside the range."
+   "tag": "div",
+   "en": "5-day average −0.01% · 2 of 30 days at a premium"
   },
   {
    "id": 54,
-   "tag": "span",
-   "en": "03 · On-chain &amp; Moving Averages"
+   "tag": "h3",
+   "en": "Kimchi premium"
   },
   {
    "id": 55,
-   "tag": "h2",
-   "en": "MVRV Z-Score &amp; Pi Cycle Top"
+   "tag": "span",
+   "en": "Upbit KRW − FX-converted global price"
   },
   {
    "id": 56,
-   "tag": "p",
-   "en": "MVRV Z measures how far market value sits above realized value in units of standard deviation; Pi Cycle uses a crossover of two moving averages to flag tops."
+   "tag": "span",
+   "en": "Korean demand ahead"
   },
   {
    "id": 57,
-   "tag": "h3",
-   "en": "MVRV Z-Score <span class=\"badge\" data-cyc-badge=\"z\">-0.11</span>"
+   "tag": "div",
+   "en": "\n            <span class=\"flow-val is-up\" id=\"flowKiVal\">+1.76%</span>\n            <span class=\"flow-delta is-down\" id=\"flowKiDelta\">▼ −0.24%p</span>\n            <span class=\"flow-live\" id=\"flowKiLive\" hidden>live</span>\n          "
   },
   {
    "id": 58,
    "tag": "div",
-   "en": "\n            <span class=\"cyc-lg\"><i style=\"background:rgba(34,197,94,.75)\"></i>Below 0 · cheap (bottom zone)</span>\n            <span class=\"cyc-lg\"><i style=\"background:rgba(245,158,11,.85)\"></i>2-3 · sell review (trim)</span>\n            <span class=\"cyc-lg\"><i style=\"background:rgba(239,68,68,.8)\"></i>3+ · heavily overheated</span>\n            <span class=\"cyc-lg\"><i style=\"background:#4ade80;border-radius:50%\"></i>Lowest Z of each cycle</span>\n          "
+   "en": "vs yesterday · +2.00% → +1.76%"
   },
   {
    "id": 59,
-   "tag": "p",
-   "en": "\n            Market cap is CoinMetrics <span class=\"mono\">CapMrktCurUSD</span> and MVRV is <span class=\"mono\">CapMVRVCur</span>, so realized cap = market cap ÷ MVRV.\n            Z = (market cap − realized cap) ÷ the standard deviation of all daily market caps up to that day. Below 0 means the market trades under its average cost.\n          "
+   "tag": "div",
+   "en": "<svg viewBox=\"0 0 320 106\" width=\"100%\" height=\"106\" class=\"cyc-svg\" aria-hidden=\"true\" focusable=\"false\"><line x1=\"3\" y1=\"50.0\" x2=\"280.0\" y2=\"50.0\" stroke=\"rgba(148,163,184,.42)\" stroke-width=\"1\"/><rect class=\"flow-bar\" data-i=\"0\" x=\"4.8\" y=\"22.5\" width=\"5.7\" height=\"27.5\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"1\" x=\"14.0\" y=\"27.5\" width=\"5.7\" height=\"22.5\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"2\" x=\"23.2\" y=\"33.0\" width=\"5.7\" height=\"17.0\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"3\" x=\"32.5\" y=\"36.3\" width=\"5.7\" height=\"13.7\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"4\" x=\"41.7\" y=\"33.7\" width=\"5.7\" height=\"16.3\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"5\" x=\"50.9\" y=\"32.3\" width=\"5.7\" height=\"17.7\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"6\" x=\"60.2\" y=\"28.9\" width=\"5.7\" height=\"21.1\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"7\" x=\"69.4\" y=\"31.5\" width=\"5.7\" height=\"18.5\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"8\" x=\"78.6\" y=\"36.1\" width=\"5.7\" height=\"13.9\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"9\" x=\"87.9\" y=\"40.0\" width=\"5.7\" height=\"10.0\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"10\" x=\"97.1\" y=\"40.5\" width=\"5.7\" height=\"9.5\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"11\" x=\"106.3\" y=\"43.7\" width=\"5.7\" height=\"6.3\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"12\" x=\"115.6\" y=\"42.8\" width=\"5.7\" height=\"7.2\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"13\" x=\"124.8\" y=\"38.0\" width=\"5.7\" height=\"12.0\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"14\" x=\"134.0\" y=\"35.1\" width=\"5.7\" height=\"14.9\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"15\" x=\"143.3\" y=\"37.1\" width=\"5.7\" height=\"12.9\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"16\" x=\"152.5\" y=\"41.3\" width=\"5.7\" height=\"8.7\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"17\" x=\"161.7\" y=\"39.7\" width=\"5.7\" height=\"10.3\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"18\" x=\"171.0\" y=\"36.9\" width=\"5.7\" height=\"13.1\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"19\" x=\"180.2\" y=\"27.2\" width=\"5.7\" height=\"22.8\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"20\" x=\"189.4\" y=\"13.9\" width=\"5.7\" height=\"36.1\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"21\" x=\"198.7\" y=\"16.3\" width=\"5.7\" height=\"33.7\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"22\" x=\"207.9\" y=\"22.1\" width=\"5.7\" height=\"27.9\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"23\" x=\"217.1\" y=\"25.8\" width=\"5.7\" height=\"24.2\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"24\" x=\"226.4\" y=\"33.2\" width=\"5.7\" height=\"16.8\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"25\" x=\"235.6\" y=\"32.4\" width=\"5.7\" height=\"17.6\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"26\" x=\"244.8\" y=\"30.1\" width=\"5.7\" height=\"19.9\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"27\" x=\"254.1\" y=\"32.0\" width=\"5.7\" height=\"18.0\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"28\" x=\"263.3\" y=\"34.7\" width=\"5.7\" height=\"15.3\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"29\" x=\"272.5\" y=\"36.5\" width=\"5.7\" height=\"13.5\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".98\" stroke=\"#e8eef8\" stroke-width=\".85\"/><text x=\"284.0\" y=\"15\" fill=\"#6b7c93\" font-size=\"8.5\">+5.09%</text><text x=\"284.0\" y=\"59.0\" fill=\"#4b5a70\" font-size=\"8.5\">0</text><text x=\"284.0\" y=\"91\" fill=\"#6b7c93\" font-size=\"8.5\">−5.09%</text><text x=\"3\" y=\"103\" fill=\"#6b7c93\" font-size=\"9\">11.14</text><text x=\"280.0\" y=\"103\" text-anchor=\"end\" fill=\"#93a3b8\" font-size=\"9\" font-weight=\"700\">today</text></svg>"
   },
   {
    "id": 60,
-   "tag": "p",
-   "en": "\n            <strong>Below 0 (green)</strong> is the cheap, bottom-zone reading where market cap sits under realized cap; <strong>2 to 3 (orange)</strong> is the\n            <strong>sell-review</strong> band past cycles reached before their highs; <strong>3 and above (red)</strong> is strong overheating. Each green dot marks the day\n            with the lowest daily Z in that halving cycle (Jan 2015 -0.60 · Dec 2018 -0.49 · Nov 2022 -0.36 · Dec 2026 -0.29).\n          "
+   "tag": "div",
+   "en": "30-day average +2.26%"
   },
   {
    "id": 61,
-   "tag": "h3",
-   "en": "Pi Cycle Top <span class=\"badge\" data-cyc-badge=\"pi\">-49%</span>"
+   "tag": "p",
+   "en": "Korea is trading 1.8% above the FX-converted global price."
   },
   {
    "id": 62,
-   "tag": "p",
-   "en": "The 111-day MA crossing above 2× the 350-day MA is the top signal. It crossed up in Apr 2013, Dec 2013, Dec 2017 and Apr 2021 — the Apr 2013 cross came just before that year's April peak. Today the 111-day sits <strong id=\"sumPiSpread\">49%</strong> below 2× the 350-day."
+   "tag": "div",
+   "en": "5-day average +2.20% · 30-day high +4.72%"
   },
   {
    "id": 63,
-   "tag": "span",
-   "en": "04 · Cycle Track &amp; Sentiment"
+   "tag": "h3",
+   "en": "US spot ETF net flow"
   },
   {
    "id": 64,
-   "tag": "h2",
-   "en": "Halving cycle tracks &amp; the Fear &amp; Greed index"
+   "tag": "span",
+   "en": "daily total of 12 funds"
   },
   {
    "id": 65,
-   "tag": "p",
-   "en": "Each cycle starts at 1.0 on its halving day and is drawn as a price multiple by days elapsed, so you can see whether this cycle runs fast or slow — with market sentiment next to it."
+   "tag": "span",
+   "en": "2 days of outflows"
   },
   {
    "id": 66,
-   "tag": "h3",
-   "en": "Price multiple since each halving <span class=\"badge\">4th in progress</span>"
+   "tag": "div",
+   "en": "\n            <span class=\"flow-val is-down\" id=\"flowEtfVal\">−$197M</span>\n            <span class=\"flow-delta is-down\" id=\"flowEtfDelta\">▼ −$156M</span>\n          "
   },
   {
    "id": 67,
-   "tag": "p",
-   "en": "Vertical axis is the multiple of the halving-day price (log), horizontal axis is days since the halving. The 4th cycle runs to day <strong id=\"cycPos\">964</strong>."
+   "tag": "div",
+   "en": "vs yesterday · −$41M → −$197M"
   },
   {
    "id": 68,
-   "tag": "h3",
-   "en": "Fear &amp; Greed"
+   "tag": "div",
+   "en": "<svg viewBox=\"0 0 320 106\" width=\"100%\" height=\"106\" class=\"cyc-svg\" aria-hidden=\"true\" focusable=\"false\"><line x1=\"3\" y1=\"50.0\" x2=\"280.0\" y2=\"50.0\" stroke=\"rgba(148,163,184,.42)\" stroke-width=\"1\"/><rect class=\"flow-bar\" data-i=\"0\" x=\"4.8\" y=\"50.0\" width=\"5.7\" height=\"20.1\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"1\" x=\"14.0\" y=\"50.0\" width=\"5.7\" height=\"5.8\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"2\" x=\"23.2\" y=\"46.4\" width=\"5.7\" height=\"3.6\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"3\" x=\"32.5\" y=\"50.0\" width=\"5.7\" height=\"21.7\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"4\" x=\"41.7\" y=\"50.0\" width=\"5.7\" height=\"20.7\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"5\" x=\"50.9\" y=\"50.0\" width=\"5.7\" height=\"10.0\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"6\" x=\"60.2\" y=\"50.0\" width=\"5.7\" height=\"4.8\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"7\" x=\"69.4\" y=\"50.0\" width=\"5.7\" height=\"15.1\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"8\" x=\"78.6\" y=\"50.0\" width=\"5.7\" height=\"14.3\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"9\" x=\"87.9\" y=\"50.0\" width=\"5.7\" height=\"9.4\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"10\" x=\"97.1\" y=\"48.7\" width=\"5.7\" height=\"1.3\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"11\" x=\"106.3\" y=\"50.0\" width=\"5.7\" height=\"11.9\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"12\" x=\"115.6\" y=\"50.0\" width=\"5.7\" height=\"15.5\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"13\" x=\"124.8\" y=\"50.0\" width=\"5.7\" height=\"29.4\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"14\" x=\"134.0\" y=\"50.0\" width=\"5.7\" height=\"33.8\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"15\" x=\"143.3\" y=\"50.0\" width=\"5.7\" height=\"28.7\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"16\" x=\"152.5\" y=\"50.0\" width=\"5.7\" height=\"11.7\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"17\" x=\"161.7\" y=\"50.0\" width=\"5.7\" height=\"22.4\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"18\" x=\"171.0\" y=\"50.0\" width=\"5.7\" height=\"1.3\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"19\" x=\"180.2\" y=\"50.0\" width=\"5.7\" height=\"19.5\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"20\" x=\"189.4\" y=\"50.0\" width=\"5.7\" height=\"21.4\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"21\" x=\"198.7\" y=\"50.0\" width=\"5.7\" height=\"15.9\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"22\" x=\"207.9\" y=\"40.4\" width=\"5.7\" height=\"9.6\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"23\" x=\"217.1\" y=\"50.0\" width=\"5.7\" height=\"36.1\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"24\" x=\"226.4\" y=\"50.0\" width=\"5.7\" height=\"27.0\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"25\" x=\"235.6\" y=\"39.2\" width=\"5.7\" height=\"10.8\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"26\" x=\"244.8\" y=\"28.9\" width=\"5.7\" height=\"21.1\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"27\" x=\"254.1\" y=\"41.1\" width=\"5.7\" height=\"8.9\" rx=\"1.1\" fill=\"#22c55e\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"28\" x=\"263.3\" y=\"50.0\" width=\"5.7\" height=\"2.1\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".7\"/><rect class=\"flow-bar\" data-i=\"29\" x=\"272.5\" y=\"50.0\" width=\"5.7\" height=\"9.9\" rx=\"1.1\" fill=\"#ef4444\" fill-opacity=\".98\" stroke=\"#e8eef8\" stroke-width=\".85\"/><text x=\"284.0\" y=\"15\" fill=\"#6b7c93\" font-size=\"8.5\">+$773M</text><text x=\"284.0\" y=\"59.0\" fill=\"#4b5a70\" font-size=\"8.5\">0</text><text x=\"284.0\" y=\"91\" fill=\"#6b7c93\" font-size=\"8.5\">−$773M</text><text x=\"3\" y=\"103\" fill=\"#6b7c93\" font-size=\"9\">11.02</text><text x=\"280.0\" y=\"103\" text-anchor=\"end\" fill=\"#93a3b8\" font-size=\"9\" font-weight=\"700\">12.11</text></svg>"
   },
   {
    "id": 69,
-   "tag": "p",
-   "en": "0 (extreme fear) to 100 (extreme greed), published daily by alternative.me."
+   "tag": "div",
+   "en": "30-day average −$233M"
   },
   {
    "id": 70,
-   "tag": "a",
-   "en": "How to read it →"
+   "tag": "p",
+   "en": "+$571M net inflow over the last 5 trading days — fund money is coming back in."
   },
   {
    "id": 71,
-   "tag": "span",
-   "en": "How to Read"
+   "tag": "div",
+   "en": "30-day total −$7.0B · 6 of 30 days net inflows"
   },
   {
    "id": 72,
-   "tag": "h2",
-   "en": "Reading six charts together"
+   "tag": "div",
+   "en": "\n        <span class=\"cyc-lg\"><i style=\"background:rgba(34,197,94,.85)\"></i>above zero · premium / net inflow</span>\n        <span class=\"cyc-lg\"><i style=\"background:rgba(239,68,68,.85)\"></i>below zero · discount / net outflow</span>\n        <span class=\"cyc-lg\"><i class=\"flow-last-i\"></i>thick bar on the right = most recent day</span>\n      "
   },
   {
    "id": 73,
    "tag": "p",
-   "en": "No single indicator confirms a bottom or a top. The point is to see whether different methods point the same way."
+   "en": "\n        Sources — Coinbase and Binance daily closes (UTC days), Upbit KRW daily closes × the USD/KRW rate (Frankfurter), and the daily total of the 12 US spot bitcoin funds (SecretSatoshis Report Library).\n        ETF values follow US trading days. <span id=\"flowAsOf\">as of Dec 13, 2026 · ETF Dec 11, 2026</span> · refreshed every 6 hours\n      "
   },
   {
    "id": 74,
-   "tag": "a",
-   "en": "All 25 guides →"
+   "tag": "span",
+   "en": "01 · Power Law Rainbow"
   },
   {
    "id": 75,
-   "tag": "h3",
-   "en": "① Price-based"
+   "tag": "h2",
+   "en": "Power law rainbow — where price sits against its long-term model"
   },
   {
    "id": 76,
    "tag": "p",
-   "en": "The power law rainbow, 200-week, Mayer and Pi Cycle use only price and averages. They react fast, but go blunt when the same condition persists. <a href=\"/en/guides/200-week-moving-average.html\">200-week guide →</a>"
+   "en": "We fit a power law (a log-log regression on days since genesis) to every daily close, then move that same line forward and back in time to draw six bands, projected to the end of 2030 so you can see where the floor and the overheat line are heading."
   },
   {
    "id": 77,
-   "tag": "h3",
-   "en": "② On-chain"
+   "tag": "div",
+   "en": "\n          <span class=\"cyc-band-chip\" id=\"bandChip\">Band: below Low</span>\n          <span class=\"cyc-band-sub\" id=\"bandChipSub\">0.32x the model · 0.68x the Low line</span>\n        "
   },
   {
    "id": 78,
    "tag": "p",
-   "en": "MVRV Z looks at the market's unrealized profit and loss. The same price gives a different value when the cost basis differs. <a href=\"/en/guides/mvrv-z-score.html\">MVRV Z guide →</a>"
+   "en": "\n          The bands are not copied from another site: we fit the power law regression to daily closes from 2010-07-18 to <span id=\"cycSrcDate\">Dec 12, 2026</span>\n          and move that same line <strong>9 · 27 · 45 · 63 · 81 months</strong> forward and back along the time axis. Low is the model moved 27 months back, and every band runs to the end of 2030.\n          The dashed vertical lines are halvings (2016.07.09 · 2020.05.11 · 2024.04.20 · 2028.05.16 est.). Current position: <strong id=\"sumBandPct\">—</strong>.\n        "
   },
   {
    "id": 79,
-   "tag": "h3",
-   "en": "③ Time and mood"
+   "tag": "span",
+   "en": "02 · Long-term Floor"
   },
   {
    "id": 80,
-   "tag": "p",
-   "en": "Halving tracks show cycle length, Fear &amp; Greed shows the crowd. Even good indicators can precede a sell-off when sentiment is hot. <a href=\"/en/guides/halving-cycle-timing.html\">Halving timing guide →</a>"
+   "tag": "h2",
+   "en": "200-week MA &amp; 4-year SMA — distance from the long-term floor"
   },
   {
    "id": 81,
    "tag": "p",
-   "en": "\n        Sources: price, market cap and MVRV from the CoinMetrics Community API (free); Fear &amp; Greed from alternative.me; live quotes from CoinGecko.\n        Indicators are computed on daily closes and charts sample every 7 days. Formulas are listed in <a href=\"/en/about.html#sources\">data sources</a>.\n      "
+   "en": "The 200-week (1,400-day) average acts as the four-year cycle's cost line, and the 1,458-day average as the cycle-length mean price. The further below them, the deeper the colour."
   },
   {
    "id": 82,
-   "tag": "span",
-   "en": "Bottom Dashboard"
+   "tag": "h3",
+   "en": "Price · 200-week MA · 4-year SMA <span class=\"badge\" data-cyc-badge=\"ma200w\">0.69×</span>"
   },
   {
    "id": 83,
-   "tag": "h2",
-   "en": "To check a bottom with indicators"
+   "tag": "p",
+   "en": "The strip colours each month by <strong>price ÷ 200-week MA</strong>. Blue and green cells are months spent below the line."
   },
   {
    "id": 84,
-   "tag": "p",
-   "en": "Bottom similarity score 0-100, eight indicators, past lows overlaid, MDD and Fibonacci calculators on one screen."
+   "tag": "h3",
+   "en": "Mayer Multiple <span class=\"badge\" data-cyc-badge=\"mayer\">0.68×</span>"
   },
   {
    "id": 85,
-   "tag": "a",
-   "en": "Bottom dashboard →"
+   "tag": "p",
+   "en": "Price ÷ 200-day MA. Below 0.8 has marked cheap conditions, above 2.4 overheating. The chart runs from 2012 and the axis reaches 6x; early 2011 peaked at 12x outside the range."
   },
   {
    "id": 86,
    "tag": "span",
-   "en": "Peak Dashboard"
+   "en": "03 · On-chain &amp; Moving Averages"
   },
   {
    "id": 87,
    "tag": "h2",
-   "en": "To check whether this is a top"
+   "en": "MVRV Z-Score &amp; Pi Cycle Top"
   },
   {
    "id": 88,
    "tag": "p",
-   "en": "Heat score 0-100 from seven indicators, a profit-taking simulator and a gold × BTC lag analysis."
+   "en": "MVRV Z measures how far market value sits above realized value in units of standard deviation; Pi Cycle uses a crossover of two moving averages to flag tops."
   },
   {
    "id": 89,
-   "tag": "a",
-   "en": "Peak dashboard →"
+   "tag": "h3",
+   "en": "MVRV Z-Score <span class=\"badge\" data-cyc-badge=\"z\">-0.11</span>"
   },
   {
    "id": 90,
-   "tag": "span",
-   "en": "05 · Guides"
+   "tag": "div",
+   "en": "\n            <span class=\"cyc-lg\"><i style=\"background:rgba(34,197,94,.75)\"></i>Below 0 · cheap (bottom zone)</span>\n            <span class=\"cyc-lg\"><i style=\"background:rgba(245,158,11,.85)\"></i>2-3 · sell review (trim)</span>\n            <span class=\"cyc-lg\"><i style=\"background:rgba(239,68,68,.8)\"></i>3+ · heavily overheated</span>\n            <span class=\"cyc-lg\"><i style=\"background:#4ade80;border-radius:50%\"></i>Lowest Z of each cycle</span>\n          "
   },
   {
    "id": 91,
-   "tag": "h2",
-   "en": "Guides to read with the charts"
+   "tag": "p",
+   "en": "\n            Market cap is CoinMetrics <span class=\"mono\">CapMrktCurUSD</span> and MVRV is <span class=\"mono\">CapMVRVCur</span>, so realized cap = market cap ÷ MVRV.\n            Z = (market cap − realized cap) ÷ the standard deviation of all daily market caps up to that day. Below 0 means the market trades under its average cost.\n          "
   },
   {
    "id": 92,
    "tag": "p",
-   "en": "The maths and the limits behind each graph."
+   "en": "\n            <strong>Below 0 (green)</strong> is the cheap, bottom-zone reading where market cap sits under realized cap; <strong>2 to 3 (orange)</strong> is the\n            <strong>sell-review</strong> band past cycles reached before their highs; <strong>3 and above (red)</strong> is strong overheating. Each green dot marks the day\n            with the lowest daily Z in that halving cycle (Jan 2015 -0.60 · Dec 2018 -0.49 · Nov 2022 -0.36 · Dec 2026 -0.29).\n          "
   },
   {
    "id": 93,
-   "tag": "a",
-   "en": "All guides →"
+   "tag": "h3",
+   "en": "Pi Cycle Top <span class=\"badge\" data-cyc-badge=\"pi\">-49%</span>"
   },
   {
    "id": 94,
-   "tag": "span",
-   "en": "GUIDE"
+   "tag": "p",
+   "en": "The 111-day MA crossing above 2× the 350-day MA is the top signal. It crossed up in Apr 2013, Dec 2013, Dec 2017 and Apr 2021 — the Apr 2013 cross came just before that year's April peak. Today the 111-day sits <strong id=\"sumPiSpread\">49%</strong> below 2× the 350-day."
   },
   {
    "id": 95,
-   "tag": "h3",
-   "en": "The 200-week moving average and the cycle floor"
+   "tag": "span",
+   "en": "04 · Cycle Track &amp; Sentiment"
   },
   {
    "id": 96,
-   "tag": "p",
-   "en": "Why the 1,400-day line is treated as the long-term floor, and every break below it."
+   "tag": "h2",
+   "en": "Halving cycle tracks &amp; the Fear &amp; Greed index"
   },
   {
    "id": 97,
-   "tag": "span",
-   "en": "9 min · 2026.12.10"
+   "tag": "p",
+   "en": "Each cycle starts at 1.0 on its halving day and is drawn as a price multiple by days elapsed, so you can see whether this cycle runs fast or slow — with market sentiment next to it."
   },
   {
    "id": 98,
-   "tag": "span",
-   "en": "GUIDE"
+   "tag": "h3",
+   "en": "Price multiple since each halving <span class=\"badge\">4th in progress</span>"
   },
   {
    "id": 99,
-   "tag": "h3",
-   "en": "MVRV Z-Score: formula and zones"
+   "tag": "p",
+   "en": "Vertical axis is the multiple of the halving-day price (log), horizontal axis is days since the halving. The 4th cycle runs to day <strong id=\"cycPos\">964</strong>."
   },
   {
    "id": 100,
-   "tag": "p",
-   "en": "Why market cap minus realized cap is divided by a standard deviation, and its limits."
+   "tag": "h3",
+   "en": "Fear &amp; Greed"
   },
   {
    "id": 101,
-   "tag": "span",
-   "en": "8 min · 2026.12.10"
+   "tag": "p",
+   "en": "0 (extreme fear) to 100 (extreme greed), published daily by alternative.me."
   },
   {
    "id": 102,
-   "tag": "span",
-   "en": "GUIDE"
+   "tag": "a",
+   "en": "How to read it →"
   },
   {
    "id": 103,
-   "tag": "h3",
-   "en": "The Pi Cycle formula and its limits"
+   "tag": "span",
+   "en": "How to Read"
   },
   {
    "id": 104,
-   "tag": "p",
-   "en": "How close the 111/350-day crossover came to past tops, checked against actual dates."
+   "tag": "h2",
+   "en": "Reading six charts together"
   },
   {
    "id": 105,
-   "tag": "span",
-   "en": "7 min · 2026.12.10"
+   "tag": "p",
+   "en": "No single indicator confirms a bottom or a top. The point is to see whether different methods point the same way."
   },
   {
    "id": 106,
-   "tag": "span",
-   "en": "GUIDE"
+   "tag": "a",
+   "en": "All 25 guides →"
   },
   {
    "id": 107,
    "tag": "h3",
-   "en": "How to read the Fear &amp; Greed index"
+   "en": "① Price-based"
   },
   {
    "id": 108,
    "tag": "p",
-   "en": "What the 0-100 number is built from, and why extreme fear is not a bottom."
+   "en": "The power law rainbow, 200-week, Mayer and Pi Cycle use only price and averages. They react fast, but go blunt when the same condition persists. <a href=\"/en/guides/200-week-moving-average.html\">200-week guide →</a>"
   },
   {
    "id": 109,
-   "tag": "span",
-   "en": "8 min · 2026.12.10"
+   "tag": "h3",
+   "en": "② On-chain"
   },
   {
    "id": 110,
-   "tag": "span",
-   "en": "FAQ"
+   "tag": "p",
+   "en": "MVRV Z looks at the market's unrealized profit and loss. The same price gives a different value when the cost basis differs. <a href=\"/en/guides/mvrv-z-score.html\">MVRV Z guide →</a>"
   },
   {
    "id": 111,
-   "tag": "h2",
-   "en": "Frequently asked"
+   "tag": "h3",
+   "en": "③ Time and mood"
   },
   {
    "id": 112,
-   "tag": "h3",
-   "en": "How do I read the power law rainbow chart?"
+   "tag": "p",
+   "en": "Halving tracks show cycle length, Fear &amp; Greed shows the crowd. Even good indicators can precede a sell-off when sentiment is hot. <a href=\"/en/guides/halving-cycle-timing.html\">Halving timing guide →</a>"
   },
   {
    "id": 113,
    "tag": "p",
-   "en": "Time on the horizontal axis, log price on the vertical. The power law regression runs through the middle, and each band is that same line moved 18 months further forward or back. The lower purple band and the Low line mean price is below the long-term model; the orange and red bands are where price ran ahead of it. The bands extend to 2030, but none of it forecasts price."
+   "en": "\n        Sources: price, market cap and MVRV from the CoinMetrics Community API (free); Fear &amp; Greed from alternative.me; live quotes from CoinGecko.\n        Indicators are computed on daily closes and charts sample every 7 days. Formulas are listed in <a href=\"/en/about.html#sources\">data sources</a>.\n      "
   },
   {
    "id": 114,
-   "tag": "h3",
-   "en": "What does a negative MVRV Z-Score mean?"
+   "tag": "span",
+   "en": "Bottom Dashboard"
   },
   {
    "id": 115,
-   "tag": "p",
-   "en": "Market cap is below realized cap, so the market trades under its average cost basis. Past cycles went negative near their lows, but the time spent there varied. On the upper side, 2 to 3 is the band where past cycles saw selling reviewed, and 3 and above marks strong overheating."
+   "tag": "h2",
+   "en": "To check a bottom with indicators"
   },
   {
    "id": 116,
-   "tag": "h3",
-   "en": "What is the Pi Cycle top signal?"
+   "tag": "p",
+   "en": "Bottom similarity score 0-100, eight indicators, past lows overlaid, MDD and Fibonacci calculators on one screen."
   },
   {
    "id": 117,
-   "tag": "p",
-   "en": "The 111-day average crossing above twice the 350-day average. It appeared in Apr 2013, Dec 2013, Dec 2017 and Apr 2021, most near a cycle high. Some tops passed without it."
+   "tag": "a",
+   "en": "Bottom dashboard →"
   },
   {
    "id": 118,
-   "tag": "h3",
-   "en": "What does trading below the 200-week MA mean?"
+   "tag": "span",
+   "en": "Peak Dashboard"
   },
   {
    "id": 119,
-   "tag": "p",
-   "en": "Price is below the 1,400-day cost line. Past breaks were brief and mostly near cycle lows, but this cycle has stayed below longer, so it cannot time a bottom."
+   "tag": "h2",
+   "en": "To check whether this is a top"
   },
   {
    "id": 120,
-   "tag": "h3",
-   "en": "What is the Fear & Greed Index today?"
+   "tag": "p",
+   "en": "Heat score 0-100 from seven indicators, a profit-taking simulator and a gold × BTC lag analysis."
   },
   {
    "id": 121,
-   "tag": "p",
-   "en": "\n            The tile at the top reads the Fear & Greed Index from alternative.me each time the page opens. 0–24 extreme fear, 25–49 fear, 50–74 greed, 75–100 extreme greed — read it together with whether the other indicators point the same way.\n          "
+   "tag": "a",
+   "en": "Peak dashboard →"
   },
   {
    "id": 122,
-   "tag": "div",
-   "en": "\n      <strong>Not investment advice</strong> — every figure and article on this site is for information only and is not a recommendation to buy or sell.\n      On-chain data comes from the CoinMetrics Community API and live quotes from the CoinGecko public API; when a live call fails the last confirmed value is shown.\n      Crypto assets can lose their entire value; decisions and their consequences are the investor's own.\n      <a href=\"/en/about.html#disclaimer\">Full disclaimer</a>\n    "
+   "tag": "span",
+   "en": "05 · Guides"
   },
   {
    "id": 123,
-   "tag": "a",
-   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+   "tag": "h2",
+   "en": "Guides to read with the charts"
   },
   {
    "id": 124,
    "tag": "p",
-   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+   "en": "The maths and the limits behind each graph."
   },
   {
    "id": 125,
+   "tag": "a",
+   "en": "All guides →"
+  },
+  {
+   "id": 126,
+   "tag": "span",
+   "en": "GUIDE"
+  },
+  {
+   "id": 127,
+   "tag": "h3",
+   "en": "The 200-week moving average and the cycle floor"
+  },
+  {
+   "id": 128,
+   "tag": "p",
+   "en": "Why the 1,400-day line is treated as the long-term floor, and every break below it."
+  },
+  {
+   "id": 129,
+   "tag": "span",
+   "en": "9 min · 2026.12.10"
+  },
+  {
+   "id": 130,
+   "tag": "span",
+   "en": "GUIDE"
+  },
+  {
+   "id": 131,
+   "tag": "h3",
+   "en": "MVRV Z-Score: formula and zones"
+  },
+  {
+   "id": 132,
+   "tag": "p",
+   "en": "Why market cap minus realized cap is divided by a standard deviation, and its limits."
+  },
+  {
+   "id": 133,
+   "tag": "span",
+   "en": "8 min · 2026.12.10"
+  },
+  {
+   "id": 134,
+   "tag": "span",
+   "en": "GUIDE"
+  },
+  {
+   "id": 135,
+   "tag": "h3",
+   "en": "The Pi Cycle formula and its limits"
+  },
+  {
+   "id": 136,
+   "tag": "p",
+   "en": "How close the 111/350-day crossover came to past tops, checked against actual dates."
+  },
+  {
+   "id": 137,
+   "tag": "span",
+   "en": "7 min · 2026.12.10"
+  },
+  {
+   "id": 138,
+   "tag": "span",
+   "en": "GUIDE"
+  },
+  {
+   "id": 139,
+   "tag": "h3",
+   "en": "How to read the Fear &amp; Greed index"
+  },
+  {
+   "id": 140,
+   "tag": "p",
+   "en": "What the 0-100 number is built from, and why extreme fear is not a bottom."
+  },
+  {
+   "id": 141,
+   "tag": "span",
+   "en": "8 min · 2026.12.10"
+  },
+  {
+   "id": 142,
+   "tag": "span",
+   "en": "FAQ"
+  },
+  {
+   "id": 143,
+   "tag": "h2",
+   "en": "Frequently asked"
+  },
+  {
+   "id": 144,
+   "tag": "h3",
+   "en": "How do I read the power law rainbow chart?"
+  },
+  {
+   "id": 145,
+   "tag": "p",
+   "en": "Time on the horizontal axis, log price on the vertical. The power law regression runs through the middle, and each band is that same line moved 18 months further forward or back. The lower purple band and the Low line mean price is below the long-term model; the orange and red bands are where price ran ahead of it. The bands extend to 2030, but none of it forecasts price."
+  },
+  {
+   "id": 146,
+   "tag": "h3",
+   "en": "What does a negative MVRV Z-Score mean?"
+  },
+  {
+   "id": 147,
+   "tag": "p",
+   "en": "Market cap is below realized cap, so the market trades under its average cost basis. Past cycles went negative near their lows, but the time spent there varied. On the upper side, 2 to 3 is the band where past cycles saw selling reviewed, and 3 and above marks strong overheating."
+  },
+  {
+   "id": 148,
+   "tag": "h3",
+   "en": "What is the Pi Cycle top signal?"
+  },
+  {
+   "id": 149,
+   "tag": "p",
+   "en": "The 111-day average crossing above twice the 350-day average. It appeared in Apr 2013, Dec 2013, Dec 2017 and Apr 2021, most near a cycle high. Some tops passed without it."
+  },
+  {
+   "id": 150,
+   "tag": "h3",
+   "en": "What does trading below the 200-week MA mean?"
+  },
+  {
+   "id": 151,
+   "tag": "p",
+   "en": "Price is below the 1,400-day cost line. Past breaks were brief and mostly near cycle lows, but this cycle has stayed below longer, so it cannot time a bottom."
+  },
+  {
+   "id": 152,
+   "tag": "h3",
+   "en": "What is the Fear & Greed Index today?"
+  },
+  {
+   "id": 153,
+   "tag": "p",
+   "en": "\n            The tile at the top reads the Fear & Greed Index from alternative.me each time the page opens. 0–24 extreme fear, 25–49 fear, 50–74 greed, 75–100 extreme greed — read it together with whether the other indicators point the same way.\n          "
+  },
+  {
+   "id": 154,
+   "tag": "div",
+   "en": "\n      <strong>Not investment advice</strong> — every figure and article on this site is for information only and is not a recommendation to buy or sell.\n      On-chain data comes from the CoinMetrics Community API and live quotes from the CoinGecko public API; when a live call fails the last confirmed value is shown.\n      Crypto assets can lose their entire value; decisions and their consequences are the investor's own.\n      <a href=\"/en/about.html#disclaimer\">Full disclaimer</a>\n    "
+  },
+  {
+   "id": 155,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 156,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 157,
    "tag": "h4",
    "en": "Tools"
   },
   {
-   "id": 126,
+   "id": 158,
    "tag": "li",
    "en": "<a href=\"/en/bottom.html\">Bottom dashboard</a>"
   },
   {
-   "id": 127,
+   "id": 159,
    "tag": "li",
    "en": "<a href=\"/en/peak.html\">Peak dashboard</a>"
   },
   {
-   "id": 128,
+   "id": 160,
    "tag": "li",
    "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
   },
   {
-   "id": 129,
+   "id": 161,
    "tag": "li",
    "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
   },
   {
-   "id": 130,
+   "id": 162,
    "tag": "li",
    "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
   },
   {
-   "id": 131,
+   "id": 163,
    "tag": "li",
    "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
   },
   {
-   "id": 132,
+   "id": 164,
    "tag": "li",
    "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
   },
   {
-   "id": 133,
+   "id": 165,
    "tag": "li",
    "en": "<a href=\"/en/bottom.html#bottom-score\">Bottom similarity score</a>"
   },
   {
-   "id": 134,
+   "id": 166,
    "tag": "li",
    "en": "<a href=\"/en/bottom.html#mdd\">Drawdown calculator</a>"
   },
   {
-   "id": 135,
+   "id": 167,
    "tag": "li",
    "en": "<a href=\"/en/bottom.html#fibonacci\">Fibonacci calculator</a>"
   },
   {
-   "id": 136,
+   "id": 168,
    "tag": "li",
    "en": "<a href=\"/en/bottom.html#bottom-breakdown\">Compare with past lows</a>"
   },
   {
-   "id": 137,
+   "id": 169,
    "tag": "h4",
    "en": "Site"
   },
   {
-   "id": 138,
+   "id": 170,
    "tag": "li",
    "en": "<a href=\"/en/guides/\">Guides</a>"
   },
   {
-   "id": 139,
+   "id": 171,
    "tag": "li",
    "en": "<a href=\"/en/about.html\">About &amp; data sources</a>"
   },
   {
-   "id": 140,
+   "id": 172,
    "tag": "li",
    "en": "<a href=\"/contact.html\">Contact</a>"
   },
   {
-   "id": 141,
+   "id": 173,
    "tag": "li",
    "en": "<a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a>"
   },
   {
-   "id": 142,
+   "id": 174,
    "tag": "p",
    "en": "\n      For information only; not investment advice. Displayed prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
   },
   {
-   "id": 143,
+   "id": 175,
    "tag": "div",
    "en": "\n      <span>Data: CoinMetrics Community API · CoinGecko · alternative.me</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">About</a></span>\n    "
   }

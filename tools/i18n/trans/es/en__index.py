@@ -139,6 +139,35 @@ PAGE = {
     "<a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a>": "<a href=\"/en/privacy.html\">Privacidad</a> · <a href=\"/en/terms.html\">Términos</a>",
     "For information only; not investment advice. Displayed prices may be delayed or inaccurate. © <span data-year>2026</span> BT Cycle. All rights reserved.": "Solo información; no es asesoramiento de inversión. Los precios mostrados pueden ir con retraso o ser inexactos. © <span data-year>2026</span> BT Cycle. Todos los derechos reservados.",
     "<span>Data: CoinMetrics Community API · CoinGecko · alternative.me</span> <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">About</a></span>": "<span>Datos: API Community de CoinMetrics · CoinGecko · alternative.me</span> <span><a href=\"/en/privacy.html\">Privacidad</a> · <a href=\"/en/terms.html\">Términos</a> · <a href=\"/en/about.html\">Acerca de</a></span>",
+    "Market Flow · 3 Live Flow Signals": """Market Flow · 3 señales de flujo""",
+    "Who is buying right now — premiums &amp; ETF money": """Quién compra ahora — primas y dinero de los ETF""",
+    "Price tells you <b>how much</b>; flow tells you <b>who is paying up</b>. Green bars above the zero line mean a premium or net inflow, red bars below mean a discount or net outflow, and the thick bar on the right is the most recent day.": """El precio dice <b>cuánto</b>; el flujo dice <b>quién paga más</b>. Las barras verdes sobre la línea cero son prima o entrada neta, las rojas por debajo son descuento o salida neta, y la barra gruesa de la derecha es el día más reciente.""",
+    "Coinbase premium": """Prima de Coinbase""",
+    "US exchange − global price": """Bolsa de EE. UU. − precio global""",
+    "US buyers paying up": """Compradores de EE. UU. pagan más""",
+    "Korean demand ahead": """Demanda coreana por delante""",
+    "vs yesterday · −0.04% → +0.14%": """vs ayer · −0.04% → +0.14%""",
+    "30-day average −0.11%": """Media de 30 días −0.11%""",
+    "US institutions and individuals are paying more than the global price.": """Las instituciones y los particulares de EE. UU. pagan más que el precio global.""",
+    "5-day average −0.01% · 2 of 30 days at a premium": """Media de 5 días −0.01% · 2 de 30 días con prima""",
+    "Kimchi premium": """Prima kimchi""",
+    "Upbit KRW − FX-converted global price": """Upbit KRW − precio global convertido""",
+    "vs yesterday · +2.00% → +1.76%": """vs ayer · +2.00% → +1.76%""",
+    "30-day average +2.26%": """Media de 30 días +2.26%""",
+    "Korea is trading 1.8% above the FX-converted global price.": """Corea cotiza 1.8% por encima del precio global convertido.""",
+    "5-day average +2.20% · 30-day high +4.72%": """Media de 5 días +2.20% · máximo de 30 días +4.72%""",
+    "US spot ETF net flow": """Entrada neta de ETF spot de EE. UU.""",
+    "daily total of 12 funds": """total diario de 12 fondos""",
+    "2 days of outflows": """2 días de salidas""",
+    "vs yesterday · −$41M → −$197M": """vs ayer · −$41M → −$197M""",
+    "30-day average −$233M": """Media de 30 días −$233M""",
+    "+$571M net inflow over the last 5 trading days — fund money is coming back in.": """+$571M de entrada neta en los últimos 5 días de negociación: el dinero de los fondos vuelve.""",
+    "30-day total −$7.0B · 6 of 30 days net inflows": """Total de 30 días −$7.0B · 6 de 30 días con entrada""",
+    "<span class=\"cyc-lg\"><i style=\"background:rgba(34,197,94,.85)\"></i>above zero · premium / net inflow</span> <span class=\"cyc-lg\"><i style=\"background:rgba(239,68,68,.85)\"></i>below zero · discount / net outflow</span> <span class=\"cyc-lg\"><i class=\"flow-last-i\"></i>thick bar on the right = most recent day</span>": """<span class="cyc-lg"><i style="background:rgba(34,197,94,.85)"></i>sobre cero · prima / entrada neta</span>
+<span class="cyc-lg"><i style="background:rgba(239,68,68,.85)"></i>bajo cero · descuento / salida neta</span>
+<span class="cyc-lg"><i class="flow-last-i"></i>barra gruesa a la derecha = día más reciente</span>""",
+    "Sources — Coinbase and Binance daily closes (UTC days), Upbit KRW daily closes × the USD/KRW rate (Frankfurter), and the daily total of the 12 US spot bitcoin funds (SecretSatoshis Report Library). ETF values follow US trading days. <span id=\"flowAsOf\">as of Dec 13, 2026 · ETF Dec 11, 2026</span> · refreshed every 6 hours": """Fuentes — cierres diarios de Coinbase y Binance (días UTC), cierres en KRW de Upbit × tipo USD/KRW (Frankfurter) y el total diario de los 12 fondos spot de bitcoin de EE. UU. (SecretSatoshis Report Library).
+        Los valores de ETF siguen los días de negociación de EE. UU. <span id="flowAsOf">al 13 dic 2026 · ETF 11 dic 2026</span> · se actualiza cada 6 horas""",
 }
 
 ATTRS = {
@@ -166,3 +195,5 @@ LD = {
     "What does trading below the 200-week moving average mean?": "¿Qué significa cotizar por debajo de la media móvil de 200 semanas?",
     "The 200-week (1,400-day) average works as the long-term cost line of the four-year cycle. Price stayed below it only briefly in 2015, 2018-2019, March 2020 and 2022, mostly near cycle lows. This cycle has stayed below it longer, so it cannot be used to time a bottom.": "La media de 200 semanas (1.400 días) funciona como línea de coste de largo plazo del ciclo de cuatro años. El precio se quedó por debajo solo brevemente en 2015, 2018-2019, marzo de 2020 y 2022, casi siempre cerca de mínimos de ciclo. Este ciclo se ha quedado por debajo más tiempo, así que no sirve para medir un suelo.",
 }
+
+ALLOW = {"live"}

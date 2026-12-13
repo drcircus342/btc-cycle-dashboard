@@ -117,7 +117,7 @@
   {
    "id": 19,
    "tag": "div",
-   "en": "\n            <span class=\"dday-k\">D-</span><span class=\"num\" id=\"hvDaysNum\">520</span><span class=\"unit\">days</span>\n          "
+   "en": "\n            <span class=\"dday-k\">D-</span><span class=\"num\" id=\"hvDaysNum\">519</span><span class=\"unit\">days</span>\n          "
   },
   {
    "id": 20,
@@ -157,7 +157,7 @@
   {
    "id": 27,
    "tag": "div",
-   "en": "<span id=\"hvSinceDays\">967 days</span><br><small id=\"hvSinceMonths\">month 31.8</small>"
+   "en": "<span id=\"hvSinceDays\">968 days</span><br><small id=\"hvSinceMonths\">month 31.8</small>"
   },
   {
    "id": 28,
@@ -992,7 +992,7 @@
   {
    "id": 194,
    "tag": "div",
-   "en": "<span>Days left</span><span id=\"hvExDday\">D-520</span>"
+   "en": "<span>Days left</span><span id=\"hvExDday\">D-519</span>"
   },
   {
    "id": 195,

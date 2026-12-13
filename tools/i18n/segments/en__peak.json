@@ -243,7 +243,7 @@
   {
    "id": 39,
    "tag": "div",
-   "en": "\n            <span class=\"data-status\" id=\"pkStatus\"><i class=\"dot stale\"></i><span id=\"pkStatusText\">Reference data (last successful value) · Dec 12, 2026 close</span></span>\n            <span class=\"tiny muted\"><span id=\"pkSinceAth\">433</span> days since the peak</span>\n          "
+   "en": "\n            <span class=\"data-status\" id=\"pkStatus\"><i class=\"dot stale\"></i><span id=\"pkStatusText\">Reference data (last successful value) · Dec 12, 2026 close</span></span>\n            <span class=\"tiny muted\"><span id=\"pkSinceAth\">434</span> days since the peak</span>\n          "
   },
   {
    "id": 40,

@@ -329,6 +329,20 @@ def main():
     print("now:", json.dumps(now, ensure_ascii=False))
     print("monthAgo:", json.dumps(month_ago, ensure_ascii=False))
 
+    # ---- 실시간 수급 3종(코인베이스·김치 프리미엄·현물 ETF 순유입) ----
+    # 같은 실행에서 tools/build-flow-metrics.py 를 돌려 assets/data/flow-metrics.json 을 만든다.
+    # GitHub Actions(refresh-data.yml)는 이 파일만 실행하므로 수급 데이터도 6시간마다 함께 갱신된다.
+    # 실패해도 사이클 지표 빌드는 그대로 끝나고, flow-metrics.json 은 직전 값이 남는다.
+    try:
+        import importlib.util
+        flow_py = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build-flow-metrics.py")
+        spec = importlib.util.spec_from_file_location("build_flow_metrics", flow_py)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        print("flow:", mod.build())
+    except Exception as exc:  # noqa: BLE001
+        print("flow metrics skipped:", exc)
+
 
 if __name__ == "__main__":
     main()
