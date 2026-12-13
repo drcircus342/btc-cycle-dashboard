@@ -34,8 +34,8 @@ LIT = {
         "直近5営業日で{a}の純流出。ファンド資金が出ていっています。",
     "{a} over the last 5 trading days — inflows and outflows are mixed.":
         "直近5営業日で{a}。流入と流出が混在しています。",
-    "5-day average {a} · {n} of 30 days at a premium": "5日平均 {a}{s} · 30日中{n}日がプレミアム",
-    "5-day average {a} · 30-day high {h}": "5日平均 {a}{s} · 30日高値 {h}",
+    "5-day average {a}{s} · {n} of 30 days at a premium": "5日平均 {a}{s} · 30日中{n}日がプレミアム",
+    "5-day average {a}{s} · 30-day high {h}": "5日平均 {a}{s} · 30日高値 {h}",
     "30-day total {a} · {n} of 30 days net inflows": "30日累計 {a} · 30日中{n}日が純流入",
     "vs yesterday · {p} → {v}": "前日比 · {p} → {v}",
     "vs yesterday · {p} → {v} (live)": "前日比 · {p} → {v}（ライブ）",
