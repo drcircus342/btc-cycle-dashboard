@@ -260,19 +260,20 @@
   }
 
   function liveOverlay(data) {
-    var px = cachedPrices() || { cb: null, bn: null, up: null };
-    if (px.cb || px.bn || px.up) { applyPrices(data, px); return; }
+    var px = cachedPrices();
+    if (px) { applyPrices(data, px); return; }
+    var live = { cb: null, bn: null, up: null };
     var jobs = [
       getJSON("https://api.exchange.coinbase.com/products/BTC-USD/ticker")
-        .then(function (t) { px.cb = parseFloat(t.price); }, function () { }),
+        .then(function (t) { live.cb = parseFloat(t.price); }, function () { }),
       getJSON("https://data-api.binance.vision/api/v3/ticker/price?symbol=BTCUSDT")
-        .then(function (t) { px.bn = parseFloat(t.price); }, function () { }),
+        .then(function (t) { live.bn = parseFloat(t.price); }, function () { }),
       getJSON("https://api.upbit.com/v1/ticker?markets=KRW-BTC")
-        .then(function (t) { px.up = parseFloat(t[0].trade_price); }, function () { })
+        .then(function (t) { live.up = parseFloat(t[0].trade_price); }, function () { })
     ];
     Promise.all(jobs).then(function () {
-      if (px.cb || px.bn || px.up) keepPrices(px);
-      applyPrices(data, px);
+      keepPrices(live);          /* 실패해도 10분간은 다시 부르지 않는다 */
+      applyPrices(data, live);
     });
   }
 
