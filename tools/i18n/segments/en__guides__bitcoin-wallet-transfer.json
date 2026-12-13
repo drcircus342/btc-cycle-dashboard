@@ -1,0 +1,842 @@
+{
+ "page": "en/guides/bitcoin-wallet-transfer.html",
+ "attrs": {
+  "title": "How to move Bitcoin to your own wallet in 4 steps, screen by screen | BT Cycle",
+  "meta:description": "Moving bitcoin from an exchange to your own wallet (BlueWallet, Ledger) screen by screen. A fee comparison, the Bitcoin network check, a small test transfer and seed-phrase storage, in four steps you can follow from the pictures alone.",
+  "meta:keywords": "how to send bitcoin, exchange withdrawal, Binance withdrawal fee, bitcoin wallet transfer, BlueWallet receive, Bitcoin network, travel rule, seed phrase, self-custody",
+  "meta:author": "Chiyong Kim | BT Cycle operator",
+  "meta:og:title": "How to move Bitcoin to your own wallet in 4 steps, screen by screen",
+  "meta:og:description": "Keep the network on Bitcoin, test with $10-20, write the seed phrase on paper. A transfer guide you can follow from the pictures, with an exchange fee comparison.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "Bitcoin: moving it to your own wallet in 4 steps",
+  "meta:twitter:description": "A picture-led transfer guide, with the exchange fee comparison and the network trap that loses coins."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "On this page"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "\n      <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n      BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n    "
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Wallets"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Wallet Transfer Guide"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "Bitcoin: moving it to your own wallet in <span class=\"hl\">4 steps</span>"
+  },
+  {
+   "id": 16,
+   "tag": "p",
+   "en": "\n        You do not have to read this. <strong>Follow the screen pictures.</strong>\n        One wrong network choice and the coins never come back, so every step is drawn out in order.\n      "
+  },
+  {
+   "id": 17,
+   "tag": "div",
+   "en": "\n        <span class=\"cf-fact\"><strong>4</strong> steps</span>\n        <span class=\"cf-fact\">About <strong>30 minutes</strong></span>\n        <span class=\"cf-fact\">Exchange fees <strong>compared</strong></span>\n        <span class=\"cf-fact\">As of <strong>2026.12.14</strong></span>\n      "
+  },
+  {
+   "id": 18,
+   "tag": "span",
+   "en": "Send this guide"
+  },
+  {
+   "id": 19,
+   "tag": "button",
+   "en": "Send it to a friend"
+  },
+  {
+   "id": 20,
+   "tag": "button",
+   "en": "Copy the guide link"
+  },
+  {
+   "id": 21,
+   "tag": "button",
+   "en": "Share to another app"
+  },
+  {
+   "id": 22,
+   "tag": "p",
+   "en": "The button copies a short summary and the link. Paste it into a message."
+  },
+  {
+   "id": 23,
+   "tag": "a",
+   "en": "1 · Copy the address"
+  },
+  {
+   "id": 24,
+   "tag": "a",
+   "en": "2 · Check the network"
+  },
+  {
+   "id": 25,
+   "tag": "a",
+   "en": "3 · Test with a small amount"
+  },
+  {
+   "id": 26,
+   "tag": "a",
+   "en": "4 · The rest + seed phrase"
+  },
+  {
+   "id": 27,
+   "tag": "a",
+   "en": "Exchange fees"
+  },
+  {
+   "id": 28,
+   "tag": "a",
+   "en": "Questions"
+  },
+  {
+   "id": 29,
+   "tag": "div",
+   "en": "<span class=\"tg-strip-i\">1</span><span><b>The network must be Bitcoin (BTC)</b>any other name loses the coins.</span>"
+  },
+  {
+   "id": 30,
+   "tag": "div",
+   "en": "<span class=\"tg-strip-i\">2</span><span><b>Test with a small amount</b>send $10–20, confirm it arrives, then send the rest.</span>"
+  },
+  {
+   "id": 31,
+   "tag": "div",
+   "en": "<span class=\"tg-strip-i\">3</span><span><b>The seed phrase goes on paper</b>no photo, messenger, notes app or cloud.</span>"
+  },
+  {
+   "id": 32,
+   "tag": "span",
+   "en": "STEP 1"
+  },
+  {
+   "id": 33,
+   "tag": "h2",
+   "en": "Copy the <span style=\"color:var(--btc)\">bc1q…</span> receiving address from your wallet"
+  },
+  {
+   "id": 34,
+   "tag": "p",
+   "en": "Tap Receive in a wallet app such as BlueWallet or Ledger Live and your account number appears."
+  },
+  {
+   "id": 35,
+   "tag": "div",
+   "en": "\n              <svg viewBox=\"0 0 760 470\" role=\"img\" aria-labelledby=\"tg1t tg1d\" xmlns=\"http://www.w3.org/2000/svg\">\n                <title id=\"tg1t\">Copying the receiving address in a wallet app</title>\n                <desc id=\"tg1d\">On the wallet app's Receive screen, the copy button and the bc1q address beside it are highlighted in green.</desc>\n                <rect width=\"760\" height=\"470\" fill=\"#070c14\"/>\n\n                <!-- phone -->\n                <rect x=\"24\" y=\"14\" width=\"330\" height=\"442\" rx=\"30\" fill=\"#0b1220\" stroke=\"#2b3c55\" stroke-width=\"2\"/>\n                <rect x=\"36\" y=\"26\" width=\"306\" height=\"418\" rx=\"24\" fill=\"#0e1626\"/>\n                <rect x=\"150\" y=\"31\" width=\"78\" height=\"6\" rx=\"3\" fill=\"#22304a\"/>\n                <text x=\"44\" y=\"58\" fill=\"#6b7c93\" font-size=\"10\" font-family=\"Pretendard, sans-serif\">9:41</text>\n                <text x=\"300\" y=\"58\" fill=\"#6b7c93\" font-size=\"10\" text-anchor=\"end\" font-family=\"Pretendard, sans-serif\">▮▮▯</text>\n\n                <text x=\"50\" y=\"92\" fill=\"#e8eef8\" font-size=\"14\" font-weight=\"700\" font-family=\"Pretendard, sans-serif\">← Receive</text>\n                <rect x=\"238\" y=\"74\" width=\"88\" height=\"26\" rx=\"13\" fill=\"#1a2438\" stroke=\"#33455f\"/>\n                <text x=\"282\" y=\"91\" fill=\"#f7931a\" font-size=\"10.5\" text-anchor=\"middle\" font-weight=\"700\" font-family=\"Pretendard, sans-serif\">Bitcoin</text>\n\n                <!-- QR -->\n                <rect x=\"120\" y=\"112\" width=\"140\" height=\"140\" rx=\"10\" fill=\"#eef3fb\"/>\n                <g fill=\"#0b1220\">\n                  <rect x=\"130\" y=\"122\" width=\"28\" height=\"28\" rx=\"4\"/><rect x=\"164\" y=\"122\" width=\"10\" height=\"10\"/><rect x=\"182\" y=\"122\" width=\"10\" height=\"10\"/><rect x=\"200\" y=\"122\" width=\"10\" height=\"10\"/><rect x=\"218\" y=\"122\" width=\"28\" height=\"28\" rx=\"4\"/>\n                  <rect x=\"130\" y=\"156\" width=\"10\" height=\"10\"/><rect x=\"148\" y=\"160\" width=\"10\" height=\"10\"/><rect x=\"170\" y=\"156\" width=\"10\" height=\"10\"/><rect x=\"196\" y=\"160\" width=\"10\" height=\"10\"/><rect x=\"218\" y=\"156\" width=\"10\" height=\"10\"/>\n                  <rect x=\"130\" y=\"180\" width=\"10\" height=\"10\"/><rect x=\"158\" y=\"180\" width=\"10\" height=\"10\"/><rect x=\"182\" y=\"180\" width=\"22\" height=\"10\" rx=\"2\"/><rect x=\"218\" y=\"180\" width=\"10\" height=\"10\"/>\n                  <rect x=\"130\" y=\"204\" width=\"28\" height=\"28\" rx=\"4\"/><rect x=\"168\" y=\"206\" width=\"10\" height=\"10\"/><rect x=\"190\" y=\"204\" width=\"10\" height=\"10\"/><rect x=\"206\" y=\"212\" width=\"10\" height=\"10\"/><rect x=\"218\" y=\"204\" width=\"10\" height=\"20\"/>\n                </g>\n\n                <!-- address box -->\n                <rect x=\"46\" y=\"266\" width=\"286\" height=\"56\" rx=\"9\" fill=\"#0a1018\" stroke=\"#22c55e\" stroke-width=\"2.5\"/>\n                <text x=\"58\" y=\"287\" fill=\"#6b7c93\" font-size=\"9.5\" font-family=\"Pretendard, sans-serif\">My bitcoin address</text>\n                <text x=\"58\" y=\"307\" fill=\"#f7931a\" font-size=\"9.2\" font-family=\"'SF Mono', monospace\">bc1q</text>\n                <text x=\"85\" y=\"307\" fill=\"#cfe3ff\" font-size=\"9.2\" font-family=\"'SF Mono', monospace\">h8v3xk2m9p4t7r6s5d0c2z8q1w7e4n3b6y9u</text>\n\n                <!-- copy button -->\n                <rect x=\"46\" y=\"336\" width=\"286\" height=\"44\" rx=\"11\" fill=\"#22c55e\"/>\n                <text x=\"189\" y=\"363\" fill=\"#06210f\" font-size=\"13.5\" font-weight=\"800\" text-anchor=\"middle\" font-family=\"Pretendard, sans-serif\">Copy address</text>\n                <text x=\"46\" y=\"404\" fill=\"#6b7c93\" font-size=\"9.5\" font-family=\"Pretendard, sans-serif\">Only this address receives · delete the app and the coins stay</text>\n\n                <!-- callouts -->\n                <g>\n                  <rect x=\"392\" y=\"52\" width=\"342\" height=\"58\" rx=\"10\" fill=\"#111c2c\" stroke=\"#33455f\"/>\n                  <circle cx=\"412\" cy=\"81\" r=\"11\" fill=\"#f7931a\"/>\n                  <text x=\"412\" y=\"85\" fill=\"#14100a\" font-size=\"11\" font-weight=\"800\" text-anchor=\"middle\" font-family=\"Pretendard, sans-serif\">1</text>\n                  <text x=\"434\" y=\"78\" fill=\"#e8eef8\" font-size=\"12.5\" font-weight=\"700\" font-family=\"Pretendard, sans-serif\">Tap Receive</text>\n                  <text x=\"434\" y=\"96\" fill=\"#93a3b8\" font-size=\"11\" font-family=\"Pretendard, sans-serif\">At the bottom of the wallet's first screen</text>\n                  <line x1=\"392\" y1=\"92\" x2=\"330\" y2=\"90\" stroke=\"#f7931a\" stroke-width=\"2\"/>\n                  <path d=\"M330 90 l9 -5 v10 z\" fill=\"#f7931a\"/>\n                </g>\n                <g>\n                  <rect x=\"392\" y=\"136\" width=\"342\" height=\"58\" rx=\"10\" fill=\"#111c2c\" stroke=\"#33455f\"/>\n                  <circle cx=\"412\" cy=\"165\" r=\"11\" fill=\"#f7931a\"/>\n                  <text x=\"412\" y=\"169\" fill=\"#14100a\" font-size=\"11\" font-weight=\"800\" text-anchor=\"middle\" font-family=\"Pretendard, sans-serif\">2</text>\n                  <text x=\"434\" y=\"162\" fill=\"#e8eef8\" font-size=\"12.5\" font-weight=\"700\" font-family=\"Pretendard, sans-serif\">bc1q… is your account number</text>\n                  <text x=\"434\" y=\"180\" fill=\"#93a3b8\" font-size=\"11\" font-family=\"Pretendard, sans-serif\">The QR is for checking; use the text</text>\n                  <line x1=\"392\" y1=\"178\" x2=\"266\" y2=\"186\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n                  <path d=\"M266 186 l9 -5 v10 z\" fill=\"#38bdf8\"/>\n                </g>\n                <g>\n                  <rect x=\"392\" y=\"300\" width=\"342\" height=\"72\" rx=\"10\" fill=\"#0f2016\" stroke=\"#22c55e\" stroke-width=\"2\"/>\n                  <circle cx=\"412\" cy=\"330\" r=\"11\" fill=\"#22c55e\"/>\n                  <text x=\"412\" y=\"334\" fill=\"#06210f\" font-size=\"11\" font-weight=\"800\" text-anchor=\"middle\" font-family=\"Pretendard, sans-serif\">3</text>\n                  <text x=\"434\" y=\"326\" fill=\"#eafff2\" font-size=\"12.5\" font-weight=\"700\" font-family=\"Pretendard, sans-serif\">Tap “Copy address”</text>\n                  <text x=\"434\" y=\"344\" fill=\"#a9e7c1\" font-size=\"11\" font-family=\"Pretendard, sans-serif\">Never type it by hand. One wrong</text>\n                  <text x=\"434\" y=\"360\" fill=\"#a9e7c1\" font-size=\"11\" font-family=\"Pretendard, sans-serif\">character sends the coins there for good</text>\n                  <line x1=\"392\" y1=\"352\" x2=\"340\" y2=\"358\" stroke=\"#22c55e\" stroke-width=\"2\"/>\n                  <path d=\"M340 358 l9 -5 v10 z\" fill=\"#22c55e\"/>\n                </g>\n                <text x=\"392\" y=\"404\" fill=\"#6b7c93\" font-size=\"10.5\" font-family=\"Pretendard, sans-serif\">Addresses differ per person, and you can make a new one.</text>\n                <text x=\"392\" y=\"422\" fill=\"#6b7c93\" font-size=\"10.5\" font-family=\"Pretendard, sans-serif\">A receiving address only receives. It cannot send.</text>\n              </svg>\n            "
+  },
+  {
+   "id": 36,
+   "tag": "p",
+   "en": "Scroll sideways to see the screen larger."
+  },
+  {
+   "id": 37,
+   "tag": "figcaption",
+   "en": "Drawn from BlueWallet. Ledger Live shows the same address under Receive."
+  },
+  {
+   "id": 38,
+   "tag": "h3",
+   "en": "Tap in this order"
+  },
+  {
+   "id": 39,
+   "tag": "li",
+   "en": "<b>1</b><span>Open the wallet app and tap <strong>Receive</strong>.</span>"
+  },
+  {
+   "id": 40,
+   "tag": "li",
+   "en": "<b>2</b><span>When an address starting with <strong>bc1q</strong> appears, tap <strong>Copy address</strong>.</span>"
+  },
+  {
+   "id": 41,
+   "tag": "li",
+   "en": "<b>3</b><span>Paste it into the exchange withdrawal screen (STEP 2).</span>"
+  },
+  {
+   "id": 42,
+   "tag": "div",
+   "en": "\n              <span class=\"wl-tip-i\" aria-hidden=\"true\">💡</span>\n              <span>An address starting with <b>bc1p is normal too</b>. Both are bitcoin addresses, and the newer form (bc1p) usually costs slightly less in fees.</span>\n            "
+  },
+  {
+   "id": 43,
+   "tag": "li",
+   "en": "Copy and paste only"
+  },
+  {
+   "id": 44,
+   "tag": "li",
+   "en": "Check the first four characters (bc1q) and the last four by eye"
+  },
+  {
+   "id": 45,
+   "tag": "li",
+   "en": "Writing it down by hand"
+  },
+  {
+   "id": 46,
+   "tag": "li",
+   "en": "Taking an address from a message"
+  },
+  {
+   "id": 47,
+   "tag": "span",
+   "en": "STEP 2"
+  },
+  {
+   "id": 48,
+   "tag": "h2",
+   "en": "Check that the exchange says <span style=\"color:var(--up)\">network = Bitcoin (BTC)</span>"
+  },
+  {
+   "id": 49,
+   "tag": "p",
+   "en": "Korean exchanges offer Bitcoin only, which is safe; Binance lists several, so you choose."
+  },
+  {
+   "id": 50,
+   "tag": "div",
+   "en": "\n              <svg viewBox=\"0 0 760 470\" role=\"img\" aria-labelledby=\"tg2t tg2d\" xmlns=\"http://www.w3.org/2000/svg\">\n                <title id=\"tg2t\">Choosing Bitcoin as the network on an exchange withdrawal screen</title>\n                <desc id=\"tg2d\">An exchange withdrawal screen. In the network list Bitcoin (BTC) is marked green while BEP-20, ERC-20 and Lightning carry a red cross. The place to paste the bc1q address is marked.</desc>\n                <rect width=\"760\" height=\"470\" fill=\"#070c14\"/>\n\n                <!-- browser card -->\n                <rect x=\"16\" y=\"12\" width=\"486\" height=\"446\" rx=\"14\" fill=\"#0b1220\" stroke=\"#2b3c55\"/>\n                <rect x=\"16\" y=\"12\" width=\"486\" height=\"34\" rx=\"14\" fill=\"#111c2c\"/>\n                <rect x=\"16\" y=\"32\" width=\"486\" height=\"14\" rx=\"0\" fill=\"#111c2c\"/>\n                <circle cx=\"36\" cy=\"29\" r=\"4\" fill=\"#ef4444\"/><circle cx=\"50\" cy=\"29\" r=\"4\" fill=\"#fbbf24\"/><circle cx=\"64\" cy=\"29\" r=\"4\" fill=\"#22c55e\"/>\n                <rect x=\"86\" y=\"20\" width=\"300\" height=\"18\" rx=\"9\" fill=\"#0a1018\"/>\n                <text x=\"98\" y=\"33\" fill=\"#6b7c93\" font-size=\"9.5\" font-family=\"Pretendard, sans-serif\">exchange.com / withdraw</text>\n\n                <text x=\"34\" y=\"76\" fill=\"#e8eef8\" font-size=\"14.5\" font-weight=\"800\" font-family=\"Pretendard, sans-serif\">Withdraw BTC</text>\n                <text x=\"34\" y=\"94\" fill=\"#6b7c93\" font-size=\"10\" font-family=\"Pretendard, sans-serif\">A withdrawal cannot be cancelled once submitted</text>\n\n                <!-- coin -->\n                <text x=\"34\" y=\"122\" fill=\"#93a3b8\" font-size=\"10.5\" font-family=\"Pretendard, sans-serif\">Coin</text>\n                <rect x=\"120\" y=\"106\" width=\"130\" height=\"30\" rx=\"7\" fill=\"#0f1826\" stroke=\"#33455f\"/>\n                <circle cx=\"136\" cy=\"121\" r=\"8\" fill=\"#f7931a\"/>\n                <text x=\"136\" y=\"125\" fill=\"#14100a\" font-size=\"9\" font-weight=\"800\" text-anchor=\"middle\" font-family=\"Pretendard, sans-serif\">₿</text>\n                <text x=\"152\" y=\"125\" fill=\"#e8eef8\" font-size=\"11\" font-weight=\"700\" font-family=\"Pretendard, sans-serif\">BTC</text>\n\n                <!-- network -->\n                <text x=\"34\" y=\"158\" fill=\"#93a3b8\" font-size=\"10.5\" font-family=\"Pretendard, sans-serif\">Network</text>\n                <rect x=\"120\" y=\"142\" width=\"356\" height=\"34\" rx=\"7\" fill=\"#0f1f15\" stroke=\"#22c55e\" stroke-width=\"2.5\"/>\n                <text x=\"134\" y=\"164\" fill=\"#eafff2\" font-size=\"11.5\" font-weight=\"700\" font-family=\"Pretendard, sans-serif\">Bitcoin (BTC)</text>\n                <path d=\"M444 156 l5 5 l9 -10\" stroke=\"#22c55e\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n                <text x=\"462\" y=\"164\" fill=\"#6b7c93\" font-size=\"9\" font-family=\"Pretendard, sans-serif\">▼</text>\n\n                <!-- dropdown -->\n                <rect x=\"120\" y=\"180\" width=\"356\" height=\"112\" rx=\"8\" fill=\"#0a1018\" stroke=\"#33455f\"/>\n                <rect x=\"124\" y=\"184\" width=\"348\" height=\"24\" rx=\"5\" fill=\"rgba(34,197,94,0.16)\"/>\n                <text x=\"136\" y=\"201\" fill=\"#7ef0a5\" font-size=\"10.5\" font-weight=\"700\" font-family=\"Pretendard, sans-serif\">Bitcoin (BTC)</text>\n                <text x=\"450\" y=\"201\" fill=\"#22c55e\" font-size=\"11\" font-weight=\"800\" text-anchor=\"end\" font-family=\"Pretendard, sans-serif\">✓ this one</text>\n                <g font-family=\"Pretendard, sans-serif\" font-size=\"10.5\">\n                  <text x=\"136\" y=\"228\" fill=\"#8a5a5a\">BEP-20 (BSC)</text>\n                  <text x=\"450\" y=\"228\" fill=\"#ef4444\" font-size=\"11\" text-anchor=\"end\">✕</text>\n                  <text x=\"136\" y=\"254\" fill=\"#8a5a5a\">ERC-20 (ETH)</text>\n                  <text x=\"450\" y=\"254\" fill=\"#ef4444\" font-size=\"11\" text-anchor=\"end\">✕</text>\n                  <text x=\"136\" y=\"280\" fill=\"#8a5a5a\">Lightning</text>\n                  <text x=\"450\" y=\"280\" fill=\"#ef4444\" font-size=\"11\" text-anchor=\"end\">✕</text>\n                </g>\n                <rect x=\"300\" y=\"286\" width=\"182\" height=\"20\" rx=\"6\" fill=\"#2a0f12\" stroke=\"#ef4444\"/>\n                <text x=\"391\" y=\"300\" fill=\"#ffb4b4\" font-size=\"9.5\" text-anchor=\"middle\" font-weight=\"700\" font-family=\"Pretendard, sans-serif\">✕ choose this and coins vanish</text>\n\n                <!-- address -->\n                <text x=\"34\" y=\"330\" fill=\"#93a3b8\" font-size=\"10.5\" font-family=\"Pretendard, sans-serif\">Receiving address</text>\n                <rect x=\"120\" y=\"314\" width=\"356\" height=\"32\" rx=\"7\" fill=\"#0a1018\" stroke=\"#f7931a\" stroke-width=\"2\"/>\n                <text x=\"132\" y=\"335\" fill=\"#cfe3ff\" font-size=\"9.5\" font-family=\"'SF Mono', monospace\">bc1qh8v3xk2m9p4t7r6s5d0c2z8q1w7e4n3b6y9u</text>\n                <rect x=\"398\" y=\"318\" width=\"70\" height=\"24\" rx=\"6\" fill=\"#22c55e\"/>\n                <text x=\"433\" y=\"334\" fill=\"#06210f\" font-size=\"9.5\" font-weight=\"800\" text-anchor=\"middle\" font-family=\"Pretendard, sans-serif\">Paste</text>\n\n                <!-- amount -->\n                <text x=\"34\" y=\"378\" fill=\"#93a3b8\" font-size=\"10.5\" font-family=\"Pretendard, sans-serif\">Amount</text>\n                <rect x=\"120\" y=\"362\" width=\"356\" height=\"32\" rx=\"7\" fill=\"#0f1826\" stroke=\"#33455f\"/>\n                <text x=\"132\" y=\"383\" fill=\"#e8eef8\" font-size=\"10.5\" font-weight=\"700\" font-family=\"'SF Mono', monospace\">0.0003 BTC</text>\n                <text x=\"462\" y=\"383\" fill=\"#6b7c93\" font-size=\"9.5\" text-anchor=\"end\" font-family=\"Pretendard, sans-serif\">≈ $15</text>\n\n                <rect x=\"120\" y=\"404\" width=\"356\" height=\"38\" rx=\"9\" fill=\"#f7931a\"/>\n                <text x=\"298\" y=\"428\" fill=\"#14100a\" font-size=\"12.5\" font-weight=\"800\" text-anchor=\"middle\" font-family=\"Pretendard, sans-serif\">Submit withdrawal</text>\n\n                <!-- right notes -->\n                <rect x=\"518\" y=\"40\" width=\"226\" height=\"76\" rx=\"10\" fill=\"#0f2016\" stroke=\"#22c55e\" stroke-width=\"2\"/>\n                <text x=\"532\" y=\"62\" fill=\"#eafff2\" font-size=\"12\" font-weight=\"800\" font-family=\"Pretendard, sans-serif\">② Does it say Bitcoin?</text>\n                <text x=\"532\" y=\"80\" fill=\"#a9e7c1\" font-size=\"10.5\" font-family=\"Pretendard, sans-serif\">Read it with your own eyes</text>\n                <text x=\"532\" y=\"98\" fill=\"#a9e7c1\" font-size=\"10.5\" font-family=\"Pretendard, sans-serif\">BEP-20 and ERC-20 are other coins</text>\n\n                <rect x=\"518\" y=\"132\" width=\"226\" height=\"76\" rx=\"10\" fill=\"#111c2c\" stroke=\"#33455f\"/>\n                <text x=\"532\" y=\"154\" fill=\"#e8eef8\" font-size=\"12\" font-weight=\"800\" font-family=\"Pretendard, sans-serif\">① Paste the address</text>\n                <text x=\"532\" y=\"172\" fill=\"#93a3b8\" font-size=\"10.5\" font-family=\"Pretendard, sans-serif\">Make sure no space was</text>\n                <text x=\"532\" y=\"190\" fill=\"#93a3b8\" font-size=\"10.5\" font-family=\"Pretendard, sans-serif\">picked up at either end</text>\n\n                <rect x=\"518\" y=\"224\" width=\"226\" height=\"76\" rx=\"10\" fill=\"#111c2c\" stroke=\"#33455f\"/>\n                <text x=\"532\" y=\"246\" fill=\"#e8eef8\" font-size=\"12\" font-weight=\"800\" font-family=\"Pretendard, sans-serif\">③ Check the amount, submit</text>\n                <text x=\"532\" y=\"264\" fill=\"#93a3b8\" font-size=\"10.5\" font-family=\"Pretendard, sans-serif\">The first transfer stays small</text>\n                <text x=\"532\" y=\"282\" fill=\"#93a3b8\" font-size=\"10.5\" font-family=\"Pretendard, sans-serif\">The fee is shown as well</text>\n\n                <rect x=\"518\" y=\"316\" width=\"226\" height=\"102\" rx=\"10\" fill=\"#2a0f12\" stroke=\"#ef4444\"/>\n                <text x=\"532\" y=\"338\" fill=\"#ffd9d9\" font-size=\"11.5\" font-weight=\"800\" font-family=\"Pretendard, sans-serif\">Binance needs extra care</text>\n                <text x=\"532\" y=\"356\" fill=\"#ffb4b4\" font-size=\"10\" font-family=\"Pretendard, sans-serif\">The network list has several</text>\n                <text x=\"532\" y=\"371\" fill=\"#ffb4b4\" font-size=\"10\" font-family=\"Pretendard, sans-serif\">entries, so pick BTC (Bitcoin)</text>\n                <text x=\"532\" y=\"386\" fill=\"#ffb4b4\" font-size=\"10\" font-family=\"Pretendard, sans-serif\">yourself. Leaving the default</text>\n                <text x=\"532\" y=\"401\" fill=\"#ffb4b4\" font-size=\"10\" font-family=\"Pretendard, sans-serif\">can end in an accident.</text>\n\n                <text x=\"518\" y=\"444\" fill=\"#6b7c93\" font-size=\"10\" font-family=\"Pretendard, sans-serif\">Upbit and Bithumb in Korea support Bitcoin only.</text>\n              </svg>\n            "
+  },
+  {
+   "id": 51,
+   "tag": "p",
+   "en": "Scroll sideways to see the screen larger."
+  },
+  {
+   "id": 52,
+   "tag": "figcaption",
+   "en": "Drawn from the Upbit and Bithumb web screens. Binance lists several networks, so read the red note."
+  },
+  {
+   "id": 53,
+   "tag": "h3",
+   "en": "Tap in this order"
+  },
+  {
+   "id": 54,
+   "tag": "li",
+   "en": "<b>1</b><span>On the exchange, tap <strong>Deposits &amp; withdrawals → BTC → Withdraw</strong>.</span>"
+  },
+  {
+   "id": 55,
+   "tag": "li",
+   "en": "<b>2</b><span>Check the <strong>network is Bitcoin (BTC)</strong>. If there is only one, leave it.</span>"
+  },
+  {
+   "id": 56,
+   "tag": "li",
+   "en": "<b>3</b><span>Paste the address you copied in STEP 1 into <strong>Receiving address</strong>.</span>"
+  },
+  {
+   "id": 57,
+   "tag": "li",
+   "en": "<b>4</b><span>Enter the amount and tap <strong>Submit withdrawal</strong>.</span>"
+  },
+  {
+   "id": 58,
+   "tag": "div",
+   "en": "\n              <span class=\"wl-warn-i\" aria-hidden=\"true\">⚠</span>\n              <span><b>Pick another network and the coins are gone.</b> BEP-20 (BSC), ERC-20 (ETH) and Lightning are different systems, not bitcoin. The coins never reach your wallet address, and no exchange can return them.</span>\n            "
+  },
+  {
+   "id": 59,
+   "tag": "div",
+   "en": "\n              <span class=\"wl-warn-i\" aria-hidden=\"true\">🏦</span>\n              <span><b>With a Korean exchange, more than ₩1,000,000 to a personal wallet can be blocked.</b> Under the travel rule Upbit sends only to <b>registered personal wallets</b>, and the wallets that can be registered are limited (support pages checked 2026-12-14). Split a large amount, or ask support first. The details are in the <a href=\"#fees\">fee and policy comparison</a>.</span>\n            "
+  },
+  {
+   "id": 60,
+   "tag": "span",
+   "en": "STEP 3"
+  },
+  {
+   "id": 61,
+   "tag": "h2",
+   "en": "Send a <span style=\"color:var(--btc)\">small amount</span> first and confirm it arrives"
+  },
+  {
+   "id": 62,
+   "tag": "p",
+   "en": "Before the full amount, send $10–20 (with a Korean exchange ₩30,000–50,000 is more realistic)."
+  },
+  {
+   "id": 63,
+   "tag": "div",
+   "en": "\n              <svg viewBox=\"0 0 760 470\" role=\"img\" aria-labelledby=\"tg3t tg3d\" xmlns=\"http://www.w3.org/2000/svg\">\n                <title id=\"tg3t\">Confirming arrival after a small test transfer</title>\n                <desc id=\"tg3d\">On the left, the exchange's withdrawal receipt with three stages: request, block record, waiting for arrival. On the right, the wallet app showing the deposit notification.</desc>\n                <rect width=\"760\" height=\"470\" fill=\"#070c14\"/>\n\n                <!-- exchange receipt -->\n                <rect x=\"16\" y=\"16\" width=\"352\" height=\"438\" rx=\"14\" fill=\"#0b1220\" stroke=\"#2b3c55\"/>\n                <circle cx=\"192\" cy=\"72\" r=\"22\" fill=\"rgba(34,197,94,0.16)\" stroke=\"#22c55e\" stroke-width=\"2\"/>\n                <path d=\"M182 72 l7 7 l13 -14\" stroke=\"#22c55e\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n                <text x=\"192\" y=\"120\" fill=\"#e8eef8\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\" font-family=\"Pretendard, sans-serif\">Withdrawal submitted</text>\n                <text x=\"192\" y=\"140\" fill=\"#6b7c93\" font-size=\"10\" text-anchor=\"middle\" font-family=\"Pretendard, sans-serif\">It cannot be cancelled, but it has not arrived yet</text>\n\n                <rect x=\"40\" y=\"160\" width=\"304\" height=\"94\" rx=\"9\" fill=\"#0f1826\" stroke=\"#33455f\"/>\n                <text x=\"54\" y=\"182\" fill=\"#6b7c93\" font-size=\"9.5\" font-family=\"Pretendard, sans-serif\">Amount sent</text>\n                <text x=\"330\" y=\"182\" fill=\"#e8eef8\" font-size=\"10.5\" text-anchor=\"end\" font-family=\"'SF Mono', monospace\">0.0003 BTC</text>\n                <text x=\"54\" y=\"206\" fill=\"#6b7c93\" font-size=\"9.5\" font-family=\"Pretendard, sans-serif\">Withdrawal fee</text>\n                <text x=\"330\" y=\"206\" fill=\"#fbbf24\" font-size=\"10.5\" text-anchor=\"end\" font-family=\"'SF Mono', monospace\">0.0002 BTC</text>\n                <text x=\"54\" y=\"230\" fill=\"#6b7c93\" font-size=\"9.5\" font-family=\"Pretendard, sans-serif\">To address</text>\n                <text x=\"330\" y=\"230\" fill=\"#cfe3ff\" font-size=\"9.5\" text-anchor=\"end\" font-family=\"'SF Mono', monospace\">bc1q…y9u</text>\n\n                <!-- timeline -->\n                <line x1=\"66\" y1=\"286\" x2=\"66\" y2=\"398\" stroke=\"#22304a\" stroke-width=\"2\"/>\n                <circle cx=\"66\" cy=\"290\" r=\"7\" fill=\"#22c55e\"/>\n                <text x=\"86\" y=\"288\" fill=\"#e8eef8\" font-size=\"11\" font-weight=\"700\" font-family=\"Pretendard, sans-serif\">Request received</text>\n                <text x=\"86\" y=\"303\" fill=\"#6b7c93\" font-size=\"9.5\" font-family=\"Pretendard, sans-serif\">The exchange has sent it</text>\n                <circle cx=\"66\" cy=\"342\" r=\"7\" fill=\"#f7931a\"/>\n                <text x=\"86\" y=\"340\" fill=\"#e8eef8\" font-size=\"11\" font-weight=\"700\" font-family=\"Pretendard, sans-serif\">Being recorded in a block</text>\n                <text x=\"86\" y=\"355\" fill=\"#6b7c93\" font-size=\"9.5\" font-family=\"Pretendard, sans-serif\">About once every 10 minutes</text>\n                <circle cx=\"66\" cy=\"394\" r=\"7\" fill=\"none\" stroke=\"#6b7c93\" stroke-width=\"2\"/>\n                <text x=\"86\" y=\"392\" fill=\"#93a3b8\" font-size=\"11\" font-weight=\"700\" font-family=\"Pretendard, sans-serif\">Arrival confirmed (10–30 min)</text>\n                <text x=\"86\" y=\"407\" fill=\"#6b7c93\" font-size=\"9.5\" font-family=\"Pretendard, sans-serif\">Exchanges credit after 2–3 confirmations</text>\n\n                <!-- wallet notification -->\n                <rect x=\"392\" y=\"60\" width=\"352\" height=\"180\" rx=\"14\" fill=\"#0f2016\" stroke=\"#22c55e\" stroke-width=\"2\"/>\n                <rect x=\"410\" y=\"80\" width=\"30\" height=\"30\" rx=\"8\" fill=\"#22c55e\"/>\n                <text x=\"425\" y=\"100\" fill=\"#06210f\" font-size=\"13\" font-weight=\"800\" text-anchor=\"middle\" font-family=\"Pretendard, sans-serif\">₿</text>\n                <text x=\"452\" y=\"92\" fill=\"#a9e7c1\" font-size=\"10.5\" font-family=\"Pretendard, sans-serif\">Wallet app · just now</text>\n                <text x=\"452\" y=\"110\" fill=\"#eafff2\" font-size=\"13\" font-weight=\"800\" font-family=\"Pretendard, sans-serif\">Deposit received</text>\n                <text x=\"410\" y=\"158\" fill=\"#7ef0a5\" font-size=\"24\" font-weight=\"800\" font-family=\"'SF Mono', monospace\">+ 0.0003 BTC</text>\n                <text x=\"410\" y=\"180\" fill=\"#a9e7c1\" font-size=\"10.5\" font-family=\"Pretendard, sans-serif\">Balance 0.0003 BTC · now held by your key</text>\n                <text x=\"410\" y=\"206\" fill=\"#6fae86\" font-size=\"9.5\" font-family=\"'SF Mono', monospace\">bc1q…y9u</text>\n                <text x=\"410\" y=\"224\" fill=\"#6fae86\" font-size=\"9.5\" font-family=\"Pretendard, sans-serif\">2/2 confirmations</text>\n\n                <!-- warning -->\n                <rect x=\"392\" y=\"268\" width=\"352\" height=\"120\" rx=\"12\" fill=\"#2a0f12\" stroke=\"#ef4444\"/>\n                <text x=\"408\" y=\"294\" fill=\"#ffd9d9\" font-size=\"12\" font-weight=\"800\" font-family=\"Pretendard, sans-serif\">Nothing after 30 minutes?</text>\n                <text x=\"408\" y=\"316\" fill=\"#ffb4b4\" font-size=\"10.5\" font-family=\"Pretendard, sans-serif\">Do not send again. It goes out twice.</text>\n                <text x=\"408\" y=\"338\" fill=\"#ffb4b4\" font-size=\"10.5\" font-family=\"Pretendard, sans-serif\">① Check the status in the withdrawal history</text>\n                <text x=\"408\" y=\"358\" fill=\"#ffb4b4\" font-size=\"10.5\" font-family=\"Pretendard, sans-serif\">② Check the address was your wallet's</text>\n                <text x=\"408\" y=\"378\" fill=\"#ffb4b4\" font-size=\"10.5\" font-family=\"Pretendard, sans-serif\">③ Contact the exchange's support</text>\n\n                <rect x=\"392\" y=\"406\" width=\"352\" height=\"46\" rx=\"10\" fill=\"#111c2c\" stroke=\"#33455f\"/>\n                <text x=\"408\" y=\"424\" fill=\"#e8eef8\" font-size=\"11\" font-weight=\"700\" font-family=\"Pretendard, sans-serif\">Arrived? Go to STEP 4</text>\n                <text x=\"408\" y=\"441\" fill=\"#93a3b8\" font-size=\"10\" font-family=\"Pretendard, sans-serif\">Send the rest to the same address</text>\n              </svg>\n            "
+  },
+  {
+   "id": 64,
+   "tag": "p",
+   "en": "Scroll sideways to see the screen larger."
+  },
+  {
+   "id": 65,
+   "tag": "figcaption",
+   "en": "Exchanges usually credit a deposit after 2–3 confirmations. Until then the balance can show zero."
+  },
+  {
+   "id": 66,
+   "tag": "h3",
+   "en": "Check it in this order"
+  },
+  {
+   "id": 67,
+   "tag": "li",
+   "en": "<b>1</b><span>Request the withdrawal for a <strong>small amount</strong>, not everything.</span>"
+  },
+  {
+   "id": 68,
+   "tag": "li",
+   "en": "<b>2</b><span>Open the wallet app and see <strong>whether the deposit appears</strong> (10–30 minutes).</span>"
+  },
+  {
+   "id": 69,
+   "tag": "li",
+   "en": "<b>3</b><span>Once it has arrived, send the rest to <strong>the same address</strong>.</span>"
+  },
+  {
+   "id": 70,
+   "tag": "div",
+   "en": "\n              <span class=\"wl-tip-i\" aria-hidden=\"true\">💸</span>\n              <span><b>A Korean exchange charges a flat fee</b>, so sending ₩20,000 still costs ₩13,000. That is why many people make the test ₩30,000–50,000.</span>\n            "
+  },
+  {
+   "id": 71,
+   "tag": "div",
+   "en": "\n              <span class=\"wl-warn-i\" aria-hidden=\"true\">🔁</span>\n              <span><b>Splitting the full amount in two pays the fee twice</b> (0.0002 BTC × 2 ≈ $20). If the fee stings, make the test amount a little larger.</span>\n            "
+  },
+  {
+   "id": 72,
+   "tag": "span",
+   "en": "STEP 4"
+  },
+  {
+   "id": 73,
+   "tag": "h2",
+   "en": "Send the rest, then write the <span style=\"color:var(--btc)\">seed phrase</span> on paper"
+  },
+  {
+   "id": 74,
+   "tag": "p",
+   "en": "The 12–24 seed words are the only spare key to your assets."
+  },
+  {
+   "id": 75,
+   "tag": "div",
+   "en": "\n              <svg viewBox=\"0 0 760 470\" role=\"img\" aria-labelledby=\"tg4t tg4d\" xmlns=\"http://www.w3.org/2000/svg\">\n                <title id=\"tg4t\">Writing the seed phrase on paper and keeping it in two places</title>\n                <desc id=\"tg4d\">On the left, a sheet with the seed words numbered 1 to 12. On the right, photographs, messengers and cloud storage are crossed out in red. Below, a note to keep two sheets in two separate places.</desc>\n                <rect width=\"760\" height=\"470\" fill=\"#070c14\"/>\n\n                <!-- paper -->\n                <rect x=\"30\" y=\"34\" width=\"316\" height=\"300\" rx=\"8\" fill=\"#f6f2e7\" stroke=\"#cfc6b0\"/>\n                <text x=\"52\" y=\"66\" fill=\"#3a3a3a\" font-size=\"13\" font-weight=\"800\" font-family=\"Pretendard, sans-serif\">Seed phrase (12 words) · example</text>\n                <text x=\"52\" y=\"86\" fill=\"#8a8272\" font-size=\"9.5\" font-family=\"Pretendard, sans-serif\">Write them in the order the wallet showed</text>\n                <line x1=\"52\" y1=\"96\" x2=\"324\" y2=\"96\" stroke=\"#d9d1bd\"/>\n                <g font-family=\"'SF Mono', monospace\" font-size=\"11.5\" fill=\"#2f2f2f\">\n                  <text x=\"52\" y=\"122\">1. apple</text><text x=\"196\" y=\"122\">2. bridge</text>\n                  <text x=\"52\" y=\"148\">3. canyon</text><text x=\"196\" y=\"148\">4. doctor</text>\n                  <text x=\"52\" y=\"174\">5. eagle</text><text x=\"196\" y=\"174\">6. forest</text>\n                  <text x=\"52\" y=\"200\">7. garden</text><text x=\"196\" y=\"200\">8. hollow</text>\n                  <text x=\"52\" y=\"226\">9. island</text><text x=\"196\" y=\"226\">10. jungle</text>\n                  <text x=\"52\" y=\"252\">11. kettle</text><text x=\"196\" y=\"252\">12. ladder</text>\n                </g>\n                <line x1=\"52\" y1=\"272\" x2=\"324\" y2=\"272\" stroke=\"#d9d1bd\"/>\n                <text x=\"52\" y=\"294\" fill=\"#8a8272\" font-size=\"9.5\" font-family=\"Pretendard, sans-serif\">The words above are only an example. Yours differ.</text>\n                <text x=\"52\" y=\"312\" fill=\"#8a8272\" font-size=\"9.5\" font-family=\"Pretendard, sans-serif\">Change the order and it will not restore.</text>\n\n                <!-- three no-goes -->\n                <g>\n                  <rect x=\"386\" y=\"34\" width=\"112\" height=\"112\" rx=\"14\" fill=\"#1a1013\" stroke=\"#ef4444\" stroke-width=\"2\"/>\n                  <rect x=\"424\" y=\"62\" width=\"36\" height=\"26\" rx=\"4\" fill=\"none\" stroke=\"#ff9a9a\" stroke-width=\"2\"/>\n                  <circle cx=\"442\" cy=\"75\" r=\"7\" fill=\"none\" stroke=\"#ff9a9a\" stroke-width=\"2\"/>\n                  <rect x=\"430\" y=\"56\" width=\"10\" height=\"6\" rx=\"2\" fill=\"#ff9a9a\"/>\n                  <line x1=\"416\" y1=\"104\" x2=\"468\" y2=\"56\" stroke=\"#ef4444\" stroke-width=\"3\"/>\n                  <text x=\"442\" y=\"132\" fill=\"#ffb4b4\" font-size=\"10.5\" text-anchor=\"middle\" font-weight=\"700\" font-family=\"Pretendard, sans-serif\">Photo</text>\n                </g>\n                <g>\n                  <rect x=\"510\" y=\"34\" width=\"112\" height=\"112\" rx=\"14\" fill=\"#1a1013\" stroke=\"#ef4444\" stroke-width=\"2\"/>\n                  <path d=\"M534 62 h44 a6 6 0 0 1 6 6 v24 a6 6 0 0 1 -6 6 h-26 l-12 10 v-10 h-6 a6 6 0 0 1 -6 -6 v-24 a6 6 0 0 1 6 -6 z\" fill=\"none\" stroke=\"#ff9a9a\" stroke-width=\"2\"/>\n                  <line x1=\"532\" y1=\"104\" x2=\"590\" y2=\"56\" stroke=\"#ef4444\" stroke-width=\"3\"/>\n                  <text x=\"566\" y=\"132\" fill=\"#ffb4b4\" font-size=\"10.5\" text-anchor=\"middle\" font-weight=\"700\" font-family=\"Pretendard, sans-serif\">Messenger</text>\n                </g>\n                <g>\n                  <rect x=\"634\" y=\"34\" width=\"112\" height=\"112\" rx=\"14\" fill=\"#1a1013\" stroke=\"#ef4444\" stroke-width=\"2\"/>\n                  <path d=\"M660 82 a12 12 0 0 1 4 -23 a16 16 0 0 1 31 3 a11 11 0 0 1 -2 22 h-29 a11 11 0 0 1 -4 -22\" fill=\"none\" stroke=\"#ff9a9a\" stroke-width=\"2\"/>\n                  <line x1=\"656\" y1=\"106\" x2=\"716\" y2=\"56\" stroke=\"#ef4444\" stroke-width=\"3\"/>\n                  <text x=\"690\" y=\"132\" fill=\"#ffb4b4\" font-size=\"10.5\" text-anchor=\"middle\" font-weight=\"700\" font-family=\"Pretendard, sans-serif\">Notes &amp; cloud</text>\n                </g>\n                <text x=\"386\" y=\"172\" fill=\"#ffd9d9\" font-size=\"12\" font-weight=\"800\" font-family=\"Pretendard, sans-serif\">Keep the seed phrase digitally and the coins go with the phone.</text>\n\n                <!-- two places -->\n                <rect x=\"386\" y=\"192\" width=\"360\" height=\"142\" rx=\"12\" fill=\"#0f2016\" stroke=\"#22c55e\" stroke-width=\"2\"/>\n                <text x=\"404\" y=\"216\" fill=\"#eafff2\" font-size=\"12\" font-weight=\"800\" font-family=\"Pretendard, sans-serif\">Two sheets → two separate places</text>\n                <g stroke=\"#7ef0a5\" stroke-width=\"2\" fill=\"none\">\n                  <path d=\"M412 274 l20 -16 l20 16 v26 h-40 z\"/>\n                  <path d=\"M424 300 v-14 h16 v14\"/>\n                  <path d=\"M560 274 l20 -16 l20 16 v26 h-40 z\"/>\n                  <path d=\"M572 300 v-14 h16 v14\"/>\n                </g>\n                <text x=\"432\" y=\"320\" fill=\"#a9e7c1\" font-size=\"10.5\" text-anchor=\"middle\" font-family=\"Pretendard, sans-serif\">Home drawer</text>\n                <text x=\"580\" y=\"320\" fill=\"#a9e7c1\" font-size=\"10.5\" text-anchor=\"middle\" font-family=\"Pretendard, sans-serif\">Parents' house</text>\n                <line x1=\"470\" y1=\"284\" x2=\"540\" y2=\"284\" stroke=\"#22c55e\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/>\n                <text x=\"505\" y=\"276\" fill=\"#7ef0a5\" font-size=\"9\" text-anchor=\"middle\" font-family=\"Pretendard, sans-serif\">split</text>\n\n                <!-- restore test -->\n                <rect x=\"30\" y=\"352\" width=\"716\" height=\"90\" rx=\"12\" fill=\"#111c2c\" stroke=\"#33455f\"/>\n                <text x=\"50\" y=\"378\" fill=\"#e8eef8\" font-size=\"12\" font-weight=\"800\" font-family=\"Pretendard, sans-serif\">Last check — practise a restore on a new device</text>\n                <text x=\"50\" y=\"400\" fill=\"#93a3b8\" font-size=\"10.5\" font-family=\"Pretendard, sans-serif\">Wipe the wallet and restore it from the words: if the balance comes back unchanged, the paper is right.</text>\n                <text x=\"50\" y=\"422\" fill=\"#6b7c93\" font-size=\"10\" font-family=\"Pretendard, sans-serif\">Avoid pasting the words into a desktop screen. Type them on the device only.</text>\n              </svg>\n            "
+  },
+  {
+   "id": 76,
+   "tag": "p",
+   "en": "Scroll sideways to see the screen larger."
+  },
+  {
+   "id": 77,
+   "tag": "figcaption",
+   "en": "Write it by hand and keep it in two places. Photos, messengers, notes and the cloud are all out."
+  },
+  {
+   "id": 78,
+   "tag": "h3",
+   "en": "Do it in this order"
+  },
+  {
+   "id": 79,
+   "tag": "li",
+   "en": "<b>1</b><span>Send the remaining amount to <strong>the same address</strong> as in STEP 3.</span>"
+  },
+  {
+   "id": 80,
+   "tag": "li",
+   "en": "<b>2</b><span>Write the <strong>12–24 seed words</strong> the wallet shows on paper, in order.</span>"
+  },
+  {
+   "id": 81,
+   "tag": "li",
+   "en": "<b>3</b><span>Keep one sheet at home and one somewhere else (a relative's house, a safe).</span>"
+  },
+  {
+   "id": 82,
+   "tag": "div",
+   "en": "\n              <span class=\"wl-warn-i\" aria-hidden=\"true\">📵</span>\n              <span><b>No photo, no messenger, no notes app, no cloud.</b> The seed phrase is not a password; it is the key itself.</span>\n            "
+  },
+  {
+   "id": 83,
+   "tag": "div",
+   "en": "\n              <span class=\"wl-warn-i\" aria-hidden=\"true\">🚫</span>\n              <span><b>Anyone who asks for your seed phrase is a scammer, 100%.</b> No wallet maker, exchange or police officer asks for it.</span>\n            "
+  },
+  {
+   "id": 84,
+   "tag": "span",
+   "en": "Exchange comparison"
+  },
+  {
+   "id": 85,
+   "tag": "h2",
+   "en": "Withdrawal fees and difficulty, December 2026"
+  },
+  {
+   "id": 86,
+   "tag": "p",
+   "en": "What leaving an exchange costs when the coins go to your own wallet, and where beginners trip."
+  },
+  {
+   "id": 87,
+   "tag": "span",
+   "en": "The screen before you submit is final"
+  },
+  {
+   "id": 88,
+   "tag": "div",
+   "en": "\n        <span class=\"badge\">Upbit 0.0002 BTC</span>\n        <span class=\"badge\">Bithumb 0.0002 BTC</span>\n        <span class=\"badge\">Binance 0.00002 BTC</span>\n        <span class=\"badge badge-up\">The network fee is separate</span>\n      "
+  },
+  {
+   "id": 89,
+   "tag": "th",
+   "en": "Exchange"
+  },
+  {
+   "id": 90,
+   "tag": "th",
+   "en": "BTC withdrawal fee"
+  },
+  {
+   "id": 91,
+   "tag": "th",
+   "en": "In dollars (approx.)"
+  },
+  {
+   "id": 92,
+   "tag": "th",
+   "en": "Network choice"
+  },
+  {
+   "id": 93,
+   "tag": "th",
+   "en": "Cash deposit"
+  },
+  {
+   "id": 94,
+   "tag": "th",
+   "en": "Difficulty for beginners"
+  },
+  {
+   "id": 95,
+   "tag": "th",
+   "en": "What to know"
+  },
+  {
+   "id": 96,
+   "tag": "th",
+   "en": "Upbit (Korea)"
+  },
+  {
+   "id": 97,
+   "tag": "td",
+   "en": "0.0002 BTC"
+  },
+  {
+   "id": 98,
+   "tag": "td",
+   "en": "<strong>Bitcoin only</strong>"
+  },
+  {
+   "id": 99,
+   "tag": "td",
+   "en": "Won (KRW)"
+  },
+  {
+   "id": 100,
+   "tag": "td",
+   "en": "<span class=\"badge badge-up\">Easy</span>"
+  },
+  {
+   "id": 101,
+   "tag": "td",
+   "en": "Under ₩1,000,000 (≈ $750) after registering the address; ₩1,000,000 and above to a personal wallet only through <strong>registered wallets</strong>"
+  },
+  {
+   "id": 102,
+   "tag": "th",
+   "en": "Bithumb (Korea)"
+  },
+  {
+   "id": 103,
+   "tag": "td",
+   "en": "0.0002 BTC"
+  },
+  {
+   "id": 104,
+   "tag": "td",
+   "en": "<strong>Bitcoin only</strong>"
+  },
+  {
+   "id": 105,
+   "tag": "td",
+   "en": "Won (KRW)"
+  },
+  {
+   "id": 106,
+   "tag": "td",
+   "en": "<span class=\"badge badge-up\">Easy</span>"
+  },
+  {
+   "id": 107,
+   "tag": "td",
+   "en": "The minimum withdrawal is listed as 0.001 BTC (≈ $50), so a small test can be hard"
+  },
+  {
+   "id": 108,
+   "tag": "th",
+   "en": "Binance"
+  },
+  {
+   "id": 109,
+   "tag": "td",
+   "en": "0.00002 BTC"
+  },
+  {
+   "id": 110,
+   "tag": "td",
+   "en": "<strong style=\"color:var(--down)\">several</strong> (BTC · BSC · ETH · Lightning)"
+  },
+  {
+   "id": 111,
+   "tag": "td",
+   "en": "<strong style=\"color:var(--down)\">no</strong> won deposits"
+  },
+  {
+   "id": 112,
+   "tag": "td",
+   "en": "<span class=\"badge badge-down\">Care needed</span>"
+  },
+  {
+   "id": 113,
+   "tag": "td",
+   "en": "The cheapest, but <strong>pick BTC (Bitcoin) yourself</strong>. A different default network loses the coins"
+  },
+  {
+   "id": 114,
+   "tag": "div",
+   "en": "\n          <b>$10 vs $1</b>\n          <span>The same 0.0002 vs 0.00002 BTC</span>\n          <em>Korean exchanges charge a flat 0.0002 BTC, so ten transfers cost about $100.</em>\n        "
+  },
+  {
+   "id": 115,
+   "tag": "div",
+   "en": "\n          <b>The network fee is separate</b>\n          <span>When you send from a wallet yourself</span>\n          <em>On 2026-12-14 the recommended fee was 1 sat/vB, about $0.10–0.20 for an ordinary transfer.</em>\n        "
+  },
+  {
+   "id": 116,
+   "tag": "div",
+   "en": "\n          <b>Free between Upbit members</b>\n          <span>The “direct withdrawal” feature</span>\n          <em>But moving to your own wallet is an ordinary withdrawal, and the fee applies.</em>\n        "
+  },
+  {
+   "id": 117,
+   "tag": "div",
+   "en": "\n        <span class=\"wl-warn-i\" aria-hidden=\"true\">🏦</span>\n        <span>\n          <b>If this goes to a Korean exchange, check the personal-wallet policy first.</b>\n          Upbit's support pages (checked 2026-12-14) say a personal-wallet withdrawal worth ₩1,000,000 or more is possible only to a <b>wallet registered with Upbit</b>, that the registerable wallets are limited to MetaMask, Kaia, Phantom, Polkadot and Kepler, and that <b>registering a hardware wallet is not supported.</b>\n          To move a large amount of bitcoin to your own wallet, read the notice on the withdrawal screen first and, if it blocks you, contact support (1588-5682) or split the amount.\n        </span>\n      "
+  },
+  {
+   "id": 118,
+   "tag": "div",
+   "en": "\n        <span class=\"wl-tip-i\" aria-hidden=\"true\">📌</span>\n        <span>\n          <b>The rule is changing.</b> In August 2026 a decree amendment under Korea's Act on Reporting and Using Specified Financial Transaction Information passed cabinet to remove the ₩1,000,000 travel-rule threshold and extend it to every transfer. Until it takes effect the ₩1,000,000 rule applies, but check the exchange's notice before you move coins.\n        </span>\n      "
+  },
+  {
+   "id": 119,
+   "tag": "p",
+   "en": "\n        Fees follow Upbit's public fee table (2026-12-13 06:00, BTC 0.0002, minimum 0.00001 BTC), exchange notices and the value shown on Binance's withdrawal screen.\n        Dollar figures use bitcoin at ₩64,570,000 (Bithumb close, 2026-12-14 00:20) and ₩1,325 to the dollar. Fees, minimums and policies change without notice, so <strong>the value on the screen just before you submit is final</strong>.\n      "
+  },
+  {
+   "id": 120,
+   "tag": "span",
+   "en": "FAQ"
+  },
+  {
+   "id": 121,
+   "tag": "h2",
+   "en": "Where transfers get stuck"
+  },
+  {
+   "id": 122,
+   "tag": "summary",
+   "en": "\n            <span class=\"wb-q-no\">01</span>\n            <span class=\"wb-q-text\">\n              <strong>The exchange says withdrawals are blocked. Why?</strong>\n              <span class=\"wb-q-lead\">Usually one of three — two-factor verification, an unregistered address, or the ₩1,000,000 line.</span>\n            </span>\n          "
+  },
+  {
+   "id": 123,
+   "tag": "p",
+   "en": "<strong>① Two-channel verification.</strong> Without it you can withdraw on the desktop web only. Set it up in the app first."
+  },
+  {
+   "id": 124,
+   "tag": "p",
+   "en": "<strong>② An unregistered withdrawal address.</strong> An address that is not registered is blocked even under ₩1,000,000. Register your wallet address under the exchange's “withdrawal address management”."
+  },
+  {
+   "id": 125,
+   "tag": "p",
+   "en": "<strong>③ Personal-wallet withdrawals of ₩1,000,000 or more</strong> are allowed only to a wallet registered with the exchange. If the exchange cannot register a bitcoin personal wallet, split the amount or ask support."
+  },
+  {
+   "id": 126,
+   "tag": "summary",
+   "en": "\n            <span class=\"wb-q-no\">02</span>\n            <span class=\"wb-q-text\">\n              <strong>The $10 fee stings. Is there a cheaper way?</strong>\n              <span class=\"wb-q-lead\">Sending fewer times is the surest saving.</span>\n            </span>\n          "
+  },
+  {
+   "id": 127,
+   "tag": "p",
+   "en": "<strong>The exchange fee is flat</strong>, so 0.0002 BTC leaves whatever the amount: $50 or $5,000, the same."
+  },
+  {
+   "id": 128,
+   "tag": "p",
+   "en": "<strong>Sending small amounts repeatedly loses money.</strong> Collect it into one transfer, and test once only."
+  },
+  {
+   "id": 129,
+   "tag": "p",
+   "en": "<strong>Binance charges 0.00002 BTC</strong>, far less, but it takes no won deposits and you must choose the network yourself. For a first transfer a domestic exchange is safer."
+  },
+  {
+   "id": 130,
+   "tag": "summary",
+   "en": "\n            <span class=\"wb-q-no\">03</span>\n            <span class=\"wb-q-text\">\n              <strong>I chose the wrong network. Can I get it back?</strong>\n              <span class=\"wb-q-lead\">Almost never. That is why STEP 2 is the heart of this guide.</span>\n            </span>\n          "
+  },
+  {
+   "id": 131,
+   "tag": "p",
+   "en": "<strong>Coins sent on another network do not reach your wallet address.</strong> A bitcoin wallet reads only the Bitcoin network's records."
+  },
+  {
+   "id": 132,
+   "tag": "p",
+   "en": "<strong>If the recipient is an exchange that supports the same network</strong>, that exchange can sometimes help recover them. Sent to a personal wallet or an exchange that does not support it, it is effectively over."
+  },
+  {
+   "id": 133,
+   "tag": "p",
+   "en": "<strong>One more look before you send</strong> — read the network field with your own eyes and check that it says <strong>Bitcoin (BTC)</strong>."
+  },
+  {
+   "id": 134,
+   "tag": "summary",
+   "en": "\n            <span class=\"wb-q-no\">04</span>\n            <span class=\"wb-q-text\">\n              <strong>Can I give my wallet address to someone else?</strong>\n              <span class=\"wb-q-lead\">A receiving address is fine to share. The seed phrase never is.</span>\n            </span>\n          "
+  },
+  {
+   "id": 135,
+   "tag": "p",
+   "en": "<strong>A bc1q… address is an account number.</strong> Someone who knows it can send to you but cannot take your coins out, so it is fine for tips or settlements."
+  },
+  {
+   "id": 136,
+   "tag": "p",
+   "en": "<strong>The seed phrase is a password and a key at once.</strong> Anyone you show it to can take everything."
+  },
+  {
+   "id": 137,
+   "tag": "p",
+   "en": "When you give out the address, say that <strong>the network must be Bitcoin</strong>. Sent on another network, the coins do not arrive."
+  },
+  {
+   "id": 138,
+   "tag": "div",
+   "en": "\n        <a class=\"btn btn-primary\" href=\"/en/wallets.html\">Compare the 3 wallet types, 10-second pick →</a>\n        <a class=\"btn\" href=\"/en/wallets.html#move\">Just the 4-step summary →</a>\n      "
+  },
+  {
+   "id": 139,
+   "tag": "span",
+   "en": "Send the link"
+  },
+  {
+   "id": 140,
+   "tag": "button",
+   "en": "Copy summary + link"
+  },
+  {
+   "id": 141,
+   "tag": "button",
+   "en": "Copy the guide link"
+  },
+  {
+   "id": 142,
+   "tag": "button",
+   "en": "Share to another app"
+  },
+  {
+   "id": 143,
+   "tag": "h2",
+   "en": "Worth reading next"
+  },
+  {
+   "id": 144,
+   "tag": "div",
+   "en": "\n          <a class=\"related-item\" href=\"/en/wallets.html\"><span>TOOL</span><strong>Bitcoin wallet comparison — three types and a 10-second pick</strong></a>\n          <a class=\"related-item\" href=\"/en/why-bitcoin.html\"><span>Intro</span><strong>Why Bitcoin exists — how it works in 3 minutes</strong></a>\n          <a class=\"related-item\" href=\"/en/guides/crypto-tax-22-percent-guide.html\"><span>GUIDE</span><strong>Korea's 22% crypto tax — when and how much</strong></a>\n        "
+  },
+  {
+   "id": 145,
+   "tag": "div",
+   "en": "\n      <strong>Not investment advice</strong> — This page is for information only and recommends no exchange, wallet or asset.\n      Fees, policies and minimum withdrawals are those of the reference date (2026.12.14), may change, and the screen at each exchange takes precedence.\n      Checking the address and the network, and managing your keys, are your own responsibility.\n      <a href=\"/en/about.html#disclaimer\">Full disclaimer</a>\n    "
+  },
+  {
+   "id": 146,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 147,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 148,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 149,
+   "tag": "li",
+   "en": "<a href=\"/en/wallets.html\">Wallet comparison</a>"
+  },
+  {
+   "id": 150,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html\">Bottom dashboard</a>"
+  },
+  {
+   "id": 151,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak predictor</a>"
+  },
+  {
+   "id": 152,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 153,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategy comparison</a>"
+  },
+  {
+   "id": 154,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 155,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 156,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 157,
+   "tag": "h4",
+   "en": "Site"
+  },
+  {
+   "id": 158,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">All guides</a>"
+  },
+  {
+   "id": 159,
+   "tag": "li",
+   "en": "<a href=\"/en/about.html\">About &amp; data sources</a>"
+  },
+  {
+   "id": 160,
+   "tag": "li",
+   "en": "<a href=\"/contact.html\">Contact</a>"
+  },
+  {
+   "id": 161,
+   "tag": "li",
+   "en": "<a href=\"/en/privacy.html\">Privacy policy</a>"
+  },
+  {
+   "id": 162,
+   "tag": "li",
+   "en": "<a href=\"/en/terms.html\">Terms of use</a>"
+  },
+  {
+   "id": 163,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 164,
+   "tag": "div",
+   "en": "\n      <span>Data: Upbit and Bithumb public fee tables · Binance withdrawal screen · mempool.space</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">Operator</a></span>\n    "
+  }
+ ]
+}

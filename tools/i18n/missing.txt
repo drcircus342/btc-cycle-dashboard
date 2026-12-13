@@ -1,0 +1,30 @@
+== de en/guides/bitcoin-wallet-transfer.html (4)
+    <svg viewBox="0 0 760 470" role="img" aria-labelledby="tg1t tg1d" xmlns="http://www.w3.org/2000/svg"> <title id="tg1t">Copying the receiving address in a walle
+    <svg viewBox="0 0 760 470" role="img" aria-labelledby="tg2t tg2d" xmlns="http://www.w3.org/2000/svg"> <title id="tg2t">Choosing Bitcoin as the network on an ex
+    <svg viewBox="0 0 760 470" role="img" aria-labelledby="tg3t tg3d" xmlns="http://www.w3.org/2000/svg"> <title id="tg3t">Confirming arrival after a small test tr
+    <svg viewBox="0 0 760 470" role="img" aria-labelledby="tg4t tg4d" xmlns="http://www.w3.org/2000/svg"> <title id="tg4t">Writing the seed phrase on paper and kee
+== de en/wallets.html (4)
+    <svg viewBox="0 0 900 340" role="img" aria-labelledby="wlFigTitle wlFigDesc" xmlns="http://www.w3.org/2000/svg"> <title id="wlFigTitle">How the public Bitcoin 
+    <svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg"> <rect x="10" y="8" width="100" height="30" rx="8" fill="#0f1826" stroke="#2b3c55"/> <
+    <svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg"> <circle cx="60" cy="46" r="30" fill="#0f1826" stroke="#f7931a" stroke-opacity="0.5"/>
+    <svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg"> <rect x="18" y="10" width="76" height="66" rx="4" fill="#0f1826" stroke="#9fb2cc" str
+== ja en/guides/bitcoin-wallet-transfer.html (4)
+    <svg viewBox="0 0 760 470" role="img" aria-labelledby="tg1t tg1d" xmlns="http://www.w3.org/2000/svg"> <title id="tg1t">Copying the receiving address in a walle
+    <svg viewBox="0 0 760 470" role="img" aria-labelledby="tg2t tg2d" xmlns="http://www.w3.org/2000/svg"> <title id="tg2t">Choosing Bitcoin as the network on an ex
+    <svg viewBox="0 0 760 470" role="img" aria-labelledby="tg3t tg3d" xmlns="http://www.w3.org/2000/svg"> <title id="tg3t">Confirming arrival after a small test tr
+    <svg viewBox="0 0 760 470" role="img" aria-labelledby="tg4t tg4d" xmlns="http://www.w3.org/2000/svg"> <title id="tg4t">Writing the seed phrase on paper and kee
+== ja en/wallets.html (4)
+    <svg viewBox="0 0 900 340" role="img" aria-labelledby="wlFigTitle wlFigDesc" xmlns="http://www.w3.org/2000/svg"> <title id="wlFigTitle">How the public Bitcoin 
+    <svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg"> <rect x="10" y="8" width="100" height="30" rx="8" fill="#0f1826" stroke="#2b3c55"/> <
+    <svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg"> <circle cx="60" cy="46" r="30" fill="#0f1826" stroke="#f7931a" stroke-opacity="0.5"/>
+    <svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg"> <rect x="18" y="10" width="76" height="66" rx="4" fill="#0f1826" stroke="#9fb2cc" str
+== es en/guides/bitcoin-wallet-transfer.html (4)
+    <svg viewBox="0 0 760 470" role="img" aria-labelledby="tg1t tg1d" xmlns="http://www.w3.org/2000/svg"> <title id="tg1t">Copying the receiving address in a walle
+    <svg viewBox="0 0 760 470" role="img" aria-labelledby="tg2t tg2d" xmlns="http://www.w3.org/2000/svg"> <title id="tg2t">Choosing Bitcoin as the network on an ex
+    <svg viewBox="0 0 760 470" role="img" aria-labelledby="tg3t tg3d" xmlns="http://www.w3.org/2000/svg"> <title id="tg3t">Confirming arrival after a small test tr
+    <svg viewBox="0 0 760 470" role="img" aria-labelledby="tg4t tg4d" xmlns="http://www.w3.org/2000/svg"> <title id="tg4t">Writing the seed phrase on paper and kee
+== es en/wallets.html (4)
+    <svg viewBox="0 0 900 340" role="img" aria-labelledby="wlFigTitle wlFigDesc" xmlns="http://www.w3.org/2000/svg"> <title id="wlFigTitle">How the public Bitcoin 
+    <svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg"> <rect x="10" y="8" width="100" height="30" rx="8" fill="#0f1826" stroke="#2b3c55"/> <
+    <svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg"> <circle cx="60" cy="46" r="30" fill="#0f1826" stroke="#f7931a" stroke-opacity="0.5"/>
+    <svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg"> <rect x="18" y="10" width="76" height="66" rx="4" fill="#0f1826" stroke="#9fb2cc" str

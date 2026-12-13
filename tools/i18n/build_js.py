@@ -22,7 +22,8 @@ TRANS = os.path.join(HERE, "trans")
 FILES = ["common.js", "btc-data.js", "dashboard.js", "price-chart.js", "bottom-chart.js",
          "bottom-score.js", "cashflow.js", "cycle-charts.js", "gold-btc.js", "halving-window.js",
          "halving.js", "peak-comic.js", "peak.js", "sns-share.js",
-         "strategies.js", "backtest.js", "altcoins.js", "dominance-chart.js", "why-bitcoin.js"]
+         "strategies.js", "backtest.js", "altcoins.js", "dominance-chart.js", "why-bitcoin.js",
+         "wallets.js", "transfer-guide.js"]
 
 LIT = re.compile(r'"((?:[^"\\\n]|\\.)*)"|\'((?:[^\'\\\n]|\\.)*)\'')
 

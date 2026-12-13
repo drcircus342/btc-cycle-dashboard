@@ -54,7 +54,7 @@
   {
    "id": 7,
    "tag": "a",
-   "en": "Strategies"
+   "en": "Wallets"
   },
   {
    "id": 8,
@@ -124,7 +124,7 @@
   {
    "id": 21,
    "tag": "div",
-   "en": "\n            <span class=\"dot stale\" id=\"dataStatus\"></span>\n            <span id=\"dataStatusText\">Reference data (last successful value) · Dec 10, 2026 close</span>\n          "
+   "en": "\n            <span class=\"dot stale\" id=\"dataStatus\"></span>\n            <span id=\"dataStatusText\">Reference data (last successful value) · Dec 12, 2026 close</span>\n          "
   },
   {
    "id": 22,
@@ -144,12 +144,12 @@
   {
    "id": 25,
    "tag": "div",
-   "en": "<span>Elapsed</span><span id=\"athDays\">431 days</span>"
+   "en": "<span>Elapsed</span><span id=\"athDays\">433 days</span>"
   },
   {
    "id": 26,
    "tag": "p",
-   "en": "Measured from the current price · <span id=\"athRefAt\">Dec 10, 2026 close</span>"
+   "en": "Measured from the current price · <span id=\"athRefAt\">Dec 12, 2026 close</span>"
   },
   {
    "id": 27,
@@ -214,7 +214,7 @@
   {
    "id": 39,
    "tag": "div",
-   "en": "\n          <span>Last update <strong id=\"bsUpdated\">updated Dec 11, 23:07</strong></span>\n          <span class=\"bs-cd\">Next in <strong id=\"bsCountdown\">60</strong>s</span>\n        "
+   "en": "\n          <span>Last update <strong id=\"bsUpdated\">updated Dec 13, 22:54</strong></span>\n          <span class=\"bs-cd\">Next in <strong id=\"bsCountdown\">60</strong>s</span>\n        "
   },
   {
    "id": 40,
@@ -274,7 +274,7 @@
   {
    "id": 51,
    "tag": "div",
-   "en": "Reference data (last successful value) · Dec 10, 2026 close"
+   "en": "Reference data (last successful value) · Dec 12, 2026 close"
   },
   {
    "id": 52,
@@ -319,7 +319,7 @@
   {
    "id": 60,
    "tag": "div",
-   "en": "<span class=\"bs-ind-nm\">Mayer Multiple (200-day MA)<em class=\"bs-src\">Coinbase daily</em><a class=\"bs-ind-link\" href=\"/en/guides/200-week-moving-average.html\">Guide</a></span><span class=\"bs-ind-val\">0.67×</span>"
+   "en": "<span class=\"bs-ind-nm\">Mayer Multiple (200-day MA)<em class=\"bs-src\">Coinbase daily</em><a class=\"bs-ind-link\" href=\"/en/guides/200-week-moving-average.html\">Guide</a></span><span class=\"bs-ind-val\">0.68×</span>"
   },
   {
    "id": 61,
@@ -459,7 +459,7 @@
   {
    "id": 88,
    "tag": "div",
-   "en": "<span>Gain needed to recover</span><span id=\"mddRecover\">+168.2%</span>"
+   "en": "<span>Gain needed to recover</span><span id=\"mddRecover\">+165.1%</span>"
   },
   {
    "id": 89,
@@ -634,7 +634,7 @@
   {
    "id": 123,
    "tag": "div",
-   "en": "\n          This column is the <strong>maximum drawdown of this cycle's low</strong>; the card at the top measures the <strong>current price</strong>, so the two numbers differ.\n          The current-cycle row is recalculated on load (<span id=\"cycleRefAt\">Dec 10, 2026 close</span>); a lower low deepens the drawdown.\n        "
+   "en": "\n          This column is the <strong>maximum drawdown of this cycle's low</strong>; the card at the top measures the <strong>current price</strong>, so the two numbers differ.\n          The current-cycle row is recalculated on load (<span id=\"cycleRefAt\">Dec 12, 2026 close</span>); a lower low deepens the drawdown.\n        "
   },
   {
    "id": 124,

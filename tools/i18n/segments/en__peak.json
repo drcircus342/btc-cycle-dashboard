@@ -2,14 +2,14 @@
  "page": "en/peak.html",
  "attrs": {
   "title": "Bitcoin Peak Indicators: Overheat Score Calculator, MVRV &amp; Fear-Greed | BT Cycle",
-  "meta:description": "A 0–100 overheat score from MVRV, Puell, Pi Cycle, the 200W MA, the Fear &amp; Greed Index, NUPL and funding, with cycle targets, Fibonacci extensions and a staged profit-taking calculator.",
+  "meta:description": "A 0–100 overheat score from MVRV, Puell, Pi Cycle, the 200W MA, the Fear &amp; Greed Index, NUPL and funding — all seven filled in automatically — with cycle targets, Fibonacci extensions and a staged profit-taking calculator.",
   "meta:keywords": "bitcoin peak, cycle top, MVRV Z-Score, Puell Multiple, Pi Cycle Top, 200-week moving average, fear and greed, NUPL, funding rate, fibonacci extension, take profit",
   "meta:author": "Chiyong Kim | BT Cycle operator",
   "meta:og:title": "Bitcoin Peak Indicators: Overheat Score Calculator, MVRV &amp; Fear-Greed | BT Cycle",
-  "meta:og:description": "A 0–100 overheat score from MVRV, Puell, Pi Cycle, the 200W MA, the Fear &amp; Greed Index, NUPL and funding, with cycle targets, Fibonacci extensions and a staged profit-taking calculator.",
+  "meta:og:description": "A 0–100 overheat score from MVRV, Puell, Pi Cycle, the 200W MA, the Fear &amp; Greed Index, NUPL and funding — all seven filled in automatically — with cycle targets, Fibonacci extensions and a staged profit-taking calculator.",
   "meta:og:site_name": "BT Cycle",
   "meta:twitter:title": "Bitcoin Peak Overheating Dashboard",
-  "meta:twitter:description": "A 0–100 overheat score from MVRV, Puell, Pi Cycle, the 200W MA, the Fear &amp; Greed Index, NUPL and funding, with cycle targets, Fibonacci extensions and a staged profit-taking calculator."
+  "meta:twitter:description": "A 0–100 overheat score from MVRV, Puell, Pi Cycle, the 200W MA, the Fear &amp; Greed Index, NUPL and funding — all seven filled in automatically — with cycle targets, Fibonacci extensions and a staged profit-taking calculator."
  },
  "alts": [
   "Open menu",
@@ -47,8 +47,7 @@
   "Second weight",
   "Third target",
   "Third weight",
-  "auto",
-  "not set"
+  "auto"
  ],
  "segments": [
   {
@@ -84,7 +83,7 @@
   {
    "id": 7,
    "tag": "a",
-   "en": "Strategies"
+   "en": "Wallets"
   },
   {
    "id": 8,
@@ -134,7 +133,7 @@
   {
    "id": 17,
    "tag": "div",
-   "en": "\n        <span class=\"cf-fact\">7 indicators <strong>weighted</strong></span>\n        <span class=\"cf-fact\">Fear &amp; Greed · 200W MA · MVRV · Pi Cycle <strong>auto</strong></span>\n        <span class=\"cf-fact\">Puell · NUPL · funding <strong>manual input</strong></span>\n        <span class=\"cf-fact\">Inputs <strong>saved locally</strong></span>\n        <span class=\"cf-fact\">Gold × BTC <strong>peak simulator</strong></span>\n      "
+   "en": "\n        <span class=\"cf-fact\">7 indicators <strong>weighted</strong></span>\n        <span class=\"cf-fact\">All seven <strong>filled automatically</strong></span>\n        <span class=\"cf-fact\">Edit any value to <strong>simulate</strong></span>\n        <span class=\"cf-fact\">Inputs <strong>saved locally</strong></span>\n        <span class=\"cf-fact\">Gold × BTC <strong>peak simulator</strong></span>\n      "
   },
   {
    "id": 18,
@@ -164,12 +163,12 @@
   {
    "id": 23,
    "tag": "div",
-   "en": "<span id=\"pkScore\">9</span><small>/ 100</small><span class=\"badge pk-cov-badge\" id=\"pkCoverageBadge\" hidden>Partial data</span>"
+   "en": "<span id=\"pkScore\">10</span><small>/ 100</small><span class=\"badge pk-cov-badge\" id=\"pkCoverageBadge\" hidden>Partial data</span>"
   },
   {
    "id": 24,
    "tag": "p",
-   "en": "Enter at least 4 indicators to show a reference score. Right now only <b id=\"pkScoreMinN\">4/7 metrics</b> are filled in. Add Puell, NUPL or funding below."
+   "en": "Enter at least 4 indicators to show a reference score. Right now only <b id=\"pkScoreMinN\">7/7 metrics</b> are filled in. Fill the indicator fields below to see the score."
   },
   {
    "id": 25,
@@ -184,12 +183,12 @@
   {
    "id": 27,
    "tag": "p",
-   "en": "Using 4/7 · 3 not set, excluded"
+   "en": "Using 7/7 · 0 not set, excluded"
   },
   {
    "id": 28,
    "tag": "p",
-   "en": "Partial: 4/7 metrics — not directly comparable to historical 7-metric peaks"
+   "en": "Partial: 7/7 metrics — not directly comparable to historical 7-metric peaks"
   },
   {
    "id": 29,
@@ -204,7 +203,7 @@
   {
    "id": 31,
    "tag": "p",
-   "en": "\n            Fear &amp; Greed, the 200-week MA multiple, MVRV Z-Score and the Pi Cycle ratio load automatically;\n            Puell, NUPL and funding have to be typed in. <strong>Indicators left empty are excluded from the score</strong>\n            and the remaining weights are rescaled to 100.\n          "
+   "en": "\n            All seven indicators fill in on load: Fear &amp; Greed and the funding rate from public APIs,\n            MVRV, Pi Cycle, the 200-week MA, NUPL and Puell from the site data. Edit a value to simulate;\n            <strong>a field left empty is excluded from the score</strong> and the remaining weights are rescaled to 100.\n          "
   },
   {
    "id": 32,
@@ -219,17 +218,17 @@
   {
    "id": 34,
    "tag": "p",
-   "en": "\n              All three peaks were scored with all seven indicators filled in. Today's score only uses the\n              indicators that are entered, so fill in Puell, NUPL and funding before comparing directly.\n              2025 also shows a top can form with cooler indicators, so one score cannot confirm a peak.\n            "
+   "en": "\n              All three peaks were scored with all seven indicators filled in. Today's score uses the same\n              seven indicators, so the two sit side by side. 2025 also shows a top can form with cooler\n              indicators, so one score cannot confirm a peak.\n            "
   },
   {
    "id": 35,
    "tag": "div",
-   "en": "\n            <span class=\"pk-now-label\">Bitcoin price</span>\n            <span class=\"pk-now-value\" id=\"pkPriceUsd\">$47,010</span>\n            <span class=\"pk-now-sub\" id=\"pkPriceKrw\">₩62,314,583 · ₩1,326 per USD</span>\n          "
+   "en": "\n            <span class=\"pk-now-label\">Bitcoin price</span>\n            <span class=\"pk-now-value\" id=\"pkPriceUsd\">$47,568</span>\n            <span class=\"pk-now-sub\" id=\"pkPriceKrw\">₩63,053,206 · ₩1,326 per USD</span>\n          "
   },
   {
    "id": 36,
    "tag": "div",
-   "en": "\n            <span class=\"pk-now-label\">From the all-time high</span>\n            <span class=\"pk-now-value down\" id=\"pkAthGap\">-62.7%</span>\n            <span class=\"pk-now-sub\">ATH $126,080 (2025.10.06) · needs <strong id=\"pkRecover\">+168.2%</strong> to recover</span>\n          "
+   "en": "\n            <span class=\"pk-now-label\">From the all-time high</span>\n            <span class=\"pk-now-value down\" id=\"pkAthGap\">-62.3%</span>\n            <span class=\"pk-now-sub\">ATH $126,080 (2025.10.06) · needs <strong id=\"pkRecover\">+165.1%</strong> to recover</span>\n          "
   },
   {
    "id": 37,
@@ -244,7 +243,7 @@
   {
    "id": 39,
    "tag": "div",
-   "en": "\n            <span class=\"data-status\" id=\"pkStatus\"><i class=\"dot stale\"></i><span id=\"pkStatusText\">Reference data (last successful value) · Dec 10, 2026 close</span></span>\n            <span class=\"tiny muted\"><span id=\"pkSinceAth\">431</span> days since the peak</span>\n          "
+   "en": "\n            <span class=\"data-status\" id=\"pkStatus\"><i class=\"dot stale\"></i><span id=\"pkStatusText\">Reference data (last successful value) · Dec 12, 2026 close</span></span>\n            <span class=\"tiny muted\"><span id=\"pkSinceAth\">433</span> days since the peak</span>\n          "
   },
   {
    "id": 40,
@@ -259,12 +258,12 @@
   {
    "id": 42,
    "tag": "p",
-   "en": "Type a verified value or drag a slider — the score updates immediately. Leave a field empty and that indicator stays <strong>not set</strong> and is excluded from the score."
+   "en": "All seven fill in on load. Type a value or drag a slider and the score updates immediately. Leave a field empty and that indicator stays <strong>not set</strong> and is excluded; the \"Use auto\" button restores the fetched value."
   },
   {
    "id": 43,
    "tag": "span",
-   "en": "Auto 4 · entered 0 · not set 3"
+   "en": "Auto 7 · entered 0 · not set 0"
   },
   {
    "id": 44,
@@ -274,12 +273,12 @@
   {
    "id": 45,
    "tag": "div",
-   "en": "<input class=\"input\" id=\"ind-mvrv\" type=\"number\" inputmode=\"decimal\" min=\"-1.5\" max=\"9\" step=\"0.01\" value=\"-0.14\" placeholder=\"auto\" aria-label=\"MVRV Z-Score value\"><span class=\"unit\">Z</span>"
+   "en": "<input class=\"input\" id=\"ind-mvrv\" type=\"number\" inputmode=\"decimal\" min=\"-1.5\" max=\"9\" step=\"0.01\" value=\"-0.11\" placeholder=\"auto\" aria-label=\"MVRV Z-Score value\"><span class=\"unit\">Z</span>"
   },
   {
    "id": 46,
    "tag": "div",
-   "en": "<input type=\"range\" id=\"rng-mvrv\" min=\"-1.5\" max=\"9\" step=\"0.01\" value=\"-0.14\" aria-label=\"MVRV Z-Score adjust\"><span class=\"pk-ind-pts\" id=\"pts-mvrv\">2.1 / 20 pts</span>"
+   "en": "<input type=\"range\" id=\"rng-mvrv\" min=\"-1.5\" max=\"9\" step=\"0.01\" value=\"-0.11\" aria-label=\"MVRV Z-Score adjust\"><span class=\"pk-ind-pts\" id=\"pts-mvrv\">2.2 / 20 pts</span>"
   },
   {
    "id": 47,
@@ -289,22 +288,22 @@
   {
    "id": 48,
    "tag": "div",
-   "en": "<span id=\"hint-mvrv\">Auto -0.14 (MVRV Z-Score) · 2026.12.10 close</span><span class=\"pk-ind-src\"><a href=\"/en/guides/mvrv-z-score.html\">How it works</a> · <a href=\"https://www.bitcoinmagazinepro.com/charts/mvrv-zscore/\" target=\"_blank\" rel=\"noopener noreferrer\">Check value</a></span>"
+   "en": "<span id=\"hint-mvrv\">Auto -0.11 (MVRV Z-Score) · 2026.12.12 close</span><span class=\"pk-ind-src\"><a href=\"/en/guides/mvrv-z-score.html\">How it works</a> · <a href=\"https://www.bitcoinmagazinepro.com/charts/mvrv-zscore/\" target=\"_blank\" rel=\"noopener noreferrer\">Check value</a></span>"
   },
   {
    "id": 49,
    "tag": "div",
-   "en": "Puell Multiple<span class=\"pk-tag pk-tag-empty\" data-tag=\"puell\">Not set · excluded</span>"
+   "en": "Puell Multiple<span class=\"pk-tag pk-tag-auto\" data-tag=\"puell\">Auto</span>"
   },
   {
    "id": 50,
    "tag": "div",
-   "en": "<input class=\"input\" id=\"ind-puell\" type=\"number\" inputmode=\"decimal\" min=\"0.2\" max=\"6\" step=\"0.1\" value=\"\" placeholder=\"not set\" aria-label=\"Puell Multiple value\"><span class=\"unit\">×</span>"
+   "en": "<input class=\"input\" id=\"ind-puell\" type=\"number\" inputmode=\"decimal\" min=\"0.2\" max=\"6\" step=\"0.01\" value=\"0.60\" placeholder=\"auto\" aria-label=\"Puell Multiple value\"><span class=\"unit\">×</span>"
   },
   {
    "id": 51,
    "tag": "div",
-   "en": "<input type=\"range\" id=\"rng-puell\" min=\"0.2\" max=\"6\" step=\"0.1\" value=\"0.2\" aria-label=\"Puell Multiple adjust\"><span class=\"pk-ind-pts\" id=\"pts-puell\">excluded</span>"
+   "en": "<input type=\"range\" id=\"rng-puell\" min=\"0.2\" max=\"6\" step=\"0.01\" value=\"0.60\" aria-label=\"Puell Multiple adjust\"><span class=\"pk-ind-pts\" id=\"pts-puell\">0.7 / 14 pts</span>"
   },
   {
    "id": 52,
@@ -314,7 +313,7 @@
   {
    "id": 53,
    "tag": "div",
-   "en": "<span id=\"hint-puell\">0.5 or below capitulation · 4+ overheated</span><span class=\"pk-ind-src\"><a href=\"/en/guides/puell-multiple.html\">How it works</a> · <a href=\"https://www.bitcoinmagazinepro.com/charts/puell-multiple/\" target=\"_blank\" rel=\"noopener noreferrer\">Check value</a></span>"
+   "en": "<span id=\"hint-puell\">Auto 0.60 (Puell) · miner revenue ÷ prior 365-day mean · 2026.12.08 data</span><span class=\"pk-ind-src\"><a href=\"/en/guides/puell-multiple.html\">How it works</a> · <a href=\"https://www.bitcoinmagazinepro.com/charts/puell-multiple/\" target=\"_blank\" rel=\"noopener noreferrer\">Check value</a></span>"
   },
   {
    "id": 54,
@@ -324,7 +323,7 @@
   {
    "id": 55,
    "tag": "div",
-   "en": "<input type=\"range\" id=\"rng-pi\" min=\"0.2\" max=\"1.2\" step=\"0.01\" value=\"0.51\" aria-label=\"Pi Cycle Top ratio adjust\"><span class=\"pk-ind-pts\" id=\"pts-pi\">2.6 / 14 pts</span>"
+   "en": "<input type=\"range\" id=\"rng-pi\" min=\"0.2\" max=\"1.2\" step=\"0.01\" value=\"0.51\" aria-label=\"Pi Cycle Top ratio adjust\"><span class=\"pk-ind-pts\" id=\"pts-pi\">2.5 / 14 pts</span>"
   },
   {
    "id": 56,
@@ -334,7 +333,7 @@
   {
    "id": 57,
    "tag": "div",
-   "en": "<span id=\"hint-pi\">Auto 0.51 · Pi spread -49.0% · 2026.12.10 close</span><span class=\"pk-ind-src\"><a href=\"/en/guides/pi-cycle-bottom.html\">How it works</a> · <a href=\"https://www.bitcoinmagazinepro.com/charts/pi-cycle-top-indicator/\" target=\"_blank\" rel=\"noopener noreferrer\">Check value</a></span>"
+   "en": "<span id=\"hint-pi\">Auto 0.51 · Pi spread -49.2% · 2026.12.12 close</span><span class=\"pk-ind-src\"><a href=\"/en/guides/pi-cycle-bottom.html\">How it works</a> · <a href=\"https://www.bitcoinmagazinepro.com/charts/pi-cycle-top-indicator/\" target=\"_blank\" rel=\"noopener noreferrer\">Check value</a></span>"
   },
   {
    "id": 58,
@@ -359,7 +358,7 @@
   {
    "id": 62,
    "tag": "span",
-   "en": "200-week MA $68,544 · computed (CoinMetrics 1,400-day) · 3× or more = overheated"
+   "en": "200-week MA $68,581 · computed (CoinMetrics 1,400-day) · 3× or more = overheated"
   },
   {
    "id": 63,
@@ -409,12 +408,12 @@
   {
    "id": 72,
    "tag": "div",
-   "en": "NUPL (long-term holder profit)<span class=\"pk-tag pk-tag-empty\" data-tag=\"nupl\">Not set · excluded</span>"
+   "en": "NUPL (long-term holder profit)<span class=\"pk-tag pk-tag-auto\" data-tag=\"nupl\">Auto</span>"
   },
   {
    "id": 73,
    "tag": "div",
-   "en": "<input type=\"range\" id=\"rng-nupl\" min=\"-0.5\" max=\"1\" step=\"0.01\" value=\"-0.5\" aria-label=\"NUPL (long-term holder profit) adjust\"><span class=\"pk-ind-pts\" id=\"pts-nupl\">excluded</span>"
+   "en": "<input type=\"range\" id=\"rng-nupl\" min=\"-0.5\" max=\"1\" step=\"0.01\" value=\"-0.071\" aria-label=\"NUPL (long-term holder profit) adjust\"><span class=\"pk-ind-pts\" id=\"pts-nupl\">1.6 / 14 pts</span>"
   },
   {
    "id": 74,
@@ -424,22 +423,22 @@
   {
    "id": 75,
    "tag": "div",
-   "en": "<span id=\"hint-nupl\">0 or below capitulation · 0.75+ overheated (LTH-SOPR tends to agree)</span><span class=\"pk-ind-src\"><a href=\"https://www.bitcoinmagazinepro.com/charts/relative-unrealized-profit--loss/\" target=\"_blank\" rel=\"noopener noreferrer\">Check value</a></span>"
+   "en": "<span id=\"hint-nupl\">Auto -0.071 (NUPL = 1 − 1/MVRV) · 2026.12.12 close</span><span class=\"pk-ind-src\"><a href=\"https://www.bitcoinmagazinepro.com/charts/relative-unrealized-profit--loss/\" target=\"_blank\" rel=\"noopener noreferrer\">Check value</a></span>"
   },
   {
    "id": 76,
    "tag": "div",
-   "en": "Futures funding (8h)<span class=\"pk-tag pk-tag-empty\" data-tag=\"funding\">Not set · excluded</span>"
+   "en": "Futures funding (8h)<span class=\"pk-tag pk-tag-auto\" data-tag=\"funding\">Auto</span>"
   },
   {
    "id": 77,
    "tag": "div",
-   "en": "<input class=\"input\" id=\"ind-funding\" type=\"number\" inputmode=\"decimal\" min=\"-0.05\" max=\"0.2\" step=\"0.005\" value=\"\" placeholder=\"not set\" aria-label=\"Futures funding (8h) value\"><span class=\"unit\">%</span>"
+   "en": "<input class=\"input\" id=\"ind-funding\" type=\"number\" inputmode=\"decimal\" min=\"-0.05\" max=\"0.2\" step=\"0.001\" value=\"0.0004\" placeholder=\"auto\" aria-label=\"Futures funding (8h) value\"><span class=\"unit\">%</span>"
   },
   {
    "id": 78,
    "tag": "div",
-   "en": "<input type=\"range\" id=\"rng-funding\" min=\"-0.05\" max=\"0.2\" step=\"0.005\" value=\"-0.05\" aria-label=\"Futures funding (8h) adjust\"><span class=\"pk-ind-pts\" id=\"pts-funding\">excluded</span>"
+   "en": "<input type=\"range\" id=\"rng-funding\" min=\"-0.05\" max=\"0.2\" step=\"0.001\" value=\"0.0004\" aria-label=\"Futures funding (8h) adjust\"><span class=\"pk-ind-pts\" id=\"pts-funding\">2.4 / 12 pts</span>"
   },
   {
    "id": 79,
@@ -449,7 +448,7 @@
   {
    "id": 80,
    "tag": "div",
-   "en": "<span id=\"hint-funding\">0.05%+ means long overheating · ~50% annualized</span><span class=\"pk-ind-src\"><a href=\"https://www.coinglass.com/FundingRate\" target=\"_blank\" rel=\"noopener noreferrer\">Check value</a></span>"
+   "en": "<span id=\"hint-funding\">Auto 0.0004% (OKX 8h) · 0.4% annualized</span><span class=\"pk-ind-src\"><a href=\"https://www.coinglass.com/FundingRate\" target=\"_blank\" rel=\"noopener noreferrer\">Check value</a></span>"
   },
   {
    "id": 81,
@@ -494,7 +493,7 @@
   {
    "id": 89,
    "tag": "td",
-   "en": "<strong>-0.14</strong>"
+   "en": "<strong>-0.11</strong>"
   },
   {
    "id": 90,
@@ -504,7 +503,7 @@
   {
    "id": 91,
    "tag": "td",
-   "en": "<span class=\"muted\">not set</span>"
+   "en": "<strong>0.60</strong>"
   },
   {
    "id": 92,
@@ -559,7 +558,7 @@
   {
    "id": 102,
    "tag": "td",
-   "en": "<span class=\"muted\">not set</span>"
+   "en": "<strong>-0.071</strong>"
   },
   {
    "id": 103,
@@ -569,7 +568,7 @@
   {
    "id": 104,
    "tag": "td",
-   "en": "<span class=\"muted\">not set</span>"
+   "en": "<strong>0.0004%</strong>"
   },
   {
    "id": 105,
@@ -1674,7 +1673,7 @@
   {
    "id": 325,
    "tag": "p",
-   "en": "\n            Not in real time. The MVRV Z-Score (market cap vs realised cap), the Pi Cycle ratio (111-day ÷ 350-day × 2)\n            and the 200-week MA multiple come from the site’s reference data, refreshed once a day from the latest\n            daily close. Fear &amp; Greed is fetched from a public API on page load.\n            <strong>Puell, NUPL and funding are typed in</strong> and stay out of the score until filled; the page shows\n            how many of the seven indicators the score used.\n          "
+   "en": "\n            Not in real time. The MVRV Z-Score (market cap vs realised cap), the Pi Cycle ratio (111-day ÷ 350-day × 2),\n            the 200-week MA multiple, NUPL (1 − 1/MVRV) and Puell (miner revenue ÷ prior 365-day mean) come from the\n            site’s reference data, refreshed four times a day. Fear &amp; Greed (alternative.me) and the 8-hour futures\n            funding rate (OKX) are fetched from public APIs on page load.\n            <strong>All seven fill in automatically</strong>, and editing a value recalculates the score at once.\n          "
   },
   {
    "id": 326,
@@ -1719,7 +1718,7 @@
   {
    "id": 334,
    "tag": "div",
-   "en": "\n      <strong>Not investment advice</strong> — This dashboard is a calculator for information only and is not a\n      recommendation to buy or sell. The overheat score compares today with indicator conditions seen at past\n      peaks; it is not a statistical probability and does not forecast or guarantee price. The MVRV Z-Score,\n      Pi Cycle ratio and 200-week MA multiple come from the site’s daily reference data and Fear &amp; Greed is\n      fetched from a public API; Puell, NUPL and funding are manual, and indicators left empty are excluded.\n      Crypto assets are high risk and you can lose your entire principal.\n      <a href=\"/en/about.html#disclaimer\">Full disclaimer</a>\n    "
+   "en": "\n      <strong>Not investment advice</strong> — This dashboard is a calculator for information only and is not a\n      recommendation to buy or sell. The overheat score compares today with indicator conditions seen at past\n      peaks; it is not a statistical probability and does not forecast or guarantee price. The MVRV Z-Score,\n      Pi Cycle ratio and 200-week MA multiple come from the site’s daily reference data and Fear &amp; Greed is\n      fetched from public APIs along with the futures funding rate; indicators left empty are excluded.\n      Crypto assets are high risk and you can lose your entire principal.\n      <a href=\"/en/about.html#disclaimer\">Full disclaimer</a>\n    "
   },
   {
    "id": 335,

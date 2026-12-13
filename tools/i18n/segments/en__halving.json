@@ -57,7 +57,7 @@
   {
    "id": 7,
    "tag": "a",
-   "en": "Strategies"
+   "en": "Wallets"
   },
   {
    "id": 8,
@@ -117,7 +117,7 @@
   {
    "id": 19,
    "tag": "div",
-   "en": "\n            <span class=\"dday-k\">D-</span><span class=\"num\" id=\"hvDaysNum\">522</span><span class=\"unit\">days</span>\n          "
+   "en": "\n            <span class=\"dday-k\">D-</span><span class=\"num\" id=\"hvDaysNum\">520</span><span class=\"unit\">days</span>\n          "
   },
   {
    "id": 20,
@@ -157,7 +157,7 @@
   {
    "id": 27,
    "tag": "div",
-   "en": "<span id=\"hvSinceDays\">965 days</span><br><small id=\"hvSinceMonths\">month 31.7</small>"
+   "en": "<span id=\"hvSinceDays\">967 days</span><br><small id=\"hvSinceMonths\">month 31.8</small>"
   },
   {
    "id": 28,
@@ -192,7 +192,7 @@
   {
    "id": 34,
    "tag": "div",
-   "en": "<span>Elapsed</span><span id=\"hvNowMonth\">31.7 months</span>"
+   "en": "<span>Elapsed</span><span id=\"hvNowMonth\">31.8 months</span>"
   },
   {
    "id": 35,
@@ -227,7 +227,7 @@
   {
    "id": 41,
    "tag": "div",
-   "en": "Now · <b id=\"cycNow\">31.7 months</b> after the 4th halving"
+   "en": "Now · <b id=\"cycNow\">31.8 months</b> after the 4th halving"
   },
   {
    "id": 42,
@@ -992,7 +992,7 @@
   {
    "id": 194,
    "tag": "div",
-   "en": "<span>Days left</span><span id=\"hvExDday\">D-522</span>"
+   "en": "<span>Days left</span><span id=\"hvExDday\">D-520</span>"
   },
   {
    "id": 195,

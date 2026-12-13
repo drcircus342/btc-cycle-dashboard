@@ -1,14 +1,14 @@
 {
  "page": "en/guides/index.html",
  "attrs": {
-  "title": "Bitcoin Cycle Guides: 25 English Guides to the Indicators | BT Cycle",
-  "meta:description": "All 25 English guides behind BT Cycle: drawdown 2011 to 2026, the 200-week moving average heatmap, MVRV, fear and greed, ETF flows and Korea's crypto tax.",
+  "title": "Bitcoin Cycle Guides: 26 English Guides to the Indicators | BT Cycle",
+  "meta:description": "All 26 English guides behind BT Cycle: drawdown 2011 to 2026, the 200-week moving average heatmap, MVRV, fear and greed, ETF flows, Korea's crypto tax, and moving coins to your own wallet in four steps.",
   "meta:author": "Chiyong Kim | BitCycleLab",
   "meta:og:title": "Bitcoin cycle guides in English",
-  "meta:og:description": "All 25 English guides behind BT Cycle: drawdown 2011 to 2026, the 200-week moving average heatmap, MVRV, fear and greed, ETF flows and Korea's crypto tax.",
+  "meta:og:description": "All 26 English guides behind BT Cycle: drawdown 2011 to 2026, the 200-week moving average heatmap, MVRV, fear and greed, ETF flows, Korea's crypto tax, and moving coins to your own wallet.",
   "meta:og:site_name": "BT Cycle",
   "meta:twitter:title": "Bitcoin cycle guides in English",
-  "meta:twitter:description": "All 25 English guides behind BT Cycle: drawdown 2011 to 2026, the 200-week moving average heatmap, MVRV, fear and greed, ETF flows and Korea's crypto tax."
+  "meta:twitter:description": "All 26 English guides behind BT Cycle: drawdown 2011 to 2026, the 200-week moving average heatmap, MVRV, fear and greed, ETF flows, Korea's crypto tax, and moving coins to your own wallet."
  },
  "alts": [
   "Open menu",
@@ -49,7 +49,7 @@
   {
    "id": 7,
    "tag": "a",
-   "en": "Strategies"
+   "en": "Wallets"
   },
   {
    "id": 8,
@@ -84,7 +84,7 @@
   {
    "id": 14,
    "tag": "span",
-   "en": "Guides · 25"
+   "en": "Guides · 26"
   },
   {
    "id": 15,
@@ -94,7 +94,7 @@
   {
    "id": 16,
    "tag": "p",
-   "en": "\n        All twenty-three explainers on the indicators and accounts this site uses:\n        <strong>how each one is calculated, what the live numbers mean, and where the reading can mislead you</strong>.\n        Each guide is a full edition of the Korean original, with the same tables and data.\n      "
+   "en": "\n        All twenty-six explainers on the indicators, accounts and wallets this site uses:\n        <strong>how each one is calculated, what the live numbers mean, and where the reading can mislead you</strong>.\n        Each guide is a full edition of the Korean original, with the same tables and data.\n      "
   },
   {
    "id": 17,
@@ -104,317 +104,317 @@
   {
    "id": 18,
    "tag": "h2",
-   "en": "Cycle analysis &amp; strategy"
+   "en": "Getting started &amp; wallets"
   },
   {
    "id": 19,
    "tag": "span",
-   "en": "GUIDE 01 · Cycle analysis"
+   "en": "GUIDE 26 · Wallets"
   },
   {
    "id": 20,
    "tag": "h3",
-   "en": "Bitcoin MDD — drawdown from the high and what recovery takes"
+   "en": "Moving bitcoin to your own wallet in four steps"
   },
   {
    "id": 21,
    "tag": "p",
-   "en": "Every bear market since 2011 compared on one basis, why drawdowns keep getting shallower, and why this cycle is long but shallow."
+   "en": "From Receive to seed phrase, drawn screen by screen: the Bitcoin network check, a $10–20 test transfer, and an exchange fee comparison."
   },
   {
    "id": 22,
    "tag": "span",
-   "en": "About 11 min · 2026.12.10"
+   "en": "About 12 min · 2026.12.14"
   },
   {
    "id": 23,
-   "tag": "span",
-   "en": "GUIDE 05 · Cycle analysis"
+   "tag": "h2",
+   "en": "Cycle analysis &amp; strategy"
   },
   {
    "id": 24,
-   "tag": "h3",
-   "en": "Does the four-year halving cycle still hold in the ETF era?"
+   "tag": "span",
+   "en": "GUIDE 01 · Cycle analysis"
   },
   {
    "id": 25,
-   "tag": "p",
-   "en": "Four halvings, the peak and low that followed each, why S2F lost its following, and what ETF flows changed about the four-year rhythm."
+   "tag": "h3",
+   "en": "Bitcoin MDD — drawdown from the high and what recovery takes"
   },
   {
    "id": 26,
-   "tag": "span",
-   "en": "About 10 min · 2026.12.08"
+   "tag": "p",
+   "en": "Every bear market since 2011 compared on one basis, why drawdowns keep getting shallower, and why this cycle is long but shallow."
   },
   {
    "id": 27,
    "tag": "span",
-   "en": "GUIDE 14 · Cycle analysis"
+   "en": "About 11 min · 2026.12.10"
   },
   {
    "id": 28,
-   "tag": "h3",
-   "en": "DCA vs lump sum: which wins in a Bitcoin bear market?"
+   "tag": "span",
+   "en": "GUIDE 05 · Cycle analysis"
   },
   {
    "id": 29,
-   "tag": "p",
-   "en": "Lump sum wins about two times in three in the research, yet most people average in. Three worked price paths show why."
+   "tag": "h3",
+   "en": "Does the four-year halving cycle still hold in the ETF era?"
   },
   {
    "id": 30,
-   "tag": "span",
-   "en": "About 9 min · 2026.12.08"
+   "tag": "p",
+   "en": "Four halvings, the peak and low that followed each, why S2F lost its following, and what ETF flows changed about the four-year rhythm."
   },
   {
    "id": 31,
    "tag": "span",
-   "en": "GUIDE 15 · Cycle analysis"
+   "en": "About 10 min · 2026.12.08"
   },
   {
    "id": 32,
-   "tag": "h3",
-   "en": "Bitcoin cycle return multiples: 567×, 130×, 22× and 8×"
+   "tag": "span",
+   "en": "GUIDE 14 · Cycle analysis"
   },
   {
    "id": 33,
-   "tag": "p",
-   "en": "From 567× down to 8× low to high, and 36× down to 1.8× peak to peak — why the multiples shrink and what that does to expectations."
+   "tag": "h3",
+   "en": "DCA vs lump sum: which wins in a Bitcoin bear market?"
   },
   {
    "id": 34,
-   "tag": "span",
-   "en": "About 8 min · 2026.12.08"
+   "tag": "p",
+   "en": "Lump sum wins about two times in three in the research, yet most people average in. Three worked price paths show why."
   },
   {
    "id": 35,
    "tag": "span",
-   "en": "GUIDE 18 · Cycle analysis"
+   "en": "About 9 min · 2026.12.08"
   },
   {
    "id": 36,
-   "tag": "h3",
-   "en": "How many months from a Bitcoin halving to the cycle peak?"
+   "tag": "span",
+   "en": "GUIDE 15 · Cycle analysis"
   },
   {
    "id": 37,
-   "tag": "p",
-   "en": "Four halvings with exact dates, 12–18 months to the peak, the signals that turn first, and the next cycle's windows."
+   "tag": "h3",
+   "en": "Bitcoin cycle return multiples: 567×, 130×, 22× and 8×"
   },
   {
    "id": 38,
-   "tag": "span",
-   "en": "About 11 min · 2026.12.10"
+   "tag": "p",
+   "en": "From 567× down to 8× low to high, and 36× down to 1.8× peak to peak — why the multiples shrink and what that does to expectations."
   },
   {
    "id": 39,
    "tag": "span",
-   "en": "GUIDE 19 · Cycle analysis"
+   "en": "About 8 min · 2026.12.08"
   },
   {
    "id": 40,
-   "tag": "h3",
-   "en": "Taking profit in three stages: a manual for Bitcoin"
+   "tag": "span",
+   "en": "GUIDE 18 · Cycle analysis"
   },
   {
    "id": 41,
-   "tag": "p",
-   "en": "Plan, execute and manage afterwards — indicator and price tests for each stage, tax timing, and re-entry rules."
+   "tag": "h3",
+   "en": "How many months from a Bitcoin halving to the cycle peak?"
   },
   {
    "id": 42,
-   "tag": "span",
-   "en": "About 13 min · 2026.12.10"
+   "tag": "p",
+   "en": "Four halvings with exact dates, 12–18 months to the peak, the signals that turn first, and the next cycle's windows."
   },
   {
    "id": 43,
    "tag": "span",
-   "en": "GUIDE 20 · Cycle analysis"
+   "en": "About 11 min · 2026.12.10"
   },
   {
    "id": 44,
-   "tag": "h3",
-   "en": "DCA vs buying the crash: 624 weeks of Bitcoin data"
+   "tag": "span",
+   "en": "GUIDE 19 · Cycle analysis"
   },
   {
    "id": 45,
-   "tag": "p",
-   "en": "624 weeks, $100 a week: DCA returned +2,574% from 2015, yet waiting for -50% won from every cycle top. Why, and a hybrid rule."
+   "tag": "h3",
+   "en": "Taking profit in three stages: a manual for Bitcoin"
   },
   {
    "id": 46,
-   "tag": "span",
-   "en": "About 12 min · 2026.12.08"
+   "tag": "p",
+   "en": "Plan, execute and manage afterwards — indicator and price tests for each stage, tax timing, and re-entry rules."
   },
   {
    "id": 47,
-   "tag": "h2",
-   "en": "Technical analysis &amp; sentiment"
+   "tag": "span",
+   "en": "About 13 min · 2026.12.10"
   },
   {
    "id": 48,
    "tag": "span",
-   "en": "GUIDE 02 · Technical analysis"
+   "en": "GUIDE 20 · Cycle analysis"
   },
   {
    "id": 49,
    "tag": "h3",
-   "en": "How to use the Fibonacci retracement calculator"
+   "en": "DCA vs buying the crash: 624 weeks of Bitcoin data"
   },
   {
    "id": 50,
    "tag": "p",
-   "en": "The two-line formula, a worked example on the 2025–2026 range, why 0.618 dominates, and the four limits to keep in view."
+   "en": "624 weeks, $100 a week: DCA returned +2,574% from 2015, yet waiting for -50% won from every cycle top. Why, and a hybrid rule."
   },
   {
    "id": 51,
    "tag": "span",
-   "en": "About 8 min · 2026.12.09"
+   "en": "About 12 min · 2026.12.08"
   },
   {
    "id": 52,
-   "tag": "span",
-   "en": "GUIDE 07 · Technical analysis"
+   "tag": "h2",
+   "en": "Technical analysis &amp; sentiment"
   },
   {
    "id": 53,
-   "tag": "h3",
-   "en": "The Bitcoin 200-week moving average, read properly"
+   "tag": "span",
+   "en": "GUIDE 02 · Technical analysis"
   },
   {
    "id": 54,
-   "tag": "p",
-   "en": "What the line averages, every past break below it, why it rises on its own, and how the Mayer Multiple differs from it."
+   "tag": "h3",
+   "en": "How to use the Fibonacci retracement calculator"
   },
   {
    "id": 55,
-   "tag": "span",
-   "en": "About 11 min · 2026.12.10"
+   "tag": "p",
+   "en": "The two-line formula, a worked example on the 2025–2026 range, why 0.618 dominates, and the four limits to keep in view."
   },
   {
    "id": 56,
    "tag": "span",
-   "en": "GUIDE 08 · Technical analysis"
+   "en": "About 8 min · 2026.12.09"
   },
   {
    "id": 57,
-   "tag": "h3",
-   "en": "The Crypto Fear & Greed Index: how to read it, and its limits"
+   "tag": "span",
+   "en": "GUIDE 07 · Technical analysis"
   },
   {
    "id": 58,
-   "tag": "p",
-   "en": "Every yearly extreme since 2018, why both cycle tops printed 75 and 71, and what a historical backtest can support."
+   "tag": "h3",
+   "en": "The Bitcoin 200-week moving average, read properly"
   },
   {
    "id": 59,
+   "tag": "p",
+   "en": "What the line averages, every past break below it, why it rises on its own, and how the Mayer Multiple differs from it."
+  },
+  {
+   "id": 60,
    "tag": "span",
    "en": "About 11 min · 2026.12.10"
   },
   {
-   "id": 60,
-   "tag": "h2",
-   "en": "On-chain"
-  },
-  {
    "id": 61,
    "tag": "span",
-   "en": "GUIDE 03 · On-chain"
+   "en": "GUIDE 08 · Technical analysis"
   },
   {
    "id": 62,
    "tag": "h3",
-   "en": "The Puell Multiple: miner revenue and the capitulation zone"
+   "en": "The Crypto Fear & Greed Index: how to read it, and its limits"
   },
   {
    "id": 63,
    "tag": "p",
-   "en": "Why miner revenue divided by its one-year average marks capitulation, and how halvings and ETF flows blur the 0.5 and 4.0 lines."
+   "en": "Every yearly extreme since 2018, why both cycle tops printed 75 and 71, and what a historical backtest can support."
   },
   {
    "id": 64,
    "tag": "span",
-   "en": "About 8 min · 2026.12.08"
+   "en": "About 11 min · 2026.12.10"
   },
   {
    "id": 65,
-   "tag": "span",
-   "en": "GUIDE 04 · On-chain"
+   "tag": "h2",
+   "en": "On-chain"
   },
   {
    "id": 66,
-   "tag": "h3",
-   "en": "The Pi Cycle Bottom: how it is calculated, and where it fails"
+   "tag": "span",
+   "en": "GUIDE 03 · On-chain"
   },
   {
    "id": 67,
-   "tag": "p",
-   "en": "The 150-day EMA crossing 0.745 × the 471-day SMA, the three past signals, and the overfitting problem behind the name."
+   "tag": "h3",
+   "en": "The Puell Multiple: miner revenue and the capitulation zone"
   },
   {
    "id": 68,
-   "tag": "span",
-   "en": "About 7 min · 2026.12.08"
+   "tag": "p",
+   "en": "Why miner revenue divided by its one-year average marks capitulation, and how halvings and ETF flows blur the 0.5 and 4.0 lines."
   },
   {
    "id": 69,
    "tag": "span",
-   "en": "GUIDE 06 · On-chain"
+   "en": "About 8 min · 2026.12.08"
   },
   {
    "id": 70,
-   "tag": "h3",
-   "en": "MVRV Z-Score: how it is calculated, and how to read it"
+   "tag": "span",
+   "en": "GUIDE 04 · On-chain"
   },
   {
    "id": 71,
-   "tag": "p",
-   "en": "Market cap versus realized cap, the 0, 2–3 and 3 boundaries the dashboard uses, and why the peak reading fell from 10.7 to 3.4 this cycle."
+   "tag": "h3",
+   "en": "The Pi Cycle Bottom: how it is calculated, and where it fails"
   },
   {
    "id": 72,
-   "tag": "span",
-   "en": "About 9 min · 2026.12.08"
+   "tag": "p",
+   "en": "The 150-day EMA crossing 0.745 × the 471-day SMA, the three past signals, and the overfitting problem behind the name."
   },
   {
    "id": 73,
    "tag": "span",
-   "en": "GUIDE 13 · On-chain"
+   "en": "About 7 min · 2026.12.08"
   },
   {
    "id": 74,
-   "tag": "h3",
-   "en": "Exchange reserves and long-term holder supply, read properly"
+   "tag": "span",
+   "en": "GUIDE 06 · On-chain"
   },
   {
    "id": 75,
-   "tag": "p",
-   "en": "Reserves fell from 3.5M to 2.4M BTC — but into ETF custody, not private wallets. What LTH supply can and cannot tell you."
+   "tag": "h3",
+   "en": "MVRV Z-Score: how it is calculated, and how to read it"
   },
   {
    "id": 76,
+   "tag": "p",
+   "en": "Market cap versus realized cap, the 0, 2–3 and 3 boundaries the dashboard uses, and why the peak reading fell from 10.7 to 3.4 this cycle."
+  },
+  {
+   "id": 77,
    "tag": "span",
    "en": "About 9 min · 2026.12.08"
   },
   {
-   "id": 77,
-   "tag": "h2",
-   "en": "Flows &amp; macro"
-  },
-  {
    "id": 78,
    "tag": "span",
-   "en": "GUIDE 09 · Flows"
+   "en": "GUIDE 13 · On-chain"
   },
   {
    "id": 79,
    "tag": "h3",
-   "en": "How to read Bitcoin spot ETF flows"
+   "en": "Exchange reserves and long-term holder supply, read properly"
   },
   {
    "id": 80,
    "tag": "p",
-   "en": "Creations versus redemptions, the records since 2024, and why price usually leads ETF flows rather than the reverse."
+   "en": "Reserves fell from 3.5M to 2.4M BTC — but into ETF custody, not private wallets. What LTH supply can and cannot tell you."
   },
   {
    "id": 81,
@@ -423,311 +423,336 @@
   },
   {
    "id": 82,
-   "tag": "span",
-   "en": "GUIDE 10 · Flows"
+   "tag": "h2",
+   "en": "Flows &amp; macro"
   },
   {
    "id": 83,
-   "tag": "h3",
-   "en": "The dollar index (DXY) and Bitcoin's correlation"
+   "tag": "span",
+   "en": "GUIDE 09 · Flows"
   },
   {
    "id": 84,
-   "tag": "p",
-   "en": "What DXY actually measures, weekly correlations from 2018 to 2026, and the two years the inverse relationship failed."
+   "tag": "h3",
+   "en": "How to read Bitcoin spot ETF flows"
   },
   {
    "id": 85,
-   "tag": "span",
-   "en": "About 8 min · 2026.12.08"
+   "tag": "p",
+   "en": "Creations versus redemptions, the records since 2024, and why price usually leads ETF flows rather than the reverse."
   },
   {
    "id": 86,
    "tag": "span",
-   "en": "GUIDE 11 · Flows"
+   "en": "About 9 min · 2026.12.08"
   },
   {
    "id": 87,
-   "tag": "h3",
-   "en": "FOMC and CPI days: what they do to Bitcoin, and how to prepare"
+   "tag": "span",
+   "en": "GUIDE 10 · Flows"
   },
   {
    "id": 88,
-   "tag": "p",
-   "en": "Release times in ET, UTC and KST, the 2026 FOMC calendar, why the first minute misleads, and four practical rules."
+   "tag": "h3",
+   "en": "The dollar index (DXY) and Bitcoin's correlation"
   },
   {
    "id": 89,
-   "tag": "span",
-   "en": "About 9 min · 2026.12.08"
+   "tag": "p",
+   "en": "What DXY actually measures, weekly correlations from 2018 to 2026, and the two years the inverse relationship failed."
   },
   {
    "id": 90,
    "tag": "span",
-   "en": "GUIDE 12 · Flows"
-  },
-  {
-   "id": 91,
-   "tag": "h3",
-   "en": "Bitcoin dominance (BTC.D): what it means, and when it misleads"
-  },
-  {
-   "id": 92,
-   "tag": "p",
-   "en": "Yearly dominance records, the stablecoin illusion in the denominator, the rotation theory, and why a rising share can be bad news."
-  },
-  {
-   "id": 93,
-   "tag": "span",
    "en": "About 8 min · 2026.12.08"
   },
   {
+   "id": 91,
+   "tag": "span",
+   "en": "GUIDE 11 · Flows"
+  },
+  {
+   "id": 92,
+   "tag": "h3",
+   "en": "FOMC and CPI days: what they do to Bitcoin, and how to prepare"
+  },
+  {
+   "id": 93,
+   "tag": "p",
+   "en": "Release times in ET, UTC and KST, the 2026 FOMC calendar, why the first minute misleads, and four practical rules."
+  },
+  {
    "id": 94,
-   "tag": "h2",
-   "en": "Tax &amp; accounts"
+   "tag": "span",
+   "en": "About 9 min · 2026.12.08"
   },
   {
    "id": 95,
    "tag": "span",
-   "en": "GUIDE 16 · Tax &amp; accounts"
+   "en": "GUIDE 12 · Flows"
   },
   {
    "id": 96,
    "tag": "h3",
-   "en": "Bitcoin spot vs a US spot ETF: fees, tax and custody"
+   "en": "Bitcoin dominance (BTC.D): what it means, and when it misleads"
   },
   {
    "id": 97,
    "tag": "p",
-   "en": "Expense ratios from 0.14% to 1.50%, custody risk, and how South Korea taxes direct bitcoin versus a US-listed ETF."
+   "en": "Yearly dominance records, the stablecoin illusion in the denominator, the rotation theory, and why a rising share can be bad news."
   },
   {
    "id": 98,
    "tag": "span",
-   "en": "About 11 min · 2026.12.08"
+   "en": "About 8 min · 2026.12.08"
   },
   {
    "id": 99,
-   "tag": "span",
-   "en": "GUIDE 17 · Tax &amp; accounts"
+   "tag": "h2",
+   "en": "Tax &amp; accounts"
   },
   {
    "id": 100,
-   "tag": "h3",
-   "en": "South Korea's 15.4% dividend tax, the ₩20m threshold, and ISA relief"
+   "tag": "span",
+   "en": "GUIDE 16 · Tax &amp; accounts"
   },
   {
    "id": 101,
-   "tag": "p",
-   "en": "15.4% withholding, the ₩20 million comprehensive-tax line, and what an ISA or pension account is actually worth."
+   "tag": "h3",
+   "en": "Bitcoin spot vs a US spot ETF: fees, tax and custody"
   },
   {
    "id": 102,
-   "tag": "span",
-   "en": "About 11 min · 2026.12.08"
+   "tag": "p",
+   "en": "Expense ratios from 0.14% to 1.50%, custody risk, and how South Korea taxes direct bitcoin versus a US-listed ETF."
   },
   {
    "id": 103,
    "tag": "span",
-   "en": "GUIDE 21 · Tax &amp; accounts"
+   "en": "About 11 min · 2026.12.08"
   },
   {
    "id": 104,
-   "tag": "h3",
-   "en": "$3,000 a month from dividend ETFs, after tax"
+   "tag": "span",
+   "en": "GUIDE 17 · Tax &amp; accounts"
   },
   {
    "id": 105,
-   "tag": "p",
-   "en": "The capital needed for $3,000 a month after tax at 3–8% yields, why JEPI's 8% is not SCHD's 3%, and where tax bites."
+   "tag": "h3",
+   "en": "South Korea's 15.4% dividend tax, the ₩20m threshold, and ISA relief"
   },
   {
    "id": 106,
-   "tag": "span",
-   "en": "About 12 min · 2026.12.09"
+   "tag": "p",
+   "en": "15.4% withholding, the ₩20 million comprehensive-tax line, and what an ISA or pension account is actually worth."
   },
   {
    "id": 107,
    "tag": "span",
-   "en": "GUIDE 22 · Tax &amp; accounts"
+   "en": "About 11 min · 2026.12.08"
   },
   {
    "id": 108,
-   "tag": "h3",
-   "en": "South Korea's 22% crypto tax: the formula, the allowance and the checklist"
+   "tag": "span",
+   "en": "GUIDE 21 · Tax &amp; accounts"
   },
   {
    "id": 109,
-   "tag": "p",
-   "en": "22% after a ₩2.5 million allowance, loss netting, three-year carry-forward, and the 2028 valuation rule for coins already held."
+   "tag": "h3",
+   "en": "$3,000 a month from dividend ETFs, after tax"
   },
   {
    "id": 110,
-   "tag": "span",
-   "en": "About 11 min · 2026.12.09"
+   "tag": "p",
+   "en": "The capital needed for $3,000 a month after tax at 3–8% yields, why JEPI's 8% is not SCHD's 3%, and where tax bites."
   },
   {
    "id": 111,
    "tag": "span",
-   "en": "GUIDE 23 · Tax &amp; accounts"
+   "en": "About 12 min · 2026.12.09"
   },
   {
    "id": 112,
-   "tag": "h3",
-   "en": "Pension, ISA or an ordinary account: S&P 500 vs bitcoin, after tax"
+   "tag": "span",
+   "en": "GUIDE 22 · Tax &amp; accounts"
   },
   {
    "id": 113,
-   "tag": "p",
-   "en": "The same ₩10 million in S&P 500 over ten years ends 20% apart depending on the account, while bitcoin gets none of those wrappers."
+   "tag": "h3",
+   "en": "South Korea's 22% crypto tax: the formula, the allowance and the checklist"
   },
   {
    "id": 114,
-   "tag": "span",
-   "en": "About 12 min · 2026.12.09"
+   "tag": "p",
+   "en": "22% after a ₩2.5 million allowance, loss netting, three-year carry-forward, and the 2028 valuation rule for coins already held."
   },
   {
    "id": 115,
    "tag": "span",
-   "en": "GUIDE 24 · Tax &amp; allowances"
+   "en": "About 11 min · 2026.12.09"
   },
   {
    "id": 116,
-   "tag": "h3",
-   "en": "ISA and pension savings: five December checks"
+   "tag": "span",
+   "en": "GUIDE 23 · Tax &amp; accounts"
   },
   {
    "id": 117,
-   "tag": "p",
-   "en": "The 9 million won pension/IRP credit, the ISA 2 million won tax-free allowance, 9% separate tax and a December checklist."
+   "tag": "h3",
+   "en": "Pension, ISA or an ordinary account: S&P 500 vs bitcoin, after tax"
   },
   {
    "id": 118,
-   "tag": "span",
-   "en": "About 8 min · 2026.12.11"
+   "tag": "p",
+   "en": "The same ₩10 million in S&P 500 over ten years ends 20% apart depending on the account, while bitcoin gets none of those wrappers."
   },
   {
    "id": 119,
    "tag": "span",
-   "en": "GUIDE 25 · Macro events"
+   "en": "About 12 min · 2026.12.09"
   },
   {
    "id": 120,
-   "tag": "h3",
-   "en": "2027 FOMC and CPI calendar in Korean time"
+   "tag": "span",
+   "en": "GUIDE 24 · Tax &amp; allowances"
   },
   {
    "id": 121,
-   "tag": "p",
-   "en": "Eight FOMC meetings and twelve CPI releases in KST, the daylight-saving rule, and what to check around a release."
+   "tag": "h3",
+   "en": "ISA and pension savings: five December checks"
   },
   {
    "id": 122,
+   "tag": "p",
+   "en": "The 9 million won pension/IRP credit, the ISA 2 million won tax-free allowance, 9% separate tax and a December checklist."
+  },
+  {
+   "id": 123,
    "tag": "span",
    "en": "About 8 min · 2026.12.11"
   },
   {
-   "id": 123,
+   "id": 124,
+   "tag": "span",
+   "en": "GUIDE 25 · Macro events"
+  },
+  {
+   "id": 125,
+   "tag": "h3",
+   "en": "2027 FOMC and CPI calendar in Korean time"
+  },
+  {
+   "id": 126,
+   "tag": "p",
+   "en": "Eight FOMC meetings and twelve CPI releases in KST, the daylight-saving rule, and what to check around a release."
+  },
+  {
+   "id": 127,
+   "tag": "span",
+   "en": "About 8 min · 2026.12.11"
+  },
+  {
+   "id": 128,
    "tag": "h2",
    "en": "How to read these guides"
   },
   {
-   "id": 124,
+   "id": 129,
    "tag": "p",
    "en": "\n          Every guide follows the same structure: the calculation, the live data, and the failure modes. Figures come\n          from public sources (CoinGecko, alternative.me, mempool.space, Coinbase, issuer disclosures) and are checked\n          against the dashboard before publication. Where providers disagree, the guide says so instead of picking the\n          most dramatic number.\n        "
   },
   {
-   "id": 125,
+   "id": 130,
    "tag": "p",
    "en": "\n          None of the guides says when to buy or sell. They describe conditions that were present near past extremes and\n          are explicit that conditions do not repeat on schedule. Guides numbered 16 to 25 cover tax and account rules:\n          those are written for a South Korean resident and say so, with a note on how a US filer's rules differ.\n        "
   },
   {
-   "id": 126,
+   "id": 131,
    "tag": "a",
    "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
   },
   {
-   "id": 127,
+   "id": 132,
    "tag": "p",
    "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
   },
   {
-   "id": 128,
+   "id": 133,
    "tag": "h4",
    "en": "Tools"
   },
   {
-   "id": 129,
+   "id": 134,
    "tag": "li",
    "en": "<a href=\"/en/peak.html\">Peak dashboard</a>"
   },
   {
-   "id": 130,
+   "id": 135,
    "tag": "li",
    "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
   },
   {
-   "id": 131,
+   "id": 136,
    "tag": "li",
    "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
   },
   {
-   "id": 132,
+   "id": 137,
    "tag": "li",
    "en": "<a href=\"/en/strategies.html\">Strategies &amp; backtest</a>"
   },
   {
-   "id": 133,
+   "id": 138,
    "tag": "li",
    "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
   },
   {
-   "id": 134,
+   "id": 139,
    "tag": "li",
    "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
   },
   {
-   "id": 135,
+   "id": 140,
    "tag": "h4",
    "en": "Guides"
   },
   {
-   "id": 136,
+   "id": 141,
    "tag": "li",
    "en": "<a href=\"/en/guides/\">All guides</a>"
   },
   {
-   "id": 137,
+   "id": 142,
    "tag": "li",
    "en": "<a href=\"/en/guides/bitcoin-mdd-bear-market.html\">Drawdown &amp; bear markets</a>"
   },
   {
-   "id": 138,
+   "id": 143,
    "tag": "li",
    "en": "<a href=\"/en/guides/200-week-moving-average.html\">200-week moving average</a>"
   },
   {
-   "id": 139,
+   "id": 144,
    "tag": "li",
    "en": "<a href=\"/en/guides/fibonacci-retracement.html\">Fibonacci retracement</a>"
   },
   {
-   "id": 140,
+   "id": 145,
    "tag": "li",
    "en": "<a href=\"/en/guides/halving-cycle-timing.html\">Halving cycle timing</a>"
   },
   {
-   "id": 141,
+   "id": 146,
    "tag": "li",
    "en": "<a href=\"/en/guides/profit-taking-playbook.html\">Staged profit taking</a>"
   },
   {
-   "id": 142,
+   "id": 147,
    "tag": "p",
    "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
   },
   {
-   "id": 143,
+   "id": 148,
    "tag": "div",
    "en": "\n      <span>Operator: Kim Chiyong · Data: CoinGecko, alternative.me, mempool.space, Coinbase</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">About</a></span>\n    "
   }

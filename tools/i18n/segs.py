@@ -21,6 +21,17 @@ VOID = {"br", "img", "input", "meta", "link", "hr", "source", "area", "base", "c
         "embed", "param", "track", "wbr"}
 TRANSLATABLE = re.compile(r"[A-Za-z\u00c0-\u024f\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]")
 TAG_ONLY = re.compile(r"^(?:\s*<[^>]+>\s*)*$")
+ANY_TAG = re.compile(r"<[^>]*>")
+
+
+def tag_only(inner):
+    """True when the segment holds nothing but whitespace and tags.
+
+    Written as a tag-strip rather than the once-used TAG_ONLY regex: that pattern
+    backtracks exponentially on a segment carrying many sibling tags (the wallet
+    gauge rows), which hung the extractor. The result is identical.
+    """
+    return ANY_TAG.sub("", inner).strip() == ""
 
 
 class _Parser(HTMLParser):
@@ -91,7 +102,7 @@ class _Parser(HTMLParser):
 
     def _record(self, start, end, tag):
         inner = self.text[start:end]
-        if not TRANSLATABLE.search(inner) or TAG_ONLY.match(inner):
+        if not TRANSLATABLE.search(inner) or tag_only(inner):
             return
         self.found.append((start, end, tag, inner))
 

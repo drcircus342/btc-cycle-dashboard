@@ -48,6 +48,10 @@ body {
   overflow-wrap: break-word;
 }
 
+/* 日本語は語間に空白がないため keep-all だと折り返せず、狭い画面ではみ出す。
+   日本語ページだけ通常の折り返しに戻す。 */
+html[lang="ja"] body { word-break: normal; }
+
 body::before {
   content: "";
   position: fixed;
@@ -2096,6 +2100,9 @@ table.data.bt-table td:first-child { min-width: 190px; }
 @media (min-width: 1101px) {
   /* 5개 언어 버튼이 들어가는 폭에서는 메뉴 이름을 한 줄로 유지한다(줄바꿈 방지). */
   .site-nav a { white-space: nowrap; }
+  /* 日本語はメニュー名が長く(ウォレット比較·キャッシュフローなど)、5言語ボタンと並ぶとヘッダーがはみ出すため余白を詰める。 */
+  html[lang="ja"] .site-nav { gap: 2px; }
+  html[lang="ja"] .site-nav a { padding: 8px 5px; font-size: 0.84rem; }
 }
 
 @media (max-width: 1560px) {

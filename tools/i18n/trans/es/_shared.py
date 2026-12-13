@@ -143,3 +143,70 @@ POST_GLOBAL = [
     ("<strong>Check\\ it\\ with\\ the\\ other\\ bottom\\ indicators</strong>", "<strong>Compruébalo con los demás indicadores de suelo</strong>"),
     ("<strong>Flows\\ next\\ to\\ the\\ price</strong>", "<strong>Los flujos junto al precio</strong>"),
 ]
+
+
+# Chrome común (navegación, pie de página) para las páginas construidas desde /en/.
+SHARED = {
+    "Skip to content":
+        """Saltar al contenido""",
+    "<span class=\"brand-mark\" aria-hidden=\"true\">₿</span> BT Cycle <span class=\"brand-sub\">BTCYCLE</span>":
+        """<span class="brand-mark" aria-hidden="true">₿</span> BT Cycle <span class="brand-sub">BTCYCLE</span>""",
+    "Dashboard":
+        """Panel""",
+    "Bottom":
+        """Suelo""",
+    "Peak":
+        """Techo""",
+    "Halving":
+        """Halving""",
+    "Wallets":
+        """Billeteras""",
+    '<a href="/en/guides/">All guides</a>':
+        """<a href="/en/guides/">Todas las guías</a>""",
+    '<a href="/en/wallets.html">Wallet comparison</a>':
+        """<a href="/en/wallets.html">Comparativa de carteras</a>""",
+    '<a href="/en/strategies.html">Strategy comparison</a>':
+        """<a href="/en/strategies.html">Comparativa de estrategias</a>""",
+    "Altcoins":
+        """Altcoins""",
+    "Cashflow":
+        """Flujo de caja""",
+    "Why Bitcoin":
+        """Por qué Bitcoin""",
+    "Guides":
+        """Guías""",
+    "About":
+        """Acerca de""",
+    "Contact":
+        """Contacto""",
+    "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself.":
+        """Herramientas y guías gratuitas para leer el ciclo de Bitcoin en cifras. No es una señal de compra: es una calculadora para que decidas tú.""",
+    "Tools":
+        """Herramientas""",
+    "<a href=\"/en/bottom.html\">Bottom dashboard</a>":
+        """<a href="/en/bottom.html">Panel de suelo</a>""",
+    "<a href=\"/en/peak.html\">Peak predictor</a>":
+        """<a href="/en/peak.html">Predictor de techo</a>""",
+    "<a href=\"/en/halving.html\">Halving &amp; cycle</a>":
+        """<a href="/en/halving.html">Halving y ciclo</a>""",
+    "<a href=\"/en/altcoins.html\">Altcoin top 30</a>":
+        """<a href="/en/altcoins.html">Top 30 altcoins</a>""",
+    "<a href=\"/en/cashflow.html\">Cashflow calculator</a>":
+        """<a href="/en/cashflow.html">Calculadora de flujo de caja</a>""",
+    "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>":
+        """<a href="/en/why-bitcoin.html">Por qué Bitcoin</a>""",
+    "Site":
+        """Sitio""",
+    "<a href=\"/en/guides/\">Guides</a>":
+        """<a href="/en/guides/">Guías</a>""",
+    "<a href=\"/en/about.html\">About &amp; data sources</a>":
+        """<a href="/en/about.html">Acerca de y fuentes de datos</a>""",
+    "<a href=\"/contact.html\">Contact</a>":
+        """<a href="/contact.html">Contacto</a>""",
+    "<a href=\"/en/privacy.html\">Privacy policy</a>":
+        """<a href="/en/privacy.html">Política de privacidad</a>""",
+    "<a href=\"/en/terms.html\">Terms of use</a>":
+        """<a href="/en/terms.html">Términos de uso</a>""",
+    "For information only; not investment advice. Prices may be delayed or inaccurate. © <span data-year>2026</span> BT Cycle. All rights reserved.":
+        """Solo información; no es asesoramiento de inversión. Los precios pueden ir con retraso o ser inexactos. © <span data-year>2026</span> BT Cycle. Todos los derechos reservados.""",
+}

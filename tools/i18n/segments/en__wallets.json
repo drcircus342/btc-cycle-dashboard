@@ -1,0 +1,1003 @@
+{
+ "page": "en/wallets.html",
+ "attrs": {
+  "title": "Bitcoin Wallet Comparison: 3 Wallet Types and 4 Transfer Steps | BT Cycle",
+  "meta:description": "A Bitcoin wallet guide for people who are not sure what a wallet is. Exchange, mobile and hardware wallets compared with pictures and gauges, the four steps that move coins to your own wallet, a checklist that prevents transfer mistakes, and a 10-second wallet picker.",
+  "meta:keywords": "bitcoin wallet, wallet comparison, best bitcoin wallet, BlueWallet, Ledger Nano, Trezor Safe 3, exchange withdrawal, how to send bitcoin, seed phrase, cold wallet, hot wallet, self-custody",
+  "meta:author": "Chiyong Kim | BT Cycle operator",
+  "meta:og:title": "Bitcoin Wallet Comparison: 3 Wallet Types and 4 Transfer Steps | BT Cycle",
+  "meta:og:description": "A wallet is not a bucket for coins but a holder for keys. Compare three wallet types in pictures, then follow the four steps that move coins without a lost transfer.",
+  "meta:og:site_name": "BT Cycle",
+  "meta:twitter:title": "Bitcoin wallets in 3 minutes, then move coins safely",
+  "meta:twitter:description": "Exchange, mobile and hardware wallets compared in pictures, plus a four-step transfer checklist that avoids the usual mistake."
+ },
+ "alts": [
+  "Open menu",
+  "Main menu",
+  "Language",
+  "Amount held",
+  "Holding purpose"
+ ],
+ "segments": [
+  {
+   "id": 1,
+   "tag": "a",
+   "en": "Skip to content"
+  },
+  {
+   "id": 2,
+   "tag": "a",
+   "en": "\n      <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n      BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n    "
+  },
+  {
+   "id": 3,
+   "tag": "a",
+   "en": "Dashboard"
+  },
+  {
+   "id": 4,
+   "tag": "a",
+   "en": "Bottom"
+  },
+  {
+   "id": 5,
+   "tag": "a",
+   "en": "Peak"
+  },
+  {
+   "id": 6,
+   "tag": "a",
+   "en": "Halving"
+  },
+  {
+   "id": 7,
+   "tag": "a",
+   "en": "Wallets"
+  },
+  {
+   "id": 8,
+   "tag": "a",
+   "en": "Altcoins"
+  },
+  {
+   "id": 9,
+   "tag": "a",
+   "en": "Cashflow"
+  },
+  {
+   "id": 10,
+   "tag": "a",
+   "en": "Why Bitcoin"
+  },
+  {
+   "id": 11,
+   "tag": "a",
+   "en": "Guides"
+  },
+  {
+   "id": 12,
+   "tag": "a",
+   "en": "About"
+  },
+  {
+   "id": 13,
+   "tag": "a",
+   "en": "Contact"
+  },
+  {
+   "id": 14,
+   "tag": "span",
+   "en": "Bitcoin Wallet, Step by Step"
+  },
+  {
+   "id": 15,
+   "tag": "h1",
+   "en": "Bitcoin wallets in <span class=\"hl\">3 minutes</span>, then move coins safely"
+  },
+  {
+   "id": 16,
+   "tag": "p",
+   "en": "\n        A wallet is not a bucket that holds coins. It is the <strong>key holder</strong> that lets you take them out.\n        No jargon: look at the pictures, then follow the order that keeps a transfer from going wrong.\n      "
+  },
+  {
+   "id": 17,
+   "tag": "div",
+   "en": "\n        <span class=\"cf-fact\"><strong>3 wallet types</strong> compared</span>\n        <span class=\"cf-fact\"><strong>4 steps</strong> to move coins</span>\n        <span class=\"cf-fact\"><strong>10-second</strong> wallet picker</span>\n        <span class=\"cf-fact\">As of <strong>2026.12.14</strong></span>\n      "
+  },
+  {
+   "id": 18,
+   "tag": "div",
+   "en": "\n        <a class=\"btn btn-sm btn-primary\" href=\"#move\">See the 4 steps →</a>\n        <a class=\"btn btn-sm\" href=\"#finder\">10-second wallet picker →</a>\n        <a class=\"btn btn-sm btn-ghost\" href=\"#types\">Three wallet types →</a>\n        <a class=\"btn btn-sm btn-ghost\" href=\"#faq\">5 beginner questions →</a>\n      "
+  },
+  {
+   "id": 19,
+   "tag": "p",
+   "en": "Not inside the wallet — on the public ledger called the blockchain."
+  },
+  {
+   "id": 20,
+   "tag": "p",
+   "en": "It stores no coins; it keeps the key that unlocks your record."
+  },
+  {
+   "id": 21,
+   "tag": "p",
+   "en": "12 to 24 words. Lose them and it is over; show them and it is over too."
+  },
+  {
+   "id": 22,
+   "tag": "span",
+   "en": "01 · Understand it in one picture"
+  },
+  {
+   "id": 23,
+   "tag": "h2",
+   "en": "Where a Bitcoin wallet sits, and what it does"
+  },
+  {
+   "id": 24,
+   "tag": "p",
+   "en": "This one picture is the reason deleting the wallet app does not delete your coins."
+  },
+  {
+   "id": 25,
+   "tag": "span",
+   "en": "Think of a bank"
+  },
+  {
+   "id": 26,
+   "tag": "div",
+   "en": "\n          <svg viewBox=\"0 0 900 340\" role=\"img\" aria-labelledby=\"wlFigTitle wlFigDesc\" xmlns=\"http://www.w3.org/2000/svg\">\n            <title id=\"wlFigTitle\">How the public Bitcoin ledger relates to my wallet</title>\n            <desc id=\"wlFigDesc\">The public blockchain ledger on the left records who owns which coins; my wallet on the right holds the key that can move them. The wallet signs a transaction with the key and sends it to the ledger, and reads the balance back from the ledger.</desc>\n\n            <!-- left: public ledger -->\n            <rect x=\"16\" y=\"26\" width=\"352\" height=\"288\" rx=\"18\" fill=\"#0d1522\" stroke=\"#243148\" stroke-width=\"1.5\"/>\n            <text x=\"42\" y=\"62\" fill=\"#e8eef8\" font-size=\"17\" font-weight=\"700\" font-family=\"Pretendard, sans-serif\">Blockchain public ledger</text>\n            <text x=\"42\" y=\"86\" fill=\"#93a3b8\" font-size=\"12.5\" font-family=\"Pretendard, sans-serif\">Where the coins are actually recorded</text>\n\n            <!-- block chain -->\n            <g font-family=\"'SF Mono', Menlo, monospace\" font-size=\"11.5\" fill=\"#9fb2cc\">\n              <rect x=\"42\" y=\"112\" width=\"196\" height=\"40\" rx=\"8\" fill=\"#111c2c\" stroke=\"#33455f\"/>\n              <text x=\"56\" y=\"137\">Block #902,113</text>\n              <line x1=\"140\" y1=\"152\" x2=\"140\" y2=\"168\" stroke=\"#3b5273\" stroke-width=\"2\" stroke-dasharray=\"3 3\"/>\n\n              <rect x=\"42\" y=\"168\" width=\"196\" height=\"40\" rx=\"8\" fill=\"#111c2c\" stroke=\"#33455f\"/>\n              <text x=\"56\" y=\"193\">Block #902,114</text>\n              <line x1=\"140\" y1=\"208\" x2=\"140\" y2=\"224\" stroke=\"#3b5273\" stroke-width=\"2\" stroke-dasharray=\"3 3\"/>\n\n              <rect x=\"42\" y=\"224\" width=\"196\" height=\"40\" rx=\"8\" fill=\"#111c2c\" stroke=\"#f7931a\" stroke-opacity=\"0.55\"/>\n              <text x=\"56\" y=\"249\" fill=\"#f7931a\">Block #902,115</text>\n            </g>\n\n            <!-- same copy -->\n            <g>\n              <rect x=\"270\" y=\"112\" width=\"34\" height=\"42\" rx=\"5\" fill=\"#0f1826\" stroke=\"#2b3c55\"/>\n              <rect x=\"276\" y=\"118\" width=\"34\" height=\"42\" rx=\"5\" fill=\"#111c2c\" stroke=\"#2b3c55\"/>\n              <rect x=\"282\" y=\"124\" width=\"34\" height=\"42\" rx=\"5\" fill=\"#152238\" stroke=\"#3b5273\"/>\n              <text x=\"270\" y=\"196\" fill=\"#93a3b8\" font-size=\"11\" font-family=\"Pretendard, sans-serif\">Same copy</text>\n              <text x=\"270\" y=\"212\" fill=\"#6b7c93\" font-size=\"10.5\" font-family=\"Pretendard, sans-serif\">Thousands of nodes</text>\n            </g>\n\n            <text x=\"42\" y=\"290\" fill=\"#6b7c93\" font-size=\"11.5\" font-family=\"Pretendard, sans-serif\">A block every 10 minutes · nobody can rewrite it</text>\n\n            <!-- arrows -->\n            <g stroke=\"#f7931a\" stroke-width=\"2.5\" fill=\"none\">\n              <line x1=\"378\" y1=\"120\" x2=\"512\" y2=\"120\"/>\n              <path d=\"M512 120 l-11 -6 v12 z\" fill=\"#f7931a\" stroke=\"none\"/>\n            </g>\n            <text x=\"445\" y=\"106\" fill=\"#ffd9a8\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"Pretendard, sans-serif\">① signed with the key</text>\n\n            <g stroke=\"#38bdf8\" stroke-width=\"2.5\" fill=\"none\">\n              <line x1=\"512\" y1=\"216\" x2=\"378\" y2=\"216\"/>\n              <path d=\"M378 216 l11 -6 v12 z\" fill=\"#38bdf8\" stroke=\"none\"/>\n            </g>\n            <text x=\"445\" y=\"240\" fill=\"#bfe6fb\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"Pretendard, sans-serif\">② balance read back</text>\n\n            <!-- right: my wallet -->\n            <rect x=\"516\" y=\"26\" width=\"368\" height=\"288\" rx=\"18\" fill=\"#12161f\" stroke=\"#f7931a\" stroke-opacity=\"0.45\" stroke-width=\"1.5\"/>\n            <text x=\"544\" y=\"62\" fill=\"#e8eef8\" font-size=\"17\" font-weight=\"700\" font-family=\"Pretendard, sans-serif\">My wallet (app or device)</text>\n            <text x=\"544\" y=\"86\" fill=\"#93a3b8\" font-size=\"12.5\" font-family=\"Pretendard, sans-serif\">Keys only · no coins here</text>\n\n            <!-- key safe -->\n            <rect x=\"556\" y=\"112\" width=\"132\" height=\"132\" rx=\"16\" fill=\"#1a1509\" stroke=\"#f7931a\" stroke-width=\"2\"/>\n            <circle cx=\"622\" cy=\"166\" r=\"17\" fill=\"none\" stroke=\"#f7931a\" stroke-width=\"3\"/>\n            <circle cx=\"622\" cy=\"166\" r=\"5\" fill=\"#f7931a\"/>\n            <rect x=\"619\" y=\"170\" width=\"6\" height=\"16\" rx=\"3\" fill=\"#f7931a\"/>\n            <text x=\"622\" y=\"228\" fill=\"#ffd9a8\" font-size=\"11.5\" text-anchor=\"middle\" font-family=\"Pretendard, sans-serif\">Key holder</text>\n\n            <!-- key -->\n            <g transform=\"translate(716,138)\" stroke=\"#f7931a\" stroke-width=\"3\" fill=\"none\">\n              <circle cx=\"18\" cy=\"18\" r=\"12\"/>\n              <line x1=\"26\" y1=\"26\" x2=\"62\" y2=\"62\"/>\n              <line x1=\"48\" y1=\"48\" x2=\"58\" y2=\"38\"/>\n              <line x1=\"56\" y1=\"56\" x2=\"66\" y2=\"46\"/>\n            </g>\n            <text x=\"716\" y=\"232\" fill=\"#93a3b8\" font-size=\"11.5\" font-family=\"Pretendard, sans-serif\">Seed phrase =</text>\n            <text x=\"716\" y=\"250\" fill=\"#93a3b8\" font-size=\"11.5\" font-family=\"Pretendard, sans-serif\">spare key</text>\n\n            <text x=\"544\" y=\"272\" fill=\"#6b7c93\" font-size=\"11.5\" font-family=\"Pretendard, sans-serif\">Delete the app, coins stay.</text>\n            <text x=\"544\" y=\"290\" fill=\"#6b7c93\" font-size=\"11.5\" font-family=\"Pretendard, sans-serif\">Lose the key, they stay locked.</text>\n          </svg>\n        "
+  },
+  {
+   "id": 27,
+   "tag": "p",
+   "en": "Scroll sideways to see the picture larger."
+  },
+  {
+   "id": 28,
+   "tag": "figcaption",
+   "en": "\n          <strong>One-line summary</strong> — the ledger on the left says who owns what, identically on thousands of machines around the world; the wallet on the right holds only the key that can reach that record.\n          So it is less a bank that keeps your balance and more <strong>a key to your own safe, in your own pocket</strong>.\n        "
+  },
+  {
+   "id": 29,
+   "tag": "h3",
+   "en": "① Exchange wallet"
+  },
+  {
+   "id": 30,
+   "tag": "span",
+   "en": "Coinbase · Kraken · Binance accounts"
+  },
+  {
+   "id": 31,
+   "tag": "p",
+   "en": "\"A bank that holds it for you\" <em>— you use the counter, they keep the keys</em>"
+  },
+  {
+   "id": 32,
+   "tag": "span",
+   "en": "No keys of your own · the exchange holds them"
+  },
+  {
+   "id": 33,
+   "tag": "p",
+   "en": "Signing up is all it takes, and buying and selling for cash is easiest here. The keys are not yours, though, so if the exchange stops withdrawals you cannot reach your money."
+  },
+  {
+   "id": 34,
+   "tag": "div",
+   "en": "<span>Convenience</span><i class=\"wl-g-track\"><span class=\"wl-g-fill\" style=\"width:100%\"></span></i><b>100</b>"
+  },
+  {
+   "id": 35,
+   "tag": "div",
+   "en": "<span>Security</span><i class=\"wl-g-track\"><span class=\"wl-g-fill\" style=\"width:35%;--c:#38bdf8\"></span></i><b>35</b>"
+  },
+  {
+   "id": 36,
+   "tag": "p",
+   "en": "<b>Best for</b> · just starting, small amounts, trading often"
+  },
+  {
+   "id": 37,
+   "tag": "h3",
+   "en": "② Mobile wallet"
+  },
+  {
+   "id": 38,
+   "tag": "span",
+   "en": "BlueWallet and other phone apps (hot wallet)"
+  },
+  {
+   "id": 39,
+   "tag": "p",
+   "en": "\"The wallet in your pocket\" <em>— easy to reach, but you carry it everywhere</em>"
+  },
+  {
+   "id": 40,
+   "tag": "span",
+   "en": "Your keys · inside the app"
+  },
+  {
+   "id": 41,
+   "tag": "p",
+   "en": "You receive and send yourself from a free app. Lose the phone and the seed phrase brings the same wallet back on a new one."
+  },
+  {
+   "id": 42,
+   "tag": "div",
+   "en": "<span>Convenience</span><i class=\"wl-g-track\"><span class=\"wl-g-fill\" style=\"width:85%\"></span></i><b>85</b>"
+  },
+  {
+   "id": 43,
+   "tag": "div",
+   "en": "<span>Security</span><i class=\"wl-g-track\"><span class=\"wl-g-fill\" style=\"width:65%;--c:#22c55e\"></span></i><b>65</b>"
+  },
+  {
+   "id": 44,
+   "tag": "p",
+   "en": "<b>Best for</b> · under $750, bitcoin you spend like pocket money"
+  },
+  {
+   "id": 45,
+   "tag": "h3",
+   "en": "③ Hardware wallet"
+  },
+  {
+   "id": 46,
+   "tag": "span",
+   "en": "Ledger · Trezor, a cold wallet"
+  },
+  {
+   "id": 47,
+   "tag": "p",
+   "en": "\"A private safe with no internet\" <em>— the big money goes into the vault</em>"
+  },
+  {
+   "id": 48,
+   "tag": "span",
+   "en": "Your keys · inside the device"
+  },
+  {
+   "id": 49,
+   "tag": "p",
+   "en": "The keys live in a small device that never touches the internet. Plug it in only to send, and confirm the amount and address on its own screen."
+  },
+  {
+   "id": 50,
+   "tag": "div",
+   "en": "<span>Convenience</span><i class=\"wl-g-track\"><span class=\"wl-g-fill\" style=\"width:45%\"></span></i><b>45</b>"
+  },
+  {
+   "id": 51,
+   "tag": "div",
+   "en": "<span>Security</span><i class=\"wl-g-track\"><span class=\"wl-g-fill\" style=\"width:95%;--c:#f7931a\"></span></i><b>95</b>"
+  },
+  {
+   "id": 52,
+   "tag": "p",
+   "en": "<b>Best for</b> · $7,500 and up, bitcoin you will leave alone for years"
+  },
+  {
+   "id": 53,
+   "tag": "p",
+   "en": "\n        The convenience and security scores are not absolute truth — they place the three wallets side by side on a 100-point scale.\n        Security weighs one question most heavily: do I control the keys?\n      "
+  },
+  {
+   "id": 54,
+   "tag": "span",
+   "en": "02 · The part that matters"
+  },
+  {
+   "id": 55,
+   "tag": "h2",
+   "en": "Moving coins to your own wallet in <span style=\"color:var(--btc)\">4 steps</span>"
+  },
+  {
+   "id": 56,
+   "tag": "p",
+   "en": "The transfer mistake beginners fear most. Keep the order and almost all of them never happen."
+  },
+  {
+   "id": 57,
+   "tag": "span",
+   "en": "Irreversible · cannot be cancelled"
+  },
+  {
+   "id": 58,
+   "tag": "a",
+   "en": "Open the picture-by-picture guide →"
+  },
+  {
+   "id": 59,
+   "tag": "button",
+   "en": "Copy the transfer guide link"
+  },
+  {
+   "id": 60,
+   "tag": "span",
+   "en": "A detailed edition you can follow from the pictures alone · send it to a friend in one tap"
+  },
+  {
+   "id": 61,
+   "tag": "span",
+   "en": "Progress <b id=\"wlDoneCount\">0</b>/4 steps"
+  },
+  {
+   "id": 62,
+   "tag": "button",
+   "en": "Start over"
+  },
+  {
+   "id": 63,
+   "tag": "h3",
+   "en": "Copy the receiving address from your wallet"
+  },
+  {
+   "id": 64,
+   "tag": "button",
+   "en": "<span class=\"wl-check-box\" aria-hidden=\"true\">✓</span>Mark this step done"
+  },
+  {
+   "id": 65,
+   "tag": "p",
+   "en": "On the first screen of your wallet app, tap <strong>Receive</strong> and a long address starting with <strong>bc1q…</strong> appears. It works as your account number."
+  },
+  {
+   "id": 66,
+   "tag": "div",
+   "en": "\n                  <span class=\"wl-addr-tag\">Example · never send to it</span>\n                  <span><span class=\"pfx\">bc1q</span>h8v3xk2m9p4t7r6s5d0c2z8q1w7e4n3b6y9u</span>\n                "
+  },
+  {
+   "id": 67,
+   "tag": "p",
+   "en": "The <strong style=\"color:var(--btc)\">bc1q</strong> at the front marks a bitcoin address. It differs per person, and the same app can make a new one."
+  },
+  {
+   "id": 68,
+   "tag": "div",
+   "en": "\n                  <span class=\"wl-tip-i\" aria-hidden=\"true\">💡</span>\n                  <span><b>Never type it by hand.</b> Copy and paste only. One wrong character and the coins go to that address for good.</span>\n                "
+  },
+  {
+   "id": 69,
+   "tag": "div",
+   "en": "\n                <svg viewBox=\"0 0 120 96\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n                  <rect x=\"8\" y=\"10\" width=\"104\" height=\"76\" rx=\"12\" fill=\"#0f1826\" stroke=\"#2b3c55\"/>\n                  <rect x=\"20\" y=\"24\" width=\"80\" height=\"12\" rx=\"3\" fill=\"#1b2740\"/>\n                  <text x=\"26\" y=\"33.5\" fill=\"#f7931a\" font-size=\"8\" font-family=\"monospace\">bc1q</text>\n                  <text x=\"46\" y=\"33.5\" fill=\"#9fb2cc\" font-size=\"8\" font-family=\"monospace\">h8v3x…9u</text>\n                  <rect x=\"20\" y=\"48\" width=\"56\" height=\"8\" rx=\"2\" fill=\"#22304a\"/>\n                  <rect x=\"20\" y=\"62\" width=\"44\" height=\"8\" rx=\"2\" fill=\"#22304a\"/>\n                  <g stroke=\"#38bdf8\" stroke-width=\"1.8\">\n                    <rect x=\"66\" y=\"56\" width=\"26\" height=\"22\" rx=\"5\"/>\n                    <rect x=\"74\" y=\"50\" width=\"11\" height=\"12\" rx=\"3\"/>\n                  </g>\n                </svg>\n              "
+  },
+  {
+   "id": 70,
+   "tag": "h3",
+   "en": "Check the network says <span>= Bitcoin (BTC)</span> on the exchange"
+  },
+  {
+   "id": 71,
+   "tag": "button",
+   "en": "<span class=\"wl-check-box\" aria-hidden=\"true\">✓</span>Mark this step done"
+  },
+  {
+   "id": 72,
+   "tag": "p",
+   "en": "On the exchange, tap <strong>Withdraw</strong> and fill in ① coin <strong>BTC</strong> ② network <strong>Bitcoin (BTC)</strong> ③ paste your wallet address ④ amount, in that order."
+  },
+  {
+   "id": 73,
+   "tag": "div",
+   "en": "\n                  <span class=\"wl-warn-i\" aria-hidden=\"true\">⚠</span>\n                  <span><b>Pick another network and the coins are gone.</b> BEP-20, ERC-20 or Lightning run on different systems, so the coins never reach your wallet address and nobody can bring them back — the exchange cannot either.</span>\n                "
+  },
+  {
+   "id": 74,
+   "tag": "div",
+   "en": "\n                  <span class=\"wl-tip-i\" aria-hidden=\"true\">💡</span>\n                  <span>If the screen warns that the wrong network cannot be recovered, that is normal. Read it once more and continue.</span>\n                "
+  },
+  {
+   "id": 75,
+   "tag": "div",
+   "en": "\n                <svg viewBox=\"0 0 120 96\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n                  <rect x=\"10\" y=\"8\" width=\"100\" height=\"30\" rx=\"8\" fill=\"#0f1826\" stroke=\"#2b3c55\"/>\n                  <text x=\"20\" y=\"27\" fill=\"#9fb2cc\" font-size=\"9\" font-family=\"sans-serif\">Coin</text>\n                  <text x=\"72\" y=\"27\" fill=\"#e8eef8\" font-size=\"9\" font-weight=\"700\" font-family=\"sans-serif\">BTC</text>\n                  <rect x=\"10\" y=\"44\" width=\"100\" height=\"30\" rx=\"8\" fill=\"#12200f\" stroke=\"#22c55e\"/>\n                  <text x=\"20\" y=\"63\" fill=\"#9fb2cc\" font-size=\"8\" font-family=\"sans-serif\">Network</text>\n                  <text x=\"62\" y=\"63\" fill=\"#22c55e\" font-size=\"8.5\" font-weight=\"700\" font-family=\"sans-serif\">Bitcoin (BTC)</text>\n                  <path d=\"M96 58 l4 4 l7 -8\" stroke=\"#22c55e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n                  <text x=\"10\" y=\"88\" fill=\"#ef4444\" font-size=\"8\" font-family=\"sans-serif\">✕ BEP-20 · ERC-20 · Lightning</text>\n                </svg>\n              "
+  },
+  {
+   "id": 76,
+   "tag": "h3",
+   "en": "Send a small test amount first and confirm it arrives"
+  },
+  {
+   "id": 77,
+   "tag": "button",
+   "en": "<span class=\"wl-check-box\" aria-hidden=\"true\">✓</span>Mark this step done"
+  },
+  {
+   "id": 78,
+   "tag": "p",
+   "en": "Before the full amount, send <strong>$10–20</strong> only. Check that the deposit appears in the wallet app and the balance rises."
+  },
+  {
+   "id": 79,
+   "tag": "p",
+   "en": "It is usually recorded within about ten minutes, and exchanges credit it after 2–3 confirmations. <strong>Expect to wait 10–30 minutes.</strong>"
+  },
+  {
+   "id": 80,
+   "tag": "div",
+   "en": "\n                  <span class=\"wl-warn-i\" aria-hidden=\"true\">⚠</span>\n                  <span><b>If nothing shows after 30 minutes, do not send again.</b> Check the status and the address on the exchange's withdrawal history first. Sending twice sends twice the money.</span>\n                "
+  },
+  {
+   "id": 81,
+   "tag": "div",
+   "en": "\n                <svg viewBox=\"0 0 120 96\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n                  <circle cx=\"60\" cy=\"46\" r=\"30\" fill=\"#0f1826\" stroke=\"#f7931a\" stroke-opacity=\"0.5\"/>\n                  <circle cx=\"60\" cy=\"46\" r=\"22\" fill=\"none\" stroke=\"#2b3c55\" stroke-dasharray=\"3 4\"/>\n                  <text x=\"60\" y=\"41\" fill=\"#f7931a\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"sans-serif\">₿</text>\n                  <text x=\"60\" y=\"54\" fill=\"#9fb2cc\" font-size=\"7\" text-anchor=\"middle\" font-family=\"sans-serif\">test</text>\n                  <path d=\"M18 78 h84\" stroke=\"#22304a\" stroke-width=\"2\"/>\n                  <text x=\"60\" y=\"90\" fill=\"#22c55e\" font-size=\"8\" text-anchor=\"middle\" font-family=\"sans-serif\">Confirmed, then the rest</text>\n                </svg>\n              "
+  },
+  {
+   "id": 82,
+   "tag": "h3",
+   "en": "Send the rest, then write the seed phrase on paper"
+  },
+  {
+   "id": 83,
+   "tag": "button",
+   "en": "<span class=\"wl-check-box\" aria-hidden=\"true\">✓</span>Mark this step done"
+  },
+  {
+   "id": 84,
+   "tag": "p",
+   "en": "Once the test has arrived, send what is left. Then write the <strong>12–24 seed words</strong> the wallet shows, in order, on paper. This is the only spare key to your assets."
+  },
+  {
+   "id": 85,
+   "tag": "div",
+   "en": "\n                  <span class=\"wl-warn-i\" aria-hidden=\"true\">📵</span>\n                  <span><b>No photos, no messengers, no notes app, no cloud.</b> A picture of the seed phrase means the coins disappear the moment the phone or the account is compromised.</span>\n                "
+  },
+  {
+   "id": 86,
+   "tag": "div",
+   "en": "\n                  <span class=\"wl-warn-i\" aria-hidden=\"true\">🚫</span>\n                  <span><b>Anyone who asks for your seed phrase is a scammer, 100%.</b> No wallet maker, exchange or police officer ever asks for it.</span>\n                "
+  },
+  {
+   "id": 87,
+   "tag": "div",
+   "en": "\n                  <span class=\"wl-tip-i\" aria-hidden=\"true\">📄</span>\n                  <span>Write it on two sheets and keep them in <b>two separate places</b> (a home drawer, a parent's house). One fire then cannot take both.</span>\n                "
+  },
+  {
+   "id": 88,
+   "tag": "div",
+   "en": "\n                <svg viewBox=\"0 0 120 96\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n                  <rect x=\"18\" y=\"10\" width=\"76\" height=\"66\" rx=\"4\" fill=\"#0f1826\" stroke=\"#9fb2cc\" stroke-opacity=\"0.45\"/>\n                  <g stroke=\"#4a6182\" stroke-width=\"2\" stroke-linecap=\"round\">\n                    <line x1=\"28\" y1=\"22\" x2=\"52\" y2=\"22\"/>\n                    <line x1=\"60\" y1=\"22\" x2=\"84\" y2=\"22\"/>\n                    <line x1=\"28\" y1=\"32\" x2=\"52\" y2=\"32\"/>\n                    <line x1=\"60\" y1=\"32\" x2=\"84\" y2=\"32\"/>\n                    <line x1=\"28\" y1=\"42\" x2=\"52\" y2=\"42\"/>\n                    <line x1=\"60\" y1=\"42\" x2=\"84\" y2=\"42\"/>\n                    <line x1=\"28\" y1=\"52\" x2=\"52\" y2=\"52\"/>\n                    <line x1=\"60\" y1=\"52\" x2=\"84\" y2=\"52\"/>\n                    <line x1=\"28\" y1=\"62\" x2=\"52\" y2=\"62\"/>\n                  </g>\n                  <g transform=\"rotate(-40 92 62)\" stroke=\"#f7931a\" stroke-width=\"2.4\" stroke-linecap=\"round\">\n                    <rect x=\"82\" y=\"24\" width=\"9\" height=\"38\" rx=\"2\"/>\n                    <path d=\"M86.5 62 l4 8 4 -8 z\" fill=\"#f7931a\"/>\n                  </g>\n                  <text x=\"56\" y=\"90\" fill=\"#f7931a\" font-size=\"7.5\" text-anchor=\"middle\" font-family=\"sans-serif\">On paper, in two places</text>\n                </svg>\n              "
+  },
+  {
+   "id": 89,
+   "tag": "div",
+   "en": "\n        <span class=\"wl-tip-i\" aria-hidden=\"true\">🎉</span>\n        <span><b>All four steps checked.</b> Read the wallet address once more, and make a last check that the seed phrase is split across two places.</span>\n      "
+  },
+  {
+   "id": 90,
+   "tag": "p",
+   "en": "The check marks are stored in this browser only (never sent to a server) and reset on another device or in a private window."
+  },
+  {
+   "id": 91,
+   "tag": "span",
+   "en": "03 · Find it in 10 seconds"
+  },
+  {
+   "id": 92,
+   "tag": "h2",
+   "en": "Two answers, and your wallet type is clear"
+  },
+  {
+   "id": 93,
+   "tag": "p",
+   "en": "Pick the amount and the purpose. The matching wallet type and model appear right away."
+  },
+  {
+   "id": 94,
+   "tag": "span",
+   "en": "No single right answer · your situation counts"
+  },
+  {
+   "id": 95,
+   "tag": "span",
+   "en": "<b>Q1.</b> How much bitcoin do you hold?"
+  },
+  {
+   "id": 96,
+   "tag": "button",
+   "en": "Under $750"
+  },
+  {
+   "id": 97,
+   "tag": "button",
+   "en": "Over $7,500"
+  },
+  {
+   "id": 98,
+   "tag": "span",
+   "en": "<b>Q2.</b> How do you plan to keep it?"
+  },
+  {
+   "id": 99,
+   "tag": "button",
+   "en": "I trade often"
+  },
+  {
+   "id": 100,
+   "tag": "button",
+   "en": "I hold for years"
+  },
+  {
+   "id": 101,
+   "tag": "p",
+   "en": "\n            The amount means the bitcoin you hold now. If you plan to add, pick one step higher.\n            Recommendations are general and not investment advice.\n          "
+  },
+  {
+   "id": 102,
+   "tag": "div",
+   "en": "\n            <em aria-hidden=\"true\">👆</em>\n            <b>Tap the two questions on the left</b>\n            <span>Your recommended wallet and the reason appear here as soon as you choose.</span>\n          "
+  },
+  {
+   "id": 103,
+   "tag": "span",
+   "en": "03-2 · Comparison"
+  },
+  {
+   "id": 104,
+   "tag": "h2",
+   "en": "Four popular wallets at a glance"
+  },
+  {
+   "id": 105,
+   "tag": "p",
+   "en": "Security and convenience are relative; prices are official-store prices on 14 December 2026."
+  },
+  {
+   "id": 106,
+   "tag": "span",
+   "en": "No affiliate links"
+  },
+  {
+   "id": 107,
+   "tag": "span",
+   "en": "Exchange wallet"
+  },
+  {
+   "id": 108,
+   "tag": "h3",
+   "en": "Coinbase · Kraken · Binance"
+  },
+  {
+   "id": 109,
+   "tag": "span",
+   "en": "Free"
+  },
+  {
+   "id": 110,
+   "tag": "p",
+   "en": "A bank that holds it for you"
+  },
+  {
+   "id": 111,
+   "tag": "li",
+   "en": "Sign-up, bank transfers and trading on one screen"
+  },
+  {
+   "id": 112,
+   "tag": "li",
+   "en": "No seed phrase to look after"
+  },
+  {
+   "id": 113,
+   "tag": "li",
+   "en": "The keys are not yours"
+  },
+  {
+   "id": 114,
+   "tag": "li",
+   "en": "Frozen if withdrawals stop or the service fails"
+  },
+  {
+   "id": 115,
+   "tag": "div",
+   "en": "<span>Security</span><i class=\"wl-g-track\"><span class=\"wl-g-fill\" style=\"width:35%;--c:#38bdf8\"></span></i><b>35</b>"
+  },
+  {
+   "id": 116,
+   "tag": "div",
+   "en": "<span>Convenience</span><i class=\"wl-g-track\"><span class=\"wl-g-fill\" style=\"width:100%;--c:#f7931a\"></span></i><b>100</b>"
+  },
+  {
+   "id": 117,
+   "tag": "div",
+   "en": "<span>Cost</span><b>Free · withdrawal fee extra</b>"
+  },
+  {
+   "id": 118,
+   "tag": "span",
+   "en": "Mobile wallet · hot wallet"
+  },
+  {
+   "id": 119,
+   "tag": "h3",
+   "en": "BlueWallet"
+  },
+  {
+   "id": 120,
+   "tag": "span",
+   "en": "Free"
+  },
+  {
+   "id": 121,
+   "tag": "p",
+   "en": "The wallet in your pocket"
+  },
+  {
+   "id": 122,
+   "tag": "li",
+   "en": "You hold your own keys"
+  },
+  {
+   "id": 123,
+   "tag": "li",
+   "en": "Free and open source, iPhone and Android"
+  },
+  {
+   "id": 124,
+   "tag": "li",
+   "en": "A lost phone or a malicious app is your risk"
+  },
+  {
+   "id": 125,
+   "tag": "li",
+   "en": "You manage the seed phrase yourself"
+  },
+  {
+   "id": 126,
+   "tag": "div",
+   "en": "<span>Security</span><i class=\"wl-g-track\"><span class=\"wl-g-fill\" style=\"width:65%;--c:#22c55e\"></span></i><b>65</b>"
+  },
+  {
+   "id": 127,
+   "tag": "div",
+   "en": "<span>Convenience</span><i class=\"wl-g-track\"><span class=\"wl-g-fill\" style=\"width:85%;--c:#f7931a\"></span></i><b>85</b>"
+  },
+  {
+   "id": 128,
+   "tag": "div",
+   "en": "<span>Cost</span><b>$0</b>"
+  },
+  {
+   "id": 129,
+   "tag": "span",
+   "en": "Hardware wallet · cold wallet"
+  },
+  {
+   "id": 130,
+   "tag": "h3",
+   "en": "Ledger Nano S Plus"
+  },
+  {
+   "id": 131,
+   "tag": "span",
+   "en": "Paid"
+  },
+  {
+   "id": 132,
+   "tag": "p",
+   "en": "A private safe with no internet"
+  },
+  {
+   "id": 133,
+   "tag": "li",
+   "en": "Keys inside the device, confirmed on its screen"
+  },
+  {
+   "id": 134,
+   "tag": "li",
+   "en": "USB-C to a PC or an Android phone"
+  },
+  {
+   "id": 135,
+   "tag": "li",
+   "en": "No standalone iPhone use"
+  },
+  {
+   "id": 136,
+   "tag": "li",
+   "en": "Device price, shipping, support from abroad"
+  },
+  {
+   "id": 137,
+   "tag": "div",
+   "en": "<span>Security</span><i class=\"wl-g-track\"><span class=\"wl-g-fill\" style=\"width:95%;--c:#f7931a\"></span></i><b>95</b>"
+  },
+  {
+   "id": 138,
+   "tag": "div",
+   "en": "<span>Convenience</span><i class=\"wl-g-track\"><span class=\"wl-g-fill\" style=\"width:48%;--c:#f7931a\"></span></i><b>48</b>"
+  },
+  {
+   "id": 139,
+   "tag": "div",
+   "en": "<span>Price</span><b>Official store $69</b>"
+  },
+  {
+   "id": 140,
+   "tag": "span",
+   "en": "Hardware wallet · cold wallet"
+  },
+  {
+   "id": 141,
+   "tag": "h3",
+   "en": "Trezor Safe 3"
+  },
+  {
+   "id": 142,
+   "tag": "span",
+   "en": "Paid"
+  },
+  {
+   "id": 143,
+   "tag": "p",
+   "en": "A private safe with no internet"
+  },
+  {
+   "id": 144,
+   "tag": "li",
+   "en": "An open-source design is the strength"
+  },
+  {
+   "id": 145,
+   "tag": "li",
+   "en": "Confirm on the device screen and buttons"
+  },
+  {
+   "id": 146,
+   "tag": "li",
+   "en": "Not a touchscreen (two buttons)"
+  },
+  {
+   "id": 147,
+   "tag": "li",
+   "en": "Device price, shipping, support from abroad"
+  },
+  {
+   "id": 148,
+   "tag": "div",
+   "en": "<span>Security</span><i class=\"wl-g-track\"><span class=\"wl-g-fill\" style=\"width:94%;--c:#f7931a\"></span></i><b>94</b>"
+  },
+  {
+   "id": 149,
+   "tag": "div",
+   "en": "<span>Convenience</span><i class=\"wl-g-track\"><span class=\"wl-g-fill\" style=\"width:50%;--c:#f7931a\"></span></i><b>50</b>"
+  },
+  {
+   "id": 150,
+   "tag": "div",
+   "en": "<span>Price</span><b>Official store $79</b>"
+  },
+  {
+   "id": 151,
+   "tag": "p",
+   "en": "\n        Prices are the makers' official stores on 14 December 2026 ($69 and $79), converted at ₩1,325 to the dollar where a store lists won.\n        Shipping, VAT and exchange rates change them, and every reseller differs. This page recommends no product and earns no affiliate fee. Check each maker's own specification.\n      "
+  },
+  {
+   "id": 152,
+   "tag": "span",
+   "en": "04 · Frequently asked"
+  },
+  {
+   "id": 153,
+   "tag": "h2",
+   "en": "The five questions beginners ask most"
+  },
+  {
+   "id": 154,
+   "tag": "p",
+   "en": "Tap a question to open the answer."
+  },
+  {
+   "id": 155,
+   "tag": "span",
+   "en": "JSON-LD included"
+  },
+  {
+   "id": 156,
+   "tag": "summary",
+   "en": "\n            <span class=\"wb-q-no\">01</span>\n            <span class=\"wb-q-text\">\n              <strong>If I lose my phone, are the coins gone?</strong>\n              <span class=\"wb-q-lead\">No. The coins live on the ledger, not the phone. With the seed phrase they come back.</span>\n            </span>\n          "
+  },
+  {
+   "id": 157,
+   "tag": "p",
+   "en": "<strong>The coins stay on the blockchain ledger.</strong> What you lost is the shell that held the key, the phone. Install the same wallet app on a new phone, enter the 12–24 seed words in order, and the same wallet comes back."
+  },
+  {
+   "id": 158,
+   "tag": "p",
+   "en": "<strong>Lose the seed words as well and it is over.</strong> A wallet has no “forgot password” reset. The words have to be on paper, and you have to remember where that paper is. If you were using an exchange app, account login and identity verification restore access."
+  },
+  {
+   "id": 159,
+   "tag": "summary",
+   "en": "\n            <span class=\"wb-q-no\">02</span>\n            <span class=\"wb-q-text\">\n              <strong>How much does a transfer cost?</strong>\n              <span class=\"wb-q-lead\">Right now about $0.10–0.20 a transfer. When blocks fill, thousands of won.</span>\n            </span>\n          "
+  },
+  {
+   "id": 160,
+   "tag": "p",
+   "en": "<strong>The fee follows how busy the network is.</strong> On 14 December 2026 the recommended fee was 1 sat/vB, which is quiet, and an ordinary transfer then cost about $0.10–0.20. When transactions pile up the same transfer can cost thousands of won."
+  },
+  {
+   "id": 161,
+   "tag": "p",
+   "en": "<strong>An exchange charges its own withdrawal fee on top.</strong> Withdrawing from a Korean exchange such as Upbit or Bithumb adds a flat fee shown on the withdrawal screen. Moving coins between your own wallets carries no exchange fee, only the network fee."
+  },
+  {
+   "id": 162,
+   "tag": "p",
+   "en": "<strong>Do not switch networks to save the fee.</strong> Choosing a “cheaper network” makes it a different coin, not bitcoin."
+  },
+  {
+   "id": 163,
+   "tag": "summary",
+   "en": "\n            <span class=\"wb-q-no\">03</span>\n            <span class=\"wb-q-text\">\n              <strong>Why is a small test transfer necessary?</strong>\n              <span class=\"wb-q-lead\">A transfer cannot be cancelled. The test caps the cost of a mistake at $10–20.</span>\n            </span>\n          "
+  },
+  {
+   "id": 164,
+   "tag": "p",
+   "en": "<strong>Once sent, a bitcoin transfer cannot be cancelled.</strong> There is no “I sent it to the wrong place, please return it” as with a bank transfer. With a stranger at the other end it is even more hopeless."
+  },
+  {
+   "id": 165,
+   "tag": "p",
+   "en": "<strong>One wrong character or one wrong network and the coins are gone.</strong> Even copy and paste can pick up a space, or the exchange may preselect a network that is not Bitcoin. A $10–20 test lets you find that out at a small price."
+  },
+  {
+   "id": 166,
+   "tag": "p",
+   "en": "<strong>Send the rest after you see the test arrive.</strong> Sending everything at once, unchecked, is the mistake beginners make most."
+  },
+  {
+   "id": 167,
+   "tag": "summary",
+   "en": "\n            <span class=\"wb-q-no\">04</span>\n            <span class=\"wb-q-text\">\n              <strong>Can I just leave the coins on the exchange?</strong>\n              <span class=\"wb-q-lead\">For small amounts and trading, yes. For a large sum held for years, no.</span>\n            </span>\n          "
+  },
+  {
+   "id": 168,
+   "tag": "p",
+   "en": "<strong>An exchange wallet is not your safe; it is an account the exchange lends you.</strong> The balance on screen is not bitcoin you hold the keys to, but an amount recorded as yours in the exchange's ledger."
+  },
+  {
+   "id": 169,
+   "tag": "p",
+   "en": "<strong>So when an exchange halts withdrawals, you cannot take the coins out.</strong> Hacks, shutdowns and frozen deposits have all happened, and without your own key there is nothing you can do."
+  },
+  {
+   "id": 170,
+   "tag": "p",
+   "en": "<strong>A practical rule.</strong> Money you trade stays on the exchange; money you will leave for months or years goes to your own wallet. For large amounts a hardware wallet beats a mobile one."
+  },
+  {
+   "id": 171,
+   "tag": "summary",
+   "en": "\n            <span class=\"wb-q-no\">05</span>\n            <span class=\"wb-q-text\">\n              <strong>What happens if I lose the seed phrase?</strong>\n              <span class=\"wb-q-lead\">Nothing can restore it. That is why keeping it matters more than buying it.</span>\n            </span>\n          "
+  },
+  {
+   "id": 172,
+   "tag": "p",
+   "en": "<strong>The seed phrase is the only spare key.</strong> If the device breaks or the phone is lost, without the words there is no access to the assets, and no support desk can restore them."
+  },
+  {
+   "id": 173,
+   "tag": "p",
+   "en": "<strong>Show it to someone, on the other hand, and they can take everything.</strong> The seed phrase is not a password; it is the key itself. Calls, messages and websites that ask for it “to verify” are all scams."
+  },
+  {
+   "id": 174,
+   "tag": "p",
+   "en": "<strong>The safe order.</strong> ① Write it by hand on paper ② check the order ③ split it across two separate places ④ never leave it in a photo, a messenger, a notes app or the cloud. Those four are the whole job."
+  },
+  {
+   "id": 175,
+   "tag": "h2",
+   "en": "Worth reading next"
+  },
+  {
+   "id": 176,
+   "tag": "div",
+   "en": "\n          <a class=\"related-item\" href=\"/en/why-bitcoin.html\"><span>Intro</span><strong>Why Bitcoin exists — how it works in 3 minutes</strong></a>\n          <a class=\"related-item\" href=\"/en/guides/bitcoin-wallet-transfer.html\"><span>Guide</span><strong>Moving bitcoin to your own wallet in 4 steps — screen by screen</strong></a>\n          <a class=\"related-item\" href=\"/en/bottom.html\"><span>Tool</span><strong>Bottom dashboard — is this a cheap level?</strong></a>\n        "
+  },
+  {
+   "id": 177,
+   "tag": "div",
+   "en": "\n      <strong>Not investment advice</strong> — Every figure and paragraph on this site is for information only and is not a recommendation to buy, sell or purchase any asset or wallet product.\n      Fees and prices are those of the reference date (2026.12.14) and may change. Key management and transfer decisions made while using a wallet are your own responsibility.\n      Crypto assets are high risk and you can lose your entire principal; every decision and its outcome are yours.\n      <a href=\"/en/about.html#disclaimer\">Full disclaimer</a>\n    "
+  },
+  {
+   "id": 178,
+   "tag": "a",
+   "en": "\n          <span class=\"brand-mark\" aria-hidden=\"true\">₿</span>\n          BT Cycle <span class=\"brand-sub\">BTCYCLE</span>\n        "
+  },
+  {
+   "id": 179,
+   "tag": "p",
+   "en": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself."
+  },
+  {
+   "id": 180,
+   "tag": "h4",
+   "en": "Tools"
+  },
+  {
+   "id": 181,
+   "tag": "li",
+   "en": "<a href=\"/en/bottom.html\">Bottom dashboard</a>"
+  },
+  {
+   "id": 182,
+   "tag": "li",
+   "en": "<a href=\"/en/peak.html\">Peak predictor</a>"
+  },
+  {
+   "id": 183,
+   "tag": "li",
+   "en": "<a href=\"/en/halving.html\">Halving &amp; cycle</a>"
+  },
+  {
+   "id": 184,
+   "tag": "li",
+   "en": "<a href=\"/en/wallets.html\">Wallet comparison</a>"
+  },
+  {
+   "id": 185,
+   "tag": "li",
+   "en": "<a href=\"/en/strategies.html\">Strategy comparison</a>"
+  },
+  {
+   "id": 186,
+   "tag": "li",
+   "en": "<a href=\"/en/altcoins.html\">Altcoin top 30</a>"
+  },
+  {
+   "id": 187,
+   "tag": "li",
+   "en": "<a href=\"/en/cashflow.html\">Cashflow calculator</a>"
+  },
+  {
+   "id": 188,
+   "tag": "li",
+   "en": "<a href=\"/en/why-bitcoin.html\">Why Bitcoin</a>"
+  },
+  {
+   "id": 189,
+   "tag": "h4",
+   "en": "Site"
+  },
+  {
+   "id": 190,
+   "tag": "li",
+   "en": "<a href=\"/en/guides/\">Guides</a>"
+  },
+  {
+   "id": 191,
+   "tag": "li",
+   "en": "<a href=\"/en/about.html\">About &amp; data sources</a>"
+  },
+  {
+   "id": 192,
+   "tag": "li",
+   "en": "<a href=\"/contact.html\">Contact</a>"
+  },
+  {
+   "id": 193,
+   "tag": "li",
+   "en": "<a href=\"/en/privacy.html\">Privacy policy</a>"
+  },
+  {
+   "id": 194,
+   "tag": "li",
+   "en": "<a href=\"/en/terms.html\">Terms of use</a>"
+  },
+  {
+   "id": 195,
+   "tag": "p",
+   "en": "\n      For information only; not investment advice. Prices may be delayed or inaccurate.\n      © <span data-year>2026</span> BT Cycle. All rights reserved.\n    "
+  },
+  {
+   "id": 196,
+   "tag": "div",
+   "en": "\n      <span>Data: CoinGecko, alternative.me, mempool.space</span>\n      <span><a href=\"/en/privacy.html\">Privacy</a> · <a href=\"/en/terms.html\">Terms</a> · <a href=\"/en/about.html\">Operator</a></span>\n    "
+  }
+ ]
+}

@@ -60,7 +60,7 @@
   {
    "id": 7,
    "tag": "a",
-   "en": "Strategies"
+   "en": "Wallets"
   },
   {
    "id": 8,
@@ -150,7 +150,7 @@
   {
    "id": 25,
    "tag": "div",
-   "en": "\n            <span class=\"dot stale\" id=\"dataStatus\"></span>\n            <span id=\"dataStatusText\">Reference data (last successful value) · Dec 10, 2026 close</span>\n          "
+   "en": "\n            <span class=\"dot stale\" id=\"dataStatus\"></span>\n            <span id=\"dataStatusText\">Reference data (last successful value) · Dec 12, 2026 close</span>\n          "
   },
   {
    "id": 26,
@@ -160,7 +160,7 @@
   {
    "id": 27,
    "tag": "div",
-   "en": "<span id=\"cycDays\">966 days</span><em>cycle <b id=\"cycHalvingPct\">66%</b> done</em>"
+   "en": "<span id=\"cycDays\">967 days</span><em>cycle <b id=\"cycHalvingPct\">66%</b> done</em>"
   },
   {
    "id": 28,
@@ -170,7 +170,7 @@
   {
    "id": 29,
    "tag": "div",
-   "en": "\n              <span class=\"cyc-tl-lb is-start\">4th halving<em>Apr 20, 2024</em></span>\n              <span class=\"cyc-tl-lb is-peak\" id=\"tlPeakLb\" style=\"left:36.6%\">Last peak<em>Oct 6, 2025</em></span>\n              <span class=\"cyc-tl-lb is-now\" id=\"tlNowLb\" style=\"left:66.3%\">Now<em id=\"tlNowText\">966 days · 66%</em></span>\n              <span class=\"cyc-tl-lb is-end\">5th halving<em>May 16, 2028</em></span>\n            "
+   "en": "\n              <span class=\"cyc-tl-lb is-start\">4th halving<em>Apr 20, 2024</em></span>\n              <span class=\"cyc-tl-lb is-peak\" id=\"tlPeakLb\" style=\"left:36.6%\">Last peak<em>Oct 6, 2025</em></span>\n              <span class=\"cyc-tl-lb is-now\" id=\"tlNowLb\" style=\"left:66.3%\">Now<em id=\"tlNowText\">967 days · 66%</em></span>\n              <span class=\"cyc-tl-lb is-end\">5th halving<em>May 16, 2028</em></span>\n            "
   },
   {
    "id": 30,
@@ -180,7 +180,7 @@
   {
    "id": 31,
    "tag": "div",
-   "en": "\n            <span>Since the peak <b id=\"athDays\">432 days</b></span>\n            <span>Next halving <b>May 16, 2028</b></span>\n            <span>Left <b id=\"cycToHalving\">521 days</b></span>\n          "
+   "en": "\n            <span>Since the peak <b id=\"athDays\">433 days</b></span>\n            <span>Next halving <b>May 16, 2028</b></span>\n            <span>Left <b id=\"cycToHalving\">520 days</b></span>\n          "
   },
   {
    "id": 32,
@@ -210,17 +210,17 @@
   {
    "id": 37,
    "tag": "div",
-   "en": "\n            <span>To the Low <b id=\"plUpLow\">+48%</b></span>\n            <span>To the trend <b id=\"plUpModel\">+214%</b></span>\n          "
+   "en": "\n            <span>To the Low <b id=\"plUpLow\">+46%</b></span>\n            <span>To the trend <b id=\"plUpModel\">+211%</b></span>\n          "
   },
   {
    "id": 38,
    "tag": "div",
-   "en": "\n            <span>Trend line <b id=\"plModel\">$147,727</b></span>\n            <span>Low line <b id=\"plLow\">$69,474</b></span>\n          "
+   "en": "\n            <span>Trend line <b id=\"plModel\">$147,837</b></span>\n            <span>Low line <b id=\"plLow\">$69,550</b></span>\n          "
   },
   {
    "id": 39,
    "tag": "div",
-   "en": "\n            <span>ATH <b id=\"athUsd\">$126,080</b> · <b id=\"athMdd\">-62.7%</b></span>\n            <span>200-week <b id=\"posMa200w\">0.69x</b></span>\n          "
+   "en": "\n            <span>ATH <b id=\"athUsd\">$126,080</b> · <b id=\"athMdd\">-62.3%</b></span>\n            <span>200-week <b id=\"posMa200w\">0.69x</b></span>\n          "
   },
   {
    "id": 40,
@@ -230,7 +230,7 @@
   {
    "id": 41,
    "tag": "div",
-   "en": "\n        <a class=\"cyc-sum\" id=\"tile-rainbow\" href=\"#rainbow\">\n          <span class=\"cyc-sum-k\"><i class=\"cyc-dot\"></i>Power law band<em class=\"cyc-tag\" id=\"tagRainbow\">Cheap</em></span>\n          <span class=\"cyc-sum-v\" id=\"sumBandVal\">0.32x</span>\n          <span class=\"cyc-sum-n\" id=\"sumBand\">Band: below Low</span>\n        </a>\n        <a class=\"cyc-sum\" id=\"tile-ma200w\" href=\"#ma-heat\">\n          <span class=\"cyc-sum-k\"><i class=\"cyc-dot\"></i>vs 200-week MA<em class=\"cyc-tag\" id=\"tagMa200w\">Cheap</em></span>\n          <span class=\"cyc-sum-v\" id=\"sumMa200w\">0.69×</span>\n          <span class=\"cyc-sum-n\">Price ÷ 200-week average</span>\n        </a>\n        <a class=\"cyc-sum\" id=\"tile-mayer\" href=\"#mayer\">\n          <span class=\"cyc-sum-k\"><i class=\"cyc-dot\"></i>Mayer Multiple<em class=\"cyc-tag\" id=\"tagMayer\">Cheap</em></span>\n          <span class=\"cyc-sum-v\" id=\"sumMayer\">0.67×</span>\n          <span class=\"cyc-sum-n\">Price ÷ 200-day MA</span>\n        </a>\n        <a class=\"cyc-sum\" id=\"tile-mvrv\" href=\"#mvrv\">\n          <span class=\"cyc-sum-k\"><i class=\"cyc-dot\"></i>MVRV Z-Score<em class=\"cyc-tag\" id=\"tagZ\">Cheap</em></span>\n          <span class=\"cyc-sum-v\" id=\"sumZ\">-0.14</span>\n          <span class=\"cyc-sum-n\">MVRV <span id=\"sumMvrv\">0.92</span> · below 0 = unrealized loss</span>\n        </a>\n        <a class=\"cyc-sum\" id=\"tile-pi\" href=\"#pi\">\n          <span class=\"cyc-sum-k\"><i class=\"cyc-dot\"></i>Pi Cycle gap<em class=\"cyc-tag\" id=\"tagPi\">Cheap</em></span>\n          <span class=\"cyc-sum-v\" id=\"sumPi\">-49%</span>\n          <span class=\"cyc-sum-n\">111-day ÷ (350-day × 2)</span>\n        </a>\n        <a class=\"cyc-sum\" id=\"tile-fng\" href=\"#sentiment\">\n          <span class=\"cyc-sum-k\"><i class=\"cyc-dot\"></i>Fear &amp; Greed<em class=\"cyc-tag\" id=\"tagFng\">—</em></span>\n          <span class=\"cyc-sum-v\" id=\"sumFng\">5 · Extreme fear</span>\n          <span class=\"cyc-sum-n\">alternative.me</span>\n        </a>\n      "
+   "en": "\n        <a class=\"cyc-sum\" id=\"tile-rainbow\" href=\"#rainbow\">\n          <span class=\"cyc-sum-k\"><i class=\"cyc-dot\"></i>Power law band<em class=\"cyc-tag\" id=\"tagRainbow\">Cheap</em></span>\n          <span class=\"cyc-sum-v\" id=\"sumBandVal\">0.32x</span>\n          <span class=\"cyc-sum-n\" id=\"sumBand\">Band: below Low</span>\n          <span class=\"cyc-sum-d is-green\" id=\"diffBand\"><span class=\"cyc-dl\">1m ago</span><i class=\"cyc-dot\"></i>0.49×</span>\n        </a>\n        <a class=\"cyc-sum\" id=\"tile-ma200w\" href=\"#ma-heat\">\n          <span class=\"cyc-sum-k\"><i class=\"cyc-dot\"></i>vs 200-week MA<em class=\"cyc-tag\" id=\"tagMa200w\">Cheap</em></span>\n          <span class=\"cyc-sum-v\" id=\"sumMa200w\">0.69×</span>\n          <span class=\"cyc-sum-n\">Price ÷ 200-week average</span>\n          <span class=\"cyc-sum-d is-yellow\" id=\"diffMa200w\"><span class=\"cyc-dl\">1m ago</span><i class=\"cyc-dot\"></i>1.05×</span>\n        </a>\n        <a class=\"cyc-sum\" id=\"tile-mayer\" href=\"#mayer\">\n          <span class=\"cyc-sum-k\"><i class=\"cyc-dot\"></i>Mayer Multiple<em class=\"cyc-tag\" id=\"tagMayer\">Cheap</em></span>\n          <span class=\"cyc-sum-v\" id=\"sumMayer\">0.68×</span>\n          <span class=\"cyc-sum-n\">Price ÷ 200-day MA</span>\n          <span class=\"cyc-sum-d is-yellow\" id=\"diffMayer\"><span class=\"cyc-dl\">1m ago</span><i class=\"cyc-dot\"></i>0.97×</span>\n        </a>\n        <a class=\"cyc-sum\" id=\"tile-mvrv\" href=\"#mvrv\">\n          <span class=\"cyc-sum-k\"><i class=\"cyc-dot\"></i>MVRV Z-Score<em class=\"cyc-tag\" id=\"tagZ\">Cheap</em></span>\n          <span class=\"cyc-sum-v\" id=\"sumZ\">-0.11</span>\n          <span class=\"cyc-sum-n\">MVRV <span id=\"sumMvrv\">0.93</span> · below 0 = unrealized loss</span>\n          <span class=\"cyc-sum-d is-yellow\" id=\"diffZ\"><span class=\"cyc-dl\">1m ago</span><i class=\"cyc-dot\"></i>0.56</span>\n        </a>\n        <a class=\"cyc-sum\" id=\"tile-pi\" href=\"#pi\">\n          <span class=\"cyc-sum-k\"><i class=\"cyc-dot\"></i>Pi Cycle gap<em class=\"cyc-tag\" id=\"tagPi\">Cheap</em></span>\n          <span class=\"cyc-sum-v\" id=\"sumPi\">-49%</span>\n          <span class=\"cyc-sum-n\">111-day ÷ (350-day × 2)</span>\n          <span class=\"cyc-sum-d is-green\" id=\"diffPi\"><span class=\"cyc-dl\">1m ago</span><i class=\"cyc-dot\"></i>-50%</span>\n        </a>\n        <a class=\"cyc-sum\" id=\"tile-fng\" href=\"#sentiment\">\n          <span class=\"cyc-sum-k\"><i class=\"cyc-dot\"></i>Fear &amp; Greed<em class=\"cyc-tag\" id=\"tagFng\">—</em></span>\n          <span class=\"cyc-sum-v\" id=\"sumFng\">5 · Extreme fear</span>\n          <span class=\"cyc-sum-n\">alternative.me</span>\n          <span class=\"cyc-sum-d\" id=\"diffFng\">—</span>\n        </a>\n      "
   },
   {
    "id": 42,
@@ -255,7 +255,7 @@
   {
    "id": 46,
    "tag": "p",
-   "en": "\n          The bands are not copied from another site: we fit the power law regression to daily closes from 2010-07-18 to <span id=\"cycSrcDate\">Dec 10, 2026</span>\n          and move that same line <strong>9 · 27 · 45 · 63 · 81 months</strong> forward and back along the time axis. Low is the model moved 27 months back, and every band runs to the end of 2030.\n          The dashed vertical lines are halvings (2016.07.09 · 2020.05.11 · 2024.04.20 · 2028.05.16 est.). Current position: <strong id=\"sumBandPct\">—</strong>.\n        "
+   "en": "\n          The bands are not copied from another site: we fit the power law regression to daily closes from 2010-07-18 to <span id=\"cycSrcDate\">Dec 12, 2026</span>\n          and move that same line <strong>9 · 27 · 45 · 63 · 81 months</strong> forward and back along the time axis. Low is the model moved 27 months back, and every band runs to the end of 2030.\n          The dashed vertical lines are halvings (2016.07.09 · 2020.05.11 · 2024.04.20 · 2028.05.16 est.). Current position: <strong id=\"sumBandPct\">—</strong>.\n        "
   },
   {
    "id": 47,
@@ -285,7 +285,7 @@
   {
    "id": 52,
    "tag": "h3",
-   "en": "Mayer Multiple <span class=\"badge\" data-cyc-badge=\"mayer\">0.67×</span>"
+   "en": "Mayer Multiple <span class=\"badge\" data-cyc-badge=\"mayer\">0.68×</span>"
   },
   {
    "id": 53,
@@ -310,7 +310,7 @@
   {
    "id": 57,
    "tag": "h3",
-   "en": "MVRV Z-Score <span class=\"badge\" data-cyc-badge=\"z\">-0.14</span>"
+   "en": "MVRV Z-Score <span class=\"badge\" data-cyc-badge=\"z\">-0.11</span>"
   },
   {
    "id": 58,
