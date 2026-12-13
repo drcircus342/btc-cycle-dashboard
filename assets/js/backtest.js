@@ -1,1168 +1,1059 @@
 /* ==========================================================================
-   backtest.js — 전략 백테스팅 시뮬레이터 (strategies.html)
-   · 데이터: assets/data/btc-history.json
-     (Bitstamp BTC/USD 일봉 → 주봉 종가, ECB USD/KRW, tools/build-btc-history.py 로 생성)
+   backtest.js — 비트코인 단기 트레이딩 백테스트 (strategies.html #backtest)
+   · 데이터: assets/data/st-1d.json / st-4h.json / st-1h.json
+     (Binance BTCUSDT OHLC + 코인베이스·김치 프리미엄 + 미국 현물 ETF 순유입,
+      tools/build-short-term-metrics.py 로 생성)
+   · 원/달러 환율: assets/data/btc-history.json 의 주간 ECB 값(구간 시작 환율 고정)
    · 모든 계산은 브라우저에서만 수행합니다. 서버로 아무것도 보내지 않습니다.
    ========================================================================== */
 (function () {
   "use strict";
 
-  var DATA_URL = "assets/data/btc-history.json";
-  var STORE = "btc.bt.settings.v1";
+  var DATA_PATH = { "1d": "assets/data/st-1d.json", "4h": "assets/data/st-4h.json", "1h": "assets/data/st-1h.json" };
+  var FX_PATH = "assets/data/btc-history.json";
+  var LS_SETTINGS = "btc.bt.settings.v2";
+  var LS_ACTIVE = "btc.st.active.v1";
+
+  var TF_INFO = {
+    "1d": { label: "일봉", short: "1D", note: "일봉은 최근 3년(1,095봉)입니다. 봉이 짧을수록 신호가 잦아 거래 횟수와 수수료가 늘어납니다." },
+    "4h": { label: "4시간봉", short: "4H", note: "4시간봉은 최근 1년(2,190봉)입니다. 일봉보다 신호가 6배 자주 나오고, 같은 기간의 일봉 결과와 직접 비교할 수는 없습니다." },
+    "1h": { label: "1시간봉", short: "1H", note: "1시간봉은 최근 180일(4,320봉)입니다. 신호가 가장 잦아 거래 횟수·수수료 부담이 크고, 수수료를 0%로 두면 결과가 크게 달라집니다." }
+  };
 
   var COLORS = {
     bench: "#93a3b8",
-    saylor: "#f7931a",
-    cowen: "#22c55e",
-    planb: "#a78bfa",
-    brandt: "#ef4444",
-    hayes: "#38bdf8",
-    custom: "#ec4899"
+    macd: "#f7931a",
+    stoch: "#38bdf8",
+    ma120: "#a78bfa",
+    etf: "#34d399",
+    cbprem: "#f472b6",
+    kimp: "#fbbf24",
+    mine: "#ef4444"
   };
 
-  /* ---------------------------------------------------------------- 데이터 */
-  var WEEKS = [];      // [{w,c,a,d,m50,m200,l,x}]
-  var META = null;
-  var WEEK_DATES = []; // ISO 문자열 배열 (이진 탐색용)
-
-  /* ---------------------------------------------------------------- 상태 */
-  var state = {
-    preset: "cycle2020",
-    start: "",
-    end: "",
-    currency: "krw",
-    scale: "linear",
-    initial: 10000000,
-    monthly: 500000,
-    custom: { name: "내 전략", include: true, buyMode: "dd", buyVal: 30, sellMode: "trail", sellVal: 20 },
-    visible: {}
-  };
-  var money = { krw: { initial: 10000000, monthly: 500000 }, usd: { initial: 10000, monthly: 500 } };
-
-  var els = {};
-  var results = [];
-  var viewStart = null;
-  var viewEnd = null;
-
-  /* ---------------------------------------------------------------- 전략 정의
-     각 전략은 월 1회(그 달 첫 주 종가) 판단합니다.
-     step(s) 의 s: {btc, cash, p, wk, prev, monthAmt, invested, buy(), sellFrac(), sellAmount(), total()} */
+  /* 6대 전략 정의 — 카드의 '백테스트 규칙'과 같은 문구를 씁니다. */
   var STRATS = [
-    {
-      id: "bench",
-      name: "단순 적립·보유",
-      tag: "벤치마크",
-      rule: "매월 받은 돈 전액을 그 자리에서 매수하고 팔지 않습니다.",
-      step: function (s) { s.buy(s.cash); }
-    },
-    {
-      id: "saylor",
-      name: "세일러형 적립",
-      tag: "무매도 축적",
-      rule: "평시엔 월 적립액의 70%만 매수해 현금을 쌓고, 전고점 대비 -30%에서 150%, -50%에서 200%로 적립을 늘립니다. 매도는 하지 않습니다.",
-      step: function (s) {
-        var mult = s.wk.d <= -50 ? 2 : (s.wk.d <= -30 ? 1.5 : 0.7);
-        s.buy(s.monthAmt * mult);
-      }
-    },
-    {
-      id: "cowen",
-      name: "코웬형 밴드 매매",
-      tag: "200주선·낙폭",
-      rule: "200주선 이하 또는 전고점 대비 -50% 이하에서 현금 전액 매수, 200주선 2.5배 이상에서 매월 보유의 30%씩 익절합니다.",
-      step: function (s) {
-        var m = s.wk.m200;
-        var mult = m ? s.wk.c / m : null;
-        if ((m && s.wk.c <= m) || s.wk.d <= -50) s.buy(s.cash);
-        else if (mult !== null && mult >= 2.5) s.sellFrac(0.3);
-      }
-    },
-    {
-      id: "planb",
-      name: "플랜B형 바닥·상단",
-      tag: "200주선·반감기",
-      rule: "200주선 이하에서 현금 전액 매수, 반감기 1년 뒤부터 200주선 2.2배 이상에서 매월 보유의 25%씩 익절합니다.",
-      step: function (s) {
-        var m = s.wk.m200;
-        var mult = m ? s.wk.c / m : null;
-        if (m && s.wk.c <= m) { s.buy(s.cash); return; }
-        if (mult !== null && mult >= 2.2 && weeksSinceHalving(s.wk.w) >= 52) s.sellFrac(0.25);
-      }
-    },
-    {
-      id: "brandt",
-      name: "브란트형 추세·손절",
-      tag: "50주선 돌파",
-      rule: "50주선을 위로 돌파하면 현금의 60%로 진입하고, 보유 중 최고가에서 -20% 내려오면 전량 매도한 뒤 다음 돌파를 기다립니다.",
-      step: function (s) {
-        if (s.btc > 0) {
-          if (s.wk.c > s.peak) s.peak = s.wk.c;
-          if (s.wk.c <= s.peak * 0.8) { s.sellFrac(1); s.peak = 0; }
-          return;
-        }
-        if (crossedAbove50(s.prevWi, s.wi)) {
-          s.buy(s.cash * 0.6);
-          s.peak = s.wk.c;
-        }
-      }
-    },
-    {
-      id: "hayes",
-      name: "헤이즈·팔형 모멘텀",
-      tag: "사이클 모멘텀",
-      rule: "50주선 위에서는 현금 전액 매수, 50주선 아래로 내려가면 평가금액의 30%만 남기고 현금 70%로 방어합니다.",
-      step: function (s) {
-        var m = s.wk.m50;
-        if (!m) return;
-        if (s.wk.c > m) { s.buy(s.cash); return; }
-        var equity = s.btc * s.p;
-        var target = (equity + s.cash) * 0.3;
-        if (equity > target) s.sellAmount(equity - target);
-      }
-    },
-    {
-      id: "custom",
-      name: "내 전략",
-      tag: "직접 설정",
-      rule: "",
-      step: function (s) {
-        var c = s.cfg;
-        var m = s.wk.m200;
-        var buyOk = false;
-        if (c.buyMode === "always") buyOk = true;
-        else if (c.buyMode === "dd") buyOk = s.wk.d <= -c.buyVal;
-        else if (c.buyMode === "ma") buyOk = !!(m && s.wk.c <= m * c.buyVal);
-        if (buyOk) s.buy(s.cash);
-
-        if (c.sellMode === "none" || s.btc <= 0) return;
-        if (c.sellMode === "trail") {
-          if (s.wk.c > s.peak) s.peak = s.wk.c;
-          if (s.wk.c <= s.peak * (1 - c.sellVal / 100)) { s.sellFrac(1); s.peak = 0; }
-        } else if (c.sellMode === "target") {
-          var inv = s.invested;
-          var ret = inv > 0 ? (s.total() / inv - 1) * 100 : 0;
-          if (ret >= c.sellVal) s.sellFrac(0.2);
-        } else if (c.sellMode === "ma") {
-          if (m && s.wk.c / m >= c.sellVal) s.sellFrac(0.25);
-        }
-      }
-    }
+    { id: "macd", name: "MACD 골든·데드크로스", rule: "EMA 12/26/9 교차 · 다음 봉 시가 체결", p: {} },
+    { id: "stoch", name: "스토캐스틱 과매도·과매수", rule: "Slow Stoch 14/3/3 · %K<20 교차 매수 / %K>80 교차 매도", p: { buy: 20, sell: 80 } },
+    { id: "ma120", name: "120일 이평선 추세", rule: "종가와 MA120 상·하향 교차", p: { period: 120 } },
+    { id: "etf", name: "현물 ETF 순유입 모멘텀", rule: "일별 순유입 3일 합계의 0선 교차", p: { buy: 0, sell: 0 } },
+    { id: "cbprem", name: "코인베이스 프리미엄", rule: "3봉 평균 z점수 +0.5 매수 / -0.5 매도", p: { buy: 0.5, sell: -0.5 } },
+    { id: "kimp", name: "김치 프리미엄 역발상", rule: "3봉 평균 z점수 -0.5 매수 / +0.5 매도", p: { buy: -0.5, sell: 0.5 } }
   ];
 
-  /* ---------------------------------------------------------------- 도우미 */
-  function $(id) { return document.getElementById(id); }
-  function pad2(n) { return String(n).padStart ? String(n).padStart(2, "0") : (n < 10 ? "0" + n : String(n)); }
-  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
-  function isNum(v) { return typeof v === "number" && isFinite(v); }
+  var state = {
+    tf: "1d",
+    preset: "all",
+    start: null,          // YYYY-MM-DD (직접 입력)
+    end: null,
+    currency: "krw",
+    initial: { krw: 10000000, usd: 10000 },
+    fee: 0.0005,
+    stop: 0,
+    scale: "linear",
+    includeMine: true,
+    visible: {},
+    mine: null
+  };
 
-  function fmtInt(v) {
-    if (!isNum(v)) return "—";
-    return Math.round(v).toLocaleString("ko-KR");
+  var cache = {};        // tf -> {meta, candles, ind}
+  var fxRows = null;
+  var results = [];
+  var range = null;      // {i0, i1, dates...}
+  var els = {};
+  var lastData = null;
+  var hoverIdx = null;
+
+  /* ------------------------------------------------------------ 작은 도우미 */
+  function $(id) { return document.getElementById(id); }
+  function isNum(v) { return typeof v === "number" && isFinite(v); }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function esc(s) { return window.BCChart ? window.BCChart.esc(s) : String(s == null ? "" : s); }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function group(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+
+  function dateOf(ts) {
+    var d = new Date(ts * 1000);
+    return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
   }
-  function fmtMoney(v, currency) {
-    if (!isNum(v)) return "—";
-    if (currency === "usd") {
-      return "$" + Math.round(v).toLocaleString("en-US");
-    }
-    return fmtKrwShort(v);
-  }
-  function fmtMoneyFull(v, currency) {
-    if (!isNum(v)) return "—";
-    if (currency === "usd") return "$" + Math.round(v).toLocaleString("en-US");
-    return "₩" + Math.round(v).toLocaleString("ko-KR");
-  }
-  function fmtKrwShort(v) {
-    var abs = Math.abs(v);
-    if (abs >= 100000000) {
-      var eok = Math.floor(abs / 100000000);
-      var man = Math.round((abs % 100000000) / 10000);
-      return (v < 0 ? "-" : "") + "₩" + eok.toLocaleString("ko-KR") + "억" + (man ? " " + man.toLocaleString("ko-KR") + "만" : "");
-    }
-    var m = Math.round(abs / 10000);
-    return (v < 0 ? "-" : "") + "₩" + m.toLocaleString("ko-KR") + "만";
+  function timeOf(ts) {
+    var d = new Date(ts * 1000);
+    var kst = new Date(d.getTime() + 9 * 3600 * 1000);
+    return kst.getUTCFullYear() + "-" + pad2(kst.getUTCMonth() + 1) + "-" + pad2(kst.getUTCDate()) +
+      " " + pad2(kst.getUTCHours()) + ":" + pad2(kst.getUTCMinutes());
   }
   function fmtPct(v, digits) {
     if (!isNum(v)) return "—";
     var d = digits === undefined ? 1 : digits;
     return (v > 0 ? "+" : "") + v.toFixed(d) + "%";
   }
-  function priceOf(wk, currency) {
-    if (!wk) return null;
-    return currency === "krw" ? wk.c * (wk.x || 0) : wk.c;
+  function fmtMoney(v, digits) {
+    if (!isNum(v)) return "—";
+    if (state.currency === "usd") {
+      return "$" + group(Math.round(v).toString());
+    }
+    return group(Math.round(v).toString()) + "원";
+  }
+  function fmtAxis(v) {
+    var a = Math.abs(v);
+    if (state.currency === "usd") {
+      if (a >= 1e6) return "$" + (v / 1e6).toFixed(a >= 1e7 ? 0 : 1) + "M";
+      if (a >= 1e3) return "$" + Math.round(v / 1e3) + "K";
+      return "$" + Math.round(v);
+    }
+    if (a >= 1e8) return (v / 1e8).toFixed(a >= 1e9 ? 0 : 1) + "억";
+    if (a >= 1e4) return Math.round(v / 1e4) + "만";
+    return Math.round(v).toString();
+  }
+  function ymLabel(ts, tf) {
+    var d = new Date(ts * 1000);
+    var ym = d.getUTCFullYear() + "." + pad2(d.getUTCMonth() + 1);
+    if (tf === "1h") return ym + "." + pad2(d.getUTCDate());
+    return ym;
   }
 
-  /* 직전 판단 주 이후 지금까지 50주선을 위로 돌파한 주가 있었는지(주봉 기준) */
-  function crossedAbove50(fromWi, toWi) {
-    if (toWi === null || toWi === undefined || toWi < 1) return false;
-    var start = (fromWi === null || fromWi === undefined) ? toWi : fromWi + 1;
-    if (start < 1) start = 1;
-    for (var j = start; j <= toWi; j++) {
-      var a = WEEKS[j - 1], b = WEEKS[j];
-      if (a.m50 && b.m50 && a.c <= a.m50 && b.c > b.m50) return true;
+  /* ------------------------------------------------------------ 지표 계산 */
+  function ema(values, n) {
+    var out = new Array(values.length);
+    var k = 2 / (n + 1), seed = 0, cnt = 0, prev = null;
+    for (var i = 0; i < values.length; i++) {
+      var v = values[i];
+      out[i] = null;
+      if (!isNum(v)) continue;
+      if (prev === null) {
+        seed += v; cnt++;
+        if (cnt === n) { prev = seed / n; out[i] = prev; }
+      } else {
+        prev = v * k + prev * (1 - k);
+        out[i] = prev;
+      }
     }
-    return false;
-  }
-  function weeksSinceHalving(dateStr) {
-    if (!META || !META.halvings) return 999;
-    var t = Date.parse(dateStr + "T00:00:00Z");
-    var best = -1;
-    META.halvings.forEach(function (h) {
-      var ht = Date.parse(h + "T00:00:00Z");
-      if (ht <= t) best = Math.max(best, ht);
-    });
-    if (best < 0) return 999;
-    return Math.floor((t - best) / (7 * 86400000));
-  }
-  function firstWeekIndexOnOrAfter(dateStr) {
-    var lo = 0, hi = WEEK_DATES.length - 1, ans = -1;
-    while (lo <= hi) {
-      var mid = (lo + hi) >> 1;
-      if (WEEK_DATES[mid] >= dateStr) { ans = mid; hi = mid - 1; }
-      else lo = mid + 1;
-    }
-    return ans;
-  }
-  function lastWeekIndexOnOrBefore(dateStr) {
-    var lo = 0, hi = WEEK_DATES.length - 1, ans = -1;
-    while (lo <= hi) {
-      var mid = (lo + hi) >> 1;
-      if (WEEK_DATES[mid] <= dateStr) { ans = mid; lo = mid + 1; }
-      else hi = mid - 1;
-    }
-    return ans;
-  }
-  function ymOf(dateStr) { return dateStr.slice(0, 7); }
-  function addMonths(ym, n) {
-    var y = parseInt(ym.slice(0, 4), 10);
-    var m = parseInt(ym.slice(5, 7), 10) - 1 + n;
-    y += Math.floor(m / 12);
-    m = ((m % 12) + 12) % 12;
-    return y + "-" + pad2(m + 1);
-  }
-  function monthsBetween(a, b) {
-    var out = [];
-    var cur = a;
-    var guard = 0;
-    while (cur <= b && guard++ < 600) { out.push(cur); cur = addMonths(cur, 1); }
     return out;
   }
-  function fmtYm(ym, withMonth) {
-    if (!ym) return "—";
-    var y = ym.slice(0, 4), m = ym.slice(5, 7);
-    return withMonth === false ? y + "년" : y + "." + m;
+
+  function smaSkip(values, n) {
+    var out = new Array(values.length);
+    var q = [], sum = 0;
+    for (var i = 0; i < values.length; i++) {
+      out[i] = null;
+      var v = values[i];
+      if (!isNum(v)) { q = []; sum = 0; continue; }
+      q.push(v); sum += v;
+      if (q.length > n) sum -= q.shift();
+      if (q.length === n) out[i] = sum / n;
+    }
+    return out;
   }
 
-  /* ---------------------------------------------------------------- 설정 저장 */
-  function saveSettings() {
-    try {
-      localStorage.setItem(STORE, JSON.stringify({
-        preset: state.preset, start: state.start, end: state.end,
-        currency: state.currency, scale: state.scale, money: money, custom: state.custom, visible: state.visible
-      }));
-    } catch (e) { /* 저장 불가 시 무시 */ }
+  function smooth3(values) {
+    var out = new Array(values.length);
+    for (var i = 0; i < values.length; i++) {
+      out[i] = null;
+      if (i < 2) continue;
+      var a = values[i], b = values[i - 1], c = values[i - 2];
+      if (isNum(a) && isNum(b) && isNum(c)) out[i] = (a + b + c) / 3;
+    }
+    return out;
   }
-  function loadSettings() {
-    try {
-      var raw = localStorage.getItem(STORE);
-      if (!raw) return;
-      var o = JSON.parse(raw);
-      if (!o || typeof o !== "object") return;
-      if (o.money && o.money.krw && o.money.usd) money = o.money;
-      if (o.currency === "usd" || o.currency === "krw") state.currency = o.currency;
-      if (o.scale === "log" || o.scale === "linear") state.scale = o.scale;
-      if (typeof o.preset === "string") state.preset = o.preset;
-      if (typeof o.start === "string") state.start = o.start;
-      if (typeof o.end === "string") state.end = o.end;
-      if (o.custom && typeof o.custom === "object") {
-        ["name", "include", "buyMode", "buyVal", "sellMode", "sellVal"].forEach(function (k) {
-          if (o.custom[k] !== undefined) state.custom[k] = o.custom[k];
-        });
+
+  /* 최근 win개 값의 평균·표준편차로 표준화한 z점수 (창을 채우기 전에는 null) */
+  function rollingZ(values, win) {
+    var out = new Array(values.length);
+    var q = [], sum = 0, sum2 = 0;
+    for (var i = 0; i < values.length; i++) {
+      out[i] = null;
+      var v = values[i];
+      if (!isNum(v)) { q = []; sum = 0; sum2 = 0; continue; }
+      q.push(v); sum += v; sum2 += v * v;
+      if (q.length > win) {
+        var old = q.shift();
+        sum -= old; sum2 -= old * old;
       }
-      if (o.visible && typeof o.visible === "object") state.visible = o.visible;
-    } catch (e) { /* 무시 */ }
+      if (q.length === win) {
+        var m = sum / win;
+        var varv = Math.max(0, sum2 / win - m * m);
+        var sd = Math.sqrt(varv);
+        if (sd > 1e-12) out[i] = (v - m) / sd;
+        else out[i] = 0;
+      }
+    }
+    return out;
   }
 
-  /* ---------------------------------------------------------------- 기간 */
-  function dataRange() {
-    return { first: ymOf(WEEKS[0].w), last: ymOf(WEEKS[WEEKS.length - 1].w) };
+  /* 일별 순유입: 같은 값이 반복되는 봉(공시 전 구간)은 1회로 세어 3일 합계를 만든다. */
+  function etfFlow3(flows) {
+    var out = new Array(flows.length);
+    var hist = [], prev = null;
+    for (var i = 0; i < flows.length; i++) {
+      var v = flows[i];
+      if (isNum(v) && v !== prev) {
+        hist.push(v);
+        prev = v;
+        if (hist.length > 3) hist.shift();
+      }
+      out[i] = hist.length >= 3 ? hist[0] + hist[1] + hist[2] : null;
+    }
+    return out;
   }
+
+  function fill(n, v) {
+    var out = new Array(n);
+    for (var i = 0; i < n; i++) out[i] = v;
+    return out;
+  }
+
+  function crossesUp(a, b, i) {
+    return isNum(a[i]) && isNum(b[i]) && isNum(a[i - 1]) && isNum(b[i - 1]) && a[i - 1] <= b[i - 1] && a[i] > b[i];
+  }
+  function crossesDown(a, b, i) {
+    return isNum(a[i]) && isNum(b[i]) && isNum(a[i - 1]) && isNum(b[i - 1]) && a[i - 1] >= b[i - 1] && a[i] < b[i];
+  }
+
+  function makeSignals(kind, p, s) {
+    var n = s.close.length;
+    var buy = new Array(n), sell = new Array(n), i;
+    for (i = 0; i < n; i++) { buy[i] = false; sell[i] = false; }
+
+    if (kind === "macd") {
+      for (i = 1; i < n; i++) {
+        if (crossesUp(s.macd, s.macdSignal, i)) buy[i] = true;
+        else if (crossesDown(s.macd, s.macdSignal, i)) sell[i] = true;
+      }
+    } else if (kind === "stoch") {
+      for (i = 1; i < n; i++) {
+        if (crossesUp(s.stochK, s.stochD, i) && isNum(s.stochK[i]) && s.stochK[i] < p.buy) buy[i] = true;
+        else if (crossesDown(s.stochK, s.stochD, i) && isNum(s.stochK[i]) && s.stochK[i] > p.sell) sell[i] = true;
+      }
+    } else if (kind === "ma" || kind === "ma120") {
+      var ma = p.period === 120 ? s.ma120 : smaSkip(s.close, p.period);
+      for (i = 1; i < n; i++) {
+        if (crossesUp(s.close, ma, i)) buy[i] = true;
+        else if (crossesDown(s.close, ma, i)) sell[i] = true;
+      }
+    } else if (kind === "etf") {
+      var etfBuy = fill(n, p.buy), etfSell = fill(n, p.sell);
+      for (i = 1; i < n; i++) {
+        if (crossesUp(s.etf3, etfBuy, i)) buy[i] = true;
+        else if (crossesDown(s.etf3, etfSell, i)) sell[i] = true;
+      }
+    } else if (kind === "cbprem") {
+      var cbBuy = fill(n, p.buy), cbSell = fill(n, p.sell);
+      for (i = 1; i < n; i++) {
+        if (crossesUp(s.cbZ, cbBuy, i)) buy[i] = true;
+        else if (crossesDown(s.cbZ, cbSell, i)) sell[i] = true;
+      }
+    } else if (kind === "kimp") {
+      var kBuy = fill(n, p.buy), kSell = fill(n, p.sell);
+      for (i = 1; i < n; i++) {
+        if (crossesDown(s.kimpZ, kBuy, i)) buy[i] = true;
+        else if (crossesUp(s.kimpZ, kSell, i)) sell[i] = true;
+      }
+    }
+    return { buy: buy, sell: sell };
+  }
+
+  function buildIndicators(candles) {
+    var n = candles.length, i;
+    var open = new Array(n), high = new Array(n), low = new Array(n), close = new Array(n);
+    var cbPrem = new Array(n), kimp = new Array(n), flow = new Array(n);
+    for (i = 0; i < n; i++) {
+      var c = candles[i];
+      open[i] = c[1]; high[i] = c[2]; low[i] = c[3]; close[i] = c[4];
+      cbPrem[i] = isNum(c[6]) ? c[6] : null;
+      kimp[i] = isNum(c[7]) ? c[7] : null;
+      flow[i] = isNum(c[8]) ? c[8] : null;
+    }
+    var e12 = ema(close, 12), e26 = ema(close, 26);
+    var macd = new Array(n);
+    for (i = 0; i < n; i++) macd[i] = (isNum(e12[i]) && isNum(e26[i])) ? e12[i] - e26[i] : null;
+    var macdSignal = ema(macd, 9);
+
+    var rawK = new Array(n);
+    for (i = 0; i < n; i++) {
+      rawK[i] = null;
+      if (i < 13) continue;
+      var hh = -Infinity, ll = Infinity;
+      for (var j = i - 13; j <= i; j++) { if (high[j] > hh) hh = high[j]; if (low[j] < ll) ll = low[j]; }
+      rawK[i] = hh === ll ? 50 : (close[i] - ll) / (hh - ll) * 100;
+    }
+    var stochK = smaSkip(rawK, 3);
+    var stochD = smaSkip(stochK, 3);
+
+    var zero = new Array(n);
+    for (i = 0; i < n; i++) zero[i] = 0;
+
+    var cbMean = smooth3(cbPrem), kimpMean = smooth3(kimp);
+
+    return {
+      open: open, high: high, low: low, close: close,
+      macd: macd, macdSignal: macdSignal,
+      stochK: stochK, stochD: stochD,
+      ma120: smaSkip(close, 120),
+      etf3: etfFlow3(flow), zero: zero,
+      cbZ: rollingZ(cbMean, 200), cbMean: cbMean,
+      kimpZ: rollingZ(kimpMean, 200), kimpMean: kimpMean,
+      cbPrem: cbPrem, kimp: kimp, flow: flow
+    };
+  }
+
+  /* ------------------------------------------------------------ 시뮬레이션 */
+  function simulate(s, sig, i0, i1, cfg) {
+    var cash = cfg.initial, btc = 0, entryPx = 0, entryIdx = -1, cost = 0;
+    var pending = 0, points = [], trades = [], open = null;
+    var fee = cfg.fee, stop = cfg.stop;
+
+    for (var i = i0; i <= i1; i++) {
+      var o = s.open[i], l = s.low[i], cl = s.close[i];
+
+      if (pending === 1 && btc === 0 && cash > 0) {
+        cost = cash;
+        btc = cash * (1 - fee) / o;
+        cash = 0;
+        entryPx = o;
+        entryIdx = i;
+      } else if (pending === -1 && btc > 0) {
+        var proceeds = btc * o * (1 - fee);
+        trades.push({ ret: proceeds / cost - 1, entryIdx: entryIdx, exitIdx: i, reason: "signal" });
+        cash = proceeds;
+        btc = 0;
+        entryPx = 0;
+      }
+      pending = 0;
+
+      if (btc > 0 && stop > 0 && entryPx > 0 && l <= entryPx * (1 - stop)) {
+        var px = entryPx * (1 - stop);
+        var out = btc * px * (1 - fee);
+        trades.push({ ret: out / cost - 1, entryIdx: entryIdx, exitIdx: i, reason: "stop" });
+        cash = out;
+        btc = 0;
+        entryPx = 0;
+      }
+
+      points.push({ i: i, v: cash + btc * cl });
+
+      if (i < i1) {
+        if (btc === 0 && sig.buy[i]) pending = 1;
+        else if (btc > 0 && sig.sell[i]) pending = -1;
+      }
+    }
+
+    if (btc > 0) open = { entryIdx: entryIdx, entryPx: entryPx, unreal: btc * s.close[i1] / cost - 1 };
+    return { points: points, trades: trades, open: open, final: points[points.length - 1].v };
+  }
+
+  function maxDrawdown(points) {
+    var peak = -Infinity, mdd = 0;
+    for (var i = 0; i < points.length; i++) {
+      var v = points[i].v;
+      if (v > peak) peak = v;
+      var dd = peak > 0 ? (peak - v) / peak : 0;
+      if (dd > mdd) mdd = dd;
+    }
+    return mdd;
+  }
+
+  function metrics(sim, initial) {
+    var wins = 0, loss = 0, sumW = 0, sumL = 0;
+    for (var i = 0; i < sim.trades.length; i++) {
+      var r = sim.trades[i].ret;
+      if (r >= 0) { wins++; sumW += r; } else { loss++; sumL += r; }
+    }
+    var closed = sim.trades.length;
+    return {
+      final: sim.final,
+      ret: sim.final / initial - 1,
+      mdd: maxDrawdown(sim.points),
+      trades: closed,
+      winRate: closed ? wins / closed : null,
+      pl: (wins && loss && sumL < 0) ? (sumW / wins) / Math.abs(sumL / loss) : null,
+      open: sim.open,
+      wins: wins
+    };
+  }
+
+  function runBacktest() {
+    if (!lastData) return;
+    var s = lastData.ind;
+    var n = s.close.length;
+    var i1 = range ? range.i1 : n - 1;
+    var i0 = range ? range.i0 : 0;
+    var cfg = {
+      initial: state.currency === "usd" ? state.initial.usd : state.initial.krw,
+      fee: state.fee,
+      stop: state.stop
+    };
+
+    var out = [];
+
+    /* 단순 보유 */
+    var openPx = s.open[i0];
+    var holdBtc = cfg.initial * (1 - cfg.fee) / openPx;
+    var holdPoints = [];
+    for (var i = i0; i <= i1; i++) holdPoints.push({ i: i, v: holdBtc * s.close[i] });
+    var benchM = metrics({ points: holdPoints, trades: [], final: holdPoints[holdPoints.length - 1].v }, cfg.initial);
+    out.push({
+      id: "bench", name: "단순 보유 (Buy & Hold)", rule: "첫 봉 시가에 전액 매수 후 마지막 봉 종가까지 보유",
+      color: COLORS.bench, points: holdPoints, bench: true,
+      final: benchM.final, ret: benchM.ret, mdd: benchM.mdd, trades: 0,
+      winRate: null, pl: null, open: null
+    });
+
+    STRATS.forEach(function (st) {
+      var sig = makeSignals(st.id, st.p, s);
+      var sim = simulate(s, sig, i0, i1, cfg);
+      var m = metrics(sim, cfg.initial);
+      out.push({
+        id: st.id, name: st.name, rule: st.rule, color: COLORS[st.id],
+        points: sim.points, bench: false,
+        final: m.final, ret: m.ret, mdd: m.mdd, trades: m.trades,
+        winRate: m.winRate, pl: m.pl, open: m.open
+      });
+    });
+
+    if (state.mine && state.includeMine) {
+      var p = paramsOf(state.mine);
+      var sig2 = makeSignals(state.mine.ind, p, s);
+      var sim2 = simulate(s, sig2, i0, i1, cfg);
+      var m2 = metrics(sim2, cfg.initial);
+      out.push({
+        id: "mine", name: state.mine.name || "내 단기 전략", rule: ruleText(state.mine),
+        color: COLORS.mine, points: sim2.points, bench: false, mine: true,
+        final: m2.final, ret: m2.ret, mdd: m2.mdd, trades: m2.trades,
+        winRate: m2.winRate, pl: m2.pl, open: m2.open
+      });
+    }
+
+    results = out;
+    renderAll();
+  }
+
+  /* ------------------------------------------------------------ 내 전략 규칙 */
+  function paramsOf(m) {
+    if (m.ind === "macd") return {};
+    if (m.ind === "stoch") return { buy: num(m.buy, 20), sell: num(m.sell, 80) };
+    if (m.ind === "ma120") return { period: Math.max(5, Math.round(num(m.buy, 120))) };
+    if (m.ind === "etf") return { buy: num(m.buy, 0), sell: num(m.sell, 0) };
+    if (m.ind === "cbprem") return { buy: num(m.buy, 0.5), sell: num(m.sell, -0.5) };
+    if (m.ind === "kimp") return { buy: num(m.buy, -0.5), sell: num(m.sell, 0.5) };
+    return {};
+  }
+  function num(v, d) {
+    var n = parseFloat(String(v == null ? "" : v).replace(/,/g, ""));
+    return isFinite(n) ? n : d;
+  }
+  function ruleText(m) {
+    var p = paramsOf(m);
+    if (m.ind === "macd") return "EMA 12/26/9 골든크로스 매수 · 데드크로스 매도";
+    if (m.ind === "stoch") return "Slow Stoch 14/3/3 · %K<" + round1(p.buy) + " 교차 매수 / %K>" + round1(p.sell) + " 교차 매도";
+    if (m.ind === "ma120") return "종가와 MA" + p.period + " 상·하향 교차";
+    if (m.ind === "etf") return "ETF 순유입 3일 합계 " + round1(p.buy) + " 초과 매수 / " + round1(p.sell) + " 미만 매도 (백만 달러)";
+    if (m.ind === "cbprem") return "코인베이스 프리미엄 3봉 평균 z " + round1(p.buy) + " 이상 매수 / " + round1(p.sell) + " 이하 매도";
+    if (m.ind === "kimp") return "김치 프리미엄 3봉 평균 z " + round1(p.buy) + " 이하 매수 / " + round1(p.sell) + " 이상 매도";
+    return "";
+  }
+  function round1(v) { return String(Math.round(v * 100) / 100); }
+
+  /* ------------------------------------------------------------ 기간 */
+  function dataMeta() { return cache[state.tf] ? cache[state.tf].meta : null; }
+
   function resolveRange() {
-    var r = dataRange();
-    var end = r.last;
-    var start;
-    switch (state.preset) {
-      case "y1": start = addMonths(end, -11); break;
-      case "bear2022": start = "2022-11"; break;
-      case "cycle2020": start = "2020-05"; break;
-      case "peak2017": start = "2017-12"; break;
-      case "custom": start = state.start || r.first; end = state.end || r.last; break;
-      default: start = r.first;
-    }
-    if (start < r.first) start = r.first;
-    if (end > r.last) end = r.last;
-    if (start > end) start = end;
-    return { start: start, end: end };
-  }
+    var d = cache[state.tf];
+    if (!d) return null;
+    var c = d.candles, n = c.length;
+    var endTs = c[n - 1][0];
 
-  /* ---------------------------------------------------------------- 시뮬레이션 */
-  function makeSim(cfg) {
-    var s = {
-      btc: 0, cash: 0, invested: 0, units: 0, nav: 1, peakNav: 0, mdd: 0,
-      peak: 0, buys: 0, sells: 0, p: 0, wk: null, prev: null, monthAmt: 0, cfg: cfg
-    };
-    s.total = function () { return s.btc * s.p + s.cash; };
-    s.buy = function (amount) {
-      if (!(amount > 0) || !(s.p > 0)) return;
-      var a = Math.min(amount, s.cash);
-      if (a <= 1e-9) return;
-      s.btc += a / s.p;
-      s.cash -= a;
-      s.buys++;
-    };
-    s.sellFrac = function (f) {
-      if (!(s.btc > 0) || !(f > 0) || !(s.p > 0)) return;
-      var q = s.btc * Math.min(1, f);
-      if (q <= 0) return;
-      s.btc -= q;
-      s.cash += q * s.p;
-      s.sells++;
-    };
-    s.sellAmount = function (amt) {
-      if (!(amt > 0) || !(s.p > 0) || !(s.btc > 0)) return;
-      var q = Math.min(s.btc, amt / s.p);
-      if (q <= 0) return;
-      s.btc -= q;
-      s.cash += q * s.p;
-      s.sells++;
-    };
-    return s;
-  }
-
-  function runStrategy(strat, ctx) {
-    var cfg = strat.id === "custom" ? state.custom : null;
-    var s = makeSim(cfg);
-    var points = [];
-    var prevTicked = null;
-    var prevWi = null;
-
-    function tick(wi, contrib, trade) {
-      var wk = WEEKS[wi];
-      s.wk = wk;
-      s.wi = wi;
-      s.prevWi = prevWi;
-      s.prev = prevTicked;
-      s.p = priceOf(wk, state.currency);
-
-      if (contrib > 0) {
-        if (s.units <= 0) {
-          s.units = contrib;
-          s.nav = 1;
-          s.peakNav = 1;
-        } else {
-          var navBefore = s.total() / s.units;
-          if (navBefore > 0) s.units += contrib / navBefore;
-        }
-        s.cash += contrib;
-        s.invested += contrib;
-      }
-
-      if (trade !== false) strat.step(s);
-
-      var v = s.total();
-      var nav = s.units > 0 ? v / s.units : 1;
-      if (nav > s.peakNav) s.peakNav = nav;
-      var dd = s.peakNav > 0 ? (nav / s.peakNav - 1) * 100 : 0;
-      if (dd < s.mdd) s.mdd = dd;
-      points.push({ d: wk.w, ret: s.invested > 0 ? (v / s.invested - 1) * 100 : 0, v: v });
-      prevTicked = wk;
-      prevWi = wi;
+    if (state.start && state.end) {
+      var st = Math.floor(Date.parse(state.start + "T00:00:00Z") / 1000);
+      var en = Math.floor(Date.parse(state.end + "T23:59:59Z") / 1000);
+      var i0 = 0, i1 = n - 1, k;
+      for (k = 0; k < n; k++) { if (c[k][0] >= st) { i0 = k; break; } }
+      for (k = n - 1; k >= 0; k--) { if (c[k][0] <= en) { i1 = k; break; } }
+      if (i1 - i0 < 5) return { error: "선택한 기간에 봉이 6개 미만입니다. 기간을 넓혀 주세요." };
+      return { i0: i0, i1: i1 };
     }
 
-    ctx.months.forEach(function (ym, k) {
-      var wi = ctx.monthWeekIdx[k];
-      if (wi === null || wi === undefined) return;
-      s.monthAmt = (k === 0 && ctx.initial > 0) ? ctx.initial : ctx.monthly;
-      tick(wi, k === 0 ? (ctx.initial > 0 ? ctx.initial : ctx.monthly) : ctx.monthly, true);
-    });
-
-    /* 마지막 주(오늘) 평가 — 매매 없이 가치만 기록 */
-    if (ctx.finalIdx >= 0 && ctx.finalIdx > ctx.lastMonthIdx) {
-      tick(ctx.finalIdx, 0, false);
-    }
-
-    var finalV = s.btc * s.p + s.cash;
-    var years = (Date.parse(WEEKS[ctx.finalIdx].w) - Date.parse(WEEKS[ctx.firstIdx].w)) / (365.25 * 86400000);
-    var ret = s.invested > 0 ? finalV / s.invested - 1 : 0;
-    var cagr = (years > 0.08 && s.invested > 0 && finalV > 0) ? Math.pow(finalV / s.invested, 1 / years) - 1 : null;
-
-    return {
-      id: strat.id,
-      name: strat.id === "custom" ? (state.custom.name || "내 전략") : strat.name,
-      tag: strat.tag,
-      rule: strat.id === "custom" ? customRuleText() : strat.rule,
-      color: COLORS[strat.id] || "#93a3b8",
-      points: points,
-      invested: s.invested,
-      finalValue: finalV,
-      profit: finalV - s.invested,
-      ret: ret * 100,
-      cagr: cagr === null ? null : cagr * 100,
-      mdd: s.mdd,
-      cash: s.cash,
-      cashWeight: finalV > 0 ? (s.cash / finalV) * 100 : 0,
-      btc: s.btc,
-      buys: s.buys,
-      sells: s.sells,
-      months: ctx.months.length,
-      years: years
-    };
+    if (state.preset === "all") return { i0: 0, i1: n - 1 };
+    var days = parseInt(state.preset, 10);
+    if (!(days > 0)) return { i0: 0, i1: n - 1 };
+    var from = endTs - days * 86400;
+    var i0b = 0;
+    for (var m = 0; m < n; m++) { if (c[m][0] >= from) { i0b = m; break; } }
+    if (n - i0b < 6) i0b = Math.max(0, n - 6);
+    return { i0: i0b, i1: n - 1 };
   }
 
-  function buildContext() {
-    var r = resolveRange();
-    var months = monthsBetween(r.start, r.end);
-    var firstIdx = firstWeekIndexOnOrAfter(months[0] + "-01");
-    if (firstIdx < 0) firstIdx = WEEKS.length - 1;
-    var monthWeekIdx = months.map(function (ym) {
-      var i = firstWeekIndexOnOrAfter(ym + "-01");
-      return i < 0 ? null : i;
-    });
-    var lastMonthIdx = monthWeekIdx[monthWeekIdx.length - 1];
-    if (lastMonthIdx === null) lastMonthIdx = firstIdx;
-    var finalIdx = WEEKS.length - 1;
-    var lastDayOfEnd = endOfMonth(r.end);
-    var endIdx = lastWeekIndexOnOrBefore(lastDayOfEnd);
-    if (endIdx < 0) endIdx = WEEKS.length - 1;
-    if (endIdx > finalIdx) endIdx = finalIdx;
-
-    return {
-      start: r.start,
-      end: r.end,
-      months: months,
-      monthWeekIdx: monthWeekIdx,
-      firstIdx: firstIdx,
-      finalIdx: endIdx,
-      lastMonthIdx: lastMonthIdx,
-      initial: state.initial,
-      monthly: state.monthly
-    };
-  }
-  function endOfMonth(ym) {
-    var y = parseInt(ym.slice(0, 4), 10);
-    var m = parseInt(ym.slice(5, 7), 10);
-    var d = new Date(Date.UTC(y, m, 0));
-    return d.toISOString().slice(0, 10);
+  /* ------------------------------------------------------------ 렌더 */
+  function renderAll() {
+    renderKpis();
+    renderLegend();
+    renderChart();
+    renderTable();
+    renderRangeSummary();
   }
 
-  function customRuleText() {
-    var c = state.custom;
-    var buy;
-    if (c.buyMode === "always") buy = "매월 전액 매수";
-    else if (c.buyMode === "dd") buy = "전고점 대비 -" + c.buyVal + "% 이하 매수";
-    else buy = "200주선 " + c.buyVal + "배 이하 매수";
-    var sell;
-    if (c.sellMode === "none") sell = "매도 없음";
-    else if (c.sellMode === "target") sell = "수익 +" + c.sellVal + "%에서 20%씩 익절";
-    else if (c.sellMode === "ma") sell = "200주선 " + c.sellVal + "배 이상 25%씩 익절";
-    else sell = "보유 최고가 -" + c.sellVal + "%에서 전량 손절";
-    return buy + " · " + sell;
-  }
-
-  /* ---------------------------------------------------------------- 렌더: 표 */
-  function renderTable(ctx) {
-    var body = els.rows;
-    if (!body) return;
-    body.innerHTML = "";
-
-    var best = results.reduce(function (a, b) { return (!a || b.ret > a.ret) ? b : a; }, null);
-    var cur = state.currency;
-
-    results.forEach(function (r) {
-      var tr = document.createElement("tr");
-      if (r.id === "custom") tr.className = "bt-row-custom";
-      if (best && r.id === best.id) tr.classList.add("is-best");
-
-      var td0 = document.createElement("td");
-      var nm = document.createElement("strong");
-      nm.textContent = r.name;
-      td0.appendChild(nm);
-      if (best && r.id === best.id) {
-        var b = document.createElement("span");
-        b.className = "badge badge-up bt-best";
-        b.textContent = "최고 수익률";
-        td0.appendChild(b);
-      }
-      var rule = document.createElement("span");
-      rule.className = "bt-rule";
-      rule.textContent = r.rule;
-      td0.appendChild(rule);
-      tr.appendChild(td0);
-
-      function cell(text, title, cls) {
-        var td = document.createElement("td");
-        td.textContent = text;
-        if (title) td.title = title;
-        if (cls) td.className = cls;
-        return td;
-      }
-      tr.appendChild(cell(fmtMoney(r.invested, cur), fmtMoneyFull(r.invested, cur)));
-      tr.appendChild(cell(fmtMoney(r.finalValue, cur), fmtMoneyFull(r.finalValue, cur)));
-      tr.appendChild(cell(fmtMoney(r.profit, cur), fmtMoneyFull(r.profit, cur), r.profit >= 0 ? "bt-up" : "bt-down"));
-      tr.appendChild(cell(fmtPct(r.ret, 1), "기간 누적 수익률", r.ret >= 0 ? "bt-up" : "bt-down"));
-      tr.appendChild(cell(r.cagr === null ? "—" : fmtPct(r.cagr, 1), "연평균 복리 수익률"));
-      tr.appendChild(cell(fmtPct(r.mdd, 1), "납입 시점 영향을 뺀 단위가치 기준 최대 낙폭", "bt-down"));
-      tr.appendChild(cell(r.cashWeight.toFixed(0) + "%", "최종 현금 비중"));
-      tr.appendChild(cell(r.buys + " / " + r.sells, "매수 횟수 / 매도 횟수"));
-      body.appendChild(tr);
-    });
-
-    if (els.tableNote) {
-      var first = WEEKS[ctx.firstIdx];
-      var last = WEEKS[ctx.finalIdx];
-      var p0 = priceOf(first, cur);
-      var p1 = priceOf(last, cur);
-      els.tableNote.textContent = "기간 " + fmtYm(ctx.start) + "~" + fmtYm(ctx.end) +
-        " · " + ctx.months.length + "개월 · 비트코인 " + fmtMoney(p0, cur) + " → " + fmtMoney(p1, cur) +
-        " · 전략 MDD는 납입 시점 영향을 뺀 단위가치 기준 최대 낙폭입니다(평가금액 낙폭과 다름). 수수료·세금은 0으로 가정했습니다.";
-    }
-    if (els.rangeSummary) {
-      els.rangeSummary.textContent = fmtYm(ctx.start) + " ~ " + fmtYm(ctx.end) + " · " +
-        ctx.months.length + "개월 · 총 투자원금 " + fmtMoneyFull(results[0] ? results[0].invested : 0, cur);
-    }
-  }
-
-  /* ---------------------------------------------------------------- 렌더: 차트 */
-  function svgEl(name, attrs) {
-    var n = document.createElementNS("http://www.w3.org/2000/svg", name);
-    if (attrs) Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
-    return n;
-  }
-
-  function niceMax(v) {
-    if (!(v > 0)) return 1;
-    var exp = Math.pow(10, Math.floor(Math.log(v) / Math.LN10));
-    var f = v / exp;
-    var cands = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
-    for (var i = 0; i < cands.length; i++) {
-      if (f <= cands[i] + 1e-9) return cands[i] * exp;
-    }
-    return 10 * exp;
-  }
-
-  function niceStep(v) {
-    if (!(v > 0)) return 1;
-    var exp = Math.pow(10, Math.floor(Math.log(v) / Math.LN10));
-    var f = v / exp;
-    var cands = [1, 2, 2.5, 5, 10];
-    for (var i = 0; i < cands.length; i++) {
-      if (f <= cands[i] + 1e-9) return cands[i] * exp;
-    }
-    return 10 * exp;
-  }
-
-  function renderChart() {
-    var box = els.chart;
+  function renderKpis() {
+    var box = els.kpis;
     if (!box) return;
-    box.innerHTML = "";
-    if (!results.length) return;
+    var list = results.filter(function (r) { return !r.bench && r.trades > 0; });
+    var best = null, safe = null;
+    list.forEach(function (r) {
+      if (!best || r.ret > best.ret) best = r;
+      if (!safe || r.mdd < safe.mdd) safe = r;
+    });
+    var bench = results[0];
+    var totalTrades = results.filter(function (r) { return !r.bench && !r.mine; }).reduce(function (a, r) { return a + r.trades; }, 0);
+    var d = cache[state.tf];
+    var from = range ? dateOf(d.candles[range.i0][0]) : "—";
+    var to = range ? dateOf(d.candles[range.i1][0]) : "—";
+    var count = range ? (range.i1 - range.i0 + 1) : 0;
 
-    var series = results.filter(function (r) { return state.visible[r.id] !== false && r.points.length; });
+    var html = "";
+    html += kpi("최고 수익률", best ? fmtPct(best.ret * 100) : "—", best ? best.name : "", best && best.ret > 0 ? "up" : "down");
+    html += kpi("최저 MDD", safe ? fmtPct(-safe.mdd * 100) : "—", safe ? safe.name : "", "flat");
+    html += kpi("단순 보유", bench ? fmtPct(bench.ret * 100) : "—", "같은 기간 벤치마크", bench && bench.ret > 0 ? "up" : "down");
+    html += kpi("6개 전략 매매 합계", list.length ? group(totalTrades) + "회" : "—", "완료된 왕복 매매 기준", "flat");
+    html += '<div class="bt-kpi bt-kpi-wide"><span class="k">기간 · 표본</span><span class="v">' +
+      esc(from) + " ~ " + esc(to) + " · " + group(count) + "봉</span></div>";
+    box.innerHTML = html;
+
+    function kpi(k, v, sub, cls) {
+      return '<div class="bt-kpi"><span class="k">' + esc(k) + '</span><span class="v ' + (cls === "up" ? "bt-up" : cls === "down" ? "bt-down" : "") + '">' + esc(v) +
+        '</span>' + (sub ? '<span class="k bt-kpi-sub">' + esc(sub) + '</span>' : "") + '</div>';
+    }
+  }
+
+  function renderLegend() {
+    var box = els.legend;
+    if (!box) return;
+    box.innerHTML = results.map(function (r) {
+      var on = state.visible[r.id] !== false;
+      return '<label class="bt-lg"><input type="checkbox" data-vis="' + r.id + '"' + (on ? " checked" : "") +
+        '><i style="background:' + r.color + '"></i><span>' + esc(r.name) + "</span></label>";
+    }).join("");
+    Array.prototype.forEach.call(box.querySelectorAll("input[data-vis]"), function (cb) {
+      cb.addEventListener("change", function () {
+        var id = cb.getAttribute("data-vis");
+        if (state.visible[id] === false && !cb.checked) { /* 이미 꺼짐 */ }
+        state.visible[id] = cb.checked;
+        saveSettings();
+        renderChart();
+      });
+    });
+  }
+
+  function renderRangeSummary() {
+    if (!els.rangeSummary) return;
+    var d = cache[state.tf];
+    if (!d || !range) return;
+    var txt = dateOf(d.candles[range.i0][0]) + " ~ " + dateOf(d.candles[range.i1][0]) +
+      " · " + group(range.i1 - range.i0 + 1) + "봉 · " + TF_INFO[state.tf].label +
+      " · 전략 " + STRATS.length + "개" + (state.mine && state.includeMine ? " + 내 전략" : "") + " + 단순 보유";
+    els.rangeSummary.textContent = txt;
+  }
+
+  /* ------------------------------------------------------------ 차트 */
+  function renderChart() {
+    var box = els.chartBox;
+    if (!box || !results.length) return;
+    var W = Math.max(320, Math.round(box.clientWidth || 900));
+    var H = W < 560 ? 300 : 380;
+    var pad = { l: W < 560 ? 44 : 58, r: 14, t: 14, b: 28 };
+    var pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+    var series = results.filter(function (r) { return state.visible[r.id] !== false; });
     if (!series.length) {
-      var empty = document.createElement("p");
-      empty.className = "bt-chart-empty";
-      empty.textContent = "차트에 표시할 전략을 하나 이상 켜 주세요.";
-      box.appendChild(empty);
-      if (els.tip) els.tip.hidden = true;
+      box.innerHTML = '<div class="bt-chart-empty">표시할 전략을 범례에서 하나 이상 켜 주세요.</div>';
       return;
     }
 
-    var W = Math.max(280, Math.round(box.clientWidth || 680));
-    var narrow = W < 520;
-    var H = narrow ? 250 : 340;
-    var pad = { l: narrow ? 40 : 54, r: narrow ? 20 : 24, t: 14, b: narrow ? 28 : 32 };
-    var pw = W - pad.l - pad.r;
-    var ph = H - pad.t - pad.b;
-
-    var n = series[0].points.length;
-    var lo = 0, hi = 0;
-    series.forEach(function (s) {
-      s.points.forEach(function (p) {
-        if (p.ret < lo) lo = p.ret;
-        if (p.ret > hi) hi = p.ret;
-      });
+    var initial = results[0].points[0].v;
+    var all = [];
+    series.forEach(function (r) {
+      r.points.forEach(function (p) { all.push(p.v / initial * 100); });
     });
-    if (hi < 1) hi = 1;
+    var min = Math.min.apply(null, all), max = Math.max.apply(null, all);
+    if (!isFinite(min) || !isFinite(max)) { min = 90; max = 110; }
 
-    var logMode = state.scale === "log";
-    var tMin, tMax, ticks = [];
-    if (logMode) {
-      var rMin = Math.max(0.02, 1 + (lo - Math.abs(lo) * 0.06) / 100);
-      var rMax = Math.max(1.02, 1 + (hi + hi * 0.06) / 100);
-      tMin = Math.log(rMin) / Math.LN10;
-      tMax = Math.log(rMax) / Math.LN10;
-      var cands = [];
-      for (var e = -2; e <= 4; e++) {
-        [1, 2, 5].forEach(function (mm) { cands.push(mm * Math.pow(10, e)); });
+    var isLog = state.scale === "log";
+    function T(v) { return isLog ? Math.log(Math.max(v, 1e-6)) : v; }
+    var tMin = T(Math.max(min * 0.98, isLog ? min * 0.98 : 1e-6));
+    var tMax = T(max * 1.02);
+    if (tMax - tMin < 1e-6) { tMin -= 1; tMax += 1; }
+
+    var n = range.i1 - range.i0 + 1;
+    function xOf(k) { return pad.l + (n === 1 ? pw / 2 : pw * k / (n - 1)); }
+    function yOf(v) { return pad.t + ph - (T(v) - tMin) / (tMax - tMin) * ph; }
+
+    var ticks = isLog ? logTicks(min * 0.98, max * 1.02) : linTicks(min * 0.98, max * 1.02);
+    if (!ticks.length) ticks = [min, max];
+
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" height="' + H + '" role="img" aria-label="전략별 자산 곡선">';
+    /* 그리드 + y축 */
+    ticks.forEach(function (tv) {
+      var y = yOf(tv);
+      if (y < pad.t - 2 || y > pad.t + ph + 2) return;
+      svg += '<line x1="' + pad.l + '" y1="' + y.toFixed(1) + '" x2="' + (W - pad.r) + '" y2="' + y.toFixed(1) + '" stroke="#1b2436" stroke-width="1"/>';
+      svg += '<text x="' + (pad.l - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#7b8aa3">' + tv.toFixed(0) + "</text>";
+    });
+    /* x축 날짜 */
+    var xTicks = W < 560 ? 3 : 5;
+    for (var t = 0; t <= xTicks; t++) {
+      var k = Math.round((n - 1) * t / xTicks);
+      var x = xOf(k);
+      var ts = cache[state.tf].candles[range.i0 + k][0];
+      var anchor = t === 0 ? "start" : (t === xTicks ? "end" : "middle");
+      svg += '<text x="' + x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + anchor + '" font-size="11" fill="#7b8aa3">' + esc(ymLabel(ts, state.tf)) + "</text>";
+    }
+    /* 100선 */
+    if (!isLog && 100 >= min * 0.98 && 100 <= max * 1.02) {
+      var y100 = yOf(100);
+      svg += '<line x1="' + pad.l + '" y1="' + y100.toFixed(1) + '" x2="' + (W - pad.r) + '" y2="' + y100.toFixed(1) + '" stroke="#2c3d5a" stroke-dasharray="4 4" stroke-width="1"/>';
+    }
+
+    var step = Math.max(1, Math.ceil(n / (W < 560 ? 480 : 1100)));
+    series.forEach(function (r) {
+      var d = "", started = false;
+      for (var k = 0; k < n; k += step) {
+        var v = r.points[k].v / initial * 100;
+        d += (started ? " L" : "M") + xOf(k).toFixed(1) + " " + clamp(yOf(v), pad.t, pad.t + ph).toFixed(1);
+        started = true;
       }
-      var picked = cands.filter(function (r) { return r >= rMin * 0.999 && r <= rMax * 1.001; });
-      if (picked.length > 6) picked = picked.filter(function (r) { return String(r)[0] !== "2"; });
-      if (picked.length > 6) picked = picked.filter(function (r) { return String(r)[0] !== "5"; });
-      picked.forEach(function (r) { ticks.push({ v: (r - 1) * 100 }); });
-      if (!ticks.length) ticks = [{ v: 0 }];
-    } else {
-      var yMax = niceMax(hi * 1.06);
-      var yMin = -niceMax(Math.abs(lo) * 1.06);
-      if (yMin === 0) yMin = -1;
-      var step = niceStep((yMax - yMin) / 4);
-      var startTick = Math.ceil(yMin / step) * step;
-      for (var tk = startTick; tk <= yMax + step * 0.001; tk += step) ticks.push({ v: tk });
-      if (!ticks.length) ticks = [{ v: 0 }];
-      tMin = yMin;
-      tMax = yMax;
+      var lastV = r.points[n - 1].v / initial * 100;
+      d += " L" + xOf(n - 1).toFixed(1) + " " + clamp(yOf(lastV), pad.t, pad.t + ph).toFixed(1);
+      svg += '<path d="' + d + '" fill="none" stroke="' + r.color + '" stroke-width="' + (r.bench ? 1.6 : 2) + '"' +
+        (r.bench ? ' stroke-dasharray="5 4"' : "") + ' stroke-linejoin="round" stroke-linecap="round"/>';
+    });
+
+    svg += '<line id="btCross" x1="0" y1="' + pad.t + '" x2="0" y2="' + (pad.t + ph) + '" stroke="#5a6f8f" stroke-width="1" opacity="0"/>';
+    svg += '<g id="btDots"></g>';
+    svg += '<rect id="btOverlay" x="' + pad.l + '" y="' + pad.t + '" width="' + pw + '" height="' + ph + '" fill="transparent" style="cursor:crosshair"/>';
+    svg += "</svg>";
+    box.innerHTML = svg;
+
+    var svgEl = box.querySelector("svg");
+    var overlay = box.querySelector("#btOverlay");
+    var cross = box.querySelector("#btCross");
+    var dots = box.querySelector("#btDots");
+
+    function hideTip() {
+      if (els.tip) els.tip.hidden = true;
+      if (cross) cross.setAttribute("opacity", "0");
+      if (dots) dots.innerHTML = "";
+      hoverIdx = null;
     }
-
-    var svg = svgEl("svg", {
-      viewBox: "0 0 " + W + " " + H,
-      width: "100%",
-      height: String(H),
-      role: "img",
-      "aria-label": "전략별 누적 수익률 추이 선 그래프"
-    });
-
-    function xOf(i) { return pad.l + (n === 1 ? pw / 2 : (pw * i) / (n - 1)); }
-    function T(v) {
-      if (!logMode) return v;
-      var r = Math.max(0.01, 1 + v / 100);
-      return Math.log(r) / Math.LN10;
-    }
-    function yOf(v) { return pad.t + ph - ((T(v) - tMin) / (tMax - tMin)) * ph; }
-    function yClamp(v) { return clamp(yOf(v), pad.t, pad.t + ph); }
-
-    /* 가로 눈금 */
-    ticks.forEach(function (tk) {
-      var y = yOf(tk.v);
-      svg.appendChild(svgEl("line", {
-        x1: pad.l, y1: y, x2: pad.l + pw, y2: y,
-        stroke: Math.abs(tk.v) < 1e-6 ? "#2c3d5a" : "#1a2436", "stroke-width": 1
-      }));
-      var t = svgEl("text", { x: pad.l - 6, y: y + 4, "text-anchor": "end", "font-size": narrow ? 9 : 10.5 });
-      t.textContent = Math.round(tk.v) + "%";
-      svg.appendChild(t);
-    });
-
-    /* 세로 눈금(연도) */
-    var yearsSeen = {};
-    var yearStep = n > 90 ? 2 : 1;
-    var lastYearLabel = null;
-    for (var k = 0; k < n; k++) {
-      var yv = series[0].points[k].d.slice(0, 4);
-      if (yearsSeen[yv]) continue;
-      yearsSeen[yv] = true;
-      if (lastYearLabel !== null && (parseInt(yv, 10) - lastYearLabel) < yearStep) continue;
-      lastYearLabel = parseInt(yv, 10);
-      svg.appendChild(svgEl("line", {
-        x1: xOf(k), y1: pad.t, x2: xOf(k), y2: pad.t + ph, stroke: "#141d2e", "stroke-width": 1
-      }));
-      var xt = svgEl("text", {
-        x: xOf(k), y: pad.t + ph + (narrow ? 15 : 18), "text-anchor": "middle", "font-size": narrow ? 9 : 10.5
-      });
-      xt.textContent = yv;
-      svg.appendChild(xt);
-    }
-
-    /* 선 */
-    series.forEach(function (s) {
-      var d = "";
-      s.points.forEach(function (p, idx) {
-        d += (idx === 0 ? "M" : "L") + xOf(idx).toFixed(1) + " " + yClamp(p.ret).toFixed(1) + " ";
-      });
-      svg.appendChild(svgEl("path", {
-        d: d.trim(), fill: "none", stroke: s.color, "stroke-width": s.id === "bench" ? 2.4 : 2,
-        "stroke-linejoin": "round", "stroke-linecap": "round", opacity: s.id === "bench" ? 0.85 : 1
-      }));
-      var lastP = s.points[n - 1];
-      svg.appendChild(svgEl("circle", {
-        cx: xOf(n - 1), cy: yClamp(lastP.ret), r: 3,
-        fill: s.color, stroke: "#0b1220", "stroke-width": 1.5
-      }));
-    });
-
-    /* 0% 기준선 강조 */
-    if (T(0) > tMin && T(0) < tMax) {
-      svg.appendChild(svgEl("line", {
-        x1: pad.l, y1: yOf(0), x2: pad.l + pw, y2: yOf(0),
-        stroke: "#38506f", "stroke-width": 1.2, "stroke-dasharray": "4 4"
-      }));
-    }
-
-    /* 호버 커서 */
-    var cursor = svgEl("line", {
-      x1: 0, y1: pad.t, x2: 0, y2: pad.t + ph, stroke: "#7d8ea3", "stroke-width": 1, opacity: 0
-    });
-    svg.appendChild(cursor);
-
-    var overlay = svgEl("rect", {
-      x: pad.l, y: pad.t, width: Math.max(1, pw), height: Math.max(1, ph),
-      fill: "transparent", style: "cursor:crosshair"
-    });
-    svg.appendChild(overlay);
-
-    box.appendChild(svg);
-
-    var tip = els.tip;
-    function hideTip() { if (tip) tip.hidden = true; cursor.setAttribute("opacity", "0"); }
 
     function showAt(clientX) {
-      if (!tip) return;
-      var rect = svg.getBoundingClientRect();
-      var scale = rect.width / W;
-      var xIn = (clientX - rect.left) / scale;
-      var idx = n === 1 ? 0 : Math.round(((xIn - pad.l) / pw) * (n - 1));
-      idx = clamp(idx, 0, n - 1);
-      var cx = xOf(idx);
-      cursor.setAttribute("x1", cx);
-      cursor.setAttribute("x2", cx);
-      cursor.setAttribute("opacity", "1");
-
-      var rows = series.map(function (s) {
-        return { name: s.name, color: s.color, ret: s.points[idx] ? s.points[idx].ret : null, v: s.points[idx] ? s.points[idx].v : null };
-      }).sort(function (a, b) { return (b.ret || 0) - (a.ret || 0); });
-
-      var date = series[0].points[idx] ? series[0].points[idx].d : "";
-      var html = "<strong>" + date.replace(/-/g, ".") + "</strong>";
-      rows.forEach(function (r) {
-        html += '<span class="bt-tip-row"><i style="background:' + r.color + '"></i>' +
-          '<em>' + r.name + "</em><b>" + fmtPct(r.ret, 1) + "</b></span>";
+      var rect = svgEl.getBoundingClientRect();
+      var x = (clientX - rect.left) / rect.width * W;
+      var k = Math.round((x - pad.l) / pw * (n - 1));
+      k = clamp(k, 0, n - 1);
+      var px = xOf(k);
+      hoverIdx = k;
+      cross.setAttribute("x1", px.toFixed(1));
+      cross.setAttribute("x2", px.toFixed(1));
+      cross.setAttribute("opacity", "0.6");
+      var dotHtml = "";
+      series.forEach(function (r) {
+        var v = r.points[k].v;
+        dotHtml += '<circle cx="' + px.toFixed(1) + '" cy="' + clamp(yOf(v / initial * 100), pad.t, pad.t + ph).toFixed(1) + '" r="3" fill="' + r.color + '"/>';
       });
-      tip.innerHTML = html;
-      tip.hidden = false;
+      dots.innerHTML = dotHtml;
 
-      var wrapRect = els.chartWrap.getBoundingClientRect();
-      var px = rect.left - wrapRect.left + cx * scale;
-      var tw = tip.offsetWidth;
-      var left = px + 14;
-      if (left + tw > wrapRect.width - 4) left = px - tw - 14;
-      tip.style.left = Math.max(4, left) + "px";
-      tip.style.top = Math.max(4, rect.top - wrapRect.top + 8) + "px";
+      var ts = cache[state.tf].candles[range.i0 + k][0];
+      var rows = series.map(function (r) {
+        return { r: r, v: r.points[k].v };
+      }).sort(function (a, b) { return b.v - a.v; });
+      var html = "<strong>" + esc(state.tf === "1d" ? dateOf(ts) : timeOf(ts)) + "</strong>";
+      rows.forEach(function (o) {
+        html += '<div class="bt-tip-row"><i style="background:' + o.r.color + '"></i><em>' + esc(o.r.name) + "</em><b>" +
+          esc(fmtMoney(o.v)) + "</b></div>";
+      });
+      if (els.tip) {
+        els.tip.innerHTML = html;
+        els.tip.hidden = false;
+        var left = px / W * rect.width + 14;
+        if (left > rect.width - 190) left = Math.max(4, px / W * rect.width - 200);
+        els.tip.style.left = left + "px";
+        els.tip.style.top = "6px";
+      }
     }
 
     overlay.addEventListener("pointermove", function (e) { showAt(e.clientX); });
     overlay.addEventListener("pointerdown", function (e) { showAt(e.clientX); });
     overlay.addEventListener("pointerleave", hideTip);
-    if (tip) tip.hidden = true;
   }
 
-  /* ---------------------------------------------------------------- 렌더: 범례 */
-  function renderLegend() {
-    var box = els.legend;
-    if (!box) return;
-    box.innerHTML = "";
-    results.forEach(function (r) {
-      var lb = document.createElement("label");
-      lb.className = "bt-lg";
-      var cb = document.createElement("input");
-      cb.type = "checkbox";
-      cb.checked = state.visible[r.id] !== false;
-      cb.setAttribute("aria-label", r.name + " 차트에 표시");
-      cb.addEventListener("change", function () {
-        state.visible[r.id] = cb.checked;
-        saveSettings();
-        renderChart();
+  function linTicks(min, max) {
+    var span = max - min;
+    if (!(span > 0)) return [min];
+    var steps = 4;
+    var raw = span / steps;
+    var mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+    var norm = raw / mag;
+    var mult = norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10;
+    var step = mult * mag;
+    var out = [];
+    for (var v = Math.ceil(min / step) * step; v <= max + 1e-9; v += step) out.push(Number(v.toFixed(6)));
+    return out;
+  }
+  function logTicks(min, max) {
+    var out = [];
+    for (var p = Math.floor(Math.log(min) / Math.LN10); p <= Math.ceil(Math.log(max) / Math.LN10); p++) {
+      [1, 2, 5].forEach(function (m) {
+        var v = m * Math.pow(10, p);
+        if (v >= min * 0.999 && v <= max * 1.001) out.push(v);
       });
-      var i = document.createElement("i");
-      i.style.background = r.color;
-      var sp = document.createElement("span");
-      sp.textContent = r.name;
-      lb.appendChild(cb);
-      lb.appendChild(i);
-      lb.appendChild(sp);
-      box.appendChild(lb);
-    });
-  }
-
-  function renderKpis() {
-    var box = els.kpis;
-    if (!box || !WEEKS.length) return;
-    box.innerHTML = "";
-    var w = WEEKS[WEEKS.length - 1];
-    var cur = state.currency;
-    var price = priceOf(w, cur);
-    var maPrice = w.m200 ? (cur === "krw" ? w.m200 * w.x : w.m200) : null;
-    var items = [
-      { k: "기준일 종가", v: fmtMoneyFull(price, cur) },
-      { k: "전고점 대비", v: fmtPct(w.d, 1), cls: w.d < 0 ? "bt-down" : "bt-up" },
-      { k: "200주선", v: maPrice ? fmtMoneyFull(maPrice, cur) : "—" },
-      { k: "200주선 배수", v: w.m200 ? (w.c / w.m200).toFixed(2) + "배" : "—" },
-      { k: "사이클 저점 대비", v: w.l ? (w.c / w.l).toFixed(2) + "배" : "—" }
-    ];
-    items.forEach(function (it) {
-      var d = document.createElement("div");
-      d.className = "bt-kpi";
-      var k = document.createElement("span");
-      k.className = "k";
-      k.textContent = it.k;
-      var v = document.createElement("span");
-      v.className = "v" + (it.cls ? " " + it.cls : "");
-      v.textContent = it.v;
-      d.appendChild(k);
-      d.appendChild(v);
-      box.appendChild(d);
-    });
-    var note = document.createElement("p");
-    note.className = "bt-kpi-note";
-    note.textContent = WEEKS[WEEKS.length - 1].w.replace(/-/g, ".") + " 주봉 종가 기준 · 전고점은 이 기간의 최고 주봉 종가, 사이클 저점은 전고점 이후 최저 주봉 종가";
-    box.appendChild(note);
-  }
-
-  /* ---------------------------------------------------------------- 전체 렌더 */
-  function renderAll() {
-    if (!WEEKS.length) return;
-    var ctx = buildContext();
-    viewStart = ctx.start;
-    viewEnd = ctx.end;
-
-    var list = STRATS.filter(function (s) { return s.id !== "custom" || state.custom.include; });
-    results = list.map(function (s) { return runStrategy(s, ctx); });
-
-    renderLegend();
-    renderChart();
-    renderTable(ctx);
-    renderKpis();
-
-    if (els.status) {
-      els.status.textContent = "실데이터 " + META.firstDate.slice(0, 4) + "~" + META.lastDate.replace(/-/g, ".") + " · " + META.rows + "주";
     }
-    if (els.lastDate) els.lastDate.textContent = META.lastDate.replace(/-/g, ".");
-    if (els.lastDate2) els.lastDate2.textContent = META.lastDate.replace(/-/g, ".");
+    return out;
   }
 
-  /* ---------------------------------------------------------------- 컨트롤 동기화 */
-  function syncControls() {
-    if (els.preset) els.preset.value = state.preset;
-    if (els.rangeFields) els.rangeFields.hidden = state.preset !== "custom";
-    if (els.start && state.start) els.start.value = state.start;
-    if (els.end && state.end) els.end.value = state.end;
+  /* ------------------------------------------------------------ 표 */
+  function renderTable() {
+    var tbody = els.rows;
+    if (!tbody) return;
+    var best = results.reduce(function (a, r) {
+      if (r.bench) return a;
+      return (!a || r.ret > a.ret) ? r : a;
+    }, null);
 
-    Array.prototype.forEach.call(document.querySelectorAll('input[name="btCur"]'), function (r) {
-      r.checked = r.value === state.currency;
+    tbody.innerHTML = results.map(function (r) {
+      var cls = (best && r.id === best.id ? "is-best " : "") + (r.mine ? "bt-row-mine" : (r.bench ? "bt-row-bench" : ""));
+      var wr = isNum(r.winRate) ? Math.round(r.winRate * 100) + "%" : (r.open ? "보유중" : "—");
+      var pl = isNum(r.pl) ? r.pl.toFixed(2) : "—";
+      var trades = r.bench ? "—" : (group(r.trades) + "회" + (r.open ? " · 보유중" : ""));
+      return '<tr class="' + cls.trim() + '" data-row="' + r.id + '">' +
+        '<td><strong>' + esc(r.name) + "</strong>" + (best && r.id === best.id ? '<span class="badge badge-up bt-best">최고</span>' : "") +
+        '<span class="bt-rule">' + esc(r.rule) + "</span></td>" +
+        "<td>" + esc(fmtMoney(r.final)) + "</td>" +
+        '<td class="' + (r.ret > 0 ? "bt-up" : r.ret < 0 ? "bt-down" : "") + '">' + esc(fmtPct(r.ret * 100)) + "</td>" +
+        "<td>" + esc(fmtPct(-r.mdd * 100)) + "</td>" +
+        "<td>" + esc(trades) + "</td>" +
+        "<td>" + esc(wr) + "</td>" +
+        "<td>" + esc(pl) + "</td>" +
+        "</tr>";
+    }).join("");
+
+    if (els.tableNote) {
+      var d = cache[state.tf];
+      els.tableNote.innerHTML = "표본 " + group(range.i1 - range.i0 + 1) + "봉 · " + esc(dateOf(d.candles[range.i0][0])) + " ~ " + esc(dateOf(d.candles[range.i1][0])) +
+        " · 수수료 편도 " + (state.fee * 100).toFixed(2).replace(/\.?0+$/, "") + "%" +
+        (state.stop ? " · 손절 -" + Math.round(state.stop * 100) + "%" : " · 손절 없음") +
+        " · 손익비는 평균 이익 ÷ 평균 손실입니다.";
+    }
+  }
+
+  /* ------------------------------------------------------------ 상태 저장 */
+  function saveSettings() {
+    try {
+      localStorage.setItem(LS_SETTINGS, JSON.stringify({
+        tf: state.tf, preset: state.preset, start: state.start, end: state.end,
+        currency: state.currency, initial: state.initial, fee: state.fee, stop: state.stop,
+        scale: state.scale, includeMine: state.includeMine, visible: state.visible
+      }));
+    } catch (e) { /* 저장 불가 시 무시 */ }
+  }
+  function loadSettings() {
+    try {
+      var raw = localStorage.getItem(LS_SETTINGS);
+      if (!raw) return;
+      var v = JSON.parse(raw);
+      if (!v) return;
+      if (v.tf && DATA_PATH[v.tf]) state.tf = v.tf;
+      if (v.preset) state.preset = String(v.preset);
+      state.start = v.start || null;
+      state.end = v.end || null;
+      if (v.currency === "usd" || v.currency === "krw") state.currency = v.currency;
+      if (v.initial) {
+        state.initial.krw = num(v.initial.krw, 10000000);
+        state.initial.usd = num(v.initial.usd, 10000);
+      }
+      if (isNum(v.fee)) state.fee = v.fee;
+      if (isNum(v.stop)) state.stop = v.stop;
+      if (v.scale === "log" || v.scale === "linear") state.scale = v.scale;
+      if (typeof v.includeMine === "boolean") state.includeMine = v.includeMine;
+      if (v.visible && typeof v.visible === "object") state.visible = v.visible;
+    } catch (e) { /* 무시 */ }
+  }
+
+  function loadMine() {
+    try {
+      var raw = localStorage.getItem(LS_ACTIVE);
+      state.mine = raw ? JSON.parse(raw) : null;
+    } catch (e) { state.mine = null; }
+    updateCustomUi();
+  }
+
+  function updateCustomUi() {
+    if (els.customInclude) els.customInclude.checked = state.includeMine;
+    if (els.customName) els.customName.textContent = state.mine ? (state.mine.name || "내 단기 전략") : "내 단기 전략";
+    if (els.customRule) {
+      els.customRule.textContent = state.mine
+        ? "규칙 — " + ruleText(state.mine)
+        : "아직 저장한 내 전략이 없습니다. 아래 내 단기 전략 만들기에서 지표와 기준값을 정하면 표에 함께 나옵니다.";
+    }
+  }
+
+  /* ------------------------------------------------------------ 데이터 로드 */
+  function loadFx() {
+    if (fxRows) return Promise.resolve(fxRows);
+    return window.BCChart.fetchJson(window.BCChart.dataUrl(FX_PATH))
+      .then(function (d) {
+        fxRows = (d.weeks || []).map(function (w) { return { t: Date.parse(w.w + "T00:00:00Z") / 1000, x: w.x }; });
+        return fxRows;
+      })
+      .catch(function () { fxRows = []; return fxRows; });
+  }
+
+  function fxAt(ts) {
+    if (!fxRows || !fxRows.length) return 1312.32;
+    var lo = 0, hi = fxRows.length - 1, pick = fxRows[0].x;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (fxRows[mid].t <= ts) { pick = fxRows[mid].x; lo = mid + 1; }
+      else hi = mid - 1;
+    }
+    return pick;
+  }
+
+  function loadTf(tf) {
+    if (cache[tf]) return Promise.resolve(cache[tf]);
+    return window.BCChart.fetchJson(window.BCChart.dataUrl(DATA_PATH[tf])).then(function (d) {
+      cache[tf] = { meta: d.meta, candles: d.candles, ind: buildIndicators(d.candles) };
+      return cache[tf];
     });
+  }
+
+  function refresh() {
+    if (!cache[state.tf]) return;
+    lastData = cache[state.tf];
+    range = resolveRange();
+    if (range && range.error) {
+      if (els.rangeSummary) els.rangeSummary.textContent = range.error;
+      return;
+    }
+    results = [];
+    runBacktest();
+    renderTfUi();
+    syncInputs();
+  }
+
+  function renderTfUi() {
+    Array.prototype.forEach.call(document.querySelectorAll(".bt-tf-btn"), function (b) {
+      var on = b.getAttribute("data-tf") === state.tf;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (els.tfNote) els.tfNote.textContent = TF_INFO[state.tf].note;
+    if (!cache[state.tf]) return;
+    var m = cache[state.tf].meta;
+    if (els.badge) {
+      els.badge.textContent = TF_INFO[state.tf].short + " · " + group(m.count) + "봉 · " + dateOf(Date.parse(m.end) / 1000) + " 기준";
+    }
+    if (els.lastDate) els.lastDate.textContent = dateOf(Date.parse(m.end) / 1000);
+    if (els.etfNote) els.etfNote.hidden = (state.tf === "1d");
+  }
+
+  function syncInputs() {
+    if (!cache[state.tf]) return;
+    var c = cache[state.tf].candles;
+    var minD = dateOf(c[0][0]), maxD = dateOf(c[c.length - 1][0]);
+    if (els.start) { els.start.min = minD; els.start.max = maxD; }
+    if (els.end) { els.end.min = minD; els.end.max = maxD; }
+    if (els.start) els.start.value = dateOf(c[range.i0][0]);
+    if (els.end) els.end.value = dateOf(c[range.i1][0]);
+    if (els.preset) els.preset.value = state.preset;
+    if (els.currency) els.currency.value = state.currency;
+    if (els.initial) els.initial.value = group(String(Math.round(state.currency === "usd" ? state.initial.usd : state.initial.krw)));
+    if (els.fee) els.fee.value = String(state.fee);
+    if (els.stop) els.stop.value = String(state.stop);
     Array.prototype.forEach.call(document.querySelectorAll('input[name="btScale"]'), function (r) {
       r.checked = r.value === state.scale;
     });
-    if (els.initial) els.initial.value = fmtInt(state.initial);
-    if (els.monthly) els.monthly.value = fmtInt(state.monthly);
-
-    if (els.customInclude) els.customInclude.checked = !!state.custom.include;
-    if (els.customName) els.customName.textContent = state.custom.name || "내 전략";
-    if (els.buyMode) els.buyMode.value = state.custom.buyMode;
-    if (els.sellMode) els.sellMode.value = state.custom.sellMode;
-    syncValControls();
-  }
-
-  function syncValControls() {
-    var c = state.custom;
-    var buyCfg = valConfig("buy", c.buyMode);
-    var sellCfg = valConfig("sell", c.sellMode);
-    if (els.buyValField) els.buyValField.hidden = c.buyMode === "always";
-    if (els.sellValField) els.sellValField.hidden = c.sellMode === "none";
-
-    if (els.buyVal && buyCfg) els.buyVal.value = c.buyVal;
-    if (els.buyRange && buyCfg) {
-      els.buyRange.min = buyCfg.min; els.buyRange.max = buyCfg.max; els.buyRange.step = buyCfg.step;
-      els.buyRange.value = clamp(c.buyVal, buyCfg.min, buyCfg.max);
+    if (els.chartSub) {
+      els.chartSub.textContent = "초기 자본 " + fmtMoney(state.currency === "usd" ? state.initial.usd : state.initial.krw) + "을 100으로 두고 비교합니다.";
     }
-    if (els.sellVal && sellCfg) els.sellVal.value = c.sellVal;
-    if (els.sellRange && sellCfg) {
-      els.sellRange.min = sellCfg.min; els.sellRange.max = sellCfg.max; els.sellRange.step = sellCfg.step;
-      els.sellRange.value = clamp(c.sellVal, sellCfg.min, sellCfg.max);
-    }
-    if (els.buyHelp) els.buyHelp.textContent = buyHelpText();
-    if (els.sellHelp) els.sellHelp.textContent = sellHelpText();
   }
 
-  function valConfig(kind, mode) {
-    if (kind === "buy") {
-      if (mode === "dd") return { min: 5, max: 90, step: 5 };
-      if (mode === "ma") return { min: 0.5, max: 3, step: 0.1 };
-      return null;
-    }
-    if (mode === "target") return { min: 10, max: 900, step: 10 };
-    if (mode === "ma") return { min: 1, max: 5, step: 0.1 };
-    if (mode === "trail") return { min: 5, max: 90, step: 5 };
-    return null;
-  }
-  function buyHelpText() {
-    var c = state.custom;
-    if (c.buyMode === "always") return "받은 돈을 매월 그대로 매수합니다.";
-    if (c.buyMode === "dd") return "전고점 대비 -" + c.buyVal + "% 이하일 때만 현금 전액을 매수합니다.";
-    return "200주선의 " + c.buyVal + "배 이하일 때만 현금 전액을 매수합니다.";
-  }
-  function sellHelpText() {
-    var c = state.custom;
-    if (c.sellMode === "none") return "한 번 산 뒤 팔지 않고 보유합니다.";
-    if (c.sellMode === "target") return "누적 수익률이 +" + c.sellVal + "%를 넘으면 매월 보유의 20%씩 익절합니다.";
-    if (c.sellMode === "ma") return "200주선의 " + c.sellVal + "배 이상이면 매월 보유의 25%씩 익절합니다.";
-    return "보유 중 최고가에서 -" + c.sellVal + "% 내려오면 전량 매도하고, 매수 조건이 다시 맞을 때 재진입합니다.";
-  }
-
-  /* ---------------------------------------------------------------- 이벤트 */
+  /* ------------------------------------------------------------ 이벤트 */
   function bind() {
-    var moneyTimer = null;
-    if (els.preset) {
-      els.preset.addEventListener("change", function () {
-        state.preset = els.preset.value;
-        if (state.preset === "custom") {
-          var r = dataRange();
-          if (!state.start) state.start = r.first;
-          if (!state.end) state.end = r.last;
-        }
-        syncControls();
+    Array.prototype.forEach.call(document.querySelectorAll(".bt-tf-btn"), function (b) {
+      b.addEventListener("click", function () {
+        var tf = b.getAttribute("data-tf");
+        if (tf === state.tf) return;
+        state.tf = tf;
+        state.preset = "all";
+        state.start = null;
+        state.end = null;
         saveSettings();
-        renderAll();
-      });
-    }
-    if (els.start) {
-      els.start.addEventListener("change", function () {
-        state.start = els.start.value || state.start;
-        renderAll(); saveSettings();
-      });
-    }
-    if (els.end) {
-      els.end.addEventListener("change", function () {
-        state.end = els.end.value || state.end;
-        renderAll(); saveSettings();
-      });
-    }
-
-    Array.prototype.forEach.call(document.querySelectorAll('input[name="btCur"]'), function (r) {
-      r.addEventListener("change", function () {
-        if (!r.checked) return;
-        money[state.currency] = { initial: state.initial, monthly: state.monthly };
-        state.currency = r.value;
-        state.initial = money[r.value].initial;
-        state.monthly = money[r.value].monthly;
-        syncControls();
-        saveSettings();
-        renderAll();
+        if (els.rangeSummary) els.rangeSummary.textContent = "데이터를 불러오는 중입니다.";
+        loadTf(tf).then(refresh).catch(fail);
       });
     });
 
+    if (els.preset) {
+      els.preset.addEventListener("change", function () {
+        state.preset = els.preset.value;
+        state.start = null;
+        state.end = null;
+        saveSettings();
+        refresh();
+      });
+    }
+    if (els.start) els.start.addEventListener("change", onDate);
+    if (els.end) els.end.addEventListener("change", onDate);
+    function onDate() {
+      if (!els.start.value || !els.end.value) return;
+      if (els.start.value > els.end.value) {
+        var t = els.start.value;
+        els.start.value = els.end.value;
+        els.end.value = t;
+      }
+      state.start = els.start.value;
+      state.end = els.end.value;
+      state.preset = "custom";
+      els.preset.value = "custom";
+      saveSettings();
+      refresh();
+    }
+
+    if (els.currency) {
+      els.currency.addEventListener("change", function () {
+        state.currency = els.currency.value;
+        saveSettings();
+        syncInputs();
+        runBacktest();
+      });
+    }
+    if (els.initial) {
+      els.initial.addEventListener("change", function () {
+        var v = num(els.initial.value, 0);
+        if (!(v > 0)) {
+          els.initial.value = group(String(state.currency === "usd" ? state.initial.usd : state.initial.krw));
+          return;
+        }
+        if (state.currency === "usd") state.initial.usd = v; else state.initial.krw = v;
+        els.initial.value = group(String(Math.round(v)));
+        saveSettings();
+        runBacktest();
+      });
+    }
+    if (els.fee) {
+      els.fee.addEventListener("change", function () {
+        state.fee = num(els.fee.value, 0.0005);
+        saveSettings();
+        refresh();
+      });
+    }
+    if (els.stop) {
+      els.stop.addEventListener("change", function () {
+        state.stop = num(els.stop.value, 0);
+        saveSettings();
+        refresh();
+      });
+    }
     Array.prototype.forEach.call(document.querySelectorAll('input[name="btScale"]'), function (r) {
       r.addEventListener("change", function () {
         if (!r.checked) return;
-        state.scale = r.value === "log" ? "log" : "linear";
+        state.scale = r.value;
         saveSettings();
         renderChart();
       });
     });
-
-    [["initial", els.initial], ["monthly", els.monthly]].forEach(function (pair) {
-      var key = pair[0], input = pair[1];
-      if (!input) return;
-      input.addEventListener("input", function () {
-        var v = parseInt(String(input.value).replace(/[^\d]/g, ""), 10);
-        state[key] = isNaN(v) ? 0 : v;
-        clearTimeout(moneyTimer);
-        moneyTimer = setTimeout(function () { if (WEEKS.length) renderAll(); }, 350);
-      });
-      input.addEventListener("blur", function () {
-        input.value = fmtInt(state[key]);
-        money[state.currency][key] = state[key];
-        saveSettings();
-        renderAll();
-      });
-    });
-
     if (els.customInclude) {
       els.customInclude.addEventListener("change", function () {
-        state.custom.include = els.customInclude.checked;
+        state.includeMine = els.customInclude.checked;
         saveSettings();
-        renderAll();
+        runBacktest();
       });
     }
-    if (els.buyMode) {
-      els.buyMode.addEventListener("change", function () {
-        state.custom.buyMode = els.buyMode.value;
-        var cfg = valConfig("buy", state.custom.buyMode);
-        if (cfg) {
-          if (state.custom.buyMode === "ma" && state.custom.buyVal > 3) state.custom.buyVal = 1;
-          if (state.custom.buyMode === "dd" && state.custom.buyVal < 5) state.custom.buyVal = 30;
+
+    /* 카드의 '이 전략 백테스트' → 그 전략만 차트에 남기고 표 행을 강조 */
+    Array.prototype.forEach.call(document.querySelectorAll(".st-bt-jump"), function (btn) {
+      btn.addEventListener("click", function () {
+        focusStrategy(btn.getAttribute("data-strategy"));
+        var target = document.getElementById("backtest");
+        if (target) {
+          try { target.scrollIntoView({ behavior: "smooth", block: "start" }); }
+          catch (e) { target.scrollIntoView(); }
         }
-        syncValControls();
-        saveSettings();
-        renderAll();
       });
-    }
-    if (els.sellMode) {
-      els.sellMode.addEventListener("change", function () {
-        state.custom.sellMode = els.sellMode.value;
-        if (state.custom.sellMode === "target" && state.custom.sellVal < 10) state.custom.sellVal = 100;
-        if (state.custom.sellMode === "ma" && (state.custom.sellVal < 1 || state.custom.sellVal > 5)) state.custom.sellVal = 2.5;
-        if (state.custom.sellMode === "trail" && state.custom.sellVal > 90) state.custom.sellVal = 20;
-        syncValControls();
-        saveSettings();
-        renderAll();
-      });
-    }
-
-    [["buy", els.buyVal, els.buyRange], ["sell", els.sellVal, els.sellRange]].forEach(function (t) {
-      var kind = t[0], num = t[1], rng = t[2];
-      function apply(v) {
-        var cfg = valConfig(kind, kind === "buy" ? state.custom.buyMode : state.custom.sellMode);
-        if (!cfg) return;
-        var parsed = parseFloat(v);
-        if (isNaN(parsed)) return;
-        parsed = clamp(parsed, cfg.min, cfg.max);
-        parsed = Math.round(parsed / cfg.step) * cfg.step;
-        parsed = Math.round(parsed * 100) / 100;
-        if (kind === "buy") state.custom.buyVal = parsed; else state.custom.sellVal = parsed;
-        if (num) num.value = parsed;
-        if (rng) rng.value = parsed;
-        if (els.buyHelp) els.buyHelp.textContent = buyHelpText();
-        if (els.sellHelp) els.sellHelp.textContent = sellHelpText();
-        saveSettings();
-        renderAll();
-      }
-      if (rng) rng.addEventListener("input", function () { apply(rng.value); });
-      if (num) num.addEventListener("change", function () { apply(num.value); });
     });
 
-    var t = null;
-    window.addEventListener("resize", function () {
-      clearTimeout(t);
-      t = setTimeout(function () { renderChart(); }, 180);
+    /* strategies.js 가 저장·삭제할 때 */
+    window.addEventListener("bc:strategy", function (e) {
+      state.mine = e.detail || null;
+      state.includeMine = !!state.mine;
+      updateCustomUi();
+      if (els.customRule && state.mine) els.customRule.textContent = "규칙 — " + ruleText(state.mine);
+      if (results.length) runBacktest();
     });
+    window.addEventListener("bc:include", function (e) {
+      state.includeMine = !!e.detail;
+      if (els.customInclude) els.customInclude.checked = state.includeMine;
+      saveSettings();
+      if (results.length) runBacktest();
+    });
+
+    window.BCChart.watch(els.chartBox, function () { renderChart(); });
   }
 
-  /* ---------------------------------------------------------------- 외부 API (내 전략·공유 링크 연동) */
-  function applyParams(bt, name, opts) {
-    if (!bt || typeof bt !== "object") return false;
-    var buyModes = { always: 1, dd: 1, ma: 1 };
-    var sellModes = { none: 1, target: 1, ma: 1, trail: 1 };
-    if (buyModes[bt.buyMode]) state.custom.buyMode = bt.buyMode;
-    if (sellModes[bt.sellMode]) state.custom.sellMode = bt.sellMode;
-    if (isNum(bt.buyVal)) state.custom.buyVal = clamp(bt.buyVal, 0.1, 900);
-    if (isNum(bt.sellVal)) state.custom.sellVal = clamp(bt.sellVal, 0.1, 900);
-    state.custom.include = true;
-    if (name && String(name).trim()) state.custom.name = String(name).trim().slice(0, 40);
-
-    syncControls();
+  function focusStrategy(id) {
+    if (!id) return;
+    state.visible = {};
+    results.forEach(function (r) { state.visible[r.id] = (r.id === id); });
+    state.visible["bench"] = true;
     saveSettings();
-    if (WEEKS.length) renderAll();
-
-    if (els.customNote) {
-      els.customNote.hidden = false;
-      els.customNote.textContent = "‘" + (state.custom.name || "내 전략") + "’의 백테스트 규칙을 적용했습니다. 매수·매도 기준을 바꾸면 결과가 바로 다시 계산됩니다.";
+    renderLegend();
+    renderChart();
+    var row = document.querySelector('.bt-table tr[data-row="' + id + '"]');
+    if (row) {
+      row.classList.add("is-flash");
+      setTimeout(function () { row.classList.remove("is-flash"); }, 2400);
     }
-    if (opts && opts.scroll && els.section && els.section.scrollIntoView) {
-      els.section.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-    return true;
   }
 
-  function getParams() {
-    var c = state.custom;
-    return { buyMode: c.buyMode, buyVal: c.buyVal, sellMode: c.sellMode, sellVal: c.sellVal };
+  function fail(err) {
+    if (els.badge) { els.badge.textContent = "데이터 오류"; els.badge.classList.add("badge-down"); }
+    if (els.rows) els.rows.innerHTML = '<tr><td colspan="7" class="bt-error">데이터를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</td></tr>';
+    if (els.tableNote) els.tableNote.textContent = String(err && err.message ? err.message : err);
   }
 
-  /* ---------------------------------------------------------------- 시작 */
+  /* ------------------------------------------------------------ 시작 */
   function init() {
     els = {
-      section: $("backtest"),
-      status: $("btDataBadge"),
-      preset: $("btPreset"),
-      rangeFields: $("btRangeFields"),
-      start: $("btStart"),
-      end: $("btEnd"),
-      initial: $("btInitial"),
-      monthly: $("btMonthly"),
-      customInclude: $("btCustomInclude"),
-      customName: $("btCustomName"),
-      buyMode: $("btBuyMode"),
-      buyVal: $("btBuyVal"),
-      buyRange: $("btBuyRange"),
-      buyValField: $("btBuyValField"),
-      buyHelp: $("btBuyHelp"),
-      sellMode: $("btSellMode"),
-      sellVal: $("btSellVal"),
-      sellRange: $("btSellRange"),
-      sellValField: $("btSellValField"),
-      sellHelp: $("btSellHelp"),
-      customNote: $("btCustomNote"),
-      legend: $("btLegend"),
-      kpis: $("btKpis"),
-      chart: $("btChartBox"),
-      chartWrap: $("btChartWrap"),
-      tip: $("btTip"),
-      rows: $("btRows"),
-      tableNote: $("btTableNote"),
-      rangeSummary: $("btRangeSummary"),
-      lastDate: $("btLastDate"),
-      lastDate2: $("btLastDate2")
+      badge: $("btDataBadge"), tfNote: $("btTfNote"), preset: $("btPreset"),
+      start: $("btStart"), end: $("btEnd"), currency: $("btCurrency"), initial: $("btInitial"),
+      fee: $("btFee"), stop: $("btStop"), rangeSummary: $("btRangeSummary"),
+      etfNote: $("btEtfNote"), customInclude: $("btCustomInclude"), customName: $("btCustomName"),
+      customRule: $("btCustomRule"), kpis: $("btKpis"), legend: $("btLegend"),
+      chartBox: $("btChartBox"), chartSub: $("btChartSub"), tip: $("btTip"),
+      rows: $("btRows"), tableNote: $("btTableNote"), lastDate: $("btLastDate")
     };
-    if (!els.section) return;
+    if (!els.chartBox) return;
 
     loadSettings();
+    loadMine();
+    bind();
+    renderTfUi();
 
-    window.BTCBacktest = {
-      applyParams: applyParams,
-      getParams: getParams,
-      getCustomName: function () { return state.custom.name || "내 전략"; },
-      ready: false,
-      hasData: function () { return WEEKS.length > 0; },
-      results: function () { return results; }
-    };
-
-    if (!window.fetch) {
-      if (els.status) els.status.textContent = "이 브라우저에서는 시뮬레이터를 쓸 수 없습니다";
-      return;
-    }
-
-    fetch(DATA_URL, { cache: "no-cache" })
-      .then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-      })
-      .then(function (data) {
-        if (!data || !data.weeks || !data.weeks.length) throw new Error("데이터 형식 오류");
-        META = data.meta || {};
-        WEEKS = data.weeks.filter(function (w) {
-          return w && typeof w.w === "string" && isNum(w.c) && isNum(w.x);
-        });
-        WEEK_DATES = WEEKS.map(function (w) { return w.w; });
-        if (!WEEKS.length) throw new Error("사용 가능한 주봉이 없습니다");
-
-        var r = dataRange();
-        if (state.preset === "custom") {
-          if (!state.start || state.start < r.first) state.start = r.first;
-          if (!state.end || state.end > r.last || state.end < state.start) state.end = r.last;
-        }
-        if (!state.end) state.end = r.last;
-
-        syncControls();
-        bind();
-        renderAll();
-        window.BTCBacktest.ready = true;
-        try {
-          document.dispatchEvent(new CustomEvent("btc:backtest-ready"));
-        } catch (e) { /* 구형 브라우저 */ }
-      })
-      .catch(function (err) {
-        if (els.status) els.status.textContent = "가격 데이터를 불러오지 못했습니다";
-        if (els.rows) {
-          els.rows.innerHTML = "";
-          var tr = document.createElement("tr");
-          var td = document.createElement("td");
-          td.colSpan = 9;
-          td.className = "bt-error";
-          td.textContent = "과거 가격 데이터를 불러오지 못했습니다(" + (err && err.message ? err.message : "알 수 없는 오류") +
-            "). 새로고침하거나 잠시 뒤 다시 시도해 주세요.";
-          tr.appendChild(td);
-          els.rows.appendChild(tr);
-        }
-        if (window.console && console.warn) console.warn("[backtest]", err);
-      });
+    Promise.all([loadTf(state.tf), loadFx()])
+      .then(function () { refresh(); })
+      .catch(fail);
   }
+
+  /* strategies.js / 테스트에서 쓰는 최소 API */
+  window.BCBacktest = {
+    focus: focusStrategy,
+    refresh: function () { if (lastData) refresh(); },
+    setStrategy: function (s) {
+      state.mine = s || null;
+      state.includeMine = !!s;
+      updateCustomUi();
+      if (results.length) runBacktest();
+    },
+    state: state,
+    results: function () { return results; }
+  };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
