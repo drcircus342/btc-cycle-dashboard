@@ -247,7 +247,7 @@
       var raw = window.sessionStorage.getItem(CACHE_KEY);
       if (!raw) return null;
       var o = JSON.parse(raw);
-      return (o && Date.now() - o.t < 120000) ? o : null;
+      return (o && Date.now() - o.t < 600000) ? o : null;
     } catch (e) { return null; }
   }
 
