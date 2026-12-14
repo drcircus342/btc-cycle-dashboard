@@ -193,22 +193,22 @@
       <div class="price-panel">
         <div class="card price-main">
           <div class="price-label">ビットコイン（BTC）価格</div>
-          <div class="price-value" id="btcUsd">$47,568</div>
-          <div class="price-krw" id="btcKrw">₩63,041,789</div>
+          <div class="price-value" id="btcUsd">$47,662</div>
+          <div class="price-krw" id="btcKrw">₩63,167,005</div>
           <div class="price-meta">
             <span class="badge badge-up" id="btcChange">（24時間）</span>
             <button class="btn btn-sm btn-ghost" id="refreshBtn" type="button" data-refresh>↻ 更新</button>
           </div>
-          <div class="data-status"><span class="dot stale" id="dataStatus"></span> <span id="dataStatusText">基準データ（最後に取得できた値）・2026年12月12日 終値時点</span></div>
+          <div class="data-status"><span class="dot stale" id="dataStatus"></span> <span id="dataStatusText">基準データ（最後に取得できた値）・2026年12月13日 終値時点</span></div>
         </div>
 
         <div class="card stat">
           <div class="stat-label">ATHからの現在のドローダウン</div>
-          <div class="stat-value down" id="athMdd">-62.27%</div>
+          <div class="stat-value down" id="athMdd">-62.20%</div>
           <div class="kv"><span>ATH</span><span id="athUsd">$126,080</span></div>
           <div class="kv"><span>高値の日付</span><span id="athDate">2025.10.06 高値</span></div>
           <div class="kv"><span>経過</span><span id="athDays">434日</span></div>
-          <p class="stat-ref">現在価格を基準に計測 · <span id="athRefAt">2026年12月12日 終値</span></p>
+          <p class="stat-ref">現在価格を基準に計測 · <span id="athRefAt">2026年12月13日 終値</span></p>
         </div>
 
         <div class="card stat">
@@ -249,7 +249,7 @@
           <h2>底値類似度スコア <span class="badge">0 = 赤 · 100 = 緑</span></h2>
           <p>8つのオンチェーン・市場指標をそれぞれ0〜100に変換し、重み付けして1つのスコアにします。スコアが高くゲージが緑に近いほど、過去の底値で見られた組み合わせに近い状態です。</p>
         </div>
-        <div class="bs-clock"><span>最終更新 <strong id="bsUpdated">12/14 11:12 更新</strong></span> <span class="bs-cd">次回まで <strong id="bsCountdown">60</strong>秒</span></div>
+        <div class="bs-clock"><span>最終更新 <strong id="bsUpdated">12/14 17:59 更新</strong></span> <span class="bs-cd">次回まで <strong id="bsCountdown">60</strong>秒</span></div>
       </div>
 
       <div class="grid grid-2">
@@ -268,7 +268,7 @@
 
           <div class="bs-bands" id="bsBands"><div class="bs-band"><i style="background:#ef4444"></i><span class="r">0–20</span><span>過熱 · 天井が近い</span></div><div class="bs-band"><i style="background:#f97316"></i><span class="r">20–40</span><span>調整の初期</span></div><div class="bs-band"><i style="background:#facc15"></i><span class="r">40–60</span><span>中立 · 様子見</span></div><div class="bs-band"><i style="background:#84cc16"></i><span class="r">60–80</span><span>底値に接近</span></div><div class="bs-band is-on"><i style="background:#22c55e"></i><span class="r">80–100</span><span>過去の底値の状態に近い</span></div></div>
 
-          <div class="bs-fresh is-off" id="bsFresh">基準データ（最後に取得できた値）・2026年12月12日 終値時点</div>
+          <div class="bs-fresh is-off" id="bsFresh">基準データ（最後に取得できた値）・2026年12月13日 終値時点</div>
 
           <div class="bs-actions">
             <button class="btn btn-sm btn-ghost" id="bsRefresh" type="button" data-refresh>↻ 今すぐ更新</button>
@@ -348,7 +348,7 @@
           <div class="result-label">高値からのドローダウン</div>
           <div class="result-big is-down" id="mddResult">-62.6%</div>
           <div class="kv"><span>損失額</span><span id="mddAbs">$78,896</span></div>
-          <div class="kv"><span>回復に必要な上昇率</span><span id="mddRecover">+165.1%</span></div>
+          <div class="kv"><span>回復に必要な上昇率</span><span id="mddRecover">+164.5%</span></div>
           <div class="kv"><span>価格 / 高値</span><span id="mddRatio">0.374×</span></div>
 
           <div class="gauge" aria-hidden="true">
@@ -422,7 +422,7 @@
             </tr>
           </tbody>
         </table>
-        <div class="table-note">この列は<strong>今回のサイクル安値での最大ドローダウン</strong>、上のカードは<strong>現在価格</strong>を測っているため、2つの数字は一致しません。進行中サイクルの行は読み込み時に再計算されます（<span id="cycleRefAt">2026年12月12日 終値</span>）。安値が切り下がるとドローダウンは深くなります。</div>
+        <div class="table-note">この列は<strong>今回のサイクル安値での最大ドローダウン</strong>、上のカードは<strong>現在価格</strong>を測っているため、2つの数字は一致しません。進行中サイクルの行は読み込み時に再計算されます（<span id="cycleRefAt">2026年12月13日 終値</span>）。安値が切り下がるとドローダウンは深くなります。</div>
       </div>
       <p class="table-hint">横にスクロールするとドローダウンと期間が見られます →</p>
       <p class="small muted mt-2">注記：終値ベースだとドローダウンは少し小さくなります（2017–2018 -83.8%、2021–2022 -76.7%）。2つの基準を混ぜないでください。出典は<a href="/ja/about.html#sources">データ出典</a>にまとめています。</p>
