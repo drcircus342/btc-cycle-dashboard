@@ -1,9 +1,8 @@
 /* ==========================================================================
-   sma50-deriv.js — 50주 이동평균선 미분 & 가격 돌파 수익률 검증 + 이메일 알림
+   sma50-deriv.js — 50주 이동평균선 미분 & 가격 돌파 직관적 수익률 검증
    · 50W SMA 1차 미분(기울기 %/주) 2주 연속 +/- 전환 → 매수/매도 신호
-   · 가격 50W SMA 상향/하향 돌파 (1주 / 2주 확인) 수익률 검증 비교
+   · 가격 50W SMA 상향/하향 돌파 vs 50W 미분 vs 단순 보유 누적 자산 곡선(2015~현재)
    · 2차 미분(4주 평활 가속도 %p/주) → 하락 둔화 조기 포착
-   · 이메일 알림 신청 (/api/subscribe)
    ========================================================================== */
 (function () {
   "use strict";
@@ -24,39 +23,29 @@
       price: "BTC 가격 (로그)",
       buyPin: "미분 매수",
       sellPin: "미분 매도",
-      crossBuyPin: "상향 돌파",
-      crossSellPin: "하향 돌파",
       perWeek: "%/주",
       ppPerWeek: "%p/주",
       noteBuy: "50주선 기울기가 2주 연속 플러스(+)입니다. 대세 상승 추세가 유지되고 있습니다.",
       noteSell: "50주선 기울기가 마이너스(-)입니다. 2차 미분이 플러스로 꺾일 때까지 현금 대기가 유리한 구간입니다.",
       noteEarly: "1차 미분은 아직 마이너스(-)지만 2차 미분(가속도)이 플러스(+)로 꺾여 하락 둔화가 시작됐습니다.",
-      verifyTitle: "가격 50주선 상향·하향 돌파 vs 50주선 미분 수익률 검증",
-      verifySub: "2012년 1월 ~ 현재 · 초기 $10,000 거치식 기준 (수수료 제외 · 주봉 종가 매매)",
-      colStrat: "전략",
-      colFinal: "최종 평가액",
-      colRet: "총 수익률",
-      colWin: "승률 (승/총)",
-      colPos: "현재 상태",
-      sCross1: "가격 50주선 돌파 (1주 확인)",
-      sCross2: "가격 50주선 돌파 (2주 확인)",
-      sDeriv2: "50주선 1차 미분 (2주 확인)",
-      sHold: "단순 보유 (Buy & Hold)",
+      verifyTitle: "가격 50주선 돌파 vs 50주선 미분 — 실제로 얼마나 벌었을까?",
+      verifySub: "2015년 1월에 $10,000을 넣었을 때 자산 변화 (수평 구간 = 매도 후 현금 대기로 하락 방어)",
+      sCross1: "가격 50주선 돌파",
+      sCross1Desc: "주봉이 50주선 위로 올라가면 매수, 내려가면 매도. 진입이 빨라 수익이 높지만 횡보장 손절이 잦음",
+      sDeriv2: "50주선 미분 추세",
+      sDeriv2Desc: "50주선 기울기가 2주 연속 +면 매수, -면 매도. 진입은 2~3개월 늦지만 2015년 이후 승률 100%",
+      sHold: "단순 보유 (HODL)",
+      sHoldDesc: "사고팔지 않고 끝까지 보유. 하락장(-77%~-84%)을 그대로 맞는 대신 매매 실수가 없음",
+      wins: "승",
+      losses: "패",
+      mddLabel: "최대 낙폭(MDD)",
+      nowLabel: "현재",
       posCash: "현금 대기",
       posBtc: "BTC 보유",
-      verifyInsight: "가격 50주선 돌파(1주)는 진입이 빨라 누적 수익률이 가장 높지만 횡보장 속임수(Whipsaw) 손절이 잦습니다. 반면 50주선 미분(2주)은 진입이 2~3개월 늦지만 2012년 이후 5전 5승으로 속임수 없이 대세 상승장만 걸러냅니다.",
-      alertTitle: "🔔 50주선 신호 전환 이메일 알림 받기",
-      alertDesc: "2차 미분(+) 조기 신호, 1차 미분(+) 매수 전환, 가격 50주선 상향/하향 돌파가 발생하면 이메일로 바로 알려드립니다.",
-      emailPh: "이메일 주소 입력 (예: you@example.com)",
-      sigD2: "2차 미분(+) 하락 둔화",
-      sigD1: "1차 미분(+) 매수 전환",
-      sigCross: "가격 50주선 상향·하향 돌파",
-      btnSub: "알림 신청",
-      msgInvalid: "올바른 이메일 주소를 입력해 주세요.",
-      msgSending: "등록 중입니다...",
-      msgOk: "알림 신청이 완료되었습니다! 신호 전환 시 이메일로 안내해 드립니다.",
-      msgNotReady: "현재 이메일 발송 서버 연결 준비 중입니다. (선택하신 알림 조건은 이 브라우저에 임시 저장되었으며, 바로 받아보시려면 drcircus@gmail.com으로 신청해 주세요.)",
-      msgErr: "잠시 오류가 발생했습니다. 다시 시도해 주세요."
+      recentTitle: "최근 실제 신호 비교 (2020년 ~ 현재)",
+      recentCross: "가격 50주선 돌파",
+      recentDeriv: "50주선 미분",
+      holdingNow: "보유 중"
     },
     en: {
       buy: "BUY · Uptrend",
@@ -68,39 +57,29 @@
       price: "BTC Price (Log)",
       buyPin: "Slope Buy",
       sellPin: "Slope Sell",
-      crossBuyPin: "Cross Above",
-      crossSellPin: "Cross Below",
       perWeek: "%/wk",
       ppPerWeek: "pp/wk",
       noteBuy: "The 50W SMA slope has stayed positive for 2+ weeks, confirming a macro uptrend.",
       noteSell: "The 50W SMA slope is negative. Historically safer to hold cash until the 2nd derivative turns positive.",
       noteEarly: "Slope is still negative, but 2nd derivative (acceleration) turned positive — bearish momentum is slowing.",
-      verifyTitle: "Price 50W SMA Cross vs. 50W SMA Derivative Backtest",
-      verifySub: "Jan 2012 – Present · $10,000 initial lump sum (weekly close, excl. fees)",
-      colStrat: "Strategy",
-      colFinal: "Final Value",
-      colRet: "Total Return",
-      colWin: "Win Rate",
-      colPos: "Status",
-      sCross1: "Price vs 50W Cross (1W confirm)",
-      sCross2: "Price vs 50W Cross (2W confirm)",
-      sDeriv2: "50W SMA 1st Deriv (2W confirm)",
+      verifyTitle: "Price 50W Cross vs. 50W Derivative — Growth of $10,000",
+      verifySub: "Equity curve since Jan 2015 (flat lines = sitting safely in cash during bear markets)",
+      sCross1: "Price 50W Cross",
+      sCross1Desc: "Buy above 50W SMA, sell below. Fastest entry & highest return, but frequent sideways whipsaws.",
+      sDeriv2: "50W SMA Derivative",
+      sDeriv2Desc: "Buy/sell on 2-week 50W slope flip. Enters 2–3 months later, 100% win rate since 2015.",
       sHold: "Buy & Hold",
+      sHoldDesc: "Hold through every cycle. No timing errors, but suffers full -77% to -84% drawdowns.",
+      wins: "W",
+      losses: "L",
+      mddLabel: "Max Drawdown",
+      nowLabel: "Now",
       posCash: "Cash",
       posBtc: "BTC",
-      verifyInsight: "The 1-week price cross captures rallies earliest with the highest cumulative return, but suffers frequent whipsaws in sideways markets. The 2-week 50W derivative enters later yet avoids false signals with a 100% win rate since 2012.",
-      alertTitle: "🔔 Email Alerts for 50W SMA Signal Shifts",
-      alertDesc: "Get notified immediately when the 2nd derivative turns positive, 1st derivative flips bullish, or price crosses the 50W SMA.",
-      emailPh: "Enter your email (e.g. you@example.com)",
-      sigD2: "2nd Deriv (+) Slowing Drop",
-      sigD1: "1st Deriv (+) Buy Flip",
-      sigCross: "Price 50W Cross Above/Below",
-      btnSub: "Subscribe",
-      msgInvalid: "Please enter a valid email address.",
-      msgSending: "Subscribing...",
-      msgOk: "Subscribed! You will receive an email when selected signals trigger.",
-      msgNotReady: "Email delivery backend is being connected. Your preferences are saved locally; for immediate alerts, please contact drcircus@gmail.com.",
-      msgErr: "Something went wrong. Please try again."
+      recentTitle: "Recent Trades (2020 – Present)",
+      recentCross: "Price 50W Cross",
+      recentDeriv: "50W Derivative",
+      holdingNow: "Open"
     },
     de: {
       buy: "KAUFEN · Aufwärtstrend",
@@ -112,39 +91,29 @@
       price: "BTC-Preis (Log)",
       buyPin: "Steig. Kauf",
       sellPin: "Steig. Verkauf",
-      crossBuyPin: "Ausbruch +",
-      crossSellPin: "Bruch −",
       perWeek: "%/W",
       ppPerWeek: "Pp/W",
       noteBuy: "Die 50W-SMA-Steigung ist seit 2+ Wochen positiv — Makro-Aufwärtstrend bestätigt.",
       noteSell: "Die 50W-SMA-Steigung ist negativ. Historisch sicherer, Bargeld zu halten, bis die 2. Ableitung dreht.",
       noteEarly: "Steigung noch negativ, aber die 2. Ableitung dreht ins Plus — der Abwärtsdruck lässt nach.",
-      verifyTitle: "Rendite-Vergleich: Kurs-Ausbruch vs. 50W-SMA-Ableitung",
-      verifySub: "Jan 2012 – Heute · $10.000 Einmalanlage (Wochenschluss, ohne Gebühren)",
-      colStrat: "Strategie",
-      colFinal: "Endwert",
-      colRet: "Gesamtrendite",
-      colWin: "Trefferquote",
-      colPos: "Status",
-      sCross1: "Kurs vs. 50W-SMA (1W)",
-      sCross2: "Kurs vs. 50W-SMA (2W)",
-      sDeriv2: "50W-SMA 1. Ableitung (2W)",
+      verifyTitle: "50W-Ausbruch vs. 50W-Ableitung — Entwicklung von $10.000",
+      verifySub: "Kapitalkurve seit Jan 2015 (flache Linien = sicher in Cash während Bärenmärkten)",
+      sCross1: "Kurs 50W-Ausbruch",
+      sCross1Desc: "Kauf über 50W-SMA, Verkauf darunter. Schnellster Einstieg, aber öfter Fehlsignale.",
+      sDeriv2: "50W-SMA Ableitung",
+      sDeriv2Desc: "Kauf/Verkauf bei 2W-Steigungswechsel. Späterer Einstieg, 100 % Trefferquote seit 2015.",
       sHold: "Buy & Hold",
-      posCash: "Bargeld",
+      sHoldDesc: "Durchhalten ohne Verkauf. Kein Timing-Fehler, aber volle -77% bis -84% Rückgänge.",
+      wins: "S",
+      losses: "N",
+      mddLabel: "Max. Rückgang",
+      nowLabel: "Status",
+      posCash: "Cash",
       posBtc: "BTC",
-      verifyInsight: "Der 1W-Ausbruch erzielt durch frühe Einstiege die höchste Gesamtrendite, hat aber häufigere Fehlsignale. Die 1. Ableitung (2W) vermeidet Fehlsignale mit 100 % Trefferquote seit 2012.",
-      alertTitle: "🔔 E-Mail-Benachrichtigung bei 50W-Signalen",
-      alertDesc: "Erhalten Sie eine E-Mail, sobald die 2. Ableitung dreht, die 1. Ableitung ein Kaufsignal gibt oder der Kurs den 50W-SMA kreuzt.",
-      emailPh: "E-Mail-Adresse eingeben",
-      sigD2: "2. Ableitung (+) Bremsung",
-      sigD1: "1. Ableitung (+) Kaufsignal",
-      sigCross: "Kurs 50W-SMA Kreuzung",
-      btnSub: "Abonnieren",
-      msgInvalid: "Bitte gültige E-Mail-Adresse eingeben.",
-      msgSending: "Wird gesendet...",
-      msgOk: "Erfolgreich angemeldet!",
-      msgNotReady: "Der E-Mail-Server wird gerade verbunden. Ihre Auswahl wurde lokal gespeichert.",
-      msgErr: "Fehler aufgetreten. Bitte erneut versuchen."
+      recentTitle: "Letzte Signale (2020 – Heute)",
+      recentCross: "Kurs 50W-Ausbruch",
+      recentDeriv: "50W-Ableitung",
+      holdingNow: "Offen"
     },
     ja: {
       buy: "買い · 上昇トレンド",
@@ -156,39 +125,29 @@
       price: "BTC価格 (対数)",
       buyPin: "微分買い",
       sellPin: "微分売り",
-      crossBuyPin: "上抜け",
-      crossSellPin: "下抜け",
       perWeek: "%/週",
       ppPerWeek: "pt/週",
       noteBuy: "50週線の傾きが2週連続プラスです。大局的な上昇トレンドが維持されています。",
       noteSell: "50週線の傾きがマイナスです。2次微分がプラスに転じるまで現金待機が有利な局面です。",
       noteEarly: "傾きはまだマイナスですが、2次微分（加速度）がプラスに転じ、下落の勢いが鈍化しています。",
-      verifyTitle: "価格の50週線ブレイク vs 50週線微分の収益率検証",
-      verifySub: "2012年1月〜現在 · 初期投資 $10,000 一括基準（週足終値・手数料除く）",
-      colStrat: "戦略",
-      colFinal: "最終評価額",
-      colRet: "総収益率",
-      colWin: "勝率",
-      colPos: "現在",
-      sCross1: "価格50週線ブレイク (1週確認)",
-      sCross2: "価格50週線ブレイク (2週確認)",
-      sDeriv2: "50週線 1次微分 (2週確認)",
-      sHold: "単純保有 (Buy & Hold)",
+      verifyTitle: "50週線ブレイク vs 50週線微分 — $10,000の資産推移",
+      verifySub: "2015年1月からの推移（水平線＝現金待機で暴落を回避した期間）",
+      sCross1: "価格 50週線ブレイク",
+      sCross1Desc: "50週線上抜けで買い・下抜けで売り。初動が早く高リターンだがダマシも多い。",
+      sDeriv2: "50週線 1次微分",
+      sDeriv2Desc: "傾き2週連続反転で売買。反応は2〜3ヶ月遅いが2015年以降勝率100%。",
+      sHold: "単純保有 (HODL)",
+      sHoldDesc: "売買せず保有。-77%〜-84%の暴落をそのまま受ける。",
+      wins: "勝",
+      losses: "敗",
+      mddLabel: "最大下落",
+      nowLabel: "現在",
       posCash: "現金待機",
       posBtc: "BTC保有",
-      verifyInsight: "1週ブレイクは初動を素早く捉え累積リターンが最も高い反面、レンジ相場でダマシ損切りが多くなります。1次微分(2週)は2012年以降5戦5勝でダマシを回避します。",
-      alertTitle: "🔔 50週線シグナル転換メール通知",
-      alertDesc: "2次微分(+)の鈍化サイン、1次微分(+)の買い転換、価格の50週線ブレイク時にメールでお知らせします。",
-      emailPh: "メールアドレスを入力",
-      sigD2: "2次微分(+) 下落鈍化",
-      sigD1: "1次微分(+) 買い転換",
-      sigCross: "価格の50週線上抜け・下抜け",
-      btnSub: "通知を登録",
-      msgInvalid: "有効なメールアドレスを入力してください。",
-      msgSending: "登録中...",
-      msgOk: "登録が完了しました！",
-      msgNotReady: "メール配信サーバーを接続準備中です（設定はブラウザに保存されました）。",
-      msgErr: "エラーが発生しました。もう一度お試しください。"
+      recentTitle: "直近のシグナル比較 (2020年〜現在)",
+      recentCross: "50週線ブレイク",
+      recentDeriv: "50週線微分",
+      holdingNow: "保有中"
     },
     es: {
       buy: "COMPRAR · Alcista",
@@ -200,39 +159,29 @@
       price: "Precio BTC (Log)",
       buyPin: "Compra deriv.",
       sellPin: "Venta deriv.",
-      crossBuyPin: "Cruce arriba",
-      crossSellPin: "Cruce abajo",
       perWeek: "%/sem",
       ppPerWeek: "pp/sem",
       noteBuy: "La pendiente de la SMA de 50 semanas lleva 2+ semanas en positivo, confirmando tendencia alcista.",
       noteSell: "La pendiente es negativa. Históricamente conviene esperar en efectivo hasta que gire la 2.ª derivada.",
       noteEarly: "La pendiente sigue negativa, pero la 2.ª derivada pasó a positivo: la caída pierde fuerza.",
-      verifyTitle: "Cruce de Precio SMA 50S vs. Derivada SMA 50S — Backtest",
-      verifySub: "Ene 2012 – Actualidad · $10,000 iniciales (cierre semanal, sin comisiones)",
-      colStrat: "Estrategia",
-      colFinal: "Valor final",
-      colRet: "Retorno total",
-      colWin: "Acierto",
-      colPos: "Estado",
-      sCross1: "Cruce Precio SMA 50S (1 sem)",
-      sCross2: "Cruce Precio SMA 50S (2 sem)",
-      sDeriv2: "1.ª Derivada SMA 50S (2 sem)",
+      verifyTitle: "Cruce SMA 50S vs. Derivada SMA 50S — Evolución de $10,000",
+      verifySub: "Desde ene 2015 (líneas planas = en efectivo evitando mercados bajistas)",
+      sCross1: "Cruce Precio SMA 50S",
+      sCross1Desc: "Compra sobre la SMA 50S, venta debajo. Entrada rápida y mayor retorno, pero más señales falsas.",
+      sDeriv2: "Derivada SMA 50S",
+      sDeriv2Desc: "Compra/venta por giro de pendiente (2 sem). Entra más tarde pero 100% acierto desde 2015.",
       sHold: "Buy & Hold",
+      sHoldDesc: "Mantener siempre. Sin errores de timing, pero sufre caídas del -77% al -84%.",
+      wins: "G",
+      losses: "P",
+      mddLabel: "Caída máx.",
+      nowLabel: "Estado",
       posCash: "Efectivo",
       posBtc: "BTC",
-      verifyInsight: "El cruce de 1 semana entra más rápido y logra el mayor retorno acumulado, pero sufre más señales falsas. La derivada (2 sem) evita el ruido con 100% de acierto desde 2012.",
-      alertTitle: "🔔 Alertas por correo de señales SMA 50S",
-      alertDesc: "Recibe un aviso cuando la 2.ª derivada pase a positivo, la 1.ª derivada dé compra o el precio cruce la SMA 50S.",
-      emailPh: "Tu correo electrónico",
-      sigD2: "2.ª deriv. (+) Freno de caída",
-      sigD1: "1.ª deriv. (+) Señal compra",
-      sigCross: "Cruce precio SMA 50S",
-      btnSub: "Suscribirse",
-      msgInvalid: "Introduce un correo válido.",
-      msgSending: "Enviando...",
-      msgOk: "¡Suscripción confirmada!",
-      msgNotReady: "El servidor de correo está en preparación (tus preferencias se guardaron en el navegador).",
-      msgErr: "Error al enviar. Inténtalo de nuevo."
+      recentTitle: "Señales recientes (2020 – Actualidad)",
+      recentCross: "Cruce SMA 50S",
+      recentDeriv: "Derivada 50S",
+      holdingNow: "Abierto"
     }
   };
   var T = I18N[lang] || I18N.ko;
@@ -242,43 +191,53 @@
 
   function $(id) { return document.getElementById(id); }
 
-  function backtestCross(dates, prices, sma50, startIdx, confirmWeeks) {
-    var state = "CASH", cash = 10000, btc = 0, trades = [], entryP = 0;
-    for (var i = Math.max(52, startIdx); i < prices.length; i++) {
-      var above = true, below = true;
-      for (var k = 0; k < confirmWeeks; k++) {
-        if (!(prices[i - k] > sma50[i - k])) above = false;
-        if (!(prices[i - k] < sma50[i - k])) below = false;
-      }
-      if (state === "CASH" && above && prices[i - confirmWeeks] <= sma50[i - confirmWeeks]) {
-        btc = cash / prices[i]; cash = 0; state = "BTC"; entryP = prices[i];
-      } else if (state === "BTC" && below && prices[i - confirmWeeks] >= sma50[i - confirmWeeks]) {
-        cash = btc * prices[i];
-        trades.push((prices[i] / entryP - 1) * 100);
-        btc = 0; state = "CASH";
-      }
-    }
-    var finalVal = cash + btc * prices[prices.length - 1];
-    if (state === "BTC") trades.push((prices[prices.length - 1] / entryP - 1) * 100);
-    var wins = trades.filter(function (r) { return r > 0; }).length;
-    return { finalVal: finalVal, ret: (finalVal / 10000 - 1) * 100, wins: wins, total: trades.length, state: state };
-  }
+  function runBacktest(dates, prices, sma50, d1, startIdx, mode) {
+    var state = mode === "hold" ? "BTC" : "CASH";
+    var cash = mode === "hold" ? 0 : 10000;
+    var btc = mode === "hold" ? 10000 / prices[startIdx] : 0;
+    var trades = [], entryP = prices[startIdx], entryD = dates[startIdx];
+    var curve = [], peak = 10000, mdd = 0;
 
-  function backtestDeriv(dates, prices, d1, startIdx) {
-    var state = "CASH", cash = 10000, btc = 0, trades = [], entryP = 0;
-    for (var i = Math.max(52, startIdx); i < prices.length; i++) {
-      if (state === "CASH" && d1[i] > 0 && d1[i - 1] > 0 && d1[i - 2] <= 0) {
-        btc = cash / prices[i]; cash = 0; state = "BTC"; entryP = prices[i];
-      } else if (state === "BTC" && d1[i] < 0 && d1[i - 1] < 0 && d1[i - 2] >= 0) {
-        cash = btc * prices[i];
-        trades.push((prices[i] / entryP - 1) * 100);
-        btc = 0; state = "CASH";
+    for (var i = startIdx; i < prices.length; i++) {
+      if (mode === "cross1") {
+        if (state === "CASH" && prices[i] > sma50[i] && prices[i - 1] <= sma50[i - 1]) {
+          btc = cash / prices[i]; cash = 0; state = "BTC"; entryP = prices[i]; entryD = dates[i];
+        } else if (state === "BTC" && prices[i] < sma50[i] && prices[i - 1] >= sma50[i - 1]) {
+          cash = btc * prices[i];
+          trades.push({ ed: entryD, ep: entryP, xd: dates[i], xp: prices[i], ret: (prices[i] / entryP - 1) * 100 });
+          btc = 0; state = "CASH";
+        }
+      } else if (mode === "deriv2") {
+        if (state === "CASH" && d1[i] > 0 && d1[i - 1] > 0 && d1[i - 2] <= 0) {
+          btc = cash / prices[i]; cash = 0; state = "BTC"; entryP = prices[i]; entryD = dates[i];
+        } else if (state === "BTC" && d1[i] < 0 && d1[i - 1] < 0 && d1[i - 2] >= 0) {
+          cash = btc * prices[i];
+          trades.push({ ed: entryD, ep: entryP, xd: dates[i], xp: prices[i], ret: (prices[i] / entryP - 1) * 100 });
+          btc = 0; state = "CASH";
+        }
       }
+      var eq = cash + btc * prices[i];
+      if (eq > peak) peak = eq;
+      var dd = (eq / peak - 1) * 100;
+      if (dd < mdd) mdd = dd;
+      curve.push(eq);
     }
-    var finalVal = cash + btc * prices[prices.length - 1];
-    if (state === "BTC") trades.push((prices[prices.length - 1] / entryP - 1) * 100);
-    var wins = trades.filter(function (r) { return r > 0; }).length;
-    return { finalVal: finalVal, ret: (finalVal / 10000 - 1) * 100, wins: wins, total: trades.length, state: state };
+    var finalVal = curve[curve.length - 1];
+    if (state === "BTC" && mode !== "hold") {
+      trades.push({ ed: entryD, ep: entryP, xd: null, xp: prices[prices.length - 1], ret: (prices[prices.length - 1] / entryP - 1) * 100 });
+    }
+    var wins = trades.filter(function (t) { return t.ret > 0; }).length;
+    return {
+      finalVal: finalVal,
+      mult: finalVal / 10000,
+      mdd: mdd,
+      wins: wins,
+      losses: trades.length - wins,
+      total: trades.length,
+      state: state,
+      curve: curve,
+      trades: trades
+    };
   }
 
   function compute(livePrice) {
@@ -310,18 +269,16 @@
     }
 
     var btStart = 0;
-    for (i = 0; i < n; i++) { if (dates[i] >= "2012-01-01") { btStart = i; break; } }
-    var cross1 = backtestCross(dates, prices, sma50, btStart, 1);
-    var cross2 = backtestCross(dates, prices, sma50, btStart, 2);
-    var deriv2 = backtestDeriv(dates, prices, d1, btStart);
-    var holdVal = 10000 * (prices[n - 1] / prices[btStart]);
-    var hold = { finalVal: holdVal, ret: (holdVal / 10000 - 1) * 100, wins: 1, total: 1, state: "BTC" };
+    for (i = 0; i < n; i++) { if (dates[i] >= "2015-01-01") { btStart = i; break; } }
+    var cross1 = runBacktest(dates, prices, sma50, d1, btStart, "cross1");
+    var deriv2 = runBacktest(dates, prices, sma50, d1, btStart, "deriv2");
+    var hold = runBacktest(dates, prices, sma50, d1, btStart, "hold");
 
     return {
       dates: dates, prices: prices, sma50: sma50, d1: d1, d2: d2,
-      state: state, signals: signals,
+      state: state, signals: signals, btStart: btStart,
       lastPrice: prices[n - 1], lastSma: sma50[n - 1], lastD1: d1[n - 1], lastD2: d2[n - 1],
-      bt: { cross1: cross1, cross2: cross2, deriv2: deriv2, hold: hold }
+      bt: { cross1: cross1, deriv2: deriv2, hold: hold }
     };
   }
 
@@ -350,119 +307,140 @@
     }
   }
 
-  function fmtMoneyM(v) {
-    if (v >= 1e6) return "$" + (v / 1e6).toFixed(1) + "M";
+  function fmtVal(v) {
+    if (v >= 1e6) return "$" + (v / 1e6).toFixed(2) + "M";
     if (v >= 1e3) return "$" + Math.round(v / 1e3).toLocaleString("en-US") + "K";
     return "$" + Math.round(v).toLocaleString("en-US");
   }
 
-  function renderVerifyAndAlert(res) {
+  function renderVerifyChart(res, W) {
+    var dates = res.dates.slice(res.btStart);
+    var c1 = res.bt.cross1.curve, d2 = res.bt.deriv2.curve, h = res.bt.hold.curve;
+    var n = dates.length;
+    var compact = W < 540;
+    var H = compact ? 220 : 270;
+    var pad = { l: compact ? 48 : 60, r: 16, t: 16, b: 26 };
+
+    var maxEq = 10000;
+    for (var i = 0; i < n; i++) {
+      if (c1[i] > maxEq) maxEq = c1[i];
+      if (d2[i] > maxEq) maxEq = d2[i];
+      if (h[i] > maxEq) maxEq = h[i];
+    }
+    var minLog = Math.log10(5000), maxLog = Math.log10(maxEq * 1.4);
+    function X(idx) { return pad.l + (idx / (n - 1)) * (W - pad.l - pad.r); }
+    function Y(v) {
+      var lv = Math.log10(Math.max(5000, v));
+      return pad.t + (1 - (lv - minLog) / (maxLog - minLog)) * (H - pad.t - pad.b);
+    }
+
+    var svg = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Equity curve comparison">'];
+    [10000, 100000, 1000000, 5000000].forEach(function (tv) {
+      if (tv > maxEq * 1.3) return;
+      var y = Y(tv);
+      var lbl = tv >= 1e6 ? "$" + (tv / 1e6) + "M" : "$" + (tv / 1e3) + "K";
+      svg.push('<line x1="' + pad.l + '" y1="' + y.toFixed(1) + '" x2="' + (W - pad.r) + '" y2="' + y.toFixed(1) + '" stroke="#1e293b" stroke-width="1"/>');
+      svg.push('<text x="' + (pad.l - 7) + '" y="' + (y + 3.5).toFixed(1) + '" font-size="10.5" fill="#94a3b8" text-anchor="end">' + lbl + '</text>');
+    });
+
+    var lastYr = "";
+    for (i = 0; i < n; i++) {
+      var yr = dates[i].slice(0, 4);
+      if (yr !== lastYr) {
+        lastYr = yr;
+        var xy = X(i);
+        svg.push('<line x1="' + xy.toFixed(1) + '" y1="' + pad.t + '" x2="' + xy.toFixed(1) + '" y2="' + (H - pad.b) + '" stroke="#172030" stroke-width="1"/>');
+        if (!compact || Number(yr) % 2 === 0) {
+          svg.push('<text x="' + xy.toFixed(1) + '" y="' + (H - 8) + '" font-size="10.5" fill="#94a3b8" text-anchor="middle">' + yr + '</text>');
+        }
+      }
+    }
+
+    function poly(arr, col, width, dash) {
+      var p = "";
+      for (var k = 0; k < arr.length; k++) {
+        p += (k === 0 ? "M" : " L") + X(k).toFixed(1) + " " + Y(arr[k]).toFixed(1);
+      }
+      svg.push('<path d="' + p + '" fill="none" stroke="' + col + '" stroke-width="' + width + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>');
+    }
+    poly(h, "#64748b", "1.5", "4 3");
+    poly(d2, "#22c55e", "2.2");
+    poly(c1, "#38bdf8", "2.2");
+
+    svg.push('</svg>');
+    return svg.join("");
+  }
+
+  function renderVerify(res, W) {
     var sec = $("sma50-deriv");
     if (!sec) return;
     var wrap = sec.querySelector(".wrap");
     if (!wrap) return;
 
-    var verifyBox = $("sma50VerifyBox");
-    if (!verifyBox) {
-      verifyBox = document.createElement("div");
-      verifyBox.id = "sma50VerifyBox";
-      verifyBox.className = "card";
-      verifyBox.style.marginTop = "18px";
-      wrap.appendChild(verifyBox);
+    var box = $("sma50VerifyBox");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "sma50VerifyBox";
+      box.className = "card";
+      box.style.marginTop = "18px";
+      wrap.appendChild(box);
     }
-    var rows = [
-      { label: T.sCross1, d: res.bt.cross1, hl: true },
-      { label: T.sCross2, d: res.bt.cross2 },
-      { label: T.sDeriv2, d: res.bt.deriv2 },
-      { label: T.sHold, d: res.bt.hold }
+
+    var c1 = res.bt.cross1, d2 = res.bt.deriv2, h = res.bt.hold;
+    var cards = [
+      { title: T.sCross1, col: "#38bdf8", desc: T.sCross1Desc, d: c1, rec: c1.wins + T.wins + " " + c1.losses + T.losses },
+      { title: T.sDeriv2, col: "#22c55e", desc: T.sDeriv2Desc, d: d2, rec: d2.wins + T.wins + " " + d2.losses + T.losses },
+      { title: T.sHold, col: "#94a3b8", desc: T.sHoldDesc, d: h, rec: "—" }
     ];
-    var tblHtml = '<h3 style="margin:0 0 6px;">' + C.esc(T.verifyTitle) + '</h3>' +
-      '<p class="small muted" style="margin:0 0 12px;">' + C.esc(T.verifySub) + '</p>' +
-      '<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:0.9rem;">' +
-      '<thead><tr style="border-bottom:1px solid #1e293b;color:#94a3b8;text-align:left;">' +
-      '<th style="padding:8px 6px;">' + C.esc(T.colStrat) + '</th>' +
-      '<th style="padding:8px 6px;text-align:right;">' + C.esc(T.colFinal) + '</th>' +
-      '<th style="padding:8px 6px;text-align:right;">' + C.esc(T.colRet) + '</th>' +
-      '<th style="padding:8px 6px;text-align:right;">' + C.esc(T.colWin) + '</th>' +
-      '<th style="padding:8px 6px;text-align:right;">' + C.esc(T.colPos) + '</th>' +
-      '</tr></thead><tbody>';
-    rows.forEach(function (r) {
-      var stTxt = r.d.state === "BTC" ? T.posBtc : T.posCash;
-      var winTxt = r.d.total === 1 ? "—" : Math.round((r.d.wins / r.d.total) * 100) + "% (" + r.d.wins + "/" + r.d.total + ")";
-      tblHtml += '<tr style="border-bottom:1px solid #162032;' + (r.hl ? "background:rgba(56,189,248,0.06);" : "") + '">' +
-        '<td style="padding:9px 6px;font-weight:600;">' + C.esc(r.label) + '</td>' +
-        '<td style="padding:9px 6px;text-align:right;font-family:monospace;">' + fmtMoneyM(r.d.finalVal) + '</td>' +
-        '<td style="padding:9px 6px;text-align:right;font-family:monospace;color:#22c55e;">+' + Math.round(r.d.ret).toLocaleString("en-US") + '%</td>' +
-        '<td style="padding:9px 6px;text-align:right;">' + C.esc(winTxt) + '</td>' +
-        '<td style="padding:9px 6px;text-align:right;">' + C.esc(stTxt) + '</td>' +
-        '</tr>';
+
+    var cardsHtml = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px;">';
+    cards.forEach(function (c) {
+      var st = c.d.state === "BTC" ? T.posBtc : T.posCash;
+      cardsHtml += '<div style="padding:14px;border-radius:10px;background:#0b1220;border:1px solid #1e293b;">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">' +
+        '<span style="font-weight:700;color:' + c.col + ';">' + C.esc(c.title) + '</span>' +
+        '<span style="font-size:0.78rem;padding:2px 8px;border-radius:99px;background:#162032;color:#cbd5e1;">' + C.esc(st) + '</span>' +
+        '</div>' +
+        '<div style="font-size:1.35rem;font-weight:800;font-family:monospace;color:#f8fafc;">' + fmtVal(c.d.finalVal) + ' <span style="font-size:0.9rem;color:#22c55e;">(×' + Math.round(c.d.mult) + ')</span></div>' +
+        '<div style="font-size:0.82rem;color:#94a3b8;margin:6px 0;">' + C.esc(T.mddLabel) + ': <strong style="color:#f87171;">' + c.d.mdd.toFixed(1) + '%</strong> · ' + C.esc(c.rec) + '</div>' +
+        '<p class="small muted mb-0" style="line-height:1.45;">' + C.esc(c.desc) + '</p>' +
+        '</div>';
     });
-    tblHtml += '</tbody></table></div><p class="small muted mb-0" style="margin-top:10px;">' + C.esc(T.verifyInsight) + '</p>';
-    verifyBox.innerHTML = tblHtml;
+    cardsHtml += '</div>';
 
-    if (!$("sma50AlertBox")) {
-      var alertBox = document.createElement("div");
-      alertBox.id = "sma50AlertBox";
-      alertBox.className = "card";
-      alertBox.style.marginTop = "18px";
-      alertBox.innerHTML =
-        '<h3 style="margin:0 0 6px;">' + C.esc(T.alertTitle) + '</h3>' +
-        '<p class="small muted" style="margin:0 0 12px;">' + C.esc(T.alertDesc) + '</p>' +
-        '<form id="sma50AlertForm" style="display:flex;flex-direction:column;gap:10px;">' +
-        '<div style="display:flex;flex-wrap:wrap;gap:12px;font-size:0.88rem;">' +
-        '<label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" name="sig" value="d2_plus" checked><span>' + C.esc(T.sigD2) + '</span></label>' +
-        '<label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" name="sig" value="d1_plus" checked><span>' + C.esc(T.sigD1) + '</span></label>' +
-        '<label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" name="sig" value="cross50" checked><span>' + C.esc(T.sigCross) + '</span></label>' +
-        '</div>' +
-        '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
-        '<input id="sma50AlertEmail" type="email" required placeholder="' + C.esc(T.emailPh) + '" style="flex:1;min-width:220px;padding:10px 12px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#f8fafc;font-size:0.95rem;">' +
-        '<button type="submit" class="btn btn-primary" style="padding:10px 18px;">' + C.esc(T.btnSub) + '</button>' +
-        '</div>' +
-        '<p id="sma50AlertMsg" class="small muted mb-0" style="min-height:1.2em;"></p>' +
-        '</form>';
-      wrap.appendChild(alertBox);
-
-      var form = $("sma50AlertForm");
-      if (form) {
-        form.addEventListener("submit", function (e) {
-          e.preventDefault();
-          var emailEl = $("sma50AlertEmail");
-          var msgEl = $("sma50AlertMsg");
-          var email = emailEl ? emailEl.value.trim() : "";
-          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            if (msgEl) { msgEl.textContent = T.msgInvalid; msgEl.style.color = "#ef4444"; }
-            return;
-          }
-          var sigs = [];
-          form.querySelectorAll('input[name="sig"]:checked').forEach(function (cb) { sigs.push(cb.value); });
-          try { localStorage.setItem("bc_sma50_alert", JSON.stringify({ email: email, signals: sigs })); } catch (err) {}
-          if (msgEl) { msgEl.textContent = T.msgSending; msgEl.style.color = "#94a3b8"; }
-          fetch("/api/subscribe", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email: email, signals: sigs, lang: lang })
-          }).then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
-            .then(function (resObj) {
-              if (resObj.body && resObj.body.ok) {
-                if (msgEl) { msgEl.textContent = T.msgOk; msgEl.style.color = "#22c55e"; }
-              } else if (resObj.body && resObj.body.reason === "not_configured") {
-                if (msgEl) { msgEl.textContent = T.msgNotReady; msgEl.style.color = "#f59e0b"; }
-              } else {
-                if (msgEl) { msgEl.textContent = T.msgErr; msgEl.style.color = "#ef4444"; }
-              }
-            }).catch(function () {
-              if (msgEl) { msgEl.textContent = T.msgErr; msgEl.style.color = "#ef4444"; }
-            });
-        });
-      }
+    function tradeChips(trades) {
+      return trades.slice(-4).map(function (tr) {
+        var col = tr.ret >= 0 ? "#22c55e" : "#ef4444";
+        var ed = tr.ed.slice(2, 7).replace("-", ".");
+        var xd = tr.xd ? tr.xd.slice(2, 7).replace("-", ".") : T.holdingNow;
+        return '<span style="display:inline-block;padding:4px 8px;margin:3px 4px 3px 0;border-radius:6px;background:#0f172a;border:1px solid #1e293b;font-size:0.8rem;">' +
+          ed + '→' + xd + ' <strong style="color:' + col + ';">' + (tr.ret >= 0 ? "+" : "") + Math.round(tr.ret) + '%</strong></span>';
+      }).join("");
     }
+
+    var recentHtml = '<div style="margin-top:16px;padding-top:14px;border-top:1px solid #1e293b;">' +
+      '<div style="font-size:0.88rem;font-weight:700;margin-bottom:8px;">' + C.esc(T.recentTitle) + '</div>' +
+      '<div style="margin-bottom:6px;"><span style="font-size:0.82rem;color:#38bdf8;font-weight:600;margin-right:6px;">' + C.esc(T.recentCross) + ':</span>' + tradeChips(c1.trades) + '</div>' +
+      '<div><span style="font-size:0.82rem;color:#22c55e;font-weight:600;margin-right:6px;">' + C.esc(T.recentDeriv) + ':</span>' + tradeChips(d2.trades) + '</div>' +
+      '</div>';
+
+    box.innerHTML =
+      '<h3 style="margin:0 0 4px;">' + C.esc(T.verifyTitle) + '</h3>' +
+      '<p class="small muted" style="margin:0 0 10px;">' + C.esc(T.verifySub) + '</p>' +
+      '<div class="chart-box">' + renderVerifyChart(res, W) + '</div>' +
+      '<div class="cyc-legend" style="margin-top:6px;">' +
+      '<span class="lg"><i style="background:#38bdf8"></i>' + C.esc(T.sCross1) + '</span>' +
+      '<span class="lg"><i style="background:#22c55e"></i>' + C.esc(T.sDeriv2) + '</span>' +
+      '<span class="lg"><i style="background:#64748b"></i>' + C.esc(T.sHold) + '</span>' +
+      '</div>' +
+      cardsHtml + recentHtml;
   }
 
   function renderChart(host, W) {
     var res = compute(LIVE_USD);
     if (!res) return;
     updateKPIs(res);
-    renderVerifyAndAlert(res);
+    renderVerify(res, W);
 
     var startIdx = 0;
     for (var k = 0; k < res.dates.length; k++) {
