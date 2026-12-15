@@ -54,7 +54,7 @@
 
   var SERIES_COLOR = {
     h2: "#f7931a", h3: "#38bdf8", h4: "#b7a3fb",
-    switch: "#f7931a", bear: "#22c55e", deriv50: "#10b981", cross50: "#38bdf8", dca: "#93a3b8", custom: "#ec4899"
+    switch: "#f7931a", bear: "#22c55e", deriv50: "#10b981", cross50: "#38bdf8", cross120: "#f59e0b", dca: "#93a3b8", custom: "#ec4899"
   };
 
   /* ---------------------------------------------------------------- 상태 */
@@ -462,6 +462,12 @@
         if (wk.m50 > WEEKS[wi - 1].m50 && WEEKS[wi - 1].m50 > WEEKS[wi - 2].m50) lastD50 = 1;
         else if (wk.m50 < WEEKS[wi - 1].m50 && WEEKS[wi - 1].m50 < WEEKS[wi - 2].m50) lastD50 = -1;
       }
+      var m17Val = null;
+      if (wi >= 16) {
+        var s17 = 0;
+        for (var k17 = wi - 16; k17 <= wi; k17++) s17 += WEEKS[k17].c;
+        m17Val = s17 / 17;
+      }
       months.push({
         idx: months.length,
         key: order[o],
@@ -469,6 +475,7 @@
         date: wk.w,
         c: wk.c,
         x: wk.x,
+        m17: m17Val,
         m50: wk.m50,
         d50: lastD50,
         cidx: ci,
@@ -568,6 +575,30 @@
         if (!isNum(s.m.m50)) return;
         if (s.m.c > s.m.m50) s.buyAll();
         else if (s.m.c < s.m.m50 && s.btc > 0) s.sellQty(s.btc);
+      }
+    },
+    {
+      id: "cross120",
+      name: (function () {
+        var l = String(document.documentElement.lang || "ko").slice(0, 2);
+        return l === "en" ? "120D SMA Cross" : l === "de" ? "120T-SMA Ausbruch" : l === "ja" ? "120日線ブレイク" : l === "es" ? "Cruce SMA 120D" : "120일선 상향·하향 돌파";
+      })(),
+      tag: (function () {
+        var l = String(document.documentElement.lang || "ko").slice(0, 2);
+        return l === "en" ? "Price vs 120D" : l === "de" ? "Kurs vs 120T" : l === "ja" ? "価格 vs 120日線" : l === "es" ? "Precio vs 120D" : "가격 120일선 (±)";
+      })(),
+      rule: (function () {
+        var l = String(document.documentElement.lang || "ko").slice(0, 2);
+        if (l === "en") return "Buys 100% above the 120-day (~17W) SMA and sells 100% to cash below it.";
+        if (l === "de") return "Kauft 100% über dem 120T-SMA (~17W) und verkauft komplett darunter.";
+        if (l === "ja") return "120日線(約17週線)を上抜けたら全額買付、下抜けたら全額売却して現金待機します。";
+        if (l === "es") return "Compra 100% sobre la SMA de 120 días (~17S) y vende 100% debajo.";
+        return "가격이 120일선(약 17주선)을 상향 돌파하면 전액 매수하고, 하향 돌파하면 전량 매도해 현금으로 대기합니다.";
+      })(),
+      step: function (s) {
+        if (!isNum(s.m.m17)) return;
+        if (s.m.c > s.m.m17) s.buyAll();
+        else if (s.m.c < s.m.m17 && s.btc > 0) s.sellQty(s.btc);
       }
     },
     {
