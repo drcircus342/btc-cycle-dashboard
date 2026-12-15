@@ -460,6 +460,38 @@
     </div>
   </section>
 
+  <section class="section" id="sma50-deriv">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">50週線・微分シグナル</span>
+          <h2>50週移動平均線の微分 · 売買シグナル <span class="badge" id="sma50SignalBadge">計算中</span></h2>
+          <p>50週線の1次微分（傾き）が2週連続プラスに転じると強気相場入り、マイナスに転じると現金待機のシグナルとして機能します。</p>
+        </div>
+        <a class="btn btn-sm" href="halving.html#sim">バックテストへ →</a>
+      </div>
+      <div class="card">
+        <div class="hv-kpis" style="margin-bottom:14px;">
+          <div class="cf-kpi">
+            <div class="k">現在の50週線</div>
+            <div class="v" id="sma50CurVal">—</div>
+          </div>
+          <div class="cf-kpi">
+            <div class="k">1次微分（傾き）</div>
+            <div class="v" id="sma50CurD1">—</div>
+          </div>
+          <div class="cf-kpi">
+            <div class="k">2次微分（加速度）</div>
+            <div class="v" id="sma50CurD2">—</div>
+          </div>
+        </div>
+        <div class="chart-box cyc-box" id="sma50DerivChart" role="img" aria-label="ビットコイン50週移動平均線および1次微分チャート"></div>
+        <div class="cyc-legend" id="sma50DerivLegend"></div>
+        <p class="small muted mb-0 mt-2" id="sma50SignalNote">データを読み込んでいます...</p>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="reading">
     <div class="wrap">
       <div class="section-head">
@@ -636,5 +668,6 @@
 <script src="assets/js/dashboard.js" defer></script>
 <script src="assets/js/cycle-charts.js" defer></script>
 <script src="assets/js/flow-charts.js" defer></script>
+<script src="assets/js/sma50-deriv.js" defer></script>
 </body>
 </html>

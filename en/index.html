@@ -526,6 +526,38 @@
     </div>
   </section>
 
+  <section class="section" id="sma50-deriv">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">50-Week SMA Derivative</span>
+          <h2>50W SMA Derivative · Cycle Buy/Sell Signals <span class="badge" id="sma50SignalBadge">Loading</span></h2>
+          <p>Tracks the 1st derivative (slope) of the 50-week SMA: 2 consecutive positive weeks signal a macro uptrend buy, while turning negative signals cash preservation.</p>
+        </div>
+        <a class="btn btn-sm" href="halving.html#sim">Run Backtest →</a>
+      </div>
+      <div class="card">
+        <div class="hv-kpis" style="margin-bottom:14px;">
+          <div class="cf-kpi">
+            <div class="k">Current 50W SMA</div>
+            <div class="v" id="sma50CurVal">—</div>
+          </div>
+          <div class="cf-kpi">
+            <div class="k">1st Deriv (Slope)</div>
+            <div class="v" id="sma50CurD1">—</div>
+          </div>
+          <div class="cf-kpi">
+            <div class="k">2nd Deriv (Accel)</div>
+            <div class="v" id="sma50CurD2">—</div>
+          </div>
+        </div>
+        <div class="chart-box cyc-box" id="sma50DerivChart" role="img" aria-label="Bitcoin 50-week SMA and 1st derivative slope chart"></div>
+        <div class="cyc-legend" id="sma50DerivLegend"></div>
+        <p class="small muted mb-0 mt-2" id="sma50SignalNote">Loading data...</p>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="reading">
     <div class="wrap">
       <div class="section-head">
@@ -721,5 +753,6 @@
 <script src="assets/js/dashboard.js" defer></script>
 <script src="assets/js/cycle-charts.js" defer></script>
 <script src="assets/js/flow-charts.js" defer></script>
+<script src="assets/js/sma50-deriv.js" defer></script>
 </body>
 </html>

@@ -425,6 +425,38 @@
     </div>
   </section>
 
+  <section class="section" id="sma50-deriv">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Derivada SMA 50S</span>
+          <h2>Derivada de la SMA de 50 Semanas · Señales <span class="badge" id="sma50SignalBadge">Cargando</span></h2>
+          <p>La 1.ª derivada (pendiente) de la SMA de 50 semanas: 2 semanas seguidas en positivo confirman tendencia alcista; en negativo señalan espera en efectivo.</p>
+        </div>
+        <a class="btn btn-sm" href="halving.html#sim">Probar Backtest →</a>
+      </div>
+      <div class="card">
+        <div class="hv-kpis" style="margin-bottom:14px;">
+          <div class="cf-kpi">
+            <div class="k">SMA 50S actual</div>
+            <div class="v" id="sma50CurVal">—</div>
+          </div>
+          <div class="cf-kpi">
+            <div class="k">1.ª deriv. (Pendiente)</div>
+            <div class="v" id="sma50CurD1">—</div>
+          </div>
+          <div class="cf-kpi">
+            <div class="k">2.ª deriv. (Acel.)</div>
+            <div class="v" id="sma50CurD2">—</div>
+          </div>
+        </div>
+        <div class="chart-box cyc-box" id="sma50DerivChart" role="img" aria-label="Gráfico de SMA de 50 semanas y pendiente de Bitcoin"></div>
+        <div class="cyc-legend" id="sma50DerivLegend"></div>
+        <p class="small muted mb-0 mt-2" id="sma50SignalNote">Cargando datos...</p>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="reading">
     <div class="wrap">
       <div class="section-head">
@@ -601,5 +633,6 @@
 <script src="assets/js/dashboard.js" defer></script>
 <script src="assets/js/cycle-charts.js" defer></script>
 <script src="assets/js/flow-charts.js" defer></script>
+<script src="assets/js/sma50-deriv.js" defer></script>
 </body>
 </html>

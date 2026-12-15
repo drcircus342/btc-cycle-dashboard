@@ -54,7 +54,7 @@
 
   var SERIES_COLOR = {
     h2: "#f7931a", h3: "#38bdf8", h4: "#b7a3fb",
-    switch: "#f7931a", bear: "#22c55e", dca: "#93a3b8", custom: "#ec4899"
+    switch: "#f7931a", bear: "#22c55e", deriv50: "#10b981", dca: "#93a3b8", custom: "#ec4899"
   };
 
   /* ---------------------------------------------------------------- 상태 */
@@ -452,11 +452,16 @@
     }
     var months = [];
     var cycleIdx = {};
+    var lastD50 = 0;
     for (var o = 0; o < order.length; o++) {
       var wi = map[order[o]];
       var wk = WEEKS[wi];
       var ci = 0;
       for (var h = 0; h < HALVINGS.length; h++) if (HALVINGS[h].date <= wk.w) ci = h;
+      if (wi >= 2 && isNum(wk.m50) && isNum(WEEKS[wi - 1].m50) && isNum(WEEKS[wi - 2].m50)) {
+        if (wk.m50 > WEEKS[wi - 1].m50 && WEEKS[wi - 1].m50 > WEEKS[wi - 2].m50) lastD50 = 1;
+        else if (wk.m50 < WEEKS[wi - 1].m50 && WEEKS[wi - 1].m50 < WEEKS[wi - 2].m50) lastD50 = -1;
+      }
       months.push({
         idx: months.length,
         key: order[o],
@@ -464,6 +469,8 @@
         date: wk.w,
         c: wk.c,
         x: wk.x,
+        m50: wk.m50,
+        d50: lastD50,
         cidx: ci,
         ms: calMonths(HALVINGS[ci].date, wk.w)
       });
@@ -515,6 +522,29 @@
       id: "bear", name: "약세장 집중 매집", tag: "매도 없음",
       rule: "반감기 +18~36개월 구간에만 매수하고 팔지 않습니다. 나머지 기간에 들어온 적립금은 현금으로 쌓입니다.",
       step: function (s) { if (s.m.ms >= 18 && s.m.ms <= 36) s.buyAll(); }
+    },
+    {
+      id: "deriv50",
+      name: (function () {
+        var l = String(document.documentElement.lang || "ko").slice(0, 2);
+        return l === "en" ? "50W SMA Slope" : l === "de" ? "50W-SMA Steigung" : l === "ja" ? "50週線・微分トレンド" : l === "es" ? "Pendiente SMA 50S" : "50주선 미분 추세";
+      })(),
+      tag: (function () {
+        var l = String(document.documentElement.lang || "ko").slice(0, 2);
+        return l === "en" ? "1st Deriv (+/−)" : l === "de" ? "1. Ableitung (+/−)" : l === "ja" ? "1次微分 (+/−)" : l === "es" ? "1.ª deriv. (+/−)" : "1차 미분 (+/−)";
+      })(),
+      rule: (function () {
+        var l = String(document.documentElement.lang || "ko").slice(0, 2);
+        if (l === "en") return "Buys and holds while the 50-week SMA 1st derivative (slope) stays positive for 2 consecutive weeks, and sells 100% to cash when it turns negative for 2 consecutive weeks.";
+        if (l === "de") return "Kauft und hält, solange die 1. Ableitung (Steigung) des 50-Wochen-SMA zwei Wochen in Folge positiv ist, und verkauft bei zwei negativen Wochen komplett in Bargeld.";
+        if (l === "ja") return "50週単純移動平均線の1次微分（傾き）が2週連続プラスに転じると全額買付・保有し、2週連続マイナスに転じると全額売却して現金で待機します。";
+        if (l === "es") return "Compra y mantiene mientras la 1.ª derivada (pendiente) de la SMA de 50 semanas es positiva 2 semanas seguidas, y vende el 100% a efectivo al volverse negativa 2 semanas seguidas.";
+        return "50주 이동평균선의 1차 미분(기울기)이 2주 연속 플러스(+)로 돌아서면 전액 매수·보유하고, 2주 연속 마이너스(-)로 꺾이면 전량 매도해 현금으로 대기합니다.";
+      })(),
+      step: function (s) {
+        if (s.m.d50 > 0) s.buyAll();
+        else if (s.m.d50 < 0 && s.btc > 0) s.sellQty(s.btc);
+      }
     },
     {
       id: "dca", name: "단순 적립식 (DCA)", tag: "벤치마크",

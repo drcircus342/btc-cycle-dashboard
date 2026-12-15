@@ -533,6 +533,39 @@
     </div>
   </section>
 
+  <!-- ============================ 50주선 미분 ============================ -->
+  <section class="section" id="sma50-deriv">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">50-Week SMA Derivative</span>
+          <h2>50주 이평선 미분 · 사이클 매수/매도 신호 <span class="badge" id="sma50SignalBadge">계산 중</span></h2>
+          <p>50주 이동평균선의 1차 미분(기울기)이 2주 연속 플러스(+)로 돌아설 때 대세 상승장 매수, 마이너스(-)로 꺾일 때 매도·현금 대기 신호로 봅니다.</p>
+        </div>
+        <a class="btn btn-sm" href="/halving.html#sim">내 투자금 백테스트 →</a>
+      </div>
+      <div class="card">
+        <div class="hv-kpis" style="margin-bottom:14px;">
+          <div class="cf-kpi">
+            <div class="k">현재 50주선</div>
+            <div class="v" id="sma50CurVal">—</div>
+          </div>
+          <div class="cf-kpi">
+            <div class="k">1차 미분 (기울기)</div>
+            <div class="v" id="sma50CurD1">—</div>
+          </div>
+          <div class="cf-kpi">
+            <div class="k">2차 미분 (가속도)</div>
+            <div class="v" id="sma50CurD2">—</div>
+          </div>
+        </div>
+        <div class="chart-box cyc-box" id="sma50DerivChart" role="img" aria-label="비트코인 50주 이동평균선 및 1차 미분 기울기 차트"></div>
+        <div class="cyc-legend" id="sma50DerivLegend"></div>
+        <p class="small muted mb-0 mt-2" id="sma50SignalNote">데이터를 불러오는 중입니다.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ============================ 읽는 법 ============================ -->
   <section class="section" id="reading">
     <div class="wrap">
@@ -733,5 +766,6 @@
 <script src="assets/js/dashboard.js" defer></script>
 <script src="assets/js/cycle-charts.js" defer></script>
 <script src="assets/js/flow-charts.js" defer></script>
+<script src="assets/js/sma50-deriv.js" defer></script>
 </body>
 </html>
