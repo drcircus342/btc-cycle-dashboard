@@ -28,13 +28,13 @@
       noteBuy: "50주선 기울기가 2주 연속 플러스(+)입니다. 대세 상승 추세가 유지되고 있습니다.",
       noteSell: "50주선 기울기가 마이너스(-)입니다. 2차 미분이 플러스로 꺾일 때까지 현금 대기가 유리한 구간입니다.",
       noteEarly: "1차 미분은 아직 마이너스(-)지만 2차 미분(가속도)이 플러스(+)로 꺾여 하락 둔화가 시작됐습니다.",
-      verifyTitle: "가격 50주선 돌파 vs 50주선 미분 — 실제로 얼마나 벌었을까?",
+      verifyTitle: "가격 120일선 돌파 vs 50주선 돌파 vs 50주선 미분 — 실제로 얼마나 벌었을까?",
       verifySub: "2015년 1월에 $10,000을 넣었을 때 자산 변화 (수평 구간 = 매도 후 현금 대기로 하락 방어)",
-      sCross1: "가격 50주선 돌파",
-      sCross1Desc: "주봉이 50주선 위로 올라가면 매수, 내려가면 매도. 진입이 빨라 수익이 높지만 횡보장 손절이 잦음",
-      sCross120: "가격 120일선 돌파",
+      sCross1: "🛡️ 가격 50주선 돌파 (방어력 1등)",
+      sCross1Desc: "최대 낙폭(-68.6%)이 가장 작고 매매 횟수도 절반(12회)이라 실전에서 가장 무난해요.",
+      sCross120: "🥇 가격 120일선 돌파 (수익 1등)",
       sCross120Desc: "약 17주선 기준. 가장 빠르게 상승장을 타고 하락장을 피해 수익 1위지만, 잦은 매매(22회)와 손절 감수 필요",
-      sDeriv2: "50주선 미분 추세",
+      sDeriv2: "🎯 50주선 미분 추세 (승률 100%)",
       sDeriv2Desc: "50주선 기울기가 2주 연속 +면 매수, -면 매도. 진입은 2~3개월 늦지만 2015년 이후 승률 100%",
       sHold: "단순 보유 (HODL)",
       sHoldDesc: "사고팔지 않고 끝까지 보유. 하락장(-77%~-84%)을 그대로 맞는 대신 매매 실수가 없음",
@@ -64,7 +64,7 @@
       noteBuy: "The 50W SMA slope has stayed positive for 2+ weeks, confirming a macro uptrend.",
       noteSell: "The 50W SMA slope is negative. Historically safer to hold cash until the 2nd derivative turns positive.",
       noteEarly: "Slope is still negative, but 2nd derivative (acceleration) turned positive — bearish momentum is slowing.",
-      verifyTitle: "Price 50W Cross vs. 50W Derivative — Growth of $10,000",
+      verifyTitle: "120D Cross vs 50W Cross vs 50W Derivative — Growth of $10,000",
       verifySub: "Equity curve since Jan 2015 (flat lines = sitting safely in cash during bear markets)",
       sCross1: "Price 50W Cross",
       sCross1Desc: "Buy above 50W SMA, sell below. Fast entry & lowest drawdown, moderate whipsaws.",
@@ -100,7 +100,7 @@
       noteBuy: "Die 50W-SMA-Steigung ist seit 2+ Wochen positiv — Makro-Aufwärtstrend bestätigt.",
       noteSell: "Die 50W-SMA-Steigung ist negativ. Historisch sicherer, Bargeld zu halten, bis die 2. Ableitung dreht.",
       noteEarly: "Steigung noch negativ, aber die 2. Ableitung dreht ins Plus — der Abwärtsdruck lässt nach.",
-      verifyTitle: "50W-Ausbruch vs. 50W-Ableitung — Entwicklung von $10.000",
+      verifyTitle: "120T-Ausbruch vs 50W-Ausbruch vs 50W-Ableitung ($10.000)",
       verifySub: "Kapitalkurve seit Jan 2015 (flache Linien = sicher in Cash während Bärenmärkten)",
       sCross1: "Kurs 50W-Ausbruch",
       sCross1Desc: "Kauf über 50W-SMA, Verkauf darunter. Geringster Rückgang, moderate Fehlsignale.",
@@ -136,7 +136,7 @@
       noteBuy: "50週線の傾きが2週連続プラスです。大局的な上昇トレンドが維持されています。",
       noteSell: "50週線の傾きがマイナスです。2次微分がプラスに転じるまで現金待機が有利な局面です。",
       noteEarly: "傾きはまだマイナスですが、2次微分（加速度）がプラスに転じ、下落の勢いが鈍化しています。",
-      verifyTitle: "50週線ブレイク vs 50週線微分 — $10,000の資産推移",
+      verifyTitle: "120日線 vs 50週線ブレイク vs 50週線微分 — $10,000の資産推移",
       verifySub: "2015年1月からの推移（水平線＝現金待機で暴落を回避した期間）",
       sCross1: "価格 50週線ブレイク",
       sCross1Desc: "50週線上抜けで買い・下抜けで売り。最大下落が最も小さくバランス型。",
@@ -172,7 +172,7 @@
       noteBuy: "La pendiente de la SMA de 50 semanas lleva 2+ semanas en positivo, confirmando tendencia alcista.",
       noteSell: "La pendiente es negativa. Históricamente conviene esperar en efectivo hasta que gire la 2.ª derivada.",
       noteEarly: "La pendiente sigue negativa, pero la 2.ª derivada pasó a positivo: la caída pierde fuerza.",
-      verifyTitle: "Cruce SMA 50S vs. Derivada SMA 50S — Evolución de $10,000",
+      verifyTitle: "Cruce 120D vs Cruce 50S vs Derivada 50S ($10,000)",
       verifySub: "Desde ene 2015 (líneas planas = en efectivo evitando mercados bajistas)",
       sCross1: "Cruce Precio SMA 50S",
       sCross1Desc: "Compra sobre la SMA 50S, venta debajo. Menor caída máxima y buen equilibrio.",
@@ -441,6 +441,7 @@
 
     var recentHtml = '<div style="margin-top:16px;padding-top:14px;border-top:1px solid #1e293b;">' +
       '<div style="font-size:0.88rem;font-weight:700;margin-bottom:8px;">' + C.esc(T.recentTitle) + '</div>' +
+      '<div style="margin-bottom:6px;"><span style="font-size:0.82rem;color:#f59e0b;font-weight:600;margin-right:6px;">' + C.esc(T.sCross120) + ':</span>' + tradeChips(c120.trades) + '</div>' +
       '<div style="margin-bottom:6px;"><span style="font-size:0.82rem;color:#38bdf8;font-weight:600;margin-right:6px;">' + C.esc(T.recentCross) + ':</span>' + tradeChips(c1.trades) + '</div>' +
       '<div><span style="font-size:0.82rem;color:#22c55e;font-weight:600;margin-right:6px;">' + C.esc(T.recentDeriv) + ':</span>' + tradeChips(d2.trades) + '</div>' +
       '</div>';
