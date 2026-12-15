@@ -54,7 +54,7 @@
 
   var SERIES_COLOR = {
     h2: "#f7931a", h3: "#38bdf8", h4: "#b7a3fb",
-    switch: "#f7931a", bear: "#22c55e", deriv50: "#10b981", dca: "#93a3b8", custom: "#ec4899"
+    switch: "#f7931a", bear: "#22c55e", deriv50: "#10b981", cross50: "#38bdf8", dca: "#93a3b8", custom: "#ec4899"
   };
 
   /* ---------------------------------------------------------------- 상태 */
@@ -544,6 +544,30 @@
       step: function (s) {
         if (s.m.d50 > 0) s.buyAll();
         else if (s.m.d50 < 0 && s.btc > 0) s.sellQty(s.btc);
+      }
+    },
+    {
+      id: "cross50",
+      name: (function () {
+        var l = String(document.documentElement.lang || "ko").slice(0, 2);
+        return l === "en" ? "50W SMA Cross" : l === "de" ? "50W-SMA Ausbruch" : l === "ja" ? "50週線ブレイク" : l === "es" ? "Cruce SMA 50S" : "50주선 상향·하향 돌파";
+      })(),
+      tag: (function () {
+        var l = String(document.documentElement.lang || "ko").slice(0, 2);
+        return l === "en" ? "Price vs 50W" : l === "de" ? "Kurs vs 50W" : l === "ja" ? "価格 vs 50週線" : l === "es" ? "Precio vs 50S" : "가격 돌파 (±)";
+      })(),
+      rule: (function () {
+        var l = String(document.documentElement.lang || "ko").slice(0, 2);
+        if (l === "en") return "Buys 100% when the weekly close crosses above the 50W SMA, and sells 100% to cash when it drops below.";
+        if (l === "de") return "Kauft 100%, wenn der Wochenschluss über den 50W-SMA steigt, und verkauft komplett in Bargeld bei Unterschreiten.";
+        if (l === "ja") return "週足終値が50週移動平均線を上抜けたら全額買付、下抜けたら全額売却して現金で待機します。";
+        if (l === "es") return "Compra el 100% cuando el cierre semanal supera la SMA de 50S, y vende el 100% a efectivo si cae por debajo.";
+        return "주봉 종가가 50주 이동평균선을 상향 돌파하면 전액 매수하고, 하향 돌파하면 전량 매도해 현금으로 대기합니다.";
+      })(),
+      step: function (s) {
+        if (!isNum(s.m.m50)) return;
+        if (s.m.c > s.m.m50) s.buyAll();
+        else if (s.m.c < s.m.m50 && s.btc > 0) s.sellQty(s.btc);
       }
     },
     {
