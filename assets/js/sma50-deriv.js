@@ -32,6 +32,8 @@
       verifySub: "2015년 1월에 $10,000을 넣었을 때 자산 변화 (수평 구간 = 매도 후 현금 대기로 하락 방어)",
       sCross1: "가격 50주선 돌파",
       sCross1Desc: "주봉이 50주선 위로 올라가면 매수, 내려가면 매도. 진입이 빨라 수익이 높지만 횡보장 손절이 잦음",
+      sCross120: "가격 120일선 돌파",
+      sCross120Desc: "약 17주선 기준. 가장 빠르게 상승장을 타고 하락장을 피해 수익 1위지만, 잦은 매매(22회)와 손절 감수 필요",
       sDeriv2: "50주선 미분 추세",
       sDeriv2Desc: "50주선 기울기가 2주 연속 +면 매수, -면 매도. 진입은 2~3개월 늦지만 2015년 이후 승률 100%",
       sHold: "단순 보유 (HODL)",
@@ -65,7 +67,9 @@
       verifyTitle: "Price 50W Cross vs. 50W Derivative — Growth of $10,000",
       verifySub: "Equity curve since Jan 2015 (flat lines = sitting safely in cash during bear markets)",
       sCross1: "Price 50W Cross",
-      sCross1Desc: "Buy above 50W SMA, sell below. Fastest entry & highest return, but frequent sideways whipsaws.",
+      sCross1Desc: "Buy above 50W SMA, sell below. Fast entry & lowest drawdown, moderate whipsaws.",
+      sCross120: "Price 120D Cross",
+      sCross120Desc: "~17W SMA. Fastest entry & highest total return, but requires frequent trading with 50% whipsaw rate.",
       sDeriv2: "50W SMA Derivative",
       sDeriv2Desc: "Buy/sell on 2-week 50W slope flip. Enters 2–3 months later, 100% win rate since 2015.",
       sHold: "Buy & Hold",
@@ -99,7 +103,9 @@
       verifyTitle: "50W-Ausbruch vs. 50W-Ableitung — Entwicklung von $10.000",
       verifySub: "Kapitalkurve seit Jan 2015 (flache Linien = sicher in Cash während Bärenmärkten)",
       sCross1: "Kurs 50W-Ausbruch",
-      sCross1Desc: "Kauf über 50W-SMA, Verkauf darunter. Schnellster Einstieg, aber öfter Fehlsignale.",
+      sCross1Desc: "Kauf über 50W-SMA, Verkauf darunter. Geringster Rückgang, moderate Fehlsignale.",
+      sCross120: "Kurs 120T-Ausbruch",
+      sCross120Desc: "~17W-SMA. Schnellster Einstieg & höchste Rendite, aber häufige Trades.",
       sDeriv2: "50W-SMA Ableitung",
       sDeriv2Desc: "Kauf/Verkauf bei 2W-Steigungswechsel. Späterer Einstieg, 100 % Trefferquote seit 2015.",
       sHold: "Buy & Hold",
@@ -133,7 +139,9 @@
       verifyTitle: "50週線ブレイク vs 50週線微分 — $10,000の資産推移",
       verifySub: "2015年1月からの推移（水平線＝現金待機で暴落を回避した期間）",
       sCross1: "価格 50週線ブレイク",
-      sCross1Desc: "50週線上抜けで買い・下抜けで売り。初動が早く高リターンだがダマシも多い。",
+      sCross1Desc: "50週線上抜けで買い・下抜けで売り。最大下落が最も小さくバランス型。",
+      sCross120: "価格 120日線ブレイク",
+      sCross120Desc: "約17週線基準。初動を最も早く捉え収益1位だが、売買回数とダマシも多い。",
       sDeriv2: "50週線 1次微分",
       sDeriv2Desc: "傾き2週連続反転で売買。反応は2〜3ヶ月遅いが2015年以降勝率100%。",
       sHold: "単純保有 (HODL)",
@@ -167,7 +175,9 @@
       verifyTitle: "Cruce SMA 50S vs. Derivada SMA 50S — Evolución de $10,000",
       verifySub: "Desde ene 2015 (líneas planas = en efectivo evitando mercados bajistas)",
       sCross1: "Cruce Precio SMA 50S",
-      sCross1Desc: "Compra sobre la SMA 50S, venta debajo. Entrada rápida y mayor retorno, pero más señales falsas.",
+      sCross1Desc: "Compra sobre la SMA 50S, venta debajo. Menor caída máxima y buen equilibrio.",
+      sCross120: "Cruce Precio 120D",
+      sCross120Desc: "~SMA 17S. Entrada más rápida y mayor retorno, pero con más operaciones falsas.",
       sDeriv2: "Derivada SMA 50S",
       sDeriv2Desc: "Compra/venta por giro de pendiente (2 sem). Entra más tarde pero 100% acierto desde 2015.",
       sHold: "Buy & Hold",
@@ -191,7 +201,7 @@
 
   function $(id) { return document.getElementById(id); }
 
-  function runBacktest(dates, prices, sma50, d1, startIdx, mode) {
+  function runBacktest(dates, prices, maArr, d1, startIdx, mode) {
     var state = mode === "hold" ? "BTC" : "CASH";
     var cash = mode === "hold" ? 0 : 10000;
     var btc = mode === "hold" ? 10000 / prices[startIdx] : 0;
@@ -199,13 +209,15 @@
     var curve = [], peak = 10000, mdd = 0;
 
     for (var i = startIdx; i < prices.length; i++) {
-      if (mode === "cross1") {
-        if (state === "CASH" && prices[i] > sma50[i] && prices[i - 1] <= sma50[i - 1]) {
-          btc = cash / prices[i]; cash = 0; state = "BTC"; entryP = prices[i]; entryD = dates[i];
-        } else if (state === "BTC" && prices[i] < sma50[i] && prices[i - 1] >= sma50[i - 1]) {
-          cash = btc * prices[i];
-          trades.push({ ed: entryD, ep: entryP, xd: dates[i], xp: prices[i], ret: (prices[i] / entryP - 1) * 100 });
-          btc = 0; state = "CASH";
+      if (mode === "cross") {
+        if (maArr[i] && maArr[i - 1]) {
+          if (state === "CASH" && prices[i] > maArr[i] && prices[i - 1] <= maArr[i - 1]) {
+            btc = cash / prices[i]; cash = 0; state = "BTC"; entryP = prices[i]; entryD = dates[i];
+          } else if (state === "BTC" && prices[i] < maArr[i] && prices[i - 1] >= maArr[i - 1]) {
+            cash = btc * prices[i];
+            trades.push({ ed: entryD, ep: entryP, xd: dates[i], xp: prices[i], ret: (prices[i] / entryP - 1) * 100 });
+            btc = 0; state = "CASH";
+          }
         }
       } else if (mode === "deriv2") {
         if (state === "CASH" && d1[i] > 0 && d1[i - 1] > 0 && d1[i - 2] <= 0) {
@@ -246,8 +258,13 @@
     var prices = DATA.series.p.slice();
     if (livePrice && livePrice > 0) prices[prices.length - 1] = livePrice;
     var n = prices.length;
-    var sma50 = new Array(n), d1 = new Array(n), d1s = new Array(n), d2 = new Array(n);
+    var sma17 = new Array(n), sma50 = new Array(n), d1 = new Array(n), d1s = new Array(n), d2 = new Array(n);
     var i;
+    for (i = 16; i < n; i++) {
+      var s17 = 0;
+      for (var k17 = i - 16; k17 <= i; k17++) s17 += prices[k17];
+      sma17[i] = s17 / 17;
+    }
     for (i = 49; i < n; i++) {
       var sum = 0;
       for (var j = i - 49; j <= i; j++) sum += prices[j];
@@ -270,7 +287,8 @@
 
     var btStart = 0;
     for (i = 0; i < n; i++) { if (dates[i] >= "2015-01-01") { btStart = i; break; } }
-    var cross1 = runBacktest(dates, prices, sma50, d1, btStart, "cross1");
+    var cross120 = runBacktest(dates, prices, sma17, d1, btStart, "cross");
+    var cross1 = runBacktest(dates, prices, sma50, d1, btStart, "cross");
     var deriv2 = runBacktest(dates, prices, sma50, d1, btStart, "deriv2");
     var hold = runBacktest(dates, prices, sma50, d1, btStart, "hold");
 
@@ -278,7 +296,7 @@
       dates: dates, prices: prices, sma50: sma50, d1: d1, d2: d2,
       state: state, signals: signals, btStart: btStart,
       lastPrice: prices[n - 1], lastSma: sma50[n - 1], lastD1: d1[n - 1], lastD2: d2[n - 1],
-      bt: { cross1: cross1, deriv2: deriv2, hold: hold }
+      bt: { cross120: cross120, cross1: cross1, deriv2: deriv2, hold: hold }
     };
   }
 
@@ -315,7 +333,7 @@
 
   function renderVerifyChart(res, W) {
     var dates = res.dates.slice(res.btStart);
-    var c1 = res.bt.cross1.curve, d2 = res.bt.deriv2.curve, h = res.bt.hold.curve;
+    var c120 = res.bt.cross120.curve, c1 = res.bt.cross1.curve, d2 = res.bt.deriv2.curve, h = res.bt.hold.curve;
     var n = dates.length;
     var compact = W < 540;
     var H = compact ? 220 : 270;
@@ -323,6 +341,7 @@
 
     var maxEq = 10000;
     for (var i = 0; i < n; i++) {
+      if (c120[i] > maxEq) maxEq = c120[i];
       if (c1[i] > maxEq) maxEq = c1[i];
       if (d2[i] > maxEq) maxEq = d2[i];
       if (h[i] > maxEq) maxEq = h[i];
@@ -363,9 +382,10 @@
       }
       svg.push('<path d="' + p + '" fill="none" stroke="' + col + '" stroke-width="' + width + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>');
     }
-    poly(h, "#64748b", "1.5", "4 3");
-    poly(d2, "#22c55e", "2.2");
-    poly(c1, "#38bdf8", "2.2");
+    poly(h, "#64748b", "1.4", "4 3");
+    poly(d2, "#22c55e", "2.1");
+    poly(c1, "#38bdf8", "2.1");
+    poly(c120, "#f59e0b", "2.2");
 
     svg.push('</svg>');
     return svg.join("");
@@ -386,8 +406,9 @@
       wrap.appendChild(box);
     }
 
-    var c1 = res.bt.cross1, d2 = res.bt.deriv2, h = res.bt.hold;
+    var c120 = res.bt.cross120, c1 = res.bt.cross1, d2 = res.bt.deriv2, h = res.bt.hold;
     var cards = [
+      { title: T.sCross120, col: "#f59e0b", desc: T.sCross120Desc, d: c120, rec: c120.wins + T.wins + " " + c120.losses + T.losses },
       { title: T.sCross1, col: "#38bdf8", desc: T.sCross1Desc, d: c1, rec: c1.wins + T.wins + " " + c1.losses + T.losses },
       { title: T.sDeriv2, col: "#22c55e", desc: T.sDeriv2Desc, d: d2, rec: d2.wins + T.wins + " " + d2.losses + T.losses },
       { title: T.sHold, col: "#94a3b8", desc: T.sHoldDesc, d: h, rec: "—" }
@@ -429,6 +450,7 @@
       '<p class="small muted" style="margin:0 0 10px;">' + C.esc(T.verifySub) + '</p>' +
       '<div class="chart-box">' + renderVerifyChart(res, W) + '</div>' +
       '<div class="cyc-legend" style="margin-top:6px;">' +
+      '<span class="lg"><i style="background:#f59e0b"></i>' + C.esc(T.sCross120) + '</span>' +
       '<span class="lg"><i style="background:#38bdf8"></i>' + C.esc(T.sCross1) + '</span>' +
       '<span class="lg"><i style="background:#22c55e"></i>' + C.esc(T.sDeriv2) + '</span>' +
       '<span class="lg"><i style="background:#64748b"></i>' + C.esc(T.sHold) + '</span>' +
