@@ -41,7 +41,7 @@
   "description": "The eight 2027 FOMC meetings and twelve CPI release dates converted to Korean time, with statement and press-conference times, daylight-saving notes and a short pre/post-release checklist.",
   "inLanguage": "en-US",
   "datePublished": "2026-12-11",
-  "dateModified": "2026-12-11",
+  "dateModified": "2026-12-18",
   "author": {
     "@type": "Person",
     "name": "Kim Chiyong",
@@ -78,6 +78,40 @@
       "position": 3,
       "name": "2027 FOMC and CPI calendar in Korean time",
       "item": "https://www.bitcyclelab.com/en/guides/2027-fomc-cpi-calendar.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many FOMC meetings are there in 2027?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Eight. The 26-27 October meeting discusses policy strategy without a rate decision, which leaves seven meetings with decisions. The Summary of Economic Projections is published in March, June, September and November." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is US CPI always released at 22:30 Korean time?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The release is fixed at 8:30 a.m. Eastern, which is 22:30 KST in winter and 21:30 KST in summer. In 2027 US daylight saving runs from 14 March to 7 November, and releases fall 30 minutes earlier inside that window." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a good inflation print send bitcoin up?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Not reliably. Rate and inflation releases often move price against the headline, depending on what was already priced in. This site does not forecast the direction of a release; it re-reads the same indicators afterwards." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I stay out of the market on FOMC release days?",
+      "acceptedAnswer": { "@type": "Answer", "text": "For rules that trade frequently, standing aside is reasonable. For long-horizon accumulation or cycle-based staged buying, one release is rarely a reason to change anything. Decide the rule in advance and follow it on the day." }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if the FOMC or CPI schedule changes?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The Fed and the Bureau of Labor Statistics do revise schedules. Meeting dates remain provisional until confirmed at the previous meeting, and government shutdowns have delayed releases before. Check the official calendars before a release." }
     }
   ]
 }
@@ -121,7 +155,7 @@
             <time datetime="2026-12-11">11 December 2026</time><span>·</span>
             <span>About 8 minutes</span>
           </div>
-          <p class="article-updated">Last updated: 2026-12-11</p>
+          <p class="article-updated">Last updated: 2026-12-18</p>
           <p class="article-note-line">For information only — not a solicitation to buy or sell any asset.</p>
         </header>
 
@@ -227,6 +261,79 @@
 
 
 
+          <h2 id="baseline">7. A baseline for judging whether a release day was big</h2>
+          <p>
+            Knowing the release time does not tell you the direction. It does let you judge whether a day's move was
+            <strong>large by normal standards</strong>, and that can be measured. The figures below come from the 1,095 daily
+            bitcoin candles this site holds (15 December 2023 to 13 December 2026). Use them as a ruler when a release night
+            feels violent.
+          </p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">Intraday range distribution across 1,095 daily bitcoin candles</caption>
+              <thead><tr><th scope="col">Measure</th><th scope="col">Value</th><th scope="col">Meaning</th></tr></thead>
+              <tbody>
+                <tr><td>Median intraday range</td><td>3.2%</td><td>(High - low) / open. The size of an ordinary day</td></tr>
+                <tr><td>Average intraday range</td><td>3.7%</td><td>Big days pull the average above the median</td></tr>
+                <tr><td>90th percentile</td><td>6.5%</td><td>Above this, the day sits in the top 10% of three years</td></tr>
+                <tr><td>Largest day</td><td>22.0%</td><td>The biggest single day in the sample</td></tr>
+                <tr><td>Days above 5%</td><td>226 (20.6%)</td><td>Roughly one day in five</td></tr>
+                <tr><td>Median absolute close-to-open move</td><td>1.2%</td><td>How far the close moved from the open</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">Computed from Binance BTCUSDT daily candles. A different window or exchange will shift these numbers slightly.</div>
+          </div>
+          <p>
+            In practice: if price moves more than <strong>4%</strong> in the 30 minutes after a CPI release (21:30 or 22:30 KST),
+            it was clearly a large day, and above <strong>6.5%</strong> it belongs to the top 10%. A 1-2% move on a release day is
+            an ordinary day. Drawing that line keeps you from abandoning a rule because of a headline, or changing it on a day
+            that was never unusual.
+          </p>
+          <div class="callout callout-accent">
+            <h3>Putting it next to this cycle</h3>
+            <p>
+              This cycle fell <strong>-67.6%</strong> over <strong>425 days</strong> from the <strong>6 October 2025 high of
+              $126,080</strong> to the <strong>5 December 2026 low of $40,832</strong>. In that kind of market a single macro
+              release tends to add volatility at an already depressed price rather than reverse the trend. That is why the
+              <a href="/en/bottom.html#bottom-score">bottom score</a> and the <a href="/en/peak.html">overheat score</a>
+              pointing the same way matters more than the headline itself.
+            </p>
+          </div>
+
+          <h2 id="checklist">8. Release-day checklist</h2>
+          <ol>
+            <li><strong>Recheck the time.</strong> Korean time shifts by an hour with US daylight saving (14 March to 7 November 2027).</li>
+            <li><strong>Cut order size 30 minutes before.</strong> Thin books make market orders fill at worse prices.</li>
+            <li><strong>Only record the first 10 minutes.</strong> Initial reactions often reverse; do not change rules inside that window.</li>
+            <li><strong>Compare the 30-minute move with the baseline.</strong> Judge the day against 4% and 6.5%.</li>
+            <li><strong>Check the rate path and the dollar the next day.</strong> See whether the dot plot and rate futures moved with the <a href="/en/guides/dxy-bitcoin.html">dollar index</a>.</li>
+            <li><strong>Write down three numbers.</strong> Price before the release, 30 minutes after, and the next day's close.</li>
+          </ol>
+
+          <h2 id="faq">9. Frequently asked questions</h2>
+          <div class="faq-block">
+            <div class="faq-item">
+              <h3>How many FOMC meetings are there in 2027?</h3>
+              <p>Eight. The 26-27 October meeting discusses policy strategy without a rate decision, which leaves seven meetings with decisions. The Summary of Economic Projections is published in March, June, September and November.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Is CPI always released at 22:30 Korean time?</h3>
+              <p>No. The release is fixed at 8:30 a.m. Eastern, which is 22:30 KST in winter and 21:30 KST in summer. In 2027 US daylight saving runs from 14 March to 7 November, and releases fall 30 minutes earlier inside that window.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Does a good inflation print send bitcoin up?</h3>
+              <p>Not reliably. Rate and inflation releases often move price against the headline, depending on what was already priced in. This site does not forecast the direction of a release; it re-reads the same indicators afterwards.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Should I stay out of the market on release days?</h3>
+              <p>For rules that trade frequently, standing aside is reasonable. For long-horizon accumulation or cycle-based staged buying, one release is rarely a reason to change anything. Decide the rule in advance and follow it on the day.</p>
+            </div>
+            <div class="faq-item">
+              <h3>What if a schedule changes?</h3>
+              <p>The Fed and the Bureau of Labor Statistics do revise schedules. Meeting dates remain provisional until confirmed at the previous meeting, and government shutdowns have delayed releases before. Check the official calendars before a release.</p>
+            </div>
+          </div>
+
           <h2 id="sources">Primary sources</h2>
           <ul class="small">
             <li><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener">Federal Reserve — FOMC meeting calendar (2027, revised 12 November 2026)</a></li>
@@ -235,7 +342,7 @@
           </ul>
           <p class="small muted">Dates were checked against those sources on 11 December 2026 and are updated here if the Fed or BLS changes them.</p>
 
-          <p class="article-foot-meta"><span class="upd">Last updated: 2026-12-11</span><span>For information only — not a solicitation to buy or sell any asset.</span></p>
+          <p class="article-foot-meta"><span class="upd">Last updated: 2026-12-18</span><span>For information only — not a solicitation to buy or sell any asset.</span></p>
 
           <div class="disclaimer-box">
             <strong>Not investment advice</strong> — this article is for information only and is not a solicitation to buy or sell any asset.
@@ -264,7 +371,10 @@
             <li><a href="#cpi">4. 2027 CPI</a></li>
             <li><a href="#use">5. Around a release</a></li>
             <li><a href="#limits">6. Limits</a></li>
-            <li><a href="#sources">7. Sources</a></li>
+            <li><a href="#baseline">7. Volatility baseline</a></li>
+            <li><a href="#checklist">8. Release-day checklist</a></li>
+            <li><a href="#faq">9. Frequently asked</a></li>
+            <li><a href="#sources">Sources</a></li>
           </ul>
         </nav>
         <div class="cta-box">

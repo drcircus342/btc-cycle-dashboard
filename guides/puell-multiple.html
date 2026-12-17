@@ -41,7 +41,7 @@
   "description": "퓨엘 멀티플의 계산 원리, 0.5 이하 항복 구간과 4 이상 과열 구간의 의미, 반감기 이후 지표가 왜곡되는 이유와 한계를 비트코인 채굴 경제로 설명합니다.",
   "inLanguage": "ko-KR",
   "datePublished": "2026-12-08",
-  "dateModified": "2026-12-08",
+  "dateModified": "2026-12-18",
   "author": { "@type": "Person", "name": "김치용", "url": "https://www.bitcyclelab.com/about.html", "jobTitle": "비트사이클 운영자" },
   "publisher": { "@type": "Organization", "name": "비트사이클" },
   "mainEntityOfPage": "https://www.bitcyclelab.com/guides/puell-multiple.html"
@@ -70,6 +70,35 @@
       "position": 3,
       "name": "퓨엘 멀티플 계산법과 채굴자 항복 구간",
       "item": "https://www.bitcyclelab.com/guides/puell-multiple.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko-KR",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "퓨엘 멀티플이 0.5 아래면 무조건 바닥인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 0.5 아래는 채굴자가 버티기 어려워지는 구간이라는 뜻이고, 그 구간에서 가격이 더 빠지는 사례가 있었습니다. 항복선 아래에서 30~40% 추가 하락한 뒤에 바닥이 만들어진 적도 있습니다. 값보다 중요한 것은 그 구간에 머문 기간과 해시레이트·난이도의 방향입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "반감기 직후 값이 왜 이상하게 보이나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "분자가 반으로 줄고 분모인 365일 평균은 천천히 따라오기 때문입니다. 반감기 직후 몇 달은 실제 수익성이 그대로여도 값이 낮게 찍힙니다. 반대로 1년이 지나면 평균이 낮아진 상태로 고정되어 같은 가격에서도 값이 예전보다 높게 나올 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "사이트마다 값이 다른 이유는 무엇인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "거래 수수료를 매출에 포함하는지, 어느 거래소 가격을 쓰는지, 발행량을 이론값으로 쓰는지 실제 블록 데이터로 쓰는지가 다르기 때문입니다. 차이가 크지 않아 보여도 0.5 같은 경계값 근처에서는 해석이 갈릴 수 있으니 한 제공처의 값을 꾸준히 보는 편이 좋습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "2026년 12월 기준 퓨엘 멀티플 값은 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년 12월 8일 기준 0.60입니다. 채굴자 하루 매출 21,492,268달러를 직전 365일 평균 35,600,454달러로 나눈 값입니다. 항복선 0.5까지는 매출이 약 17퍼센트 더 줄어야 합니다." }
     }
   ]
 }
@@ -113,7 +142,7 @@
             <time datetime="2026-12-08">2026년 12월 8일</time><span>·</span>
             <span>읽는 시간 약 8분</span>
           </div>
-          <p class="article-updated">최종 업데이트: 2026-12-08</p>
+          <p class="article-updated">최종 업데이트: 2026-12-18</p>
           <p class="article-note-line">이 글은 정보 제공·교육 목적이며 특정 자산의 매수·매도 권유가 아닙니다.</p>
         </header>
 
@@ -243,7 +272,75 @@
             확인한 값과 출처를 메모해 두면 사이클마다 나만의 기준을 쌓을 수 있습니다.
           </p>
 
-          <p class="article-foot-meta"><span class="upd">최종 업데이트: 2026-12-08</span><span>이 글은 정보 제공·교육 목적이며 특정 자산의 매수·매도 권유가 아닙니다.</span></p>
+          <h2 id="calc">8. 실제 값으로 계산해 보기 — 2026년 12월</h2>
+          <p>
+            말로만 이해하면 남는 게 없습니다. 아래는 이 사이트가 받은 실제 값으로 직접 나눠 본 계산입니다.
+            퓨엘 멀티플은 <strong>채굴자의 하루 매출을 직전 365일 평균으로 나눈 값</strong>이므로, 분자와 분모만 있으면 계산기가 필요 없습니다.
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="visually-hidden">2026년 12월 8일 기준 퓨엘 멀티플 계산</caption>
+              <thead>
+                <tr><th scope="col">항목</th><th scope="col">값</th><th scope="col">설명</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>채굴자 일일 매출 (분자)</td><td>$21,492,268</td><td>블록 보상 + 수수료를 그날 가격으로 환산</td></tr>
+                <tr><td>직전 365일 평균 (분모)</td><td>$35,600,454</td><td>같은 값의 1년 이동평균</td></tr>
+                <tr><td><strong>퓨엘 멀티플</strong></td><td><strong>0.60</strong></td><td>21,492,268 ÷ 35,600,454 = 0.604</td></tr>
+                <tr><td>항복선(0.5)까지</td><td>$17,800,227</td><td>매출이 지금보다 약 17% 더 줄어야 하는 자리</td></tr>
+                <tr><td>중립(1.0)까지</td><td>$35,600,454</td><td>매출이 지금보다 약 66% 늘어야 하는 자리</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">2026-12-08 기준 CoinMetrics·blockchain.info 값입니다. 같은 지표도 제공처에 따라 수수료 포함 여부가 달라 값이 조금씩 다릅니다.</div>
+          </div>
+          <p>
+            숫자가 말하는 것은 분명합니다. 지금은 <strong>항복선(0.5)과 중립(1.0) 사이의 아래쪽</strong>,
+            즉 채굴자 수익성이 평소의 60% 수준인 자리입니다. 항복선까지는 매출이 17% 더 줄어야 하므로
+            &ldquo;이미 항복했다&rdquo;고 말할 단계는 아닙니다.
+          </p>
+          <p>
+            다만 이 0.60을 과거 사이클의 0.60과 같은 무게로 읽으면 안 됩니다. 4차 반감기(2024년 4월 20일) 이후
+            블록 당 보상은 3.125 BTC로 줄었고, 2026년 12월 15일 기준으로 약 <strong>518일 뒤인 2028년 5월 16일</strong>에
+            다시 1.5625 BTC로 절반이 됩니다. 발행량이 반으로 줄면 분자가 먼저 낮아지고 분모(365일 평균)가 1년에 걸쳐
+            따라오기 때문에, <strong>다음 반감기 직후에는 같은 가격에서도 값이 낮게 찍히는 구간</strong>이 생깁니다.
+            그 구간의 낮은 값을 &ldquo;채굴자 항복&rdquo;으로 오해하지 않으려면, 반감기 날짜를 함께 메모해 두어야 합니다.
+          </p>
+
+          <h2 id="checklist">9. 활용 체크리스트</h2>
+          <ol>
+            <li><strong>기준일을 먼저 본다</strong> — 퓨엘 멀티플은 하루 단위로 움직입니다. 확인한 날짜와 출처를 함께 적습니다.</li>
+            <li><strong>분자·분모를 같이 본다</strong> — 값이 0.5 아래라도 매출과 365일 평균이 모두 줄고 있는지, 매출만 줄었는지에 따라 해석이 달라집니다.</li>
+            <li><strong>반감기 전후 6개월은 따로 표시한다</strong> — 발행량이 바뀐 구간은 과거 기준값을 그대로 적용하지 않습니다.</li>
+            <li><strong>해시레이트·난이도를 같이 본다</strong> — 매출이 줄어도 해시레이트가 버티면 항복이 아직 아니고, 해시레이트가 빠지면 실제 이탈이 진행 중입니다. <a href="/bottom.html#bottom-score">저점 점수판</a>에 두 값이 함께 있습니다.</li>
+            <li><strong>ETF 자금 흐름과 같이 본다</strong> — 지금 공급의 큰축은 채굴자가 아니라 ETF입니다. 순유입 전환 여부를 함께 확인합니다.</li>
+          </ol>
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="/bottom.html#bottom-score">해시레이트·난이도 지금 값 →</a>
+            <a class="btn btn-sm btn-ghost" href="/guides/pi-cycle-bottom.html">파이 사이클 바텀 해설 →</a>
+            <a class="btn btn-sm btn-ghost" href="/halving.html">반감기 D-day 확인 →</a>
+          </div>
+
+          <h2 id="faq">10. 자주 묻는 질문</h2>
+          <div class="faq-block">
+            <div class="faq-item">
+              <h3>퓨엘 멀티플이 0.5 아래면 무조건 바닥인가요?</h3>
+              <p>아닙니다. 0.5 아래는 &ldquo;채굴자가 버티기 어려워지는 구간&rdquo;이라는 뜻이고, 그 구간에서 가격이 더 빠지는 사례가 있었습니다. 항복선 아래에서 30~40% 추가 하락한 뒤에 바닥이 만들어진 적도 있습니다. 값보다 중요한 것은 그 구간에 머문 기간과 해시레이트·난이도의 방향입니다.</p>
+            </div>
+            <div class="faq-item">
+              <h3>반감기 직후 값이 왜 이상하게 보이나요?</h3>
+              <p>분자가 반으로 줄고 분모(365일 평균)는 천천히 따라오기 때문입니다. 반감기 직후 몇 달은 실제 수익성이 그대로여도 값이 낮게 찍힙니다. 반대로 1년이 지나면 평균이 낮아진 상태로 고정되어, 같은 가격에서도 값이 예전보다 높게 나올 수 있습니다.</p>
+            </div>
+            <div class="faq-item">
+              <h3>사이트마다 값이 다른 이유는 무엇인가요?</h3>
+              <p>세 가지가 다릅니다. ① 거래 수수료를 매출에 포함하는지, ② 어느 거래소 가격을 쓰는지, ③ 발행량을 이론값(3.125 BTC)으로 쓰는지 실제 블록 데이터로 쓰는지입니다. 차이가 크지 않아 보여도 0.5 같은 경계값 근처에서는 해석이 갈릴 수 있으니, 한 제공처의 값을 꾸준히 보는 편이 좋습니다.</p>
+            </div>
+            <div class="faq-item">
+              <h3>지금(2026년 12월) 값은 얼마인가요?</h3>
+              <p>2026년 12월 8일 기준 0.60입니다. 채굴자 하루 매출 $21,492,268을 직전 365일 평균 $35,600,454로 나눈 값입니다. 항복선 0.5까지는 매출이 약 17% 더 줄어야 합니다. 이 사이트는 6시간마다 값을 갱신하고 <a href="/bottom.html#bottom-score">저점 점수판</a>과 <a href="/peak.html">과열 점수</a> 양쪽에 같은 값을 넣습니다.</p>
+            </div>
+          </div>
+
+          <p class="article-foot-meta"><span class="upd">최종 업데이트: 2026-12-18</span><span>이 글은 정보 제공·교육 목적이며 특정 자산의 매수·매도 권유가 아닙니다.</span></p>
 
           <div class="disclaimer-box">
             <strong>투자 유의</strong> — 이 글은 정보 제공 목적이며 투자 권유가 아닙니다.
@@ -273,6 +370,9 @@
             <li><a href="#where">5. 확인하는 곳</a></li>
             <li><a href="#limits">6. 한계</a></li>
             <li><a href="#summary">7. 정리</a></li>
+            <li><a href="#calc">8. 실제 값으로 계산</a></li>
+            <li><a href="#checklist">9. 활용 체크리스트</a></li>
+            <li><a href="#faq">10. 자주 묻는 질문</a></li>
           </ul>
         </nav>
         <div class="cta-box">

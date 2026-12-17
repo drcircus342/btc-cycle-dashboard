@@ -41,7 +41,7 @@
   "description": "파이 사이클 바텀은 150일 지수이동평균(EMA)이 471일 단순이동평균(SMA)×0.745 아래로 내려갈 때를 바닥 신호로 봅니다. 계산 구조, 과거 신호, 과최적화와 후행성 같은 한계를 정리했습니다.",
   "inLanguage": "ko-KR",
   "datePublished": "2026-12-08",
-  "dateModified": "2026-12-08",
+  "dateModified": "2026-12-18",
   "author": { "@type": "Person", "name": "김치용", "url": "https://www.bitcyclelab.com/about.html", "jobTitle": "비트사이클 운영자" },
   "publisher": { "@type": "Organization", "name": "비트사이클" },
   "mainEntityOfPage": "https://www.bitcyclelab.com/guides/pi-cycle-bottom.html"
@@ -70,6 +70,35 @@
       "position": 3,
       "name": "파이 사이클 바텀 계산법과 한계",
       "item": "https://www.bitcyclelab.com/guides/pi-cycle-bottom.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko-KR",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "파이 사이클 바텀 신호가 뜨면 바로 사야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 두 선 모두 수백 일의 평균이라 신호는 이미 하락이 상당히 진행된 뒤에 나옵니다. 2022년처럼 교차가 실제 최저점과 시차를 두고 나타난 사례가 있고, 신호 뒤에도 가격이 더 빠지는 구간이 있었습니다. 신호는 깊은 하락이었다는 확인으로 쓰고, 매수는 분할 규칙과 함께 정하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "파이 사이클 톱과 바텀은 서로 반대 지표인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "반대 방향을 보는 지표이지만 대칭은 아닙니다. 톱은 111일 SMA가 350일 SMA의 2배를 위로 통과할 때, 바텀은 150일 EMA가 471일 SMA×0.745 아래로 내려갈 때입니다. 바텀은 톱의 조합을 뒤집어 보는 시도에서 출발했지만 2015·2018년 저점에 맞추려고 기간과 배수를 바꿨기 때문에 두 지표를 한 값으로 환산해 비교할 수 없습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "471일과 0.745는 어떤 근거로 정해졌나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "471일은 150 곱하기 원주율(약 3.14)에서 온 값이고, 0.745는 이론식이 아니라 과거 저점에 선이 닿도록 역산한 배수입니다. 자연 법칙이나 검증된 상수가 아니므로 시장 구조가 바뀌면 두 값이 그대로 유효하다고 볼 근거도 없습니다. 실제 계산에서도 0.745를 곱한 471일선과 비교해야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "교차가 뜨지 않은 채 저점이 지나간 적도 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "있습니다. 하락이 짧거나 471일 평균이 아직 높은 상태에서 반등하면 두 선이 만나지 않습니다. 반대로 긴 횡보에서는 가격이 크게 빠지지 않아도 평균이 내려오며 간격이 좁혀집니다. 그래서 이 지표가 켜지지 않았다는 사실만으로 바닥이 아니라고 단정할 수 없고, 켜졌다는 사실만으로 바닥이라고 단정할 수도 없습니다." }
     }
   ]
 }
@@ -113,7 +142,7 @@
             <time datetime="2026-12-08">2026년 12월 8일</time><span>·</span>
             <span>읽는 시간 약 7분</span>
           </div>
-          <p class="article-updated">최종 업데이트: 2026-12-08</p>
+          <p class="article-updated">최종 업데이트: 2026-12-18</p>
           <p class="article-note-line">이 글은 정보 제공·교육 목적이며 특정 자산의 매수·매도 권유가 아닙니다.</p>
         </header>
 
@@ -234,7 +263,84 @@
             신호가 발생한 날짜와 그때의 가격을 메모해 두면 다음 사이클에서 좋은 자료가 됩니다.
           </p>
 
-          <p class="article-foot-meta"><span class="upd">최종 업데이트: 2026-12-08</span><span>이 글은 정보 제공·교육 목적이며 특정 자산의 매수·매도 권유가 아닙니다.</span></p>
+          <h2 id="cycle">7. 이번 사이클에 대입하면 — 2025년 고점, 2026년 저점</h2>
+          <p>
+            이 사이트가 쓰는 이번 사이클 기준값은 <strong>2025년 10월 6일 고점 $126,080</strong>과
+            <strong>2026년 12월 5일 장중 저점 $40,832</strong>입니다. 고점에서 저점까지 <strong>-67.6%</strong>,
+            <strong>425일</strong>이 걸렸습니다. 역대 약세장의 낙폭(-75~-87%)보다 얕았고, 2018년 약세장(약 1년)보다 길었습니다.
+            파이 사이클 바텀에서 중요한 것은 교차가 났는지 여부만이 아니라,
+            <strong>교차가 났을 때 가격이 이미 어디까지 내려와 있었는지</strong>입니다.
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="visually-hidden">2026년 12월 15일 종가 기준 사이클 지표</caption>
+              <thead>
+                <tr><th scope="col">지표</th><th scope="col">2026.12.15 종가 기준</th><th scope="col">지금 읽는 법</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>가격</td><td>$44,323</td><td>이번 사이클 저점 $40,832에서 약 8% 위</td></tr>
+                <tr><td>200주선(1,400일) 대비</td><td>0.65배</td><td>장기 평균 아래 — 과거 저점 구간에서 자주 관측된 값</td></tr>
+                <tr><td>MVRV Z-Score</td><td>-0.21</td><td>0 아래 — 시장 전체가 평균 매입가보다 싸다</td></tr>
+                <tr><td>MVRV</td><td>0.88</td><td>시가총액이 실현시가총액보다 작다</td></tr>
+                <tr><td>퓨엘 멀티플</td><td>0.60 (2026.12.08)</td><td>항복선 0.5 위 — 채굴자 압박은 진행 중</td></tr>
+                <tr><td>파이 사이클 톱 스프레드</td><td>-49.6%</td><td>111일선이 350일선×2보다 49.6% 아래 — 고점 신호와 거리가 멀다</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">값은 CoinMetrics 일별 종가로 계산하고 6시간마다 갱신합니다. 위 표는 2026-12-15 종가 스냅숏입니다.</div>
+          </div>
+          <p>
+            여기서 한 가지를 분명히 해 두겠습니다. 위 표의 <strong>파이 사이클 톱</strong>은 고점 지표이고,
+            이 글에서 다루는 <strong>파이 사이클 바텀</strong>은 다른 조합(150일 EMA 대 471일 SMA×0.745)입니다.
+            이름만 같을 뿐 서로를 뒤집은 값이 아니므로, 톱 스프레드가 -49.6%라는 사실로 바텀 교차가 났다고 말할 수 없습니다.
+            바텀 쪽 교차 여부는 <a href="/bottom.html#bottom-score">저점 체크리스트</a>에서 두 선의 위치로 확인하고,
+            교차가 확인된 날의 날짜·가격·다른 지표 값을 함께 적어 두세요.
+          </p>
+          <div class="callout callout-accent">
+            <h3>이번 사이클에서 특히 조심할 부분</h3>
+            <p>
+              이번 저점은 <strong>425일 만에 -67.6%</strong>로, 역대 약세장보다 얕고 길게 만들어졌습니다.
+              하락이 오래 이어지면 471일 평균이 가격을 따라 내려오면서 두 선의 간격이 좁혀지고,
+              같은 가격에서도 교차가 늦게 뜨거나 뜨지 않을 수 있습니다.
+              <strong>깊이보다 속도가 느린 하락</strong>에서는 이 지표의 신호가 약해진다는 뜻이므로,
+              교차가 뜨지 않았다는 사실을 &ldquo;바닥이 아니다&rdquo;로 읽지 않는 편이 좋습니다.
+            </p>
+          </div>
+
+          <h2 id="checklist">8. 활용 체크리스트</h2>
+          <ol>
+            <li><strong>두 선의 위치부터 확인한다</strong> — 150일 EMA와 471일 SMA에 0.745를 곱한 값을 비교합니다. 0.745를 곱하지 않은 원래 471일선과 비교하면 판단이 뒤집힙니다.</li>
+            <li><strong>값이 아니라 방향을 본다</strong> — 가격이 반등해 빠른 선이 다시 긴 선 위로 올라서는지, 간격이 더 벌어지는지 확인합니다.</li>
+            <li><strong>다른 지표와 같은 주에 켜졌는지 본다</strong> — 200주선 배수 1배 이하, MVRV Z 0 이하, 퓨엘 멀티플 0.5 이하가 비슷한 시기에 나왔는지 봅니다.</li>
+            <li><strong>날짜와 가격을 기록한다</strong> — 교차일, 그날 종가, 고점 대비 낙폭을 적어 두면 다음 사이클에서 실제 시차를 내 데이터로 확인할 수 있습니다.</li>
+            <li><strong>매수는 분할로 정해 둔다</strong> — 신호 뒤에도 추가 하락이 있었던 사례가 있으므로, 한 번에 전액보다 세 번 이상 나눠 담는 규칙을 미리 정합니다.</li>
+          </ol>
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="/bottom.html#bottom-score">저점 유사도 점수 확인 →</a>
+            <a class="btn btn-sm btn-ghost" href="/guides/puell-multiple.html">퓨엘 멀티플 해설 →</a>
+            <a class="btn btn-sm btn-ghost" href="/halving.html">반감기·4년 사이클 위치 →</a>
+          </div>
+
+          <h2 id="faq">9. 자주 묻는 질문</h2>
+          <div class="faq-block">
+            <div class="faq-item">
+              <h3>파이 사이클 바텀 신호가 뜨면 바로 사야 하나요?</h3>
+              <p>아닙니다. 두 선 모두 수백 일의 평균이라 신호는 이미 하락이 상당히 진행된 뒤에 나옵니다. 2022년처럼 교차가 실제 최저점과 시차를 두고 나타난 사례가 있고, 신호 뒤에도 가격이 더 빠지는 구간이 있었습니다. 신호는 &ldquo;깊은 하락이었다&rdquo;는 확인으로 쓰고, 매수는 분할 규칙과 함께 정하세요.</p>
+            </div>
+            <div class="faq-item">
+              <h3>파이 사이클 톱과 바텀은 서로 반대 지표인가요?</h3>
+              <p>반대 방향을 보는 지표이지만 대칭은 아닙니다. 톱은 111일 SMA가 350일 SMA의 2배를 위로 통과할 때, 바텀은 150일 EMA가 471일 SMA×0.745 아래로 내려갈 때입니다. 바텀은 톱의 조합을 뒤집어 보는 시도에서 출발했지만, 2015·2018년 저점에 맞추려고 기간과 배수를 바꿨기 때문에 두 지표를 한 값으로 환산해 비교할 수 없습니다.</p>
+            </div>
+            <div class="faq-item">
+              <h3>471일과 0.745는 어떤 근거로 정해졌나요?</h3>
+              <p>471일은 150 × π(≈3.14)에서 온 값이고, 0.745는 이론식이 아니라 과거 저점에 선이 닿도록 역산한 배수입니다. 자연 법칙이나 검증된 상수가 아니므로, 시장 구조가 바뀌면 두 값이 그대로 유효하다고 볼 근거도 없습니다. 실제 계산에서도 0.745를 곱한 471일선과 비교해야 합니다.</p>
+            </div>
+            <div class="faq-item">
+              <h3>교차가 뜨지 않은 채 저점이 지나간 적도 있나요?</h3>
+              <p>있습니다. 하락이 짧거나 471일 평균이 아직 높은 상태에서 반등하면 두 선이 만나지 않습니다. 반대로 긴 횡보에서는 가격이 크게 빠지지 않아도 평균이 내려오며 간격이 좁혀집니다. 그래서 이 지표가 켜지지 않았다는 사실만으로 바닥이 아니라고 단정할 수 없고, 켜졌다는 사실만으로 바닥이라고 단정할 수도 없습니다.</p>
+            </div>
+          </div>
+
+          <p class="article-foot-meta"><span class="upd">최종 업데이트: 2026-12-18</span><span>이 글은 정보 제공·교육 목적이며 특정 자산의 매수·매도 권유가 아닙니다.</span></p>
 
           <div class="disclaimer-box">
             <strong>투자 유의</strong> — 이 글은 정보 제공 목적이며 투자 권유가 아닙니다.
@@ -262,6 +368,9 @@
             <li><a href="#limits">4. 네 가지 한계</a></li>
             <li><a href="#where">5. 확인하는 곳</a></li>
             <li><a href="#summary">6. 정리</a></li>
+            <li><a href="#cycle">7. 이번 사이클에 대입</a></li>
+            <li><a href="#checklist">8. 활용 체크리스트</a></li>
+            <li><a href="#faq">9. 자주 묻는 질문</a></li>
           </ul>
         </nav>
         <div class="cta-box">

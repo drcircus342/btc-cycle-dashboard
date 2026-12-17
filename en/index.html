@@ -582,6 +582,23 @@
           <p class="small muted mb-0">Halving tracks show cycle length, Fear &amp; Greed shows the crowd. Even good indicators can precede a sell-off when sentiment is hot. <a href="/en/guides/halving-cycle-timing.html">Halving timing guide →</a></p>
         </div>
       </div>
+      <div class="table-wrap mt-2">
+        <table class="data">
+          <caption class="visually-hidden">Formulas and reading thresholds for the six indicators</caption>
+          <thead>
+            <tr><th scope="col">Indicator</th><th scope="col">Formula</th><th scope="col">How to read it</th><th scope="col">In this cycle</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Power law rainbow</td><td>log price = regression on days since genesis, with six bands shifted along the time axis</td><td>Below the support band is cheap against the long-term model; upper bands are overheated</td><td>The December 2026 low of $40,832 sat below the support band</td></tr>
+            <tr><td>200-week and 4-year MA</td><td>Price / 1,400-day (200-week) and 1,458-day (4-year) simple averages</td><td>Below 1x is a level frequently seen near long-term lows</td><td>It stayed below 1x for months after the high</td></tr>
+            <tr><td>Mayer Multiple</td><td>Price / 200-day simple average</td><td>Conventionally, 0.8 or less is cheap and 2.4 or more is hot</td><td>Mostly below 1x after the high</td></tr>
+            <tr><td>MVRV Z-Score</td><td>(Market cap - realised cap) / standard deviation of daily market cap</td><td>Below 0 cheap, 2-3 consider selling, 3 or more overheated</td><td>It fell below zero around the 2026 low</td></tr>
+            <tr><td>Pi Cycle Top</td><td>111-day simple average vs 350-day simple average times two</td><td>An upward cross is a top signal, and a lagging one</td><td>The last upward cross was April 2021</td></tr>
+            <tr><td>Halving tracks and Fear &amp; Greed</td><td>Price multiple by days since halving / sentiment index from 0 (extreme fear) to 100</td><td>Compare the track with past cycles and watch for sentiment extremes</td><td>Fourth halving (20 Apr 2024) still running; fifth on 16 May 2028</td></tr>
+          </tbody>
+        </table>
+        <div class="table-note">Live values appear in the tiles and charts above and refresh every six hours. This table explains formulas and thresholds, so its text does not change with the data.</div>
+      </div>
       <p class="small muted mt-2 mb-0">
         Sources: price, market cap and MVRV from the CoinMetrics Community API (free); Fear &amp; Greed from alternative.me; live quotes from CoinGecko.
         Indicators are computed on daily closes and charts sample every 7 days. Formulas are listed in <a href="/en/about.html#sources">data sources</a>.

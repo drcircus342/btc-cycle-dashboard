@@ -48,7 +48,7 @@
       "description": "How the Puell Multiple is calculated, what 0.5 capitulation and 4.0 overheat have meant, and why halvings and ETFs blur the Bitcoin miner signal.",
       "inLanguage": "en",
       "datePublished": "2026-12-08",
-      "dateModified": "2026-12-08",
+      "dateModified": "2026-12-18",
       "author": {
         "@type": "Person",
         "name": "Chiyong Kim",
@@ -94,6 +94,35 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does a Puell Multiple below 0.5 mean the bottom is in?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Below 0.5 means miner margins are becoming unbearable, and price has fallen further inside that zone before. Bottoms have formed after a further 30 to 40 percent decline below the capitulation line. What matters more than the level is how long it stays there, and which way hashrate and difficulty are moving." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the multiple look strange right after a halving?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The numerator halves at once while the 365-day denominator catches up slowly, so the reading prints low for several months even if profitability is unchanged. A year later the effect reverses: with a lower average in the denominator, the same price produces a higher multiple than before." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do different sites show different Puell Multiple values?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Whether transaction fees are counted as revenue, which exchange price is used, and whether issuance is taken as the theoretical 3.125 BTC or from actual block data. The differences look small until the reading sits near a threshold such as 0.5, so follow one provider consistently." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Puell Multiple in December 2026?",
+      "acceptedAnswer": { "@type": "Answer", "text": "0.60 as of 8 December 2026: 21,492,268 dollars of daily miner revenue divided by the 35,600,454 dollar one-year average. Revenue would need to fall about 17 percent to reach the 0.5 line." }
+    }
+  ]
+}
+</script>
 <!-- Vercel Web Analytics -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -133,7 +162,7 @@
             <time datetime="2026-12-08">8 December 2026</time><span>·</span>
             <span>About 8 minutes</span>
           </div>
-          <p class="article-updated">Last updated: 2026-12-08</p>
+          <p class="article-updated">Last updated: 2026-12-18</p>
           <p class="article-note-line">Educational reference only — not financial or investment advice.</p>
         </header>
 
@@ -272,7 +301,75 @@
             Every decision and its consequences are yours.
           </div>
 
-          <p class="article-foot-meta"><span class="upd">Last updated: 2026-12-08</span><span>Educational reference only — not financial or investment advice.</span></p>
+          <h2 id="calc">8. Worked example — December 2026</h2>
+          <p>
+            The multiple is just one number divided by another, so it can be rebuilt from two figures:
+            <strong>miner revenue on the day</strong> divided by its <strong>365-day average</strong>.
+            These are the values this site actually received.
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="visually-hidden">Puell Multiple calculation as of 8 December 2026</caption>
+              <thead>
+                <tr><th scope="col">Item</th><th scope="col">Value</th><th scope="col">What it is</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Daily miner revenue (numerator)</td><td>$21,492,268</td><td>Block subsidy plus fees, priced that day</td></tr>
+                <tr><td>365-day average (denominator)</td><td>$35,600,454</td><td>One-year moving average of the same figure</td></tr>
+                <tr><td><strong>Puell Multiple</strong></td><td><strong>0.60</strong></td><td>21,492,268 / 35,600,454 = 0.604</td></tr>
+                <tr><td>Revenue needed for 0.5</td><td>$17,800,227</td><td>About 17% lower than today</td></tr>
+                <tr><td>Revenue needed for 1.0</td><td>$35,600,454</td><td>About 66% higher than today</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">CoinMetrics and blockchain.info values as of 8 December 2026. Providers differ on whether fees are included, so values can differ slightly.</div>
+          </div>
+          <p>
+            The reading is clear: revenue is running at about 60% of its one-year average, between the 0.5 capitulation line and
+            the 1.0 neutral line. Hitting 0.5 would take another 17% decline in revenue, so this is not yet a completed capitulation.
+          </p>
+          <p>
+            The 0.60 of today should not be read with the same weight as a 0.60 from an earlier cycle. After the April 2024 halving
+            the block subsidy fell to 3.125 BTC, and it halves again to 1.5625 BTC around <strong>16 May 2028</strong> —
+            <strong>518 days</strong> from the 15 December 2026 close. The numerator drops immediately when the subsidy halves,
+            while the 365-day denominator takes a year to catch up, so a <strong>few months after every halving the multiple
+            prints artificially low</strong>. Note the halving date next to any reading you compare.
+          </p>
+
+          <h2 id="checklist">9. Checklist</h2>
+          <ol>
+            <li><strong>Check the date first.</strong> The multiple moves daily; always record the date and the provider with the value.</li>
+            <li><strong>Look at numerator and denominator together.</strong> A reading under 0.5 means something different if revenue and the average are both falling rather than revenue alone.</li>
+            <li><strong>Flag the six months around a halving.</strong> Do not apply historical thresholds to a periodic where the issuance schedule just changed.</li>
+            <li><strong>Read hashrate and difficulty alongside it.</strong> Falling revenue with resilient hashrate is not capitulation; falling hashrate is. Both are on the <a href="/en/bottom.html#bottom-score">bottom score</a>.</li>
+            <li><strong>Watch ETF flows too.</strong> Spot ETF creations and redemptions now dwarf miner selling, so check whether flows have turned positive.</li>
+          </ol>
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="/en/bottom.html#bottom-score">Hashrate and difficulty now →</a>
+            <a class="btn btn-sm btn-ghost" href="/en/guides/pi-cycle-bottom.html">Pi Cycle Bottom guide →</a>
+            <a class="btn btn-sm btn-ghost" href="/en/halving.html">Halving countdown →</a>
+          </div>
+
+          <h2 id="faq">10. Frequently asked questions</h2>
+          <div class="faq-block">
+            <div class="faq-item">
+              <h3>Does a Puell Multiple below 0.5 mean the bottom is in?</h3>
+              <p>No. Below 0.5 means miner margins are becoming unbearable, and price has fallen further inside that zone before. Bottoms have formed after a further 30-40% decline below the capitulation line. What matters more than the level is how long it stays there, and which way hashrate and difficulty are moving.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Why does the multiple look strange right after a halving?</h3>
+              <p>The numerator halves at once while the 365-day denominator catches up slowly, so the reading prints low for several months even if profitability is unchanged. A year later the effect reverses: with a lower average in the denominator, the same price produces a higher multiple than before.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Why do different sites show different values?</h3>
+              <p>Three choices differ: whether transaction fees are counted as revenue, which exchange price is used, and whether issuance is taken as the theoretical 3.125 BTC or from actual block data. The differences look small until the reading sits near a threshold such as 0.5, so follow one provider consistently.</p>
+            </div>
+            <div class="faq-item">
+              <h3>What is the value in December 2026?</h3>
+              <p>0.60 as of 8 December 2026: $21,492,268 of daily miner revenue divided by the $35,600,454 one-year average. Revenue would need to fall about 17% to reach the 0.5 line. This site refreshes the figure every six hours and feeds the same number into the <a href="/en/bottom.html#bottom-score">bottom score</a> and the <a href="/en/peak.html">overheat score</a>.</p>
+            </div>
+          </div>
+
+          <p class="article-foot-meta"><span class="upd">Last updated: 2026-12-18</span><span>Educational reference only — not financial or investment advice.</span></p>
         </div>
 
         <div class="related">
@@ -296,6 +393,9 @@
             <li><a href="#where">5. Where to check it</a></li>
             <li><a href="#limits">6. Limits and cautions</a></li>
             <li><a href="#summary">7. Summary</a></li>
+            <li><a href="#calc">8. Worked example</a></li>
+            <li><a href="#checklist">9. Checklist</a></li>
+            <li><a href="#faq">10. Frequently asked</a></li>
           </ul>
         </nav>
         <div class="cta-box">

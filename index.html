@@ -591,6 +591,23 @@
           <p class="small muted mb-0">반감기 궤적은 사이클 길이를, 공포·탐욕은 대중 심리를 봅니다. 지표가 좋아도 심리가 과열이면 조정이 먼저 올 수 있습니다. <a href="/guides/halving-cycle-timing.html">반감기 사이클 해설 →</a></p>
         </div>
       </div>
+      <div class="table-wrap mt-2">
+        <table class="data">
+          <caption class="visually-hidden">여섯 지표의 계산식과 읽는 기준</caption>
+          <thead>
+            <tr><th scope="col">지표</th><th scope="col">계산</th><th scope="col">읽는 기준</th><th scope="col">이번 사이클에서</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>파워법칙 레인보우</td><td>log 가격 = 제네시스 경과일 회귀선, 같은 선을 시간축으로 옮긴 6개 밴드</td><td>지지선(Low) 아래는 장기 모델보다 싼 자리, 위쪽 밴드는 과열</td><td>2026년 12월 저점 $40,832은 지지선 아래에 있었습니다</td></tr>
+            <tr><td>200주선 · 4년선</td><td>가격 ÷ 1,400일(200주) · 1,458일(4년) 단순이동평균</td><td>1배 아래는 장기 저점 구간에서 자주 관측된 값</td><td>고점 이후 1배를 밑돈 채 오래 머물렀습니다</td></tr>
+            <tr><td>Mayer Multiple</td><td>가격 ÷ 200일 단순이동평균</td><td>0.8 이하 저평가, 2.4 이상 과열로 읽는 관례</td><td>고점 이후 대부분 1배 아래에서 움직였습니다</td></tr>
+            <tr><td>MVRV Z-Score</td><td>(시가총액 − 실현시가총액) ÷ 일별 시가총액 표준편차</td><td>0 이하 저평가, 2~3 매도 검토, 3 이상 과열</td><td>2026년 저점 부근에서 0 아래로 내려갔습니다</td></tr>
+            <tr><td>Pi Cycle Top</td><td>111일 단순이동평균 vs 350일 단순이동평균 × 2</td><td>위로 교차하는 순간을 고점 신호로 보고, 후행성은 감안해야 함</td><td>위로 교차한 마지막 사례는 2021년 4월입니다</td></tr>
+            <tr><td>반감기 궤적 · 공포탐욕</td><td>반감기 이후 일수별 가격 배수 / 0(극단적 공포)~100(극단적 탐욕) 심리 지수</td><td>과거 사이클과 궤적 위치를 비교하고, 심리 극단을 함께 봄</td><td>4차 반감기(2024.04.20) 이후 진행 중, 5차는 2028.05.16</td></tr>
+          </tbody>
+        </table>
+        <div class="table-note">지금 값은 위 타일과 차트에 표시되고 6시간마다 갱신됩니다. 이 표는 계산식과 기준을 설명하는 부분이라 수치가 바뀌지 않습니다.</div>
+      </div>
       <p class="small muted mt-2 mb-0">
         데이터 출처: 가격·시가총액·MVRV는 CoinMetrics Community API(무료), 공포·탐욕은 alternative.me, 실시간 시세는 CoinGecko입니다.
         지표는 일별 종가로 계산하고 차트는 7일 간격으로 표본화해 그립니다. 계산식은 <a href="/about.html#sources">데이터 출처</a>와 <a href="/about.html">소개</a>에 정리했습니다.
