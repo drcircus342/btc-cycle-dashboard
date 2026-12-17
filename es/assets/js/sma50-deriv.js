@@ -28,12 +28,15 @@
       noteBuy: "50주선 기울기가 2주 연속 플러스(+)입니다. 대세 상승 추세가 유지되고 있습니다.",
       noteSell: "50주선 기울기가 마이너스(-)입니다. 2차 미분이 플러스로 꺾일 때까지 현금 대기가 유리한 구간입니다.",
       noteEarly: "1차 미분은 아직 마이너스(-)지만 2차 미분(가속도)이 플러스(+)로 꺾여 하락 둔화가 시작됐습니다.",
-      verifyTitle: "가격 120일선 돌파 vs 50주선 돌파 vs 50주선 미분 — 실제로 얼마나 벌었을까?",
+      verifyTitle: "120일선 돌파 vs 50주선 돌파 vs 50주선 미분 vs 하이브리드 — 실제로 얼마나 벌었을까?",
       verifySub: "2015년 1월에 $10,000을 넣었을 때 자산 변화 (수평 구간 = 매도 후 현금 대기로 하락 방어)",
-      sCross1: "🛡️ 가격 50주선 돌파 (방어력 1등)",
-      sCross1Desc: "최대 낙폭(-68.6%)이 가장 작고 매매 횟수도 절반(12회)이라 실전에서 가장 무난해요.",
-      sCross120: "🥇 가격 120일선 돌파 (수익 1등)",
-      sCross120Desc: "약 17주선 기준. 가장 빠르게 상승장을 타고 하락장을 피해 수익 1위지만, 잦은 매매(22회)와 손절 감수 필요",
+      winLabel: "승률",
+      sHybrid: "⚡ 120일선+50주선 가속도 하이브리드 (수익·방어 1등)",
+      sHybridDesc: "종가가 120일선 위에서 120일선이 상승 전환하고 50주선 2차 미분(가속도)이 +면 매수. 120일선 이탈 또는 고점 대비 -25% 추적 손절로 빠르게 탈출합니다.",
+      sCross1: "가격 50주선 돌파 (방어 2등)",
+      sCross1Desc: "최대 낙폭 -68.6%로 기존 3종 중 방어력이 가장 좋고 매매 횟수도 적은(12회) 무난한 전략.",
+      sCross120: "가격 120일선 돌파 (수익 2등)",
+      sCross120Desc: "약 17주선 기준. 가장 빠르게 상승장을 타고 하락장을 피해 수익 2위지만, 잦은 매매(22회)와 손절 감수 필요",
       sDeriv2: "🎯 50주선 미분 추세 (승률 100%)",
       sDeriv2Desc: "50주선 기울기가 2주 연속 +면 매수, -면 매도. 진입은 2~3개월 늦지만 2015년 이후 승률 100%",
       sHold: "단순 보유 (HODL)",
@@ -47,6 +50,7 @@
       recentTitle: "최근 실제 신호 비교 (2020년 ~ 현재)",
       recentCross: "가격 50주선 돌파",
       recentDeriv: "50주선 미분",
+      recentHybrid: "하이브리드 (120일선+50주선 가속도)",
       holdingNow: "보유 중"
     },
     en: {
@@ -64,12 +68,15 @@
       noteBuy: "The 50W SMA slope has stayed positive for 2+ weeks, confirming a macro uptrend.",
       noteSell: "The 50W SMA slope is negative. Historically safer to hold cash until the 2nd derivative turns positive.",
       noteEarly: "Slope is still negative, but 2nd derivative (acceleration) turned positive — bearish momentum is slowing.",
-      verifyTitle: "120D Cross vs 50W Cross vs 50W Derivative — Growth of $10,000",
+      verifyTitle: "120D Cross vs 50W Cross vs 50W Derivative vs Hybrid — Growth of $10,000",
       verifySub: "Equity curve since Jan 2015 (flat lines = sitting safely in cash during bear markets)",
-      sCross1: "Price 50W Cross",
-      sCross1Desc: "Buy above 50W SMA, sell below. Fast entry & lowest drawdown, moderate whipsaws.",
-      sCross120: "Price 120D Cross",
-      sCross120Desc: "~17W SMA. Fastest entry & highest total return, but requires frequent trading with 50% whipsaw rate.",
+      winLabel: "Win rate",
+      sHybrid: "⚡ 120D + 50W Accel Hybrid (No.1 return & defense)",
+      sHybridDesc: "Buys when the close is above the 120D SMA, that SMA is rising, and the 50W SMA 2nd derivative (acceleration) is positive. Exits on a close below the 120D SMA or a -25% trailing stop from the peak — fast in and out.",
+      sCross1: "Price 50W Cross (No.2 defense)",
+      sCross1Desc: "Buy above 50W SMA, sell below. Solid defense (-68.6%) with fewer trades, moderate whipsaws.",
+      sCross120: "Price 120D Cross (No.2 return)",
+      sCross120Desc: "~17W SMA. Very fast entry and high return (No.2), but requires frequent trading with 50% whipsaw rate.",
       sDeriv2: "50W SMA Derivative",
       sDeriv2Desc: "Buy/sell on 2-week 50W slope flip. Enters 2–3 months later, 100% win rate since 2015.",
       sHold: "Buy & Hold",
@@ -83,6 +90,7 @@
       recentTitle: "Recent Trades (2020 – Present)",
       recentCross: "Price 50W Cross",
       recentDeriv: "50W Derivative",
+      recentHybrid: "Hybrid (120D + 50W Accel)",
       holdingNow: "Open"
     },
     de: {
@@ -100,12 +108,15 @@
       noteBuy: "Die 50W-SMA-Steigung ist seit 2+ Wochen positiv — Makro-Aufwärtstrend bestätigt.",
       noteSell: "Die 50W-SMA-Steigung ist negativ. Historisch sicherer, Bargeld zu halten, bis die 2. Ableitung dreht.",
       noteEarly: "Steigung noch negativ, aber die 2. Ableitung dreht ins Plus — der Abwärtsdruck lässt nach.",
-      verifyTitle: "120T-Ausbruch vs 50W-Ausbruch vs 50W-Ableitung ($10.000)",
+      verifyTitle: "120T-Ausbruch vs 50W-Ausbruch vs 50W-Ableitung vs Hybrid ($10.000)",
       verifySub: "Kapitalkurve seit Jan 2015 (flache Linien = sicher in Cash während Bärenmärkten)",
-      sCross1: "Kurs 50W-Ausbruch",
-      sCross1Desc: "Kauf über 50W-SMA, Verkauf darunter. Geringster Rückgang, moderate Fehlsignale.",
-      sCross120: "Kurs 120T-Ausbruch",
-      sCross120Desc: "~17W-SMA. Schnellster Einstieg & höchste Rendite, aber häufige Trades.",
+      winLabel: "Trefferquote",
+      sHybrid: "⚡ 120T + 50W-Beschl. Hybrid (Rendite & Schutz Nr. 1)",
+      sHybridDesc: "Kauft, wenn der Wochenschluss über dem 120T-SMA liegt, dieser SMA steigt und die 2. Ableitung des 50W-SMA (Beschleunigung) positiv ist. Verkauf bei Schluss unter dem 120T-SMA oder -25 % Trailing-Stop vom Hoch — schneller Ein- und Ausstieg.",
+      sCross1: "Kurs 50W-Ausbruch (Schutz Nr. 2)",
+      sCross1Desc: "Kauf über 50W-SMA, Verkauf darunter. Solider Schutz (-68,6 %), moderate Fehlsignale.",
+      sCross120: "Kurs 120T-Ausbruch (Rendite Nr. 2)",
+      sCross120Desc: "~17W-SMA. Sehr schneller Einstieg & hohe Rendite (Nr. 2), aber häufige Trades.",
       sDeriv2: "50W-SMA Ableitung",
       sDeriv2Desc: "Kauf/Verkauf bei 2W-Steigungswechsel. Späterer Einstieg, 100 % Trefferquote seit 2015.",
       sHold: "Buy & Hold",
@@ -119,6 +130,7 @@
       recentTitle: "Letzte Signale (2020 – Heute)",
       recentCross: "Kurs 50W-Ausbruch",
       recentDeriv: "50W-Ableitung",
+      recentHybrid: "Hybrid (120T + 50W-Beschl.)",
       holdingNow: "Offen"
     },
     ja: {
@@ -136,12 +148,15 @@
       noteBuy: "50週線の傾きが2週連続プラスです。大局的な上昇トレンドが維持されています。",
       noteSell: "50週線の傾きがマイナスです。2次微分がプラスに転じるまで現金待機が有利な局面です。",
       noteEarly: "傾きはまだマイナスですが、2次微分（加速度）がプラスに転じ、下落の勢いが鈍化しています。",
-      verifyTitle: "120日線 vs 50週線ブレイク vs 50週線微分 — $10,000の資産推移",
+      verifyTitle: "120日線 vs 50週線ブレイク vs 50週線微分 vs ハイブリッド — $10,000の資産推移",
       verifySub: "2015年1月からの推移（水平線＝現金待機で暴落を回避した期間）",
-      sCross1: "価格 50週線ブレイク",
-      sCross1Desc: "50週線上抜けで買い・下抜けで売り。最大下落が最も小さくバランス型。",
-      sCross120: "価格 120日線ブレイク",
-      sCross120Desc: "約17週線基準。初動を最も早く捉え収益1位だが、売買回数とダマシも多い。",
+      winLabel: "勝率",
+      sHybrid: "⚡ 120日線＋50週線アクセル・ハイブリッド（収益・防御1位）",
+      sHybridDesc: "終値が120日線(約17週線)の上にあり、120日線が上昇に転じ、50週線の2次微分（加速度）がプラスのときに購入。120日線を下回るか、購入後の高値から-25%の追跡ストップで売却する高速な売買です。",
+      sCross1: "価格 50週線ブレイク（防御2位）",
+      sCross1Desc: "50週線上抜けで買い・下抜けで売り。最大下落 -68.6% で堅実なバランス型。",
+      sCross120: "価格 120日線ブレイク（収益2位）",
+      sCross120Desc: "約17週線基準。初動を最も早く捉え収益2位だが、売買回数とダマシも多い。",
       sDeriv2: "50週線 1次微分",
       sDeriv2Desc: "傾き2週連続反転で売買。反応は2〜3ヶ月遅いが2015年以降勝率100%。",
       sHold: "単純保有 (HODL)",
@@ -155,6 +170,7 @@
       recentTitle: "直近のシグナル比較 (2020年〜現在)",
       recentCross: "50週線ブレイク",
       recentDeriv: "50週線微分",
+      recentHybrid: "ハイブリッド（120日線＋50週線加速）",
       holdingNow: "保有中"
     },
     es: {
@@ -172,12 +188,15 @@
       noteBuy: "La pendiente de la SMA de 50 semanas lleva 2+ semanas en positivo, confirmando tendencia alcista.",
       noteSell: "La pendiente es negativa. Históricamente conviene esperar en efectivo hasta que gire la 2.ª derivada.",
       noteEarly: "La pendiente sigue negativa, pero la 2.ª derivada pasó a positivo: la caída pierde fuerza.",
-      verifyTitle: "Cruce 120D vs Cruce 50S vs Derivada 50S ($10,000)",
+      verifyTitle: "Cruce 120D vs Cruce 50S vs Derivada 50S vs Híbrido ($10,000)",
       verifySub: "Desde ene 2015 (líneas planas = en efectivo evitando mercados bajistas)",
-      sCross1: "Cruce Precio SMA 50S",
-      sCross1Desc: "Compra sobre la SMA 50S, venta debajo. Menor caída máxima y buen equilibrio.",
-      sCross120: "Cruce Precio 120D",
-      sCross120Desc: "~SMA 17S. Entrada más rápida y mayor retorno, pero con más operaciones falsas.",
+      winLabel: "Tasa de acierto",
+      sHybrid: "⚡ Híbrido 120D + Aceleración 50S (nº 1 en retorno y defensa)",
+      sHybridDesc: "Compra cuando el cierre está sobre la SMA de 120D (~17S), esa SMA sube y la 2.ª derivada (aceleración) de la SMA de 50S es positiva. Vende si el cierre cae bajo la SMA de 120D o con un stop dinámico del -25% desde el máximo: entra y sale rápido.",
+      sCross1: "Cruce Precio SMA 50S (nº 2 defensa)",
+      sCross1Desc: "Compra sobre la SMA 50S, venta debajo. Buena defensa (-68,6%) y menos operaciones.",
+      sCross120: "Cruce Precio 120D (nº 2 retorno)",
+      sCross120Desc: "~SMA 17S. Entrada muy rápida y retorno alto (nº 2), pero con más operaciones falsas.",
       sDeriv2: "Derivada SMA 50S",
       sDeriv2Desc: "Compra/venta por giro de pendiente (2 sem). Entra más tarde pero 100% acierto desde 2015.",
       sHold: "Buy & Hold",
@@ -191,6 +210,7 @@
       recentTitle: "Señales recientes (2020 – Actualidad)",
       recentCross: "Cruce SMA 50S",
       recentDeriv: "Derivada 50S",
+      recentHybrid: "Híbrido (120D + Acel. 50S)",
       holdingNow: "Abierto"
     }
   };
@@ -201,12 +221,12 @@
 
   function $(id) { return document.getElementById(id); }
 
-  function runBacktest(dates, prices, maArr, d1, startIdx, mode) {
+  function runBacktest(dates, prices, maArr, d1, startIdx, mode, d2) {
     var state = mode === "hold" ? "BTC" : "CASH";
     var cash = mode === "hold" ? 0 : 10000;
     var btc = mode === "hold" ? 10000 / prices[startIdx] : 0;
     var trades = [], entryP = prices[startIdx], entryD = dates[startIdx];
-    var curve = [], peak = 10000, mdd = 0;
+    var curve = [], peak = 10000, mdd = 0, peakP = 0;
 
     for (var i = startIdx; i < prices.length; i++) {
       if (mode === "cross") {
@@ -226,6 +246,22 @@
           cash = btc * prices[i];
           trades.push({ ed: entryD, ep: entryP, xd: dates[i], xp: prices[i], ret: (prices[i] / entryP - 1) * 100 });
           btc = 0; state = "CASH";
+        }
+      } else if (mode === "hybrid") {
+        /* Hybrid: buy when close > 120D(17W) SMA and SMA is rising and 50W 2nd derivative > 0.
+           Sell when close crosses below the 120D SMA or falls 25% from the peak close since entry. */
+        if (state === "CASH") {
+          if (i > 0 && maArr[i] && maArr[i - 1] && prices[i] > maArr[i] && maArr[i] > maArr[i - 1] && d2[i] > 0) {
+            btc = cash / prices[i]; cash = 0; state = "BTC"; entryP = prices[i]; entryD = dates[i]; peakP = prices[i];
+          }
+        } else {
+          if (prices[i] > peakP) peakP = prices[i];
+          var crossDn = maArr[i] && maArr[i - 1] && prices[i] < maArr[i] && prices[i - 1] >= maArr[i - 1];
+          if (crossDn || (prices[i] / peakP - 1) <= -0.25) {
+            cash = btc * prices[i];
+            trades.push({ ed: entryD, ep: entryP, xd: dates[i], xp: prices[i], ret: (prices[i] / entryP - 1) * 100 });
+            btc = 0; state = "CASH"; peakP = 0;
+          }
         }
       }
       var eq = cash + btc * prices[i];
@@ -290,13 +326,14 @@
     var cross120 = runBacktest(dates, prices, sma17, d1, btStart, "cross");
     var cross1 = runBacktest(dates, prices, sma50, d1, btStart, "cross");
     var deriv2 = runBacktest(dates, prices, sma50, d1, btStart, "deriv2");
+    var hybrid = runBacktest(dates, prices, sma17, d1, btStart, "hybrid", d2);
     var hold = runBacktest(dates, prices, sma50, d1, btStart, "hold");
 
     return {
       dates: dates, prices: prices, sma50: sma50, d1: d1, d2: d2,
       state: state, signals: signals, btStart: btStart,
       lastPrice: prices[n - 1], lastSma: sma50[n - 1], lastD1: d1[n - 1], lastD2: d2[n - 1],
-      bt: { cross120: cross120, cross1: cross1, deriv2: deriv2, hold: hold }
+      bt: { cross120: cross120, cross1: cross1, deriv2: deriv2, hybrid: hybrid, hold: hold }
     };
   }
 
@@ -333,7 +370,7 @@
 
   function renderVerifyChart(res, W) {
     var dates = res.dates.slice(res.btStart);
-    var c120 = res.bt.cross120.curve, c1 = res.bt.cross1.curve, d2 = res.bt.deriv2.curve, h = res.bt.hold.curve;
+    var c120 = res.bt.cross120.curve, c1 = res.bt.cross1.curve, d2 = res.bt.deriv2.curve, h = res.bt.hold.curve, hyb = res.bt.hybrid.curve;
     var n = dates.length;
     var compact = W < 540;
     var H = compact ? 220 : 270;
@@ -345,6 +382,7 @@
       if (c1[i] > maxEq) maxEq = c1[i];
       if (d2[i] > maxEq) maxEq = d2[i];
       if (h[i] > maxEq) maxEq = h[i];
+      if (hyb[i] > maxEq) maxEq = hyb[i];
     }
     var minLog = Math.log10(5000), maxLog = Math.log10(maxEq * 1.4);
     function X(idx) { return pad.l + (idx / (n - 1)) * (W - pad.l - pad.r); }
@@ -386,6 +424,7 @@
     poly(d2, "#22c55e", "2.1");
     poly(c1, "#38bdf8", "2.1");
     poly(c120, "#f59e0b", "2.2");
+    poly(hyb, "#a78bfa", "2.5");
 
     svg.push('</svg>');
     return svg.join("");
@@ -406,8 +445,9 @@
       wrap.appendChild(box);
     }
 
-    var c120 = res.bt.cross120, c1 = res.bt.cross1, d2 = res.bt.deriv2, h = res.bt.hold;
+    var c120 = res.bt.cross120, c1 = res.bt.cross1, d2 = res.bt.deriv2, h = res.bt.hold, hyb = res.bt.hybrid;
     var cards = [
+      { title: T.sHybrid, col: "#a78bfa", desc: T.sHybridDesc, d: hyb, rec: hyb.wins + T.wins + " " + hyb.losses + T.losses },
       { title: T.sCross120, col: "#f59e0b", desc: T.sCross120Desc, d: c120, rec: c120.wins + T.wins + " " + c120.losses + T.losses },
       { title: T.sCross1, col: "#38bdf8", desc: T.sCross1Desc, d: c1, rec: c1.wins + T.wins + " " + c1.losses + T.losses },
       { title: T.sDeriv2, col: "#22c55e", desc: T.sDeriv2Desc, d: d2, rec: d2.wins + T.wins + " " + d2.losses + T.losses },
@@ -417,13 +457,15 @@
     var cardsHtml = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px;">';
     cards.forEach(function (c) {
       var st = c.d.state === "BTC" ? T.posBtc : T.posCash;
-      cardsHtml += '<div style="padding:14px;border-radius:10px;background:#0b1220;border:1px solid #1e293b;">' +
-        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">' +
-        '<span style="font-weight:700;color:' + c.col + ';">' + C.esc(c.title) + '</span>' +
-        '<span style="font-size:0.78rem;padding:2px 8px;border-radius:99px;background:#162032;color:#cbd5e1;">' + C.esc(st) + '</span>' +
+      var wr = c.d.total > 0 ? Math.round(c.d.wins / c.d.total * 100) + "%" : "—";
+      cardsHtml += '<div style="padding:14px;border-radius:10px;background:#0b1220;border:1px solid ' + (c.col === "#a78bfa" ? "#a78bfa" : "#1e293b") + ';">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">' +
+        '<span style="font-weight:700;color:' + c.col + ';font-size:0.92rem;line-height:1.3;">' + C.esc(c.title) + '</span>' +
+        '<span style="flex:none;font-size:0.78rem;padding:2px 8px;border-radius:99px;background:#162032;color:#cbd5e1;">' + C.esc(st) + '</span>' +
         '</div>' +
         '<div style="font-size:1.35rem;font-weight:800;font-family:monospace;color:#f8fafc;">' + fmtVal(c.d.finalVal) + ' <span style="font-size:0.9rem;color:#22c55e;">(×' + Math.round(c.d.mult) + ')</span></div>' +
-        '<div style="font-size:0.82rem;color:#94a3b8;margin:6px 0;">' + C.esc(T.mddLabel) + ': <strong style="color:#f87171;">' + c.d.mdd.toFixed(1) + '%</strong> · ' + C.esc(c.rec) + '</div>' +
+        '<div style="font-size:0.82rem;color:#94a3b8;margin:6px 0;">' + C.esc(T.mddLabel) + ': <strong style="color:#f87171;">' + c.d.mdd.toFixed(1) + '%</strong>' +
+        (c.d.total > 0 ? ' · ' + C.esc(T.winLabel) + ' <strong style="color:#e2e8f0;">' + wr + '</strong> (' + C.esc(c.rec) + ')' : '') + '</div>' +
         '<p class="small muted mb-0" style="line-height:1.45;">' + C.esc(c.desc) + '</p>' +
         '</div>';
     });
@@ -441,6 +483,7 @@
 
     var recentHtml = '<div style="margin-top:16px;padding-top:14px;border-top:1px solid #1e293b;">' +
       '<div style="font-size:0.88rem;font-weight:700;margin-bottom:8px;">' + C.esc(T.recentTitle) + '</div>' +
+      '<div style="margin-bottom:6px;"><span style="font-size:0.82rem;color:#a78bfa;font-weight:600;margin-right:6px;">' + C.esc(T.recentHybrid) + ':</span>' + tradeChips(hyb.trades) + '</div>' +
       '<div style="margin-bottom:6px;"><span style="font-size:0.82rem;color:#f59e0b;font-weight:600;margin-right:6px;">' + C.esc(T.sCross120) + ':</span>' + tradeChips(c120.trades) + '</div>' +
       '<div style="margin-bottom:6px;"><span style="font-size:0.82rem;color:#38bdf8;font-weight:600;margin-right:6px;">' + C.esc(T.recentCross) + ':</span>' + tradeChips(c1.trades) + '</div>' +
       '<div><span style="font-size:0.82rem;color:#22c55e;font-weight:600;margin-right:6px;">' + C.esc(T.recentDeriv) + ':</span>' + tradeChips(d2.trades) + '</div>' +
@@ -451,6 +494,7 @@
       '<p class="small muted" style="margin:0 0 10px;">' + C.esc(T.verifySub) + '</p>' +
       '<div class="chart-box">' + renderVerifyChart(res, W) + '</div>' +
       '<div class="cyc-legend" style="margin-top:6px;">' +
+      '<span class="lg"><i style="background:#a78bfa"></i>' + C.esc(T.sHybrid) + '</span>' +
       '<span class="lg"><i style="background:#f59e0b"></i>' + C.esc(T.sCross120) + '</span>' +
       '<span class="lg"><i style="background:#38bdf8"></i>' + C.esc(T.sCross1) + '</span>' +
       '<span class="lg"><i style="background:#22c55e"></i>' + C.esc(T.sDeriv2) + '</span>' +

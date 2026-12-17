@@ -8,7 +8,11 @@
 (function () {
   "use strict";
 
-  var DATA_URL = "assets/data/btc-history.json";
+  var DATA_URL = (function () {
+    /* 다국어 페이지(/en/, /de/, /ja/, /es/)는 한 단계 위의 공용 데이터를 읽는다. */
+    var p = String((window.location && window.location.pathname) || "").toLowerCase();
+    return /^\/(en|de|ja|es)(\/|$)/.test(p) ? "../assets/data/btc-history.json" : "assets/data/btc-history.json";
+  })();
   var STORE = "btc.hv.settings.v1";
 
   /* ---------------------------------------------------------------- 상수 */
@@ -54,7 +58,7 @@
 
   var SERIES_COLOR = {
     h2: "#f7931a", h3: "#38bdf8", h4: "#b7a3fb",
-    switch: "#f7931a", bear: "#22c55e", deriv50: "#10b981", cross50: "#38bdf8", cross120: "#f59e0b", dca: "#93a3b8", custom: "#ec4899"
+    switch: "#f7931a", bear: "#22c55e", deriv50: "#10b981", cross50: "#38bdf8", cross120: "#f59e0b", hybrid: "#a78bfa", dca: "#93a3b8", custom: "#ec4899"
   };
 
   /* ---------------------------------------------------------------- 상태 */
@@ -453,6 +457,21 @@
     var months = [];
     var cycleIdx = {};
     var lastD50 = 0;
+    /* 50주선 1차·2차 미분 (주봉 기준, sma50-deriv.js와 같은 정의) */
+    var d1W = new Array(WEEKS.length), d1sW = new Array(WEEKS.length), d2W = new Array(WEEKS.length);
+    for (var w1 = 1; w1 < WEEKS.length; w1++) {
+      if (isNum(WEEKS[w1].m50) && isNum(WEEKS[w1 - 1].m50) && WEEKS[w1 - 1].m50 > 0) {
+        d1W[w1] = (WEEKS[w1].m50 / WEEKS[w1 - 1].m50 - 1) * 100;
+      }
+    }
+    for (var w2 = 3; w2 < WEEKS.length; w2++) {
+      if (isNum(d1W[w2]) && isNum(d1W[w2 - 1]) && isNum(d1W[w2 - 2]) && isNum(d1W[w2 - 3])) {
+        d1sW[w2] = (d1W[w2] + d1W[w2 - 1] + d1W[w2 - 2] + d1W[w2 - 3]) / 4;
+      }
+    }
+    for (var w3 = 4; w3 < WEEKS.length; w3++) {
+      if (isNum(d1sW[w3]) && isNum(d1sW[w3 - 1])) d2W[w3] = d1sW[w3] - d1sW[w3 - 1];
+    }
     for (var o = 0; o < order.length; o++) {
       var wi = map[order[o]];
       var wk = WEEKS[wi];
@@ -462,11 +481,16 @@
         if (wk.m50 > WEEKS[wi - 1].m50 && WEEKS[wi - 1].m50 > WEEKS[wi - 2].m50) lastD50 = 1;
         else if (wk.m50 < WEEKS[wi - 1].m50 && WEEKS[wi - 1].m50 < WEEKS[wi - 2].m50) lastD50 = -1;
       }
-      var m17Val = null;
+      var m17Val = null, m17PrevVal = null;
       if (wi >= 16) {
         var s17 = 0;
         for (var k17 = wi - 16; k17 <= wi; k17++) s17 += WEEKS[k17].c;
         m17Val = s17 / 17;
+      }
+      if (wi >= 17) {
+        var s17p = 0;
+        for (var k17p = wi - 17; k17p <= wi - 1; k17p++) s17p += WEEKS[k17p].c;
+        m17PrevVal = s17p / 17;
       }
       months.push({
         idx: months.length,
@@ -476,8 +500,10 @@
         c: wk.c,
         x: wk.x,
         m17: m17Val,
+        m17p: m17PrevVal,
         m50: wk.m50,
         d50: lastD50,
+        d2: isNum(d2W[wi]) ? d2W[wi] : null,
         cidx: ci,
         ms: calMonths(HALVINGS[ci].date, wk.w)
       });
@@ -497,7 +523,7 @@
   function makeSim() {
     var s = {
       btc: 0, cash: 0, invested: 0, units: 0, nav: 1, peakNav: 1, mdd: 0,
-      buys: 0, sells: 0, p: 0, m: null, plan: null, c0: null, sellIdx: null, blockCycle: null
+      buys: 0, sells: 0, p: 0, m: null, plan: null, c0: null, sellIdx: null, blockCycle: null, peakSince: null
     };
     s.buyAll = function () {
       if (s.cash > 0 && s.p > 0) { s.btc += s.cash / s.p; s.cash = 0; s.buys++; }
@@ -599,6 +625,41 @@
         if (!isNum(s.m.m17)) return;
         if (s.m.c > s.m.m17) s.buyAll();
         else if (s.m.c < s.m.m17 && s.btc > 0) s.sellQty(s.btc);
+      }
+    },
+    {
+      id: "hybrid",
+      name: (function () {
+        var l = String(document.documentElement.lang || "ko").slice(0, 2);
+        return l === "en" ? "120D + 50W Accel Hybrid" : l === "de" ? "120T + 50W-Beschl. Hybrid" : l === "ja" ? "120日線＋50週線アクセル・ハイブリッド" : l === "es" ? "Híbrido 120D + Acel. 50S" : "120일선+50주선 가속도 하이브리드";
+      })(),
+      tag: (function () {
+        var l = String(document.documentElement.lang || "ko").slice(0, 2);
+        return l === "en" ? "Fast in & out" : l === "de" ? "Schnell rein & raus" : l === "ja" ? "素早い出入り" : l === "es" ? "Entra y sale rápido" : "빠른 진입·탈출";
+      })(),
+      rule: (function () {
+        var l = String(document.documentElement.lang || "ko").slice(0, 2);
+        if (l === "en") return "Buys 100% when the weekly close is above the 120D (~17W) SMA, that SMA is rising, and the 50W SMA 2nd derivative (acceleration) is positive. Sells 100% to cash when the weekly close falls below the 120D SMA or drops 25% from the highest close since entry.";
+        if (l === "de") return "Kauft 100 %, wenn der Wochenschluss über dem 120T-SMA (~17W) liegt, dieser SMA steigt und die 2. Ableitung des 50W-SMA (Beschleunigung) positiv ist. Verkauft komplett in Bargeld, wenn der Wochenschluss unter den 120T-SMA fällt oder 25 % vom höchsten Schluss seit Einstieg nachgibt.";
+        if (l === "ja") return "週足終値が120日線（約17週線）の上にあり、120日線が上昇に転じ、50週線の2次微分（加速度）がプラスのときに全額買付・保有します。週足終値が120日線を下回るか、買付後の最高値から25%下落すると全額売却して現金で待機します。";
+        if (l === "es") return "Compra el 100% cuando el cierre semanal está sobre la SMA de 120D (~17S), esa SMA sube y la 2.ª derivada (aceleración) de la SMA de 50S es positiva. Vende el 100% a efectivo si el cierre semanal cae bajo la SMA de 120D o baja un 25% desde el máximo cierre desde la entrada.";
+        return "주봉 종가가 120일선(약 17주선) 위에 있고 120일선이 상승 전환했으며 50주선 2차 미분(가속도)이 플러스(+)면 전액 매수합니다. 주봉 종가가 120일선을 이탈하거나 매수 후 최고가 대비 25% 하락하면 전량 매도해 현금으로 대기합니다.";
+      })(),
+      step: function (s) {
+        var m = s.m;
+        if (!isNum(m.m17) || !isNum(m.m17p) || !isNum(m.d2)) return;
+        var sig = m.c > m.m17 && m.m17 > m.m17p && m.d2 > 0;
+        if (s.btc <= 0) {
+          if (sig && s.cash > 0) { s.buyAll(); s.peakSince = m.c; }
+          return;
+        }
+        if (!isNum(s.peakSince) || m.c > s.peakSince) s.peakSince = m.c;
+        if (m.c < m.m17 || m.c <= s.peakSince * 0.75) {
+          s.sellQty(s.btc);
+          s.peakSince = null;
+        } else if (sig && s.cash > 0) {
+          s.buyAll();
+        }
       }
     },
     {
