@@ -145,8 +145,12 @@ def main():
             crosses.append({"d": pts[i]["d"].isoformat(), "type": "down"})
         prev = cur
 
-    # ---- weekly sample (last day kept) ----
-    idx = list(range(n - 1, -1, -7))[::-1]
+    # ---- weekly sample (fixed weekday anchor: the latest Monday in the data) ----
+    # 끝날짜(오늘)에 앵커를 두면 데이터가 하루 길어질 때마다 주봉 표본 요일이 한 칸씩 밀려
+    # 백테스트·차트 수치가 매일 바뀐다. 요일을 월요일(UTC)로 고정해 주봉 표본을 안정화한다.
+    anchor_back = (pts[-1]["d"].weekday() - 0) % 7
+    end_i = max(0, n - 1 - anchor_back)
+    idx = list(range(end_i, -1, -7))[::-1]
     if 0 not in idx:
         idx.insert(0, 0)
 
