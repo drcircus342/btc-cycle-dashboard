@@ -1,9 +1,9 @@
 /* ==========================================================================
-   halving.js — 반감기 · 4년 사이클 투자 (halving.html)
-   · 실시간 반감기 카운트다운 (mempool.space 블록 높이)
-   · 4년 사이클 시계 · 역대 반감기 정규화 차트 · 사이클 전략 시뮬레이터
-   · 데이터: assets/data/btc-history.json (Bitstamp BTC/USD 주봉 종가 · ECB USD/KRW)
-   · 모든 계산은 브라우저에서만 수행합니다. 서버로 아무것도 보내지 않습니다.
+   halving.js — halving and 4-year cycle (halving.html)
+   · live halving countdown (mempool.space block height)
+   · 4-year cycle clock · normalized halving chart · cycle strategy simulator
+   · data: assets/data/btc-history.json (Bitstamp BTC/USD weekly closes · ECB USD/KRW)
+   · everything is computed in the browser. Nothing is sent to a server.
    ========================================================================== */
 (function () {
   "use strict";
@@ -13,47 +13,47 @@
     var p = String((window.location && window.location.pathname) || "").toLowerCase();
     return /^\/(en|de|ja|es)(\/|$)/.test(p) ? "../assets/data/btc-history.json" : "assets/data/btc-history.json";
   })();
-  var STORE = "btc.hv.settings.v1";
+  var STORE = "btc.hv.settings.v1.en";
 
-  /* ---------------------------------------------------------------- 상수 */
-  var HALVING_BLOCK_FROM = 840000;      /* 4차 반감기 블록 */
-  var HALVING_BLOCK_TO = 1050000;       /* 5차 반감기 블록 */
+  /* ---------------------------------------------------------------- constants */
+  var HALVING_BLOCK_FROM = 840000;      /* 4th halving block */
+  var HALVING_BLOCK_TO = 1050000;       /* 5th halving block */
   var HALVING_DATE_FROM = "2024-04-20";
-  /* 달력 기준 5차 반감기 예상일(4차 + 1,458일). 모든 페이지의 D-day·예상일 표기가 이 값을 쓴다.
-     블록 높이로 보정한 추정일은 별도 줄(hvBlockEst)에 표기한다. */
+  /* Calendar-based date of the 5th halving (4th + 1,458 days). Every page uses this for D-day and the estimate.
+     The block-height adjusted estimate is shown on a separate line (hvBlockEst). */
   var HALVING_DATE_TO = "2028-05-16";
-  var NEXT_REWARD = 1.5625;             /* 5차 반감기 블록 보상 (BTC) */
-  var BLOCK_MS = 600000;                /* 10분 */
+  var NEXT_REWARD = 1.5625;             /* 5th halving block reward (BTC) */
+  var BLOCK_MS = 600000;                /* ten minutes */
   var DAY_MS = 86400000;
   var MONTH_DAYS = 30.44;
 
-  /* 반감기 이력: 가격은 반감기 직전 주봉 종가(Bitstamp), 1차는 공식 역사 수치.
-     고점·저점·MDD는 index.html·peak.html과 같은 장중 기준 값입니다. */
+  /* Halving history: price is the weekly close just before the halving (Bitstamp); the first is the official
+     historical figure. Peak, low and MDD use the same intraday values as index.html and peak.html. */
   var HALVINGS = [
     { n: 1, date: "2012-11-28", block: 210000, rewardFrom: 50, rewardTo: 25,
-      price: 12.35, priceNote: "역사 수치", peak: 1163, peakDate: "2013-12-04",
+      price: 12.35, priceNote: "historical", peak: 1163, peakDate: "2013-12-04",
       low: 152, lowDate: "2015-01-14", mdd: -86.9, inData: false },
     { n: 2, date: "2016-07-09", block: 420000, rewardFrom: 25, rewardTo: 12.5,
-      price: 658.27, priceNote: "2016-07-03 주봉", peak: 19783, peakDate: "2017-12-17",
+      price: 658.27, priceNote: "2016-07-03 weekly", peak: 19783, peakDate: "2017-12-17",
       low: 3122, lowDate: "2018-12-15", mdd: -84.2, inData: true },
     { n: 3, date: "2020-05-11", block: 630000, rewardFrom: 12.5, rewardTo: 6.25,
-      price: 8731.17, priceNote: "2020-05-10 주봉", peak: 69000, peakDate: "2021-11-10",
+      price: 8731.17, priceNote: "2020-05-10 weekly", peak: 69000, peakDate: "2021-11-10",
       low: 15476, lowDate: "2022-11-21", mdd: -77.6, inData: true },
     { n: 4, date: "2024-04-20", block: 840000, rewardFrom: 6.25, rewardTo: 3.125,
-      price: 65749, priceNote: "2024-04-14 주봉", peak: 126080, peakDate: "2025-10-06",
+      price: 65749, priceNote: "2024-04-14 weekly", peak: 126080, peakDate: "2025-10-06",
       low: 40832, lowDate: "2026-12-05", mdd: -67.6, inData: true, current: true }
   ];
 
-  /* 4년 사이클 4단계 (개월) */
+  /* four phases of the 4-year cycle (months) */
   var PHASES = [
-    { id: 1, from: 0, to: 12, name: "① 축적 · 상승", cls: "ph1",
-      desc: "반감기 직후. 공급 감소가 가격에 반영되기 시작하고, 신고가를 향해 완만하게 오르는 구간입니다." },
-    { id: 2, from: 12, to: 18, name: "② 고점 과열 · 분할 익절", cls: "ph2",
-      desc: "역대 고점이 나온 구간(12.2~18.0개월). 과열 지표가 켜지고, 분할 매도 계획을 실행하는 시기입니다." },
-    { id: 3, from: 18, to: 34, name: "③ 약세장 · 저점 형성", cls: "ph3",
-      desc: "고점에서 1년 남짓 하락해 저점을 만드는 구간. 역대 저점은 고점 후 363~406일에 나왔습니다." },
-    { id: 4, from: 34, to: 48, name: "④ 회복 · 다음 반감기", cls: "ph4",
-      desc: "저점에서 반등해 다음 반감기를 준비하는 구간. 다음 반감기 6개월 전부터 새 사이클이 시작됩니다." }
+    { id: 1, from: 0, to: 12, name: "Accrual & advance", cls: "ph1",
+      desc: "Right after the halving. The supply cut starts to show up in price and the market climbs slowly toward new highs." },
+    { id: 2, from: 12, to: 18, name: "Overheating · staged selling", cls: "ph2",
+      desc: "Every past peak landed here (12.2–18.0 months). Heat indicators turn on and staged selling plans get executed." },
+    { id: 3, from: 18, to: 34, name: "Bear market · bottom forming", cls: "ph3",
+      desc: "About a year of decline after the peak while the low forms. Past lows came 363–406 days after the high." },
+    { id: 4, from: 34, to: 48, name: "Recovery · next halving", cls: "ph4",
+      desc: "Price recovers and the next halving comes into view. The new cycle starts about six months before it." }
   ];
 
   var SERIES_COLOR = {
@@ -61,15 +61,15 @@
     switch: "#f7931a", bear: "#22c55e", deriv50: "#10b981", cross50: "#38bdf8", cross120: "#f59e0b", hybrid: "#a78bfa", dca: "#93a3b8", custom: "#ec4899"
   };
 
-  /* ---------------------------------------------------------------- 상태 */
+  /* ---------------------------------------------------------------- state */
   var WEEKS = [];
   var META = null;
   var SIM = { months: [], firstDate: null, lastDate: null, years: 0, ready: false };
   var opts = {
     preset: "switch",
-    currency: "krw",
-    initial: 10000000,
-    monthly: 500000,
+    currency: "usd",
+    initial: 10000,
+    monthly: 500,
     B: 24,
     S: 15,
     scale: "log"
@@ -78,7 +78,7 @@
   var els = {};
   var lastResults = [];
 
-  /* ---------------------------------------------------------------- 도우미 */
+  /* ---------------------------------------------------------------- helpers */
   function $(id) { return document.getElementById(id); }
   function isNum(v) { return typeof v === "number" && isFinite(v); }
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
@@ -91,13 +91,11 @@
     if (!isNum(v)) return "—";
     var abs = Math.abs(v);
     var sign = v < 0 ? "-" : "";
-    if (abs >= 100000000) {
-      var eok = Math.floor(abs / 100000000);
-      var man = Math.round((abs % 100000000) / 10000);
-      return sign + "₩" + eok.toLocaleString("ko-KR") + "억" + (man ? " " + man.toLocaleString("ko-KR") + "만" : "") + "원";
-    }
-    var m = Math.round(abs / 10000);
-    return sign + "₩" + m.toLocaleString("ko-KR") + "만원";
+    if (abs >= 1e12) return sign + "₩" + (abs / 1e12).toFixed(1) + "T";
+    if (abs >= 1e9) return sign + "₩" + (abs / 1e9).toFixed(1) + "B";
+    if (abs >= 1e6) return sign + "₩" + (abs / 1e6).toFixed(1) + "M";
+    if (abs >= 1e3) return sign + "₩" + Math.round(abs / 1e3).toLocaleString("en-US") + "K";
+    return sign + "₩" + Math.round(abs).toLocaleString("en-US");
   }
   function fmtUsdShort(v) {
     if (!isNum(v)) return "—";
@@ -115,7 +113,7 @@
   function fmtMoneyFull(v, cur) {
     if (!isNum(v)) return "—";
     if (cur === "usd") return "$" + Math.round(v).toLocaleString("en-US");
-    return "₩" + Math.round(v).toLocaleString("ko-KR");
+    return "₩" + Math.round(v).toLocaleString("en-US");
   }
   function fmtPct(v, digits) {
     if (!isNum(v)) return "—";
@@ -141,7 +139,7 @@
   }
   function pad2(n) { return n < 10 ? "0" + n : String(n); }
 
-  /* 반감기 날짜 → 대상 날짜의 경과 개월(달력 기준) */
+  /* calendar months between the halving date and a target date */
   function calMonths(aStr, bStr) {
     var a = dateOf(aStr), b = dateOf(bStr);
     var m = (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + (b.getUTCMonth() - a.getUTCMonth());
@@ -152,11 +150,11 @@
     return cur === "usd" ? month.c : month.c * (month.x || 0);
   }
 
-  /* ---------------------------------------------------------------- 실시간 카운트다운 */
+  /* ---------------------------------------------------------------- live countdown */
   function renderCountdown(height, live, avgMin) {
     var now = Date.now();
     var sinceHalving = now - Date.parse(HALVING_DATE_FROM + "T00:00:00Z");
-    /* 날짜는 한국 시간(KST) 기준으로 센다 */
+    /* count days in KST */
     var kst = new Date(now + 9 * 3600000);
     var kstToday = Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate());
     var daysSince = Math.max(0, Math.round((kstToday - Date.parse(HALVING_DATE_FROM + "T00:00:00Z")) / DAY_MS));
@@ -165,13 +163,13 @@
     var sinceBlock = height - HALVING_BLOCK_FROM;
     var remainBlock = HALVING_BLOCK_TO - height;
     var progress = clamp((sinceBlock / (HALVING_BLOCK_TO - HALVING_BLOCK_FROM)) * 100, 0, 100);
-    /* 주 표기(D-day·예상일)는 달력 기준 2028-05-16 하나로 통일한다. */
+    /* The headline D-day and date use the calendar date 2028-05-16. */
     var target = dateOf(HALVING_DATE_TO);
     var estDays = Math.max(0, Math.round((target.getTime() - kstToday) / DAY_MS));
     var estY = target.getUTCFullYear(), estM = target.getUTCMonth() + 1, estD = target.getUTCDate();
     var estYmd = estY + "." + pad2(estM) + "." + pad2(estD);
 
-    /* 블록 높이·최근 평균 블록 시간으로 보정한 추정일은 별도 줄에 함께 적는다. */
+    /* The block-height and average-block-time estimate is shown on its own line. */
     var blkDate = new Date(now + remainBlock * avgMin * 60000);
     var blkKst = new Date(blkDate.getTime() + 9 * 3600000);
     var blkDays = Math.max(0, Math.round((Date.UTC(blkKst.getUTCFullYear(), blkKst.getUTCMonth(), blkKst.getUTCDate()) - kstToday) / DAY_MS));
@@ -185,25 +183,25 @@
     setText("hvEstMonth", lvEn ? ("mid " + enMonth + " " + estY) : (estY + "년 " + monthName + " 중순"));
     setText("hvExDate", estYmd);
     setText("hvExDday", "D-" + fmtInt(estDays));
-    setText("hvBlockEst", lvEn ? (blkYmd + " · D-" + fmtInt(blkDays) + " (block-adjusted)") : (blkYmd + " · D-" + fmtInt(blkDays) + " (블록 보정)"));
+    setText("hvBlockEst", lvEn ? (blkYmd + " · D-" + fmtInt(blkDays) + " (block-adjusted)") : (blkYmd + " · D-" + fmtInt(blkDays) + " (block-adjusted)"));
     setText("hvProgress", progress.toFixed(1) + "%");
     var bar = $("hvBar");
     if (bar) bar.style.width = progress.toFixed(2) + "%";
 
-    setText("hvSinceDays", fmtInt(daysSince) + "일");
-    setText("hvSinceMonths", monthsSince.toFixed(1) + "개월차");
+    setText("hvSinceDays", fmtInt(daysSince) + " days");
+    setText("hvSinceMonths", monthsSince.toFixed(1) + " months");
     setText("hvRewardNow", "3.125 BTC");
     setText("hvRewardNext", NEXT_REWARD.toFixed(4).replace(/0+$/, "").replace(/\.$/, "") + " BTC");
-    setText("hvNowMonth", monthsSince.toFixed(1) + "개월");
+    setText("hvNowMonth", monthsSince.toFixed(1) + " months");
 
     var ph = phaseOf(monthsSince);
     setText("hvPhaseNow", ph.name.replace(/^[①②③④]\s*/, ""));
-    setText("hvPhaseRange", "+" + ph.from + "~" + ph.to + "개월 구간");
+    setText("hvPhaseRange", "months " + ph.from + "–" + ph.to);
 
-    /* 사이클 시계 */
+    /* cycle clock */
     var marker = $("cycMarker");
     if (marker) marker.style.left = clamp((monthsSince / 48) * 100, 0, 100).toFixed(2) + "%";
-    setText("cycNow", monthsSince.toFixed(1) + "개월차");
+    setText("cycNow", monthsSince.toFixed(1) + " months after the halving");
     var segs = document.querySelectorAll(".cyc-seg");
     for (var i = 0; i < segs.length; i++) {
       if (i + 1 === ph.id) segs[i].classList.add("is-now");
@@ -277,7 +275,7 @@
     });
   }
 
-  /* ---------------------------------------------------------------- 정규화 사이클 차트 */
+  /* ---------------------------------------------------------------- normalized cycle chart */
   function buildSeries() {
     var out = [];
     for (var i = 1; i < HALVINGS.length; i++) {
@@ -289,7 +287,7 @@
       }
       if (!base) continue;
       var basePrice = base.c;
-      if (h.n === 2) basePrice = h.price;   /* 표의 기준가와 동일하게 맞춘다 */
+      if (h.n === 2) basePrice = h.price;   /* match the price shown in the table */
       if (h.n === 3) basePrice = h.price;
       if (h.n === 4) basePrice = h.price;
       var pts = [];
@@ -306,8 +304,8 @@
       out.push({
         key: "h" + h.n,
         color: SERIES_COLOR["h" + h.n],
-        label: h.n + "차 (" + fmtDateKo(h.date) + ")",
-        short: h.n + "차",
+        label: (["", "", "2nd", "3rd", "4th"][h.n] || h.n + "th") + " (" + fmtDateKo(h.date) + ")",
+        short: (["", "", "2nd", "3rd", "4th"][h.n] || h.n + "th"),
         halving: h,
         basePrice: basePrice,
         baseWeek: base.w,
@@ -323,7 +321,7 @@
     if (!host) return;
     var series = buildSeries();
     if (!series.length) {
-      host.innerHTML = '<p class="small muted">가격 데이터를 불러오지 못했습니다.</p>';
+      host.innerHTML = '<p class="small muted">Could not load the price data.</p>';
       return;
     }
 
@@ -358,9 +356,9 @@
     }
 
     var svg = [];
-    svg.push('<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="역대 반감기 이후 가격 흐름을 반감기 당일 1.0배로 맞춘 비교 차트">');
+    svg.push('<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Price paths after the last three halvings, each normalized to 1.0× at the halving">');
 
-    /* y 눈금 */
+    /* y ticks */
     var yTicks = log ? [0.25, 0.5, 1, 2, 4, 8, 16, 32, 64] : niceTicks(yMinV, yMaxV, 5);
     yTicks.forEach(function (t) {
       if (t < yMinV * 0.99 || t > yMaxV * 1.01) return;
@@ -369,23 +367,23 @@
       svg.push('<text x="' + (pad.l - 9) + '" y="' + (y + 4).toFixed(1) + '" font-size="11" text-anchor="end">' + t + '×</text>');
     });
 
-    /* x 눈금 */
+    /* x ticks */
     (compact ? [-6, 0, 12, 24, 36] : [-6, 0, 6, 12, 18, 24, 30, 36]).forEach(function (t) {
       var x = X(t);
       svg.push('<line x1="' + x.toFixed(1) + '" y1="' + pad.t + '" x2="' + x.toFixed(1) + '" y2="' + (H - pad.b) + '" stroke="#141d2d" stroke-width="1"/>');
       var lab = t > 0 ? "+" + t : String(t);
-      if (t === 36) lab = "+36개월";
+      if (t === 36) lab = "+36 mo";
       svg.push('<text x="' + x.toFixed(1) + '" y="' + (H - pad.b + 18) + '" font-size="11" text-anchor="' + (t === 36 ? "end" : "middle") + '">' + lab + '</text>');
     });
 
-    /* 반감기 기준선 */
+    /* halving baseline */
     var x0 = X(0);
     svg.push('<line x1="' + x0.toFixed(1) + '" y1="' + pad.t + '" x2="' + x0.toFixed(1) + '" y2="' + (H - pad.b) + '" stroke="#f7931a" stroke-width="1" stroke-dasharray="4 4" opacity="0.55"/>');
-    svg.push('<text x="' + (x0 + 6).toFixed(1) + '" y="' + (pad.t + 11) + '" font-size="10.5" fill="#f7931a">반감기</text>');
+    svg.push('<text x="' + (x0 + 6).toFixed(1) + '" y="' + (pad.t + 11) + '" font-size="10.5" fill="#f7931a">Halving</text>');
     var y1 = Y(1);
     svg.push('<line x1="' + pad.l + '" y1="' + y1.toFixed(1) + '" x2="' + (W - pad.r) + '" y2="' + y1.toFixed(1) + '" stroke="#5b6b82" stroke-width="1" stroke-dasharray="2 5" opacity="0.8"/>');
 
-    /* 선 */
+    /* lines */
     series.forEach(function (s) {
       var d = "";
       s.points.forEach(function (p, i) {
@@ -395,7 +393,7 @@
       var last = s.points[s.points.length - 1];
       svg.push('<circle cx="' + X(last.x).toFixed(1) + '" cy="' + Y(last.y).toFixed(1) + '" r="3.4" fill="' + s.color + '"/>');
       svg.push('<circle cx="' + X(s.maxPt.x).toFixed(1) + '" cy="' + Y(s.maxPt.y).toFixed(1) + '" r="3.2" fill="none" stroke="' + s.color + '" stroke-width="1.6"/>');
-      /* 마지막 값 라벨 */
+      /* last-value label */
       var ly = Y(last.y) + (last.y > s.maxPt.y * 0.98 ? -8 : 16);
       svg.push('<text x="' + (X(last.x) - 5).toFixed(1) + '" y="' + ly.toFixed(1) + '" font-size="10.5" text-anchor="end" fill="' + s.color + '" stroke="#0d121c" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">' + last.y.toFixed(2) + '×</text>');
     });
@@ -408,14 +406,14 @@
       var html = "";
       series.forEach(function (s) {
         html += '<span class="lg"><i style="background:' + s.color + '"></i>' + s.label +
-          ' <b>' + fmtUsdPrice(s.basePrice) + ' → 주봉 최고 ' + s.maxPt.y.toFixed(1) + '×</b></span>';
+          ' <b>' + fmtUsdPrice(s.basePrice) + ' → weekly max ' + s.maxPt.y.toFixed(1) + '×</b></span>';
       });
       legend.innerHTML = html;
     }
     var note = $("cycChartNote");
     if (note) {
-      note.textContent = (log ? "세로축은 로그 눈금입니다. " : "세로축은 선형 눈금입니다. ") +
-        "모든 선은 반감기 직전 주봉 종가를 1.0×로 맞췄고, ○ 표시는 그 사이클의 주봉 최고 배수입니다. 4차는 진행 중이라 현재(2026-12-08)까지만 그려집니다.";
+      note.textContent = (log ? "The vertical axis is logarithmic. " : "The vertical axis is linear. ") +
+        "Every line starts at 1.0× on the weekly close before its halving; the circle marks that cycle's highest weekly multiple. The 4th cycle is still running, so it stops today (2026-12-08).";
     }
   }
 
@@ -432,7 +430,7 @@
     return out;
   }
 
-  /* 0부터 시작하는 눈금: 위쪽 끝을 깔끔한 값으로 맞춘다 */
+  /* ticks starting at zero: round the top of the axis to a clean value */
   function niceMax(v, count) {
     if (!(v > 0)) return { max: 1, step: 1, ticks: [0, 1] };
     var raw = v / count;
@@ -446,7 +444,7 @@
     return { max: max, step: step, ticks: ticks };
   }
 
-  /* ---------------------------------------------------------------- 시뮬레이터 */
+  /* ---------------------------------------------------------------- simulator */
   function buildMonths() {
     var map = {}, order = [];
     for (var i = 0; i < WEEKS.length; i++) {
@@ -541,8 +539,8 @@
 
   var STRATS = [
     {
-      id: "switch", name: "사이클 스위칭", tag: "저점 매수 · 고점 매도",
-      rule: "반감기 +24~36개월(저점 구간)과 다음 반감기 6개월 전(+42~47개월)에 적립금을 매수하고, 반감기 +15~18개월에 4개월로 나눠 전량 매도한 뒤 현금으로 대기합니다.",
+      id: "switch", name: "Cycle switch", tag: "buy lows · sell highs",
+      rule: "Buys with contributions during months 24–36 after the halving (the low window) and during the six months before the next halving (months 42–47), then sells everything in four tranches across months 15–18 and waits in cash.",
       step: function (s) {
         var ms = s.m.ms;
         if (ms === 0) s.plan = null;
@@ -552,8 +550,8 @@
       }
     },
     {
-      id: "bear", name: "약세장 집중 매집", tag: "매도 없음",
-      rule: "반감기 +18~36개월 구간에만 매수하고 팔지 않습니다. 나머지 기간에 들어온 적립금은 현금으로 쌓입니다.",
+      id: "bear", name: "Bear accumulation", tag: "never sells",
+      rule: "Buys only during months 18–36 after the halving and never sells. Contributions that arrive outside that window pile up as cash.",
       step: function (s) { if (s.m.ms >= 18 && s.m.ms <= 36) s.buyAll(); }
     },
     {
@@ -663,12 +661,12 @@
       }
     },
     {
-      id: "dca", name: "단순 적립식 (DCA)", tag: "벤치마크",
-      rule: "매달 들어온 적립금을 그 달 마지막 주봉 종가에 전액 매수하고 팔지 않습니다.",
+      id: "dca", name: "Plain DCA", tag: "benchmark",
+      rule: "Buys the whole monthly contribution at that month's last weekly close and never sells.",
       step: function (s) { s.buyAll(); }
     },
     {
-      id: "custom", name: "직접 설정", tag: "슬라이더",
+      id: "custom", name: "Custom", tag: "sliders",
       rule: "",
       step: function (s) {
         var B = opts.B, S = opts.S, m = s.m;
@@ -695,14 +693,14 @@
     var B = opts.B, S = opts.S;
     var m = SIM.months.length ? SIM.months[SIM.months.length - 1] : null;
     var when = S >= B
-      ? "반감기 +" + S + "개월에 전량 매도"
-      : "다음 반감기 +" + S + "개월에 전량 매도";
-    var t = "반감기 +" + B + "개월부터 매수해 " + when + ". 매도 뒤에는 다시 +" + B + "개월을 기다립니다.";
+      ? "sell everything at month " + S + " after the halving"
+      : "sell everything at month " + S + " of the next halving cycle";
+    var t = "Start buying at month " + B + " after the halving and " + when + ". After selling, wait for month " + B + " again.";
     if (m && m.cidx === HALVINGS.length - 1) {
       var last = HALVINGS[HALVINGS.length - 1];
       var buyFrom = addMonthsStr(last.date, B);
       var sellAt = addMonthsStr(last.date, S >= B ? S : S + 48);
-      t += " 지금 사이클 기준으로는 " + fmtDateKo(buyFrom) + "부터 매수, " + fmtDateKo(sellAt) + "에 매도입니다.";
+      t += " In the current cycle that means buying from " + fmtDateKo(buyFrom) + " and selling on " + fmtDateKo(sellAt) + ".";
     }
     return t;
   }
@@ -750,8 +748,8 @@
       ? (Math.pow(finalV / s.invested, 1 / SIM.years) - 1) * 100 : null;
     return {
       id: strat.id,
-      name: strat.id === "custom" ? "직접 설정" : strat.name,
-      tag: strat.id === "custom" ? (opts.B + "→" + opts.S + "개월") : strat.tag,
+      name: strat.id === "custom" ? "Custom" : strat.name,
+      tag: strat.id === "custom" ? (opts.B + "→" + opts.S + " mo") : strat.tag,
       rule: strat.id === "custom" ? customRuleText() : strat.rule,
       color: SERIES_COLOR[strat.id],
       points: points,
@@ -793,8 +791,8 @@
     setText("hvSimCagr", r.cagr === null ? "—" : fmtPct(r.cagr, 1));
     setText("hvSimMdd", r.mdd.toFixed(1) + "%");
     setText("hvSimCash", r.cashWeight.toFixed(0) + "%");
-    setText("hvSimTrades", r.buys + "회 매수 · " + r.sells + "회 매도");
-    setText("hvSimYears", SIM.years.toFixed(1) + "년 (" + fmtDateKo(SIM.firstDate) + "~" + fmtDateKo(SIM.lastDate) + ")");
+    setText("hvSimTrades", r.buys + " buys · " + r.sells + " sells");
+    setText("hvSimYears", SIM.years.toFixed(1) + " years (" + fmtDateKo(SIM.firstDate) + " – " + fmtDateKo(SIM.lastDate) + ")");
     var ruleEl = $("hvSimRule");
     if (ruleEl) ruleEl.innerHTML = "<strong>" + r.name + "</strong> · " + r.rule;
     setText("hvSimBtc", r.btc > 0 ? r.btc.toFixed(4) + " BTC" : "0 BTC");
@@ -802,13 +800,13 @@
     var retEl = $("hvSimFinal");
     if (retEl) retEl.className = "big-money" + (r.profit < 0 ? " is-down" : "");
 
-    /* 표 */
+    /* table */
     var tbody = $("hvRows");
     if (tbody) {
       var html = "";
       lastResults.forEach(function (x) {
         html += '<tr' + (x.id === opts.preset ? ' class="is-current"' : "") + ">" +
-          '<td><strong>' + x.name + '</strong><br><span class="tiny muted">' + (x.id === "custom" ? "매수 +" + opts.B + "개월 · 매도 +" + opts.S + "개월" : x.tag) + "</span></td>" +
+          '<td><strong>' + x.name + '</strong><br><span class="tiny muted">' + (x.id === "custom" ? "buy +" + opts.B + " mo · sell +" + opts.S + " mo" : x.tag) + "</span></td>" +
           '<td class="num">' + fmtMoney(x.invested, cur) + "</td>" +
           '<td class="num">' + fmtMoney(x.finalValue, cur) + "</td>" +
           '<td class="num ' + (x.ret >= 0 ? "up" : "down") + '">' + fmtPct(x.ret, 1) + "</td>" +
@@ -853,7 +851,7 @@
     function Y(mult) { return pad.t + (1 - clamp(mult, 0, maxV) / maxV) * (H - pad.t - pad.b); }
 
     var svg = [];
-    svg.push('<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="전략별 투입 원금 대비 평가금액 배수 비교 차트">');
+    svg.push('<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Portfolio value multiple of each strategy compared with the money invested">');
 
     var nice = niceMax(maxV, compact ? 3 : 4);
     maxV = nice.max;
@@ -864,7 +862,7 @@
       svg.push('<text x="' + (pad.l - 9) + '" y="' + (y + 4).toFixed(1) + '" font-size="11" text-anchor="end">' + t.toFixed(0) + "×</text>");
     });
 
-    /* 연도 눈금 */
+    /* year ticks */
     var lastYear = 0;
     for (var i = 0; i < n; i++) {
       var y = Number(SIM.months[i].date.slice(0, 4));
@@ -876,7 +874,7 @@
       }
     }
 
-    /* 1.0× 기준선 */
+    /* 1.0× baseline */
     svg.push('<line x1="' + pad.l + '" y1="' + Y(1).toFixed(1) + '" x2="' + (W - pad.r) + '" y2="' + Y(1).toFixed(1) + '" stroke="#5b6b82" stroke-width="1" stroke-dasharray="2 5"/>');
 
     lastResults.forEach(function (r) {
@@ -892,7 +890,7 @@
       svg.push('<circle cx="' + X(n - 1).toFixed(1) + '" cy="' + Y(lm).toFixed(1) + '" r="' + (hi ? 3.6 : 2.8) + '" fill="' + r.color + '"/>');
     });
 
-    svg.push('<text x="' + (W - pad.r) + '" y="' + (pad.t - 2) + '" font-size="10.5" text-anchor="end">투입 원금 대비 배수</text>');
+    svg.push('<text x="' + (W - pad.r) + '" y="' + (pad.t - 2) + '" font-size="10.5" text-anchor="end">Value ÷ money invested</text>');
     svg.push("</svg>");
     host.innerHTML = svg.join("");
 
@@ -907,8 +905,8 @@
     }
     var note = $("simChartNote");
     if (note) {
-      note.textContent = "세로축은 그 시점까지 투입한 원금 대비 평가금액 배수입니다. " +
-        "네 전략 모두 같은 초기 원금과 월 적립액을 받으며, 다른 점은 그 돈을 언제 사고팔았는지뿐입니다.";
+      note.textContent = "The vertical axis is portfolio value divided by the money invested up to that point. " +
+        "All four strategies receive the same initial capital and monthly contribution; only the timing of buys and sells differs.";
     }
   }
 
@@ -925,11 +923,11 @@
     });
   }
 
-  /* ---------------------------------------------------------------- 설정 */
+  /* ---------------------------------------------------------------- settings */
   function saveSettings() {
     try {
       localStorage.setItem(STORE, JSON.stringify(opts));
-    } catch (e) { /* 저장 불가 시 무시 */ }
+    } catch (e) { /* ignore when storage is unavailable */ }
   }
   function loadSettings() {
     try {
@@ -944,7 +942,7 @@
       if (isNum(o.monthly)) opts.monthly = o.monthly;
       if (isNum(o.B)) opts.B = clamp(Math.round(o.B), 0, 36);
       if (isNum(o.S)) opts.S = clamp(Math.round(o.S), 0, 30);
-    } catch (e) { /* 무시 */ }
+    } catch (e) { /* ignore */ }
   }
 
   function syncControls() {
@@ -967,7 +965,7 @@
 
     var unitLabels = document.querySelectorAll("[data-hv-unit]");
     for (var u = 0; u < unitLabels.length; u++) {
-      unitLabels[u].textContent = opts.currency === "usd" ? "달러" : "원";
+      unitLabels[u].textContent = opts.currency === "usd" ? "USD" : "KRW";
     }
 
     toggleCustom();
@@ -1002,7 +1000,7 @@
     if (mon) mon.value = opts.monthly;
     var unitLabels = document.querySelectorAll("[data-hv-unit]");
     for (var u = 0; u < unitLabels.length; u++) {
-      unitLabels[u].textContent = cur === "usd" ? "달러" : "원";
+      unitLabels[u].textContent = cur === "usd" ? "USD" : "KRW";
     }
     saveSettings();
     renderSim();
@@ -1071,7 +1069,7 @@
     }
   }
 
-  /* ---------------------------------------------------------------- 시작 */
+  /* ---------------------------------------------------------------- boot */
   function init() {
     els.sim = $("simulator");
     if (!els.sim) return;
@@ -1085,7 +1083,7 @@
       Math.floor((Date.now() - Date.parse(HALVING_DATE_FROM + "T00:00:00Z")) / BLOCK_MS), false, 10);
 
     if (!window.fetch) {
-      setText("hvSimRule", "이 브라우저에서는 시뮬레이터를 쓸 수 없습니다.");
+      setText("hvSimRule", "This browser cannot run the simulator.");
       return;
     }
 
@@ -1095,28 +1093,28 @@
         return res.json();
       })
       .then(function (data) {
-        if (!data || !data.weeks || !data.weeks.length) throw new Error("데이터 형식 오류");
+        if (!data || !data.weeks || !data.weeks.length) throw new Error("unexpected data format");
         META = data.meta || {};
         WEEKS = data.weeks.filter(function (w) {
           return w && typeof w.w === "string" && isNum(w.c) && isNum(w.x);
         });
-        if (!WEEKS.length) throw new Error("사용 가능한 주봉이 없습니다");
+        if (!WEEKS.length) throw new Error("no usable weekly candles");
         buildMonths();
         renderCycleChart();
         renderSim();
         window.BTCHalving.ready = true;
         try {
           document.dispatchEvent(new CustomEvent("btc:halving-ready"));
-        } catch (e) { /* 구형 브라우저 */ }
+        } catch (e) { /* old browsers */ }
       })
       .catch(function (err) {
-        setText("hvSimRule", "과거 가격 데이터를 불러오지 못했습니다. 새로고침하거나 잠시 뒤 다시 시도해 주세요.");
+        setText("hvSimRule", "Could not load the historical price data. Reload or try again in a moment.");
         var host = $("cycChartBox");
-        if (host) host.innerHTML = '<p class="small muted">과거 가격 데이터를 불러오지 못했습니다.</p>';
+        if (host) host.innerHTML = '<p class="small muted">Could not load the historical price data.</p>';
         if (window.console && console.warn) console.warn("[halving]", err);
       });
 
-    /* QA·디버깅용 */
+    /* for QA and debugging */
     window.BTCHalving = {
       opts: opts,
       ready: false,
