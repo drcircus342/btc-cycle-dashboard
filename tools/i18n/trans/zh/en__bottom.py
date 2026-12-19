@@ -24,7 +24,7 @@ PAGE = {
  "01 · Bottom Similarity": "01 · 底部相似度",
  "Bottom Similarity Score <span class=\"badge\">0 = red · 100 = green</span>": "底部相似度分数<span class=\"badge\">0 = 红色 · 100 = 绿色</span>",
  "Eight on-chain and market indicators, each mapped to 0–100 and weighted into one score. The higher the score and the greener the gauge, the closer conditions sit to the combination seen at past bottoms.": "八个链上和市场指标，每个指标映射到 0-100，并加权为一个分数。分数越高，仪表越绿，情况就越接近过去底部的组合。",
- "<span>Last update <strong id=\"bsUpdated\">updated Dec 19, 04:12</strong></span> <span class=\"bs-cd\">Next in <strong id=\"bsCountdown\">60</strong>s</span>": "<span>最后更新<strong id=\"bsUpdated\">于 12 月 19 日 04:12</strong></span> <span class=\"bs-cd\"><strong id=\"bsCountdown\">60</strong>秒后</span>更新",
+ "<span>Last update <strong id=\"bsUpdated\">updated Dec 19, 10:26</strong></span> <span class=\"bs-cd\">Next in <strong id=\"bsCountdown\">60</strong>s</span>": "<span>最后更新<strong id=\"bsUpdated\">于 12 月 19 日 10:26</strong></span> <span class=\"bs-cd\"><strong id=\"bsCountdown\">60</strong>秒后</span>更新",
  "Bottom Similarity Score · 0 (red) to 100 (green)": "底部相似度得分 · 0（红色）到 100（绿色）",
  "<span class=\"bs-score-num\" id=\"bsScore\">82</span> <span class=\"bs-score-max\">/ 100</span>": "<span class=\"bs-score-num\" id=\"bsScore\">82</span> <span class=\"bs-score-max\">/ 100</span>",
  "<strong>Not a statistical probability or buy signal</strong> — a 0–100 measure of similarity to past bottom conditions.": "<strong>不是统计概率或买入信号</strong>——与过去底部条件相似度的 0-100 衡量标准。",

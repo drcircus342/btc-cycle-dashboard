@@ -58,6 +58,7 @@ PAGE = {
  "365-day average (denominator)": "365 天平均值（分母）",
  "One-year moving average of the same figure": "同一数字的一年移动平均值",
  "<strong>Puell Multiple</strong>": "<strong>Puell多重</strong>",
+ "<strong>0.60</strong>": "<strong>0.60</strong>",
  "Revenue needed for 0.5": "0.5 所需收入",
  "About 17% lower than today": "比今天低约 17%",
  "Revenue needed for 1.0": "1.0 所需的收入",
