@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>Pi 周期底部指标：150 天 EMA 和 471 天 SMA | BT Cycle</title>
+<meta name="description" content="当 150 天均线跌破 471 天均线的 0.745（过去的三个信号）以及其后的过度拟合和滞后时，Pi 周期底部就会触发。">
+<meta name="author" content="Chiyong Kim | BitCycleLab">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/zh/guides/pi-cycle-bottom.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/pi-cycle-bottom.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/pi-cycle-bottom.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/pi-cycle-bottom.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/pi-cycle-bottom.html">
+<link rel="alternate" hreflang="es" href="https://www.bitcyclelab.com/es/guides/pi-cycle-bottom.html">
+<link rel="alternate" hreflang="zh-CN" href="https://www.bitcyclelab.com/zh/guides/pi-cycle-bottom.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/pi-cycle-bottom.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="Pi 周期底部：它是如何计算的，以及它失败的地方">
+<meta property="og:description" content="当 150 天均线跌破 471 天均线的 0.745（过去的三个信号）以及其后的过度拟合和滞后时，Pi 周期底部就会触发。">
+<meta property="og:url" content="https://www.bitcyclelab.com/zh/guides/pi-cycle-bottom.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pi 周期底部：它是如何计算的，以及它失败的地方">
+<meta name="twitter:description" content="当 150 天均线跌破 471 天均线的 0.745（过去的三个信号）以及其后的过度拟合和滞后时，Pi 周期底部就会触发。">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Pi 周期底部：它是如何计算的，以及它失败的地方",
+      "description": "当 150 天均线跌破 471 天均线的 0.745（过去的三个信号）以及其后的过度拟合和滞后时，Pi 周期底部就会触发。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Person",
+        "name": "Chiyong Kim",
+        "url": "https://www.bitcyclelab.com/zh/about.html",
+        "jobTitle": "BitCycleLab 运营者"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BT Cycle"
+      },
+      "mainEntityOfPage": "https://www.bitcyclelab.com/zh/guides/pi-cycle-bottom.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.bitcyclelab.com/zh/#website",
+        "name": "BT Cycle",
+        "url": "https://www.bitcyclelab.com/zh/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/zh/guides/pi-cycle-bottom.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "指南",
+          "item": "https://www.bitcyclelab.com/zh/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Pi 周期底部：它是如何计算的，以及它失败的地方",
+          "item": "https://www.bitcyclelab.com/zh/guides/pi-cycle-bottom.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "zh-CN",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "我应该在 Pi 周期底部交叉出现时立即买入吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不会。两条线都是数百天的平均值，因此信号在下跌造成大部分损害后很久才到达。 2022 年交叉盘与实际低点存在较大滞后，在出现一些信号后价格持续下跌。将其视为下跌幅度较大的确认，并将其与分阶段购买规则配对。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pi周期底部只是顶部指标反转吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "它看起来是相反的方向，但并不对称。顶部使用 111 日均线穿越 350 日均线的两倍；底部使用 150 日均线下方的 471 日均线乘以 0.745。底部最初是为了反映顶部，但周期和乘数被重新调整为 2015 年和 2018 年的低点。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "471 天和 0.745 从哪里来？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "471 是 pi 的 150 倍。 0.745 乘数不是理论常数：它是反向求解的，因此该线将触及 2015 年和 2018 年的低点。这两个数字都不是自然法则，因此没有理由假设它们在市场结构发生变化时仍然有效。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "曾经有过没有交叉的底部吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "是的。如果跌幅较短，或者价格反弹时 471 日均线仍处于高位，则两条线永远不会相交。在长横盘整理中，缺口可以在价格不大幅下跌的情况下缩小。所以没有十字架并不能证明没有底，有十字架也不能证明有底。"
+      }
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至内容</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/zh/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle<span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="主菜单">
+      <a href="/zh/">仪表盘</a>
+      <a href="/zh/bottom.html">底部</a>
+      <a href="/zh/peak.html">顶部</a>
+      <a href="/zh/halving.html">减半</a>
+      <a href="/zh/wallets.html">钱包</a>
+      <a href="/zh/altcoins.html">山寨币</a>
+      <a href="/zh/cashflow.html">现金流</a>
+      <a href="/zh/why-bitcoin.html">为什么选择比特币</a>
+      <a href="/zh/guides/">指南</a>
+      <a href="/zh/about.html">关于</a>
+      <a href="/contact.html">联系我们</a>
+    </nav>
+    <div class="lang-switch" aria-label="语言"><a href="https://www.bitcyclelab.com/guides/pi-cycle-bottom.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/guides/pi-cycle-bottom.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/guides/pi-cycle-bottom.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="https://www.bitcyclelab.com/ja/guides/pi-cycle-bottom.html" hreflang="ja" lang="ja" aria-label="日本語">JA</a><a href="https://www.bitcyclelab.com/es/guides/pi-cycle-bottom.html" hreflang="es" lang="es" aria-label="Español">ES</a><a href="https://www.bitcyclelab.com/zh/guides/pi-cycle-bottom.html" hreflang="zh-CN" lang="zh-CN" aria-label="中文" aria-current="true" class="is-active">ZH</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">周期指示器</span>
+          <h1>Pi 周期底部：它是如何计算的，以及它失败的地方</h1>
+          <div class="article-meta"><span><a class="article-author" href="/zh/about.html">Kim Chiyong |BT Cycle Lab</a></span><span>·</span><time datetime="2026-12-08"> 2026 年 12 月 8 日</time><span>·</span><span>约7分钟</span></div>
+          <p class="article-updated">最后更新: 2026-12-18</p>
+          <p class="article-note-line">仅供教育参考——不提供财务或投资建议。</p>
+        </header>
+
+        <div class="article-body">
+          <p>Pi 周期底部将<strong>150 日均线跌破 0.745 × 471 日均线</strong>视为底部信号。这个名字来源于471 ÷ 150 ≈ 3.14； 0.745 乘数被反解，因此该线触及历史低点。本指南准确阐述了该指标计算的内容以及不计算的内容。</p>
+
+          <div class="guide-cta"><a class="btn btn-sm" href="/zh/bottom.html#bottom-score">检查底部相似度分数 →</a><a class="btn btn-sm btn-ghost" href="/zh/guides/puell-multiple.html">阅读 Puell Multiple 指南 →</a></div>
+
+          <h2 id="origin">1. 从 Pi 周期顶部到底部</h2>
+          <p>2019 年，分析师 Philip Swift 发布了<strong>Pi周期顶部</strong> ，作为追赶比特币峰值的一种方式。结构是这样的。</p>
+          <ul>
+            <li>当111日移动平均线升至<strong>2倍</strong>350日移动平均线上方时，即为顶部信号</li>
+            <li>350 ÷ 111 = 3.153 — 接近 π，这就是“Pi周期”名称的由来</li>
+          </ul>
+          <p>2021 年 6 月，交易员 Dončić 将相同的想法应用于<strong>底部</strong>并发布了<strong>Pi 周期底部</strong>。第一次尝试只是反转了 350/111 对，但在 2015 年和 2018 年的低点，两条线根本没有交叉——它们追赶得很晚。所以短边变成了150天，长边变成了π×150≈471天。</p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="visually-hidden">Pi 周期顶部和 Pi 周期底部比较</caption>
+              <thead>
+                <tr><th scope="col">指标</th><th scope="col">短期平均</th><th scope="col">长平均</th><th scope="col">信号</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Pi 周期上衣</td><td>111天移动平均线</td><td>350 天 SMA × 2</td><td>短线 &gt; 长线（上）</td></tr>
+                <tr><td>Pi周期底部</td><td>150 天均线</td><td>471 天移动平均线 × 0.745</td><td>短线 &lt; 长线（下）</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">底部指标中的 0.745 不是一个理论常数；它被反向解决以适应过去的低点。</div>
+          </div>
+
+          <h2 id="how">2. 为什么这两条线交叉意味着底部</h2>
+          <p>长期平均（471天）是大约15个月价格的平均值，因此即使在长期下跌中，它也会缓慢下降。 150 天均线对近期价格的权重更大，并对大幅下跌做出快速反应。</p>
+          <p>当下跌幅度较长且深度较大时，快线会切入慢线下方。这就是信号。由于慢速线乘以 0.745（降低至其值的约四分之三），因此只有<strong>在相当深度的下跌之后</strong>才会发生交叉。该指标是一种捕捉“一年多以来价格远低于长期平均水平”的数学方法。</p>
+
+          <h2 id="history">3. 过去的信号是什么样的</h2>
+          <p>根据公开数据，自 2011 年底（该指标首次变得可计算）以来，交叉盘<strong>非常罕见，一只手就能数得过来</strong>。一项公开统计发现了三个交叉，两条线在大约 12% 的时间里倒转。</p>
+          <ul>
+            <li><strong>2015 年 1 月</strong>——2013-2015 年熊市低点附近的交叉，是最初设计中最准确的情况。</li>
+            <li><strong>2018 年 12 月</strong>——在 2017-2018 年低点附近形成的交叉点，该低点在几天内形成。</li>
+            <li><strong>2022年</strong>——交叉到来，但与实际低点的差距很大，削弱了其“三天准确”的声誉。</li>
+          </ul>
+          <p>重要的是<strong>样本是三个事件</strong>。三个结果还不足以说“该指标触底”。该指标的作者自 2022 年以来就承认了这一点。</p>
+
+          <h2 id="limits">4.你必须知道的四个限制</h2>
+          <h3>① 参数拟合过去（过拟合）</h3>
+          <p>471 天和 0.745 不是自然常数；他们进行了调整，使该线达到了 2015 年和 2018 年的低点。为拟合旧数据而选择的参数很好地拟合了该数据，并且不能保证新的周期。</p>
+          <h3>② 信号迟到</h3>
+          <p>两条线都是数百天的平均值。当它们交叉时，大部分的下降已经过去了。将此视为<strong>确认已发生深度下跌的</strong>指标比预测底部的指标更准确。</p>
+          <h3>③ 信号可能来得太晚而无法采取行动</h3>
+          <p>交叉后价格有时会持续下跌。将其视为机械买入信号可能会在随后的进一步下跌中加深损失。</p>
+          <h3>④ ETF时代的均线</h3>
+          <p>现货ETF和机构资金改变了波动性的结构。移动平均线只是过去价格的算术平均值，并不能反映参与者的变化。如果四年周期减弱，该指标的前提也随之减弱。</p>
+
+          <div class="callout">
+            <h3>不要被名字所迷惑</h3>
+            <p>“Pi”是为方便起见选择的比率（471 ÷ 150 ≈ 3.14）。这并不意味着圆常数支配着市场。该名称的象征意义往往会使该指标超出实际测试的范围。</p>
+          </div>
+
+          <h2 id="where">5. 在哪里查看</h2>
+          <ul>
+            <li><strong>TradingView</strong> — 公共“Pi 周期底部指标”脚本可以直接添加到图表中。</li>
+            <li><strong>Bitbo、CryptoKeyhole</strong>和类似的 — 免费页面显示两条线和交叉历史记录。</li>
+            <li>手动计算 — 获取每日收盘价，计算 150 天 EMA 和 471 天 SMA，将后者乘以 0.745 并进行比较。一个电子表格就足够了。</li>
+          </ul>
+
+          <h2 id="summary">6.总结：如何使用</h2>
+          <p>Pi 周期底部具有<strong>计算简单、透明的</strong>优点，并且在一张图片中显示了深度、长期的下降。使用它时要了解三个限制：三个样本、适合过去的参数以及滞后。</p>
+          <p>在实践中，不要单独使用它——检查它是否会触发 <strong>同时</strong> 作为 <a href="/zh/guides/bitcoin-mdd-bear-market.html">MDD</a>, <a href="/zh/guides/puell-multiple.html">普尔倍数</a>、200 周移动平均线以及恐惧和贪婪指数。他们都坐在仪表盘上 <a href="/zh/bottom.html#bottom-score">底部相似度得分</a>;记下信号发出的日期和当时的价格，您将为下一个周期提供良好的材料。</p>
+
+          <div class="disclaimer-box"><strong>重要提示</strong>——本文仅供参考，并非投资建议。过去的点击率并不能保证未来的结果。每一个决定及其后果都是你的。</div>
+
+          <h2 id="cycle">7. 应用于本周期——2025年高点和2026年低点</h2>
+          <p>该网站使用的参考点是<strong>2025年10月6日的高点126,080美元</strong>和<strong>2026年12月5日的盘中低点40,832美元</strong>。 <strong>425 天内</strong>的跌幅为<strong>-67.6%</strong> ，比早期熊市的 -75% 至 -87% 的跌幅要小，但比 2018 年大约一年的跌幅要长。对于 Pi 周期底部来说，重要的不仅在于是否出现交叉，还<strong>在于交叉出现时价格已经走了多远</strong>。</p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">截至 2026 年 12 月 15 日收盘的周期指标</caption>
+              <thead>
+                <tr><th scope="col">公制</th><th scope="col">2026 年 12 月 15 日关闭</th><th scope="col">现在如何阅读</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>价格</td><td>$44,323</td><td>比周期低点 40,832 美元高出约 8%</td></tr>
+                <tr><td>价格与 200 周均线</td><td>0.65倍</td><td>低于长期平均水平——经常出现在过去低点附近的水平</td></tr>
+                <tr><td>MVRV Z分数</td><td>-0.21</td><td>低于零——整个市场处于平均成本基础之下</td></tr>
+                <tr><td>MVRV</td><td>0.88</td><td>市值小于已实现市值</td></tr>
+                <tr><td>Puell多重</td><td>0.60（2026 年 12 月 8 日）</td><td>高于 0.5 投降线——矿工压力持续存在</td></tr>
+                <tr><td>Pi 周期顶部价差</td><td>-49.6%</td><td>111 日均线比 350 日均线 × 2 低 49.6% — 远离顶部信号</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">根据 CoinMetrics 每天关闭计算并每六个小时刷新一次。该表是 2026 年 12 月 15 日收盘价的快照。</div>
+          </div>
+          <p>这里需要澄清一点。表中的<strong>Pi周期顶部</strong>为高指标；本文中的<strong>Pi 周期底部</strong>使用不同的一对线（150 日 EMA 与 471 日 SMA × 0.745）。它们不是镜像，因此 -49.6% 的顶部跨差并不能告诉您已打印底部十字。检查<a href="/zh/bottom.html#bottom-score">底部清单</a>上的底部货币对，并记下交叉出现当天的日期、价格和其他指标。</p>
+          <div class="callout callout-accent">
+            <h3>这个周期有什么不同</h3>
+            <p>这个低点用了<strong>425天才</strong>形成<strong>-67.6%的</strong>跌幅。当熊市缓慢而不是陡峭时，471天均线会随着价格持续下跌，因此两条线之间的差距缩小，交叉可能会较晚到达或根本不会到达相同的价格水平。在<strong>长期、缓慢的下跌过程</strong>中，信号较弱——这就是为什么没有交叉并不能证明没有形成底部。</p>
+          </div>
+
+          <h2 id="checklist">8. 根据信号采取行动之前的检查表</h2>
+          <ol>
+            <li><strong>检查正确的配对。</strong>将 150 天 EMA 与 471 天 SMA<em>乘以 0.745</em>进行比较。与原始 471 天线相比，读数发生了翻转。</li>
+            <li><strong>注意方向，而不仅仅是水平。</strong>快线是否会回到慢线之上，还是差距仍在扩大？</li>
+            <li><strong>询问其他指标是否在同一周内启动。</strong>价格低于 200 周均线，MVRV Z 低于零，Puell 倍数低于 0.5。</li>
+            <li><strong>记录日期和价格。</strong>交叉日期、当天收盘以及从高点回撤——您自己的数据使下一个周期更容易阅读。</li>
+            <li><strong>预先承诺分阶段购买。</strong>信号出现后会出现进一步下跌，因此三个或更多入场点的规则胜过一个完整入场点的规则。</li>
+          </ol>
+          <div class="guide-cta"><a class="btn btn-sm" href="/zh/bottom.html#bottom-score">查看最低分数 →</a> <a class="btn btn-sm btn-ghost" href="/zh/guides/puell-multiple.html">Puell Multiple 指南 →</a><a class="btn btn-sm btn-ghost" href="/zh/halving.html">这个周期的位置 →</a></div>
+
+          <h2 id="faq">9. 常见问题</h2>
+          <div class="faq-block">
+            <div class="faq-item">
+              <h3>我应该在 Pi 周期底部交叉出现时立即买入吗？</h3>
+              <p>不会。两条线都是数百天的平均值，因此信号在下跌造成大部分损害后很久才到达。 2022 年交叉盘与实际低点存在较大滞后，在出现一些信号后价格持续下跌。将其视为下跌幅度较大的确认，并将其与分阶段购买规则配对。</p>
+            </div>
+            <div class="faq-item">
+              <h3>Pi周期底部只是顶部指标反转吗？</h3>
+              <p>它看起来是相反的方向，但并不对称。顶部使用 111 日均线穿越 350 日均线 × 2；底部使用 150 日均线穿越 471 日均线 × 0.745。底部一开始是为了反映顶部，但周期和乘数被重新调整为 2015 年和 2018 年的低点，因此两者无法相互转换。</p>
+            </div>
+            <div class="faq-item">
+              <h3>471 天和 0.745 从哪里来？</h3>
+              <p>471 是 150 × pi（约 3.14）。 0.745 乘数不是理论常数：它是反向求解的，因此该线将触及 2015 年和 2018 年的低点。这两个数字都不是自然法则，因此没有理由假设它们在市场结构发生变化时仍然有效。</p>
+            </div>
+            <div class="faq-item">
+              <h3>曾经有过没有交叉的底部吗？</h3>
+              <p>是的。如果跌幅较短，或者价格反弹时 471 日均线仍处于高位，则两条线永远不会相交。在长横盘整理中，缺口可以在价格不大幅下跌的情况下缩小。所以没有十字架并不能证明没有底，有十字架也不能证明有底。</p>
+            </div>
+          </div>
+
+          <p class="article-foot-meta"><span class="upd">最后更新时间：2026-12-18</span><span>仅供教育参考——并非财务或投资建议。</span></p>
+        </div>
+
+        <div class="related">
+          <h2>阅读下一篇</h2>
+          <div class="related-list"><a class="related-item" href="/zh/guides/puell-multiple.html"><span>GUIDE 03</span><strong>Puell倍数：矿工收入和投降区</strong></a><a class="related-item" href="/zh/guides/halving-cycle-etf.html"><span>GUIDE 05</span><strong>四年减半周期在 ETF 时代还成立吗？</strong></a><a class="related-item" href="/zh/bottom.html#bottom-score"><span>工具</span><strong>将其与其他底部指标一起检查</strong></a></div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="内容">
+          <h4>内容</h4>
+          <ul>
+            <li><a href="#origin">1. 从 Pi 周期顶部到底部</a></li>
+            <li><a href="#how">2. 为什么这两条线交叉意味着底部</a></li>
+            <li><a href="#history">3. 过去的信号是什么样的</a></li>
+            <li><a href="#limits">4.你必须知道的四个限制</a></li>
+            <li><a href="#where">5. 在哪里查看</a></li>
+            <li><a href="#summary">6.总结：如何使用</a></li>
+            <li><a href="#cycle">7.应用于本次周期</a></li>
+            <li><a href="#checklist">8. 清单</a></li>
+            <li><a href="#faq">9. 常见问题</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>一屏看全部底部指标</strong>
+          <p class="small muted mt-1 mb-0">回撤、Puel、Pi 周期和 200 周线在一张清单中。</p>
+          <p class="mt-1 mb-0"><a href="/zh/bottom.html#bottom-score">打开相似度得分 →</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/zh/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle<span class="brand-sub">BTCYCLE</span></a>
+        <p>用于阅读比特币周期数字的免费工具和指南。不是购买信号 - 一个计算器，以便您可以自己决定。</p>
+      </div>
+      <div class="footer-col">
+        <h4>工具</h4>
+        <ul>
+          <li><a href="/zh/peak.html">峰值仪表盘</a></li>
+          <li><a href="/zh/cashflow.html">现金流计算器</a></li>
+          <li><a href="/zh/why-bitcoin.html">为什么选择比特币</a></li>
+          <li><a href="/zh/strategies.html">策略与回测</a></li>
+          <li><a href="/zh/halving.html">减半&amp;周期</a></li>
+          <li><a href="/zh/altcoins.html">山寨币前 30 名</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>指南</h4>
+        <ul>
+          <li><a href="/zh/guides/">所有指南</a></li>
+          <li><a href="/zh/guides/bitcoin-mdd-bear-market.html">回撤和熊市</a></li>
+          <li><a href="/zh/guides/200-week-moving-average.html">200周移动平均线</a></li>
+          <li><a href="/zh/guides/fibonacci-retracement.html">斐波那契回撤</a></li>
+          <li><a href="/zh/guides/halving-cycle-timing.html">减半周期时序</a></li>
+          <li><a href="/zh/guides/profit-taking-playbook.html">阶段性获利了结</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">仅供参考；不是投资建议。价格可能会延迟或不准确。 © <span data-year>2026</span>英国电信周期。版权所有。</p>
+    <div class="footer-bottom"><span>运营者：Kim Chiyong · 数据：CoinGecko、alternative.me、mempool.space、Coinbase</span><span><a href="/zh/privacy.html">隐私</a>·<a href="/zh/terms.html">条款</a>·<a href="/zh/about.html">关于</a></span></div>
+  </div>
+</footer>
+<script src="../assets/js/common.js?v=20261217b" defer></script>
+<script src="/assets/js/analytics.js?v=20261217b" defer></script>
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>2011-2026 年比特币熊市回撤比较 | BT Cycle</title>
+<meta name="description" content="2011 年至 2026 年熊市回撤比较：比特币的 MDD 是如何计算的、恢复所需的收益以及为什么这个周期长但浅。">
+<meta name="author" content="Chiyong Kim | BitCycleLab">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/zh/guides/bitcoin-mdd-bear-market.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/bitcoin-mdd-bear-market.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/bitcoin-mdd-bear-market.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/bitcoin-mdd-bear-market.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/bitcoin-mdd-bear-market.html">
+<link rel="alternate" hreflang="es" href="https://www.bitcyclelab.com/es/guides/bitcoin-mdd-bear-market.html">
+<link rel="alternate" hreflang="zh-CN" href="https://www.bitcyclelab.com/zh/guides/bitcoin-mdd-bear-market.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/bitcoin-mdd-bear-market.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="比特币 MDD——从高位回撤以及复苏需要什么">
+<meta property="og:description" content="2011 年至 2026 年熊市回撤比较：比特币的 MDD 是如何计算的、恢复所需的收益以及为什么这个周期长但浅。">
+<meta property="og:url" content="https://www.bitcyclelab.com/zh/guides/bitcoin-mdd-bear-market.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="比特币 MDD——从高位回撤以及复苏需要什么">
+<meta name="twitter:description" content="2011 年至 2026 年熊市回撤比较：比特币的 MDD 是如何计算的、恢复所需的收益以及为什么这个周期长但浅。">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "比特币 MDD——从高位回撤以及复苏需要什么",
+      "description": "2011 年至 2026 年熊市回撤比较：比特币的 MDD 是如何计算的、恢复所需的收益以及为什么这个周期长但浅。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-10",
+      "author": {
+        "@type": "Person",
+        "name": "Chiyong Kim",
+        "url": "https://www.bitcyclelab.com/zh/about.html",
+        "jobTitle": "BitCycleLab 运营者"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BT Cycle"
+      },
+      "mainEntityOfPage": "https://www.bitcyclelab.com/zh/guides/bitcoin-mdd-bear-market.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.bitcyclelab.com/zh/#website",
+        "name": "BT Cycle",
+        "url": "https://www.bitcyclelab.com/zh/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/zh/guides/bitcoin-mdd-bear-market.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "指南",
+          "item": "https://www.bitcyclelab.com/zh/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "比特币 MDD——从高位回撤以及复苏需要什么",
+          "item": "https://www.bitcyclelab.com/zh/guides/bitcoin-mdd-bear-market.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.bitcyclelab.com/zh/guides/bitcoin-mdd-bear-market.html#faq",
+      "inLanguage": "zh-CN",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "-68% MDD 是否意味着我们处于底部？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。MDD 只有在最低点得到确认后才成为最终结果，而今天的数据正在进行中。过去的低点形成于-75%至-87%，但如果结构性回撤幅度变浅，则不能保证该区间会重复。底部索赔需要结合回撤、持续时间和链上读数。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "我应该使用盘中低点还是每日收盘价？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "报表收盘较为稳定；盘中低点更有利于风险。收盘价过滤掉一日烛线，而日内图表显示实际发生清算的地方。引用两者——“盘中-65%，收盘-63%”——误导性最小。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如果价格下跌50%，需要多少才能恢复？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "+100%。 100 美元变成 50 美元，因此必须加倍才能收回。 -67.6%需要+209%，-84.2%需要+534%，-93.6%需要+1,461%。随着回撤的加深，所需的增益也会加速。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如果回撤继续缩小，-80% 还会再次发生吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "这种观点有一定道理，但不能保证。连续四次回撤幅度较小是事实；监管、大规模交易所倒闭或宏观冲击仍然可以一举改变结构。假设 -80% 不会发生，从而调整杠杆大小是该表最危险的用途。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至内容</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/zh/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle<span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="主菜单">
+      <a href="/zh/">仪表盘</a>
+      <a href="/zh/bottom.html">底部</a>
+      <a href="/zh/peak.html">顶部</a>
+      <a href="/zh/halving.html">减半</a>
+      <a href="/zh/wallets.html">钱包</a>
+      <a href="/zh/altcoins.html">山寨币</a>
+      <a href="/zh/cashflow.html">现金流</a>
+      <a href="/zh/why-bitcoin.html">为什么选择比特币</a>
+      <a href="/zh/guides/">指南</a>
+      <a href="/zh/about.html">关于</a>
+      <a href="/contact.html">联系我们</a>
+    </nav>
+    <div class="lang-switch" aria-label="语言"><a href="https://www.bitcyclelab.com/guides/bitcoin-mdd-bear-market.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/guides/bitcoin-mdd-bear-market.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/guides/bitcoin-mdd-bear-market.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="https://www.bitcyclelab.com/ja/guides/bitcoin-mdd-bear-market.html" hreflang="ja" lang="ja" aria-label="日本語">JA</a><a href="https://www.bitcyclelab.com/es/guides/bitcoin-mdd-bear-market.html" hreflang="es" lang="es" aria-label="Español">ES</a><a href="https://www.bitcyclelab.com/zh/guides/bitcoin-mdd-bear-market.html" hreflang="zh-CN" lang="zh-CN" aria-label="中文" aria-current="true" class="is-active">ZH</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">周期分析</span>
+          <h1>比特币 MDD——从高位回落以及复苏需要什么</h1>
+          <div class="article-meta"><span><a class="article-author" href="/zh/about.html">Kim Chiyong |BT Cycle Lab</a></span><span>·</span><time datetime="2026-12-09"> 2026 年 12 月 9 日</time><span>·</span><span>约11分钟</span></div>
+          <p class="article-updated">最后更新: 2026-12-10</p>
+          <p class="article-note-line">仅供教育参考——不提供财务或投资建议。</p>
+        </header>
+
+        <div class="article-body">
+          <p>比特币的MDD（最大回撤）是<strong>价格从之前的高点跌落到之后的最低点的程度</strong>，以百分比表示。从 100,000 美元跌至 30,000 美元意味着 -70% 的回撤，而从那里回到旧高点则需要 +233% 的变动。本指南首先列出了回撤公式和复苏数学，并提供了您可以手动检查的示例，然后在相同的基础上将过去的每个熊市排列起来——在一个表格中对 2011 年至 2026 年的回撤进行了比较。它以在将这些数字视为底部之前必须附加的条件以及它们简单突破的情况结束。</p>
+
+          <div class="guide-cta"><a class="btn btn-sm" href="/zh/bottom.html#mdd">打开MDD计算器→</a><a class="btn btn-sm btn-ghost" href="/zh/bottom.html#cycles">查看熊市表格→</a><a class="btn btn-sm btn-ghost" href="/zh/peak.html">查看过热分数→</a></div>
+
+          <h2 id="definition">1. MDD如何计算以及如何检查</h2>
+          <p>MDD 是指<strong>从前一个高点跌至此后最低价的价格</strong>。公式只有一行。</p>
+          <blockquote>
+            <p>MDD (%) = (低 ÷ 高 − 1) × 100</p>
+          </blockquote>
+          <p>分两步：将低值除以高值，然后减 1 并乘以 100。以下是三个示例，每个示例都显示了算术，以便您可以验证它。</p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">显示算术的三个 MDD 示例</caption>
+              <thead>
+                <tr><th scope="col">高的</th><th scope="col">低的</th><th scope="col">在职的</th><th scope="col">MDD</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>$126,080</td><td>$40,832</td><td>40,832 ÷ 126,080 = 0.3239 → −1 = −0.6761</td><td><strong>−67.6%</strong></td></tr>
+                <tr><td>$69,000</td><td>$15,476</td><td>15,476 ÷ 69,000 = 0.2243 → −1 = −0.7757</td><td><strong>−77.6%</strong></td></tr>
+                <tr><td>$19,783</td><td>$3,122</td><td>3,122 ÷ 19,783 = 0.1578 → −1 = −0.8422</td><td><strong>−84.2%</strong></td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">向后检查：126,080 × (1 − 0.676) = 40,850，从表中最低位置算起 18 美元 — 四舍五入。</div>
+          </div>
+          <p>一天下跌 5% 和 -68% MDD 是完全不同的事情：第一个是一天的走势，第二个是<em>购买顶部的人遭受的最大损失</em>。两次相同深度的下跌也是不同的经历：2021 年 5 月的崩盘在几周内就恢复了，而当前的崩盘已经持续了 400 天以上。这就是为什么 MDD 数字应始终<strong>与其持续时间一起</strong>引用。</p>
+          <p>有一点很重要。只有<strong>当最低点被确认后，</strong> MDD 才是最终的。您今天可以计算出的 -67.6% 是迄今为止的回撤；下周较低的价格将使其变为-70%或-75%。这就是为什么该网站上的仪表盘会实时重新计算当前周期行（低点、回撤和天数），而不是打印固定数字。</p>
+
+          <h2 id="recovery">2. 复苏不对称</h2>
+          <p>弥补损失所需的收益与损失并不相同。 50% 的下跌并不能通过 50% 的上涨来修复；需要<strong>+100%</strong> 。公式：</p>
+          <blockquote>
+            <p>所需增益 (%) = (高 ÷ 低 - 1) × 100</p>
+          </blockquote>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">恢复每个下降深度所需的增益</caption>
+              <thead>
+                <tr><th scope="col">回撤</th><th scope="col">剩余价格</th><th scope="col">增益恢复</th><th scope="col">案件</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>−30%</td><td>70%的高</td><td>+42.9%</td><td>—</td></tr>
+                <tr><td>−50%</td><td>高的50%</td><td>+100.0%</td><td>—</td></tr>
+                <tr><td>−67.6%</td><td>32.4% 高</td><td>+208.8%</td><td>2025–2026（进行中）</td></tr>
+                <tr><td>−77.6%</td><td>22.4% 高</td><td>+345.9%</td><td>2021–2022</td></tr>
+                <tr><td>−84.2%</td><td>15.8% 高</td><td>+533.7%</td><td>2017–2018</td></tr>
+                <tr><td>−86.9%</td><td>13.1% 高</td><td>+665.1%</td><td>2013–2015</td></tr>
+                <tr><td>−93.6%</td><td>6.4% 高</td><td>+1,461.0%</td><td>2011</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">工作：1 ÷ (1 − 回撤) − 1。例如1 ÷ 0.224 − 1 = 3.459，即+345.9%。</div>
+          </div>
+          <p>这种不对称性就是实际问题。从 -68% 到 -84% 大约增加了 17 个百分点，但所需的增益从 +209% 上升到 +534%——大约是两倍半。这就是为什么“只需恢复收支平衡”在熊市后期是一个危险的想法。另一方面，从比特币自己的记录来看，这里的 +209% 并不特别：在 2022 年的低价之后，价格上涨了 +346%。从顶部到到达那里花了847天，这是人们忘记的部分。</p>
+
+          <h2 id="history">3. 每一次比特币熊市都有一个基础</h2>
+          <p>从盘中高点到盘中低点衡量的主要下跌如下所示。交易所和数据提供商之间的数字略有不同；这里使用广泛引用的代表值。恢复栏计算从低点到再次超过旧高点的天数。</p>
+
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="visually-hidden">过去比特币熊市的高点、低点、最大回撤、持续时间和复苏</caption>
+              <thead>
+                <tr><th scope="col">周期</th><th scope="col">高的</th><th scope="col">低的</th><th scope="col">MDD</th><th scope="col">高→低</th><th scope="col">低→旧高</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2011</td><td>$32</td><td>$2.05</td><td>-93.6%</td><td>约160天</td><td>—</td></tr>
+                <tr><td>2013–2015</td><td>$1,163</td><td>$152</td><td>-86.9%</td><td>406天</td><td>约771天</td></tr>
+                <tr><td>2017–2018</td><td>$19,783</td><td>$3,122</td><td>-84.2%</td><td>363天</td><td>约717天</td></tr>
+                <tr><td>2021–2022</td><td>$69,000</td><td>$15,476</td><td>-77.6%</td><td>376 天</td><td>约471天</td></tr>
+                <tr class="is-current"><td>2025 年至今</td><td>$126,080</td><td>$40,832（到目前为止）</td><td>-67.6%（到目前为止）</td><td>425 天（到目前为止）</td><td>未恢复</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">盘中高点和低点。每日收盘时，回撤幅度会小 1-3 个百分点。 2011 年的复苏被排除在外，因为该时期的交换数据是碎片化的。</div>
+          </div>
+
+          <p>三种模式脱颖而出。</p>
+          <ul>
+            <li><strong>每次回撤都比上一次要浅。</strong> -93.6% → -86.9% → -84.2% → -77.6% → -67.6%（进行中）。随着市值的增长和持有者基础的扩大，可能立即崩溃的市场份额下降了。</li>
+            <li><strong>持续时间几乎没有变化。</strong>自 2013 年以来的所有三次主要下跌均在高点后 360-410 天触底。这个周期在高点后 425 天触底，在该窗口之外。</li>
+            <li><strong>恢复需要更长的时间。</strong>从2015年的高点回到旧高大约需要1,177天，2018年之后1,080天，2022年之后847天。触底和恢复是不同的问题。</li>
+          </ul>
+
+          <h2 id="why-shallow">4. 为什么回撤幅度越来越小</h2>
+          <p>第一个原因是<strong>市场规模</strong>。 2014 年，比特币的市值为数十亿美元；今天它的交易量接近一万亿美元。 2014年销售额达到10亿美元，就意味着占据了整个市场的很大份额；现在它只是一天营业额的一小部分，因此相同比例的资金离开移动价格要低得多。</p>
+          <p>第二个是<strong>谁持有它</strong>。在 2017 年周期之前，市场主要以零售为主。现在，交易所交易基金、机构和养老金构成了基础的一部分，它们削减头寸规模，而不是惊慌失措地抛售一切。这既平息了下滑，也抑制了反弹。 2024-2025 年周期价格减半的峰值倍数约为 2 倍，而早期周期为 8 倍至 94 倍。</p>
+          <p>三是<strong>杠杆</strong>。随着期货和期权的增长，崩盘时间变得更短、更深，但清算和逆转也更快。 2026 年 11 月 21 日的抛售导致价格在一天内下跌近 10,000 美元，然后收盘远高于低点。将这份盘中印刷品视为年度 MDD 夸大了那些没有被迫退出的人的下降情况。</p>
+
+          <h2 id="this-cycle">5. 这个周期，检查数字</h2>
+          <div class="callout callout-accent">
+            <h3>本周期的故事：更浅，但更长</h3>
+            <p>从 2025 年 10 月 6 日的高点（126,080 美元）到 2026 年 11 月 21 日的低点（55,149 美元）花了<strong>411 天</strong>，比 2013-2015 年的 406 天还要长，也是<strong>有记录以来最长的跌幅</strong>。此时的回撤为 55,149 ÷ 126,080 − 1 = <strong>-56.3%</strong> ，低于前三个周期的 -87%、-84% 和 -78%。 12 月价格在 12 月 5 日进一步下跌至 40,832 美元，回撤幅度扩大至<strong>-67.6%</strong> ，持续时间延长至<strong>425 天</strong>。</p>
+          </div>
+          <p>与之前的熊市相比，当前的回撤是2021-2022年的67.6 ÷ 77.6 = <strong>87.1%</strong> 、2017-2018年的80.3%、2013-2015年的77.8%和2011年的72.2%。如果使用80-90%的标准，这是“八比九”价格下降了上一个周期的十分之一”。随着时间的推移，它已经超过 100% (425 ÷ 376 = 113%)。</p>
+          <p>简而言之：<strong>价格浅，时间长</strong>。早先的三个低点到达“深度，约 400 天”；这艘船“浅，425 天”到达。没有人知道下一个低点会采取哪种形状，但是因为表上的说明而等待 -80% 的计划在 -80% 永远不会打印的周期中不会执行任何操作。反之亦然，代价同样高昂。</p>
+
+          <h2 id="how-to-use">6.判断底部时使用MDD的三种方法</h2>
+          <h3>① 看绝对回撤</h3>
+          <p>过去的低点大多形成于-75%和-87%之间。按照这个标准，-68%“已经大幅下降，但尚未达到历史底部区域”。如果回撤本身在结构上变得更浅，那么这个基准在每个周期都会变得更加保守——所以将其用作边界，而不是买入信号。</p>
+          <h3>② 与上周期比较</h3>
+          <p>问上次熊市的跌幅有多大：根据上面的计算，87.1%。它的优势在于尺度随市场而变化；它的弱点是它假设前一个周期的深度是正确的参考。以 2018 年为参考，2022 年初就开始买入 8 个百分点。</p>
+          <h3>③ 添加时间轴</h3>
+          <p>仅深度就说明“还不够深”。深度加时间说明了一些不同的情况：距高点过去 400 天是过去低点形成窗口的最远边缘。<strong>新增速度再创新低</strong>。如果12月5日再次跌破11月21日低点，则跌势尚未结束。两到三周没有出现新低且成交量萎缩，这是仅对价格的确认。</p>
+          <p>一个可行的计划：将 1000 万韩元分成 400/300/300，并写下三个条件——①-70% 回撤（约 37,800 美元），②低于 200 周移动平均线四周或以上，③恐惧与贪婪持续十天处于 10 或以下。如果价格停在-68%，条件②和③仍然让你行动；如果下降到-80%，则首先填充①。永远不要让一个条件占据整个位置。</p>
+
+          <h2 id="limits">7. 何时要小心——限制和例外</h2>
+          <ul>
+            <li><strong>它不断变化，直到低点到来。</strong>今天的-67.6% 是进步，而不是判决。一篇文章引用它为“底部”，一个月后就会出错。</li>
+            <li><strong>参考高点改变了答案。</strong>盘中与收盘相比，以及一家交易所与另一家交易所相比，MDD 会增加 1-3 个百分点。同一天，Coinbase 上的价格可能为 -67.6%，其他地方的价格为 -69%。</li>
+            <li><strong>交换故障不在数量之内。</strong>在 2022 年 FTX 崩盘中，价格下跌了 -77%，但持有该交易所的任何人都损失了 -100%。价格指标不衡量托管风险。</li>
+            <li><strong>它不会转移。</strong>将比特币的周期模式应用于山寨币或单一股票会产生错误；山寨币通常会下跌两到三倍。</li>
+            <li><strong>这是一个现场测量。</strong> 3倍杠杆产品的清算率为-33%，因此-30%区域对其来说不是一个可生存的入口。</li>
+            <li><strong>它不包含未来。</strong> MDD衡量过去的深度；它没有说明下一个低点将在哪里。</li>
+          </ul>
+
+          <h2 id="faq">8. 常见问题</h2>
+          <div class="faq-block">
+            <div class="faq-item">
+              <h3>-68% MDD 是否意味着我们处于底部？</h3>
+              <p>不会。MDD 只有在最低点得到确认后才成为最终结果，而今天的数据正在进行中。过去的低点形成于-75%至-87%，但如果结构性回撤幅度变浅，则不能保证该区间会重复。底部索赔需要结合回撤、持续时间和链上读数。</p>
+            </div>
+            <div class="faq-item">
+              <h3>我应该使用盘中低点还是每日收盘价？</h3>
+              <p>报表收盘较为稳定；盘中低点更有利于风险。收盘价过滤掉一日烛线，而日内图表显示实际发生清算的地方。引用两者——“盘中-65%，收盘-63%”——误导性最小。</p>
+            </div>
+            <div class="faq-item">
+              <h3>如果价格下跌50%，需要多少才能恢复？</h3>
+              <p>+100%。 100 美元变成 50 美元，因此必须加倍才能收回。 -67.6%需要+209%，-84.2%需要+534%，-93.6%需要+1,461%。随着回撤的加深，所需的增益也会加速。</p>
+            </div>
+            <div class="faq-item">
+              <h3>如果回撤继续缩小，-80% 还会再次发生吗？</h3>
+              <p>这种观点有一定道理，但不能保证。连续四次回撤幅度较小是事实；监管、大规模交易所倒闭或宏观冲击仍然可以一举改变结构。假设 -80% 不会发生，从而调整杠杆大小是该表最危险的用途。</p>
+            </div>
+          </div>
+
+          <h2 id="checklist">9. 那么你现在检查什么</h2>
+          <p>MDD 是一个镜头。同时查看<a href="/zh/guides/200-week-moving-average.html">200 周移动平均线</a>、 <a href="/zh/guides/mvrv-z-score.html">MVRV Z分数</a>、<a href="/zh/guides/puell-multiple.html">Puell倍数</a>和<a href="/zh/guides/fear-greed-index.html">恐惧与贪婪指数的</a>数据要安全得多。仪表盘<a href="/zh/bottom.html#bottom-score">底部的相似性得分</a>将这些指标放在一个屏幕上。</p>
+          <div class="guide-cta"><a class="btn btn-sm" href="/zh/bottom.html#mdd">运行你自己的高价和当前价格 →</a><a class="btn btn-sm btn-ghost" href="/zh/peak.html">过热评分和分阶段抛售 →</a><a class="btn btn-sm btn-ghost" href="/zh/strategies.html">回测八种公开策略 →</a></div>
+          <p>最后，请不要使用上表作为底部预测。过去的回撤给出了一个<strong>参考范围</strong>，而不是停止点。首先决定你的分阶段购买、现金重量和损失承受能力，然后使用指标作为支持检查。</p>
+
+          <div class="card card-quiet" style="margin-top:18px">
+            <h3>操作员备注——我们自己计算的</h3>
+            <p class="small muted mb-0">该网站衡量盘中高点和低点的回撤。 2026 年 12 月 5 日最低点为 40,832 美元，回撤为 -67.6%；以 12 月 11 日的价格 47,010 美元重新计算，结果为 -62.7%。以同一窗口内的每日收盘价来衡量，回撤幅度小了 1-2 个百分点（11 月 22 日收盘价约为 -53%，而日内收盘价为 -56.3%）。在将我们的数据与其他网站进行比较之前检查一下差异。</p>
+          </div>
+
+          <p class="article-foot-meta"><span class="upd">最后更新时间：2026-12-10</span><span>仅供教育参考——并非财务或投资建议。</span></p>
+
+          <div class="disclaimer-box"><strong>重要提示</strong>- 本文分析仅供参考，并非购买或出售任何资产的建议。数字来自公共来源，可能与实时价格有所不同。加密资产可能会失去全部价值；每一个决定及其后果都是你的。</div>
+        </div>
+
+        <div class="related">
+          <h2>阅读下一篇</h2>
+          <div class="related-list"><a class="related-item" href="/zh/guides/200-week-moving-average.html"><span>指南 07</span> <strong>200 周移动平均线：突破、倍数和 Mayer</strong></a><a class="related-item" href="/zh/guides/halving-cycle-timing.html"><span>指南 18</span><strong>从减半到周期峰值需要多少个月？</strong></a><a class="related-item" href="/zh/guides/dca-vs-dip-buying.html"><span>指南 20</span> <strong>DCA 与买入崩盘：624 周的数据</strong></a><a class="related-item" href="/zh/guides/profit-taking-playbook.html"><span>指南 19 分</span><strong>三个阶段获利</strong></a><a class="related-item" href="/zh/bottom.html#mdd"><span>工具</span><strong>在 MDD 计算器中运行您自己的场景</strong></a></div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="内容">
+          <h4>内容</h4>
+          <ul>
+            <li><a href="#definition">1、计算与校核</a></li>
+            <li><a href="#recovery">2. 复苏不对称</a></li>
+            <li><a href="#history">3. 过去的熊市</a></li>
+            <li><a href="#why-shallow">4. 为什么回撤减少</a></li>
+            <li><a href="#this-cycle">5. 这个周期的数字</a></li>
+            <li><a href="#how-to-use">6.使用MDD</a></li>
+            <li><a href="#limits">7. 限制与例外</a></li>
+            <li><a href="#faq">8. 常见问题解答</a></li>
+            <li><a href="#checklist">9. 现在要检查什么</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>用你自己的数字来算</strong>
+          <p class="small muted mt-1 mb-0">输入最高价和当前价格以获得恢复所需的回撤和收益。</p>
+          <p class="mt-1 mb-0"><a href="/zh/bottom.html#mdd">打开 MDD 计算器 →</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/zh/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle<span class="brand-sub">BTCYCLE</span></a>
+        <p>用于阅读比特币周期数字的免费工具和指南。不是购买信号 - 一个计算器，以便您可以自己决定。</p>
+      </div>
+      <div class="footer-col">
+        <h4>工具</h4>
+        <ul>
+          <li><a href="/zh/peak.html">峰值仪表盘</a></li>
+          <li><a href="/zh/cashflow.html">现金流计算器</a></li>
+          <li><a href="/zh/why-bitcoin.html">为什么选择比特币</a></li>
+          <li><a href="/zh/strategies.html">策略与回测</a></li>
+          <li><a href="/zh/halving.html">减半&amp;周期</a></li>
+          <li><a href="/zh/altcoins.html">山寨币前 30 名</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>指南</h4>
+        <ul>
+          <li><a href="/zh/guides/">所有指南</a></li>
+          <li><a href="/zh/guides/bitcoin-mdd-bear-market.html">回撤和熊市</a></li>
+          <li><a href="/zh/guides/200-week-moving-average.html">200周移动平均线</a></li>
+          <li><a href="/zh/guides/fibonacci-retracement.html">斐波那契回撤</a></li>
+          <li><a href="/zh/guides/halving-cycle-timing.html">减半周期时序</a></li>
+          <li><a href="/zh/guides/profit-taking-playbook.html">阶段性获利了结</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">仅供参考；不是投资建议。价格可能会延迟或不准确。 © <span data-year>2026</span>英国电信周期。版权所有。</p>
+    <div class="footer-bottom"><span>运营者：Kim Chiyong · 数据：CoinGecko、alternative.me、mempool.space、Coinbase</span><span><a href="/zh/privacy.html">隐私</a>·<a href="/zh/terms.html">条款</a>·<a href="/zh/about.html">关于</a></span></div>
+  </div>
+</footer>
+<script src="../assets/js/common.js?v=20261217b" defer></script>
+<script src="/assets/js/analytics.js?v=20261217b" defer></script>
+</body>
+</html>

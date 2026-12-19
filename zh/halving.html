@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>比特币减半日期和倒计时：2028 年 5 月 16 日（D 天）| BT Cycle</title>
+<meta name="description" content="下一个比特币减半日期（2028 年 5 月 16 日）和 D 天倒计时，4 年周期所在，过去四个周期以 1.0 倍叠加，以及 2015-2026 年买卖规则的回测。">
+<meta name="keywords" content="比特币减半, 减半倒计时, 4年周期, 第五次减半, 比特币周期投资, 减半回测, 区块奖励, 1050000">
+<meta name="author" content="Chiyong Kim | BT Cycle operator">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/zh/halving.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/halving.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/halving.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/halving.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/halving.html">
+<link rel="alternate" hreflang="es" href="https://www.bitcyclelab.com/es/halving.html">
+<link rel="alternate" hreflang="zh-CN" href="https://www.bitcyclelab.com/zh/halving.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/halving.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="比特币减半日期和倒计时：2028 年 5 月 16 日（D 天）| BT Cycle">
+<meta property="og:description" content="下一个比特币减半日期（2028 年 5 月 16 日）和 D 天倒计时，4 年周期所在，过去四个周期以 1.0 倍叠加，以及 2015-2026 年买卖规则的回测。">
+<meta property="og:url" content="https://www.bitcyclelab.com/zh/halving.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="比特币减半倒计时和周期模拟器">
+<meta name="twitter:description" content="下一个比特币减半日期（2028 年 5 月 16 日）和 D 天倒计时，4 年周期所在，过去四个周期以 1.0 倍叠加，以及 2015-2026 年买卖规则的回测。">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="preconnect" href="https://mempool.space" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.bitcyclelab.com/zh/#website",
+      "url": "https://www.bitcyclelab.com/zh/",
+      "name": "BT Cycle",
+      "inLanguage": "zh-CN",
+      "description": "免费的比特币周期仪表盘和计算器"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.bitcyclelab.com/zh/halving.html#app",
+      "name": "比特币减半倒计时和周期模拟器",
+      "url": "https://www.bitcyclelab.com/zh/halving.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "zh-CN",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "显示比特币第五次减半的预计日期（2028 年上半年）和剩余天数（D 天），在 1.0× 标准化图表上比较最后四个减半周期，并根据 2015-2026 年每周数据回测低买/高卖规则。",
+      "featureList": [
+        "第五次减半预计日期和D日",
+        "过去四个减半周期归一化为 1.0×",
+        "四阶段周期时钟",
+        "低买/高卖规则回测"
+      ],
+      "author": {
+        "@id": "https://www.bitcyclelab.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.bitcyclelab.com/zh/#website"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.bitcyclelab.com/#person",
+      "name": "Chiyong Kim",
+      "alternateName": "Chiyong Kim",
+      "url": "https://www.bitcyclelab.com/zh/about.html",
+      "jobTitle": "BT Cycle 运营者"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/zh/halving.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "比特币减半倒计时",
+          "item": "https://www.bitcyclelab.com/zh/halving.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "下一次比特币减半是在 2028 年 5 月 16 日吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "按照日历计算（第四次减半 2024 年 4 月 20 日 + 1,458 天），是 2028 年 5 月 16 日。实际日期会随着区块生产速度而以周或月为单位变化；区块高度调整后的估计值单独显示在诺曼底登陆卡中。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "什么是比特币减半以及为什么每四年发生一次？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "比特币大约每 10 分钟产生一个区块，每 210,000 个区块，挖矿奖励就会减少一半。按 10 分钟平均计算，约为 1,460 天，即四年。奖励从50→25→12.5→6.25→3.125 BTC，从第5次减半（区块1,050,000）开始变为1.5625 BTC。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "下一次（第五次）减半是什么时候？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "它发生在区块高度 1,050,000 处。 2026 年 12 月 9 日，链高度约为 979,000，剩下略多于 70,000 个区块。根据最近的平均区块时间和指向 2028 年上半年（大约 4 月至 5 月）的 10 分钟目标。实际日期随着区块生产速度的变化而变化数周或数月。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "减半后几个月周期高峰到来？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2013年为12.2个月（12月4日），2017年为17.3个月（12月17日），2021年为18.0个月（11月10日），2025年为17.6个月（10月6日）。这四个人的平均年龄约为 16.3 个月，不包括第一个年龄为 17-18 个月的人。四观察不是定律。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "现在我们处于四年周期的哪个阶段？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "截至2026年12月11日，距离2024年4月20日第四次减半已经过去了965天，约31.7个月。在本页使用的四阶段框架中，即第三阶段，熊市和底部形成窗口为18-34个月。 2025 年 10 月的峰值到 12 月 5 日的低点花了 425 天（-67.6% 的回撤）； 12 月 11 日是峰值后的第 431 天，下跌幅度为 -62.7%。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "周期策略模拟器计算什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使用2015年1月至2026年12月8日的624周收盘价，在不同的买入和卖出时机规则下投资相同的初始资本和每月出资，然后报告最终价值、总回报、复合年增长率和最大回撤。不包括费用、税金和滑点，闲置现金赚取 0%。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "我应该复制过去有效的策略吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。回测是一次大的上升趋势中的一种路径，并不能保证未来的价格。一些分析表明，由于新发行量低于总供应量的 1%，减半的影响已经减弱。使用过去的数字来测试你的规则，而不是预测回报；每一个投资决定及其后果都是您自己的。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/zh/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle<span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="主菜单">
+      <a href="/zh/">仪表盘</a>
+      <a href="/zh/bottom.html">底部</a>
+      <a href="/zh/peak.html">顶部</a>
+      <a href="/zh/halving.html">减半</a>
+      <a href="/zh/wallets.html">钱包</a>
+      <a href="/zh/altcoins.html">山寨币</a>
+      <a href="/zh/cashflow.html">现金流</a>
+      <a href="/zh/why-bitcoin.html">为什么选择比特币</a>
+      <a href="/zh/guides/">指南</a>
+      <a href="/zh/about.html">关于</a>
+      <a href="/contact.html">联系我们</a>
+    </nav>
+    <div class="lang-switch" aria-label="语言"><a href="https://www.bitcyclelab.com/halving.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/halving.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/halving.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="https://www.bitcyclelab.com/ja/halving.html" hreflang="ja" lang="ja" aria-label="日本語">JA</a><a href="https://www.bitcyclelab.com/es/halving.html" hreflang="es" lang="es" aria-label="Español">ES</a><a href="https://www.bitcyclelab.com/zh/halving.html" hreflang="zh-CN" lang="zh-CN" aria-label="中文" aria-current="true" class="is-active">ZH</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">减半周期</span>
+      <h1>比特币<span class="hl">减半</span>和四年周期</h1>
+      <p class="hero-lead">跟踪<strong>距离第五次减半还有多少天</strong>及其预计日期，然后在图表上比较最后四个减半周期，其中<strong>减半价格为 1.0×</strong> 。您还可以自己根据历史每周数据运行低买高卖规则。无需注册，无需应用程序。</p>
+      <div class="hv-facts"><span class="hv-fact">第五次减半<strong id="hvChipDate">2028 年 5 月（预计</strong></span><span class="hv-fact">）<strong>通过 mempool.space 精炼的</strong>日期</span><span class="hv-fact">回测<strong>624 每周关闭</strong></span><span class="hv-fact">设置<strong>保存在此浏览器中</strong></span></div>
+
+      <div class="hv-panel">
+        <div class="card hv-dday-card">
+          <div class="tiny muted">直到第五次减半</div>
+          <div class="hv-dday"><span class="dday-k">D-</span> <span class="num" id="hvDaysNum">514</span><span class="unit">天</span></div>
+          <div class="hv-bar" role="progressbar" aria-label="第四次减半到第五次减半的进展" aria-valuemin="0" aria-valuemax="100" aria-valuenow="66">
+            <i id="hvBar" style="width:66%"></i>
+          </div>
+          <div class="hv-meta"><span>进步 <strong id="hvProgress">66.4%</strong></span> <span>预计。 <strong id="hvEstDate">2028.05.16</strong></span></div>
+          <div class="kv mt-2"><span>第五次减半（预计）</span> <span id="hvEstMonth">2028 年 5 月中旬</span></div>
+          <div class="kv"><span>区块调整</span><span id="hvBlockEst">2028.04.13 · D-491（区块调整）</span></div>
+          <div class="kv"><span>第四次减半</span><span>2024.04.20</span></div>
+          <div class="kv"><span>第4次→第5次间隔</span><span>约4年（1,458天）</span></div>
+          <div class="hv-status" id="hvStatus"><span class="dot" id="dataStatusDot"></span><span id="hvStatusText">检查预计日期...</span></div>
+        </div>
+
+        <div class="card">
+          <div class="tiny muted">第四次减半已过</div>
+          <div class="hv-big"><span id="hvSinceDays">973 天</span><br><small id="hvSinceMonths">月 32.0</small></div>
+          <div class="kv mt-2"><span>减半</span><span>2024.04.20</span></div>
+          <div class="kv"><span>当前区块奖励</span><span id="hvRewardNow">3.125 BTC</span></div>
+          <div class="kv"><span>下一个区块奖励</span><span id="hvRewardNext">1.5625 BTC</span></div>
+          <p class="small muted mt-2 mb-0">每 210,000 个区块奖励减半：第 5 次减半时为 6.25 → 3.125 BTC，第 6 次减半时为 3.125 → 1.5625 BTC。</p>
+        </div>
+
+        <div class="card">
+          <div class="tiny muted">4年周期中的位置</div>
+          <div class="hv-big" id="hvPhaseNow">熊市·底部形成</div>
+          <div class="kv mt-2"><span>已过去</span><span id="hvNowMonth">32.0 个月</span></div>
+          <div class="kv"><span>阶段</span><span id="hvPhaseRange">18-34 个月</span></div>
+          <div class="kv"><span>周期低点回撤</span><span class="down">-67.6%</span></div>
+          <p class="small muted mt-2 mb-0">这四个阶段是根据最后四个周期中观察到的时序编制的；他们不能保证未来。</p>
+        </div>
+      </div>
+
+      <!-- SNS share bar (Instagram 1:1 · wide · Threads · Facebook) -->
+      <div class="sns-share" data-sns="halving"></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-hidden="true"></div>
+  </div>
+
+  <section class="section" id="clock">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 · 4年钟</span>
+          <h2>我们处于周期的哪个位置？</h2>
+          <p>减半是第 0 个月，随后的 48 个月分为四个阶段。今天是第四次减半后的 31.6 个月——第三阶段。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cyc-now">现在 · 第四次减半后<b id="cycNow">32.0 个月</b></div>
+        <div class="cyc">
+          <div class="cyc-track" id="cycTrack">
+            <div class="cyc-seg p1" style="flex:12"><span>① 应计</span></div>
+            <div class="cyc-seg p2" style="flex:6"><span>②</span></div>
+            <div class="cyc-seg p3" style="flex:16"><span>③ 熊·低</span></div>
+            <div class="cyc-seg p4" style="flex:14"><span>④ 恢复</span></div>
+            <div class="cyc-marker" id="cycMarker" style="left:65.8%"></div>
+          </div>
+          <div class="cyc-axis"><span style="left:0">减半</span><span style="left:25%">+12</span> <span style="left:37.5%">+18</span> <span style="left:70.8%">+34</span> <span style="left:100%">+48（下一次减半）</span></div>
+        </div>
+
+        <div class="grid grid-4 hv-phase-grid">
+          <div class="card card-quiet hv-phase ph1" data-phase="1">
+            <span class="rng">+0 – 12 个月</span>
+            <h3>① 应计及预支</h3>
+            <p>供应减少开始体现在价格上。缓慢攀升，并开始谈论新高。</p>
+          </div>
+          <div class="card card-quiet hv-phase ph2" data-phase="2">
+            <span class="rng">+12 – 18 个月</span>
+            <h3>② 过热·阶段性抛售</h3>
+            <p>到目前为止，每个周期的峰值都落在这个窗口（12.2-18.0 个月）。观察热度并分批出售。</p>
+          </div>
+          <div class="card card-quiet hv-phase ph3" data-phase="3">
+            <span class="rng">+18 – 34 个月</span>
+            <h3>③ 熊市·底部</h3>
+            <p>高峰后大约有一年的下降。过去的底部在高点后 363-406 天形成。</p>
+          </div>
+          <div class="card card-quiet hv-phase ph4" data-phase="4">
+            <span class="rng">+34 – 48 个月</span>
+            <h3>④ 恢复·下一次减半</h3>
+            <p>价格回升，下一次减半即将到来。新周期实际上比它提前六个月开始。</p>
+          </div>
+        </div>
+
+        <div class="callout callout-accent mt-2">
+          <h3>如何使用这个时钟</h3>
+          <p>周期时钟是一个<strong>日历，用于指示何时需要小心</strong>，而不是用于精确顶部或底部的日期。以调整头寸规模的速度使用它，旁边是<a href="/zh/peak.html">峰值预测器</a>上的过热分数和<a href="/zh/bottom.html">底部仪表盘上</a>的底部分数。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="history">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02·四次减半</span>
+          <h2>相同的形状，每次都变小</h2>
+          <p>将每次减半价格设置为1.0×，每个周期的缩水幅度就变得明显。</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data">
+          <caption class="visually-hidden">比特币前四次减半的日期、区块奖励、价格、后来的高点和低点以及最大回撤</caption>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">减半</th>
+              <th scope="col">报酬</th>
+              <th scope="col">那么价格</th>
+              <th scope="col">高峰期后</th>
+              <th scope="col">达到顶部</th>
+              <th scope="col">多种的</th>
+              <th scope="col">低后</th>
+              <th scope="col">MDD</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>第一名</td>
+              <td>2012.11.28</td>
+              <td>50 → 25</td>
+              <td>$12.35</td>
+              <td>$1,163 <span class="tiny muted">2013.12.04</span></td>
+              <td>371 天（12.2 个月）</td>
+              <td>94×</td>
+              <td>$152 <span class="tiny muted">2015.01.14</span></td>
+              <td><span class="mdd-bar" style="width:87px"></span>-86.9%</td>
+            </tr>
+            <tr>
+              <td>第二名</td>
+              <td>2016.07.09</td>
+              <td>25 → 12.5</td>
+              <td>$658</td>
+              <td>$19,783 <span class="tiny muted">2017.12.17</span></td>
+              <td>526 天（17.3 个月）</td>
+              <td>30×</td>
+              <td>$3,122 <span class="tiny muted">2018.12.15</span></td>
+              <td><span class="mdd-bar" style="width:84px"></span>-84.2%</td>
+            </tr>
+            <tr>
+              <td>第三名</td>
+              <td>2020.05.11</td>
+              <td>12.5 → 6.25</td>
+              <td>$8,731</td>
+              <td>$69,000 <span class="tiny muted">2021.11.10</span></td>
+              <td>548 天（18.0 个月）</td>
+              <td>7.9×</td>
+              <td>$15,476 <span class="tiny muted">2022.11.21</span></td>
+              <td><span class="mdd-bar" style="width:78px"></span>-77.6%</td>
+            </tr>
+            <tr class="is-current">
+              <td><strong>第四次</strong><span class="hv-tag now">进行中</span></td>
+              <td>2024.04.20</td>
+              <td>6.25 → 3.125</td>
+              <td>$65,749</td>
+              <td>$126,080 <span class="tiny muted">2025.10.06</span></td>
+              <td>534 天（17.6 个月）</td>
+              <td>1.9×</td>
+              <td>$40,832 <span class="tiny muted">2026.12.05</span></td>
+              <td><span class="mdd-bar" style="width:68px"></span><span class="down">-67.6%</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="table-note">价格是 <strong>每周在每次减半之前收盘</strong> （Bitstamp；第一个是官方历史人物）。峰值、低值和 MDD 使用相同的 <strong>盘中</strong> 值作为 <a href="/zh/bottom.html#cycles">熊市比较</a>。第四个周期低点是截至 2026 年 12 月 5 日，如果价格走低，回撤就会加深。</div>
+      </div>
+      <p class="table-hint">滑动查看峰值倍数和 MDD →</p>
+
+      <div class="card mt-2">
+        <div class="section-head" style="margin-bottom:8px">
+          <div>
+            <h3 class="mt-0">标准化减半周期图</h3>
+            <p>每次减半前6个月至减半后36个月期间每周关闭一次，减半价格设定为1.0倍。</p>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="Y轴刻度">
+            <label><input type="radio" name="cycScale" value="log" checked><span>日志</span></label>
+            <label><input type="radio" name="cycScale" value="linear"><span>线性</span></label>
+          </div>
+        </div>
+        <div class="chart-legend" id="cycLegend"><span class="lg"><i style="background:#f7931a"></i>第二次（2016.07.09）</span><span class="lg"><i style="background:#38bdf8"></i>第三次（2020.05.11）</span><span class="lg"><i style="background:#b7a3fb"></i>第四次（2024年4月20日）</span></div>
+        <div class="chart-box" id="cycChartBox">
+          <p class="small muted">绘制图表...</p>
+        </div>
+        <p class="small muted mt-1 mb-0" id="cycChartNote">每条线在减半周以 1.0× 开始。第四个周期仍在运行，所以今天停止。</p>
+      </div>
+
+      <div class="grid grid-3 mt-2">
+        <div class="card">
+          <span class="eyebrow">走向巅峰</span>
+          <h3>12.2 → 17.3 → 18.0 → 17.6 个月</h3>
+          <p class="small muted mb-0">只有第一个周期较短，为 12 个月；接下来的三个集群发生在 17-18 个月，平均为 16.3。</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow">峰值倍数</span>
+          <h3>94 → 30 → 7.9 → 1.9×</h3>
+          <p class="small muted mb-0">峰值除以减半价格。随着市值的增长，相同的倍数需要成倍增加的资金。</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow">峰值→低点</span>
+          <h3>363–406 天，-63% 至 -87%</h3>
+          <p class="small muted mb-0">三个熊市的完成都花了大约一年的时间。这一次已经持续了 425 天——最长，回撤也最浅。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-hidden="true"></div>
+  </div>
+
+  <section class="section" id="window">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02-2 · 减半窗口</span>
+          <h2>从前 500 天到后 500 天，从 500 天标记开始测量</h2>
+          <p>每个周期减半前 500 天的周收盘价固定在<strong>1.0×</strong> ，并且每个周期都堆积 1,000 天的窗口。一条线满足减半的值是减半<strong>前500天→减半</strong>倍数；右边缘的值是倍数<strong>前 500 天 → 后 500 天的</strong>完整值。</p>
+        </div>
+      </div>
+
+      <div class="card hw-card">
+        <div class="chart-legend" id="hwLegend"></div>
+        <div class="chart-box hw-box" id="hvWinChart" role="img" aria-label="每次减半前后500天的价格，重新基准为1.0×减半前500天"></div>
+        <div class="grid grid-3 hw-sums" id="hwSums"></div>
+        <p class="small muted mb-0 mt-2" id="hwNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <span id="sim" aria-hidden="true"></span>
+  <section class="section" id="simulator">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">03 · 周期策略模拟器</span>
+          <h2>如果您遵守这些规则会怎样？</h2>
+          <p>624 周收盘，2015.01 – 2026.12.08。同样的钱，只是<strong>买入和卖出的时间</strong>发生了变化。</p>
+        </div>
+      </div>
+
+      <div class="hv-sim">
+        <div class="card">
+          <div class="field">
+            <label>货币</label>
+            <div class="seg" role="radiogroup" aria-label="显示货币">
+              <label><input type="radio" name="hvCurrency" value="krw"><span>韩元（韩元）</span></label>
+              <label><input type="radio" name="hvCurrency" value="usd" checked><span>美元（美元）</span></label>
+            </div>
+            <p class="help">韩元使用欧洲央行当周的汇率。切换货币也会切换默认金额。</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="hvInitial">初始资本（<span data-hv-unit>美元</span>）</label>
+              <input class="input" id="hvInitial" type="number" inputmode="numeric" min="0" step="1000" value="10000">
+            </div>
+            <div class="field">
+              <label for="hvMonthly">每月供款（<span data-hv-unit>美元</span>）</label>
+              <input class="input" id="hvMonthly" type="number" inputmode="numeric" min="0" step="50" value="500">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>战略</label>
+            <div class="seg" role="radiogroup" aria-label="模拟策略">
+              <label><input type="radio" name="hvPreset" value="switch" checked><span>周期开关</span></label>
+              <label><input type="radio" name="hvPreset" value="bear"><span>熊市积累</span></label>
+              <label><input type="radio" name="hvPreset" value="deriv50"><span>50W SMA 斜率</span></label>
+              <label><input type="radio" name="hvPreset" value="cross50"><span>50W SMA 十字</span></label>
+              <label><input type="radio" name="hvPreset" value="cross120"><span>120D SMA 十字</span></label>
+              <label><input type="radio" name="hvPreset" value="hybrid"><span>混合动力（120D+50W加速）</span></label>
+              <label><input type="radio" name="hvPreset" value="dca"><span>普通 DCA</span></label>
+              <label><input type="radio" name="hvPreset" value="custom"><span>自定义</span></label>
+            </div>
+            <p class="hv-rule" id="hvPresetRule">在减半后的 24-36 个月（低窗口）和下一次减半前的六个月（42-47 个月）买入，然后在 15-18 个月分四批出售所有东西，等待现金。</p>
+          </div>
+
+          <div class="hv-custom" id="hvCustom" hidden>
+            <div class="field">
+              <label for="hvBuyFrom">开始购买（减半后几个月）</label>
+              <div class="slider-row">
+                <input type="range" id="hvBuyFrom" min="0" max="36" step="1" value="24" aria-label="减半几个月后开始购买">
+                <input class="input" id="hvBuyFromNum" type="number" inputmode="numeric" min="0" max="36" step="1" value="24">
+              </div>
+            </div>
+            <div class="field">
+              <label for="hvSellAt">售价（月）</label>
+              <div class="slider-row">
+                <input type="range" id="hvSellAt" min="0" max="30" step="1" value="15" aria-label="出售月份">
+                <input class="input" id="hvSellAtNum" type="number" inputmode="numeric" min="0" max="30" step="1" value="15">
+              </div>
+              <p class="help">如果这早于购买月份，则出售发生在下<strong>一个减半周期的 N 月</strong>。</p>
+            </div>
+            <p class="hv-custom-note" id="hvCustomNote"></p>
+          </div>
+
+          <button class="btn btn-sm btn-ghost mt-2" id="hvReset" type="button">重置为默认值</button>
+          <p class="help mt-1">设置仅存储在此浏览器中，绝不会发送到任何地方。交易在<strong>每月最后一周收盘时</strong>执行。</p>
+        </div>
+
+        <div class="card">
+          <div class="result-label">最终投资组合价值</div>
+          <div class="big-money" id="hvSimFinal">1050 万美元</div>
+          <div class="big-money-sub" id="hvSimFinalFull">$10,532,698</div>
+
+          <div class="hv-kpis">
+            <div class="cf-kpi">
+              <div class="k">总回报</div>
+              <div class="v" id="hvSimRet">+12,824%</div>
+            </div>
+            <div class="cf-kpi">
+              <div class="k">复合年增长率</div>
+              <div class="v" id="hvSimCagr">+50.6%</div>
+            </div>
+            <div class="cf-kpi">
+              <div class="k">最大回撤 (MDD)</div>
+              <div class="v down" id="hvSimMdd">-59.2%</div>
+            </div>
+            <div class="cf-kpi">
+              <div class="k">最后现金</div>
+              <div class="v" id="hvSimCash">0%</div>
+            </div>
+          </div>
+
+          <div class="mt-2">
+            <div class="kv"><span>总投资</span><span id="hvSimInvested">82K 美元</span></div>
+            <div class="kv"><span>收益/损失</span><span id="hvSimProfit">1050 万美元</span></div>
+            <div class="kv"><span>比特币持有</span><span id="hvSimBtc">221.5688 BTC</span></div>
+            <div class="kv"><span>交易</span><span id="hvSimTrades">58 笔买入 · 12 笔卖出</span></div>
+            <div class="kv"><span>期间</span><span id="hvSimYears">11.9年（2015.01.25 – 2026.12.08）</span></div>
+          </div>
+
+          <p class="small muted mt-2 mb-0" id="hvSimRule">根据历史每周数据计算。费用、税费和滑点不包括在内。</p>
+        </div>
+      </div>
+
+      <div class="card hv-chart-card">
+        <div class="section-head" style="margin-bottom:6px">
+          <div>
+            <h3 class="mt-0">按策略实现价值倍增</h3>
+            <p>纵轴是投资组合价值除以迄今为止投入的资金。</p>
+          </div>
+        </div>
+        <div class="chart-legend" id="simLegend"><span class="lg"><i style="background:#f7931a"></i>周期开关</span><span class="lg"><i style="background:#22c55e"></i>熊市积累</span><span class="lg"><i style="background:#93a3b8"></i>普通 DCA</span><span class="lg"><i style="background:#ec4899"></i>自定义</span></div>
+        <div class="chart-box" id="hvChartBox">
+          <p class="small muted">绘制图表...</p>
+        </div>
+        <p class="small muted mt-1 mb-0" id="simChartNote">用于周期转换、熊市购买、普通 DCA 和您自己的规则的股票曲线，所有这些都以相同的资金开始。仅过去的结果 - 它们不保证未来的回报。</p>
+      </div>
+
+      <div class="table-wrap mt-2">
+        <table class="data">
+          <caption class="visually-hidden">四种减半周期策略的投资资本、最终价值、总回报、CAGR和MDD</caption>
+          <thead>
+            <tr>
+              <th scope="col">战略</th>
+              <th scope="col" class="num">投资</th>
+              <th scope="col" class="num">最终值</th>
+              <th scope="col" class="num">总回报</th>
+              <th scope="col" class="num">复合年增长率</th>
+              <th scope="col" class="num">MDD</th>
+              <th scope="col" class="num">现金</th>
+            </tr>
+          </thead>
+          <tbody id="hvRows"><tr class="is-current"><td><strong>周期开关</strong><br><span class="tiny muted">低买·高卖</span></td><td class="num">8.2 万美元</td><td class="num">1050 万美元</td><td class="num up">+12,824%</td><td class="num">+50.6%</td><td class="num down">-59.2%</td><td class="num">0%</td></tr><tr><td><strong>熊市积累</strong><br><span class="tiny muted">从来不卖</span></td><td class="num">8.2 万美元</td><td class="num">300 万美元</td><td class="num up">+3,607%</td><td class="num">+35.6%</td><td class="num down">-74.5%</td><td class="num">0%</td></tr><tr><td><strong>普通 DCA</strong><br><span class="tiny muted">基准</span></td><td class="num">8.2 万美元</td><td class="num">370 万美元</td><td class="num up">+4,411%</td><td class="num">+37.8%</td><td class="num down">-74.5%</td><td class="num">0%</td></tr><tr><td><strong>自定义</strong><br><span class="tiny muted">买入 +24 个月 · 卖出 +15 个月</span></td><td class="num">8.2 万美元</td><td class="num">700 万美元</td><td class="num up">+8,472%</td><td class="num">+45.5%</td><td class="num down">-57.0%</td><td class="num">0%</td></tr></tbody>
+        </table>
+        <div class="table-note">所有四种策略均获得相同的初始资本和每月贡献；只是<strong>当他们买入和卖出时</strong>有所不同。在场外等待的现金可赚取 0% 的利息。费用、税费和滑点不包括在内。</div>
+      </div>
+      <p class="table-hint">滑动查看 CAGR 和 MDD →</p>
+
+      <div class="callout mt-2">
+        <h3>读取结果</h3>
+        <ul class="small muted mb-0">
+          <li><strong>MDD 是根据单位价值来衡量的，而不是根据缴纳的金额来衡量的。</strong>通过定期供款，提款看起来比总资本的损失要小。</li>
+          <li>周期策略<strong>可以长期持有现金。</strong>由于 2015 年至 2026 年是强劲的上升趋势，因此等待成本在结果中清晰可见。</li>
+          <li>曾经有效的规则并不是承诺。自 2024 年以来，许多分析师认为现货ETF 流量比减半本身更重要。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="formula">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">公式与阅读</span>
+          <h2>倒计时和叠加背后的数学原理</h2>
+          <p>剩余区块、预期日期、1.0×标准化和回测返回，每一项都写出来。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>① 公式</h3>
+          <p class="small muted mb-0">预计第五次减半日期</p>
+          <p class="mono small">今天+剩余时间（区块高度×平均区块时间）</p>
+          <p class="small muted mb-0">剩余天数（D 天）</p>
+          <p class="mono small">预计日期 - 今天</p>
+          <p class="small muted mb-0">减半标准化指数</p>
+          <p class="mono small">价格 ÷ 减半前每周收盘价</p>
+          <p class="small muted mb-0">复合年增长率 (CAGR)</p>
+          <p class="mono small mb-0">（最终价值 ÷ 投资）^(1 ÷ 年) − 1</p>
+        </div>
+
+        <div class="card">
+          <h3>② 实施例</h3>
+          <div class="kv"><span>预计日期</span><span id="hvExDate">2028.05.16</span></div>
+          <div class="kv"><span>剩余天数</span><span id="hvExDday">D-514</span></div>
+          <div class="kv"><span>第四次减半以来</span><span>965天（31.7个月）→阶段③</span></div>
+          <div class="kv"><span>1.0×</span> <span>2024 年 4 月 20 日之前每周基准收盘价</span></div>
+          <p class="small muted mt-2 mb-0">区块高度来自mempool.space；如果 API 失败，页面会显示最后一个有效值及其时间戳。</p>
+        </div>
+
+        <div class="card">
+          <h3>③ 读数出错的地方</h3>
+          <ul class="small muted">
+            <li><strong>减半日期不固定。</strong>更快或更慢的区块会将其移动几周到几个月。</li>
+            <li><strong>只有四个样本。</strong> 16.3个月的平均值到峰值只是一个观察结果，而不是一个规律。</li>
+            <li><strong>1.0× 覆盖仅对齐开头。</strong>形状具有可比性；绝对价格不是。</li>
+            <li><strong>回测没有机会成本、费用或税收。</strong>在场边等待的现金不收取等待费用。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout mt-2">
+        <h3>下一个工具</h3>
+        <p>为了将周期放入指标中，<a href="/zh/bottom.html">底部相似性仪表盘</a>对其中的得分为 8 分，而<a href="/zh/peak.html">峰值仪表盘</a>得分为 7 分。过去的高峰和低点日期在<a href="/zh/guides/halving-cycle-timing.html">减半时间指南</a>中，ETF流量的影响<a href="/zh/guides/halving-cycle-etf.html">在ETF时代指南中的减半</a>中。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guide">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">04·实用指南</span>
+          <h2>使用周期日历的四个规则</h2>
+          <p>日期只能告诉您大概的时间。提前决定实际行为。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <span class="eyebrow">01</span>
+          <h3>将日历视为界标</h3>
+          <p class="small muted mb-0">12 个月过去后，每周检查热量指标； 18个月后，新购买量减少。提前设定<strong>行动</strong>，而不是猜测确切的最高日期。</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow">02</span>
+          <h3>切勿试图在一笔交易中抓住顶部</h3>
+          <p class="small muted mb-0">指标在 2021 年 11 月峰值之前发出警告，但在 2025 年 10 月峰值时保持安静。也保持价格规则（从高点下跌 20%，突破 50 周移动平均线）并分三批或更多批出售。</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow">03</span>
+          <h3>持有可以抵御下跌的现金</h3>
+          <p class="small muted mb-0">从高峰到低谷需要 363-406 天。购买底部窗口需要的资金在到达时仍然存在——这就是周期转换策略以现金出资的原因。</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow">04</span>
+          <h3>还要查看税收和记录</h3>
+          <p class="small muted mb-0">分批销售会改变您在每个纳税年度的收益，并且规则因国家/地区而异。在制定销售计划之前，请检查您居住地当前的税收待遇。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2 mt-2"><a class="related-item" href="/zh/guides/halving-cycle-timing.html"><span>指南 18 · 周期理论</span><strong>减半周期和 12-18 个月窗口</strong></a><a class="related-item" href="/zh/guides/halving-cycle-etf.html"><span>指南 05 · 周期理论</span><strong>4 年周期以及减半带来的变化</strong></a><a class="related-item" href="/zh/guides/cycle-return-multiple.html"><span>指南 15 · 周期理论</span><strong>周期回报倍数及其缩小的原因</strong></a><a class="related-item" href="/zh/guides/dca-vs-dip-buying.html"><span>指南 20 · 策略</span><strong>DCA 与逢低买入</strong></a></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">常问问题</span>
+          <h2>常见问题</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>什么是比特币减半以及为什么每四年发生一次？</h3>
+          <p class="small muted mb-0">比特币大约每 10 分钟产生一个区块，每 210,000 个区块，挖矿奖励就会减少一半。按 10 分钟平均计算，约为 1,460 天，即四年。奖励从50→25→12.5→6.25→3.125 BTC，从第5次减半（区块1,050,000）开始变为1.5625 BTC。</p>
+        </div>
+        <div class="card">
+          <h3>下一次（第五次）减半是什么时候？</h3>
+          <p class="small muted mb-0">它发生在区块高度 1,050,000 处。按照 2026 年 12 月 10 日左右的区块生产速度（大致为 10 分钟目标），该速度指向<strong>2028 年上半年（4 月至 5 月）</strong> 。实际日期随着区块生产速度的变化而变化数周或数月。</p>
+        </div>
+        <div class="card">
+          <h3>减半后几个月周期高峰到来？</h3>
+          <p class="small muted mb-0">2013年为12.2个月（12月4日），2017年为17.3个月（12月17日），2021年为18.0个月（11月10日），2025年为17.6个月（10月6日）。这四个人的平均年龄约为 16.3 个月，不包括第一个年龄为 17-18 个月的人。四观察不是定律。</p>
+        </div>
+        <div class="card">
+          <h3>现在我们处于四年周期的哪个阶段？</h3>
+          <p class="small muted mb-0">截至2026年12月11日，距离2024年4月20日第四次减半已经过去了965天，约31.7个月。在本页使用的四阶段框架中，即第三阶段，熊市和底部形成窗口为18-34个月。 2025 年 10 月的峰值到 12 月 5 日的低点花了 425 天（-67.6% 的回撤）； 12 月 11 日是峰值后的第 431 天，下跌幅度为 -62.7%。</p>
+        </div>
+        <div class="card">
+          <h3>周期策略模拟器计算什么？</h3>
+          <p class="small muted mb-0">使用2015年1月至2026年12月8日的624周收盘价，在不同的买入和卖出时机规则下投资相同的初始资本和每月出资，然后报告最终价值、总回报、复合年增长率和最大回撤。不包括费用、税金和滑点，闲置现金赚取 0%。</p>
+        </div>
+        <div class="card">
+          <h3>我应该复制过去有效的策略吗？</h3>
+          <p class="small muted mb-0">不会。回测是一次大的上升趋势中的一种路径，并不能保证未来的价格。一些分析表明，由于新发行量低于总供应量的 1%，减半的影响已经减弱。使用过去的数字来测试你的规则，而不是预测回报；每一个投资决定及其后果都是您自己的。</p>
+        </div>
+      
+        <div class="card">
+          <h3>下一次比特币减半是在 2028 年 5 月 16 日吗？</h3>
+          <p class="small muted mb-0">按照日历计算（第四次减半 2024 年 4 月 20 日 + 1,458 天），是 2028 年 5 月 16 日。实际日期会随着区块生产速度而以周或月为单位变化；区块高度调整后的估计值单独显示在诺曼底登陆卡中。</p>
+        </div>
+      </div>
+
+      <div class="disclaimer-box"><strong>免责声明</strong>— 本页仅供参考，并非投资建议或购买或出售任何资产的建议。减半周期是根据四个观察结果建立的假设，并不能保证未来。模拟器结果是对过去数据的算术结果，并且承诺不会返回。加密资产可能会失去全部价值；每一个决定及其后果都是你自己的。</div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/zh/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle<span class="brand-sub">BTCYCLE</span></a>
+        <p>用于阅读比特币周期数字的免费工具和指南。不是购买信号 - 一个计算器，以便您可以自己决定。</p>
+      </div>
+      <div class="footer-col">
+        <h4>工具</h4>
+        <ul>
+          <li><a href="/zh/bottom.html">底部仪表盘</a></li>
+          <li><a href="/zh/halving.html">减半&amp;周期</a></li>
+          <li><a href="/zh/altcoins.html">山寨币前 30 名</a></li>
+          <li><a href="/zh/peak.html">峰值预测器</a></li>
+          <li><a href="/zh/cashflow.html">现金流计算器</a></li>
+          <li><a href="/zh/why-bitcoin.html">为什么选择比特币</a></li>
+          <li><a href="/zh/strategies.html">策略与回测</a></li>
+          <li><a href="/zh/bottom.html#mdd">回撤计算器</a></li>
+          <li><a href="/zh/bottom.html#fibonacci">斐波那契计算器</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>地点</h4>
+        <ul>
+          <li><a href="/zh/guides/">指南</a></li>
+          <li><a href="/zh/about.html">关于和数据来源</a></li>
+          <li><a href="/contact.html">接触</a></li>
+          <li><a href="/zh/privacy.html">隐私政策</a></li>
+          <li><a href="/zh/terms.html">使用条款</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">仅供参考；不是投资建议。价格可能会延迟或不准确。 © <span data-year>2026</span>英国电信周期。版权所有。</p>
+    <div class="footer-bottom"><span>数据：Bitstamp 每周收盘价 · 欧洲央行利率 · 费用和税费除外</span><span><a href="/zh/privacy.html">隐私</a>·<a href="/zh/about.html">运营者</a></span></div>
+  </div>
+</footer>
+
+<script src="assets/js/common.js?v=20261217b" defer></script>
+<script src="/assets/js/analytics.js?v=20261217b" defer></script>
+<script src="assets/js/halving.js?v=20261217b" defer></script>
+<script src="assets/js/sns-share.js?v=20261217b" defer></script>
+<script src="assets/js/halving-window.js?v=20261217b" defer></script>
+</body>
+</html>

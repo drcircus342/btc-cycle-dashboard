@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>比特币底部仪表盘：MDD 计算器、斐波那契和相似度分数 | BT Cycle</title>
+<meta name="description" content="比特币 MDD 计算器和斐波那契回撤目标、底部相似度得分（不是概率）、过去的熊市比较以及在一个屏幕上覆盖过去的低点。八个指标每 60 秒刷新一次。">
+<meta name="keywords" content="比特币底部相似度、比特币回撤、MDD、比特币周期、斐波那契回撤、puell 倍数、pi 周期、熊市">
+<meta name="author" content="Chiyong Kim | BT Cycle operator">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/zh/bottom.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/bottom.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/bottom.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/bottom.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/bottom.html">
+<link rel="alternate" hreflang="es" href="https://www.bitcyclelab.com/es/bottom.html">
+<link rel="alternate" hreflang="zh-CN" href="https://www.bitcyclelab.com/zh/bottom.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/bottom.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="比特币底部仪表盘：MDD 计算器、斐波那契和相似度分数 | BT Cycle">
+<meta property="og:description" content="比特币 MDD 计算器和斐波那契回撤目标、底部相似度得分（不是概率）、过去的熊市比较以及在一个屏幕上覆盖过去的低点。八个指标每 60 秒刷新一次。">
+<meta property="og:url" content="https://www.bitcyclelab.com/zh/bottom.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="比特币底部指标仪表盘">
+<meta name="twitter:description" content="比特币 MDD 计算器和斐波那契回撤目标、底部相似度得分（不是概率）、过去的熊市比较以及在一个屏幕上覆盖过去的低点。八个指标每 60 秒刷新一次。">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="preconnect" href="https://api.coingecko.com" crossorigin>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.bitcyclelab.com/zh/#website",
+      "url": "https://www.bitcyclelab.com/zh/",
+      "name": "BT Cycle",
+      "inLanguage": "zh-CN",
+      "description": "免费的比特币周期仪表盘和计算器"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.bitcyclelab.com/zh/#app",
+      "name": "比特币底部指标仪表盘",
+      "url": "https://www.bitcyclelab.com/zh/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "zh-CN",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "底部相似度得分（0-100，不是统计概率）、实时价格和从历史最高点的回撤、标记当前位置的价格图表、覆盖为回撤路径的过去周期底部以及一个屏幕上的斐波那契回撤计算器。",
+      "featureList": [
+        "比特币底部相似度得分 (0–100)",
+        "历史高位回撤 (MDD) 计算器",
+        "过去的比特币熊市比较",
+        "斐波那契回撤目标",
+        "过去周期相对于实时价格的回撤图表",
+        "八个指标每 60 秒刷新一次"
+      ],
+      "author": {
+        "@id": "https://www.bitcyclelab.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.bitcyclelab.com/zh/#website"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.bitcyclelab.com/#person",
+      "name": "Chiyong Kim",
+      "alternateName": "Chiyong Kim",
+      "url": "https://www.bitcyclelab.com/zh/about.html",
+      "jobTitle": "BT Cycle 运营者"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/zh/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/zh/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "比特币 MDD 是如何计算的？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MDD =（周期低点 − 历史高点）÷ 历史高点。当前价格的回撤单独显示为（当前价格 ÷ ATH − 1）。下面的 MDD 计算器可让您更改最高值和最低值。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "什么是最大回撤（MDD）？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MDD 是从之前的高点到后来的低点的最深跌幅，以百分比表示。从 100,000 美元跌至 30,000 美元相当于-70% 的回撤。与每日变化不同，它显示了下降的深度。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "过去的比特币熊市有多深？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "主要周期下降约-87%（2013-2015年）、-84%（2017-2018年）和-78%（2021-2022年）。截至 2026 年 12 月，从 2025 年 10 月高点开始的跌幅约为 -63%——比过去的周期要浅，但已经是最长的周期。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如何使用 0.618 斐波那契水平？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "当价格反弹时，整个跌势的 61.8% 回撤位（最低点 + 波动范围 x 0.618）通常被视为第一个目标。在计算器中输入最高价和最低价，它会返回以美元为单位的所有水平。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如何将分数与过去的底部图表一起阅读？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "评分将八个指标转化为0-100的数字；该图表将本周期的回撤路径覆盖在过去周期高点之后的路径上。一起阅读：分数是否很高，而橙色线也达到了过去底部形成的深度？两者都不能保证未来。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/zh/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle<span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="主菜单">
+      <a href="/zh/">仪表盘</a>
+      <a href="/zh/bottom.html">底部</a>
+      <a href="/zh/peak.html">顶部</a>
+      <a href="/zh/halving.html">减半</a>
+      <a href="/zh/wallets.html">钱包</a>
+      <a href="/zh/altcoins.html">山寨币</a>
+      <a href="/zh/cashflow.html">现金流</a>
+      <a href="/zh/why-bitcoin.html">为什么选择比特币</a>
+      <a href="/zh/guides/">指南</a>
+      <a href="/zh/about.html">关于</a>
+      <a href="/contact.html">联系我们</a>
+    </nav>
+    <div class="lang-switch" aria-label="语言"><a href="https://www.bitcyclelab.com/bottom.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/bottom.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/bottom.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="https://www.bitcyclelab.com/ja/bottom.html" hreflang="ja" lang="ja" aria-label="日本語">JA</a><a href="https://www.bitcyclelab.com/es/bottom.html" hreflang="es" lang="es" aria-label="Español">ES</a><a href="https://www.bitcyclelab.com/zh/bottom.html" hreflang="zh-CN" lang="zh-CN" aria-label="中文" aria-current="true" class="is-active">ZH</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">比特币底部仪表盘</span>
+      <h1>从数字中解读比特币<span class="hl">底部</span></h1>
+      <p class="hero-lead">由八个市场和链上指标（不是统计概率或买入信号）加上实时价格、从历史高点回撤、并排显示的过去每一次熊市和斐波那契目标组成的<strong>0-100 底部相似度得分</strong>。无需注册，无需应用程序。</p>
+
+      <div class="hero-jump"><a class="btn btn-sm btn-primary" href="#bottom-score">查看底部得分 →</a><a class="btn btn-sm" href="#bottom-breakdown">覆盖过去的低点 →</a><a class="btn btn-sm" href="#mdd">计算回撤 →</a><a class="btn btn-sm btn-ghost" href="/zh/#rainbow">六个周期图 →</a></div>
+
+      <div class="price-panel">
+        <div class="card price-main">
+          <div class="price-label">比特币 (BTC) 价格</div>
+          <div class="price-value" id="btcUsd">$44,877</div>
+          <div class="price-krw" id="btcKrw">₩60,267,983</div>
+          <div class="price-meta">
+            <span class="badge badge-up" id="btcChange">—（24小时）</span>
+            <button class="btn btn-sm btn-ghost" id="refreshBtn" type="button" data-refresh>↻ 刷新</button>
+          </div>
+          <div class="data-status"><span class="dot stale" id="dataStatus"></span><span id="dataStatusText">参考数据（最后成功值） · 2026 年 12 月 17 日收盘</span></div>
+        </div>
+
+        <div class="card stat">
+          <div class="stat-label">电流下降与 ATH</div>
+          <div class="stat-value down" id="athMdd">-64.41%</div>
+          <div class="kv"><span>ATH</span><span id="athUsd">$126,080</span></div>
+          <div class="kv"><span>高峰日期</span><span id="athDate">2025.10.06 高峰</span></div>
+          <div class="kv"><span>已过去</span><span id="athDays">439 天</span></div>
+          <p class="stat-ref">以当前价格计算 · <span id="athRefAt">2026 年 12 月 17 日收盘</span></p>
+        </div>
+
+        <div class="card stat">
+          <div class="stat-label">市场规模</div>
+          <div class="stat-value" id="marketCap">—</div>
+          <div class="kv"><span>24小时高位</span><span id="high24h">——</span></div>
+          <div class="kv"><span>24小时低点</span><span id="low24h">——</span></div>
+          <div class="kv"><span>24小时成交量</span><span id="volume24h">—</span></div>
+        </div>
+      </div>
+
+      <div class="card pc-card" id="price-flow">
+        <div class="pc-head">
+          <div>
+            <h3>该价格位于图表上的位置</h3>
+            <p class="small muted mb-0">每周收盘价为今日价；虚线标记了我们现在所在的位置。</p>
+          </div>
+          <div class="pc-tabs" role="tablist" aria-label="图表范围">
+            <button class="pc-tab is-on" type="button" role="tab" aria-selected="true" data-pc-range="cycle">本周期</button>
+            <button class="pc-tab" type="button" role="tab" aria-selected="false" data-pc-range="all">全部11年</button>
+          </div>
+        </div>
+        <div class="pc-legend" id="pcLegend"></div>
+        <div class="chart-box pc-box" id="priceChart" role="img" aria-label="比特币每周收盘价为当前价格"></div>
+        <p class="small muted mb-0 pc-note">Bitstamp BTC/USD 每周收盘价 (2015.01–)；最后一点是实时价格。</p>
+      </div>
+
+      <div class="ad-slot" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============================ Bottom similarity score ============================ -->
+  <section class="section" id="bottom-score">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 · 底部相似度</span>
+          <h2>底部相似度分数<span class="badge">0 = 红色 · 100 = 绿色</span></h2>
+          <p>八个链上和市场指标，每个指标映射到 0-100，并加权为一个分数。分数越高，仪表越绿，情况就越接近过去底部的组合。</p>
+        </div>
+        <div class="bs-clock"><span>最后更新<strong id="bsUpdated">于 12 月 19 日 04:12</strong></span> <span class="bs-cd"><strong id="bsCountdown">60</strong>秒后</span>更新</div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card bs-score-card">
+          <div class="result-label">底部相似度得分 · 0（红色）到 100（绿色）</div>
+          <div class="bs-score-line"><span class="bs-score-num" id="bsScore">82</span> <span class="bs-score-max">/ 100</span></div>
+          <p class="bs-caveat"><strong>不是统计概率或买入信号</strong>——与过去底部条件相似度的 0-100 衡量标准。</p>
+          <div class="bs-verdict" id="bsVerdict">与过去的底部情况类似</div>
+
+          <div class="bs-meter" id="bsMeter" role="img" aria-label="底部相似性量规，红色为 0，绿色为 100">
+            <div class="bs-meter-pin" id="bsPin" style="left:82%"></div>
+          </div>
+          <div class="bs-scale"><span><i class="bs-dot-r"></i>0·过热</span><span><i class="bs-dot-y"></i>50 · 中性</span><span><i class="bs-dot-g"></i>100 · 与过去的底部相似</span></div>
+
+          <p class="bs-desc" id="bsDesc">深度下跌、极度恐惧和跌破移动平均线重叠——尽管没有信号确认底部。</p>
+
+          <div class="bs-bands" id="bsBands"><div class="bs-band"><i style="background:#ef4444"></i><span class="r">0–20</span><span>过热 · 接近顶部</span></div><div class="bs-band"><i style="background:#f97316"></i><span class="r">20–40</span><span>早期修正</span></div><div class="bs-band"><i style="background:#facc15"></i><span class="r">40–60</span><span>中立 · 观看</span></div><div class="bs-band"><i style="background:#84cc16"></i><span class="r">60–80</span><span>接近底部</span></div><div class="bs-band is-on"><i style="background:#22c55e"></i><span class="r">80–100</span><span>与过去的底部情况类似</span></div></div>
+
+          <div class="bs-fresh is-off" id="bsFresh">参考数据（最后成功值） · 2026 年 12 月 17 日收盘</div>
+
+          <div class="bs-actions">
+            <button class="btn btn-sm btn-ghost" id="bsRefresh" type="button" data-refresh>↻ 立即刷新</button>
+            <span class="bs-status" id="bsStatus">8个指标自动同步</span>
+          </div>
+
+          <!-- SNS share bar (Instagram 1:1 · wide · Threads · Facebook) -->
+          <div class="sns-share" data-sns="bottom"></div>
+        </div>
+
+        <div class="card bs-ind-card">
+          <div class="bs-ind-head">
+            <h3>8 个市场和链上指标·加权</h3>
+            <span class="badge" id="bsSourceBadge">8项指标</span>
+          </div>
+          <div id="bsIndicators"><div class="bs-ind is-stale"><div class="bs-ind-top"><span class="bs-ind-nm">ATH (MDD) <em class="bs-src">CoinGecko 的回撤·最新价值</em><a class="bs-ind-link" href="/zh/guides/bitcoin-mdd-bear-market.html">指南</a></span><span class="bs-ind-val">-62.7%</span></div><div class="bs-ind-track"><i style="width:72.5%;background:rgb(144,204,22)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">价格距峰值有多远。过去的底部：-75% 至 -87%</span> <span class="bs-ind-pts">14.5 / 20 点</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">200周均线倍数<em class="bs-src">Coinbase每日</em><a class="bs-ind-link" href="/zh/guides/200-week-moving-average.html">指南</a></span><span class="bs-ind-val">0.65×</span></div><div class="bs-ind-track"><i style="width:90.1%;background:rgb(73,200,65)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">价格 ÷ 200W MA。低于 1× 的读数通常接近过去的低点</span><span class="bs-ind-pts">14.4 / 16 点</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">梅耶倍数（200日MA） <em class="bs-src">Coinbase每日</em><a class="bs-ind-link" href="/zh/guides/200-week-moving-average.html">指南</a></span><span class="bs-ind-val">0.65×</span></div><div class="bs-ind-track"><i style="width:95.0%;background:rgb(54,198,80)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">价格 ÷ 200D MA。高于 2.4× 过热，低于 0.8× 低估</span><span class="bs-ind-pts">11.4 / 12 分</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">恐惧与贪婪指数<em class="bs-src">Alternative.me</em><a class="bs-ind-link" href="/zh/guides/fear-greed-index.html">指南</a></span><span class="bs-ind-val">5 · 极度恐惧</span></div><div class="bs-ind-track"><i style="width:100.0%;background:rgb(34,197,94)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">群众情绪。极度恐惧 10 或以下时得分较高</span><span class="bs-ind-pts">14.0 / 14 分</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">挖矿算力（对比 1 年高点） <em class="bs-src">mempool.space</em><a class="bs-ind-link" href="/zh/guides/puell-multiple.html">指南</a></span><span class="bs-ind-val">985 EH/s · 1 年高点的 79%</span></div><div class="bs-ind-track"><i style="width:59.1%;background:rgb(207,204,21)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">网络萎缩是矿工投降的信号</span><span class="bs-ind-pts">7.1 / 12 pts</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">难度调整（估计） <em class="bs-src">mempool.space</em><a class="bs-ind-link" href="/zh/guides/puell-multiple.html">指南</a></span><span class="bs-ind-val">-6.19%（估计）</span></div><div class="bs-ind-track"><i style="width:75.8%;background:rgb(129,204,24)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">负数意味着矿工将离开</span><span class="bs-ind-pts">4.5 / 6 分</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">投降量（30天÷1年平均值） <em class="bs-src">Coinbase每日</em><a class="bs-ind-link" href="/zh/guides/exchange-reserve-lth.html">指南</a></span><span class="bs-ind-val">2.20×</span></div><div class="bs-ind-track"><i style="width:99.8%;background:rgb(35,197,93)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">高于平均水平标志着被迫抛售</span><span class="bs-ind-pts">12.0 / 12 点</span></div></div><div class="bs-ind"><div class="bs-ind-top"><span class="bs-ind-nm">BTC 主导地位<em class="bs-src">CoinPaprika</em><a class="bs-ind-link" href="/zh/guides/btc-dominance.html">指南</a></span><span class="bs-ind-val">53.3%</span></div><div class="bs-ind-track"><i style="width:53.3%;background:rgb(234,204,21)"></i></div><div class="bs-ind-bot"><span class="bs-ind-desc">比特币占总市值比重（参考权重）</span> <span class="bs-ind-pts">4.3/8分</span></div></div></div>
+          <p class="bs-model-note"><strong>权重</strong>— MDD 20 · 200W MA 16 · 恐惧与贪婪 14 · 梅耶倍数 12 · 算力 12 · 投降量 12 · 统治力 8 · 难度 6 = 100。每个指标在其自己的范围内映射到 0-100，然后进行加权。这是一个比较分数，而不是统计校准的概率。</p>
+        </div>
+      </div>
+
+      <div class="bc-inline" id="bottom-breakdown">
+        <div class="bc-inline-head">
+          <h3>这次回撤距离过去的底部有多近？</h3>
+          <p class="small muted mb-0">过去周期高点之后的回撤路径重叠。橙色线是这个周期——看看底部形成的深度和时间。</p>
+        </div>
+        <div class="card bc-card">
+        <div class="chart-legend" id="bcLegend"></div>
+        <div class="chart-box bc-box" id="bottomChart" role="img" aria-label="过去周期高点之后的回撤路径，形成每个底部的危机事件都被标记出来"></div>
+        <div class="bc-events" id="bcEvents"></div>
+        <div class="bc-stats" id="bcStats"></div>
+        <p class="small muted mb-0" id="bcNote">橙色线是这个周期。过去的熊市低点在高点 -75% 至 -87% 后 363-406 天形成；本周期的最低点为 2026 年 12 月 5 日的 40,832 美元，距最高点 425 天，为 -67.6%。</p>
+      </div>
+      </div>
+
+      <p class="small muted mt-2 mb-0">价格、历史最高点和主导地位来自 CoinGecko（当 CoinGecko 受到速率限制时，主导地位回落到 CoinPaprika）；来自alternative.me 的恐惧与贪婪指数；来自 mempool.space 的哈希率和难度； 200 周 MA、200 天 MA 和交易量是根据 1,500 个 Coinbase 每日K线计算得出的。页面打开时会加载所有内容，并每 60 秒刷新一次，并且会显示无法到达其提要的指示器，其最后确认的值标记为<span class="bs-stale-tag">last value</span> 。</p>
+    </div>
+  </section>
+
+
+  <section class="section" id="mdd">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02 · 回撤</span>
+          <h2>最大回撤计算器</h2>
+          <p>输入最高价和当前价格（或最低价）以获得回撤和恢复所需的收益。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="field-row">
+            <div class="field">
+              <label for="mddPeak">最高价格（美元）</label>
+              <input class="input" id="mddPeak" type="number" inputmode="decimal" min="1" step="1" value="126080">
+            </div>
+            <div class="field">
+              <label for="mddTrough">当前价格或最低价（美元）</label>
+              <input class="input" id="mddTrough" type="number" inputmode="decimal" min="1" step="1" value="47184">
+            </div>
+          </div>
+          <div class="field">
+            <label for="mddCycle">加载过去的周期</label>
+            <select class="select" id="mddCycle">
+              <option value="">手动输入</option>
+              <option value="2013">2013–2015 ($1,163 → $152)</option>
+              <option value="2017">2017–2018 ($19,783 → $3,122)</option>
+              <option value="2021">2021–2022 ($69,000 → $15,476)</option>
+              <option value="now">2025 年至今（126,080 美元 → 40,832 美元）</option>
+            </select>
+            <p class="help">选择一个周期来填充上面的输入。</p>
+          </div>
+          <button class="btn btn-primary" id="mddUseLive" type="button">使用实时价格</button>
+        </div>
+
+        <div class="card">
+          <div class="result-label">从峰值回撤</div>
+          <div class="result-big is-down" id="mddResult">-62.6%</div>
+          <div class="kv"><span>损失金额</span><span id="mddAbs">$78,896</span></div>
+          <div class="kv"><span>恢复所需增益</span><span id="mddRecover">+180.9%</span></div>
+          <div class="kv"><span>价格/峰值</span><span id="mddRatio">0.374×</span></div>
+
+          <div class="gauge" aria-hidden="true">
+            <div class="gauge-track"><div class="gauge-fill" id="mddGaugeFill" style="width:62.6%"></div></div>
+            <div class="gauge-marks"><span class="gauge-mark" style="left:0%">0%</span> <span class="gauge-mark" style="left:50%">-50%</span> <span class="gauge-mark" style="left:70%">-70%</span> <span class="gauge-mark" style="left:85%">-85%</span></div>
+          </div>
+          <p class="small muted mt-2 mb-0">过去的熊市低点大多形成于-75%至-87%之间。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cycles">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">03 · 历史</span>
+          <h2>每个比特币熊市的比较</h2>
+          <p>盘中高点和低点。交易所和数据提供商之间存在几美元的差异。</p>
+        </div>
+        <a class="btn btn-sm" href="/zh/guides/bitcoin-mdd-bear-market.html">阅读分析 →</a>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data">
+          <caption class="visually-hidden">2011 年至今的比特币熊市：峰值、低点、最大回撤和持续时间</caption>
+          <thead>
+            <tr>
+              <th scope="col">周期</th>
+              <th scope="col">顶部</th>
+              <th scope="col">低的</th>
+              <th scope="col">周期低最大回撤</th>
+              <th scope="col">峰值→低点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2011</td>
+              <td>$32 <span class="tiny muted">2011.06</span></td>
+              <td>$2.05 <span class="tiny muted">2011.11</span></td>
+              <td><span class="mdd-bar" style="width:93px"></span>-93.6%</td>
+              <td>〜160天</td>
+            </tr>
+            <tr>
+              <td>2013–2015</td>
+              <td>$1,163 <span class="tiny muted">2013.12.04</span></td>
+              <td>$152 <span class="tiny muted">2015.01.14</span></td>
+              <td><span class="mdd-bar" style="width:87px"></span>-86.9%</td>
+              <td>406天</td>
+            </tr>
+            <tr>
+              <td>2017–2018</td>
+              <td>$19,783 <span class="tiny muted">2017.12.17</span></td>
+              <td>$3,122 <span class="tiny muted">2018.12.15</span></td>
+              <td><span class="mdd-bar" style="width:84px"></span>-84.2%</td>
+              <td>363天</td>
+            </tr>
+            <tr>
+              <td>2021–2022</td>
+              <td>$69,000 <span class="tiny muted">2021.11.10</span></td>
+              <td>$15,476 <span class="tiny muted">2022.11.21</span></td>
+              <td><span class="mdd-bar" style="width:78px"></span>-77.6%</td>
+              <td>376 天</td>
+            </tr>
+            <tr class="is-current">
+              <td><strong>2025 年至今</strong><span class="badge badge-btc">正在进行中</span></td>
+              <td>$126,080 <span class="tiny muted">2025.10.06</span></td>
+              <td><span id="cycleLowPrice">$40,832</span> <span class="tiny muted" id="cycleLowDate">2026.12.05</span></td>
+              <td><span class="mdd-bar" style="width:68px"></span><span class="down" id="cycleMdd">-67.6%</span></td>
+              <td id="cycleDays">425 天（持续）</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="table-note">此栏是<strong>本周期最低点的最大回撤</strong>；顶部的卡片测量<strong>当前价格</strong>，因此两个数字不同。当前周期行在加载时重新计算（ <span id="cycleRefAt">2026 年 12 月 17 日收盘</span>）；更低的低点会加深回撤。</div>
+      </div>
+      <p class="table-hint">向侧面滑动即可查看回撤和持续时间→</p>
+      <p class="small muted mt-2">注：收盘价的跌幅略小（2017-2018 年 -83.8%，2021-2022 年 -76.7%）。不要混淆这两种约定。数据源列在<a href="/zh/about.html#sources">数据源页面</a>上。</p>
+    </div>
+  </section>
+
+  <section class="section" id="fibonacci">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">04 · 斐波那契</span>
+          <h2>斐波那契回撤计算器</h2>
+          <p>输入最高价和最低价即可立即获得 0.236 / 0.382 / 0.5 / 0.618 / 0.786 水平。</p>
+        </div>
+        <a class="btn btn-sm" href="/zh/guides/fibonacci-retracement.html">工作原理 →</a>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="field-row">
+            <div class="field">
+              <label for="fibHigh">高（美元）</label>
+              <input class="input" id="fibHigh" type="number" inputmode="decimal" min="1" step="1" value="126080">
+            </div>
+            <div class="field">
+              <label for="fibLow">低（美元）</label>
+              <input class="input" id="fibLow" type="number" inputmode="decimal" min="1" step="1" value="40832">
+            </div>
+          </div>
+          <div class="field">
+            <label for="fibMode">方向</label>
+            <select class="select" id="fibMode">
+              <option value="rebound">低位反弹目标</option>
+              <option value="support">来自高层的支持水平</option>
+            </select>
+          </div>
+          <button class="btn btn-sm" id="fibSwap" type="button">切换方向 ⇄</button>
+          <p class="note small muted mt-2 mb-0">所有级别均以美元计。</p>
+        </div>
+
+        <div class="card">
+          <div class="fib-ladder" id="fibRows"><div class="fib-row"><span class="lvl">0.236</span><span class="bar" style="width:24%"></span> <span class="price">$60,951<small>比现在增加 25.9%</small></span></div><div class="fib-row"><span class="lvl">0.382</span><span class="bar" style="width:38%"></span> <span class="price">$73,397<small>比现在增加 51.6%</small></span></div><div class="fib-row"><span class="lvl">0.500</span><span class="bar" style="width:50%"></span> <span class="price">$83,456<small>比现在增加 72.4%</small></span></div><div class="fib-row is-golden"><span class="lvl is-golden">0.618</span><span class="bar" style="width:62%"></span> <span class="price">$93,515<small>比现在增加 93.2%</small></span></div><div class="fib-row"><span class="lvl">0.786</span><span class="bar" style="width:79%"></span> <span class="price">$107,837<small>比现在增加 122.8%</small></span></div></div>
+          <p class="small muted mt-2 mb-0" id="fibNote">从 40,832 美元的低点开始，0.382 水平（73,397 美元）和 0.618 水平（93,515 美元）是通常提到的第一和第二上行目标。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="formula">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">公式与阅读</span>
+          <h2>数字是如何计算的——用一个有效的例子</h2>
+          <p>此页面上的每个结果都可以手动检查。以下是屏幕后面的公式和确切输入。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>① 公式</h3>
+          <p class="small muted mb-0">从高位回撤（当前价格）</p>
+          <p class="mono small">（价格 ÷ ATH − 1）× 100</p>
+          <p class="small muted mb-0">恢复旧高点所需的收益</p>
+          <p class="mono small">(ATH ÷ 价格 − 1) × 100</p>
+          <p class="small muted mb-0">斐波那契目标</p>
+          <p class="mono small mb-0">低 + (高 − 低) × 电平</p>
+        </div>
+
+        <div class="card">
+          <h3>② 实施例（2026年12月9日）</h3>
+          <div class="kv"><span>高价（2025 年 10 月 6 日）</span> <span>$126,080</span></div>
+          <div class="kv"><span>按当前价格</span><span>$47,010 → -62.7%，回收率 +168.2%</span></div>
+          <div class="kv"><span>周期低点（2026 年 12 月 5 日）</span> <span>$47,010 → -62.7%，复苏 +168.2%</span></div>
+          <div class="kv"><span>0.618 目标</span><span>40,832 + 85,248 × 0.618 = $93,515</span></div>
+          <p class="small muted mt-2 mb-0">在上面的计算器中输入相同的数字，您会得到相同的结果。</p>
+        </div>
+
+        <div class="card">
+          <h3>③ 读数出错的地方</h3>
+          <ul class="small muted">
+            <li><strong>−62.7%（当前价格）和-67.6%（周期低点）是不同的基线。</strong>将它们混合在一张表中会使下降看起来像是跳跃式的。</li>
+            <li><strong>回撤和回撤的规模并不相同。</strong>撤销−68%需要+209%。</li>
+            <li><strong>底部相似度分数不是概率。</strong> 100 分仍允许进一步下降。</li>
+            <li><strong>KRW 值使用页面加载时获取的外汇汇率。</strong>相同的美元数字在不同的时间戳会有不同的转换。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout mt-2">
+        <h3>下一个工具</h3>
+        <p>一旦触底，下一个问题就是何时卖出。<a href="/zh/peak.html">峰值仪表盘</a>以同样的方式对七个指标进行评分，<a href="/zh/halving.html">减半周期</a>页面显示距离下一次减半的剩余时间。有关数字背后的推理，请阅读<a href="/zh/guides/bitcoin-mdd-bear-market.html">MDD 指南</a>和<a href="/zh/guides/fibonacci-retracement.html">斐波那契指南</a>。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm" id="peak">
+    <div class="wrap">
+      <div class="card cf-promo">
+        <div>
+          <span class="eyebrow">峰值仪表盘</span>
+          <h2>想知道这是否是顶级？</h2>
+          <p class="small muted mb-0">七个加权指标（MVRV、Puell、Pi 周期、200 周均线、恐惧与贪婪、NUPL、资金）、周期倍数、斐波那契扩展和一个屏幕上的分阶段获利了结模拟器。</p>
+        </div>
+        <a class="btn btn-primary" href="/zh/peak.html">打开峰值预测器 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm" id="cashflow">
+    <div class="wrap">
+      <div class="card cf-promo">
+        <div>
+          <span class="eyebrow">每月现金流量</span>
+          <h2>将投资组合转化为月收入</h2>
+          <p class="small muted mb-0">从每月目标现金流量倒推到不同收益率所需的本金，预测达到该目标的年限，并查看 DRIP 效果。美元，税率可配置。</p>
+        </div>
+        <a class="btn btn-primary" href="/zh/cashflow.html">打开现金流计算器 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guides">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">06 · 指南</span>
+          <h2>深入挖掘数字背后</h2>
+          <p>所有 23 份长篇指南现在都是英文版，其数据和表格与原始分析相同。</p>
+        </div>
+        <a class="btn btn-sm" href="/zh/guides/">所有指南 →</a>
+      </div>
+
+      <div class="grid grid-2">
+        <a class="guide-card" href="/zh/guides/bitcoin-mdd-bear-market.html">
+          <span class="num">指南01</span>
+          <h3>比特币回撤和过去底部的形状</h3>
+          <p>2011 年至 2026 年：每次下降停止的时间，以及为什么下降幅度越来越小。</p>
+          <span class="meta">9 分钟 · 英语</span>
+        </a>
+        <a class="guide-card" href="/zh/guides/fibonacci-retracement.html">
+          <span class="num">指南03</span>
+          <h3>实数斐波那契 0.382 / 0.618 目标</h3>
+          <p>为什么 0.618 被称为黄金比例、工作示例以及该方法的缺陷所在。</p>
+          <span class="meta">8 分钟 · 英语</span>
+        </a>
+        <a class="guide-card" href="/zh/guides/200-week-moving-average.html">
+          <span class="num">指南02</span>
+          <h3>200周移动平均线，正确解读</h3>
+          <p>每次跌破该线，为什么它会自行上涨，以及为什么它标志着一个区域而不是买入信号。</p>
+          <span class="meta">9 分钟 · 英语</span>
+        </a>
+        <a class="guide-card" href="/zh/guides/profit-taking-playbook.html">
+          <span class="num">指南05</span>
+          <h3>分三个阶段获利</h3>
+          <p>每个阶段的指标和价格测试、纳税时间以及之后如何处理现金。</p>
+          <span class="meta">12 分钟 · 英语</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">常问问题</span>
+          <h2>常见问题</h2>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>什么是最大回撤（MDD）？</h3>
+          <p class="small muted mb-0">从先前的高点跌至后来的低点的最深百分比。从 100,000 美元跌至 30,000 美元相当于-70% 的回撤。与每日变化不同，它显示了下降的深度。</p>
+        </div>
+        <div class="card">
+          <h3>过去的熊市有多深？</h3>
+          <p class="small muted mb-0">约-87%（2013-2015年）、-84%（2017-2018年）和-78%（2021-2022年）。截至 2026 年 12 月，自 2025 年 10 月以来的下降幅度约为 -63%，虽然幅度较小，但已经是最长的了。</p>
+        </div>
+        <div class="card">
+          <h3>如何使用 0.618 级别？</h3>
+          <p class="small muted mb-0">当价格反弹时，回撤 61.8% 跌幅的水平是常见的首要目标。公式为<span class="mono">low + (high − low) × 0.618</span> ，以上以美元计算。</p>
+        </div>
+        <div class="card">
+          <h3>指标能告诉我底部吗？</h3>
+          <p class="small muted mb-0">不。它们描述的是过去低点附近经常出现的情况。观察有多少人同时开火，并记住，决定和风险都是你的。</p>
+        </div>
+      
+        <div class="card">
+          <h3>比特币 MDD 是如何计算的？</h3>
+          <p class="small muted mb-0">MDD =（周期低点 − 历史高点）÷ 历史高点。当前价格的回撤单独显示为（当前价格 ÷ ATH − 1）。下面的 MDD 计算器可让您更改最高值和最低值。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-hidden="true"></div>
+
+    <div class="disclaimer-box"><strong>并非投资建议</strong>——本网站上的每个数字和文章仅供参考，并不建议购买或出售任何资产。价格来自公共 CoinGecko API，当提要不可用时，价格会回落到最后确认的值。加密资产具有高风险，您可能会损失全部本金。所有决定及其后果均由您承担。<a href="/zh/about.html#disclaimer">完整免责声明</a></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/zh/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle<span class="brand-sub">BTCYCLE</span></a>
+        <p>用于阅读比特币周期数字的免费工具和指南。不是购买信号 - 一个计算器，以便您可以自己决定。</p>
+      </div>
+      <div class="footer-col">
+        <h4>工具</h4>
+        <ul>
+          <li><a href="/zh/">周期仪表盘</a></li>
+          <li><a href="/zh/bottom.html">底部仪表盘</a></li>
+          <li><a href="/zh/peak.html">峰值预测器</a></li>
+          <li><a href="/zh/cashflow.html">现金流计算器</a></li>
+          <li><a href="/zh/why-bitcoin.html">为什么选择比特币</a></li>
+          <li><a href="/zh/strategies.html">策略与回测</a></li>
+          <li><a href="/zh/bottom.html#bottom-score">底部相似度得分</a></li>
+          <li><a href="/zh/bottom.html#mdd">回撤计算器</a></li>
+          <li><a href="/zh/bottom.html#fibonacci">斐波那契计算器</a></li>
+          <li><a href="/zh/bottom.html#bottom-breakdown">与过去的低点相比</a></li>
+          <li><a href="/zh/halving.html">减半&amp;周期</a></li>
+          <li><a href="/zh/altcoins.html">山寨币前 30 名</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>地点</h4>
+        <ul>
+          <li><a href="/zh/guides/">指南</a></li>
+          <li><a href="/zh/about.html">关于和数据来源</a></li>
+          <li><a href="/contact.html">接触</a></li>
+          <li><a href="/zh/privacy.html">隐私政策</a></li>
+          <li><a href="/zh/terms.html">使用条款</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">仅供参考；不是投资建议。价格可能会延迟或不准确。 © <span data-year>2026</span>英国电信周期。版权所有。</p>
+    <div class="footer-bottom"><span>数据：CoinGecko 公共 API · 根据公开报告编制的过去周期值</span><span><a href="/zh/privacy.html">隐私</a>·<a href="/zh/about.html">运营者</a></span></div>
+  </div>
+</footer>
+
+<script src="assets/js/common.js?v=20261217b" defer></script>
+<script src="/assets/js/fx.js?v=20261217b" defer></script>
+<script src="/assets/js/analytics.js?v=20261217b" defer></script>
+<script src="assets/js/btc-data.js?v=20261217b" defer></script>
+<script src="assets/js/dashboard.js?v=20261217b" defer></script>
+<script src="assets/js/price-chart.js?v=20261217b" defer></script>
+<script src="assets/js/bottom-chart.js?v=20261217b" defer></script>
+<script src="assets/js/bottom-score.js?v=20261217b" defer></script>
+<script src="assets/js/sns-share.js?v=20261217b" defer></script>
+</body>
+</html>

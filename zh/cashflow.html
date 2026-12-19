@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>股息计算器：税后目标月收入的资本| BT Cycle</title>
+<meta name="description" content="通过 DRIP 预测和逐年表格，从目标月收入返回到税后每次收益率所需的资本。自由的。">
+<meta name="keywords" content="每月股息计算器、现金流目标、股息收益率、DRIP、财务独立性、目标资本">
+<meta name="author" content="Chiyong Kim | BT Cycle operator">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/zh/cashflow.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/cashflow.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/cashflow.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/cashflow.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/cashflow.html">
+<link rel="alternate" hreflang="es" href="https://www.bitcyclelab.com/es/cashflow.html">
+<link rel="alternate" hreflang="zh-CN" href="https://www.bitcyclelab.com/zh/cashflow.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/cashflow.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="股息计算器：税后目标月收入的资本| BT Cycle">
+<meta property="og:description" content="通过 DRIP 预测和逐年表格，从目标月收入返回到税后每次收益率所需的资本。自由的。">
+<meta property="og:url" content="https://www.bitcyclelab.com/zh/cashflow.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="股息和每月现金流计算器">
+<meta name="twitter:description" content="通过 DRIP 预测和逐年表格，从目标月收入返回到税后每次收益率所需的资本。自由的。">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.bitcyclelab.com/zh/#website",
+      "url": "https://www.bitcyclelab.com/zh/",
+      "name": "BT Cycle",
+      "inLanguage": "zh-CN",
+      "description": "免费的比特币周期仪表盘和计算器"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.bitcyclelab.com/zh/cashflow.html#app",
+      "name": "股息和每月现金流计算器",
+      "url": "https://www.bitcyclelab.com/zh/cashflow.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "zh-CN",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "通过可配置的税率、DRIP 预测图和逐年表格，从每月目标现金流返回到 3-6% 收益率所需的本金。",
+      "featureList": [
+        "每月目标现金流→所需资本",
+        "3–6% 收益率对比",
+        "可配置的税率",
+        "股息再投资（DRIP）开启/关闭对比",
+        "逐年预测图"
+      ],
+      "author": {
+        "@id": "https://www.bitcyclelab.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.bitcyclelab.com/zh/#website"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.bitcyclelab.com/#person",
+      "name": "Chiyong Kim",
+      "alternateName": "Chiyong Kim",
+      "url": "https://www.bitcyclelab.com/zh/about.html",
+      "jobTitle": "BT Cycle 运营者"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/zh/cashflow.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "股息计算器",
+          "item": "https://www.bitcyclelab.com/zh/cashflow.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "每月300万韩元的股息需要多少资金？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "税后每月 3,000,000 韩元，年度股息总额为 3,000,000 × 12 ÷ (1 − 0.154) ≈ 4,255 万韩元。以3%的收益率计算，资本金约为14.2亿韩元； 4%约10.6亿； 5%约8.51亿。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "我需要多少资本才能获得每月 5,000 美元的股息？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "按 4% 的收益率和 15% 的税率计算，每月 5,000 美元的税后收入大约需要 176 万美元。税前为 150 万美元，如果收益率为 5%，则降至约 141 万美元。当您更改输入时，计算器会重新计算。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为何税率可以调整？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "股息税取决于您居住的地方以及您使用的账户：预扣税率、地方附加税和税收优惠账户都会改变有效税率。默认股息率为15%，接近美国合格股息率和韩国的15.4%；将其设置为您自己的费率。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DRIP 会改变什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "将税后股息再投资可以增加本金，因此明年的股息会更大。在这些假设下，十年内的差距通常为最终投资组合价值的 20-30%。拿走现金就可以阻止复利的发生。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "收益越高越好吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。高收益率通常反映出价格下跌或支出可能被削减。计算器显示所需的资本，而不是获得收益所承担的风险。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "我应该使用 401(k)、Roth IRA 还是长期资本利得预设？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使用您实际要提取的帐户。 Roth IRA 对符合条件的提款是免税的，因此预设适用 0%。 401(k) 在账户内不征税，提款时作为普通收入征税，因此预设使用 22% 作为替代。应税账户使用 15% 的税率来获取长期资本利得，使用边际税率（大约 22-24%）来获取短期利得。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "预测是否包括通货膨胀？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "十年后的 5,000 美元买不到今天的 5,000 美元。将结果视为计划参考，而不是承诺。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/zh/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle<span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="主菜单">
+      <a href="/zh/">仪表盘</a>
+      <a href="/zh/bottom.html">底部</a>
+      <a href="/zh/peak.html">顶部</a>
+      <a href="/zh/halving.html">减半</a>
+      <a href="/zh/wallets.html">钱包</a>
+      <a href="/zh/altcoins.html">山寨币</a>
+      <a href="/zh/cashflow.html">现金流</a>
+      <a href="/zh/why-bitcoin.html">为什么选择比特币</a>
+      <a href="/zh/guides/">指南</a>
+      <a href="/zh/about.html">关于</a>
+      <a href="/contact.html">联系我们</a>
+    </nav>
+    <div class="lang-switch" aria-label="语言"><a href="https://www.bitcyclelab.com/cashflow.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/cashflow.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/cashflow.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="https://www.bitcyclelab.com/ja/cashflow.html" hreflang="ja" lang="ja" aria-label="日本語">JA</a><a href="https://www.bitcyclelab.com/es/cashflow.html" hreflang="es" lang="es" aria-label="Español">ES</a><a href="https://www.bitcyclelab.com/zh/cashflow.html" hreflang="zh-CN" lang="zh-CN" aria-label="中文" aria-current="true" class="is-active">ZH</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">每月现金流量</span>
+      <h1>每月股息<span class="hl">现金流</span>目标计算器</h1>
+      <p class="hero-lead">从“每月 5,000 美元”开始。回溯到不同收益率所需的资本，然后预测当前投资组合和每月供款何时达到目标。默认为美元，税率由您控制。</p>
+      <div class="cf-hero-facts"><span class="cf-fact">默认税费<strong>15%</strong> ，可编辑</span><span class="cf-fact"><strong>美元</strong>金额</span><span class="cf-fact">美国预设<strong>401(k) · Roth · LTCG</strong></span><span class="cf-fact">输入<strong>保存在本地</strong></span><span class="cf-fact"><strong>无需</strong>注册</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="goal">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 · 倒车</span>
+          <h2>目标现金流所需的资金</h2>
+          <p>输入每月目标和收益率以查看税后所需的本金。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="field">
+            <label for="targetUsd">每月目标现金流（美元）</label>
+            <div class="slider-row"><input class="input" id="targetUsd" type="number" inputmode="numeric" min="100" max="10000000" step="100" value="5000"> <span class="unit">/ 月</span></div>
+            <p class="help">每个月你想收到什么。每月 5,000 美元相当于每年 60,000 美元。</p>
+          </div>
+
+          <div class="field">
+            <label>账户和税收预设</label>
+            <div class="seg" role="radiogroup" aria-label="账户和税收预设">
+              <label><input type="radio" name="taxPreset" id="presetLtcg" value="ltcg" checked><span>长期 15%</span></label>
+              <label><input type="radio" name="taxPreset" id="presetStcg" value="stcg"><span>短期 24%</span></label>
+              <label><input type="radio" name="taxPreset" id="preset401k" value="k401"><span>401(k)</span></label>
+              <label><input type="radio" name="taxPreset" id="presetRoth" value="roth"><span>罗斯爱尔兰共和军</span></label>
+              <label><input type="radio" name="taxPreset" id="presetEtf" value="dividend"><span>股息ETF</span></label>
+            </div>
+            <p class="help" id="presetNote">长期资本收益：联邦为 15%，持有一年以上的资产为 0/15/20% 范围的中间值。</p>
+          </div>
+
+          <div class="field">
+            <label>计税依据</label>
+            <div class="seg" role="radiogroup" aria-label="计税依据">
+              <label><input type="radio" name="taxMode" id="taxNet" value="net" checked><span>税后</span></label>
+              <label><input type="radio" name="taxMode" id="taxGross" value="gross"><span>税前</span></label>
+            </div>
+            <p class="help">税后意味着目标是实际进入您帐户的金额。</p>
+          </div>
+
+          <div class="field">
+            <label for="taxRate">股息税率（%）</label>
+            <input class="input" id="taxRate" type="number" inputmode="decimal" min="0" max="60" step="0.1" value="15">
+            <p class="help">默认 15%。使用您自己的有效利率：韩国为 15.4%，美国合格股息为 15–23.8%，具体取决于等级，或免税账户内的 0%。</p>
+          </div>
+
+          <div class="field">
+            <label for="yieldNum">预计年收益率(%)</label>
+            <div class="slider-row">
+              <input type="range" id="yieldRange" min="1" max="15" step="0.1" value="4" aria-label="调整预期收益率">
+              <input class="input" id="yieldNum" type="number" inputmode="decimal" min="1" max="15" step="0.1" value="4">
+            </div>
+            <p class="help">收益率=年度股息÷投入资本。广泛股息 ETF 通常为 2-4%；高收益策略 5-7%，但风险更大。</p>
+          </div>
+
+          <button class="btn btn-sm btn-ghost" id="presetBtn" type="button">重置为默认值</button>
+        </div>
+
+        <div class="card">
+          <div class="result-label">所需资金</div>
+          <div class="big-money" id="needPrincipal">—</div>
+          <div class="big-money-sub" id="needPrincipalSub">—</div>
+
+          <div class="mt-2">
+            <div class="kv"><span>税前年度股息</span><span id="annualGross">—</span></div>
+            <div class="kv"><span>预扣税款</span><span id="taxAmount">——</span></div>
+            <div class="kv"><span>税后年度股息</span><span id="annualNet">—</span></div>
+            <div class="kv"><span>税后每月</span><span id="monthlyNet">—</span></div>
+          </div>
+
+          <div class="cf-kpis">
+            <div class="cf-kpi">
+              <div class="k">资本 ÷ 年税后收入</div>
+              <div class="v" id="multipleOut">—</div>
+            </div>
+            <div class="cf-kpi">
+              <div class="k">每天</div>
+              <div class="v" id="dailyOut">—</div>
+            </div>
+          </div>
+
+          <p class="small muted mt-2 mb-0" id="reverseNote">较高的收益率会降低所需的资本，但通常会增加风险。比较下表中的产量。</p>
+        </div>
+      </div>
+
+      <div class="mt-2">
+        <div class="table-wrap">
+          <table class="data">
+            <caption class="visually-hidden">收益率为 3%、4%、5% 和 6% 时相同目标现金流所需的资本</caption>
+            <thead>
+              <tr>
+                <th scope="col">屈服</th>
+                <th scope="col">所需资金</th>
+                <th scope="col">年度股息（总额）</th>
+                <th scope="col">年度股息（净额）</th>
+                <th scope="col">与 4% 基数相比</th>
+              </tr>
+            </thead>
+            <tbody id="compareBody">
+              <tr><td colspan="5">正在计算...</td></tr>
+            </tbody>
+          </table>
+          <div class="table-note" id="compareNote">净额适用您的税率。较高的收益率减少了所需的资本，但通常也意味着价格下跌或支出有被削减的风险。</div>
+        </div>
+        <p class="table-hint">横向滑动查看净股息和差额 →</p>
+        <p class="small muted mt-2 mb-0">注意：您购买时的成本收益率是固定的，而新买家则获得当前收益率。看起来很高的收益率通常反映了较低的价格或可能减少的股息。</p>
+
+      <div class="card mt-2" id="presetGuide">
+        <h3>每个预设的假设是什么</h3>
+        <div class="table-wrap">
+          <table class="data prose">
+            <caption class="visually-hidden">每个美国账户预设适用的税率</caption>
+            <thead>
+              <tr><th scope="col">预设</th><th scope="col">适用费率</th><th scope="col">这意味着什么</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>长期 15%</strong></td><td>15%</td>
+                <td>持有资产超过一年的应税账户。联邦长期利率按等级划分为 0%、15% 或 20%； 15%是中间情况，高于起征点可能适用3.8%的净投资所得税。</td>
+              </tr>
+              <tr>
+                <td><strong>短期 24%</strong></td><td>24%</td>
+                <td>持有一年或更短时间的应税账户：收益是普通收入。 24% 是中间范围的一个例子——你自己的边际利率决定它。</td>
+              </tr>
+              <tr>
+                <td><strong>401(k)</strong></td><td>22%</td>
+                <td>当钱在里面时，什么都不征税。提款是普通收入，因此这里用 22% 来代替您最终缴纳的税款；它使资本数字刻意保守。</td>
+              </tr>
+              <tr>
+                <td><strong>罗斯爱尔兰共和军</strong></td><td>0%</td>
+                <td>合格的提款是免税的，因此不会从现金流中扣除任何内容。捐款可以随时提取；收入要求账户成立五年且持有人为 59.5%。</td>
+              </tr>
+              <tr>
+                <td><strong>股息ETF</strong></td><td>15%，目标 3,000 美元</td>
+                <td>将目标设定为应税账户税后每月 3,000 美元，收益率为 4%——这是股息 ETF 指南的起点。</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-note">预设填充税率（对于股息 ETF，则填充目标和收益率）。之后编辑任何字段，计算器就会切换到您自己的数字。它采用单一统一税率，而不是等级叠加、州税或 3.8% 的附加税。每个预设背后的账户规则都在<a href="/zh/guides/dividend-tax-isa.html">股息税和账户指南</a>中。</div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="simulator">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02·投影</span>
+          <h2>距离目标还有多久？</h2>
+          <p>使用您当前的投资组合和每月的捐款逐年进行项目。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="field-row">
+            <div class="field">
+              <label for="startUsd">当前投资组合（美元）</label>
+              <input class="input" id="startUsd" type="number" inputmode="numeric" min="0" max="1000000000" step="1000" value="50000">
+            </div>
+            <div class="field">
+              <label for="monthlyUsd">每月供款（美元）</label>
+              <input class="input" id="monthlyUsd" type="number" inputmode="numeric" min="0" max="10000000" step="100" value="2000">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="simYieldNum">年收益率(%)</label>
+              <div class="slider-row">
+                <input type="range" id="simYieldRange" min="1" max="15" step="0.1" value="4" aria-label="调整投影产量">
+                <input class="input" id="simYieldNum" type="number" inputmode="decimal" min="1" max="15" step="0.1" value="4">
+              </div>
+            </div>
+            <div class="field">
+              <label for="growthRate">年度价格/股息增长率（%）</label>
+              <div class="slider-row">
+                <input type="range" id="growthRange" min="0" max="15" step="0.1" value="5" aria-label="调整增长率">
+                <input class="input" id="growthRate" type="number" inputmode="decimal" min="0" max="15" step="0.1" value="5">
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>股息再投资（DRIP）</label>
+            <div class="seg" role="radiogroup" aria-label="股息再投资">
+              <label><input type="radio" name="drip" id="dripOn" value="on" checked><span>滴上</span></label>
+              <label><input type="radio" name="drip" id="dripOff" value="off"><span>滴水·拿现金</span></label>
+            </div>
+            <p class="help">税后股息再投资会增加本金，因此下一次股息会更大。</p>
+          </div>
+
+          <div class="field">
+            <label for="yearsNum">期间（年）</label>
+            <div class="slider-row">
+              <input type="range" id="yearsRange" min="1" max="30" step="1" value="10" aria-label="调整期">
+              <input class="input" id="yearsNum" type="number" inputmode="numeric" min="1" max="30" step="1" value="10">
+            </div>
+          </div>
+
+          <button class="btn btn-sm btn-ghost" id="cfReset" type="button">清除已保存的输入</button>
+          <span class="save-hint" id="saveHint">自动保存在此浏览器中</span>
+        </div>
+
+        <div class="card">
+          <div class="result-label" id="endAssetLabel">10年后的预计投资组合</div>
+          <div class="big-money" id="endAsset">—</div>
+          <div class="big-money-sub" id="endAssetSub">—</div>
+
+          <div class="mt-2">
+            <div class="kv"><span>那一年的股息（总额）</span> <span id="endDivGross">—</span></div>
+            <div class="kv"><span>每月税后现金流量</span><span id="endMonthly">—</span></div>
+            <div class="kv"><span>每月目标现金流量</span><span id="goalMonthlyOut">—</span></div>
+            <div class="kv"><span>滴水效果</span><span id="dripEffect">—</span></div>
+          </div>
+
+          <div class="goal-banner" id="goalBanner">
+            <div><strong id="goalTitle">正在计算……</strong><span id="goalDesc">等一下。</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SNS share bar (Instagram 1:1 · wide · Threads · Facebook) -->
+      <div class="sns-share" data-sns="cashflow"></div>
+
+      <div class="card chart-card mt-2">
+        <div class="section-head">
+          <div>
+            <h3 class="mb-0">每年的投资组合价值和每月现金流</h3>
+            <p>条形是年终投资组合价值；这条线是当年的税后月度现金流。</p>
+          </div>
+        </div>
+        <div class="chart-legend"><span class="lg-asset"><i></i>投资组合价值（左轴）</span><span class="lg-div"><i></i>税后每月现金流量（右轴）</span><span class="lg-goal"><i></i>目标现金流</span></div>
+        <div id="cfChartBox" class="chart-box">
+          <p class="small muted mb-0">绘制图表...</p>
+        </div>
+      </div>
+
+      <div class="mt-2">
+        <div class="table-wrap">
+          <table class="data">
+            <caption class="visually-hidden">逐年：投资组合价值、年度股息、税后每月现金流和目标进度</caption>
+            <thead>
+              <tr>
+                <th scope="col">年</th>
+                <th scope="col">投资组合价值</th>
+                <th scope="col">年度股息（总额）</th>
+                <th scope="col">税后每月</th>
+                <th scope="col">目标</th>
+              </tr>
+            </thead>
+            <tbody id="simTableBody">
+              <tr><td colspan="5">正在计算...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-hint">横向滑动即可查看现金流和目标进度 →</p>
+        <p class="small muted mt-2 mb-0">方法：每月供款按月相加，资产复利按年增长率除以十二。该年的股息是平均资产×收益率，按您的税率征税，然后再投资或作为现金。费用、交易税和外汇不包括在内。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="formula">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">公式与阅读</span>
+          <h2>所需资本如何计算</h2>
+          <p>公式和默认示例，因此您可以手动检查屏幕。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>① 公式</h3>
+          <p class="small muted mb-0">所需资金</p>
+          <p class="mono small">每月目标 × 12 ÷ (1 − 税金) ÷ 收益</p>
+          <p class="small muted mb-0">税前需要股息</p>
+          <p class="mono small">每月目标 × 12 ÷ (1 − 税率)</p>
+          <p class="small muted mb-0">明年的股息与 DRIP</p>
+          <p class="mono small mb-0">（年末价值+再投资）×收益率</p>
+        </div>
+
+        <div class="card">
+          <h3>② 实施例</h3>
+          <div class="kv"><span>目标 税后每月 5,000 美元</span><span>每年 60,000 美元</span></div>
+          <div class="kv"><span>按 15% 税率计算</span><span>税前 70,588 美元</span></div>
+          <div class="kv"><span>资本收益率 4% 为</span><span>1,764,706 美元</span></div>
+          <div class="kv"><span>按 3%</span><span>计算 $2,352,941</span></div>
+          <div class="kv"><span>按 5%</span><span>计算 $1,411,765</span></div>
+          <p class="small muted mt-2 mb-0">输入与上面相同的目标和收益率，反向计算匹配。</p>
+        </div>
+
+        <div class="card">
+          <h3>③ 读数出错的地方</h3>
+          <ul class="small muted">
+            <li><strong>税率是一个固定的假设。</strong>预扣税、外国税收抵免和帐户类型（401k、Roth、ISA）都会更改税后号码。</li>
+            <li><strong>收益率不是总回报。</strong> 5% 的股息加上 10% 的价格下跌，总回报率为 -5%。</li>
+            <li><strong>股息可以削减。</strong>公司和 ETF 都不分配固定金额。</li>
+            <li><strong>通货膨胀和汇率缺失。</strong>十年后 5,000 美元买的东西比现在要少。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout mt-2">
+        <h3>下一个工具和指南</h3>
+        <p>有关韩国的税后股息数学，请阅读<a href="/zh/guides/dividend-etf-monthly-income.html">税后股息指南</a>；对于账户设计，<a href="/zh/guides/pension-isa-sp500-vs-btc-etf.html">养老金和ISA的比较</a>。要将股息投资组合放在比特币的回报和回撤方面，请使用<a href="/zh/strategies.html">策略回测器</a>。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guide">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">03·实用笔记</span>
+          <h2>制定计划之前需要了解的四件事</h2>
+          <p>税收、再投资以及该模型遗漏的内容。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>1. 为什么税率比收益率更重要</h3>
+          <p class="small muted">15% 的预扣税率将 60,000 美元的总股息变为 51,000 美元。韩国的税率为 15.4%，超过 2000 万韩元的利息和股息可单独征收综合所得税。在美国，合格股息的税率为 0%/15%/20%，高收入者则需缴纳 3.8% 的净投资所得税。将字段更改为您自己的费率，而不是相信默认值。</p>
+          <div class="kv"><span>毛额 60,000 美元（15%</span><span>税） 9,000 美元</span></div>
+          <div class="kv"><span>税后</span><span>$51,000/年</span></div>
+          <p class="small muted mt-2 mb-0">端到端的工作：<a href="/zh/guides/dividend-etf-monthly-income.html">每月税后 3,000 美元需要从 SCHD 或 JEPI 获得多少</a>，以及阈值如何改变答案。</p>
+        </div>
+
+        <div class="card">
+          <h3>2. 高收益并不是免费的钱</h3>
+          <p class="small muted">收益率是股息除以价格。当价格下跌或支出增加时，它就会上升。 7%的收益率通常意味着市场预期降息。这里的资本数字假设收益率永远保持不变——这是一个强有力的假设。</p>
+          <div class="kv"><span>4% 收益率，15% 税后 5,000 美元/月</span><span>≈ 176 万美元</span></div>
+          <div class="kv"><span>6% 收益率，相同目标</span><span>≈ 118 万美元</span></div>
+          <p class="small muted mt-2 mb-0">6% 的较低资本要求是用较高的风险来支付的，而不是折扣。</p>
+        </div>
+
+        <div class="card">
+          <h3>3. DRIP 十年来做了什么</h3>
+          <p class="small muted">再投资股息会增加基数，因此每年的股息都是根据更大的投资组合计算的。差异复合。上面的卡片将 DRIP 的打开和关闭与您当前的输入进行比较。</p>
+          <div class="kv"><span>经期后 · DRIP on</span> <span id="dripOnOut">—</span></div>
+          <div class="kv"><span>经期过后·滴落</span><span id="dripOffOut">—</span></div>
+          <div class="kv"><span>不同之处</span><span id="dripGapOut">-</span></div>
+          <p class="small muted mt-2 mb-0">今天拿现金就可以停止复利。哪个是正确的取决于您的生活费用。</p>
+        </div>
+
+        <div class="card">
+          <h3>4. 这个计算器遗漏了什么</h3>
+          <ul class="small muted">
+            <li><strong>股息不是承诺。</strong>公司和基金可以削减或暂停付款。</li>
+            <li><strong>收益率≠总回报。</strong> 5% 的股息加上 10% 的价格下跌，总回报率为 -5%。</li>
+            <li><strong>税法变更。</strong>费率、阈值和账户规则随政策而变化。</li>
+            <li><strong>外汇和费用不包括在内。</strong>对于非美国资产，汇率会改变您收到的资产。</li>
+            <li><strong>通货膨胀被排除在外。</strong>十年后 5,000 美元买的东西现在还不到 5,000 美元。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">常问问题</span>
+          <h2>常见问题</h2>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>每月 5,000 美元需要多少资金？</h3>
+          <p class="small muted mb-0">按4%的收益率和15%的税率计算，税后约为<strong>176万美元</strong>。税前为150万美元； 5%的收益率约为141万美元。更改上面的输入并重新计算。</p>
+        </div>
+        <div class="card">
+          <h3>为何税率可以调整？</h3>
+          <p class="small muted mb-0">股息税取决于居住地和账户类型。 15% 是一个有用的默认值（美国合格税率，接近韩国的 15.4%），但免税账户中的有效税率可能为 0%，加上附加税则可能高于 20%。输入您自己的。</p>
+        </div>
+        <div class="card">
+          <h3>那么4%规则呢？</h3>
+          <p class="small muted mb-0">4%的规则来自于从平衡投资组合中撤出，而不仅仅是股息收益率。这是一种规划启发式方法，而不是保证。该计算器使用股息收益率，这是一种不同的机制。</p>
+        </div>
+        <div class="card">
+          <h3>DRIP 对结果改变很大吗？</h3>
+          <p class="small muted mb-0">按照十年的默认投入，再投资可使最终投资组合价值增加 20-30%。时间越长，差距就越大。如果您现在需要现金，DRIP 不是一个选择。</p>
+        </div>
+        <div class="card">
+          <h3>我应该相信投影吗？</h3>
+          <p class="small muted mb-0">不。它假设产量恒定且增长恒定，但这种情况永远不会发生。股息减少、价格下跌、税收变化。用它来设定目标，而不是承诺结果。</p>
+        </div>
+        <div class="card">
+          <h3>401(k)、Roth 还是应税账户？</h3>
+          <p class="small muted mb-0">使用您实际提取的帐户。 Roth IRA 无需支付合格提款费用，因此其现金流无需缴税； 401(k) 提款作为普通收入征税，这就是为什么预设适用 22% 作为替代。应税账户对长期收益使用 15%，对短期收益使用您自己的边际税率。</p>
+        </div>
+        <div class="card">
+          <h3>这与比特币工具有什么关系？</h3>
+          <p class="small muted mb-0">它们是来自同一操作员的单独工具。这一项预测股息现金流；<a href="/zh/">比特币仪表盘</a>涵盖回撤、斐波那契和周期指标。不要混淆两组数字。</p>
+        </div>
+      
+        <div class="card">
+          <h3>每月300万韩元的股息需要多少资金？</h3>
+          <p class="small muted mb-0">税后每月 3,000,000 韩元，年度股息总额为 3,000,000 × 12 ÷ (1 − 0.154) ≈ 4,255 万韩元。以3%的收益率计算，资本金约为14.2亿韩元； 4%约10.6亿； 5%约8.51亿。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-hidden="true"></div>
+
+    <div class="disclaimer-box"><strong>不是投资建议</strong>——这是一个简单的模拟器，仅供参考，并不建议购买或出售任何产品。收益率和增长率并不能保证未来的回报，税率和规则也会发生变化。输入仅存储在您的浏览器中，并且永远不会发送到服务器。所有决定及其后果均由您承担。<a href="/zh/about.html#disclaimer">完整免责声明</a></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/zh/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle<span class="brand-sub">BTCYCLE</span></a>
+        <p>用于阅读比特币周期数字的免费工具和指南。不是购买信号 - 一个计算器，以便您可以自己决定。</p>
+      </div>
+      <div class="footer-col">
+        <h4>工具</h4>
+        <ul>
+          <li><a href="/zh/bottom.html">底部仪表盘</a></li>
+          <li><a href="/zh/peak.html">峰值预测器</a></li>
+          <li><a href="/zh/strategies.html">策略与回测</a></li>
+          <li><a href="/zh/bottom.html#mdd">回撤计算器</a></li>
+          <li><a href="/zh/bottom.html#bottom-score">底部清单</a></li>
+          <li><a href="/zh/halving.html">减半&amp;周期</a></li>
+          <li><a href="/zh/altcoins.html">山寨币前 30 名</a></li>
+        
+          <li><a href="/zh/why-bitcoin.html">为什么选择比特币</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>地点</h4>
+        <ul>
+          <li><a href="/zh/guides/">指南</a></li>
+          <li><a href="/zh/about.html">关于和数据来源</a></li>
+          <li><a href="/contact.html">接触</a></li>
+          <li><a href="/zh/privacy.html">隐私政策</a></li>
+          <li><a href="/zh/terms.html">使用条款</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">仅供参考；不是投资建议。预测可能不准确。 © <span data-year>2026</span>英国电信周期。版权所有。</p>
+    <div class="footer-bottom"><span>模式：按月供款、恒定收益和增长、可配置税收</span><span><a href="/zh/privacy.html">隐私</a>·<a href="/zh/about.html">运营者</a></span></div>
+  </div>
+</footer>
+
+<script src="assets/js/common.js?v=20261217b" defer></script>
+<script src="/assets/js/analytics.js?v=20261217b" defer></script>
+<script src="assets/js/cashflow.js?v=20261217b" defer></script>
+<script src="assets/js/sns-share.js?v=20261217b" defer></script>
+</body>
+</html>

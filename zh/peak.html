@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>比特币峰值指标：过热分数计算器、MVRV 和恐惧-贪婪 | BT Cycle</title>
+<meta name="description" content="来自 MVRV、Puell、Pi周期、200W MA、恐惧与贪婪指数、NUPL 和资金的 0-100 过热评分（所有七个自动填写）以及周期目标、斐波那契扩展和分阶段获利了结计算器。">
+<meta name="keywords" content="比特币峰值、周期顶部、MVRV Z分数、Puell 倍数、Pi 周期顶部、200 周移动平均线、恐惧和贪婪、NUPL、融资利率、斐波那契扩展、止盈">
+<meta name="author" content="Chiyong Kim | BT Cycle operator">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/zh/peak.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/peak.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/peak.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/peak.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/peak.html">
+<link rel="alternate" hreflang="es" href="https://www.bitcyclelab.com/es/peak.html">
+<link rel="alternate" hreflang="zh-CN" href="https://www.bitcyclelab.com/zh/peak.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/peak.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="比特币峰值指标：过热分数计算器、MVRV 和恐惧-贪婪 | BT Cycle">
+<meta property="og:description" content="来自 MVRV、Puell、Pi周期、200W MA、恐惧与贪婪指数、NUPL 和资金的 0-100 过热评分（所有七个自动填写）以及周期目标、斐波那契扩展和分阶段获利了结计算器。">
+<meta property="og:url" content="https://www.bitcyclelab.com/zh/peak.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="比特币峰值过热仪表盘">
+<meta name="twitter:description" content="来自 MVRV、Puell、Pi周期、200W MA、恐惧与贪婪指数、NUPL 和资金的 0-100 过热评分（所有七个自动填写）以及周期目标、斐波那契扩展和分阶段获利了结计算器。">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="preconnect" href="https://api.coingecko.com" crossorigin>
+<link rel="preconnect" href="https://api.alternative.me" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.bitcyclelab.com/zh/#website",
+      "url": "https://www.bitcyclelab.com/zh/",
+      "name": "BT Cycle",
+      "inLanguage": "zh-CN",
+      "description": "免费的比特币周期仪表盘和计算器"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.bitcyclelab.com/zh/peak.html#app",
+      "name": "比特币峰值过热仪表盘",
+      "url": "https://www.bitcyclelab.com/zh/peak.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "zh-CN",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "来自七个市场和链上指标的加权 0-100 过热评分（不是统计概率）、周期多目标模拟器、斐波那契扩展、逐周期叠加的黄金和比特币价格曲线、BTC/黄金比率和黄金市场份额峰值模拟器以及阶段性获利了结模拟器。",
+      "featureList": [
+        "七项指标过热加权评分",
+        "覆盖次数和最后更新时间",
+        "周期倍数目标",
+        "斐波那契扩展目标",
+        "黄金和比特币价格曲线逐周期重叠，其高点与今天的位置之间存在滞后",
+        "BTC/黄金比率和黄金市场份额峰值模拟器",
+        "阶段性获利了结模拟器"
+      ],
+      "author": {
+        "@id": "https://www.bitcyclelab.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.bitcyclelab.com/zh/#website"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.bitcyclelab.com/#person",
+      "name": "Chiyong Kim",
+      "alternateName": "Chiyong Kim",
+      "url": "https://www.bitcyclelab.com/zh/about.html",
+      "jobTitle": "BT Cycle 运营者"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/zh/peak.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "比特币峰值指标",
+          "item": "https://www.bitcyclelab.com/zh/peak.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "如何查看今天的恐惧与贪婪指数读数？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "当页面打开时，所有七个指示器都会填充。恐惧与贪婪指数 (alternative.me) 和期货融资利率 (OKX) 是从公共 API 加载时获取的； MVRV、Pi周期、200 周 MA、NUPL 和 Puell 是根据每天刷新四次的站点数据计算得出的。迟到的值会显示最后一次确认的时间。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "过热分数是如何计算的？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "七个指标中的每一个都映射到其自身范围内的 0-100 分数并进行加权：MVRV Z分数 20、Puell Multiple 14、Pi周期顶部 Ratio 14、200 周 MA 倍数 14、NUPL 14、Fear &amp; Greed 12 和资金 12。留空的指标被排除，其余权重重新调整为 100，因此页面显示分数使用了多少个指标。分数接近 100 意味着条件接近过去峰值的组合；它不是统计校准的概率或买入/卖出信号。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "过去峰值的分数是多少？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "在同一模型上，2017 年 12 月约为 100 个，2021 年 11 月约为 92 个，2025 年 10 月约为 65 个。2025 年表明，在指标不那么热的情况下也可能形成峰值，因此没有单一分数可以确认峰值。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "MVRV 和 Pi周期 值是否实时？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不是实时的。 MVRV Z分数、Pi 周期比、200 周 MA 倍数、NUPL 和 Puell 来自网站参考数据（最新日收盘价、矿工收益），每天刷新四次；恐惧与贪婪指数 (alternative.me) 和 8 小时期货融资利率 (OKX) 是从公共 API 加载时获取的，回落到最后存储的值。每个值仍然可以编辑来模拟，并且“使用自动”按钮可以恢复它。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "3×周期倍数从何而来？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2011年低峰倍数约为567倍，2015年为130倍，2018年为22.1倍，2022年为8.1倍——每个周期都在缩小。该工具提供保守的 2×、基础 3× 和公牛 4× 情景来反映这一趋势。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "1.618斐波那契延伸线是如何计算的？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "最低价+（前期最高价-最低价）×1.618。最高价为 126,080 美元，最低价为 40,832 美元：40,832 + 85,248 × 1.618 = 178,763 美元。与回调不同的是，延伸将目标置于前一个高点之上。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "我应该相信计算器的输出吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。它会计算过去峰值时经常出现的条件以及您自己的假设；它不预测价格。指标值因提供商而异且更新缓慢。决定及其后果由您承担。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/zh/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle<span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="主菜单">
+      <a href="/zh/">仪表盘</a>
+      <a href="/zh/bottom.html">底部</a>
+      <a href="/zh/peak.html">顶部</a>
+      <a href="/zh/halving.html">减半</a>
+      <a href="/zh/wallets.html">钱包</a>
+      <a href="/zh/altcoins.html">山寨币</a>
+      <a href="/zh/cashflow.html">现金流</a>
+      <a href="/zh/why-bitcoin.html">为什么选择比特币</a>
+      <a href="/zh/guides/">指南</a>
+      <a href="/zh/about.html">关于</a>
+      <a href="/contact.html">联系我们</a>
+    </nav>
+    <div class="lang-switch" aria-label="语言"><a href="https://www.bitcyclelab.com/peak.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/peak.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/peak.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="https://www.bitcyclelab.com/ja/peak.html" hreflang="ja" lang="ja" aria-label="日本語">JA</a><a href="https://www.bitcyclelab.com/es/peak.html" hreflang="es" lang="es" aria-label="Español">ES</a><a href="https://www.bitcyclelab.com/zh/peak.html" hreflang="zh-CN" lang="zh-CN" aria-label="中文" aria-current="true" class="is-active">ZH</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">比特币峰值仪表盘</span>
+      <h1>衡量比特币距离<span class="hl">周期顶部</span>有多近</h1>
+      <p class="hero-lead">七个链上和市场指标加权为一个分数，因此您可以看到当前市场的火爆程度。周期倍数、斐波那契扩展目标和分阶段获利了结模拟器位于同一屏幕上。</p>
+      <div class="cf-hero-facts"><span class="cf-fact">7个指标<strong>加权</strong></span><span class="cf-fact">所有七个<strong>自动填充</strong></span><span class="cf-fact">编辑任意值以<strong>模拟</strong></span><span class="cf-fact"><strong>本地保存的</strong>输入</span><span class="cf-fact">黄金×BTC<strong>峰值模拟器</strong></span></div>
+    </div>
+  </section>
+
+  <section class="section" id="score">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 · 过热分数</span>
+          <h2>我们在通往顶部的路上处于什么位置？</h2>
+          <p>指标越热，得分越高，组合越接近过去的峰值。</p>
+        </div>
+        <a class="btn btn-sm" href="/zh/guides/">指示底漆 →</a>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card pk-score-card">
+          <div class="result-label">过热得分 · 0–100</div>
+          <div class="pk-score-num"><span id="pkScore">10</span> <small>/ 100</small><span class="badge pk-cov-badge" id="pkCoverageBadge" hidden>部分数据</span></div>
+          <p class="pk-score-min" id="pkScoreMin" hidden>输入至少 4 个指标以显示参考分数。目前仅填写了<b id="pkScoreMinN">7/7 指标</b>。填写下面的指标字段即可查看分数。</p>
+          <div class="pk-verdict is-1" id="pkVerdict">底部/积累</div>
+          <p class="bs-caveat"><strong>不是统计概率或买入/卖出信号</strong>- 0-100 分，表示今天与过去高峰时过热状况的相似程度。</p>
+          <p class="pk-coverage" id="pkCoverage">使用 7/7·0 未设置，排除</p>
+          <p class="pk-coverage-warn" id="pkCoverageWarn" role="status" hidden>部分：7/7 指标 — 不能直接与历史 7 指标峰值进行比较</p>
+
+          <div class="pk-meter" role="img" aria-label="过热分数计" id="pkMeter">
+            <div class="pk-meter-pin" id="pkMeterPin" style="left:10%"></div>
+          </div>
+          <div class="pk-meter-scale"><span>0·底部</span><span class="pk-ms-mid">25</span> <span>50</span> <span class="pk-ms-mid">75</span> <span>100·顶部</span></div>
+
+          <p class="small muted mt-2 mb-0" id="pkScoreDesc">几乎没有过热信号。这看起来更接近底部辩论而不是顶部辩论。</p>
+          <p class="pk-src-note">所有七个指标均已加载：恐惧与贪婪以及来自公共 API 的资金费率、MVRV、Pi周期、200 周 MA、NUPL 和来自站点数据的 Puell。编辑一个值来模拟；<strong>留空的字段将从分数中排除</strong>，剩余的权重将重新调整为 100。</p>
+
+          <div class="pk-ref">
+            <div class="k">同一模型过去峰值的得分（所有七个指标）</div>
+            <div class="pk-ref-chips"><span>2017.12 <strong id="pkRef2017">100</strong></span> <span>2021.11 <strong id="pkRef2021">92</strong></span> <span>2025.10 <strong id="pkRef2025">65</strong></span></div>
+            <p class="small muted mb-0">所有三个峰值都是在七个指标全部填写的情况下进行评分的。今天的评分使用了相同的七个指标，因此两者并列。 2025 年还表明，顶部可能会随着较冷的指标而形成，因此一个分数无法确认峰值。</p>
+          </div>
+        </div>
+
+        <div class="card pk-now">
+          <div class="pk-now-row"><span class="pk-now-label">比特币价格</span><span class="pk-now-value" id="pkPriceUsd">$44,877</span> <span class="pk-now-sub" id="pkPriceKrw">₩60,267,983 · 每美元 ₩1,343</span></div>
+
+          <div class="pk-now-row"><span class="pk-now-label">从历史高点</span><span class="pk-now-value down" id="pkAthGap">-64.4%</span> <span class="pk-now-sub">ATH $126,080 (2025.10.06) · 需要<strong id="pkRecover">+180.9%</strong>才能恢复</span></div>
+
+          <div class="pk-now-row">
+            <span class="pk-now-label">朝着预计峰值的进展</span>
+            <span class="pk-now-value" id="pkProgress">39.5%</span>
+            <span class="pk-now-sub" id="pkTargetText">目标 122,496 美元 · 上涨空间 +153%</span>
+            <div class="gauge" aria-hidden="true">
+              <div class="gauge-track"><div class="gauge-fill" id="pkProgressFill" style="width:40%"></div></div>
+            </div>
+          </div>
+
+          <div class="pk-now-foot"><span class="data-status" id="pkStatus"><i class="dot stale"></i><span id="pkStatusText">参考数据（最后成功值）·2026年12月17日收盘</span></span><span class="tiny muted">距峰值<span id="pkSinceAth">439</span>天</span></div>
+          <p class="small muted mt-1 mb-0">预计峰值来自下面的<a href="#multiple">周期倍数</a>。</p>
+        </div>
+      </div>
+
+      <!-- SNS share bar (Instagram 1:1 · wide · Threads · Facebook) -->
+      <div class="sns-share" data-sns="peak"></div>
+
+      <div class="card mt-2">
+        <div class="pk-editor-head">
+          <div>
+            <h3>调整七项指标</h3>
+            <p class="small muted">所有七个都在加载时填充。输入一个值或拖动滑块，分数就会立即更新。将字段留空，该指示器将保持<strong>未设置状态</strong>并被排除； “使用自动”按钮恢复获取的值。</p>
+          </div>
+          <span class="badge" id="pkSourceBadge">自动 7 · 输入 0 · 未设置 0</span>
+        </div>
+
+        <div id="pkIndicators"><div class="pk-ind" data-ind="mvrv"><div class="pk-ind-head"><div class="pk-ind-name">MVRV Z分数<span class="pk-tag pk-tag-auto" data-tag="mvrv">自动</span></div><div class="pk-ind-val"><input class="input" id="ind-mvrv" type="number" inputmode="decimal" min="-1.5" max="9" step="0.01" value="-0.16" placeholder="汽车" aria-label="MVRV Z分数值"><span class="unit">Z</span></div></div><div class="pk-ind-range"><input type="range" id="rng-mvrv" min="-1.5" max="9" step="0.01" value="-0.16" aria-label="MVRV Z分数调整"><span class="pk-ind-pts" id="pts-mvrv">2.1 / 20 分</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">贡献</span><div class="pk-ind-track"><i id="bar-mvrv" style="width:10.5%"></i></div></div><div class="pk-ind-foot"><span id="hint-mvrv">自动 -0.16 (MVRV Z分数) · 2026.12.17 关闭</span><span class="pk-ind-src"><a href="/zh/guides/mvrv-z-score.html">工作原理</a>· <a href="https://www.bitcoinmagazinepro.com/charts/mvrv-zscore/" target="_blank" rel="noopener noreferrer">检查值</a></span></div></div><div class="pk-ind" data-ind="puell"><div class="pk-ind-head"><div class="pk-ind-name">Puell多<span class="pk-tag pk-tag-auto" data-tag="puell">自动</span></div><div class="pk-ind-val"><input class="input" id="ind-puell" type="number" inputmode="decimal" min="0.2" max="6" step="0.01" value="0.60" placeholder="汽车" aria-label="Puell多值"> <span class="unit">×</span></div></div><div class="pk-ind-range"><input type="range" id="rng-puell" min="0.2" max="6" step="0.01" value="0.60" aria-label="普尔多重调整"> <span class="pk-ind-pts" id="pts-puell">0.7 / 14 分</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">贡献</span><div class="pk-ind-track"><i id="bar-puell" style="width:5.0%"></i></div></div><div class="pk-ind-foot"><span id="hint-puell">自动 0.60 (Puell) · 矿工收入 ÷ 之前 365 天平均值 · 2026.12.08 数据</span><span class="pk-ind-src"><a href="/zh/guides/puell-multiple.html">运作方式</a>· <a href="https://www.bitcoinmagazinepro.com/charts/puell-multiple/" target="_blank" rel="noopener noreferrer">查看数值</a></span></div></div><div class="pk-ind" data-ind="pi"><div class="pk-ind-head"><div class="pk-ind-name">Pi 周期 顶部比率<span class="pk-tag pk-tag-auto" data-tag="pi">自动</span></div><div class="pk-ind-val"><input class="input" id="ind-pi" type="number" inputmode="decimal" min="0.2" max="1.2" step="0.01" value="0.50" placeholder="汽车" aria-label="Pi 周期顶部比率值"></div></div><div class="pk-ind-range"><input type="range" id="rng-pi" min="0.2" max="1.2" step="0.01" value="0.50" aria-label="Pi周期顶部比例调整"><span class="pk-ind-pts" id="pts-pi">2.4 / 14 分</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">贡献</span><div class="pk-ind-track"><i id="bar-pi" style="width:17.0%"></i></div></div><div class="pk-ind-foot"><span id="hint-pi">自动 0.50 · Pi 点差 -49.8% · 2026.12.17 关闭</span><span class="pk-ind-src"><a href="/zh/guides/pi-cycle-bottom.html">工作原理</a>· <a href="https://www.bitcoinmagazinepro.com/charts/pi-cycle-top-indicator/" target="_blank" rel="noopener noreferrer">查看数值</a></span></div></div><div class="pk-ind" data-ind="ma"><div class="pk-ind-head"><div class="pk-ind-name">价格与 200 周均线<span class="pk-tag pk-tag-auto" data-tag="ma">汽车</span></div><div class="pk-ind-val"><input class="input" id="ind-ma" type="number" inputmode="decimal" min="0.3" max="6" step="0.05" value="0.65" placeholder="汽车" aria-label="价格与 200 周 MA 值"> <span class="unit">×</span></div></div><div class="pk-ind-range"><input type="range" id="rng-ma" min="0.3" max="6" step="0.05" value="0.65" aria-label="价格与 200 周均线调整"> <span class="pk-ind-pts" id="pts-ma">0.5 / 14 分</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">贡献</span><div class="pk-ind-track"><i id="bar-ma" style="width:3.9%"></i></div></div><div class="pk-ind-foot"><span id="hint-ma">200 周 MA $68,661 · 计算得出（CoinMetrics 1,400 天） · 3× 或更多 = 过热</span><span class="pk-ind-src"><a href="/zh/guides/200-week-moving-average.html">它是如何运作的</a> · <button class="pk-auto-btn" type="button" id="auto-ma">自动0.65×</button></span></div></div><div class="pk-ind" data-ind="fng"><div class="pk-ind-head"><div class="pk-ind-name">恐惧与贪婪指数<span class="pk-tag pk-tag-auto" data-tag="fng">自动</span></div><div class="pk-ind-val"><input class="input" id="ind-fng" type="number" inputmode="decimal" min="0" max="100" step="1" value="5" placeholder="汽车" aria-label="恐惧与贪婪指数值"></div></div><div class="pk-ind-range"><input type="range" id="rng-fng" min="0" max="100" step="1" value="5" aria-label="恐惧贪婪指数调整"> <span class="pk-ind-pts" id="pts-fng">0.0 / 12 分</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">贡献</span><div class="pk-ind-track"><i id="bar-fng" style="width:0%"></i></div></div><div class="pk-ind-foot"><span id="hint-fng">自动·5（极度恐惧）·12/9</span><span class="pk-ind-src"><a href="/zh/guides/fear-greed-index.html">它是如何运作的</a> · <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer">检查值</a> · <button class="pk-auto-btn" type="button" id="auto-fng">汽车5</button></span></div></div><div class="pk-ind" data-ind="nupl"><div class="pk-ind-head"><div class="pk-ind-name">NUPL（长期持有者利润）<span class="pk-tag pk-tag-auto" data-tag="nupl">汽车</span></div><div class="pk-ind-val"><input class="input" id="ind-nupl" type="number" inputmode="decimal" min="-0.5" max="1" step="0.01" value="-0.110" placeholder="汽车" aria-label="NUPL（长期持有者利润）价值"></div></div><div class="pk-ind-range"><input type="range" id="rng-nupl" min="-0.5" max="1" step="0.01" value="-0.110" aria-label="NUPL（长期持有者利润）调整"> <span class="pk-ind-pts" id="pts-nupl">1.1 / 14 分</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">贡献</span><div class="pk-ind-track"><i id="bar-nupl" style="width:8.2%"></i></div></div><div class="pk-ind-foot"><span id="hint-nupl">自动 -0.110 (NUPL = 1 − 1/MVRV) · 2026.12.17 关闭</span><span class="pk-ind-src"><a href="https://www.bitcoinmagazinepro.com/charts/relative-unrealized-profit--loss/" target="_blank" rel="noopener noreferrer">检查值</a></span></div></div><div class="pk-ind" data-ind="funding"><div class="pk-ind-head"><div class="pk-ind-name">期货融资（8小时）<span class="pk-tag pk-tag-auto" data-tag="funding">汽车</span></div><div class="pk-ind-val"><input class="input" id="ind-funding" type="number" inputmode="decimal" min="-0.05" max="0.2" step="0.001" value="0.0048" placeholder="汽车" aria-label="期货融资（8小时）价值"> <span class="unit">%</span></div></div><div class="pk-ind-range"><input type="range" id="rng-funding" min="-0.05" max="0.2" step="0.001" value="0.0048" aria-label="期货资金（8小时）调整"> <span class="pk-ind-pts" id="pts-funding">3.0 / 12 分</span></div><div class="pk-ind-track-row"><span class="pk-ind-tr-label">贡献</span><div class="pk-ind-track"><i id="bar-funding" style="width:24.8%"></i></div></div><div class="pk-ind-foot"><span id="hint-funding">自动 0.0048% (OKX 8h) · 5.3% 年化</span><span class="pk-ind-src"><a href="https://www.coinglass.com/FundingRate" target="_blank" rel="noopener noreferrer">检查值</a></span></div></div></div>
+
+        <div class="pk-model-note"><strong>权重</strong>— MVRV Z分数 20 · Puell 倍数 14 · Pi 周期最高比率 14 · 200 周 MA 倍数 14 · NUPL 14 · 恐惧与贪婪 12 · 资金 12 = 100。<span class="muted">每个指标在加权前在其自身范围内映射到 0-100。留空的指标将被排除，剩余的权重将重新调整为 100。这是一个比较分数，而不是概率。</span></div>
+      </div>
+
+      <div class="mt-2">
+        <div class="table-wrap">
+          <table class="data">
+            <caption class="visually-hidden">2017年、2021年和2025年峰值的指标值及其产生的分数</caption>
+            <thead>
+              <tr>
+                <th scope="col">指标</th>
+                <th scope="col">2017 年 12 月</th>
+                <th scope="col">2021 年 11 月</th>
+                <th scope="col">2025 年 10 月</th>
+                <th scope="col">本页</th>
+              </tr>
+            </thead>
+            <tbody id="pkRefBody"><tr><td>MVRV Z分数</td><td class="muted">9.5</td><td class="muted">7.4</td><td class="muted">3.9</td><td><strong>-0.16</strong></td></tr><tr><td>Puell多重</td><td class="muted">5.9</td><td class="muted">4.3</td><td class="muted">2.4</td><td><strong>0.60</strong></td></tr><tr><td>Pi 周期顶部比率</td><td class="muted">1.08</td><td class="muted">1.05</td><td class="muted">0.95</td><td><strong>0.50</strong></td></tr><tr><td>价格与 200 周均线</td><td class="muted">15.2×</td><td class="muted">3.8×</td><td class="muted">2.3×</td><td><strong>0.7×</strong></td></tr><tr><td>恐惧与贪婪指数</td><td class="muted">—</td><td class="muted">84</td><td class="muted">74</td><td><strong>5</strong></td></tr><tr><td>NUPL（长期持有者利润）</td><td class="muted">0.92</td><td class="muted">0.83</td><td class="muted">0.65</td><td><strong>-0.110</strong></td></tr><tr><td>期货融资（8小时）</td><td class="muted">0.20%</td><td class="muted">0.05%</td><td class="muted">0.03%</td><td><strong>0.0048%</strong></td></tr></tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">过热评分</th>
+                <td><strong id="pkRefScore2017">100</strong></td>
+                <td><strong id="pkRefScore2021">92</strong></td>
+                <td><strong id="pkRefScore2025">65</strong></td>
+                <td id="pkRefScoreNow">10</td>
+              </tr>
+            </tfoot>
+          </table>
+          <div class="table-note">过去的峰值是根据公共来源编制的近似读数。提供商在 MVRV 和 Puell 方面略有不同。 200 周 MA 倍数直接根据 Bitstamp 每周收盘价计算得出（2017 年为 15.2 倍，2021 年为 3.8 倍，2025 年为 2.31 倍）。恐惧与贪婪系列于 2018 年 2 月开始，因此 2017 年没有价值，该行的分数将根据剩余权重重新调整。 2021 年和 2025 年的读数是高峰前后的每日最高值（高峰日当天分别为 75 和 71）。该分数用于相对比较——“比那时更热吗？”</div>
+        </div>
+        <p class="table-hint">横向滑动即可比较所有三个峰值 →</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-fun" id="multiple">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02 · 周期多重</span>
+          <h2>通过周期倍数的下一个峰值</h2>
+          <p>每个周期价格从每个周期低点上涨的幅度都会发生变化。将该倍数应用于下一个倍数。</p>
+        </div>
+        <a class="btn btn-sm" href="/zh/guides/halving-cycle-timing.html">周期计时底漆 →</a>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data">
+          <caption class="visually-hidden">周期低点、峰值、倍数以及从低点到峰值的时间</caption>
+          <thead>
+            <tr>
+              <th scope="col">周期</th>
+              <th scope="col">低的</th>
+              <th scope="col">顶部</th>
+              <th scope="col">低点 → 峰值</th>
+              <th scope="col">多种的</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2011 → 2013</td>
+              <td>$2.05 <span class="tiny muted">2011.11</span></td>
+              <td>$1,163 <span class="tiny muted">2013.12</span></td>
+              <td>〜750天</td>
+              <td><span class="pk-mult-bar" style="width:100%"></span>567×</td>
+            </tr>
+            <tr>
+              <td>2015 → 2017</td>
+              <td>$152 <span class="tiny muted">2015.01</span></td>
+              <td>$19,783 <span class="tiny muted">2017.12</span></td>
+              <td>〜1,070 天</td>
+              <td><span class="pk-mult-bar" style="width:82%"></span>130×</td>
+            </tr>
+            <tr>
+              <td>2018 → 2021</td>
+              <td>$3,122 <span class="tiny muted">2018.12</span></td>
+              <td>$69,000 <span class="tiny muted">2021.11</span></td>
+              <td>约 1,060 天</td>
+              <td><span class="pk-mult-bar" style="width:47%"></span>22.1×</td>
+            </tr>
+            <tr>
+              <td>2022 → 2025</td>
+              <td>$15,476 <span class="tiny muted">2022.11</span></td>
+              <td>$126,080 <span class="tiny muted">2025.10</span></td>
+              <td>约 1,050 天</td>
+              <td><span class="pk-mult-bar" style="width:35%"></span>8.1×</td>
+            </tr>
+            <tr class="is-current">
+              <td><strong>2026 → ？</strong><span class="badge badge-btc">正在进行的</span></td>
+              <td id="multLowCell">$40,832</td>
+              <td class="muted">下一个高峰</td>
+              <td class="muted">—</td>
+              <td class="muted">—</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="table-note">倍数是<strong>从低点到峰值</strong>测量的。从 567 倍下降到 130 倍、22 倍和 8.1 倍，反映出随着市场的增长，每增加倍数需要多少资金。</div>
+      </div>
+      <p class="table-hint">向侧面滑动即可查看持续时间 →</p>
+
+      <div class="grid grid-2 mt-2">
+        <div class="card">
+          <div class="field-row">
+            <div class="field">
+              <label for="multLow">参考低位（美元）</label>
+              <input class="input" id="multLow" type="number" inputmode="decimal" min="100" step="1" value="40832">
+            </div>
+            <div class="field">
+              <label for="multValue">假设多个</label>
+              <input class="input" id="multValue" type="number" inputmode="decimal" min="1" max="50" step="0.1" value="3.0">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>预设</label>
+            <div class="pk-presets" role="group" aria-label="多个预设">
+              <button class="pk-preset" type="button" data-mult="2">保守2.0×</button>
+              <button class="pk-preset" type="button" data-mult="3">底座3.0×</button>
+              <button class="pk-preset" type="button" data-mult="4">公牛4.0×</button>
+            </div>
+            <p class="help">这些远低于历史上的 8-567 倍，因为倍数不断缩小。要使用最后一个周期的 8.1×，请在字段中输入 8.1。</p>
+          </div>
+
+          <div class="field">
+            <label>负载低</label>
+            <div class="pk-inline-btns">
+              <button class="btn btn-sm" id="multUseCycleLow" type="button">本周期低点（$40,832）</button>
+              <button class="btn btn-sm btn-ghost" id="multUseNow" type="button">实时价格</button>
+            </div>
+          </div>
+
+          <p class="small muted mb-0">较低的低点意味着相同倍数下的峰值价格较低。如果形成新低，则更新该值。</p>
+        </div>
+
+        <div class="card">
+          <div class="result-label">预计峰值价格</div>
+          <div class="big-money" id="multTargetUsd">$122,496</div>
+          <div class="big-money-sub" id="multTargetKrw">3.0×周期低点</div>
+
+          <div class="mt-2">
+            <div class="kv"><span>低倍数</span><span id="multOutValue">3.0×</span></div>
+            <div class="kv"><span>较实时价格上涨</span><span id="multUpside">+153.1%</span></div>
+            <div class="kv"><span>与目标的差距（1 BTC）</span> <span id="multGap">74,090 美元</span></div>
+            <div class="kv"><span>目标进度</span><span id="multProgress">39.5%</span></div>
+          </div>
+
+          <div class="goal-banner mt-2" id="multBanner">
+            <div><strong id="multBannerTitle">基本情景</strong><span id="multBannerDesc">3.0× 低点 — 上一个周期倍数的一半或更少。</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+      <div class="card comic-card" id="comic-share">
+        <div class="comic-head">
+          <div>
+            <span class="eyebrow">时间胶囊，仅供娱乐</span>
+            <h3>将此预测保留为漫画</h3>
+            <p class="small muted mb-0" id="comicHint">改变倍数，场景和对话气泡就会随之改变。</p>
+          </div>
+          <span class="comic-tier" id="comicTier">希望地带·3.0×</span>
+        </div>
+        <div class="comic-tiers" id="comicTiers"><span data-tier="1">1.5× 或更低 · 平静</span><span data-tier="2">1.5–2.5× · 有希望</span><span data-tier="3">2.5–4× · 强</span><span data-tier="4">于 4× · 登月计划</span></div>
+        <div class="comic-stage">
+          <canvas id="comicCanvas" width="1080" height="1080" aria-label="随预测倍数变化的漫画预览"></canvas>
+        </div>
+        <div class="comic-actions" id="comicActions">
+          <button class="btn btn-sm btn-primary" type="button" data-comic="share">分享图片</button>
+          <button class="btn btn-sm" type="button" data-comic="square">为 Instagram 保存 1:1</button>
+          <button class="btn btn-sm" type="button" data-comic="wide">宽保存</button>
+          <button class="btn btn-sm" type="button" data-comic="threads">发布到主题</button>
+          <button class="btn btn-sm" type="button" data-comic="facebook">在脸书上分享</button>
+          <button class="btn btn-sm btn-ghost" type="button" data-comic="caption">复制标题</button>
+        </div>
+        <p class="comic-note" id="comicNote" role="status" aria-live="polite"></p>
+      </div>
+
+  <section class="section" id="extension">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">03·斐波那契扩展</span>
+          <h2>斐波那契扩展目标</h2>
+          <p>输入之前的峰值和周期低点即可获得 1.272–2.618 美元的延期。</p>
+        </div>
+        <a class="btn btn-sm" href="/zh/guides/fibonacci-retracement.html">斐波那契入门 →</a>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="field-row">
+            <div class="field">
+              <label for="fibPeak">前一个峰值（美元）</label>
+              <input class="input" id="fibPeak" type="number" inputmode="decimal" min="1" step="1" value="126080">
+            </div>
+            <div class="field">
+              <label for="fibLow">周期低点（美元）</label>
+              <input class="input" id="fibLow" type="number" inputmode="decimal" min="1" step="1" value="40832">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>延长套件</label>
+            <div class="seg" role="radiogroup" aria-label="延长套件">
+              <label><input type="radio" name="fibSet" value="main" checked><span>1.272 – 2.618</span></label>
+              <label><input type="radio" name="fibSet" value="wide"><span>3.0·4.236</span></label>
+            </div>
+            <p class="help">扩展=低+（高-低）×比率。 1.0是之前的峰值。</p>
+          </div>
+
+          <div class="pk-inline-btns">
+            <button class="btn btn-sm" id="fibUseCycle" type="button">使用此周期的值</button>
+            <button class="btn btn-sm btn-ghost" id="fibReset" type="button">重置</button>
+          </div>
+          <ul class="pk-fib-legend small muted">
+            <li><strong>1.0</strong> — 前一个峰值，基线。</li>
+            <li><strong>1.618——</strong>黄金比例；趋势中最常见的第一个目标。</li>
+            <li><strong>2.618</strong> — 通常是强周期中的最后一个参考点。</li>
+          </ul>
+          <p class="small muted mt-2 mb-0">所有价值均以美元为单位。</p>
+        </div>
+
+        <div class="card">
+<div class="fib-ladder" id="fibRows"><div class="fib-row"><span class="lvl">1.272× <small>+208.4%</small></span><span class="bar" style="width:56.5%"></span> <span class="price">$149,267 <small>+208.4%</small></span></div><div class="fib-row"><span class="lvl">1.414× <small>+233.4%</small></span><span class="bar" style="width:61.1%"></span> <span class="price">$161,373 <small>+233.4%</small></span></div><div class="fib-row is-golden"><span class="lvl is-golden">1.618× <small>+269.3%</small></span><span class="bar" style="width:67.7%"></span> <span class="price">$178,763 <small>+269.3%</small></span></div><div class="fib-row"><span class="lvl">2× <small>+336.6%</small></span><span class="bar" style="width:80.0%"></span> <span class="price">$211,328 <small>+336.6%</small></span></div><div class="fib-row"><span class="lvl">2.618× <small>+445.4%</small></span><span class="bar" style="width:100.0%"></span> <span class="price">$264,011 <small>+445.4%</small></span></div></div>
+          <p class="small muted mt-2 mb-0" id="fibNote">1.618（黄金比例）水平为 178,763 美元。延伸目标是趋势持续时的参考水平；不保证能够到达他们。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 04 · Gold × BTC ============================ -->
+  <section class="section" id="gold-btc">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">04·黄金×BTC</span>
+          <h2>通过黄金和比特币解读下一个高峰</h2>
+          <p>黄金高点和比特币高点之间的滞后、一个比特币购买多少盎司黄金，以及比特币持有黄金的市场价值多少——一个屏幕上显示下一个峰值的三个指标。</p>
+        </div>
+        <span class="badge" id="gbGoldBadge">参考数据</span>
+      </div>
+
+      <div class="card mt-2" id="gbLag">
+        <div class="section-head">
+          <div>
+            <h3>① 黄金先行，比特币紧随其后</h3>
+            <p class="small muted">黄金创出新高→安全性和流动性需求→风险偏好回报→比特币反弹。黄金和比特币的价格绘制在同一时间轴上，其高点之间的差距就在图表上标记出来。</p>
+          </div>
+        </div>
+
+        <div class="gb-now" id="gbNow">
+          <div class="gb-now-k">我们现在在哪里</div>
+          <p class="gb-now-head" id="gbNowHead">黄金最后一次触及 5,478 美元峰值是在 2026 年 1 月 29 日；比特币于 2025 年 10 月 6 日达到 126,080 美元的峰值。在过去的周期中，两个峰值之间的差距从 461 天到 820 天不等。</p>
+          <div class="gb-meter">
+            <div class="gb-meter-bar"><i id="gbProgBar" style="width:0%"></i><span class="gb-meter-dot" id="gbProgDot"></span></div>
+            <div class="gb-meter-scale"><span>黄金纪录 · 第 0 天</span><span id="gbProgMedianMark">中位数 495 天</span></div>
+          </div>
+          <div class="gb-now-grid">
+            <div class="gb-now-cell is-gold"><span>现在是黄金</span><b id="gbProgGold">—</b><small id="gbProgGoldSub">—</small></div>
+            <div class="gb-now-cell is-btc"><span>现在的比特币</span><b id="gbProgBtc">—</b><small id="gbProgBtcSub">—</small></div>
+            <div class="gb-now-cell"><span>黄金创纪录</span><b>5,478 美元</b><small>2026.01.29 收盘</small></div>
+            <div class="gb-now-cell"><span>比特币创纪录</span><b>126,080美元</b><small>2025.10.06</small></div>
+          </div>
+        </div>
+
+        <div class="gb-flow" aria-hidden="true"><span>黄金创出新高</span><i>→</i><span>安全性和流动性需求</span><i>→</i><span>风险偏好回归</span><i>→</i><span>比特币反弹</span></div>
+
+        <div class="gb-graph-head">
+          <h4>黄金和比特币价格——每个周期叠加</h4>
+          <p class="small muted">金线是黄金，蓝线是比特币。每个圆圈都标记该资产的高点，两个圆圈之间的阴影跨度是滞后。</p>
+        </div>
+        <div class="seg gb-tabs" role="radiogroup" aria-label="选择周期" id="gbCycleTabs">
+          <label><input type="radio" name="gbCycle" value="c2011"><span>2011–13 · 820 天</span></label>
+          <label><input type="radio" name="gbCycle" value="c2016"><span>2016–17 · 529 天</span></label>
+          <label><input type="radio" name="gbCycle" value="c2020"><span>2020–21 · 461 天</span></label>
+          <label><input type="radio" name="gbCycle" value="c2024" checked><span>2024–26 · 现在</span></label>
+        </div>
+        <div class="gb-legend" id="gbCycleLegend"></div>
+        <div class="chart-box gb-chart gb-cycle-chart" id="gbCycleChart" role="img" aria-label="每个周期的黄金和比特币价格曲线，两个高点之间存在滞后"></div>
+        <p class="gb-cycle-line" id="gbCycleLine">2011-13：820天·2016-17：529天·2020-21：461天——黄金峰值和比特币峰值之间的差距每个周期都在缩短。</p>
+        <ol class="gb-lag-list" id="gbLagList"></ol>
+        <p class="small muted mt-2 mb-0">图表价格为每日收盘价：COMEX 黄金期货 (GC=F) 和主要比特币交易所的平均值。滞后是两个高点之间的天数。过去的滞后是参考模式，不会在每个周期中以相同的方式重复。</p>
+      </div>
+      <div class="grid grid-2 mt-2">
+        <div class="card">
+          <h3>② BTC / 黄金——1 个比特币是多少盎司？</h3>
+          <p class="small muted">将过去每个峰值的比率排列起来，您就可以读取下一个以盎司为单位的黄金。</p>
+
+          <div class="field mt-2">
+            <label for="gbGoldOz">每盎司黄金价格（美元）</label>
+            <input class="input" id="gbGoldOz" type="number" inputmode="decimal" min="100" max="20000" step="0.01" value="3752" aria-label="每盎司黄金价格（美元）">
+            <p class="help" id="gbGoldSrc">加载 CoinGecko PAX Gold 报价。</p>
+          </div>
+
+          <div class="gb-kv">
+            <div><span>现在的比率</span><b><span id="gbRatioNow">—</span>盎司</b></div>
+            <div><span>2021 年 11 月峰值</span><b>36.3 盎司</b></div>
+            <div><span>2025 年 10 月峰值</span><b>31.8 盎司</b></div>
+          </div>
+          <p class="small muted mt-1 mb-0" id="gbRatioHint">—</p>
+
+          <div class="field mt-2">
+            <label>目标比率（每比特币黄金盎司）</label>
+            <div class="seg" role="radiogroup" aria-label="目标比例">
+              <label><input type="radio" name="gbRatio" value="30" checked><span>30 盎司</span></label>
+              <label><input type="radio" name="gbRatio" value="36"><span>36 盎司·2021 年峰值</span></label>
+              <label><input type="radio" name="gbRatio" value="45"><span>45 盎司</span></label>
+              <label><input type="radio" name="gbRatio" value="50"><span>50 盎司</span></label>
+              <label><input type="radio" name="gbRatio" value="custom"><span>自定义</span></label>
+            </div>
+            <input class="input mt-1" id="gbRatioCustom" type="number" inputmode="decimal" min="1" max="200" step="0.1" value="36.3" aria-label="定制目标比率（以盎司为单位）" hidden>
+          </div>
+
+          <div class="gb-answer">
+            <div class="gb-answer-k">比特币价格目标为<b id="gbRatioTarget">30</b>盎司</div>
+            <div class="big-money" id="gbTargetPrice">$—</div>
+            <div class="big-money-sub" id="gbTargetSub">—</div>
+          </div>
+          <p class="small muted mt-2 mb-0" id="gbFormula">比率 = 比特币价格 ÷ 每盎司黄金价格</p>
+        </div>
+
+        <div class="card chart-card">
+          <div class="section-head">
+            <div>
+              <h3>过去周期峰值的比率</h3>
+              <p class="small muted">每条柱表示一个比特币在该峰值购买了多少盎司黄金。</p>
+            </div>
+          </div>
+          <div class="chart-legend" id="gbLegend"></div>
+          <div class="chart-box gb-chart" id="gbChart" role="img" aria-label="2017 年、2021 年和 2025 年峰值以及现在的 BTC/黄金比率条形图"></div>
+          <div class="table-wrap mt-1">
+            <table class="data gb-table">
+              <thead>
+                <tr><th scope="col">什么时候</th><th scope="col">比特币/黄金</th><th scope="col">语境</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2017.12</td><td class="mono">15.6 盎司</td><td>第一个主流高峰</td></tr>
+                <tr><td>2021.11</td><td class="mono">36.3 盎司</td><td>相对于黄金来说最贵</td></tr>
+                <tr><td>2025.10</td><td class="mono">31.8 盎司</td><td>比特币 126,080 美元 · 黄金 3,961 美元</td></tr>
+                <tr><td>现在</td><td class="mono" id="gbRowNow">—</td><td id="gbRowNowSub">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small muted mt-1 mb-0">2017 年和 2021 年的比率是比特币和黄金价格在这些峰值时的近似值； 2025 年 10 月使用历史高点 126,080 美元，黄金价格达到 3,961 美元。现在该比率是根据上述黄金价格和实时比特币价格重新计算的。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2 mt-2">
+        <div class="card">
+          <h3>③ 比特币占黄金市值的比例</h3>
+          <p class="small muted">地上黄金总量约为 216,000 吨，即 69.4 亿金衡盎司。根据比特币的市值设定其价值：随着份额的上升，资金已从黄金转移到比特币。</p>
+
+          <div class="gb-kv">
+            <div><span>黄金市场价值</span><b id="gbGoldCap">——</b></div>
+            <div><span>比特币市场价值</span><b id="gbBtcCap">——</b></div>
+            <div><span>比特币份额</span><b id="gbShareNow">——</b></div>
+          </div>
+
+          <div class="gb-meter" aria-hidden="true">
+            <div class="gb-meter-bar"><i id="gbShareBar" style="width:0%"></i></div>
+            <div class="gb-meter-scale"><span>0%</span> <span>25%</span> <span>50%</span> <span>75%</span> <span>100%</span></div>
+          </div>
+          <p class="small muted mb-0" id="gbShareHint">—</p>
+
+          <div class="field mt-2">
+            <label>目标份额</label>
+            <div class="gb-chips" id="gbSharePresets">
+              <button class="gb-chip is-active" type="button" data-share="10">10%·峰值水平</button>
+              <button class="gb-chip" type="button" data-share="15">15%</button>
+              <button class="gb-chip" type="button" data-share="25">25%</button>
+              <button class="gb-chip" type="button" data-share="50">50%</button>
+              <button class="gb-chip" type="button" data-share="100">100%超越黄金</button>
+            </div>
+            <div class="gb-custom-row mt-1">
+              <label class="small muted" for="gbShareCustom">自定义</label>
+              <input class="input" id="gbShareCustom" type="number" inputmode="decimal" min="0.1" max="500" step="0.1" placeholder="例如7.5" aria-label="自定义目标份额百分比">
+              <span class="unit">%</span>
+            </div>
+          </div>
+
+          <div class="gb-answer">
+            <div class="gb-answer-k">比特币价格为黄金市场价值的<b id="gbShareTarget">10</b> %</div>
+            <div class="big-money" id="gbSharePrice">$—</div>
+            <div class="big-money-sub" id="gbShareSub">—</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>黄金份额价格</h3>
+          <p class="small muted">黄金的市场价值采用上面的黄金价格；比特币供应量约为<span id="gbSupply">2012</span>万枚。</p>
+          <div class="table-wrap">
+            <table class="data gb-table" id="gbShareTable">
+              <thead>
+                <tr><th scope="col">黄金份额</th><th scope="col">比特币价格</th><th scope="col">与现在相比</th></tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="3">正在计算...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small muted mt-1 mb-0">较高的金价也会提高黄金的市场价值，因此相同的份额会产生不同的比特币价格。</p>
+        </div>
+      </div>
+
+      <p class="small muted mt-2 mb-0">过去的比率和市场价值比较是参考情景。他们不能保证未来的峰值。</p>
+    </div>
+  </section>
+
+  <section class="section" id="exit">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">05·止盈</span>
+          <h2>阶段性获利了结模拟器</h2>
+          <p>输入您的数量和三个目标，以查看每个阶段的收益和平均销售价格。</p>
+          <p class="small muted mt-1 mb-0"><a href="/zh/guides/profit-taking-playbook.html">阅读 3 阶段剧本 →</a></p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="field">
+            <label for="exitQty">持有数量（BTC）</label>
+            <div class="slider-row">
+              <input type="range" id="exitQtyRange" min="0.01" max="10" step="0.01" value="1" aria-label="调整数量">
+              <input class="input" id="exitQty" type="number" inputmode="decimal" min="0" max="1000" step="0.01" value="1">
+            </div>
+            <p class="help">允许两位小数，例如 0.35 BTC。</p>
+          </div>
+
+          <div class="pk-lots">
+            <div class="pk-lots-head"><span>阶段</span><span>目标（美元）</span><span>权重（%）</span></div>
+            <div class="pk-lot"><span class="pk-lot-no">T1</span> <input class="input" id="exitP1" type="number" inputmode="decimal" min="1" step="100" value="150000" aria-label="第一个目标"><input class="input" id="exitW1" type="number" inputmode="numeric" min="0" max="100" step="5" value="30" aria-label="首重"></div>
+            <div class="pk-lot"><span class="pk-lot-no">T2</span> <input class="input" id="exitP2" type="number" inputmode="decimal" min="1" step="100" value="180000" aria-label="第二个目标"><input class="input" id="exitW2" type="number" inputmode="numeric" min="0" max="100" step="5" value="30" aria-label="第二重"></div>
+            <div class="pk-lot"><span class="pk-lot-no">T3</span> <input class="input" id="exitP3" type="number" inputmode="decimal" min="1" step="100" value="220000" aria-label="第三个目标"><input class="input" id="exitW3" type="number" inputmode="numeric" min="0" max="100" step="5" value="30" aria-label="第三重"></div>
+          </div>
+          <p class="help" id="exitWeightNote">三个权重加起来是<strong>90%</strong> 。其余的继续投资。</p>
+
+          <div class="pk-inline-btns">
+            <button class="btn btn-sm" id="exitFillFib" type="button">填充扩展 (1.618 · 2.0 · 2.618)</button>
+            <button class="btn btn-sm btn-ghost" id="exitReset" type="button">重置</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="result-label">分阶段销售的总收益</div>
+          <div class="big-money" id="exitTotalUsd">$165,000</div>
+          <div class="big-money-sub" id="exitTotalKrw">平均 $183,333</div>
+
+          <div class="mt-2">
+            <div class="kv"><span>平均售价</span><span id="exitAvg">$183,333</span></div>
+            <div class="kv"><span>已售出/剩余</span><span id="exitQtyOut">0.9000 / 0.1000 BTC</span></div>
+            <div class="kv"><span>剩余价值（实时）</span> <span id="exitRemainValue">$4,841</span></div>
+            <div class="kv"><span>与现在卖掉所有东西相比</span><span id="exitVsNow">+$121,435</span></div>
+          </div>
+
+          <div class="goal-banner mt-2" id="exitBanner">
+            <div><strong id="exitBannerTitle">以平均 183,333 美元的价格出售 90%</strong><span id="exitBannerDesc">假设每个目标均已实现。如果不是，实际收益将会更低。</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap mt-2">
+        <table class="data">
+          <caption class="visually-hidden">分阶段销售：目标、销售数量、收益及占总额的比例</caption>
+          <thead>
+            <tr>
+              <th scope="col">阶段</th>
+              <th scope="col">目标</th>
+              <th scope="col">售出数量</th>
+              <th scope="col">收益（美元）</th>
+              <th scope="col">占总数的比例</th>
+            </tr>
+          </thead>
+          <tbody id="exitRows"><tr><td>T1</td><td>$150,000</td><td>0.3000 比特币</td><td>$45,000</td><td>27.3%</td></tr><tr><td>T2</td><td>$180,000</td><td>0.3000 比特币</td><td>$54,000</td><td>32.7%</td></tr><tr><td>T3</td><td>$220,000</td><td>0.3000 比特币</td><td>$66,000</td><td>40.0%</td></tr></tbody>
+        </table>
+        <div class="table-note">假设每个目标都已实现。费用、税金和外汇不包括在内。</div>
+      </div>
+      <p class="table-hint">向侧面滑动即可查看所有列 →</p>
+    </div>
+  </section>
+
+  <section class="section" id="formula">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">公式与阅读</span>
+          <h2>分数和目标是如何计算的</h2>
+          <p>权重、倍数和扩展公式均已写出，以便您可以手动重新计算屏幕。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>① 公式</h3>
+          <p class="small muted mb-0">过热分数（仅输入指标）</p>
+          <p class="mono small">Σ(指标得分×权重) ÷ Σ权重</p>
+          <p class="small muted mb-0">重量</p>
+          <p class="mono small">MVRV 20 · Puell 14 · Pi 周期 14 ·<br> 200W MA 14 · NUPL 14 · 恐惧与贪婪 12 · 资金 12</p>
+          <p class="small muted mb-0">周期多目标</p>
+          <p class="mono small">周期低×倍数</p>
+          <p class="small muted mb-0">斐波那契扩展</p>
+          <p class="mono small mb-0">最低价 + (最高价 − 最低价) × 1.618</p>
+        </div>
+
+        <div class="card">
+          <h3>② 实施例</h3>
+          <div class="kv"><span>周期低点（2026 年 12 月 5 日）</span> <span>$40,832</span></div>
+          <div class="kv"><span>3× 场景</span><span>$40,832 × 3 = $122,496</span></div>
+          <div class="kv"><span>1.618 延期</span><span>40,832 + 85,248 × 1.618 = 178,763 美元</span></div>
+          <div class="kv"><span>恐惧与贪婪 + 200W MA 仅</span><span>重新调整超过 26 权重</span></div>
+          <p class="small muted mt-2 mb-0">输入的指标越少，剩余权重的重新调整就越多。始终阅读分数及其<strong>涵盖的指标数量</strong>。</p>
+        </div>
+
+        <div class="card">
+          <h3>③ 读数出错的地方</h3>
+          <ul class="small muted">
+            <li><strong>2/7 分数无法与过去峰值分数 7/7 进行比较。</strong>在输入其余部分之前，请将其视为部分阅读。</li>
+            <li><strong>周期倍数不断缩小。</strong> 567→130→22→8.1×。 3× 是一个假设，而不是目标。</li>
+            <li><strong>扩展级别不是预测。</strong>没有什么能保证价格就此止步。</li>
+            <li><strong>获取的值和手动输入的值带有不同的时间戳。</strong>检查分数旁边的更新行。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout mt-2">
+        <h3>下一个工具</h3>
+        <p>为了查看这是否仍然是底部，<a href="/zh/bottom.html">底部相似性仪表盘</a>以相同的方式对八个指标进行评分。高峰后的时间在<a href="/zh/halving.html">减半周期</a>页面，卖出规则在<a href="/zh/guides/profit-taking-playbook.html">阶段性获利了结指南</a>和<a href="/zh/strategies.html">策略回测器</a>中。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">常问问题</span>
+          <h2>常见问题</h2>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>过热分数是如何计算的？</h3>
+          <p class="small muted mb-0">七个指标在各自的范围内映射到 0-100 并进行加权：MVRV 20、Puell 14、Pi周期 14、200 周 MA 14、NUPL 14、恐惧与贪婪 12、资金 12。留空的指标被排除，其余权重重新调整为 100。接近 100 意味着情况类似于过去的峰值；它不是统计概率或买入/卖出信号。</p>
+        </div>
+        <div class="card">
+          <h3>过去峰值的分数是多少？</h3>
+          <p class="small muted mb-0">2017 年 12 月约 100 个，2021 年 11 月约 92 个，2025 年 10 月约 65 个，每个分数都填满了所有七个指标。2025 年表明，较冷的指标可以形成顶部，因此没有单一分数可以确认峰值。</p>
+        </div>
+        <div class="card">
+          <h3>MVRV 和 Pi周期 上线了吗？</h3>
+          <p class="small muted mb-0">不是实时的。 MVRV Z分数（市值与已实现市值）、Pi 周期比率（111 天 ÷ 350 天 × 2）、200 周 MA 倍数、NUPL（1 − 1/MVRV）和 Puell（矿工收入 ÷ 之前 365 天平均值）来自该网站的参考数据，每天刷新四次。恐惧与贪婪 (alternative.me) 和 8 小时期货融资利率 (OKX) 是在页面加载时从公共 API 获取的。<strong>所有七个都会自动填写</strong>，编辑值会立即重新计算分数。</p>
+        </div>
+        <div class="card">
+          <h3>3×倍数从何而来？</h3>
+          <p class="small muted mb-0">低峰值倍数分别为 567 倍、130 倍、22.1 倍和 8.1 倍——随着市场的增长而缩小。该工具提供 2×、3× 和 4× 场景。要使用最后一个周期的倍数，请输入 8.1。</p>
+        </div>
+        <div class="card">
+          <h3>1.618扩展是如何计算的？</h3>
+          <p class="small muted mb-0">最低价 + (最高价 − 最低价) × 1.618。最高价为 126,080 美元，最低价为 40,832 美元： <span class="mono">40,832 + 85,248 × 1.618 = $178,763</span> 。</p>
+        </div>
+        <div class="card">
+          <h3>我应该相信输出吗？</h3>
+          <p class="small muted mb-0">不会。该工具会计算过去峰值的条件以及您的假设；它不预测价格。指标值因提供商而异且更新缓慢。决定和风险都是你的。</p>
+        </div>
+      
+        <div class="card">
+          <h3>如何查看今天的《恐惧与贪婪》阅读内容？</h3>
+          <p class="small muted mb-0">七个指标中的两个——恐惧与贪婪指数和 200 周移动平均线倍数——从 Alternative.me 和价格数据自动加载。它们会在页面打开时刷新，并显示陈旧值以及上次确认的时间。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-hidden="true"></div>
+
+    <div class="disclaimer-box"><strong>不是投资建议</strong>- 该仪表盘只是一个计算器，仅供参考，并不建议购买或出售。今天的过热得分与过去峰值的指标状况进行了比较；它不是统计概率，也不预测或保证价格。 MVRV Z分数、Pi 周期比率和 200 周 MA 倍数来自该网站的每日参考数据，恐惧与贪婪与期货融资利率一起从公共 API 中获取；留空的指标被排除在外。加密资产具有高风险，您可能会损失全部本金。<a href="/zh/about.html#disclaimer">完整免责声明</a></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/zh/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle<span class="brand-sub">BTCYCLE</span></a>
+        <p>用于阅读比特币周期数字的免费工具和指南。不是购买信号 - 一个计算器，以便您可以自己决定。</p>
+      </div>
+      <div class="footer-col">
+        <h4>工具</h4>
+        <ul>
+          <li><a href="/zh/bottom.html">底部仪表盘</a></li>
+          <li><a href="/zh/cashflow.html">现金流计算器</a></li>
+          <li><a href="/zh/why-bitcoin.html">为什么选择比特币</a></li>
+          <li><a href="/zh/strategies.html">策略与回测</a></li>
+          <li><a href="/zh/bottom.html#mdd">回撤计算器</a></li>
+          <li><a href="/zh/bottom.html#fibonacci">斐波那契计算器</a></li>
+          <li><a href="/zh/halving.html">减半&amp;周期</a></li>
+          <li><a href="/zh/altcoins.html">山寨币前 30 名</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>地点</h4>
+        <ul>
+          <li><a href="/zh/guides/">指南</a></li>
+          <li><a href="/zh/about.html">关于和数据来源</a></li>
+          <li><a href="/contact.html">接触</a></li>
+          <li><a href="/zh/privacy.html">隐私政策</a></li>
+          <li><a href="/zh/terms.html">使用条款</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">仅供参考；不是投资建议。价格可能会延迟或不准确。 © <span data-year>2026</span>英国电信周期。版权所有。</p>
+    <div class="footer-bottom"><span>数据：CoinGecko · Coinbase 每日K线图 · Alternative.me · 从公共来源编制的过去值</span><span><a href="/zh/privacy.html">隐私</a>·<a href="/zh/about.html">运营者</a></span></div>
+  </div>
+</footer>
+
+<script src="assets/js/common.js?v=20261217b" defer></script>
+<script src="/assets/js/fx.js?v=20261217b" defer></script>
+<script src="/assets/js/analytics.js?v=20261217b" defer></script>
+<script src="assets/js/btc-data.js?v=20261217b" defer></script>
+<script src="assets/js/peak.js?v=20261217b" defer></script>
+<script src="assets/js/gold-btc.js?v=20261217b" defer></script>
+<script src="assets/js/sns-share.js?v=20261217b" defer></script>
+<script src="assets/js/peak-comic.js?v=20261217b" defer></script>
+</body>
+</html>

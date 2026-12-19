@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>Puell Multiple：矿工收入和投降图表 | BT Cycle</title>
+<meta name="description" content="Puell倍数是如何计算的，0.5 的投降和 4.0 的过热意味着什么，以及为什么减半和 ETF 模糊了比特币矿工的信号。">
+<meta name="author" content="Chiyong Kim | BitCycleLab">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/zh/guides/puell-multiple.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/puell-multiple.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/puell-multiple.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/puell-multiple.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/puell-multiple.html">
+<link rel="alternate" hreflang="es" href="https://www.bitcyclelab.com/es/guides/puell-multiple.html">
+<link rel="alternate" hreflang="zh-CN" href="https://www.bitcyclelab.com/zh/guides/puell-multiple.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/puell-multiple.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="Puell倍数：矿工收入和投降区">
+<meta property="og:description" content="Puell倍数是如何计算的，0.5 的投降和 4.0 的过热意味着什么，以及为什么减半和 ETF 模糊了比特币矿工的信号。">
+<meta property="og:url" content="https://www.bitcyclelab.com/zh/guides/puell-multiple.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Puell倍数：矿工收入和投降区">
+<meta name="twitter:description" content="Puell倍数是如何计算的，0.5 的投降和 4.0 的过热意味着什么，以及为什么减半和 ETF 模糊了比特币矿工的信号。">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Puell倍数：矿工收入和投降区",
+      "description": "Puell倍数是如何计算的，0.5 的投降和 4.0 的过热意味着什么，以及为什么减半和 ETF 模糊了比特币矿工的信号。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Person",
+        "name": "Chiyong Kim",
+        "url": "https://www.bitcyclelab.com/zh/about.html",
+        "jobTitle": "BitCycleLab 运营者"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BT Cycle"
+      },
+      "mainEntityOfPage": "https://www.bitcyclelab.com/zh/guides/puell-multiple.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.bitcyclelab.com/zh/#website",
+        "name": "BT Cycle",
+        "url": "https://www.bitcyclelab.com/zh/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/zh/guides/puell-multiple.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "指南",
+          "item": "https://www.bitcyclelab.com/zh/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Puell倍数：矿工收入和投降区",
+          "item": "https://www.bitcyclelab.com/zh/guides/puell-multiple.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "zh-CN",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Puell 倍数低于 0.5 是否意味着底部已经到来？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不会。低于 0.5 意味着矿商利润率变得难以承受，并且价格之前曾进一步跌入该区域。在跌破投降线 30% 至 40% 后，底部已经形成。比级别更重要的是它停留在该级别的时间，以及算力和难度的变化方向。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么减半后倍数看起来很奇怪？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "分子立即减半，而 365 天的分母则缓慢追赶，因此即使盈利能力保持不变，读数也会连续几个月保持低位。一年后，效果发生逆转：由于分母的平均值较低，相同的价格产生比以前更高的倍数。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么不同的站点显示不同的 Puell Multiple 值？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "交易费用是否算作收入、采用何种交易价格、发行量是按理论3.125 BTC还是实际区块数据。在读数接近阈值（例如 0.5）之前，差异看起来很小，因此请始终关注一个提供商。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026 年 12 月的Puell倍数是多少？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "截至 2026 年 12 月 8 日，0.60：每日矿工收入 21,492,268 美元除以一年平均收入 35,600,454 美元。收入需要下降约 17% 才能达到 0.5 线。"
+      }
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至内容</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/zh/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle<span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="主菜单">
+      <a href="/zh/">仪表盘</a>
+      <a href="/zh/bottom.html">底部</a>
+      <a href="/zh/peak.html">顶部</a>
+      <a href="/zh/halving.html">减半</a>
+      <a href="/zh/wallets.html">钱包</a>
+      <a href="/zh/altcoins.html">山寨币</a>
+      <a href="/zh/cashflow.html">现金流</a>
+      <a href="/zh/why-bitcoin.html">为什么选择比特币</a>
+      <a href="/zh/guides/">指南</a>
+      <a href="/zh/about.html">关于</a>
+      <a href="/contact.html">联系我们</a>
+    </nav>
+    <div class="lang-switch" aria-label="语言"><a href="https://www.bitcyclelab.com/guides/puell-multiple.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/guides/puell-multiple.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/guides/puell-multiple.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="https://www.bitcyclelab.com/ja/guides/puell-multiple.html" hreflang="ja" lang="ja" aria-label="日本語">JA</a><a href="https://www.bitcyclelab.com/es/guides/puell-multiple.html" hreflang="es" lang="es" aria-label="Español">ES</a><a href="https://www.bitcyclelab.com/zh/guides/puell-multiple.html" hreflang="zh-CN" lang="zh-CN" aria-label="中文" aria-current="true" class="is-active">ZH</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">链上指标</span>
+          <h1>Puell倍数：矿工收入和投降区</h1>
+          <div class="article-meta"><span><a class="article-author" href="/zh/about.html">Kim Chiyong |BT Cycle Lab</a></span><span>·</span><time datetime="2026-12-08"> 2026 年 12 月 8 日</time><span>·</span><span>约8分钟</span></div>
+          <p class="article-updated">最后更新: 2026-12-18</p>
+          <p class="article-note-line">仅供教育参考——不提供财务或投资建议。</p>
+        </header>
+
+        <div class="article-body">
+          <p>Puell倍数是<strong>矿工的每日收入除以自己的一年移动平均值</strong>。高于 1 时，矿工的收入高于平时；低于 0.5 时，效率最低的电池将无法再提供电力，这是投降区。矿工是最先感受到价格下跌的参与者，因此该指标将市场的抛售压力转化为单一数字。</p>
+
+          <div class="guide-cta"><a class="btn btn-sm" href="/zh/bottom.html#bottom-score">查看本周期链上读物→</a><a class="btn btn-sm btn-ghost" href="/zh/bottom.html#bottom-score">打开底部相似度评分→</a></div>
+
+          <h2 id="what">1. Puell 多项指标的衡量标准是什么</h2>
+          <p>Puell倍数显示了<strong>今天的矿工收入与去年平均水平的比较</strong>。</p>
+          <blockquote>
+            <p>Puell Multiple = (每日新增发行量 × 价格) ÷ 该值的 365 天移动平均值</p>
+          </blockquote>
+          <p>分子——每日发行量×价格——是矿工<em>收入</em>：以区块奖励和费用支付的比特币，以当天的价格计价。当收入等于其一年平均水平时，倍数为 1.0；当它翻倍时，2.0。</p>
+          <p>该指标的创建者蒂莫西·普尔 (Timothy Puell) 从一个简单的观察开始：<strong>矿商在结构上是市场的抛售部分</strong>，因此它们的盈利能力崩溃的那一刻就是市场卖方压力达到顶部的时刻。</p>
+
+          <h2 id="reading">2. 如何读取号码</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="visually-hidden">阅读 Puell 多个频段</caption>
+              <thead>
+                <tr><th scope="col">乐队</th><th scope="col">阅读</th><th scope="col">以前是什么样子的</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>4.0及以上</td><td>矿工收入是一年平均水平的 4 倍——过热</td><td>在周期高峰附近反复出现</td></tr>
+                <tr><td>1.0 – 2.0</td><td>平均水平左右 — 中性</td><td>中牛侧向伸展</td></tr>
+                <tr><td>0.5 – 1.0</td><td>盈利能力恶化——矿工面临压力</td><td>下降的中间</td></tr>
+                <tr><td><strong>0.5及以下</strong></td><td><strong>投降——收入低于一年平均水平的一半</strong></td><td>2015年、2018年、2020年和2022年低点附近</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">数字因提供商和计算方法而略有不同。比较同一天的几个网站。</div>
+          </div>
+          <p>在过去的底部，倍数通常会降至<strong>0.3 至 0.5 之间</strong>。确切的低值因提供商而异，但共同的行为是低于 0.5，并持续数周。</p>
+          <p>高于 4 的读数通常被称为周期顶信号。不过，该值<strong>滞后于价格上涨</strong>，因此它确认过热比预测峰值更可靠。</p>
+
+          <h2 id="miner">3. 为什么矿工总是抛售</h2>
+          <p>矿工在生产比特币时以法定货币支付电费、设备折旧和工资。较高的价格使他们想要持有，但他们是需要现金流的企业，因此稳定的产出份额进入市场。这种结构就是为什么<strong>无论价格如何，矿工都被归类为固定卖家的原因</strong>。</p>
+          <p>当价格低于他们的成本时，他们就会按照这个顺序行动。</p>
+          <ol>
+            <li>出售更多他们持有的比特币（抛售压力上升）</li>
+            <li>关闭低效机器（算力下降）</li>
+            <li>重组债务，或出售或关闭公司（投降）</li>
+          </ol>
+          <p>到了第三阶段，一些矿工已经没有什么可以出售的了，强制出售的流量也随之枯竭。这就是“投降后的反弹”叙事的由来。</p>
+
+          <h2 id="halving">4. 减半、ETF 以及信号漂移的原因</h2>
+          <p>该指标的主要弱点是<strong>其分子每次减半时都会减半</strong>。 2024 年 4 月减半后，每日发行量从约 450 BTC 下降至约 225 BTC。发行量一下子减半，而 365 天的平均值赶上一年多，并且在多次印刷之间<strong>印出与实际盈利能力无关的低值</strong>。</p>
+          <p>其次，自 2024 年以来，<strong>交易费用</strong>在矿工收入中所占的比例不断增长。费用的变化与价格无关，因此分子不再简单地是“发行量 × 价格”——这是不同提供商的价值不一致的原因之一。</p>
+          <p>第三，现货ETF和机构资金<strong>缩减了矿商的相对供应份额</strong>。过去新股发行占据市场供应的很大一部分；如今，ETF 的创建和赎回规模要大得多。这就是为什么一些分析师怀疑矿商投降是否仍能以其原有的实力作为底部信号。</p>
+
+          <div class="callout callout-accent">
+            <h3>本周期看什么</h3>
+            <p>2026 年 11 月，美国现货比特币 ETF 单月净流出超过 60 亿美元，这一规模让矿商出售的任何产品都相形见绌。本周期可能更重要的是观察Puell倍数是否低于0.5<strong>以及ETF流量是否同时转回净流入</strong>。</p>
+          </div>
+
+          <h2 id="where">5. 在哪里查看</h2>
+          <ul>
+            <li><strong>Glassnode——</strong>原始提供商；一些指标免费，更深层次的指标付费</li>
+            <li><strong>Bitcoin Magazine Pro</strong> — 免费链上图表，包括 Puell Multiple</li>
+            <li><strong>Newhedge、Checkonchain</strong> — 免费公共图表</li>
+            <li><strong>TradingView</strong> — 社区编写的指标脚本</li>
+          </ul>
+          <p class="small muted">免费图表可能更新较晚或消失。当您引用某个值时，请记下日期和来源。</p>
+
+          <h2 id="limits">6. 限制和注意事项</h2>
+          <ul>
+            <li><strong>它滞后。</strong>价格下跌后，矿工收入只会恶化。它不会提前触底。</li>
+            <li><strong>长期保持在0.5以下。</strong>继之前的信号之后，价格又下跌了 30-40%。</li>
+            <li><strong>减半后的数值并不可靠。</strong>发行量的变化使指标扭曲了几个月。</li>
+            <li><strong>矿工们变了。</strong>大型上市矿业公司现在占据主导地位，因此个别企业的财务决策会出现在该指标中。</li>
+          </ul>
+
+          <h2 id="summary">七、总结</h2>
+          <p>Puell倍数是少数几个显示<strong>矿工无法坚持的</strong>指标之一。它的价值在于它可以读取您在价格图表上看不到的卖家的情况。但在两次结构性变化（减半和 ETF）之后，旧的参考线（0.5 和 4.0）不能保持不变。检查 Puell Multiple 以及<a href="/zh/bottom.html#bottom-score">底部相似性得分</a>中的其他指标，并记下该值及其来源：您可以逐个周期构建自己的参考点。</p>
+
+          <div class="disclaimer-box"><strong>重要提示</strong>——本文仅供参考，并非投资建议。链上指标是根据过去数据计算得出的参考值，并不保证未来的价格。每一个决定及其后果都是你的。</div>
+
+          <h2 id="calc">8. 工作示例 — 2026 年 12 月</h2>
+          <p>倍数只是一个数字除以另一个数字，因此可以用两个数字重建：<strong>当天的矿工收入</strong>除以<strong>365 天的平均值</strong>。这些是该网站实际收到的值。</p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">截至 2026 年 12 月 8 日的Puell倍数计算</caption>
+              <thead>
+                <tr><th scope="col">物品</th><th scope="col">价值</th><th scope="col">它是什么</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>每日矿工收入（分子）</td><td>$21,492,268</td><td>整笔补贴加费用，当天定价</td></tr>
+                <tr><td>365 天平均值（分母）</td><td>$35,600,454</td><td>同一数字的一年移动平均值</td></tr>
+                <tr><td><strong>Puell多重</strong></td><td><strong>0.60</strong></td><td>21,492,268 / 35,600,454 = 0.604</td></tr>
+                <tr><td>0.5 所需收入</td><td>$17,800,227</td><td>比今天低约 17%</td></tr>
+                <tr><td>1.0 所需的收入</td><td>$35,600,454</td><td>比今天高出约 66%</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">截至 2026 年 12 月 8 日的 CoinMetrics 和 Blockchain.info 值。提供商在是否包含费用方面存在差异，因此值可能略有不同。</div>
+          </div>
+          <p>读数很清楚：收入约为一年平均水平的 60%，介于 0.5 投降线和 1.0 中性线之间。如果达到 0.5，收入将再下降 17%，因此这还不是彻底的投降。</p>
+          <p>今天的 0.60 不应与较早周期的 0.60 具有相同的权重。 2024 年 4 月减半后，区块补贴降至 3.125 BTC，并于<strong>2028 年 5 月 16 日</strong>左右再次减半至 1.5625 BTC，距离 2026 年 12 月 15 日收盘价已过去<strong>518 天</strong>。当补贴减半时，分子立即下降，而365天的分母则需要一年的时间才能赶上，因此<strong>每次减半后的几个月，印数都被人为压低</strong>。请注意您比较的任何读数旁边的减半日期。</p>
+
+          <h2 id="checklist">9. 清单</h2>
+          <ol>
+            <li><strong>首先检查日期。</strong>每天多次移动；始终记录日期和提供者及其值。</li>
+            <li><strong>把分子和分母放在一起看。</strong>如果收入和平均值都下降而不仅仅是收入下降，则读数低于 0.5 意味着不同的情况。</li>
+            <li><strong>将六个月标记为减半。</strong>请勿将历史阈值应用于发行计划刚刚更改的周期。</li>
+            <li><strong>阅读哈希率和难度。</strong>具有弹性的算力带来的收入下降并不是投降，而是投降。算力下降。两者<a href="/zh/bottom.html#bottom-score">得分均垫底</a>。</li>
+            <li><strong>还要关注 ETF 的流动情况。</strong>现货ETF 的创建和赎回现在使矿商的抛售相形见绌，因此请检查流量是否已转为正值。</li>
+          </ol>
+          <div class="guide-cta"><a class="btn btn-sm" href="/zh/bottom.html#bottom-score">现在算力和难度 →</a> <a class="btn btn-sm btn-ghost" href="/zh/guides/pi-cycle-bottom.html">Pi周期 底部指南 →</a><a class="btn btn-sm btn-ghost" href="/zh/halving.html">减半倒计时 →</a></div>
+
+          <h2 id="faq">10. 常见问题</h2>
+          <div class="faq-block">
+            <div class="faq-item">
+              <h3>Puell 倍数低于 0.5 是否意味着底部已经到来？</h3>
+              <p>不会。低于 0.5 意味着矿商利润率变得难以承受，并且价格之前曾进一步跌入该区域。在跌破投降线 30-40% 后，底部已经形成。比级别更重要的是它停留在该级别的时间，以及算力和难度的变化方向。</p>
+            </div>
+            <div class="faq-item">
+              <h3>为什么减半后倍数看起来很奇怪？</h3>
+              <p>分子立即减半，而 365 天的分母则缓慢追赶，因此即使盈利能力保持不变，读数也会连续几个月保持低位。一年后，效果发生逆转：由于分母的平均值较低，相同的价格产生比以前更高的倍数。</p>
+            </div>
+            <div class="faq-item">
+              <h3>为什么不同的网站显示不同的值？</h3>
+              <p>三个选择有所不同：交易费用是否算作收入、使用哪种交易价格、发行量是按理论 3.125 BTC 还是根据实际区块数据。在读数接近阈值（例如 0.5）之前，差异看起来很小，因此请始终关注一个提供商。</p>
+            </div>
+            <div class="faq-item">
+              <h3>2026 年 12 月的价值是多少？</h3>
+              <p>截至 2026 年 12 月 8 日，0.60：每日矿工收入 21,492,268 美元除以一年平均收入 35,600,454 美元。收入需要下降约 17% 才能达到 0.5 线。该网站每六个小时刷新一次数字，并将相同的数字输入到<a href="/zh/bottom.html#bottom-score">最低分数</a>和<a href="/zh/peak.html">过热分数</a>中。</p>
+            </div>
+          </div>
+
+          <p class="article-foot-meta"><span class="upd">最后更新时间：2026-12-18</span><span>仅供教育参考——并非财务或投资建议。</span></p>
+        </div>
+
+        <div class="related">
+          <h2>阅读下一篇</h2>
+          <div class="related-list"><a class="related-item" href="/zh/guides/pi-cycle-bottom.html"><span>GUIDE 04</span> <strong>Pi 周期底部：计算及其限制</strong></a><a class="related-item" href="/zh/guides/bitcoin-mdd-bear-market.html"><span>GUIDE 01</span><strong>比特币 MDD — 从高位回撤以及需要什么复苏</strong></a><a class="related-item" href="/zh/guides/halving-cycle-etf.html"><span>GUIDE 05</span><strong>四年减半周期在 ETF 时代是否仍然成立？</strong></a></div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="内容">
+          <h4>内容</h4>
+          <ul>
+            <li><a href="#what">1. Puell 多项指标的衡量标准是什么</a></li>
+            <li><a href="#reading">2. 如何读取号码</a></li>
+            <li><a href="#miner">3. 为什么矿工总是抛售</a></li>
+            <li><a href="#halving">4. 减半、ETF 以及信号漂移的原因</a></li>
+            <li><a href="#where">5. 在哪里查看</a></li>
+            <li><a href="#limits">6. 限制和注意事项</a></li>
+            <li><a href="#summary">七、总结</a></li>
+            <li><a href="#calc">8. 工作示例</a></li>
+            <li><a href="#checklist">9. 清单</a></li>
+            <li><a href="#faq">10. 常见问题</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>与其他底部指标一起核对</strong>
+          <p class="small muted mt-1 mb-0">回撤、恐惧、贪婪以及 200 周线都在一个屏幕上。</p>
+          <p class="mt-1 mb-0"><a href="/zh/bottom.html#bottom-score">打开底部相似度分数 →</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/zh/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle<span class="brand-sub">BTCYCLE</span></a>
+        <p>用于阅读比特币周期数字的免费工具和指南。不是购买信号 - 一个计算器，以便您可以自己决定。</p>
+      </div>
+      <div class="footer-col">
+        <h4>工具</h4>
+        <ul>
+          <li><a href="/zh/peak.html">峰值仪表盘</a></li>
+          <li><a href="/zh/cashflow.html">现金流计算器</a></li>
+          <li><a href="/zh/why-bitcoin.html">为什么选择比特币</a></li>
+          <li><a href="/zh/strategies.html">策略与回测</a></li>
+          <li><a href="/zh/halving.html">减半&amp;周期</a></li>
+          <li><a href="/zh/altcoins.html">山寨币前 30 名</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>指南</h4>
+        <ul>
+          <li><a href="/zh/guides/">所有指南</a></li>
+          <li><a href="/zh/guides/bitcoin-mdd-bear-market.html">回撤和熊市</a></li>
+          <li><a href="/zh/guides/200-week-moving-average.html">200周移动平均线</a></li>
+          <li><a href="/zh/guides/fibonacci-retracement.html">斐波那契回撤</a></li>
+          <li><a href="/zh/guides/halving-cycle-timing.html">减半周期时序</a></li>
+          <li><a href="/zh/guides/profit-taking-playbook.html">阶段性获利了结</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">仅供参考；不是投资建议。价格可能会延迟或不准确。 © <span data-year>2026</span>英国电信周期。版权所有。</p>
+    <div class="footer-bottom"><span>运营者：Kim Chiyong · 数据：CoinGecko、alternative.me、mempool.space、Coinbase</span><span><a href="/zh/privacy.html">隐私</a>·<a href="/zh/terms.html">条款</a>·<a href="/zh/about.html">关于</a></span></div>
+  </div>
+</footer>
+<script src="../assets/js/common.js?v=20261217b" defer></script>
+<script src="/assets/js/analytics.js?v=20261217b" defer></script>
+</body>
+</html>

@@ -54,6 +54,8 @@ FNG_LABELS = {
            ("Greed", "Gier"), ("Extreme Greed", "Extreme Gier")],
     "ja": [("Extreme Fear", "極度の恐怖"), ("Fear", "恐怖"), ("Neutral", "中立"),
            ("Greed", "強欲"), ("Extreme Greed", "極度の強欲")],
+    "zh": [("Extreme Fear", "极度恐惧"), ("Fear", "恐惧"), ("Neutral", "中立"),
+           ("Greed", "贪婪"), ("Extreme Greed", "极度贪婪")],
 }
 
 

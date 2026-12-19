@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>比特币 200 周移动平均线热图和 梅耶倍数 | BT Cycle</title>
+<meta name="description" content="200 周移动平均线是什么，每次突破它的热图，梅耶倍数有何不同，以及为什么它是区域标记而不是信号。">
+<meta name="author" content="Chiyong Kim | BitCycleLab">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/zh/guides/200-week-moving-average.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/200-week-moving-average.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/200-week-moving-average.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/200-week-moving-average.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/200-week-moving-average.html">
+<link rel="alternate" hreflang="es" href="https://www.bitcyclelab.com/es/guides/200-week-moving-average.html">
+<link rel="alternate" hreflang="zh-CN" href="https://www.bitcyclelab.com/zh/guides/200-week-moving-average.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/200-week-moving-average.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="比特币200周移动平均线，正确解读">
+<meta property="og:description" content="200 周移动平均线是什么，每次突破它的热图，梅耶倍数有何不同，以及为什么它是区域标记而不是信号。">
+<meta property="og:url" content="https://www.bitcyclelab.com/zh/guides/200-week-moving-average.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="比特币200周移动平均线，正确解读">
+<meta name="twitter:description" content="200 周移动平均线是什么，每次突破它的热图，梅耶倍数有何不同，以及为什么它是区域标记而不是信号。">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "比特币200周移动平均线，正确解读",
+      "description": "200 周移动平均线是什么，每次突破它的热图，梅耶倍数有何不同，以及为什么它是区域标记而不是信号。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-10",
+      "author": {
+        "@type": "Person",
+        "name": "Chiyong Kim",
+        "url": "https://www.bitcyclelab.com/zh/about.html",
+        "jobTitle": "BitCycleLab 运营者"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BT Cycle"
+      },
+      "mainEntityOfPage": "https://www.bitcyclelab.com/zh/guides/200-week-moving-average.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.bitcyclelab.com/zh/#website",
+        "name": "BT Cycle",
+        "url": "https://www.bitcyclelab.com/zh/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/zh/guides/200-week-moving-average.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "指南",
+          "item": "https://www.bitcyclelab.com/zh/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "比特币200周移动平均线，正确解读",
+          "item": "https://www.bitcyclelab.com/zh/guides/200-week-moving-average.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.bitcyclelab.com/zh/guides/200-week-moving-average.html#faq",
+      "inLanguage": "zh-CN",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "200周均线有支撑吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "它是一个参考区，而不是支撑区。它在 2015 年和 2020 年曾短暂保持，但从 2022 年 8 月到 2023 年 3 月，价格在其下方持续了约 30 周，最差时跌幅超过 30%。 “触碰购买”在 2022 年损失惨重。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "什么倍数标志着顶部？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "没有固定的数字。 2017 年的峰值约为 15 倍，2021 年为 3.8 倍，2025 年为 2.31 倍。越高意味着越拉伸，但每个周期上限都在下降，因此固定的“以 3 倍卖出”规则在过去两个周期中不起作用。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "这与梅耶倍数有何不同？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "窗口期：1,400 天与 200 天。 200 周倍数将价格置于整个周期内，梅耶倍数衡量六到七个月的热度。它们的阈值也不同——过热阈值是 3 倍与 2.4 倍。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "在 200 周线下方买入总是有利可图吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不。过去通常有效，但样本约为三集，统计数据重叠几周。 2022 年，价格又跌至该线以下 30%，并花了一年多的时间才恢复。分阶段购买，有钱就可以不用管。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至内容</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/zh/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle<span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="主菜单">
+      <a href="/zh/">仪表盘</a>
+      <a href="/zh/bottom.html">底部</a>
+      <a href="/zh/peak.html">顶部</a>
+      <a href="/zh/halving.html">减半</a>
+      <a href="/zh/wallets.html">钱包</a>
+      <a href="/zh/altcoins.html">山寨币</a>
+      <a href="/zh/cashflow.html">现金流</a>
+      <a href="/zh/why-bitcoin.html">为什么选择比特币</a>
+      <a href="/zh/guides/">指南</a>
+      <a href="/zh/about.html">关于</a>
+      <a href="/contact.html">联系我们</a>
+    </nav>
+    <div class="lang-switch" aria-label="语言"><a href="https://www.bitcyclelab.com/guides/200-week-moving-average.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/guides/200-week-moving-average.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/guides/200-week-moving-average.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="https://www.bitcyclelab.com/ja/guides/200-week-moving-average.html" hreflang="ja" lang="ja" aria-label="日本語">JA</a><a href="https://www.bitcyclelab.com/es/guides/200-week-moving-average.html" hreflang="es" lang="es" aria-label="Español">ES</a><a href="https://www.bitcyclelab.com/zh/guides/200-week-moving-average.html" hreflang="zh-CN" lang="zh-CN" aria-label="中文" aria-current="true" class="is-active">ZH</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">技术分析</span>
+          <h1>比特币200周移动平均线，正确解读</h1>
+          <div class="article-meta"><span><a class="article-author" href="/zh/about.html">Kim Chiyong |BT Cycle Lab</a></span><span>·</span><time datetime="2026-12-09"> 2026 年 12 月 9 日</time><span>·</span><span>约11分钟</span></div>
+          <p class="article-updated">最后更新: 2026-12-10</p>
+          <p class="article-note-line">仅供教育参考——不提供财务或投资建议。</p>
+        </header>
+
+        <div class="article-body">
+          <p>比特币的 200 周移动平均线是<strong>200 周收盘价的平均值</strong>——大约三年零十个月的价格，是图表上最慢的线。将图表设置为每周，平均值设置为200，就可以看到了。解释是困难的部分。触及该线被视为一个周期一次的买入，但在实际的记录中，价格已经多次低于该线，有时长达数月，有时达 30%。本指南涵盖了算术、用于读取距离的倍数、过去的每一次休息以及您无法从中获取的读数。</p>
+
+          <div class="guide-cta"><a class="btn btn-sm" href="/zh/bottom.html#bottom-score">查看今天的倍数 →</a><a class="btn btn-sm btn-ghost" href="/zh/bottom.html#mdd">打开 MDD 计算器 →</a><a class="btn btn-sm btn-ghost" href="/zh/peak.html">过热得分 →</a></div>
+
+          <h2 id="what">1. 这条线的平均值是多少</h2>
+          <p>200 周移动平均线是最近 200 周收盘价的简单平均线。 200 周相当于 1,400 天，大约三年零十个月——几乎正好是一个减半周期。这就是为什么它消除了短期噪音并显示整个周期的中心价格。 2026 年 12 月，该线位于<strong>68,500 美元</strong>附近，并且仍在缓慢上涨。</p>
+          <blockquote>
+            <p>200W MA = 最近 200 周收盘价总和 ÷ 200</p>
+          </blockquote>
+          <p>其中一个属性比其他属性更重要：<strong>每周 200 周前的收盘价都会下降，而本周的收盘价则会上涨。</strong>因此，每周的变化为：</p>
+          <blockquote>
+            <p>周变化 = (本周收盘价 - 200 周前收盘价) ÷ 200</p>
+          </blockquote>
+          <p>2026 年 12 月，收盘价从 2023 年初开始下跌，约为 25,000 美元。如果本周收盘价为 46,000 美元，则该线一周内上涨 (46,000 − 25,000) ÷ 200 = <strong>105 美元</strong>，一年内以同样的速度上涨约<strong>5,460 美元</strong>。从另一个角度来看：价格可以稳定在 46,000 美元，而线从 68,500 美元攀升至 70,000 美元。自 2020 年以来，该线实际上从未下降过。</p>
+          <div class="callout">
+            <h3>由此产生的陷阱</h3>
+            <p>由于该线上升，<strong>价格可以跌破该线而不会下跌。</strong>当价格持平时，可以触发“价格触及线时买入”。该线看起来像支撑位的一半原因是这种机械性上涨——同样的机制可以在没有任何反弹的情况下结束“突破”。</p>
+          </div>
+
+          <h2 id="multiple">2. 以倍数读取：0.69× 和 2.31×</h2>
+          <p>在线性图表上，十五年的百倍上涨使近期的波动范围变得平坦，并扭曲了距离。因此，从业者使用<strong>价格 ÷ 200 周 MA</strong> ，即 200 周的倍数。</p>
+          <blockquote>
+            <p>200 周倍数 = 价格 ÷ 200 周移动平均线</p>
+          </blockquote>
+          <p>示例：2026 年 12 月 10 日，该线为<strong>$68,544</strong> ，价格为 $47,010 → 47,010 ÷ 68,544 = <strong>0.69×</strong> 。线下方的距离为 1 − 0.69 = <strong>-31%</strong> 。如果价格为 150,000 美元，则倍数将为 2.31×，而 2.31× 正是 2025 年 10 月高点 126,080 美元的倍数。</p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">每个周期峰值 200 周倍数</caption>
+              <thead>
+                <tr><th scope="col">观点</th><th scope="col">价格</th><th scope="col">200W多个</th><th scope="col">接下来发生了什么</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2017年12月高峰</td><td>$19,783</td><td>约15×</td><td>到 2018 年 12 月为 -84%</td></tr>
+                <tr><td>2021 年 11 月高峰</td><td>$69,000</td><td>约3.8×</td><td>到 2022 年 11 月为 -78%</td></tr>
+                <tr><td>2025 年 10 月高峰</td><td>$126,080</td><td>2.31×</td><td>到目前为止 -67.6%</td></tr>
+                <tr class="is-current"><td>2026 年 12 月 10 日</td><td>$47,010</td><td>0.69×</td><td>线下 31%</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">倍数随着该线自身的价值以及您使用的交易所和每周截止日期而变化；预计来源之间存在百分之几的差异。</div>
+          </div>
+          <p>该表的上端连续下降了三个周期：15×→3.8×→2.31×。低端同样重要。 2018年12月价格触及该线（约1倍）并转向；到 2022 年，这一数字将下降 30% 以上。下限并不固定，因此 2022 年“低于 1 倍即为底部”是一条规则，要求您再忍受 30% 的下跌。</p>
+
+          <h2 id="history">3. 每一次跌破该线</h2>
+          <p>就每周收盘价而言，所有周中约有 9% 的收盘价低于 200 周平均水平，并且这些周会集中成几个阶段。</p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">比特币收盘低于 200 周移动平均线时的情节</caption>
+              <thead>
+                <tr><th scope="col">时期</th><th scope="col">期间</th><th scope="col">最深的突破</th><th scope="col">结果</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2015</td><td>两次为期 2-3 周的咒语</td><td>-2%以内</td><td>熊市结束，然后反弹</td></tr>
+                <tr><td>2018年12月</td><td>有效一触</td><td>与线水平</td><td>低点过去了，没有真正的突破</td></tr>
+                <tr><td>2020年3月</td><td>1周</td><td>约-3%</td><td>新冠肺炎崩溃，数周内恢复</td></tr>
+                <tr><td>2022 年 6 月至 7 月</td><td>约6周</td><td>-20% 面积</td><td>进一步下跌的前奏</td></tr>
+                <tr><td>2022 年 8 月 – 2023 年 3 月</td><td>约30周</td><td>超过-30%</td><td>有记录以来最长、最深的断裂</td></tr>
+                <tr><td>2023 年下半年</td><td>三个为期 2-6 周的阶段</td><td>-7%以内</td><td>反复短暂休息</td></tr>
+                <tr class="is-current"><td>2026</td><td>一些</td><td>跌破 11 月低点两位数</td><td>进行中</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">每周关闭。该线的位置和任何突破的大小都会随着所使用的交易所而略有变化。</div>
+          </div>
+          <p>接下来是三件事。</p>
+          <ul>
+            <li><strong>该线并不保证触底。</strong>从2022年8月到2023年3月，价格在大约30周的时间里一直低于该水平，最糟糕的时候跌幅超过30%。任何购买“因为这是排队”的人都会等待数月。</li>
+            <li><strong>短暂的休息很常见。</strong> 2015 年、2020 年和 2023 年的假期在几周内结束。问题是没有办法提前区分这两种类型。</li>
+            <li><strong>2018 年的低点是每个人都会引用的唯一支撑案例</strong>——一次边缘性的触及和转折。一个例子变成了一条规则，这条规则就变成了“200周永不中断”。</li>
+          </ul>
+
+          <h2 id="why">4.它为何出名——以及统计陷阱</h2>
+          <p>因为事后看来，它确实有效。在线以下购买并等待一年通常会产生更高的价格，一些分析认为中值结果接近两倍。但该统计数据计算的是按天重叠的每周收盘价，而不是独立事件。实际测试的是三个不同时期的少数剧集——样本少于五集。</p>
+          <p>第二个陷阱是<strong>生存</strong>。该统计数据之所以成立，是因为比特币幸存了下来。 2014 年存在数十个结构相似的资产，其中大部分都消失了。他们的“买入低于 200 周”结果不在样本中。</p>
+
+          <h2 id="mayer">5. 与梅耶倍数不同</h2>
+          <p><strong>梅耶倍数</strong>将价格除以 200<em>日</em>平均值。 200周线涵盖三年零十个月； 200天涵盖六到七个月。因此，梅耶倍数的移动速度要快得多，并且使用不同的阈值。</p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">200周倍数与梅耶倍数相比</caption>
+              <thead>
+                <tr><th scope="col">措施</th><th scope="col">200周多次</th><th scope="col">梅耶倍数（200 天）</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>平均窗口</td><td>1,400 天</td><td>200天</td></tr>
+                <tr><td>过热</td><td>3×及以上（2017年15×）</td><td>2.4×及以上</td></tr>
+                <tr><td>便宜的</td><td>1×以下</td><td>0.8×及以下</td></tr>
+                <tr><td>2026 年 12 月 10 日</td><td>0.69×</td><td>0.67×</td></tr>
+                <tr><td>使用</td><td>在整个周期中的位置</td><td>短期受热或冻结</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">梅耶倍数是 Trace Mayer 的衡量标准，以 2.4 倍作为其长期存在的过热阈值。</div>
+          </div>
+          <p>两个读数同时处于低位（就像现在一样），意味着多头和空头均线一致认为价格低于趋势。这很不寻常，但它并没有发生转变：同样的组合在 2022 年持续了几个月。</p>
+
+          <h2 id="how-to-use">6. 在实践中使用它</h2>
+          <h3>① 区域标记，不是买入信号</h3>
+          <p>低于线并不意味着“便宜”；它的意思是“历史上不寻常的”。计划该区域持续 30 周。计算<strong>线下的周数</strong>比触摸本身更有用：第二周和第三周是不同的情况。</p>
+          <h3>② 一起记录深度和持续时间</h3>
+          <p>注意休息是-5%还是-30%，以及是第二周还是第三周。 <a href="/zh/guides/bitcoin-mdd-bear-market.html">MDD</a>测量从高处开始的深度； 200 周突破衡量的是这种下跌相对于平均水平的不同寻常程度。它们一起将“浅而长”与“短而猛”分开。</p>
+          <h3>③ 分开现货和杠杆</h3>
+          <p>用这条线作为加杠杆的理由是危险的。在 2022 年类型的突破中，首先是清算，然后是复苏。 3× 产品在 -33% 时就会被淘汰，因此 -30% 的中断已经超出了其生存范围。分阶段现货购买和杠杆入场可以使用相同的信号并以相反的位置结束。</p>
+          <h3>④ 注意坡度</h3>
+          <p>如果该线上升，则下个月相同的价格会给出较低的倍数。如果它趋于平缓，能否恢复市盈率完全取决于价格。 2026 年该线仍在上升，但增幅较 2021 年有所放缓。</p>
+          <h3>⑤ 保留五栏日志</h3>
+          <p>日期/价格/200W MA/倍数/周以下。两行说明了这一点：2026 年 11 月 21 日（价格 $55,149，0.81×，第 3 周）和 2026 年 12 月 5 日（价格 $40,832，0.60×，第 7 周）。倍数变得更糟，而该线本身上涨了约 280 美元；日志使这一点以单个数字无法做到的方式可见。</p>
+
+          <h2 id="limits">7. 限制与例外</h2>
+          <ul>
+            <li><strong>样本大约有五个。</strong>比特币诞生还不到十五年，因此只有三个熊市测试过这条线。</li>
+            <li><strong>定义不同。</strong>交易所休市和每周停产使该线移动几个百分点。</li>
+            <li><strong>它滞后。</strong>四年的平均值描述了已经发生的事情；它不宣布转弯。</li>
+            <li><strong>它自身的崛起会产生信号。</strong>平坦的市场可能会产生“突破”，因此“价格跌破该线”可能是错误的描述。</li>
+            <li><strong>ETF 可能会改变这种比较。</strong>机构资金流入可以使价格高于平均水平的时间比旧样本显示的时间更长。</li>
+            <li><strong>它不会转移。</strong>统计数据来自增长资产的早期价格结构。</li>
+          </ul>
+
+          <h2 id="faq">8. 常见问题</h2>
+          <div class="faq-block">
+            <div class="faq-item">
+              <h3>200周均线有支撑吗？</h3>
+              <p>它是一个参考区，而不是支撑区。它在 2015 年和 2020 年曾短暂保持，但从 2022 年 8 月到 2023 年 3 月，价格在其下方持续了约 30 周，最差时跌幅超过 30%。 “触碰购买”在 2022 年损失惨重。</p>
+            </div>
+            <div class="faq-item">
+              <h3>顶部的倍数是多少？</h3>
+              <p>没有固定的数字。 2017 年的峰值约为 15 倍，2021 年为 3.8 倍，2025 年为 2.31 倍。越高意味着越拉伸，但每个周期上限都在下降，因此固定的“以 3 倍卖出”规则在过去两个周期中不起作用。</p>
+            </div>
+            <div class="faq-item">
+              <h3>这与梅耶倍数有何不同？</h3>
+              <p>窗口期：1,400 天与 200 天。 200 周倍数将价格置于整个周期内，梅耶倍数衡量六到七个月的热度。它们的阈值也不同——过热阈值是 3 倍与 2.4 倍。</p>
+            </div>
+            <div class="faq-item">
+              <h3>在 200 周线下方买入总是有利可图吗？</h3>
+              <p>不。过去通常有效，但样本约为三集，统计数据重叠几周。 2022 年，价格又跌至该线以下 30%，并花了一年多的时间才恢复。分阶段购买，有钱就可以不用管。</p>
+            </div>
+          </div>
+
+          <h2 id="checklist">9. 本周期检查内容</h2>
+          <p>在 2025 年 10 月的高点（126,080 美元）价格多次收于该线下方之后，2026 年 12 月的低点（40,832 美元）位于该线下方 40%（2026 年 12 月 10 日约为 68,544 美元）。该线再次没有起到支撑作用。现在要检查四件事：① 价格与线之间的差距 (%)，② 低于线的周数，③ 线是否仍在上涨，④ <a href="/zh/guides/mvrv-z-score.html">MVRV Z分数</a>和<a href="/zh/guides/puell-multiple.html">Puell Multiple</a>点是否相同。</p>
+          <div class="guide-cta"><a class="btn btn-sm" href="/zh/bottom.html#bottom-score">查看实时倍数 →</a><a class="btn btn-sm btn-ghost" href="/zh/halving.html">减半和四年时钟 →</a><a class="btn btn-sm btn-ghost" href="/zh/strategies.html">策略回测 →</a></div>
+          <p>结论很简单。 200 周线告诉您<strong>市场距离平均水平有多远</strong>；它不会告诉你底部在哪里。保持这种区别就足以安全地使用它。</p>
+
+          <div class="card card-quiet" style="margin-top:18px">
+            <h3>操作员备注——我们自己计算的</h3>
+            <p class="small muted mb-0">根据每日 CoinMetrics 价格计算 1,400 天简单移动平均线，得出 2026 年 12 月 10 日的价格为<strong>68,544 美元</strong>，比其他图表上经常报价的约 65,000 美元高出约 5%——这是窗口（200 周与 1,400 天）和每周收盘时间的差异。当日价格为 47,010 美元，倍数为 0.69 倍； 12 月 5 日的低点 40,832 美元为 0.60 倍。</p>
+          </div>
+
+          <p class="article-foot-meta"><span class="upd">最后更新时间：2026-12-10</span><span>仅供教育参考——并非财务或投资建议。</span></p>
+
+          <div class="disclaimer-box"><strong>重要提示</strong>- 本文分析仅供参考，并非购买或出售任何资产的建议。移动平均线和突破深度因交易所和数据提供商而异；这里的数字是来自公共来源的参考值。加密资产可能会失去全部价值；每一个决定及其后果都是你的。</div>
+        </div>
+
+        <div class="related">
+          <h2>阅读下一篇</h2>
+          <div class="related-list"><a class="related-item" href="/zh/guides/bitcoin-mdd-bear-market.html"><span>指南 01</span><strong>比特币 MDD：回撤和收益恢复需要</strong></a><a class="related-item" href="/zh/guides/mvrv-z-score.html"><span>指南 06</span> <strong>MVRV Z分数：公式、读数和本周期</strong></a><a class="related-item" href="/zh/guides/puell-multiple.html"><span>指南 03</span> <strong>Puell 倍数和矿工投降</strong></a><a class="related-item" href="/zh/guides/dca-vs-dip-buying.html"><span>指南 20</span> <strong>DCA 与购买崩盘：624 周的数据</strong></a><a class="related-item" href="/zh/bottom.html#bottom-score"><span>工具</span><strong>查看底部分数中的倍数</strong></a></div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="内容">
+          <h4>内容</h4>
+          <ul>
+            <li><a href="#what">1. 平均数</a></li>
+            <li><a href="#multiple">2. 读取倍数</a></li>
+            <li><a href="#history">3. 下面的每一个休息点</a></li>
+            <li><a href="#why">4. 统计陷阱</a></li>
+            <li><a href="#mayer">5. 与梅耶倍数对比</a></li>
+            <li><a href="#how-to-use">6. 实践中</a></li>
+            <li><a href="#limits">7. 限制与例外</a></li>
+            <li><a href="#faq">8. 常见问题解答</a></li>
+            <li><a href="#checklist">9. 现在要检查什么</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>距均线有多远？</strong>
+          <p class="small muted mt-1 mb-0">底部分数显示价格 ÷ 200 周平均值，紧随其后的是回撤、MVRV 和情绪。</p>
+          <p class="mt-1 mb-0"><a href="/zh/bottom.html#bottom-score">打开底部分数 →</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/zh/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle<span class="brand-sub">BTCYCLE</span></a>
+        <p>用于阅读比特币周期数字的免费工具和指南。不是购买信号 - 一个计算器，以便您可以自己决定。</p>
+      </div>
+      <div class="footer-col">
+        <h4>工具</h4>
+        <ul>
+          <li><a href="/zh/peak.html">峰值仪表盘</a></li>
+          <li><a href="/zh/cashflow.html">现金流计算器</a></li>
+          <li><a href="/zh/why-bitcoin.html">为什么选择比特币</a></li>
+          <li><a href="/zh/strategies.html">策略与回测</a></li>
+          <li><a href="/zh/halving.html">减半&amp;周期</a></li>
+          <li><a href="/zh/altcoins.html">山寨币前 30 名</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>指南</h4>
+        <ul>
+          <li><a href="/zh/guides/">所有指南</a></li>
+          <li><a href="/zh/guides/bitcoin-mdd-bear-market.html">回撤和熊市</a></li>
+          <li><a href="/zh/guides/200-week-moving-average.html">200周移动平均线</a></li>
+          <li><a href="/zh/guides/fibonacci-retracement.html">斐波那契回撤</a></li>
+          <li><a href="/zh/guides/halving-cycle-timing.html">减半周期时序</a></li>
+          <li><a href="/zh/guides/profit-taking-playbook.html">阶段性获利了结</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">仅供参考；不是投资建议。价格可能会延迟或不准确。 © <span data-year>2026</span>英国电信周期。版权所有。</p>
+    <div class="footer-bottom"><span>运营者：Kim Chiyong · 数据：CoinGecko、alternative.me、mempool.space、Coinbase</span><span><a href="/zh/privacy.html">隐私</a>·<a href="/zh/terms.html">条款</a>·<a href="/zh/about.html">关于</a></span></div>
+  </div>
+</footer>
+<script src="../assets/js/common.js?v=20261217b" defer></script>
+<script src="/assets/js/analytics.js?v=20261217b" defer></script>
+</body>
+</html>

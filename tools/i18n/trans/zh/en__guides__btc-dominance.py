@@ -1,0 +1,78 @@
+# -*- coding: utf-8 -*-
+"""중국어 간체 en/guides/btc-dominance.html — 원문: en/guides/btc-dominance.html."""
+
+PAGE = {
+ "Bitcoin dominance (BTC.D) is <strong>bitcoin's share of the total crypto market cap</strong>. One number shows whether money is crowded into bitcoin or spread across altcoins, which is why it is used to read the phase of a cycle. But its construction creates a structural illusion: concluding \"money is back\" from dominance alone is easy to get wrong. This guide covers what it counts, how the yearly readings moved, and what to check with it.": "比特币主导地位（BTC.D）是<strong>比特币在加密货币总市值中所占的份额</strong>。一个数字显示资金是否挤入比特币或分散在山寨币中，这就是为什么它被用来解读周期的阶段。但它的构建造成了一种结构性幻觉：仅从主导地位就得出“钱又回来了”的结论很容易出错。本指南涵盖了它的含义、年度读数如何变化以及要检查的内容。",
+ "<a class=\"btn btn-sm\" href=\"/en/bottom.html#bottom-score\">See the current dashboard readings →</a> <a class=\"btn btn-sm btn-ghost\" href=\"/en/altcoins.html\">See the altcoin top 30 →</a>": "<a class=\"btn btn-sm\" href=\"/en/bottom.html#bottom-score\">查看当前仪表盘读数 →</a><a class=\"btn btn-sm btn-ghost\" href=\"/en/altcoins.html\">查看山寨币前 30 名 →</a>",
+ "1. What dominance counts": "1.什么是统治地位",
+ "BTC dominance (%) = bitcoin market cap ÷ total crypto market cap × 100": "BTC 主导地位 (%) = 比特币市值 ÷ 加密货币总市值 × 100",
+ "The denominator includes every crypto asset, and that is where the first illusion comes from: <strong>stablecoins count in it too</strong>. When a frightened market sells altcoins for USDT or USDC, altcoin prices fall while stablecoin market caps hold steady. The denominator barely shrinks, so dominance falls. It looks like \"money rotated into alts\", but in fact it went <em>into hiding</em>.": "分母包括所有加密资产，这就是第一个幻想的来源：<strong>稳定币也算在内</strong>。当受惊的市场出售山寨币换取 USDT 或 USDC 时，山寨币价格下跌，而稳定币市值保持稳定。分母几乎没有缩小，因此主导地位下降。看起来像是“钱转成山寨币”，但实际上却<em>躲了起来</em>。",
+ "The second illusion is <strong>listings and delistings</strong>. Tens of thousands of coins sit in the denominator and a memecoin spike moves it. A one-point change in dominance has to be separated into bitcoin flows and other coins' market caps.": "第二个幻想是<strong>上市和退市</strong>。数以万计的代币位于分母中，模因币的飙升会移动它。主导地位的一点变化必须分为比特币流量和其他代币的市值。",
+ "2. The yearly record": "2. 年度记录",
+ "Bitcoin dominance by year: average, low and high": "比特币的年度主导地位：平均、低和高",
+ "Average": "平均的",
+ "Yearly average, low and high of daily dominance. Aggregators define the denominator differently, so values differ by a few points.": "年平均、日统治力的低点和高点。聚合器对分母的定义不同，因此值存在几个点的差异。",
+ "Two big declines stand out: from the 87% area to 37% in the 2017 ICO boom, and from 72% at the end of 2020 to 35% in 2022. Then it climbed again, averaging 59.3% in 2025 — back to 2019–2020 levels.": "两次大幅下降尤为突出：从 2017 年 ICO 繁荣时期的 87% 下降到 37%，从 2020 年底的 72% 下降到 2022 年的 35%。然后再次攀升，到 2025 年平均下降 59.3%，回到 2019-2020 年的水平。",
+ "The record low is 31.1% in January 2018, when ether alone held around 20% and a crowd of ERC-20 tokens inflated the market cap. The record high is the 99% area in 2013, when bitcoin was effectively the only market.": "历史新低是 2018 年 1 月的 31.1%，当时仅以太币就占了 20% 左右，大量 ERC-20 代币抬高了市值。历史新高是 2013 年的 99% 区域，当时比特币实际上是唯一的市场。",
+ "3. The four-phase rotation theory": "3.四相旋转理论",
+ "Market folklore describes bull-market money flowing in this order.": "市场民间传说描述了牛市资金按照这个顺序流动。",
+ "<strong>Bitcoin leads</strong> — new money arrives in bitcoin first; dominance rises.": "<strong>比特币领先</strong>——新资金首先以比特币形式到达；统治力上升。",
+ "<strong>Large caps follow</strong> — as bitcoin goes sideways, the biggest altcoins catch up; dominance turns down.": "<strong>大盘股紧随其后</strong>——当比特币横盘整理时，最大的山寨币就会迎头赶上；统治地位下降。",
+ "<strong>Mid caps follow</strong> — risk appetite grows and money moves further out; dominance falls clearly.": "<strong>中型股紧随其后</strong>——风险偏好增强，资金进一步外流；统治力明显下降。",
+ "<strong>Euphoria</strong> — small caps and memecoins spike and dominance prints its cycle low; the correction follows.": "<strong>欣快感</strong>——小盘股和模因币飙升，主导地位将其周期推向低点；更正如下。",
+ "The theory fit 2017 and 2021 reasonably well. But <strong>a dominance bottom does not by itself bring a correction</strong>. The 31.1% of January 2018 did mark the start of that year's bear market; the May 2021 low came in the middle of a rebound that continued for months.": "该理论相当适合 2017 年和 2021 年。但<strong>主导底部本身并不会带来修正</strong>。 2018年1月的31.1%确实标志着当年熊市的开始； 2021 年 5 月的低点出现在持续数月的反弹过程中。",
+ "4. A rising share is not automatically good news": "4. 股价上涨并不一定是好消息",
+ "The 2018 case": "2018年案例",
+ "Dominance rose from 37% at the start of 2018 to 52% by the end — not because bitcoin was strong but because <strong>altcoins collapsed harder</strong>. Bitcoin fell 73% while the alts fell more than 90%, and the denominator shrank faster than the numerator. Reading that rise as a buy signal meant buying in the middle of a bear market.": "主导地位从 2018 年初的 37% 上升到年底的 52%——不是因为比特币很强大，而是因为<strong>山寨币崩溃得更厉害</strong>。比特币下跌73%，而山寨币下跌超过90%，分母缩水速度快于分子。将这种上涨视为买入信号意味着在熊市中买入。",
+ "So dominance must be read <strong>with bitcoin's price direction</strong>. There are four combinations.": "因此，主导地位必须<strong>与比特币的价格方向一起</strong>解读。有四种组合。",
+ "What price and dominance combinations mean": "价格和优势组合意味着什么",
+ "Dominance": "统治力",
+ "Healthy rally with money flowing into bitcoin": "资金流入比特币，健康反弹",
+ "Alt season, risk appetite expanding": "山寨币季节，风险偏好扩大",
+ "Bear market where altcoins fall harder": "熊市，山寨币跌幅更大",
+ "Broad risk-off, preference for cash and stablecoins": "广泛的风险规避，偏好现金和稳定币",
+ "Price means bitcoin in dollars; dominance means its recent trend direction.": "价格是指以美元计价的比特币；主导性意味着其最近的趋势方向。",
+ "5. How to use it": "5. 如何使用",
+ "① Treat 50–70% as reference lines": "① 将50%~70%作为参考线",
+ "Above 70% has been rare historically (2019, 2020 and January 2021) and usually coincided with an altcoin slump. Below 40% has often overlapped an altcoin mania. Use these as markers, not absolutes.": "从历史上看，超过 70% 的情况很少见（2019 年、2020 年和 2021 年 1 月），并且通常与山寨币暴跌同时发生。低于 40% 往往与山寨币狂热重叠。使用这些作为标记，而不是绝对的。",
+ "② Watch the stablecoin share separately": "② 单独关注稳定币份额",
+ "When stablecoins grow as a share of the total, a falling dominance may not be alt season at all. Reading the stablecoin share alongside dominance removes much of the illusion.": "当稳定币在总量中所占的份额增长时，主导地位的下降可能根本就不是山寨币的季节。解读稳定币的份额和主导地位可以消除大部分幻想。",
+ "③ Look at direction and speed": "③ 看方向和速度",
+ "Five points in a month and five points in a year are entirely different events. Sharp changes usually come from one asset's spike or collapse.": "一个月五点和一年五点是完全不同的事件。急剧的变化通常来自一项资产的飙升或崩溃。",
+ "6. What is different this cycle": "6. 这个周期有什么不同",
+ "Dominance averaged 51.9% in 2024 and 59.3% in 2025, rising two years running. Since spot ETFs launched, institutional money has concentrated in bitcoin, and the broad rotation into altcoins has been weaker than in past cycles. When money does not leave bitcoin, dominance does not come down easily.": "2024 年平均主导地位为 51.9%，2025 年为 59.3%，连续两年上升。自现货ETF 推出以来，机构资金一直集中在比特币上，而对山寨币的广泛轮动比过去的周期要弱。当金钱不离开比特币时，主导地位就不会轻易垮台。",
+ "While that structure holds, \"dominance falls, alt season begins\" may work less reliably. And when dominance does fall, separate whether the money went to stablecoins or to altcoins.": "尽管这种结构成立，但“主导地位下降，替代季节开始”可能不太可靠。当主导地位确实下降时，将资金流向稳定币还是山寨币分开。",
+ "<strong>The denominator is uncontrolled.</strong> New listings, delistings and memecoin spikes distort dominance.": "<strong>分母不受控制。</strong>新上市、下架和模因币飙升扭曲了主导地位。",
+ "<strong>Stablecoins are included.</strong> In a panic, falling dominance can look like altcoin strength.": "<strong>包括稳定币。</strong>在恐慌中，主导地位的下降可能看起来像是山寨币的强势。",
+ "<strong>Every aggregator differs.</strong> Which coins count changes the value by several points.": "<strong>每个聚合器都不同。</strong>币的数量会改变其价值几个点。",
+ "<strong>Price and dominance can move for different reasons.</strong> Bundling them as one event produces errors.": "<strong>价格和主导地位可能因不同原因而变化。</strong>将它们捆绑为一个事件会产生错误。",
+ "<strong>The four-phase theory is a pattern from two cycles.</strong> A tendency, not a rule.": "<strong>四阶段理论是两个周期的模式。</strong>是一种趋势，而不是规则。",
+ "Dominance is holding around 60%. Check ① whether it pushes toward 70% (a deeper altcoin slump), ② whether price rebounds while dominance falls (risk appetite returning), and ③ whether the stablecoin share is rising too. Then see whether the <a href=\"/en/guides/fear-greed-index.html\">fear and greed index</a> and <a href=\"/en/guides/spot-etf-flows.html\">ETF flows</a> point the same way; the reading becomes far steadier.": "主导地位保持在60%左右。检查①是否会推向70%（山寨币跌幅更深），②价格是否反弹，而主导地位下降（风险偏好回归），③稳定币份额是否也在上升。然后看看<a href=\"/en/guides/fear-greed-index.html\">恐惧和贪婪指数</a>和<a href=\"/en/guides/spot-etf-flows.html\">ETF流量</a>是否指向相同的方向；读数变得更加稳定。",
+ "<strong>Important</strong> — This article is analysis for information only and not a recommendation to buy or sell any asset. Dominance values depend on each aggregator's denominator, and the figures here are reference values from public sources. Crypto assets can lose their entire value; every decision is yours.": "<strong>重要提示</strong>- 本文分析仅供参考，并非购买或出售任何资产的建议。优势值取决于每个聚合器的分母，此处的数字是来自公共来源的参考值。加密资产可能会失去全部价值；每个决定都是你的。",
+ "<a class=\"related-item\" href=\"/en/guides/fear-greed-index.html\"><span>GUIDE 08</span><strong>The Crypto Fear &amp; Greed Index and its limits</strong></a> <a class=\"related-item\" href=\"/en/guides/halving-cycle-etf.html\"><span>GUIDE 05</span><strong>Does the four-year halving cycle still hold in the ETF era?</strong></a> <a class=\"related-item\" href=\"/en/guides/cycle-return-multiple.html\"><span>GUIDE 15</span><strong>Cycle return multiples: 567×, 130×, 22× and 8×</strong></a>": "<a class=\"related-item\" href=\"/en/guides/fear-greed-index.html\"><span>GUIDE 08</span><strong>加密货币恐惧与贪婪指数及其限制</strong></a><a class=\"related-item\" href=\"/en/guides/halving-cycle-etf.html\"><span>GUIDE 05</span><strong>四年减半周期在ETF时代还成立吗？</strong></a><a class=\"related-item\" href=\"/en/guides/cycle-return-multiple.html\"><span>指南 15</span><strong>周期返回倍数：567×、130×、22× 和 8×</strong></a>",
+ "<a href=\"#what\">1. What dominance counts</a>": "<a href=\"#what\">1.什么是统治地位</a>",
+ "<a href=\"#history\">2. The yearly record</a>": "<a href=\"#history\">2. 年度记录</a>",
+ "<a href=\"#rotation\">3. The four-phase rotation theory</a>": "<a href=\"#rotation\">3.四相旋转理论</a>",
+ "<a href=\"#not-good\">4. A rising share is not automatically good news</a>": "<a href=\"#not-good\">4. 股价上涨并不一定是好消息</a>",
+ "<a href=\"#how-to-use\">5. How to use it</a>": "<a href=\"#how-to-use\">5. 如何使用</a>",
+ "<a href=\"#this-cycle\">6. What is different this cycle</a>": "<a href=\"#this-cycle\">6. 这个周期有什么不同</a>",
+ "The altcoin page ranks the top 30 and shows the 10-day rotation.": "山寨币页面排名前 30 名，并显示 10 天轮换。",
+ "<a href=\"/en/altcoins.html\">Open the altcoin dashboard →</a>": "<a href=\"/en/altcoins.html\">打开山寨币仪表盘 →</a>"
+}
+
+ATTRS = {
+ "title": "比特币主导地位（BTC.D）：含义及如何解读| BT Cycle",
+ "meta:description": "比特币的主导地位从 2013 年的 93% 上升到 2018 年的 31%，再到 2025 年的 59%，这是稳定币的错觉，以及为什么份额上升并不总是看涨。",
+ "meta:og:title": "比特币主导地位（BTC.D）：它的含义以及何时会产生误导",
+ "meta:og:description": "比特币的主导地位从 2013 年的 93% 上升到 2018 年的 31%，再到 2025 年的 59%，这是稳定币的错觉，以及为什么份额上升并不总是看涨。",
+ "meta:twitter:title": "比特币主导地位（BTC.D）：它的含义以及何时会产生误导",
+ "meta:twitter:description": "比特币的主导地位从 2013 年的 93% 上升到 2018 年的 31%，再到 2025 年的 59%，这是稳定币的错觉，以及为什么份额上升并不总是看涨。"
+}
+
+LD = {
+ "Bitcoin dominance (BTC.D): what it means, and when it misleads": "比特币主导地位（BTC.D）：它的含义以及何时会产生误导",
+ "Bitcoin dominance from 93% in 2013 to 31% in 2018 and 59% in 2025, the stablecoin illusion, and why a rising share is not always bullish.": "比特币的主导地位从 2013 年的 93% 上升到 2018 年的 31%，再到 2025 年的 59%，这是稳定币的错觉，以及为什么份额上升并不总是看涨。",
+ "BitCycleLab operator": "BitCycleLab 运营者",
+ "https://www.bitcyclelab.com/en/guides/btc-dominance.html": "https://www.bitcyclelab.com/en/guides/btc-dominance.html",
+ "Guides": "指南"
+}

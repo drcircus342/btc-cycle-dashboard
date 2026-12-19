@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>比特币策略回测：DCA，获利了结，8 位专家 | BT Cycle</title>
+<meta name="description" content="比较了八种记录在案的比特币策略，以及针对您自己的买卖规则的 624 周回溯测试。通过链接分享您的策略。">
+<meta name="keywords" content="比特币策略、回测、Michael Saylor、Arthur Hayes、Benjamin Cowen、Willy Woo、Cathie Wood、Peter Brandt、Raoul Pal、PlanB">
+<meta name="author" content="Chiyong Kim | BT Cycle operator">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/zh/strategies.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/strategies.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/strategies.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/strategies.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/strategies.html">
+<link rel="alternate" hreflang="es" href="https://www.bitcyclelab.com/es/strategies.html">
+<link rel="alternate" hreflang="zh-CN" href="https://www.bitcyclelab.com/zh/strategies.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/strategies.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="比特币策略回测：DCA，获利了结，8 位专家 | BT Cycle">
+<meta property="og:description" content="比较了八种记录在案的比特币策略，以及针对您自己的买卖规则的 624 周回溯测试。通过链接分享您的策略。">
+<meta property="og:url" content="https://www.bitcyclelab.com/zh/strategies.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="比特币策略比较和回测器">
+<meta name="twitter:description" content="比较了八种记录在案的比特币策略，以及针对您自己的买卖规则的 624 周回溯测试。通过链接分享您的策略。">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.bitcyclelab.com/zh/#website",
+      "url": "https://www.bitcyclelab.com/zh/",
+      "name": "BT Cycle",
+      "inLanguage": "zh-CN",
+      "description": "免费的比特币周期仪表盘和计算器"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.bitcyclelab.com/zh/strategies.html#app",
+      "name": "比特币策略比较和回测器",
+      "url": "https://www.bitcyclelab.com/zh/strategies.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "zh-CN",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "比较八种公开记录的比特币投资策略，并根据 2015 年至 2026 年每周价格数据回测 DCA 和分阶段获利了结规则，返回总回报、复合年增长率和最大回撤。",
+      "featureList": [
+        "八种专家策略并列",
+        "DCA和阶段性获利回吐测试",
+        "总回报、复合年增长率和最大回撤",
+        "添加您自己的规则并共享链接"
+      ],
+      "author": {
+        "@id": "https://www.bitcyclelab.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.bitcyclelab.com/zh/#website"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.bitcyclelab.com/#person",
+      "name": "Chiyong Kim",
+      "alternateName": "Chiyong Kim",
+      "url": "https://www.bitcyclelab.com/zh/about.html",
+      "jobTitle": "BT Cycle 运营者"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/zh/strategies.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "比特币策略回测",
+          "item": "https://www.bitcyclelab.com/zh/strategies.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这些是购买建议吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。每张卡片都总结了公开记录的理念和经过公共来源验证的规则。该页面没有说明谁的策略表现最好，也没有说明现在该买什么。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "谁的回报最高？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "公开数据无法公平地比较它们：已实现的回报、持有期限、杠杆、税收和未披露的头寸都不同。此页面比较了再现性、数据要求和熊市行为。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "我应该复制 Saylor 结构吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "这是一种由可转换债券和优先股资助的公司财务结构，每股比特币只有在股票交易价格高于比特币净值时才会增长。 2026 年，该公司出售了一些比特币来支付股息和利息。个人借钱复制它会将利息成本转化为强制清算风险。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "我的策略存储在哪里？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "仅在此浏览器的本地存储中。它不会发送到服务器，并且在其他设备上不可见。共享链接将策略编码在 URL 中。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "回测结果可信吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "它们是将规则应用于过去的价格而不是未来的回报的结果。费用、税收和滑点为零，专家策略采用移动平均线和回撤规则进行近似。用它来进行相对比较。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/zh/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle<span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="主菜单">
+      <a href="/zh/">仪表盘</a>
+      <a href="/zh/bottom.html">底部</a>
+      <a href="/zh/peak.html">顶部</a>
+      <a href="/zh/halving.html">减半</a>
+      <a href="/zh/wallets.html">钱包</a>
+      <a href="/zh/altcoins.html">山寨币</a>
+      <a href="/zh/cashflow.html">现金流</a>
+      <a href="/zh/why-bitcoin.html">为什么选择比特币</a>
+      <a href="/zh/guides/">指南</a>
+      <a href="/zh/about.html">关于</a>
+      <a href="/contact.html">联系我们</a>
+    </nav>
+    <div class="lang-switch" aria-label="语言"><a href="https://www.bitcyclelab.com/strategies.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/strategies.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/strategies.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="https://www.bitcyclelab.com/ja/strategies.html" hreflang="ja" lang="ja" aria-label="日本語">JA</a><a href="https://www.bitcyclelab.com/es/strategies.html" hreflang="es" lang="es" aria-label="Español">ES</a><a href="https://www.bitcyclelab.com/zh/strategies.html" hreflang="zh-CN" lang="zh-CN" aria-label="中文" aria-current="true" class="is-active">ZH</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">比特币策略</span>
+      <h1>八种策略，<span class="hl">一位回测员</span></h1>
+      <p class="hero-lead">八位知名投资者关于买入、卖出和在亏损中幸存的实际说法——来自公共来源的总结，包括弱点。然后根据 624 周的真实比特币价格运行他们或您的规则。</p>
+      <div class="cf-hero-facts"><span class="cf-fact">8 位专家<strong>对比</strong></span><span class="cf-fact">624 周<strong>Bitstamp USD</strong></span><span class="cf-fact">自定义规则<strong>回测</strong></span><span class="cf-fact">分享链接<strong>?shared=</strong></span></div>
+    </div>
+  </section>
+
+  <section class="section" id="board">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01·董事会</span>
+          <h2>策略板</h2>
+          <p>按类型过滤，选择最多三个进行比较，或点击卡片以阅读完整规则。每张卡牌都遵循相同的顺序——买入规则、卖出和风险规则、指标、优势和劣势。</p>
+        </div>
+        <span class="badge" id="stBoardCount">8个策略</span>
+      </div>
+
+      <div class="st-toolbar">
+        <div class="st-filters" role="group" aria-label="策略类型过滤器">
+          <button class="st-filter is-active" type="button" data-filter="all" aria-pressed="true">全部<span class="n">8 个</span></button>
+          <button class="st-filter" type="button" data-filter="hodl" aria-pressed="false">长期增长<span class="n">2</span></button>
+          <button class="st-filter" type="button" data-filter="macro" aria-pressed="false">宏观流动性<span class="n">2</span></button>
+          <button class="st-filter" type="button" data-filter="onchain" aria-pressed="false">链上周期<span class="n">3</span></button>
+          <button class="st-filter" type="button" data-filter="chart" aria-pressed="false">图表与风险<span class="n">1</span></button>
+        </div>
+        <div class="st-toolbar-right">
+          <span class="st-toolbar-note" id="stFilterNote">显示全部<strong>8 种</strong>策略</span>
+          <div class="st-acc-btns">
+            <button class="st-acc-btn" id="stExpandAll" type="button">全部展开</button>
+            <button class="st-acc-btn" id="stCollapseAll" type="button">全部折叠</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="st-grid" id="stBoard">
+
+        <article class="st-card" id="saylor" data-source="expert" data-id="saylor" data-type="hodl" data-name="Michael Saylor" data-type-label="Long-term growth"
+                 data-freq="none" data-bear="holds a dollar reserve; sells small amounts if needed" data-level="low">
+          <header class="st-head">
+            <span class="st-avatar" aria-hidden="true">多发性硬化症</span>
+            <div class="st-id">
+              <h3>迈克尔·塞勒</h3>
+              <p class="st-org">Strategy（原 MicroStrategy）联合创始人兼董事长</p>
+              <div class="st-badges"><span class="badge">杠杆融资</span></div>
+            </div>
+            <span class="st-type">长期增长</span>
+          </header>
+          <p class="st-line">与其说这是一种交易策略，不如说是一种企业金库：在证券市场筹集资金并不断积累比特币。</p>
+          <div class="st-block" data-field="buy">
+            <h4>核心购买规则</h4>
+            <ul>
+              <li>将<strong>比特币视为主要资产</strong>；任何多余的现金都会投入其中。</li>
+              <li>当股票交易价格高于每股净比特币（ <strong>mNAV &gt; 1</strong> ）时，发行股票、可转换债券或购买比特币的优先股会增加每股比特币的价格。在 2026 年 11 月的投资者更新中，Saylor 引用<strong>约 1.3 倍的 mNAV</strong>作为 MSTR 到 BTC 掉期的门槛。</li>
+              <li>购买规模是由<strong>资本成本和稀释度</strong>决定的，而不是由价格指标决定的。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="sell">
+            <h4>销售和风险管理</h4>
+            <ul>
+              <li>“绝不出售”从来都不是正式政策。文件始终允许出于普通公司目的进行销售，董事会于 2026 年 6 月批准了一项<strong>比特币销售计划</strong>，为美元储备和股息提供资金，并回购证券（最多 1.25B 美元储备，最多 2B 美元回购）。</li>
+              <li>2026 年 5 月至 8 月期间售出约<strong>6,948 BTC（约合 4.3 亿美元）</strong> ；该公司到八月底恢复净买入。 2026 年 10 月 4 日的持有量为<strong>848,000 BTC</strong> ，总成本为 $63.97B（计算得出，平均约为 $75k）。</li>
+              <li>熊市反应是<strong>美元储备</strong>涵盖 12 个月以上的股息和利息（2025 年 12 月为 $1.44B，到 2026 年 5 月为 $900M），而不是出售。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="ind">
+            <h4>指标</h4>
+            <p>mNAV（股价 ÷ 每股净比特币）、每股比特币、持有量和平均成本、可转换期限和转换价格、优先股息率（STRC 12%）、美元储备。</p>
+          </div>
+          <div class="st-block is-pro" data-field="pro">
+            <h4>优势</h4>
+            <p>规模融资使其能够承受周期回撤，并以股权形式捕获对比特币敞口的需求。决策取决于资本成本，因此情绪几乎没有空间。</p>
+          </div>
+          <div class="st-block is-con" data-field="con">
+            <h4>需要注意的弱点</h4>
+            <p>杠杆和优先股股息在 2026 年经济低迷时期给现金带来压力，并导致了实际销售。 mNAV 低于 1 时，发行股票进行购买会被稀释，购买引擎也会停止运转。个人借钱复制这一行为会将利息转化为强制清算风险。</p>
+          </div>
+          <div class="st-foot">
+            <label class="st-pick"><input type="checkbox" data-compare="saylor" aria-label="添加 Michael Saylor 进行比较"><span>比较</span></label>
+            <a class="st-src" href="https://www.satoshiinstitute.com/case-study/strategy" target="_blank" rel="noopener noreferrer">来源·中本聪研究所案例研究（2026 年 10 月）</a>
+          </div>
+        </article>
+
+        <article class="st-card" id="hayes" data-source="expert" data-id="hayes" data-type="macro" data-name="Arthur Hayes" data-type-label="Macro liquidity"
+                 data-freq="high (quarterly)" data-bear="cuts leveraged proxies first when liquidity shrinks" data-level="low">
+          <header class="st-head">
+            <span class="st-avatar" aria-hidden="true">啊</span>
+            <div class="st-id">
+              <h3>阿瑟·海耶斯</h3>
+              <p class="st-org">Maelstrom 首席信息官 · BitMEX 前首席执行官</p>
+              <div class="st-badges"><span class="badge">美元流动性·日元套利</span></div>
+            </div>
+            <span class="st-type">宏观流动性</span>
+          </header>
+          <p class="st-line">在比特币价格图表之前关注美元流动性表。流动性越大，风险越大；流动性少，现金少。</p>
+          <div class="st-block" data-field="buy">
+            <h4>核心购买规则</h4>
+            <ul>
+              <li>当<strong>美元净流动性</strong>上升时，风险就会增加——美联储资产负债表、逆回购（RRP）、财政部普通账户（TGA）和票据发行。他将 2022 年第三季度比特币底部与 RRP 峰值联系起来。</li>
+              <li>日元套利平仓（日元走强）是一个避险信号。他在 2026 年 1 月的一篇文章中写道，只有在看到美联储<strong>干预日元和日本国债市场</strong>并扩大外币资产后，他才会购买更多比特币。</li>
+              <li>头寸规模取决于<strong>流动性冲动的大小</strong>（每季度数千亿美元），而不是价格。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="sell">
+            <h4>销售和风险管理</h4>
+            <ul>
+              <li>当 QT、TGA 上升或账单付款耗尽流动性或日元飙升时，首先削减<strong>杠杆代理（MSTR、Metaplanet）</strong> 。他透露在 2026 年 1 月日元走势之前平仓了这两个多头头寸。</li>
+              <li>在周期后期根据季节性筹集现金（第一季度后风险降低）。</li>
+              <li>对于个人来说，同一方向的斑点和小尺寸胜过代理。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="ind">
+            <h4>指标</h4>
+            <p>美联储资产、RRP、TGA、票据发行、美元/日元、日本国债收益率、全球美元流动性。</p>
+          </div>
+          <div class="st-block is-pro" data-field="pro">
+            <h4>优势</h4>
+            <p>擅长尽早大幅削减资金并快速反映宏观变化。衍生品和代理市场的高技能。</p>
+          </div>
+          <div class="st-block is-con" data-field="con">
+            <h4>需要注意的弱点</h4>
+            <p>流动性的解释经常发生变化，他修改了自己的论文。你必须每周跟踪 RRP 和 TGA，杠杆代理损失很多。不可控变量（人民币、日本央行）可能会推翻结论。</p>
+          </div>
+          <div class="st-foot">
+            <label class="st-pick"><input type="checkbox" data-compare="hayes" aria-label="添加 Arthur Hayes 进行比较"><span>比较</span></label>
+            <a class="st-src" href="https://cryptohayes.substack.com/p/woomph" target="_blank" rel="noopener noreferrer">来源·《加密货币交易者文摘》“Woomph”（2026 年 1 月）等</a>
+          </div>
+        </article>
+
+        <article class="st-card" id="cowen" data-source="expert" data-id="cowen" data-type="onchain" data-name="Benjamin Cowen" data-type-label="On-chain cycle"
+                 data-freq="low (1–3 times a year)" data-bear="accumulates in stages below risk 0.2" data-level="high">
+          <header class="st-head">
+            <span class="st-avatar" aria-hidden="true">公元前</span>
+            <div class="st-id">
+              <h3>本杰明·考恩</h3>
+              <p class="st-org">进入加密世界</p>
+              <div class="st-badges"><span class="badge">风险指标 0–1</span></div>
+            </div>
+            <span class="st-type">链上周期</span>
+          </header>
+          <p class="st-line">将比特币的风险从 0 到 1 进行评分：低买高卖，中间不采取任何行动。</p>
+          <div class="st-block" data-field="buy">
+            <h4>核心购买规则</h4>
+            <ul>
+              <li><strong>风险 0–0.2</strong> ：积极积累。一次性购买或分阶段购买都可以。</li>
+              <li>将 DCA 启动<strong>到 0.4 以下</strong>，并将大小增加到 0.2 以下。</li>
+              <li>如果您在大幅反弹后入场，即使风险较高，也应从小额 DCA 开始，然后随着时间的推移降低买入范围。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="sell">
+            <h4>销售和风险管理</h4>
+            <ul>
+              <li><strong>风险0.8-1</strong> ：阶段性获利了结。从历史上看，6-12 个月内，70-90% 的资金回撤都遵循该区域。</li>
+              <li><strong>0.4–0.6 是一个“灰色地带”</strong> ：既不买也不卖，以避免流失和税收。</li>
+              <li>对于山寨币来说，当 BTC 的主导地位上升时，就会转向比特币。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="ind">
+            <h4>指标</h4>
+            <p>比特币风险指标（公允价值回归区间为 0-1）、BTC 主导地位、USDT 主导地位、黄金、200 周 MA。</p>
+          </div>
+          <div class="st-block is-pro" data-field="pro">
+            <h4>优势</h4>
+            <p>简单的规则几乎没有留下情绪的空间，并预先决定何时在熊市中买入。对于初学者来说最简单的结构。</p>
+          </div>
+          <div class="st-block is-con" data-field="con">
+            <h4>需要注意的弱点</h4>
+            <p>如果顶部形成低于 0.8（如 2025 年 10 月），则永远不会触发卖出信号。每个周期0.2的时间都不同，因此等待的成本很高。该公式不公开，因此很难复制。</p>
+          </div>
+          <div class="st-foot">
+            <label class="st-pick"><input type="checkbox" data-compare="cowen" aria-label="添加本杰明·考恩进行比较"><span>比较</span></label>
+            <a class="st-src" href="https://help.intothecryptoverse.com/support/solutions/articles/69000702272-what-content-does-the-premium-list-provide-" target="_blank" rel="noopener noreferrer">来源·走进加密世界风险指标指南</a>
+          </div>
+        </article>
+
+        <article class="st-card" id="woo" data-source="expert" data-id="woo" data-type="onchain" data-name="Willy Woo" data-type-label="On-chain flows"
+                 data-freq="medium (monthly)" data-bear="reduces size after capital inflow slows" data-level="medium">
+          <header class="st-head">
+            <span class="st-avatar" aria-hidden="true">WW</span>
+            <div class="st-id">
+              <h3>胡威利</h3>
+              <p class="st-org">链上分析师·Woocharts</p>
+              <div class="st-badges"><span class="badge">NVT·SOPR·资本流动</span></div>
+            </div>
+            <span class="st-type">链上周期</span>
+          </header>
+          <p class="st-line">价格就是结果；原因是资本进入链上。当资金流入转向时，反弹也会发生。</p>
+          <div class="st-block" data-field="buy">
+            <h4>核心购买规则</h4>
+            <ul>
+              <li>当链上<strong>本地资本流入</strong>增加且微观结构信号一致时看涨。</li>
+              <li>在牛市调整中， <strong>SOPR 重置至 1.0 附近</strong>是买入机会。</li>
+              <li><strong>NVT 信号低于 45</strong> （超卖），CVDD 和 200 周均线是底部候选。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="sell">
+            <h4>销售和风险管理</h4>
+            <ul>
+              <li><strong>SOPR 高</strong>意味着获利盘占主导地位，调整风险正在上升。</li>
+              <li><strong>NVT信号高于150</strong>为过热； Top Cap 附近是周期顶部候选者。</li>
+              <li>当资金流入停滞或与微观结构不一致时，价格将由清算而非趋势决定——减少。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="ind">
+            <h4>指标</h4>
+            <p>NVT 和 NVT 信号、SOPR、投资者 VWAP、投机、紧急性、CVDD、顶帽、流入帽。</p>
+          </div>
+          <div class="st-block is-pro" data-field="pro">
+            <h4>优势</h4>
+            <p>读取资本流动而不是价格，这在周期转变时很强大；大多数指标都是免费发布的。</p>
+          </div>
+          <div class="st-block is-con" data-field="con">
+            <h4>需要注意的弱点</h4>
+            <p>交易所内转账和 ETF 或期货流量并未清晰地显示在链上。微观结构嘈杂，大部分核心数据已转移到付费平台。</p>
+          </div>
+          <div class="st-foot">
+            <label class="st-pick"><input type="checkbox" data-compare="woo" aria-label="添加 Willy Woo 进行比较"><span>比较</span></label>
+            <a class="st-src" href="https://willywoo.substack.com/p/our-models" target="_blank" rel="noopener noreferrer">来源 · Willy Woo“我们的模特” · woobull NVT 文章</a>
+          </div>
+        </article>
+
+        <article class="st-card" id="wood" data-source="expert" data-id="wood" data-type="hodl" data-name="Cathie Wood" data-type-label="Long-term growth"
+                 data-freq="none (quarterly review)" data-bear="re-checks the thesis and holds" data-level="high">
+          <header class="st-head">
+            <span class="st-avatar" aria-hidden="true">连续波</span>
+            <div class="st-id">
+              <h3>凯西·伍德</h3>
+              <p class="st-org">ARK 投资首席执行官兼首席信息官</p>
+              <div class="st-badges"><span class="badge">TAM·采用曲线</span></div>
+            </div>
+            <span class="st-type">长期增长</span>
+          </header>
+          <p class="st-line">对采用而非价格的预测：到 2030 年将有多少机构、企业和主权资本到达。</p>
+          <div class="st-block" data-field="buy">
+            <h4>核心购买规则</h4>
+            <ul>
+              <li>假设<strong>持有期超过 5 年</strong>，并每个季度审查采用指标（ETF 和企业持股）是否跟踪目标路径。</li>
+              <li>2025 年 4 月的 2030 年目标：<strong>熊市 30 万美元，基础 71 万美元，牛市 150 万美元</strong>，由六个资本池（机构 ETF、数字黄金、新兴市场储值、主权储备、企业国库券、链上金融）× 渗透率组成。</li>
+              <li>在“Big Ideas 2026”（1 月）中，ARK 预计 2030 年比特币市值约为<strong>16 万亿美元</strong>（每个 BTC 约 76 万美元）。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="sell">
+            <h4>销售和风险管理</h4>
+            <ul>
+              <li>没有短期或中期目标。相反，<strong>当假设发生变化时，目标就会被修改</strong>； 2025 年 11 月，由于新兴市场稳定币的竞争，牛市预期被削减了 30 万美元。</li>
+              <li>熊市反应是<strong>重新审视论文</strong>，而不是抛售。</li>
+              <li>在投资组合中，设置最大比特币权重，并在大幅反弹后部分重新平衡。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="ind">
+            <h4>指标</h4>
+            <p>现货ETF 净流入和持有量、企业比特币持有量、L2 和闪电网络使用情况、数字黄金市场规模、波动趋势。</p>
+          </div>
+          <div class="st-block is-pro" data-field="pro">
+            <h4>优势</h4>
+            <p>通过数据跟踪结构采用情况，因此该框架能够承受回撤，并将比特币与任何其他资产类别进行比较。</p>
+          </div>
+          <div class="st-block is-con" data-field="con">
+            <h4>需要注意的弱点</h4>
+            <p>对市场规模和渗透率假设敏感——一项变化就会使目标发生很大变化。五年的期限对于周期交易来说毫无用处，稳定币的蚕食已经迫使我们做出调整。</p>
+          </div>
+          <div class="st-foot">
+            <label class="st-pick"><input type="checkbox" data-compare="wood" aria-label="添加 Cathie Wood 进行比较"><span>比较</span></label>
+            <a class="st-src" href="https://www.ark-invest.com/articles/valuation-models/arks-bitcoin-price-target-2030" target="_blank" rel="noopener noreferrer">来源·ARK 2030 比特币目标（2025 年 4 月）·2026 年大创意</a>
+          </div>
+        </article>
+
+        <article class="st-card" id="brandt" data-source="expert" data-id="brandt" data-type="chart" data-name="Peter Brandt" data-type-label="Chart &amp; risk"
+                 data-freq="medium (weekly)" data-bear="cash on a parabolic break or stop hit" data-level="medium">
+          <header class="st-head">
+            <span class="st-avatar" aria-hidden="true">PB</span>
+            <div class="st-id">
+              <h3>彼得·勃兰特</h3>
+              <p class="st-org">因子交易·40多年图表师</p>
+              <div class="st-badges"><span class="badge">经典图表·止损</span></div>
+            </div>
+            <span class="st-type">图表与风险</span>
+          </header>
+          <p class="st-line">阅读具有百年历史规则的图表，并在进入之前决定从哪里退出。</p>
+          <div class="st-block" data-field="buy">
+            <h4>核心购买规则</h4>
+            <ul>
+              <li>输入每日和每周图表上<strong>已完成的经典形态</strong>：矩形和杯柄突破、反向头肩形、成功重新测试的趋势线突破。</li>
+              <li><strong>抛物线</strong>突破其上方趋势线预示着加速阶段。他将 2017 年比特币图表分为六个这样的阶段。</li>
+              <li>从确认时的预期仓位的<strong>20%</strong>开始，并随着仓位的增加而添加。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="sell">
+            <h4>销售和风险管理</h4>
+            <ul>
+              <li><strong>抛物线下线的突破</strong>结束了趋势。从历史上看，此类突破之后会出现 80% ± 5% 的回调。</li>
+              <li>止损位于<strong>最近的形态低点</strong>，并在入场前设定。没有停留，就没有交易。</li>
+              <li>忽略 1-10 分钟图表；从每日和每周收盘开始工作。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="ind">
+            <h4>指标</h4>
+            <p>抛物线和趋势线、头肩顶和扩展形态、矩形和三角形、阶梯式高点和低点、每周收盘价。</p>
+          </div>
+          <div class="st-block is-pro" data-field="pro">
+            <h4>优势</h4>
+            <p>明确的止损规则可以避免巨大的损失，同样的规则适用于任何市场。</p>
+          </div>
+          <div class="st-block is-con" data-field="con">
+            <h4>需要注意的弱点</h4>
+            <p>模式解读是主观的——事后绘制，一切都合适。 2026 年，顶部扩大和头肩顶情景失效。忽视链上和宏观数据可能会错过重大周期转折。</p>
+          </div>
+          <div class="st-foot">
+            <label class="st-pick"><input type="checkbox" data-compare="brandt" aria-label="添加彼得·勃兰特进行比较"><span>比较</span></label>
+            <a class="st-src" href="https://brandtp.substack.com/p/the-parabolic-profile-of-the-current" target="_blank" rel="noopener noreferrer">资料来源·Peter Brandt，抛物线轮廓（2024 年 11 月）等</a>
+          </div>
+        </article>
+
+        <article class="st-card" id="pal" data-source="expert" data-id="pal" data-type="macro" data-name="Raoul Pal" data-type-label="Macro liquidity"
+                 data-freq="low (quarterly)" data-bear="rotates to cash and bonds as liquidity slows" data-level="low">
+          <header class="st-head">
+            <span class="st-avatar" aria-hidden="true">RP</span>
+            <div class="st-id">
+              <h3>拉乌尔·帕尔</h3>
+              <p class="st-org">真视·GMI 联合创始人</p>
+              <div class="st-badges"><span class="badge">一切代码</span></div>
+            </div>
+            <span class="st-type">宏观流动性</span>
+          </header>
+          <p class="st-line">金融状况→流动性→ISM，按此顺序，展望未来九个月来设定资产权重。</p>
+          <div class="st-block" data-field="buy">
+            <h4>核心购买规则</h4>
+            <ul>
+              <li>当<strong>金融状况改善 → 全球流动性上升 → ISM 出现时</strong>，风险就会增加（比特币、纳斯达克）。 “The Everything Code”的条件是流动性领先 ISM 3 个月，领先 ISM 9 个月，流动性领先 ISM 6 个月。</li>
+              <li>用<strong>债务再融资周期</strong>解释周期长度（2008 年之后 4 年，2022 年之后 5.4 年），并预计到期期限将在 2026 年末达到流动性峰值。</li>
+              <li>比特币与全球流动性的相关性约为<strong>90%</strong> 。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="sell">
+            <h4>销售和风险管理</h4>
+            <ul>
+              <li>当流动性增长回滚且形势收紧时，转向<strong>现金和债券</strong>； ISM 接近 60 也是一个风险降低区域。</li>
+              <li>熊市的反应是<strong>资产配置</strong>，而不是选股：削减总风险预算。</li>
+              <li>将比特币视为一颗<strong>卫星</strong>，其重量随着流动性制度而变化。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="ind">
+            <h4>指标</h4>
+            <p>GMI 总流动性（全球 M2 加央行净流动性）、金融状况指数、ISM、美元、利率、大宗商品、债务期限概况。</p>
+          </div>
+          <div class="st-block is-pro" data-field="pro">
+            <h4>优势</h4>
+            <p>一种适用于股票、债券、黄金和比特币的框架，可直接影响配置决策，并且擅长提前识别主要周期的高点和低点。</p>
+          </div>
+          <div class="st-block is-con" data-field="con">
+            <h4>需要注意的弱点</h4>
+            <p>流动性的定义和峰值的时间不断变化（2025 → 2026）。重复的“即将爆炸”呼叫的等待成本很高，而 GMI 等核心数据是付费订阅的。</p>
+          </div>
+          <div class="st-foot">
+            <label class="st-pick"><input type="checkbox" data-compare="pal" aria-label="添加 Raoul Pal 进行比较"><span>比较</span></label>
+            <a class="st-src" href="https://raoulpal.com/the-everything-code/" target="_blank" rel="noopener noreferrer">来源·Raoul Pal“一切代码”（2026 年 11 月）</a>
+          </div>
+        </article>
+
+        <article class="st-card" id="planb" data-source="expert" data-id="planb" data-type="onchain" data-name="PlanB" data-type-label="On-chain cycle"
+                 data-freq="low (1–2 times a year)" data-bear="buys in stages at the 200W MA and realized price" data-level="medium">
+          <header class="st-head">
+            <span class="st-avatar" aria-hidden="true">PB</span>
+            <div class="st-id">
+              <h3>B计划</h3>
+              <p class="st-org">Stock-to-Flow模型作者·匿名分析师</p>
+              <div class="st-badges"><span class="badge">库存到流量</span></div>
+            </div>
+            <span class="st-type">链上周期</span>
+          </header>
+          <p class="st-line">将减少的减半供应量与 200 周移动平均线和已实现价格结合起来作为底线。</p>
+          <div class="st-block" data-field="buy">
+            <h4>核心购买规则</h4>
+            <ul>
+              <li>将<strong>已实现价格和 200 周移动平均</strong>线视为阶段性买入区域。 2026 年 2 月，他将典型底部定为 50-60,000 美元（200W MA 58,000 美元，当时的实现价格为 55,000 美元），最坏情况为 25,000 美元。</li>
+              <li>使用<strong>每月 RSI 低点</strong>和<strong>挖矿难度上升</strong>作为确认； 2026 年 9 月，他表示难度比 S2F 或幂律更可靠。</li>
+              <li>S2F 2024-2028 周期平均值约为<strong>50 万美元</strong>，这是一个“价值信号”，而不是价格目标。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="sell">
+            <h4>销售和风险管理</h4>
+            <ul>
+              <li>当价格远高于 S2F 区间、月度 RSI 过热或周期平均溢价较大时，分阶段出售。</li>
+              <li>坚持自己的前提——<strong>周期平均值，而不是计时工具</strong>——并且不会尝试选择峰值日期。</li>
+              <li>他描述了2026年的去杠杆阶段，并表示要等待困难上升。</li>
+            </ul>
+          </div>
+          <div class="st-block" data-field="ind">
+            <h4>指标</h4>
+            <p>S2F和S2FX、200周MA、2年实现价格、每月RSI、挖矿难度和生产成本。</p>
+          </div>
+          <div class="st-block is-pro" data-field="pro">
+            <h4>优势</h4>
+            <p>清晰的供应冲击轴和长期区间给出了简单的规则和目标范围。</p>
+          </div>
+          <div class="st-block is-con" data-field="con">
+            <h4>需要注意的弱点</h4>
+            <p>2021 年和 2025 年的峰值远远低于该模型，损害了其可信度。供应量回归市值被批评为虚假相关性，而作者本人已将重点转向难度和移动平均线。</p>
+          </div>
+          <div class="st-foot">
+            <label class="st-pick"><input type="checkbox" data-compare="planb" aria-label="将 PlanB 添加到比较中"><span>比较</span></label>
+            <a class="st-src" href="https://charts.bitbo.io/sf-rsi-ma-rp/" target="_blank" rel="noopener noreferrer">资料来源 · PlanB S2F / 200W MA / 已实现价格图表 · 2026 年情景覆盖</a>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="st-acc-note"><strong>如何解读董事会</strong>——所有八个人都先决定<strong>何时卖出以及他们错在哪里，</strong>然后再决定何时买入。弱点是为了显示你所承担的风险，而不是为了得分。来源日期为 2026 年 12 月，可能会随后续评论而更改。另请参阅<a href="/zh/guides/profit-taking-playbook.html">3 阶段获利了结策略</a>和<a href="/zh/guides/dca-vs-dip-buying.html">DCA 与崩盘买入</a>。</div>
+    </div>
+  </section>
+
+  <section class="section" id="cycle-context">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01b · 复制之前</span>
+          <h2>这个周期的情况——2026 年 12 月</h2>
+          <p>此页面上的每条规则都是在不同的市场编写的。在测试或复制之前，请检查它今天会遇到的数字。</p>
+        </div>
+        <span class="badge badge-btc">2026 年 12 月 15 日关闭</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data prose">
+          <caption class="visually-hidden">截至 2026 年 12 月 15 日的周期参考点和指标值</caption>
+          <thead>
+            <tr><th scope="col">措施</th><th scope="col">价值</th><th scope="col">为什么它对战略很重要</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>周期高点</td><td>$126,080（2025 年 10 月 6 日）</td><td>现在衡量每条规则的回撤</td></tr>
+            <tr><td>迄今为止周期低点</td><td>$40,832（2026 年 12 月 5 日）</td><td>距高点 425 天内 -67.6%</td></tr>
+            <tr><td>价格</td><td>$44,323</td><td>距高点 -64.8%，距低点约 8%</td></tr>
+            <tr><td>200周MA</td><td>68,632 美元（价格 0.65 倍）</td><td>要求价格高于长期平均线的趋势规则已被取消</td></tr>
+            <tr><td>MVRV Z分数</td><td>-0.21（MVRV 0.88）</td><td>低于零——考虑分阶段购买的周期波动带</td></tr>
+            <tr><td>Puell多重</td><td>0.60（2026 年 12 月 8 日）</td><td>高于0.5投降线</td></tr>
+          </tbody>
+        </table>
+        <div class="table-note">CoinMetrics 每日关闭，每六个小时刷新一次。上述数值是 2026 年 12 月 15 日收盘价的快照，而非实时数据。</div>
+      </div>
+
+      <div class="callout callout-accent">
+        <h3>这对八人意味着什么</h3>
+        <p>等待信号重置的规则——Cowen 的 0 比 1 风险评分回落至买入区域、Woo 的链上资金流入回升、Brandt 的图表退出——是在周期低点附近有话要说的规则。按计划购买的规则，例如 Saylor 的国库积累或普通 DCA，根本不关心水平，只关心时间。 PlanB 的供应下限减半和 Pal 的财务状况序列回答了一个不同的问题：供应和流动性（而不是价格）是否决定了下一步。这是每条规则的属性，而不是建议——这里没有任何内容告诉你最低点是什么。</p>
+      </div>
+
+      <h3 class="mt-2">复制任何内容之前要问的五个问题</h3>
+      <ol>
+        <li><strong>最严重的回撤是多少？我能承受吗？</strong>如果您以 -40% 的价格出售，则以 -80% 回撤返回倍数的规则不可用。</li>
+        <li><strong>它进行了多少笔交易？</strong>十一年里十一次参赛与每月一次参赛是不同的工作。</li>
+        <li><strong>需要哪个方向？</strong>仅上升趋势、仅下降趋势还是方向不可知？</li>
+        <li><strong>什么是退出，什么证明规则是错误的？</strong>该板上的每条规则都有明确的退出。如果你不能用一句话来表达你的想法，那么你就没有一个。</li>
+        <li><strong>还开着吗？</strong>动作前检查模拟器当前状态；其中一些规则已经兑现了几个月。</li>
+      </ol>
+      <p class="small muted mb-0">趋势规则的长期证据——2015 年开始、最终值、最大回撤和获胜率——位于<a href="/zh/halving.html#sim">减半周期模拟器</a>上，该模拟器使用相同的每周数据并陈述其假设。</p>
+    </div>
+  </section>
+
+  <section class="section" id="compare">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02·并肩</span>
+          <h2>并排比较</h2>
+          <p>拿起最多三张卡片，相同的字段会在下面排列。</p>
+        </div>
+        <div class="pk-inline-btns">
+          <span class="badge" id="stCmpCount">0 / 3</span>
+          <button class="btn btn-sm btn-ghost" id="stCmpClear" type="button">清晰对比</button>
+        </div>
+      </div>
+
+      <div class="st-cmp-empty" id="stCmpEmpty"><strong>尚未选择策略。</strong><br>按两到三张卡上的<strong>比较</strong>，查看它们的买入规则和卖出规则逐行有何不同。</div>
+
+      <div class="st-cmp-scroll" id="stCmpWrap" hidden>
+        <div class="st-cmp" id="stCmp"><!-- rendered by strategies.js --></div>
+      </div>
+      <p class="st-hint" id="stCmpHint">向侧面滑动即可查看全部三个→</p>
+    </div>
+  </section>
+
+  <section class="section" id="backtest">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">03·回测模拟器</span>
+          <h2>实际价格回测</h2>
+          <p>从 2015 年 1 月到本周，六种策略加上您自己在真实比特币上的运行每周都会以<strong>相同的时期和相同的资金</strong>收盘。结果是过去的事实，而不是未来的回报。</p>
+          <p class="small muted mt-1 mb-0">在这八个人中，只有 Saylor、Hayes、Cowen、PlanB 和 Brandt 可以转化为价格或移动平均规则，因此他们是模拟器中的五位专家。 Wood、Pal 和 Woo 仅在棋盘上进行比较。</p>
+        </div>
+        <span class="badge badge-btc" id="btDataBadge">加载价格数据</span>
+      </div>
+
+      <div class="bt-kpis" id="btKpis" aria-label="最后日期的市场指标"><!-- backtest.js --></div>
+
+      <div class="card bt-setup">
+        <div class="bt-setup-grid">
+          <div class="field">
+            <label for="btPreset">时期</label>
+            <select class="select" id="btPreset">
+              <option value="all">全期（2015.01-）</option>
+              <option value="y1">过去 12 个月</option>
+              <option value="bear2022">从2022年熊市低点开始（2022.11-）</option>
+              <option value="cycle2020">2020减半周期起（2020.05-）</option>
+              <option value="peak2017">从2017年峰值开始（2017.12-）</option>
+              <option value="custom">定制范围</option>
+            </select>
+          </div>
+          <div class="field bt-range" id="btRangeFields" hidden>
+            <label for="btStart">定制范围（月）</label>
+            <div class="bt-range-row"><input class="input" id="btStart" type="month" aria-label="开始月份"><span class="bt-range-tilde" aria-hidden="true">–</span><input class="input" id="btEnd" type="month" aria-label="结束月份"></div>
+          </div>
+          <div class="field">
+            <label for="btInitial">初始一次性付款（美元）</label>
+            <input class="input" id="btInitial" type="text" inputmode="numeric" value="10,000">
+          </div>
+          <div class="field">
+            <label for="btMonthly">每月供款（美元）</label>
+            <input class="input" id="btMonthly" type="text" inputmode="numeric" value="500">
+          </div>
+        </div>
+        <p class="help" id="btMoneyHelp">初始一次性付款在第一个月内支付；每月供款从下个月开始。等待信号的资金是现金，没有利息。所有金额均以美元为单位。</p>
+
+        <div class="bt-custom" id="btCustomBox">
+          <div class="bt-custom-head">
+            <label class="bt-check"><input type="checkbox" id="btCustomInclude" checked><span>包括我的策略</span></label>
+            <span class="badge" id="btCustomName">我的策略</span>
+          </div>
+          <div class="bt-custom-grid">
+            <div class="field">
+              <label for="btBuyMode">购买规则</label>
+              <select class="select" id="btBuyMode">
+                <option value="always">永远积累（每月购买）</option>
+                <option value="dd" selected>仅距历史最高点 -X%</option>
+                <option value="ma">仅在 X× 200 周移动平均线或以下</option>
+              </select>
+            </div>
+            <div class="field bt-val" id="btBuyValField">
+              <label for="btBuyVal">购买门槛</label>
+              <div class="slider-row">
+                <input type="range" id="btBuyRange" min="5" max="90" step="5" value="30" aria-label="购买阈值滑块">
+                <input class="input" id="btBuyVal" type="number" min="5" max="90" step="5" value="30">
+              </div>
+              <p class="help" id="btBuyHelp">仅在距历史高点 -30% 或更高的位置买入所有现金。</p>
+            </div>
+            <div class="field">
+              <label for="btSellMode">销售和风险规则</label>
+              <select class="select" id="btSellMode">
+                <option value="none">永不出售（HODL）</option>
+                <option value="target">每月销售 20%，总回报率为 +X%</option>
+                <option value="ma">每月在 X× 200 周 MA 处卖出 25%</option>
+                <option value="trail" selected>追踪止损位于距最高点 -X% 的位置</option>
+              </select>
+            </div>
+            <div class="field bt-val" id="btSellValField">
+              <label for="btSellVal">卖出门槛</label>
+              <div class="slider-row">
+                <input type="range" id="btSellRange" min="5" max="90" step="5" value="20" aria-label="销售阈值滑块">
+                <input class="input" id="btSellVal" type="number" min="5" max="90" step="5" value="20">
+              </div>
+              <p class="help" id="btSellHelp">从头寸高点以 -20% 的价格卖出所有东西，然后在再次满足买入规则时重新入场。</p>
+            </div>
+          </div>
+          <p class="help" id="btCustomNote" hidden></p>
+        </div>
+      </div>
+
+      <div class="card bt-chart-card">
+        <div class="bt-chart-head">
+          <div>
+            <h3>累计回报</h3>
+            <p class="small muted" id="btRangeSummary">计算期间...</p>
+          </div>
+          <div class="bt-chart-tools">
+            <div class="seg bt-scale" role="radiogroup" aria-label="图表垂直比例">
+              <label><input type="radio" name="btScale" value="linear" checked><span>线性</span></label>
+              <label><input type="radio" name="btScale" value="log"><span>日志</span></label>
+            </div>
+            <div class="bt-legend" id="btLegend" aria-label="在图表上显示"><!-- backtest.js --></div>
+          </div>
+        </div>
+        <div class="bt-chart-wrap" id="btChartWrap">
+          <div class="chart-box bt-chart" id="btChartBox"><!-- SVG --></div>
+          <div class="bt-tip" id="btTip" hidden role="status" aria-live="polite"></div>
+        </div>
+        <p class="help">使用复选框选择显示哪些策略。当回报差异很大时，对<strong>数刻度的</strong>读数更好。将鼠标悬停在图表上即可查看每个策略当月的回报。</p>
+      </div>
+
+      <div class="table-wrap bt-table-wrap">
+        <table class="data bt-table">
+          <caption class="visually-hidden">总投资、最终价值、利润、总回报、复合年增长率、策略回撤、现金权重和按策略划分的交易数量</caption>
+          <thead>
+            <tr>
+              <th scope="col">策略·近似规则</th>
+              <th scope="col">投资</th>
+              <th scope="col">最终值</th>
+              <th scope="col">利润</th>
+              <th scope="col">总回报</th>
+              <th scope="col">复合年增长率</th>
+              <th scope="col">策略MDD</th>
+              <th scope="col">现金重量</th>
+              <th scope="col">交易（买/卖）</th>
+            </tr>
+          </thead>
+          <tbody id="btRows"><tr><td colspan="9" class="bt-error">正在计算...</td></tr></tbody>
+        </table>
+        <div class="table-note" id="btTableNote">正在加载价格数据。</div>
+      </div>
+      <p class="table-hint">向侧面滑动即可查看每一列→</p>
+
+      <!-- SNS share bar (Instagram 1:1 · wide · Threads · Facebook) -->
+      <div class="sns-share" data-sns="strategies"></div>
+
+      <div class="grid grid-2 mt-2">
+        <div class="card card-quiet">
+          <h3>模拟假设</h3>
+          <ul class="bt-assume">
+            <li><strong>价格</strong>— Bitstamp BTC/USD 每日K线分为每周（周一至周日，UTC）收盘价。真实数据通过<span id="btLastDate">-</span> .</li>
+            <li><strong>货币</strong>— 此页面仅显示美元。没有外汇兑换。</li>
+            <li><strong>时机</strong>——每月一个决定和订单，在该月的第一个每周收盘时。没有盘中或部分成交。</li>
+            <li><strong>成本</strong>——交易费用、滑点和税收为零。实际回报率较低。</li>
+            <li><strong>现金</strong>——等待现金不会产生利息，这会对持有现金的策略造成不利影响。</li>
+            <li><strong>CAGR——</strong>即使在较短的窗口内也按年计算，因此它在几个月内波动剧烈。</li>
+          </ul>
+        </div>
+        <div class="card card-quiet">
+          <h3>专家策略是如何近似的</h3>
+          <ul class="bt-assume">
+            <li><strong>Saylor 式</strong>——个人无法复制发行，因此只保留“提款时多买，不卖”。</li>
+            <li><strong>Cowen 式</strong>— 未发布的风险指标近似于 200 周 MA 和回撤带。</li>
+            <li><strong>PlanB 式</strong>— 200 周 MA 和减半时钟取代了 S2F 目标。</li>
+            <li><strong>布兰特式</strong>——形态解读是主观的，因此 50 周均线突破和 -20% 追踪止损就可以作为参考。</li>
+            <li><strong>Hayes/Pal 风格</strong>——没有流动性或 ISM 数据，只有高于 50 周均线的风险依然存在。</li>
+          </ul>
+          <p class="small muted mt-2 mb-0">这些数字是<strong>参考模拟，通过价格、移动平均线和回撤规则来近似公共理念</strong>。它们与任何基金或个人的实际回报不同。</p>
+        </div>
+      </div>
+
+      <p class="bt-src">数据： <a href="https://www.bitstamp.net/api/v2/ohlc/btcusd/" target="_blank" rel="noopener noreferrer">Bitstamp BTC/USD 每日K线图</a>· 最后日期<strong id="btLastDate2">—</strong> · 200 周 MA 是最近 200 周收盘价的简单平均值。</p>
+    </div>
+  </section>
+
+  <section class="section" id="formula">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">公式与阅读</span>
+          <h2>回报率、CAGR 和 MDD 是如何计算的</h2>
+          <p>表后面的算术，先用一个简单的例子。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>① 公式</h3>
+          <p class="small muted mb-0">总回报</p>
+          <p class="mono small">(最终价值 ÷ 投资总额 − 1) × 100</p>
+          <p class="small muted mb-0">复合年增长率 (CAGR)</p>
+          <p class="mono small">（最终价值 ÷ 总投资）^(365 ÷ 天) − 1</p>
+          <p class="small muted mb-0">策略最大回撤</p>
+          <p class="mono small mb-0">（最低单位值 ÷ 前一峰值 − 1）× 100</p>
+        </div>
+
+        <div class="card">
+          <h3>② 实施例（假设）</h3>
+          <div class="kv">2015年1月<span>初始资本</span><span>10,000美元</span></div>
+          <div class="kv"><span>10 年后价值</span><span>$19,000</span></div>
+          <div class="kv"><span>总回报</span><span>+90%</span></div>
+          <div class="kv"><span>复合年增长率</span><span>1.9^(1/10) − 1 ≈ +6.6%</span></div>
+          <div class="kv"><span>MDD 示例</span><span>单位值 100 → 150 → 60 = −60%</span></div>
+          <p class="small muted mt-2 mb-0">上述实际策略不断增加资金，因此“总投资”是每次贡献的总和。</p>
+        </div>
+
+        <div class="card">
+          <h3>③ 读数出错的地方</h3>
+          <ul class="small muted">
+            <li><strong>CAGR 是年化数字。</strong>在不到一年的时间内，单个峰值就会剧烈波动。</li>
+            <li><strong>DCA 回撤并不是您的损失。</strong>它是根据单位价值来衡量的，同时捐款不断到达。</li>
+            <li><strong>费用、税金和滑点均设置为零。</strong>实际回报率较低。</li>
+            <li><strong>专家策略是近似值。</strong> S2F 或私人风险指标被价格规则取代。</li>
+            <li><strong>一个样本：2015-2026 年。</strong>这是一个强劲的上升趋势，并不能确定未来十年的情况。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout mt-2">
+        <h3>下一个工具和指南</h3>
+        <p>设置规则后，检查周期在哪里：<a href="/zh/bottom.html">底部相似性仪表盘</a>和<a href="/zh/peak.html">峰值过热仪表盘</a>得分相同的指标。一次付清与DCA的比较在<a href="/zh/guides/dca-vs-lump-sum.html">DCA指南</a>中，卖出规则在<a href="/zh/guides/profit-taking-playbook.html">阶段性获利了结指南</a>中。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="summary">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">04 · 概览</span>
+          <h2>对照表</h2>
+          <p>交易频率、熊市反应和初学者适合度在一个范围内。</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data st-summary">
+          <caption class="visually-hidden">八种专家策略按特征、交易频率、熊市反应、关键指标和初学者适合性进行比较</caption>
+          <thead>
+            <tr>
+              <th scope="col">战略</th>
+              <th scope="col">特点</th>
+              <th scope="col">交易频率</th>
+              <th scope="col">熊市反应</th>
+              <th scope="col">关键指标</th>
+              <th scope="col">适合初学者</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>迈克尔·塞勒</strong><span>策略</span></td><td>企业资金、杠杆</td><td>没有任何</td><td>持有美元储备；如果需要，可以少量出售</td><td>mNAV，每股比特币</td><td><span class="st-lv is-lo">低</span>——个体无法复制</td></tr>
+            <tr><td><strong>阿瑟·海耶斯</strong><span>漩涡</span></td><td>宏观、流动性</td><td>高（季度）</td><td>当流动性萎缩时首先削减代理</td><td>建议零售价、TGA、美元/日元</td><td><span class="st-lv is-lo">低</span>——需要衍生品和数据</td></tr>
+            <tr><td><strong>本杰明·考恩 (Benjamin Cowen)</strong><span>走进加密世界</span></td><td>风险评分，周期</td><td>低（每年 1-3 次）</td><td>风险0.2以下阶段累积</td><td>风险指标 0–1</td><td><span class="st-lv is-hi">高</span>——遵守规则</td></tr>
+            <tr><td><strong>威利·吴 (Willy Woo</strong> <span>)</span></td><td>链上资金流动</td><td>中等（每月）</td><td>流入缓慢后减少</td><td>SOPR、NVT 信号</td><td><span class="st-lv is-mid">Medium</span> — 练习阅读</td></tr>
+            <tr><td><strong>凯茜·伍德</strong><span>ARK 投资</span></td><td>长期采用</td><td>无（季度）</td><td>重新检查论文并保留</td><td>ETF 和企业持股</td><td><span class="st-lv is-hi">高</span>——5年以上的钱</td></tr>
+            <tr><td><strong>彼得·勃兰特</strong><span>因子交易</span></td><td>经典图表</td><td>中等（每周）</td><td>现金抛物线或止损</td><td>抛物线、图案</td><td><span class="st-lv is-mid">中</span>— 需要停止纪律</td></tr>
+            <tr><td><strong>拉乌尔·帕尔</strong><span>真实视觉·GMI</span></td><td>宏观配置</td><td>低（季度）</td><td>转向现金和债券</td><td>全球流动性、ISM</td><td><span class="st-lv is-lo">低</span>——付费数据，长远</td></tr>
+            <tr><td><strong>B计划</strong><span>S2F</span></td><td>供货模式、周期</td><td>低（每年 1-2 次）</td><td>在200W MA处分阶段买入</td><td>S2F，200W MA，难度</td><td><span class="st-lv is-mid">中</span>— 模型已错过</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-hint">向侧面滑动即可查看整个表格 →</p>
+    </div>
+  </section>
+
+  <section class="section" id="mine">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">05 · 你的规则</span>
+          <h2>打造你自己的策略卡</h2>
+          <p>您的卡片会立即添加到看板，并在您共享链接时显示在其他人的屏幕上。</p>
+        </div>
+        <span class="badge">仅保存在此浏览器中</span>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <form id="stForm" novalidate>
+            <div class="st-form-grid">
+              <div class="field">
+                <label for="stName">策略名称<strong class="muted">（必填）</strong></label>
+                <input class="input" id="stName" name="name" type="text" maxlength="40" placeholder="例如200周MA三阶段买入" required>
+              </div>
+              <div class="field">
+                <label for="stType">类型</label>
+                <select class="select" id="stType" name="type">
+                  <option value="hodl">长期增长</option>
+                  <option value="macro">宏观流动性</option>
+                  <option value="onchain" selected>链上周期</option>
+                  <option value="chart">图表与风险</option>
+                </select>
+              </div>
+              <div class="field is-wide">
+                <label for="stBuy">购买规则<strong class="muted">（必填）</strong></label>
+                <textarea class="input" id="stBuy" name="buy" rows="3" maxlength="400" placeholder="例如，以低于 200 周移动平均线 -10% 的价格购买三分之一的现金，另外三分之一以 -20% 的价格购买" required></textarea>
+              </div>
+              <div class="field is-wide">
+                <label for="stSell">卖出和止损规则<strong class="muted">（必填）</strong></label>
+                <textarea class="input" id="stSell" name="sell" rows="3" maxlength="400" placeholder="例如，在 200 周移动平均线上方 +150% 的价格处以 30% 的折扣出售，然后一年后每月出售 5%" required></textarea>
+              </div>
+              <div class="field">
+                <label for="stInd">指标<strong class="muted">（可选）</strong></label>
+                <input class="input" id="stInd" name="ind" type="text" maxlength="120" placeholder="例如 200 周 MA、已实现价格、恐惧与贪婪">
+              </div>
+              <div class="field">
+                <label for="stLine">一行摘要<strong class="muted">（可选）</strong></label>
+                <input class="input" id="stLine" name="line" type="text" maxlength="120" placeholder="例如，我无法确定底部的时间，所以我在区间内买入">
+              </div>
+              <div class="field is-wide">
+                <label>回测规则<strong class="muted">（可选·模拟器链接）</strong></label>
+                <div class="st-bt-grid">
+                  <select class="select" id="stBtBuy" aria-label="回测购买规则">
+                    <option value="always">购买·一直积累</option>
+                    <option value="dd" selected>以 -X% 从 ATH 购买 ·</option>
+                    <option value="ma">在 X× 200 周移动平均线或以下买入 ·</option>
+                  </select>
+                  <input class="input" id="stBtBuyVal" type="number" min="0.1" max="900" step="1" value="30" aria-label="购买门槛值">
+                  <select class="select" id="stBtSell" aria-label="回测卖出规则">
+                    <option value="none">出售·从不（HODL）</option>
+                    <option value="target">出售 · 20%，总回报 +X%</option>
+                    <option value="ma">在 X× 200 周均线卖出 · 25%</option>
+                    <option value="trail" selected>卖出 · 追踪止损价为 -X%</option>
+                  </select>
+                  <input class="input" id="stBtSellVal" type="number" min="0.1" max="900" step="1" value="20" aria-label="卖出阈值">
+                </div>
+                <p class="help">使用卡上的<strong>“在模拟器中打开”</strong>打开过去价格的这些规则的结果。回撤和回报均为%，200周MA阈值是倍数。</p>
+              </div>
+            </div>
+
+            <div class="st-form-foot">
+              <button class="btn btn-primary" id="stAdd" type="submit">添加到图板</button>
+              <button class="btn" id="stShare" type="button">复制分享链接</button>
+              <button class="btn btn-ghost" id="stReset" type="button">清晰的表格</button>
+              <span class="st-msg" id="stFormMsg" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <div class="st-share-box" id="stShareBox" hidden>
+            <input class="input" id="stShareUrl" type="text" readonly aria-label="分享链接">
+            <button class="btn btn-sm" id="stCopy" type="button">复制</button>
+          </div>
+          <p class="help">分享链接包含这一策略及其回测规则。请勿在其中填写姓名或联系方式。</p>
+        </div>
+
+        <div class="card">
+          <h3>我的策略<span class="badge" id="stMineCount">0</span></h3>
+          <p class="small muted">保存在此浏览器中。在其他设备上不可见；清除浏览器数据会删除它们。</p>
+          <div class="st-mine-list" id="stMineList"></div>
+          <p class="st-empty-mine" id="stMineEmpty">还没有策略。在左边建造你的第一个。</p>
+
+          <div class="st-acc-note"><strong>使用策略之前的三个问题</strong><br>1. 如果规则如此规定，我可以<strong>在这里呆很多年</strong>吗？<br> 2.<strong>如果信号错误，我是否已经决定从哪里退出</strong>？<br> 3. 不付费订阅我可以<strong>自己看到指标</strong>吗？</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guide">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">06 · 选择你的</span>
+          <h2>按气质挑选</h2>
+          <p>与您的时间、知识和资本相匹配比哪种策略“获胜”更重要。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="st-persona">
+          <span class="who">我只想每月积累</span>
+          <h3>受薪长期累积器</h3>
+          <p class="pick"><strong>Cowen 的风险指标 + PlanB 的 200 周 MA</strong>是最简单的组合。风险低时多买；高于0.8，停止新买并分阶段卖出。</p>
+          <p>自动化贡献并每季度打开一次页面以检查位置。</p>
+          <span class="caveat">小心——等待 0.2 通常意味着永远不会购买。无论信号如何，继续做出贡献。</span>
+        </div>
+        <div class="st-persona">
+          <span class="who">我想玩周期的高点和低点</span>
+          <h3>周期交易员</h3>
+          <p class="pick"><strong>Willy Woo的链上流量+Cowen的退出规则</strong>。根据资本流入和 SOPR 进入，通过风险区间和分阶段抛售退出。</p>
+          <p>不要试图在一笔交易中抓住顶部；分三部分出售。有些上衣，例如 2025，配备了更酷的指示器。</p>
+          <span class="caveat">小心——链上数据反映的 ETF 和期货流动较晚。</span>
+        </div>
+        <div class="st-persona">
+          <span class="who">我相信宏观周期</span>
+          <h3>宏分配器</h3>
+          <p class="pick"><strong>海耶斯的流动性+帕尔的一切代码</strong>设定了权重。流动性上升时为风险资产，流动性下降时为现金和债券。</p>
+          <p>杠杆代理（MSTR、Metaplanet）不适用于个人。与斑点和小尺寸采取相同的方向。</p>
+          <span class="caveat">小心——核心数据已付，预期转折点不断移动。</span>
+        </div>
+        <div class="st-persona">
+          <span class="who">我可以阅读图表并遵守止损</span>
+          <h3>图表纪律</h3>
+          <p class="pick"><strong>勃兰特的经典模式+停顿。</strong>进场前定义失效价，触碰后离场。</p>
+          <p>从确认时仓位的 20% 开始。没有停止，策略就不存在。</p>
+          <span class="caveat">小心——之后绘制的图案总是合适的。进入之前先画一条线。</span>
+        </div>
+      </div>
+
+      <div class="grid grid-2 mt-2">
+        <div class="card">
+          <h3>复制策略时的五个错误</h3>
+          <ol class="st-mistakes">
+            <li><strong>复制入口但不复制出口。</strong>如果没有卖出规则，你在经济低迷时期就无事可做。</li>
+            <li><strong>复制“永不出售”的个人债务。</strong>该结构属于可以发行股票的公司，而不是支付利息的个人。</li>
+            <li><strong>等待风险0.8，却完全错失顶部。</strong>有些周期从不发出信号。使用分阶段销售，而不是日期销售。</li>
+            <li><strong>每日关注宏观指标。</strong>流动性和ISM是每月检查；每天都是噪音。</li>
+            <li><strong>批量复制付费信号。</strong>别人的风险承受能力不是你的资金状况。</li>
+          </ol>
+        </div>
+        <div class="card card-quiet">
+          <h3>八个人共有的三件事</h3>
+          <div class="kv"><span>① 舞台</span><span>从来都不是一个价格</span></div>
+          <div class="kv"><span>② 退出先</span><span>决定何时卖出再买入</span></div>
+          <div class="kv"><span>③ 很少有信号表明</span><span>您真正遵循的一项指标</span></div>
+          <p class="small muted mt-2 mb-0">他们<strong>不</strong>分享的是他们观看的内容。链上、图表和宏在不同的时钟上运行；混合两种通常会产生相互冲突的信号。角色划分：一种入场信号，一种风险规则。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sources">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">07 · 来源</span>
+          <h2>检查公共来源</h2>
+          <p>卡片内容总结了下列公开声明和文件。你自己读一下。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card card-quiet">
+          <ul class="st-src-list">
+            <li><strong>Michael Saylor</strong> — 中本聪研究所案例研究“比特币销售策略”（2026 年 10 月），“新指标”策略投资者材料（2026 年 7 月），2026 年 11 月 19 日投资者更新电话会议。</li>
+            <li><strong>Arthur Hayes</strong> — 加密货币交易者文摘“Woomph”（2026 年 1 月）、“Sasa”（2025 年 1 月）、“水，水，无处不在”（2024 年 8 月）。</li>
+            <li><strong>本杰明·考恩 (Benjamin Cowen)</strong> — 深入加密世界风险指标指南，“比特币风险指标”视频，币安采访。</li>
+            <li><strong>Willy Woo</strong> —“我们的模型”，woobull.com“NVT 比率”（2017 年）和“NVT 信号”（2018 年），woocharts.com。</li>
+          </ul>
+        </div>
+        <div class="card card-quiet">
+          <ul class="st-src-list">
+            <li><strong>Cathie Wood · ARK</strong> —“ARK 2030 年比特币价格目标”（2025 年 4 月），“2026 年大创意”（2026 年 1 月报道）。</li>
+            <li><strong>Peter Brandt</strong> —“比特币图表的历史”（2017 年 12 月），“当前牛市周期的抛物线轮廓”（2024 年 11 月），2026 年采访。</li>
+            <li><strong>Raoul Pal</strong> —“The Everything Code”（2026 年 11 月），Breakpoint 2025 主题演讲。</li>
+            <li><strong>PlanB</strong> —“用稀缺性模拟比特币的价值”（2019 年），Bitbo S2F / 200 周 MA / 已实现价格图表，2026 年情景覆盖。</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small muted mt-2 mb-0">声明可能会随着时间的推移而改变。此页面仅包含可<strong>公开验证的</strong>内容；未经验证的价格预测和报价被排除在外。</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">常问问题</span>
+          <h2>常见问题</h2>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>这些是购买建议吗？</h3>
+          <p class="small muted mb-0">不。他们总结了八个人公开阐述的哲学和规则。该页面没有说明谁的策略赚得更多，也没有说明现在该买什么。阅读来源并自行决定。</p>
+        </div>
+        <div class="card">
+          <h3>谁的回报最好？</h3>
+          <p class="small muted mb-0">公开数据无法公平地比较它们：已实现的回报、持有期限、杠杆、税收和未披露的头寸都不同。此页面比较了再现性、数据需求和熊市行为。</p>
+        </div>
+        <div class="card">
+          <h3>我应该复制 Saylor 结构吗？</h3>
+          <p class="small muted mb-0">不推荐。它是一个由可转换债券和优先股资助的企业金库，只有当股票交易价格高于比特币净值时，每股比特币才会增长。 2026 年，该公司出售了一些比特币来支付股息和利息。借钱复制它会使利息成本成为强制清算风险。</p>
+        </div>
+        <div class="card">
+          <h3>我的策略存储在哪里？</h3>
+          <p class="small muted mb-0">仅在此浏览器的本地存储中，从未发送到服务器。共享链接将策略编码在 URL 中，以便收件人将其视为卡片。</p>
+        </div>
+        <div class="card">
+          <h3>共享链接显示什么？</h3>
+          <p class="small muted mb-0">董事会顶部的一项策略，标记为<strong>Shared</strong> 。除非收件人按<strong>“保存到我的板”，</strong>否则它不会保存在收件人的设备上。该链接仅包含名称、类型、买卖规则、指标和一行摘要。</p>
+        </div>
+        <div class="card">
+          <h3>我可以混合策略吗？</h3>
+          <p class="small muted mb-0">可以，但要保持一个信号。相互矛盾的指标最终会促使你情绪化地做出决定。借用通用原则——分期、退出、止损——并对进入和退出信号使用一种策略。</p>
+        </div>
+        <div class="card">
+          <h3>我可以相信回测结果吗？</h3>
+          <p class="small muted mb-0">他们对过去的价格应用规则；它们不是未来的回报。费用、税收和滑点为零，专家策略接近已发表的理念。同样的规则随着开始日期和交易频率的不同而变化很大，所以用它来<strong>比较</strong>策略。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-hidden="true"></div>
+
+    <div class="disclaimer-box"><strong>并非投资建议</strong>——本页总结了公开的投资理念，仅供参考。它不是购买或出售任何资产的建议，也不是投资建议。陈述随着时间的推移而变化，本摘要仅涵盖其中的一部分。没有任何策略可以保证未来的回报，过去有效的规则可能在下一个周期不再有效。加密资产具有高风险，您可能会损失全部本金。<a href="/zh/about.html#disclaimer">完整免责声明</a></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/zh/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle<span class="brand-sub">BTCYCLE</span></a>
+        <p>用于阅读比特币周期数字的免费工具和指南。不是购买信号 - 一个计算器，以便您可以自己决定。</p>
+      </div>
+      <div class="footer-col">
+        <h4>工具</h4>
+        <ul>
+          <li><a href="/zh/bottom.html">底部仪表盘</a></li>
+          <li><a href="/zh/peak.html">峰值预测器</a></li>
+          <li><a href="/zh/cashflow.html">现金流计算器</a></li>
+          <li><a href="/zh/why-bitcoin.html">为什么选择比特币</a></li>
+          <li><a href="/zh/bottom.html#mdd">回撤计算器</a></li>
+          <li><a href="/zh/bottom.html#fibonacci">斐波那契计算器</a></li>
+          <li><a href="/zh/halving.html">减半&amp;周期</a></li>
+          <li><a href="/zh/altcoins.html">山寨币前 30 名</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>地点</h4>
+        <ul>
+          <li><a href="/zh/guides/">指南</a></li>
+          <li><a href="/zh/about.html">关于和数据来源</a></li>
+          <li><a href="/contact.html">接触</a></li>
+          <li><a href="/zh/privacy.html">隐私政策</a></li>
+          <li><a href="/zh/terms.html">使用条款</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">仅供参考；不是投资建议。回测结果不是未来的回报。 © <span data-year>2026</span>英国电信周期。版权所有。</p>
+    <div class="footer-bottom"><span>数据：Bitstamp BTC/USD · 2015 年以来 624 周收盘</span><span><a href="/zh/privacy.html">隐私</a>·<a href="/zh/about.html">运营者</a></span></div>
+  </div>
+</footer>
+
+<script src="assets/js/common.js?v=20261217b" defer></script>
+<script src="/assets/js/analytics.js?v=20261217b" defer></script>
+<script src="assets/js/backtest.js?v=20261217b" defer></script>
+<script src="assets/js/strategies.js?v=20261217b" defer></script>
+<script src="assets/js/sns-share.js?v=20261217b" defer></script>
+</body>
+</html>

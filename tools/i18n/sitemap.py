@@ -9,7 +9,10 @@ import re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 BASE = "https://www.bitcyclelab.com"
-SKIP_DIRS = {"assets", "tools", "qa", "en", "de", "ja", "es", ".git", ".github", "node_modules"}
+SKIP_DIRS = {"assets", "tools", "qa", "en", "de", "ja", "es", "zh", ".git", ".github", "node_modules"}
+
+LANGS = ("ko", "en", "de", "ja", "es", "zh")
+HREFLANG = {"zh": "zh-CN"}
 
 PRIORITY = {
     "": ("daily", "1.0"),
@@ -31,7 +34,7 @@ PRIORITY = {
 def pages():
     """logical path -> set of languages that have the page"""
     out = {}
-    for lang in ("ko", "en", "de", "ja", "es"):
+    for lang in LANGS:
         root = ROOT if lang == "ko" else os.path.join(ROOT, lang)
         if not os.path.isdir(root):
             continue
@@ -48,7 +51,7 @@ def pages():
 
 def url(lang, log):
     p = ("" if lang == "ko" else lang + "/") + (log if log else "index.html")
-    if p.endswith("index.html"):
+    if p == "index.html" or p.endswith("/index.html"):
         p = p[: -len("index.html")]
     return BASE + "/" + p
 
@@ -64,7 +67,7 @@ def main():
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for log in sorted(items, key=lambda p: (p != "", p)):
-        langs = [l for l in ("ko", "en", "de", "ja", "es") if l in items[log]]
+        langs = [l for l in LANGS if l in items[log]]
         freq, prio = PRIORITY.get(log, ("monthly", "0.5"))
         for lang in langs:
             lines.append("  <url>")
@@ -73,7 +76,7 @@ def main():
             lines.append("    <changefreq>%s</changefreq>" % freq)
             lines.append("    <priority>%s</priority>" % prio)
             for alt in langs:
-                lines.append('    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (alt, url(alt, log)))
+                lines.append('    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (HREFLANG.get(alt, alt), url(alt, log)))
             if "ko" in langs:
                 lines.append('    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % url("ko", log))
             lines.append("  </url>")

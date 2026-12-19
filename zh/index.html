@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>比特币周期仪表盘：Rainbow、200 周 MA、MVRV Z、恐惧与贪婪 | BT Cycle</title>
+<meta name="description" content="幂律彩虹在一个红绿灯视图中预测到 2030 年、200 周移动平均线和 4 年期 SMA、梅耶倍数、MVRV Z分数、Pi 周期以及恐惧与贪婪指数。免费，根据每日 CoinMetrics 数据计算。">
+<meta name="keywords" content="比特币周期、幂律彩虹、幂律图、彩虹图、200周移动平均线、4年SMA、梅耶倍数、MVRV Z分数、Pi周期顶部、恐惧和贪婪指数、减半周期、比特币仪表盘">
+<meta name="author" content="Chiyong Kim | BT Cycle operator">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/zh/">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/">
+<link rel="alternate" hreflang="es" href="https://www.bitcyclelab.com/es/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.bitcyclelab.com/zh/">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="比特币周期仪表盘：Rainbow、200 周 MA、MVRV Z、恐惧与贪婪 | BT Cycle">
+<meta property="og:description" content="幂律彩虹预计到 2030 年、200 周 MA、梅耶倍数、MVRV Z分数、Pi周期 和 Fear &amp; Greed——每个都有红绿灯读数。">
+<meta property="og:url" content="https://www.bitcyclelab.com/zh/">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="比特币周期仪表盘| BT Cycle">
+<meta name="twitter:description" content="幂律彩虹、200 周 MA、MVRV Z、Pi 周期和恐惧与贪婪，以及红绿灯信号集中在一个免费仪表盘中。">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="preconnect" href="https://api.coingecko.com" crossorigin>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.bitcyclelab.com/zh/#website",
+      "url": "https://www.bitcyclelab.com/zh/",
+      "name": "BT Cycle",
+      "inLanguage": "zh-CN",
+      "description": "免费的比特币周期指标和计算器"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.bitcyclelab.com/zh/#app",
+      "name": "比特币周期仪表盘",
+      "url": "https://www.bitcyclelab.com/zh/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "zh-CN",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "在一个免费的仪表盘上预测到 2030 年的幂律彩虹、200 周移动平均线和 4 年 SMA、梅耶倍数、MVRV Z分数、Pi周期顶部 以及恐惧与贪婪指数。",
+      "featureList": [
+        "具有六个时移带、减半标记和到 2030 年的预测的幂律彩虹",
+        "200周MA与4年SMA热力带",
+        "梅耶倍数区间",
+        "MVRV Z分数历史记录",
+        "Pi 周期顶部移动平均线交叉",
+        "减半周期走势与恐惧与贪婪指数"
+      ],
+      "author": {
+        "@id": "https://www.bitcyclelab.com/zh/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.bitcyclelab.com/zh/#website"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.bitcyclelab.com/zh/#person",
+      "name": "Chiyong Kim",
+      "alternateName": "Chiyong Kim",
+      "url": "https://www.bitcyclelab.com/zh/about.html",
+      "jobTitle": "BT Cycle 运营者"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/zh/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/zh/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "今天的恐惧与贪婪指数是多少？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "每次打开页面时，顶部的图块都会读取alternative.me 中的恐惧与贪婪指数。 0-24 极度恐惧，25-49 恐惧，50-74 贪婪，75-100 极度贪婪——连同其他指标是否指向相同方向一起阅读。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如何阅读幂律彩虹图？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "横轴是时间，纵轴是对数价格尺度。我们将幂律（自创世以来的 log10 价格 = a + b·log10 天）拟合到每日收盘价，然后将同一条线向前和向后移动 9、27、45、63 和 81 个月以绘制带。价格处于较低的紫色带或低于低线意味着比特币的交易价格低于其长期模型；橙色和红色带标记了过去的周期在其之前的位置。这些频段预计到 2030 年底，但这些都不是价格预测。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "MVRV Z分数为负意味着什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "这意味着市值低于已实现上限，即每枚代币按其上次变动价格计算的价值。整个市场的估值低于其平均成本基础，即未实现损失区域。过去的周期在低点附近出现了负值，尽管每个周期低于零的时间有所不同。从上方来看，2 至 3 是过去周期中出现抛售的区间，3 及以上则标志着严重过热。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "什么是 Pi 周期顶部信号？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "当 111 天简单移动平均线穿越 350 天简单移动平均线两倍以上时。这种情况发生在2013年4月、2013年12月、2017年12月和2021年4月，其中大部分都接近周期高点。顶部也已在没有信号的情况下通过，因此这不是确认。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "交易低于 200 周移动平均线意味着什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "200 周（1,400 天）平均值作为四年周期的长期成本线。价格仅在 2015 年、2018-2019 年、2020 年 3 月和 2022 年短暂低于该水平，大多接近周期低点。该周期在其下方停留的时间较长，因此不能用于确定底部的时间。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/zh/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle<span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="siteNav">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="主菜单">
+      <a href="/zh/">仪表盘</a>
+      <a href="/zh/bottom.html">底部</a>
+      <a href="/zh/peak.html">顶部</a>
+      <a href="/zh/halving.html">减半</a>
+      <a href="/zh/wallets.html">钱包</a>
+      <a href="/zh/altcoins.html">山寨币</a>
+      <a href="/zh/cashflow.html">现金流</a>
+      <a href="/zh/why-bitcoin.html">为什么选择比特币</a>
+      <a href="/zh/guides/">指南</a>
+      <a href="/zh/about.html">关于</a>
+      <a href="/contact.html">联系我们</a>
+    </nav>
+    <div class="lang-switch" aria-label="语言"><a href="https://www.bitcyclelab.com/" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="https://www.bitcyclelab.com/ja/" hreflang="ja" lang="ja" aria-label="日本語">JA</a><a href="https://www.bitcyclelab.com/es/" hreflang="es" lang="es" aria-label="Español">ES</a><a href="https://www.bitcyclelab.com/zh/" hreflang="zh-CN" lang="zh-CN" aria-label="中文" aria-current="true" class="is-active">ZH</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">比特币周期仪表盘</span>
+      <h1>比特币周期目前<span class="hl">处于</span>什么位置</h1>
+      <p class="hero-lead">幂律彩虹图、200 周和 4 年移动平均线、梅耶倍数、MVRV Z分数 和 Pi周期——用于判断周期的六张图表，在一个屏幕上，每张图表都用红绿灯读数进行总结。价格和链上数据是根据每日 CoinMetrics 值计算的。</p>
+
+      <div class="hero-jump"><a class="btn btn-sm btn-primary" href="/zh/bottom.html">打开底部仪表盘→</a><a class="btn btn-sm" href="/zh/peak.html">打开峰值仪表盘→</a><a class="btn btn-sm btn-ghost" href="/zh/halving.html">减半倒计时→</a><a class="btn btn-sm btn-ghost" href="#rainbow">跳转到六个图表→</a></div>
+
+      <div class="price-panel cycle-top">
+        <!-- 1 · Composite cycle position — six signal tiles in one gauge -->
+        <div class="card cyc-panel cyc-pos" id="cyclePosition">
+          <div class="cyc-pl-head"><span class="cyc-pl-label">周期所在位置有</span><span class="cyc-pl-tag">6 个信号块</span></div>
+          <div class="cyc-pos-badge is-green" id="posBadge">底部·廉价区</div>
+          <div class="cyc-pos-sub" id="posBadgeSub">5 of 6 绿色 · 加载恐惧与贪婪</div>
+          <div class="cyc-gauge" role="img" aria-label="跨四个区域的周期仓位指标：吸筹、中性、卖出审查、过热">
+            <span class="cyc-gauge-pin" id="posPin" style="left:12.5%"><b>现在</b><i></i></span>
+            <div class="cyc-gauge-track">
+              <i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i>
+            </div>
+            <div class="cyc-gauge-keys"><span>收集</span><span>中立</span><span>考虑卖出</span><span>过热</span></div>
+          </div>
+          <div class="cyc-pos-price">
+            <span class="v" id="btcUsd">$44,877</span>
+            <span class="k" id="btcKrw">₩60,267,983</span>
+            <span class="badge badge-down" id="btcChange">—（24小时）</span>
+            <button class="btn btn-ghost" id="refreshBtn" type="button" data-refresh>↻ 刷新</button>
+          </div>
+          <div class="data-status"><span class="dot stale" id="dataStatus"></span><span id="dataStatusText">参考数据（最后成功值） · 2026 年 12 月 17 日收盘</span></div>
+        </div>
+
+        <!-- 2 · Four-year halving cycle timeline -->
+        <div class="card cyc-panel" id="cycleTimeline">
+          <div class="cyc-pl-head"><span class="cyc-pl-label">四年减半周期</span><a class="cyc-pl-link" href="/zh/halving.html">减半详情 →</a></div>
+          <div class="cyc-pl-big"><span id="cycDays">973 天</span><em>周期 完成<b id="cycHalvingPct">67%</b></em></div>
+          <div class="cyc-tl" role="img" aria-label="从第四次减半到第五次减半的时间线显示了最后一个峰值以及我们现在所处的位置">
+            <div class="cyc-tl-track"><span class="cyc-tl-fill" id="tlFill" style="width:66.7%"></span><span class="cyc-tl-tick" style="left:0"></span><span class="cyc-tl-tick is-peak" id="tlPeakTick" style="left:36.6%"></span><span class="cyc-tl-now" id="tlNow" style="left:66.7%"><b>现在</b></span><span class="cyc-tl-tick is-end"></span></div>
+            <div class="cyc-tl-labels"><span class="cyc-tl-lb is-start">第四次减半<em>2024年4月20日</em></span><span class="cyc-tl-lb is-peak" id="tlPeakLb" style="left:36.6%">最后高峰<em>2025年10月6日</em></span><span class="cyc-tl-lb is-now" id="tlNowLb" style="left:66.7%">现在<em id="tlNowText">973天 · 67%</em></span><span class="cyc-tl-lb is-end">第五次减半<em>2028年5月16日</em></span></div>
+          </div>
+          <div class="cyc-pl-sub cyc-pl-auto"><span>周期低点<b id="tlLow">40,832 美元</b>· <span id="tlLowDate">2026 年 12 月 5 日</span></span><span>对比峰值<b id="tlLowMdd">-67.6%</b></span></div>
+          <div class="cyc-pl-ref"><span>自峰值以来<b id="athDays">439 天</b></span><span>下次减半<b>2028 年 5 月 16 日</b></span><span>还剩<b id="cycToHalving">514 天</b></span></div>
+        </div>
+
+        <!-- 3 · Price vs the power law trend line -->
+        <div class="card cyc-panel" id="trendPosition">
+          <div class="cyc-pl-head"><span class="cyc-pl-label">与长期幂律</span><a class="cyc-pl-link" href="#rainbow">彩虹 →</a></div>
+          <div class="cyc-pl-big is-stack"><span id="plRatio">0.30倍</span><em id="plWhere">低于低线</em></div>
+          <div class="cyc-gauge has-marks" role="img" aria-label="当前价格位于幂律趋势线和低支撑线的位置">
+            <span class="cyc-gauge-pin" id="plPin" style="left:16.4%"><b>现在</b><i></i></span>
+            <div class="cyc-gauge-track pl-bar"></div>
+            <span class="cyc-gauge-mark" id="plLowMark" style="left:33.9%">低 0.47 倍</span>
+            <span class="cyc-gauge-mark is-on" id="plModelMark" style="left:63.7%">趋势 1.00 倍</span>
+          </div>
+          <div class="cyc-pl-sub cyc-pl-auto"><span>至低点<b id="plUpLow">+55%</b></span><span>至趋势<b id="plUpModel">+230%</b></span></div>
+          <div class="cyc-pl-ref"><span>趋势线<b id="plModel">$148,099</b></span><span>低线<b id="plLow">$69,734</b></span></div>
+          <div class="cyc-pl-sub"><span><b id="athUsd">126,080 美元</b>· <b id="athMdd">-64.4%</b></span> <span>200 周<b id="posMa200w">0.65 倍</b></span></div>
+        </div>
+      </div>
+
+      <p class="cyc-light-key"><i class="cyc-dot" style="background:#22c55e"></i>便宜·买入区<i class="cyc-dot" style="background:#eab308"></i>中性·观望<i class="cyc-dot" style="background:#f97316"></i>考虑卖出·减仓<i class="cyc-dot" style="background:#ef4444"></i>过热·警惕</p>
+      <div class="cyc-sum-grid"><a class="cyc-sum" id="tile-rainbow" href="#rainbow"> <span class="cyc-sum-k"><i class="cyc-dot"></i><em class="cyc-tag" id="tagRainbow">便宜的</em></span> <span class="cyc-sum-v" id="sumBandVal"></span> <span class="cyc-sum-n" id="sumBand"></span> <span class="cyc-sum-d is-green" id="diffBand"><span class="cyc-dl"></span><i class="cyc-dot"></i></span> </a> <a class="cyc-sum" id="tile-ma200w" href="#ma-heat"> <span class="cyc-sum-k"><i class="cyc-dot"></i><em class="cyc-tag" id="tagMa200w">便宜的</em></span> <span class="cyc-sum-v" id="sumMa200w"></span> <span class="cyc-sum-n"></span> <span class="cyc-sum-d is-green" id="diffMa200w"><span class="cyc-dl"></span><i class="cyc-dot"></i></span> </a> <a class="cyc-sum" id="tile-mayer" href="#mayer"> <span class="cyc-sum-k"><i class="cyc-dot"></i>梅耶倍数<em class="cyc-tag" id="tagMayer">便宜的</em></span> <span class="cyc-sum-v" id="sumMayer"></span> <span class="cyc-sum-n"></span> <span class="cyc-sum-d is-yellow" id="diffMayer"><span class="cyc-dl"></span><i class="cyc-dot"></i></span> </a> <a class="cyc-sum" id="tile-mvrv" href="#mvrv"> <span class="cyc-sum-k"><i class="cyc-dot"></i>MVRV Z分数<em class="cyc-tag" id="tagZ">便宜的</em></span> <span class="cyc-sum-v" id="sumZ">-0.16</span> <span class="cyc-sum-n">MVRV <span id="sumMvrv">0.90</span> </span> <span class="cyc-sum-d is-green" id="diffZ"><span class="cyc-dl"></span><i class="cyc-dot"></i>0.37</span> </a> <a class="cyc-sum" id="tile-pi" href="#pi"> <span class="cyc-sum-k"><i class="cyc-dot"></i><em class="cyc-tag" id="tagPi">便宜的</em></span> <span class="cyc-sum-v" id="sumPi">-50%</span> <span class="cyc-sum-n"></span> <span class="cyc-sum-d is-green" id="diffPi"><span class="cyc-dl"></span><i class="cyc-dot"></i>-49%</span> </a> <a class="cyc-sum" id="tile-fng" href="#sentiment"> <span class="cyc-sum-k"><i class="cyc-dot"></i>恐惧与贪婪<em class="cyc-tag" id="tagFng">—</em></span> <span class="cyc-sum-v" id="sumFng"></span> <span class="cyc-sum-n">alternative.me</span> <span class="cyc-sum-d" id="diffFng">—</span> </a></div>
+
+      <div class="ad-slot" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ==================== Live flow: Coinbase · Kimchi · Spot ETF ==================== -->
+  <section class="section" id="market-flow">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">市场流向 · 3 个实时流向信号</span>
+          <h2>谁现在在购买——溢价和 ETF 资金</h2>
+          <p>价格告诉你<b>多少钱</b>；流量告诉您<b>谁在付款</b>。零线上方的绿色条表示溢价或净流入，下方的红色条表示折价或净流出，右侧的粗条表示最近一天。</p>
+        </div>
+      </div>
+
+      <div class="flow-grid">
+        <!-- 1 · Coinbase premium -->
+        <article class="card flow-card" id="flow-coinbase">
+          <div class="flow-head">
+            <div class="flow-title">
+              <h3 class="flow-name">Coinbase 溢价</h3>
+              <span class="flow-sub">美国交易所-全球价格</span>
+            </div>
+            <span class="flow-tag is-red" id="flowCbTag">美国卖家掌控局面</span>
+          </div>
+          <div class="flow-main"><span class="flow-val is-down" id="flowCbVal">−0.13%</span> <span class="flow-delta is-up" id="flowCbDelta">▲ +0.03%p</span><span class="flow-live" id="flowCbLive" hidden>实时</span></div>
+          <div class="flow-prev" id="flowCbPrev">与昨天相比 · -0.16% → -0.13%</div>
+          <div class="flow-chart" id="flowCbChart" role="img" aria-label="过去 30 天的 Coinbase 溢价作为日线 — 高于零意味着溢价，低于零意味着折扣"><svg viewBox="0 0 320 106" width="100%" height="106" class="cyc-svg" aria-hidden="true" focusable="false"><rect x="270.8" y="11" width="9.2" height="78.0" fill="rgba(232,238,248,.055)" rx="2"/><line x1="3" y1="50.0" x2="280.0" y2="50.0" stroke="rgba(148,163,184,.42)" stroke-width="1"/><rect class="flow-bar" data-i="0" x="4.8" y="50.0" width="5.7" height="18.5" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="1" x="14.0" y="50.0" width="5.7" height="36.1" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="2" x="23.2" y="50.0" width="5.7" height="33.6" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="3" x="32.5" y="50.0" width="5.7" height="27.4" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="4" x="41.7" y="50.0" width="5.7" height="20.5" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="5" x="50.9" y="50.0" width="5.7" height="23.7" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="6" x="60.2" y="50.0" width="5.7" height="19.1" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="7" x="69.4" y="50.0" width="5.7" height="21.0" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="8" x="78.6" y="50.0" width="5.7" height="16.8" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="9" x="87.9" y="50.0" width="5.7" height="15.1" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="10" x="97.1" y="50.0" width="5.7" height="19.3" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="11" x="106.3" y="50.0" width="5.7" height="19.1" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="12" x="115.6" y="50.0" width="5.7" height="18.2" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="13" x="124.8" y="50.0" width="5.7" height="20.7" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="14" x="134.0" y="50.0" width="5.7" height="29.6" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="15" x="143.3" y="50.0" width="5.7" height="24.3" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="16" x="152.5" y="50.0" width="5.7" height="20.7" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="17" x="161.7" y="50.0" width="5.7" height="12.8" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="18" x="171.0" y="50.0" width="5.7" height="9.5" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="19" x="180.2" y="50.0" width="5.7" height="14.6" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="20" x="189.4" y="48.1" width="5.7" height="1.9" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="21" x="198.7" y="50.0" width="5.7" height="12.0" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="22" x="207.9" y="50.0" width="5.7" height="9.3" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="23" x="217.1" y="50.0" width="5.7" height="6.2" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="24" x="226.4" y="50.0" width="5.7" height="10.7" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="25" x="235.6" y="50.0" width="5.7" height="12.8" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="26" x="244.8" y="50.0" width="5.7" height="24.1" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="27" x="254.1" y="50.0" width="5.7" height="19.6" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="28" x="263.3" y="50.0" width="5.7" height="25.2" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="29" x="272.5" y="50.0" width="5.7" height="19.9" rx="1.1" fill="#ef4444" fill-opacity=".98" stroke="#e8eef8" stroke-width=".85"/><text x="284.0" y="15" fill="#6b7c93" font-size="8.5"> +0.25%</text><text x="284.0" y="59.0" fill="#4b5a70" font-size="8.5"> 0</text><text x="284.0" y="91" fill="#6b7c93" font-size="8.5"> −0.25%</text><text x="3" y="103" fill="#6b7c93" font-size="9"> 11.19</text><text x="280.0" y="103" text-anchor="end" fill="#93a3b8" font-size="9" font-weight="700">今天</text></svg></div>
+          <div class="flow-read" id="flowCbRead">30天平均值-0.11%</div>
+          <p class="flow-note" id="flowCbNote">美国交易商支付的价格低于全球价格——这表明美国需求疲软。</p>
+          <div class="flow-foot" id="flowCbFoot">5 天平均值 −0.13% · 9 天负值 · 30 天中的 1 天溢价</div>
+        </article>
+
+        <!-- 2 · Kimchi premium -->
+        <article class="card flow-card" id="flow-kimchi">
+          <div class="flow-head">
+            <div class="flow-title">
+              <h3 class="flow-name">泡菜溢价</h3>
+              <span class="flow-sub">Upbit KRW - 外汇换算的全球价格</span>
+            </div>
+            <span class="flow-tag is-green" id="flowKiTag">韩国需求前景广阔</span>
+          </div>
+          <div class="flow-main"><span class="flow-val is-up" id="flowKiVal">+0.77%</span> <span class="flow-delta is-down" id="flowKiDelta">▼ −0.01%p</span><span class="flow-live" id="flowKiLive" hidden>实时</span></div>
+          <div class="flow-prev" id="flowKiPrev">与昨天相比 · +0.79% → +0.77%</div>
+          <div class="flow-chart" id="flowKiChart" role="img" aria-label="过去 30 天的泡菜溢价作为日线 - 高于零意味着韩国交易走高，低于零意味着反向溢价"><svg viewBox="0 0 320 106" width="100%" height="106" class="cyc-svg" aria-hidden="true" focusable="false"><rect x="270.8" y="11" width="9.2" height="78.0" fill="rgba(232,238,248,.055)" rx="2"/><line x1="3" y1="50.0" x2="280.0" y2="50.0" stroke="rgba(148,163,184,.42)" stroke-width="1"/><rect class="flow-bar" data-i="0" x="4.8" y="32.3" width="5.7" height="17.7" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="1" x="14.0" y="28.9" width="5.7" height="21.1" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="2" x="23.2" y="31.5" width="5.7" height="18.5" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="3" x="32.5" y="36.1" width="5.7" height="13.9" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="4" x="41.7" y="40.0" width="5.7" height="10.0" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="5" x="50.9" y="40.5" width="5.7" height="9.5" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="6" x="60.2" y="43.7" width="5.7" height="6.3" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="7" x="69.4" y="42.8" width="5.7" height="7.2" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="8" x="78.6" y="38.0" width="5.7" height="12.0" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="9" x="87.9" y="35.1" width="5.7" height="14.9" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="10" x="97.1" y="37.1" width="5.7" height="12.9" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="11" x="106.3" y="41.3" width="5.7" height="8.7" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="12" x="115.6" y="39.7" width="5.7" height="10.3" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="13" x="124.8" y="36.9" width="5.7" height="13.1" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="14" x="134.0" y="27.2" width="5.7" height="22.8" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="15" x="143.3" y="13.9" width="5.7" height="36.1" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="16" x="152.5" y="16.3" width="5.7" height="33.7" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="17" x="161.7" y="22.1" width="5.7" height="27.9" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="18" x="171.0" y="25.8" width="5.7" height="24.2" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="19" x="180.2" y="33.2" width="5.7" height="16.8" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="20" x="189.4" y="32.4" width="5.7" height="17.6" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="21" x="198.7" y="30.1" width="5.7" height="19.9" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="22" x="207.9" y="32.0" width="5.7" height="18.0" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="23" x="217.1" y="34.7" width="5.7" height="15.3" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="24" x="226.4" y="35.7" width="5.7" height="14.3" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="25" x="235.6" y="36.1" width="5.7" height="13.9" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="26" x="244.8" y="39.7" width="5.7" height="10.3" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="27" x="254.1" y="37.4" width="5.7" height="12.6" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="28" x="263.3" y="44.0" width="5.7" height="6.0" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="29" x="272.5" y="44.1" width="5.7" height="5.9" rx="1.1" fill="#22c55e" fill-opacity=".98" stroke="#e8eef8" stroke-width=".85"/><text x="284.0" y="15" fill="#6b7c93" font-size="8.5"> +5.09%</text><text x="284.0" y="59.0" fill="#4b5a70" font-size="8.5"> 0</text><text x="284.0" y="91" fill="#6b7c93" font-size="8.5"> −5.09%</text><text x="3" y="103" fill="#6b7c93" font-size="9"> 11.19</text><text x="280.0" y="103" text-anchor="end" fill="#93a3b8" font-size="9" font-weight="700">今天</text></svg></div>
+          <div class="flow-read" id="flowKiRead">30天平均+2.26%</div>
+          <p class="flow-note" id="flowKiNote">韩国的交易价格比按外汇换算的全球价格高出 0.8%。</p>
+          <div class="flow-foot" id="flowKiFoot">5日平均+1.27% · 30日正值 · 30日高点+4.72%</div>
+        </article>
+
+        <!-- 3 · US spot ETF net flow -->
+        <article class="card flow-card" id="flow-etf">
+          <div class="flow-head">
+            <div class="flow-title">
+              <h3 class="flow-name">美国现货ETF净流量</h3>
+              <span class="flow-sub">每日总计12只基金</span>
+            </div>
+            <span class="flow-tag is-red" id="flowEtfTag">5天资金流出</span>
+          </div>
+          <div class="flow-main"><span class="flow-val is-down" id="flowEtfVal">−2.82 亿美元</span><span class="flow-delta is-down" id="flowEtfDelta">▼ −3100 万美元</span></div>
+          <div class="flow-prev" id="flowEtfPrev">与昨天相比 · −$2.51 亿 → −$2.82 亿</div>
+          <div class="flow-chart" id="flowEtfChart" role="img" aria-label="过去 30 个交易日美国现货比特币 ETF 的每日净流量——高于零为净流入，低于零为净流出"><svg viewBox="0 0 320 106" width="100%" height="106" class="cyc-svg" aria-hidden="true" focusable="false"><rect x="270.8" y="11" width="9.2" height="78.0" fill="rgba(232,238,248,.055)" rx="2"/><line x1="3" y1="50.0" x2="280.0" y2="50.0" stroke="rgba(148,163,184,.42)" stroke-width="1"/><rect class="flow-bar" data-i="0" x="4.8" y="50.0" width="5.7" height="21.7" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="1" x="14.0" y="50.0" width="5.7" height="20.7" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="2" x="23.2" y="50.0" width="5.7" height="10.0" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="3" x="32.5" y="50.0" width="5.7" height="4.8" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="4" x="41.7" y="50.0" width="5.7" height="15.1" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="5" x="50.9" y="50.0" width="5.7" height="14.3" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="6" x="60.2" y="50.0" width="5.7" height="9.4" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="7" x="69.4" y="48.7" width="5.7" height="1.3" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="8" x="78.6" y="50.0" width="5.7" height="11.9" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="9" x="87.9" y="50.0" width="5.7" height="15.5" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="10" x="97.1" y="50.0" width="5.7" height="29.4" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="11" x="106.3" y="50.0" width="5.7" height="33.8" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="12" x="115.6" y="50.0" width="5.7" height="28.7" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="13" x="124.8" y="50.0" width="5.7" height="11.7" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="14" x="134.0" y="50.0" width="5.7" height="22.4" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="15" x="143.3" y="50.0" width="5.7" height="1.3" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="16" x="152.5" y="50.0" width="5.7" height="19.6" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="17" x="161.7" y="50.0" width="5.7" height="21.4" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="18" x="171.0" y="50.0" width="5.7" height="15.9" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="19" x="180.2" y="40.4" width="5.7" height="9.6" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="20" x="189.4" y="50.0" width="5.7" height="36.1" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="21" x="198.7" y="50.0" width="5.7" height="27.0" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="22" x="207.9" y="39.2" width="5.7" height="10.8" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="23" x="217.1" y="28.9" width="5.7" height="21.1" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="24" x="226.4" y="41.1" width="5.7" height="8.9" rx="1.1" fill="#22c55e" fill-opacity=".7"/><rect class="flow-bar" data-i="25" x="235.6" y="50.0" width="5.7" height="2.1" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="26" x="244.8" y="50.0" width="5.7" height="9.9" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="27" x="254.1" y="50.0" width="5.7" height="14.8" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="28" x="263.3" y="50.0" width="5.7" height="12.7" rx="1.1" fill="#ef4444" fill-opacity=".7"/><rect class="flow-bar" data-i="29" x="272.5" y="50.0" width="5.7" height="14.2" rx="1.1" fill="#ef4444" fill-opacity=".98" stroke="#e8eef8" stroke-width=".85"/><text x="284.0" y="15" fill="#6b7c93" font-size="8.5"> +7.73 亿美元</text><text x="284.0" y="59.0" fill="#4b5a70" font-size="8.5">0</text><text x="284.0" y="91" fill="#6b7c93" font-size="8.5"> −7.73 亿美元</text><text x="3" y="103" fill="#6b7c93" font-size="9">11.05</text><text x="280.0" y="103" text-anchor="end" fill="#93a3b8" font-size="9" font-weight="700"> 12.16</text></svg></div>
+          <div class="flow-read" id="flowEtfRead">30 天平均值 −2.33 亿美元</div>
+          <p class="flow-note" id="flowEtfNote">−过去 5 个交易日净流出 1.1B 美元——基金资金正在流出。</p>
+          <div class="flow-foot" id="flowEtfFoot">30 天总计 −$7.4B · 30 天净流入中的 5 天</div>
+        </article>
+      </div>
+
+      <div class="flow-legend"><span class="cyc-lg"><i style="background:rgba(34,197,94,.85)"></i>高于零·溢价/净流入</span><span class="cyc-lg"><i style="background:rgba(239,68,68,.85)"></i>低于零·折价/净流出</span><span class="cyc-lg"><i class="flow-last-i"></i>右侧粗条 = 最近一天</span></div>
+      <p class="small muted mb-0 mt-2" id="flowSrc">来源——Coinbase 和 Binance 每日收盘价（UTC 日）、Upbit 韩元每日收盘价 × 美元/韩元汇率（法兰克福），以及 12 个美国现货比特币基金的每日总计（SecretSatoshis 报告库）。 ETF 价值遵循美国交易日。<span id="flowAsOf">截至 2026 年 12 月 18 日 · ETF 2026 年 12 月 16 日</span>· 每 6 小时刷新一次</p>
+    </div>
+  </section>
+
+  <section class="section" id="rainbow">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01·幂律彩虹</span>
+          <h2>幂律彩虹——价格与其长期模型相对应</h2>
+          <p>我们将幂律（自创世以来的天数的双对数回归）拟合到每日收盘价，然后将同一条线向前和向后移动以绘制六个区域，预计到 2030 年底，这样您就可以看到底部和过热线的走向。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="cyc-band-line"><span class="cyc-band-chip" id="bandChip">区间：低于</span><span class="cyc-band-sub" id="bandChipSub">模型最低价 0.32 倍 · 最低线 0.68 倍</span></div>
+        <div class="chart-box cyc-box" id="rainbowChart" role="img" aria-label="比特币幂律彩虹图，包含六个时移带、减半线和到 2030 年的预测"></div>
+        <div class="cyc-legend" id="rainbowLegend"></div>
+        <p class="small muted mb-0 mt-2">这些区间不是从其他网站复制的：我们将幂律回归拟合到从 2010 年 7 月 18 日到<span id="cycSrcDate">2026 年 12 月 17 日的</span>每日收盘价，并将同一条线沿着时间轴前后移动<strong>9 · 27 · 45 · 63 · 81 个月</strong>。低值是模型向后移动 27 个月，每个波段运行到 2030 年底。垂直虚线是减半（2016.07.09 · 2020.05.11 · 2024.04.20 · 2028.05.16 预计）。当前位置： <strong id="sumBandPct">—</strong> .</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ma-heat">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02·长期楼层</span>
+          <h2>200 周 MA 和 4 年 SMA — 距长期底部的距离</h2>
+          <p>200 周（1,400 天）平均值作为四年周期的成本线，1,458 天平均值作为周期长度平均价格。越往下，颜色越深。</p>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3 class="cyc-h3">价格·200周移动平均线·4年移动平均线<span class="badge" data-cyc-badge="ma200w">0.65×</span></h3>
+          <div class="chart-box cyc-box" id="maHeatChart" role="img" aria-label="比特币价格与 200 周和 1,458 天移动平均线以及价格/200 周比率的加热条"></div>
+          <div class="cyc-legend" id="maHeatLegend"></div>
+          <p class="small muted mb-0 mt-2">每月条形颜色按<strong>价格 ÷ 200 周 MA 计算</strong>。蓝色和绿色单元格是在线以下度过的几个月。</p>
+        </div>
+        <div class="card" id="mayer">
+          <h3 class="cyc-h3">梅耶倍数<span class="badge" data-cyc-badge="mayer">0.65×</span></h3>
+          <div class="chart-box cyc-box" id="mayerChart" role="img" aria-label="比特币 梅耶倍数，廉价带为 0.8，过热带为 2.4"></div>
+          <p class="small muted mb-0 mt-2">价格 ÷ 200 天移动平均线。低于 0.8 表示廉价，高于 2.4 则表示过热。该图表从 2012 年开始，轴达到 6 倍； 2011 年初，峰值超出了该范围的 12 倍。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mvrv">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">03 · 链上和移动平均线</span>
+          <h2>MVRV Z分数和 Pi 周期顶部</h2>
+          <p>MVRV Z 衡量市场价值高于已实现价值的程度（以标准差为单位）； Pi周期 使用两个移动平均线的交叉来标记顶部。</p>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3 class="cyc-h3">MVRV Z分数<span class="badge" data-cyc-badge="z">-0.16</span></h3>
+          <div class="chart-box cyc-box" id="mvrvChart" role="img" aria-label="比特币 MVRV Z分数历史记录：绿色低于零的廉价区域、橙色 2-3 卖出审查区域、红色 3+ 过热区域以及每个周期最低读数的图钉"></div>
+          <div class="cyc-legend" id="mvrvLegend"><span class="cyc-lg"><i style="background:rgba(34,197,94,.75)"></i>低于 0 · 便宜（底部区域）</span> <span class="cyc-lg"><i style="background:rgba(245,158,11,.85)"></i>2-3·考虑卖出（减仓）</span> <span class="cyc-lg"><i style="background:rgba(239,68,68,.8)"></i>3+ · 严重过热</span><span class="cyc-lg"><i style="background:#4ade80;border-radius:50%"></i>每个周期的最低 Z</span></div>
+          <p class="small muted mb-0 mt-2">市值为 CoinMetrics <span class="mono">CapMrktCurUSD</span> ，MVRV 为<span class="mono">CapMVRVCur</span> ，因此已实现市值 = 市值 ÷ MVRV。 Z = (市值 − 已实现市值) ÷ 截至当天的所有每日市值的标准差。低于 0 表示市场交易低于其平均成本。</p>
+          <p class="small muted mb-0 mt-2"><strong>低于 0（绿色）</strong>是便宜的底部区域读数，其中市值低于已实现市值； <strong>2 至 3（橙色）</strong>是过去周期在其高点之前达到的<strong>考虑卖出</strong>区间； <strong>3及以上（红色）</strong>为强烈过热。每个绿点标志着该减半周期中每日 Z 值最低的一天（2015 年 1 月 -0.60 · 2018 年 12 月 -0.49 · 2022 年 11 月 -0.36 · 2026 年 12 月 -0.29）。</p>
+        </div>
+        <div class="card" id="pi">
+          <h3 class="cyc-h3">Pi 周期顶部<span class="badge" data-cyc-badge="pi">-49%</span></h3>
+          <div class="chart-box cyc-box" id="piChart" role="img" aria-label="比特币价格为 111 天平均值和 350 天平均值的两倍，过去的最高交叉点被标记"></div>
+          <p class="small muted mb-0 mt-2">111 日均线穿越 2 倍 350 日均线是顶部信号。它在2013年4月、2013年12月、2017年12月和2021年4月交叉——2013年4月的交叉发生在当年4月的峰值之前。今天，111 天合约比 350 天合约的 2 倍低<strong id="sumPiSpread">49%</strong> 。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sentiment">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">04·周期道与感悟</span>
+          <h2>周期道减半以及恐惧与贪婪指数</h2>
+          <p>每个周期在减半日从 1.0 开始，并以价格乘以过去的天数绘制，因此您可以看到这个周期运行得快还是慢——旁边还有市场情绪。</p>
+        </div>
+      </div>
+      <div class="grid cyc-sent-grid">
+        <div class="card">
+          <h3 class="cyc-h3">自<span class="badge">第四次减半以来</span>的价格倍数</h3>
+          <div class="chart-box cyc-box" id="cycleChart" role="img" aria-label="自每次比特币减半以来，价格呈倍数增长，周期重叠"></div>
+          <div class="cyc-legend" id="cycleLegend"></div>
+          <p class="small muted mb-0 mt-2">纵轴是减半日价格的倍数（对数），横轴是减半后的天数。第四个周期持续到<strong id="cycPos">第 964</strong>天。</p>
+        </div>
+        <div class="card cyc-fng-card">
+          <h3 class="cyc-h3">恐惧与贪婪</h3>
+          <div class="cyc-fng" id="fngGauge" role="img" aria-label="恐惧与贪婪指数"></div>
+          <p class="small muted mb-0 mt-2" id="fngNote">0（极度恐惧）到 100（极度贪婪），由 Alternative.me 每日发布。</p>
+          <a class="btn btn-sm btn-ghost mt-2" href="/zh/guides/fear-greed-index.html">如何阅读→</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sma50-deriv">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">50 周 SMA 衍生品 + 混合</span>
+          <h2>50W SMA 导数 · 4 策略比较<span class="badge" id="sma50SignalBadge">负载</span></h2>
+          <p>除了 50W SMA 一阶和二阶导数信号外，还比较四种策略——120D 交叉、50W 交叉、50W 导数和⚡混合（120D + 50W 加速）——自 2015 年以来的回报、赢率和最大回撤。</p>
+        </div>
+        <a class="btn btn-sm" href="halving.html#sim">运行回测 →</a>
+      </div>
+      <div class="card">
+        <div class="hv-kpis" style="margin-bottom:14px;">
+          <div class="cf-kpi">
+            <div class="k">电流 50W SMA</div>
+            <div class="v" id="sma50CurVal">—</div>
+          </div>
+          <div class="cf-kpi">
+            <div class="k">一阶导数（斜率）</div>
+            <div class="v" id="sma50CurD1">—</div>
+          </div>
+          <div class="cf-kpi">
+            <div class="k">第二导数（加速）</div>
+            <div class="v" id="sma50CurD2">—</div>
+          </div>
+        </div>
+        <div class="chart-box cyc-box" id="sma50DerivChart" role="img" aria-label="比特币 50 周 SMA 和一阶衍生品斜率图"></div>
+        <div class="cyc-legend" id="sma50DerivLegend"></div>
+        <p class="small muted mb-0 mt-2" id="sma50SignalNote">正在加载数据...</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reading">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">如何阅读</span>
+          <h2>一起阅读六张图表</h2>
+          <p>没有任何单一指标可以确认底部或顶部。关键是看不同的方法是否指向相同的方向。</p>
+        </div>
+        <a class="btn btn-sm" href="/zh/guides/">所有 25 篇指南 →</a>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>① 以价格为基础</h3>
+          <p class="small muted mb-0">幂律彩虹、200 周、Mayer 和 Pi周期 仅使用价格和平均值。他们反应很快，但当同样的情况持续存在时，他们就会变得迟钝。 <a href="/zh/guides/200-week-moving-average.html">200 周指南 →</a></p>
+        </div>
+        <div class="card">
+          <h3>② 链上</h3>
+          <p class="small muted mb-0">MVRV Z 着眼于市场的未实现损益。当成本基础不同时，相同的价格会产生不同的价值。 <a href="/zh/guides/mvrv-z-score.html">MVRV Z 导轨 →</a></p>
+        </div>
+        <div class="card">
+          <h3>③ 时间和心情</h3>
+          <p class="small muted mb-0">减半曲目显示周期长度，恐惧与贪婪显示人群。当市场情绪高涨时，即使是好的指标也可能先于抛售。<a href="/zh/guides/halving-cycle-timing.html">减半时间指南 →</a></p>
+        </div>
+      </div>
+      <div class="table-wrap mt-2">
+        <table class="data prose">
+          <caption class="visually-hidden">六项指标的计算公式及阅读阈值</caption>
+          <thead>
+            <tr><th scope="col">指标</th><th scope="col">公式</th><th scope="col">如何阅读</th><th scope="col">在这个周期中</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>幂律彩虹</td><td>对数价格 = 自创世以来的天数回归，其中六个带沿时间轴移动</td><td>低于支撑带相对于长期模型来说是便宜的；上带过热</td><td>2026 年 12 月低点 40,832 美元位于支撑带下方</td></tr>
+            <tr><td>200周和4年MA</td><td>价格 / 1,400 天（200 周）和 1,458 天（4 年）简单平均线</td><td>低于 1 倍是长期低点附近常见的水平</td><td>在达到最高点后的几个月里，它一直保持在 1 倍以下</td></tr>
+            <tr><td>梅耶倍数</td><td>价格/200天简单平均线</td><td>一般来说，0.8以下是便宜的，2.4以上是热门的</td><td>高点后大多低于 1 倍</td></tr>
+            <tr><td>MVRV Z分数</td><td>（市值 - 已实现市值）/每日市值标准差</td><td>0以下便宜，2-3考虑卖出，3以上过热</td><td>在 2026 年低点附近跌破零</td></tr>
+            <tr><td>Pi 周期上衣</td><td>111 天简单平均线 vs 350 天简单平均线乘以 2</td><td>向上交叉是顶部信号，也是滞后信号</td><td>最后一次向上交叉是 2021 年 4 月</td></tr>
+            <tr><td>减半轨道和恐惧与贪婪</td><td>自减半以来价格乘以天数/情绪指数从 0（极度恐惧）到 100</td><td>将赛道与过去的周期进行比较并观察情绪极端情况</td><td>第四次减半（2024 年 4 月 20 日）仍在进行；第五次 2028 年 5 月 16 日</td></tr>
+          </tbody>
+        </table>
+        <div class="table-note">实时值显示在上面的图块和图表中，并且每六个小时刷新一次。该表解释了公式和阈值，因此其文本不会随数据而变化。</div>
+      </div>
+      <p class="small muted mt-2 mb-0">来源：来自 CoinMetrics 社区 API 的价格、市值和 MVRV（免费）；来自alternative.me的恐惧与贪婪；来自 CoinGecko 的实时报价。指标根据每日收盘价计算，图表每 7 天采样一次。<a href="/zh/about.html#sources">数据源</a>中列出了公式。</p>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="wrap">
+      <div class="grid grid-2">
+        <div class="card cf-promo">
+          <div>
+            <span class="eyebrow">底部仪表盘</span>
+            <h2>用指标检查底部</h2>
+            <p class="small muted mb-0">底部相似度得分 0-100、八个指标、过去的低点重叠、MDD 和斐波那契计算器在一个屏幕上。</p>
+          </div>
+          <a class="btn btn-primary" href="/zh/bottom.html">底部仪表盘 →</a>
+        </div>
+        <div class="card cf-promo">
+          <div>
+            <span class="eyebrow">峰值仪表盘</span>
+            <h2>检查这是否是顶部</h2>
+            <p class="small muted mb-0">根据七个指标、获利回吐模拟器和黄金 × BTC 滞后分析，热度得分为 0-100。</p>
+          </div>
+          <a class="btn btn-primary" href="/zh/peak.html">峰值仪表盘 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guides">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">05 · 指南</span>
+          <h2>图表阅读指南</h2>
+          <p>每个图表背后的数学和限制。</p>
+        </div>
+        <a class="btn btn-sm" href="/zh/guides/">所有指南 →</a>
+      </div>
+      <div class="grid grid-2">
+        <a class="guide-card" href="/zh/guides/200-week-moving-average.html">
+          <span class="num">指导</span>
+          <h3>200周移动平均线和周期下限</h3>
+          <p>为什么 1,400 日线被视为长期底部，以及每次跌破该线的情况。</p>
+          <span class="meta">9 分钟·2026.12.10</span>
+        </a>
+        <a class="guide-card" href="/zh/guides/mvrv-z-score.html">
+          <span class="num">指导</span>
+          <h3>MVRV Z分数：公式和区域</h3>
+          <p>为什么市值减去已实现上限除以标准差及其限制。</p>
+          <span class="meta">8 分钟·2026.12.10</span>
+        </a>
+        <a class="guide-card" href="/zh/guides/pi-cycle-bottom.html">
+          <span class="num">指导</span>
+          <h3>Pi 周期公式及其限制</h3>
+          <p>根据实际日期进行检查，111/350 天的交叉点距离过去的顶部有多近。</p>
+          <span class="meta">7 分钟·2026.12.10</span>
+        </a>
+        <a class="guide-card" href="/zh/guides/fear-greed-index.html">
+          <span class="num">指导</span>
+          <h3>如何阅读恐惧与贪婪指数</h3>
+          <p>0-100 数字是由什么构成的，以及为什么极度恐惧不是底部。</p>
+          <span class="meta">8 分钟·2026.12.10</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">常问问题</span>
+          <h2>常见问题</h2>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>如何阅读幂律彩虹图？</h3>
+          <p class="small muted mb-0">横轴为时间，纵轴为对数价格。幂律回归贯穿中间，每个带都是同一条线向前或向后移动 18 个月。较低的紫色带和低线均价低于长期模型；橙色和红色带是价格领先的地方。这些区间延伸至 2030 年，但没有一个预测价格。</p>
+        </div>
+        <div class="card">
+          <h3>MVRV Z分数为负意味着什么？</h3>
+          <p class="small muted mb-0">市值低于已实现市值，因此市场在平均成本基础下进行交易。过去的周期在低点附近呈负值，但在那里度过的时间各不相同。从上方来看，2 至 3 是过去周期中出现抛售的区间，3 及以上则标志着严重过热。</p>
+        </div>
+        <div class="card">
+          <h3>什么是 Pi 周期顶部信号？</h3>
+          <p class="small muted mb-0">111 天平均线突破 350 天平均线的两倍。它出现在2013年4月、2013年12月、2017年12月和2021年4月，最接近周期高点。有些上衣没有它就通过了。</p>
+        </div>
+        <div class="card">
+          <h3>交易低于 200 周均线意味着什么？</h3>
+          <p class="small muted mb-0">价格低于 1,400 天成本线。过去的突破是短暂的，大多接近周期低点，但本周期保持在下方的时间更长，因此无法确定触底时间。</p>
+        </div>
+      
+        <div class="card">
+          <h3>今天的恐惧与贪婪指数是多少？</h3>
+          <p class="small muted mb-0">每次打开页面时，顶部的图块都会读取alternative.me 中的恐惧与贪婪指数。 0-24 极度恐惧，25-49 恐惧，50-74 贪婪，75-100 极度贪婪——连同其他指标是否指向相同方向一起阅读。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-hidden="true"></div>
+
+    <div class="disclaimer-box"><strong>并非投资建议</strong>——本网站上的所有数据和文章仅供参考，并不构成买卖建议。链上数据来自CoinMetrics社区API，实时报价来自CoinGecko公共API；当实时调用失败时，将显示最后确认的值。加密资产可能会失去全部价值；决定及其后果由投资者自己承担。<a href="/zh/about.html#disclaimer">完整免责声明</a></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/zh/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle<span class="brand-sub">BTCYCLE</span></a>
+        <p>用于阅读比特币周期数字的免费工具和指南。不是购买信号 - 一个计算器，以便您可以自己决定。</p>
+      </div>
+      <div class="footer-col">
+        <h4>工具</h4>
+        <ul>
+          <li><a href="/zh/bottom.html">底部仪表盘</a></li>
+          <li><a href="/zh/peak.html">峰值仪表盘</a></li>
+          <li><a href="/zh/halving.html">减半&amp;周期</a></li>
+          <li><a href="/zh/strategies.html">策略与回测</a></li>
+          <li><a href="/zh/altcoins.html">山寨币前 30 名</a></li>
+          <li><a href="/zh/cashflow.html">现金流计算器</a></li>
+          <li><a href="/zh/why-bitcoin.html">为什么选择比特币</a></li>
+          <li><a href="/zh/bottom.html#bottom-score">底部相似度得分</a></li>
+          <li><a href="/zh/bottom.html#mdd">回撤计算器</a></li>
+          <li><a href="/zh/bottom.html#fibonacci">斐波那契计算器</a></li>
+          <li><a href="/zh/bottom.html#bottom-breakdown">与过去的低点相比</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>地点</h4>
+        <ul>
+          <li><a href="/zh/guides/">指南</a></li>
+          <li><a href="/zh/about.html">关于和数据来源</a></li>
+          <li><a href="/contact.html">接触</a></li>
+          <li><a href="/zh/privacy.html">隐私</a>·<a href="/zh/terms.html">条款</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">仅供参考；不是投资建议。显示的价格可能会延迟或不准确。 © <span data-year>2026</span>英国电信周期。版权所有。</p>
+    <div class="footer-bottom"><span>数据：CoinMetrics 社区 API·CoinGecko·alternative.me</span><span><a href="/zh/privacy.html">隐私</a>·<a href="/zh/terms.html">条款</a>·<a href="/zh/about.html">关于</a></span></div>
+  </div>
+</footer>
+
+<script src="assets/js/common.js?v=20261217b" defer></script>
+<script src="/assets/js/fx.js?v=20261217b" defer></script>
+<script src="/assets/js/analytics.js?v=20261217b" defer></script>
+<script src="assets/js/btc-data.js?v=20261217b" defer></script>
+<script src="assets/js/dashboard.js?v=20261217b" defer></script>
+<script src="assets/js/cycle-charts.js?v=20261217b" defer></script>
+<script src="assets/js/flow-charts.js?v=20261217b" defer></script>
+<script src="assets/js/sma50-deriv.js?v=20261217b" defer></script>
+</body>
+</html>

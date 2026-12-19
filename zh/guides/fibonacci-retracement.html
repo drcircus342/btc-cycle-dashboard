@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>比特币斐波那契回撤计算器：0.382 和 0.618 | BT Cycle</title>
+<meta name="description" content="斐波那契公式、2025 年高点和 2026 年低点的有效示例、为什么 0.618 是最受关注的水平以及该工具的限制。">
+<meta name="author" content="Chiyong Kim | BitCycleLab">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/zh/guides/fibonacci-retracement.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/fibonacci-retracement.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/fibonacci-retracement.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/fibonacci-retracement.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/fibonacci-retracement.html">
+<link rel="alternate" hreflang="es" href="https://www.bitcyclelab.com/es/guides/fibonacci-retracement.html">
+<link rel="alternate" hreflang="zh-CN" href="https://www.bitcyclelab.com/zh/guides/fibonacci-retracement.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/fibonacci-retracement.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="如何使用斐波那契回撤计算器">
+<meta property="og:description" content="斐波那契公式、2025 年高点和 2026 年低点的有效示例、为什么 0.618 是最受关注的水平以及该工具的限制。">
+<meta property="og:url" content="https://www.bitcyclelab.com/zh/guides/fibonacci-retracement.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="如何使用斐波那契回撤计算器">
+<meta name="twitter:description" content="斐波那契公式、2025 年高点和 2026 年低点的有效示例、为什么 0.618 是最受关注的水平以及该工具的限制。">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "如何使用斐波那契回撤计算器",
+      "description": "斐波那契公式、2025 年高点和 2026 年低点的有效示例、为什么 0.618 是最受关注的水平以及该工具的限制。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "author": {
+        "@type": "Person",
+        "name": "Chiyong Kim",
+        "url": "https://www.bitcyclelab.com/zh/about.html",
+        "jobTitle": "BitCycleLab 运营者"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BT Cycle"
+      },
+      "mainEntityOfPage": "https://www.bitcyclelab.com/zh/guides/fibonacci-retracement.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.bitcyclelab.com/zh/#website",
+        "name": "BT Cycle",
+        "url": "https://www.bitcyclelab.com/zh/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/zh/guides/fibonacci-retracement.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "指南",
+          "item": "https://www.bitcyclelab.com/zh/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "如何使用斐波那契回撤计算器",
+          "item": "https://www.bitcyclelab.com/zh/guides/fibonacci-retracement.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至内容</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/zh/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle<span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="主菜单">
+      <a href="/zh/">仪表盘</a>
+      <a href="/zh/bottom.html">底部</a>
+      <a href="/zh/peak.html">顶部</a>
+      <a href="/zh/halving.html">减半</a>
+      <a href="/zh/wallets.html">钱包</a>
+      <a href="/zh/altcoins.html">山寨币</a>
+      <a href="/zh/cashflow.html">现金流</a>
+      <a href="/zh/why-bitcoin.html">为什么选择比特币</a>
+      <a href="/zh/guides/">指南</a>
+      <a href="/zh/about.html">关于</a>
+      <a href="/contact.html">联系我们</a>
+    </nav>
+    <div class="lang-switch" aria-label="语言"><a href="https://www.bitcyclelab.com/guides/fibonacci-retracement.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/guides/fibonacci-retracement.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/guides/fibonacci-retracement.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="https://www.bitcyclelab.com/ja/guides/fibonacci-retracement.html" hreflang="ja" lang="ja" aria-label="日本語">JA</a><a href="https://www.bitcyclelab.com/es/guides/fibonacci-retracement.html" hreflang="es" lang="es" aria-label="Español">ES</a><a href="https://www.bitcyclelab.com/zh/guides/fibonacci-retracement.html" hreflang="zh-CN" lang="zh-CN" aria-label="中文" aria-current="true" class="is-active">ZH</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">技术分析</span>
+          <h1>如何使用斐波那契回撤计算器</h1>
+          <div class="article-meta"><span><a class="article-author" href="/zh/about.html">Kim Chiyong |BT Cycle Lab</a></span><span>·</span><time datetime="2026-12-09"> 2026 年 12 月 9 日</time><span>·</span><span>约8分钟</span></div>
+          <p class="article-updated">最后更新：2026-12-09</p>
+          <p class="article-note-line">仅供教育参考——不提供财务或投资建议。</p>
+        </header>
+
+        <div class="article-body">
+          <p>斐波那契回撤将高点和低点之间的跌幅划分为<strong>0.236、0.382、0.5、0.618 和 0.786，</strong>以产生反弹目标和支撑位。算术——<span class="mono">低+（高-低）×比率</span>——对于小学生来说非常简单。困难的部分是<strong>如何划定界限</strong>。本指南涵盖了公式、真实比特币数字的有效示例，以及该工具的可信度。</p>
+
+          <div class="guide-cta"><a class="btn btn-sm" href="/zh/bottom.html#fibonacci">打开斐波那契计算器 →</a><a class="btn btn-sm btn-ghost" href="/zh/guides/bitcoin-mdd-bear-market.html">使用 MDD 检查低点 →</a></div>
+
+          <h2 id="origin">1.从序列到回撤</h2>
+          <p>1, 1, 2, 3, 5, 8, 13, 21, 34… — 每个数字都是其前面两个数字的总和。相邻项的比率收敛于 1.618（黄金比例），而相隔两项的比率收敛于 0.618。技术分析的“斐波那契回撤”始于对自然界中发现的一部分也出现在人们设定的价格中的观察。</p>
+          <p>五个比率完成了大部分工作。</p>
+          <ul>
+            <li><strong>0.236——</strong>小幅回调；强劲趋势的暂停</li>
+            <li><strong>0.382——</strong>正常修正；少于一半的移动返回</li>
+            <li><strong>0.5——</strong>正好一半；不是斐波那契数，但通常与它们一起使用</li>
+            <li><strong>0.618——</strong>黄金比例；报价最多的反弹和支撑区域</li>
+            <li><strong>0.786</strong> — 深度修正；怀疑趋势发生变化的区域</li>
+          </ul>
+
+          <h2 id="formula">2.公式是两行</h2>
+          <p>对于下跌后的<strong>反弹目标</strong>，从低点向上衡量。</p>
+          <blockquote>
+            <p>反弹目标=最低价+(最高价-最低价)×比率</p>
+          </blockquote>
+          <p>对于下跌的<strong>支撑</strong>，从高点向下衡量。</p>
+          <blockquote>
+            <p>支撑位 = 高位 − (高位 − 低位) × 比率</p>
+          </blockquote>
+          <p>关键是（最高价 - 最低价）——<strong>移动的宽度</strong>——在两者中是相同的。由于相同的宽度乘以不同的比率，0.382的反弹位和0.618的支撑位往往从相反的方向落在同一价格上。</p>
+
+          <h2 id="example">3. 使用真实的比特币数字</h2>
+          <p>以 2025 年 10 月的高点<strong>126,080 美元</strong>和 2026 年 12 月 5 日确认的低点<strong>40,832 美元</strong>为例。变动幅度为 126,080 − 40,832 = <strong>$85,248</strong> 。</p>
+
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="visually-hidden">斐波那契水平最高点为 126,080 美元，最低点为 40,832 美元</caption>
+              <thead>
+                <tr><th scope="col">比率</th><th scope="col">反弹目标（低位）</th><th scope="col">支持（来自高层）</th><th scope="col">意义</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>0.236</td><td>$60,951</td><td>$105,961</td><td>浅回撤</td></tr>
+                <tr><td>0.382</td><td>$73,397</td><td>$93,515</td><td>第一个目标</td></tr>
+                <tr><td>0.5</td><td>$83,456</td><td>$83,456</td><td>中点（交叉点）</td></tr>
+                <tr><td><strong>0.618</strong></td><td><strong>$93,515</strong></td><td><strong>73,397 美元</strong></td><td><strong>黄金地带</strong></td></tr>
+                <tr><td>0.786</td><td>$107,837</td><td>$59,075</td><td>深度回撤</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">示例于 2026 年 12 月 5 日计算。计算器按实时汇率转换为韩元。</div>
+          </div>
+
+          <p>该表显示了一个简洁的属性： <strong>0.382 反弹水平（73,397 美元）和 0.618 支撑水平是相同的价格</strong>。这在算术上是不可避免的 (1 − 0.618 = 0.382)。这就是为什么人们谈论“0.382-0.618区域”，以及为什么价格经常决定该区域内的方向。</p>
+          <p>价格为 47,184 美元，达到 0.236 目标大约需要 +29%，0.382 大约需要 +56%，0.618 大约需要 +98%。在纸上看起来很吸引人；无法保证其中任何一个都能达到。斐波那契水平是<strong>候选点，而不是预测点</strong>。</p>
+
+          <h2 id="why-618">4. 为什么 0.618 受到关注</h2>
+          <p>第一，<strong>自我实现</strong>。许多交易者进行相同的计算并在同一地点下订单，因此买卖确实聚集在那里。价格有时会因为指标受到关注而做出反应，而不是因为指标是正确的。</p>
+          <p>其次，<strong>风险计算方便</strong>。反弹至0.618已经回撤了近三分之二的跌幅，即使在下跌趋势中，这也算得上是一次有意义的反弹。在那里获利了结，剩下的交给趋势是一种广泛使用的模式。</p>
+          <p>第三，<strong>容易重叠</strong>。与先前阻力位、200 日移动平均线或整数（例如 100,000 美元）一致的 0.618 水平更为可信。在实践中，寻找<strong>多种原因落在一个价格</strong>而不是一条线上。</p>
+
+          <h2 id="how-to-use">5. 执行顺序</h2>
+          <ol>
+            <li><strong>选择一个有意义的高点和低点。</strong>任何随机的高点只会增加线条。使用周期的高点和低点，或明确的走势开始和结束。</li>
+            <li><strong>仅观看 0.382、0.5 和 0.618。</strong>绘制所有五个主要会增加“它总是落在某个地方”的错觉。</li>
+            <li><strong>检查是否重叠。</strong>成交量、之前的支撑位、阻力位或者移动平均线是否位于同一区域？</li>
+            <li><strong>首先确定什么使这个想法无效。</strong>失效价格先于目标价格。</li>
+          </ol>
+
+          <div class="callout">
+            <h3>扩展也存在</h3>
+            <p>一旦回撤超过 100%，诸如 1.272 和 1.618 之类的比率将被用作“延伸”——新高后的目标。它们也是候选点，而不是概率。一开始，五个回撤水平就足够了。</p>
+          </div>
+
+          <h2 id="limits">6. 你必须知道的限制</h2>
+          <ul>
+            <li><strong>改变锚点，每个数字都会改变。</strong>高点 126,080 美元而不是 126,296 美元使目标上涨了数百美元。</li>
+            <li><strong>在下降趋势中，反弹可能会提前结束。</strong>即使 0.382 不及格，翻滚也是很常见的。</li>
+            <li><strong>更多级别产生更多事后信心。</strong>无论价格停在哪里，都可以说有一条线抓住了它。</li>
+            <li><strong>费用和税费不在数学中。</strong>达到目标和盈利是两回事。</li>
+          </ul>
+
+          <h2 id="summary">七、总结</h2>
+          <p>斐波那契回撤<strong>计算简单且输入透明</strong>。设定相同的高点和低点，每个人都会得到相同的数字，这使得它在情绪高涨时成为有用的锚点：“我认为目标在哪里？”这个数字并不是市场的承诺。要计算出该周期的水平，请在<a href="/zh/bottom.html#fibonacci">斐波那契计算器</a>中输入最高点和最低点；它返回水平以及与当前价格的距离。</p>
+
+          <p class="article-foot-meta"><span class="upd">最后更新时间：2026-12-09</span><span>仅供教育参考——并非财务或投资建议。</span></p>
+
+          <div class="disclaimer-box"><strong>重要提示</strong>- 本文仅供参考，不建议以任何价格购买或出售。斐波那契水平是从过去的价格变动得出的参考点，并不预测未来的价格。每个决定及其结果都是您的。</div>
+        </div>
+
+        <div class="related">
+          <h2>阅读下一篇</h2>
+          <div class="related-list"><a class="related-item" href="/zh/guides/bitcoin-mdd-bear-market.html"><span>指南 01</span><strong>比特币 MDD — 从高位回撤以及需要什么复苏</strong></a><a class="related-item" href="/zh/guides/profit-taking-playbook.html"><span>指南 05</span><strong>获利了结的三阶段计划</strong></a><a class="related-item" href="/zh/bottom.html#fibonacci"><span>工具</span><strong>打开斐波那契计算器</strong></a></div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="内容">
+          <h4>内容</h4>
+          <ul>
+            <li><a href="#origin">1. 顺序和回撤</a></li>
+            <li><a href="#formula">2. 公式</a></li>
+            <li><a href="#example">3. 一个有效的例子</a></li>
+            <li><a href="#why-618">4. 为什么是0.618</a></li>
+            <li><a href="#how-to-use">5. 订单</a></li>
+            <li><a href="#limits">6. 限制</a></li>
+            <li><a href="#summary">七、总结</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>试试自己的高点和低点</strong>
+          <p class="small muted mt-1 mb-0">所有五个级别，加上与当前价格的距离。</p>
+          <p class="mt-1 mb-0"><a href="/zh/bottom.html#fibonacci">打开计算器 →</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/zh/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle<span class="brand-sub">BTCYCLE</span></a>
+        <p>用于阅读比特币周期数字的免费工具和指南。不是购买信号 - 一个计算器，以便您可以自己决定。</p>
+      </div>
+      <div class="footer-col">
+        <h4>工具</h4>
+        <ul>
+          <li><a href="/zh/peak.html">峰值仪表盘</a></li>
+          <li><a href="/zh/cashflow.html">现金流计算器</a></li>
+          <li><a href="/zh/why-bitcoin.html">为什么选择比特币</a></li>
+          <li><a href="/zh/strategies.html">策略与回测</a></li>
+          <li><a href="/zh/halving.html">减半&amp;周期</a></li>
+          <li><a href="/zh/altcoins.html">山寨币前 30 名</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>指南</h4>
+        <ul>
+          <li><a href="/zh/guides/">所有指南</a></li>
+          <li><a href="/zh/guides/bitcoin-mdd-bear-market.html">回撤和熊市</a></li>
+          <li><a href="/zh/guides/200-week-moving-average.html">200周移动平均线</a></li>
+          <li><a href="/zh/guides/fibonacci-retracement.html">斐波那契回撤</a></li>
+          <li><a href="/zh/guides/halving-cycle-timing.html">减半周期时序</a></li>
+          <li><a href="/zh/guides/profit-taking-playbook.html">阶段性获利了结</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">仅供参考；不是投资建议。价格可能会延迟或不准确。 © <span data-year>2026</span>英国电信周期。版权所有。</p>
+    <div class="footer-bottom"><span>运营者：Kim Chiyong · 数据：CoinGecko、alternative.me、mempool.space、Coinbase</span><span><a href="/zh/privacy.html">隐私</a>·<a href="/zh/terms.html">条款</a>·<a href="/zh/about.html">关于</a></span></div>
+  </div>
+</footer>
+<script src="../assets/js/common.js?v=20261217b" defer></script>
+<script src="/assets/js/analytics.js?v=20261217b" defer></script>
+</body>
+</html>

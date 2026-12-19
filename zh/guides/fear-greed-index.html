@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>加密恐惧和贪婪指数：历史回测| BT Cycle</title>
+<meta name="description" content="自 2018 年以来的每年极端情况，加密货币恐惧和贪婪指数衡量的是什么，为什么两个顶部都打印了 75 和 71，以及历史回测支持什么。">
+<meta name="author" content="Chiyong Kim | BitCycleLab">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/zh/guides/fear-greed-index.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/fear-greed-index.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/fear-greed-index.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/fear-greed-index.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/fear-greed-index.html">
+<link rel="alternate" hreflang="es" href="https://www.bitcyclelab.com/es/guides/fear-greed-index.html">
+<link rel="alternate" hreflang="zh-CN" href="https://www.bitcyclelab.com/zh/guides/fear-greed-index.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/fear-greed-index.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="加密货币恐惧与贪婪指数：如何阅读它及其局限性">
+<meta property="og:description" content="自 2018 年以来的每年极端情况，加密货币恐惧和贪婪指数衡量的是什么，为什么两个顶部都打印了 75 和 71，以及历史回测支持什么。">
+<meta property="og:url" content="https://www.bitcyclelab.com/zh/guides/fear-greed-index.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="加密货币恐惧与贪婪指数：如何阅读它及其局限性">
+<meta name="twitter:description" content="自 2018 年以来的每年极端情况，加密货币恐惧和贪婪指数衡量的是什么，为什么两个顶部都打印了 75 和 71，以及历史回测支持什么。">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "加密货币恐惧与贪婪指数：如何阅读它及其局限性",
+      "description": "自 2018 年以来的每年极端情况，加密货币恐惧和贪婪指数衡量的是什么，为什么两个顶部都打印了 75 和 71，以及历史回测支持什么。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-10",
+      "author": {
+        "@type": "Person",
+        "name": "Chiyong Kim",
+        "url": "https://www.bitcyclelab.com/zh/about.html",
+        "jobTitle": "BitCycleLab 运营者"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BT Cycle"
+      },
+      "mainEntityOfPage": "https://www.bitcyclelab.com/zh/guides/fear-greed-index.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.bitcyclelab.com/zh/#website",
+        "name": "BT Cycle",
+        "url": "https://www.bitcyclelab.com/zh/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/zh/guides/fear-greed-index.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "指南",
+          "item": "https://www.bitcyclelab.com/zh/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "加密货币恐惧与贪婪指数：如何阅读它及其局限性",
+          "item": "https://www.bitcyclelab.com/zh/guides/fear-greed-index.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.bitcyclelab.com/zh/guides/fear-greed-index.html#faq",
+      "inLanguage": "zh-CN",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "读数为 5 是否意味着已经触底？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不。A 5 意味着恐惧非常严重，2026 年 2 月 12 日，5 级之后价格下降。该指数没有找到底部；只有当与回撤、200 周线和链上指标一起阅读时，它才成为证据。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么该指数在顶部从未达到 90？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "因为它衡量的是走势的剧烈程度，而不是价格水平。接近顶部时，波动性下降，动能趋于平缓。 2021 年峰值读数为 75，2025 年峰值读数为 71。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "我应该使用每日值还是多日平均值？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "平均用于波段判断，每日用于发现震荡。一天会在 25/26 等边界处翻转波段。观察一条带持续了多少天，加上 7 天平均值的方向，可以避免大部分噪音。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "我可以单独交易指数吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不建议。最近的周期顶部都没有产生极端贪婪的读数，而极端恐惧可能会持续数月。它衡量一个维度——情绪——因此将其与至少一项价格指标和一项链上指标配对。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至内容</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/zh/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle<span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="主菜单">
+      <a href="/zh/">仪表盘</a>
+      <a href="/zh/bottom.html">底部</a>
+      <a href="/zh/peak.html">顶部</a>
+      <a href="/zh/halving.html">减半</a>
+      <a href="/zh/wallets.html">钱包</a>
+      <a href="/zh/altcoins.html">山寨币</a>
+      <a href="/zh/cashflow.html">现金流</a>
+      <a href="/zh/why-bitcoin.html">为什么选择比特币</a>
+      <a href="/zh/guides/">指南</a>
+      <a href="/zh/about.html">关于</a>
+      <a href="/contact.html">联系我们</a>
+    </nav>
+    <div class="lang-switch" aria-label="语言"><a href="https://www.bitcyclelab.com/guides/fear-greed-index.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/guides/fear-greed-index.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/guides/fear-greed-index.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="https://www.bitcyclelab.com/ja/guides/fear-greed-index.html" hreflang="ja" lang="ja" aria-label="日本語">JA</a><a href="https://www.bitcyclelab.com/es/guides/fear-greed-index.html" hreflang="es" lang="es" aria-label="Español">ES</a><a href="https://www.bitcyclelab.com/zh/guides/fear-greed-index.html" hreflang="zh-CN" lang="zh-CN" aria-label="中文" aria-current="true" class="is-active">ZH</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">情绪</span>
+          <h1>加密货币恐惧与贪婪指数：如何阅读它及其局限性</h1>
+          <div class="article-meta"><span><a class="article-author" href="/zh/about.html">Kim Chiyong |BT Cycle Lab</a></span><span>·</span><time datetime="2026-12-08"> 2026 年 12 月 8 日</time><span>·</span><span>约11分钟</span></div>
+          <p class="article-updated">最后更新: 2026-12-10</p>
+          <p class="article-note-line">仅供教育参考——不提供财务或投资建议。</p>
+        </header>
+
+        <div class="article-body">
+          <p>加密货币恐惧与贪婪指数将市场情绪转化为<strong>0 到 100 之间的一个数字</strong>，每天一次。接近0是极度恐惧，接近100是极度贪婪。它与逆向策略的契合使其很受欢迎，但记录表明它只能用于<strong>一个方向</strong>。本指南通过您可以重现的综合检查来说明为什么从 2018 年开始的数字会起作用，并指出读数何时会产生误导。</p>
+
+          <div class="guide-cta"><a class="btn btn-sm" href="/zh/bottom.html#bottom-score">看今天的阅读 →</a><a class="btn btn-sm btn-ghost" href="/zh/peak.html">打开过热评分 →</a></div>
+
+          <h2 id="what">1. 该指数衡量什么</h2>
+          <p>它衡量的不是价格本身，而是<em>对价格的反应</em>：波动性（最近价格波动的剧烈程度）、市场动量和交易量（相对于平均水平的波动有多大）、社交媒体提及、比特币主导地位和搜索量合并为一个数字。提供商发布的描述给予了波动性、动量和交易量最大的权重。它并不是像链上数据或交易流量那样实际转移的资金指标；它衡量<strong>参与者现在的感受</strong>。</p>
+          <p>该系列于 2018 年 2 月 1 日开始。在此之前的周期无法用它来阅读，这比听起来更重要：2013 年和 2017 年的狂热并不在此索引中。</p>
+          <div class="callout">
+            <h3>为什么重量并不重要</h3>
+            <p>组件及其权重由提供商设置，可以在不通知的情况下进行调整。因此，建立“波动率为 25%”的计算是脆弱的。您从该指数中需要的是<strong>历史分布</strong>及其<strong>与价格的关系</strong>，而不是配方。</p>
+          </div>
+
+          <h2 id="bands">2. 阅读乐队</h2>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">恐惧和贪婪乐队以及常见的误读</caption>
+              <thead>
+                <tr><th scope="col">乐队</th><th scope="col">意义</th><th scope="col">常见误读</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>0–25</td><td>极度恐惧</td><td>不是“最低”而是“恐惧至极”</td></tr>
+                <tr><td>26–46</td><td>害怕</td><td>持续数月下跌趋势</td></tr>
+                <tr><td>47–53</td><td>中性的</td><td>信息量最少的乐队</td></tr>
+                <tr><td>54–74</td><td>贪婪</td><td>接近牛市的默认状态</td></tr>
+                <tr><td>75–100</td><td>极度贪婪</td><td>单独用作通常会错过的顶部信号</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">带边缘遵循提供商的标签；其他网站的绘制方式略有不同。</div>
+          </div>
+          <p>一天的数字很吵。该指数可能会在几周内从恐惧转向贪婪，然后又回来。 25和26相差一分，但属于不同的乐队，所以重要的是<strong>同一个乐队举行了多少天</strong>。一个持续数周的个位数读数（如 2026 年 2 月）所携带的信息远比 20 日的一天要多。</p>
+
+          <h2 id="history">3. 2018年以来的年度极值</h2>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">加密货币恐惧和贪婪指数的年度低点和高点</caption>
+              <thead>
+                <tr><th scope="col">年</th><th scope="col">低的</th><th scope="col">高的</th><th scope="col">特点</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2018</td><td>8（2月6日）</td><td>74（2 月 17 日）</td><td>恐惧主导</td></tr>
+                <tr><td>2019</td><td>5（8月22日）</td><td>95（6月26日）</td><td>中性的</td></tr>
+                <tr><td>2020</td><td>8（3月14日）</td><td>95（12 月 1 日）</td><td>中性的</td></tr>
+                <tr><td>2021</td><td>10（5月24日）</td><td>95（1 月 6 日）</td><td>中性的</td></tr>
+                <tr><td>2022</td><td>6（6月18日）</td><td>60（3月28日）</td><td>恐惧主导</td></tr>
+                <tr><td>2023</td><td>25（1 月 7 日）</td><td>75（12 月 5 日）</td><td>中性的</td></tr>
+                <tr><td>2024</td><td>17（8月6日）</td><td>94（11 月 22 日）</td><td>贪婪主导</td></tr>
+                <tr><td>2025</td><td>10（2月27日）</td><td>84（1 月 22 日）</td><td>中性的</td></tr>
+                <tr><td>2026</td><td>5（2月12日）</td><td>78（9 月 22 日）</td><td>恐惧主导</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">根据 Alternative.me 的公共历史记录编译。 2026 年的数据是年初至今的数据，可能会发生变化。</div>
+          </div>
+          <p>这种模式是<strong>不对称的</strong>：极端恐惧比极端贪婪出现得更频繁，也更深刻。九年中有五年（2018 年、2019 年、2020 年、2022 年和 2026 年）的读数为个位数，而 2019 年和 2020-2021 年的读数则集中在 90 以上。 2026 年，该指数在 2 月份恢复到个位数，并在 12 月份仍保持在个位数。</p>
+          <p>关于该表的警告：一年的最低点和最高点并不能描述该年份。 2019年和2020年均印有5和95款式系列；将它们平均为 50 并没有什么用处。 “恐惧主导”只有在极端的位置和持续时间的情况下才有意义。</p>
+          <p>该系列也每天都会修订，因此上个月文章中的“当前 7”今天可能是 12。总是引用<strong>阅读的时间</strong>；赤裸裸的“目前处于极度恐惧之中”会误导读者。这就是为什么该网站的仪表盘在数字旁边打印时间戳和来源。</p>
+
+          <h2 id="tops">4. 在顶部，该指数从未说过“极端”</h2>
+          <div class="callout callout-accent">
+            <h3>两个周期陀螺，两个普通数字</h3>
+            <p>当比特币于 2021 年 11 月 10 日创下历史新高时，该指数为<strong>75</strong> 。 2025 年 10 月 6 日顶部显示为<strong>71</strong> 。两者都是贪婪，但都不是极端的。 “在 90 以上卖出”的规则在任何一个顶部都没有卖出； “从 75 开始销售”的规则两次都被触发。</p>
+          </div>
+          <p>原因是机械的。接近顶部的价格已经上涨了很长一段时间，因此波动性减弱，势头趋于平缓。当价格处于最高水平时，波动性和动量回归中性——因为该指数衡量的是<em>波动的剧烈程度</em>，而不是价格的高度。</p>
+          <p>在底部，情况恰恰相反：崩盘和反弹会加剧波动性，恐惧充斥社交媒体和搜索，将指数推至个位数。了解了这种<strong>结构上的不对称性，</strong>你就不会等待对称的 90 度顶部，而历史表明这一点不会到来。</p>
+
+          <h2 id="stats">5. 引用回测之前要检查什么</h2>
+          <p>你会看到“极度恐惧之后，接下来的 12 个月平均为 X%”。首先检查三件事。</p>
+          <ul>
+            <li><strong>重叠的样本。</strong>如果极度恐惧持续三个月，就会产生对某一事件的 90 次每日观察。将他们视为独立会增强信心。</li>
+            <li><strong>分母。</strong>无法复制未说明天数为 10 或以下的天数比例的统计数据。</li>
+            <li><strong>地平线。</strong> 30天和365天回报是不同的说法；短窗口是嘈杂的，长窗口混合了其他变量。</li>
+          </ul>
+          <p>比平均值更有用的是<strong>分布</strong>：极度恐惧后三个月和六个月价格下跌的频率。这就把“等待是有代价的”变成了一个你可以计划的数字。平均值完全隐藏了它。</p>
+
+          <h2 id="how-to-use">六、四项工作规则</h2>
+          <h3>① 恐惧标志着买入区——仅此而已</h3>
+          <p>极度恐惧是你执行分阶段计划，而不是购买所有东西的触发因素。 2026 年表明，个位数的恐惧可能会持续数月。附上<strong>持续时间条件</strong>：“25或以下十天→计划规模的三分之一”。</p>
+          <h3>② 贪婪是为了确认，而不是为了变卖一切</h3>
+          <p>在 75 以上，检查<a href="/zh/guides/mvrv-z-score.html">MVRV Z分数</a>和<a href="/zh/guides/btc-dominance.html">优势</a>是否一致认为市场处于紧张状态。单独使用该指数时，该指数未能触及近期的两个高点；作为 75 级的第一阶段触发器，它工作了两次。</p>
+          <h3>③ 计算连续天数</h3>
+          <p>单一 6 天和连续 30 天处于 20 或以下是不同的事件。运行时间越长，恐惧就越有可能已经被定价。四列日志——日期、值、范围、运行长度——使这一点变得可见。</p>
+          <h3>④ 始终附加价格条件</h3>
+          <p>“指数处于 10 或以下，回撤超过 50%，价格低于 200 周平均水平”减少了信号的数量并提高了信号的质量。 2026 年 12 月，这三者均保持不变：个位数的恐惧、 <a href="/zh/guides/bitcoin-mdd-bear-market.html">-63% 的回撤</a>以及价格低于长期平均线。这是执行计划的区域——对于任何没有计划的人来说，这只是可怕的一天。</p>
+
+          <h2 id="combo">7. 可复制的综合检查</h2>
+          <p>将决策分为三列，其中包含要点，既简单又可重复。该示例使用 2026 年 12 月 10 日的读数。</p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">对情绪、价格和趋势条件进行评分</caption>
+              <thead>
+                <tr><th scope="col">健康）状况</th><th scope="col">阅读</th><th scope="col">蛋氨酸</th><th scope="col">积分</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>情绪：恐惧和贪婪 10 或以下</td><td>个位数</td><td>是的</td><td>14 / 14</td></tr>
+                <tr><td>价格：回撤60%以上</td><td>-67.6%</td><td>是的</td><td>16 / 20</td></tr>
+                <tr><td>趋势：低于200周平均线</td><td>0.63×</td><td>是的</td><td>14 / 16</td></tr>
+                <tr class="is-current"><td><strong>全部的</strong></td><td>—</td><td>3 / 3</td><td><strong>44 / 50</strong></td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">说明性权重。仪表盘<a href="/zh/bottom.html#bottom-score">底部的相似性得分</a>将八个指标添加到 0-100 的总数中。</div>
+          </div>
+          <p>重点不在于总数，而<strong>在于有多少列被点亮</strong>。在一根点燃的柱子上购买所有东西是常见的错误，即使是三根点燃的柱子，你也可以分阶段购买。在情况发生之前，写下当情况消失时会发生什么（比如回撤恢复到 -55%）。</p>
+
+          <h2 id="limits">8. 何时要小心——限制和例外</h2>
+          <ul>
+            <li><strong>极端带持续数月。</strong> 2022 年和 2026 年，个位数的恐惧持续了很长时间，足以让任何购买它的人精疲力竭。随着时间的推移将钱分散。</li>
+            <li><strong>2018 年之前没有数据。</strong>我们无法知道该指数在 2013 年和 2017 年顶部的读数是什么——三个周期的证据代表第四个周期。</li>
+            <li><strong>一些组件和重量未公开。</strong>提供商的变更打破了与过去值的比较。</li>
+            <li><strong>社交和搜索输入可以被玩弄。</strong>机器人、活动和广告会扭曲短期读数。</li>
+            <li><strong>自 ETF 推出以来，情绪和资金流量已经分离。</strong>当市场情绪极端时，系统性机构资金流入可能会推高价格。</li>
+            <li><strong>不要跨资产移动它。</strong>山寨币指数存在且表现不同；这是一项 BTC 指标。</li>
+          </ul>
+
+          <h2 id="faq">9. 常见问题</h2>
+          <div class="faq-block">
+            <div class="faq-item">
+              <h3>读数为 5 是否意味着已经触底？</h3>
+              <p>不。A 5 意味着恐惧非常严重，2026 年 2 月 12 日，5 级之后价格下降。该指数没有找到底部；只有当与回撤、200 周线和链上指标一起阅读时，它才成为证据。</p>
+            </div>
+            <div class="faq-item">
+              <h3>为什么该指数从来没有达到最高点90？</h3>
+              <p>因为它衡量的是走势的剧烈程度，而不是价格水平。接近顶部时，波动性下降，动能趋于平缓。 2021 年峰值读数为 75，2025 年峰值读数为 71。</p>
+            </div>
+            <div class="faq-item">
+              <h3>我应该使用每日值还是多日平均值？</h3>
+              <p>平均用于波段判断，每日用于发现震荡。一天会在 25/26 等边界处翻转波段。观察一条带持续了多少天，加上 7 天平均值的方向，可以避免大部分噪音。</p>
+            </div>
+            <div class="faq-item">
+              <h3>我可以单独交易指数吗？</h3>
+              <p>不建议。最近的周期顶部都没有产生极端贪婪的读数，而极端恐惧可能会持续数月。它衡量一个维度——情绪——因此将其与至少一项价格指标和一项链上指标配对。</p>
+            </div>
+          </div>
+
+          <h2 id="checklist">10. 现在要检查什么</h2>
+          <p>在 2025 年 10 月的峰值之后 14 个月，该指数陷入了个位数的极度恐惧。检查①持有该通道的天数，②从高点回撤的情况（ <a href="/zh/bottom.html#mdd">MDD计算器</a>直接给出），③链上指标是否同时处于底部水平。仅当这三者都排队时才考虑分阶段购买；在那之前，坚持计划。</p>
+          <div class="guide-cta"><a class="btn btn-sm" href="/zh/bottom.html#bottom-score">打开底部相似度评分 →</a><a class="btn btn-sm btn-ghost" href="/zh/peak.html">过热评分和阶段性抛售 →</a><a class="btn btn-sm btn-ghost" href="/zh/strategies.html">比较八种策略 →</a></div>
+
+          <div class="disclaimer-box"><strong>重要提示</strong>- 本文分析仅供参考，并非购买或出售任何资产的建议。该指数每天都会变化，此处的数字是来自公共记录的参考值。加密资产可能会失去全部价值；每个决定都是你的。</div>
+
+          <div class="card card-quiet" style="margin-top:18px">
+            <h3>操作员注意事项——我们自己检查的内容</h3>
+            <p class="small muted mb-0">恐惧与贪婪指数每天更新一次，周末可能为空白。当无法获取值时，该站点将显示最后确认的值及其确认时间。 2026 年 12 月 11 日，该指数读数为 5（极度恐惧），MVRV Z 读数为 -0.14；我们用它们来检查两个指标是否指向相同的方向（被低估）。</p>
+          </div>
+
+          <p class="article-foot-meta"><span class="upd">最后更新时间：2026-12-10</span><span>仅供教育参考——并非财务或投资建议。</span></p>
+        </div>
+
+        <div class="related">
+          <h2>阅读下一篇</h2>
+          <div class="related-list"><a class="related-item" href="/zh/guides/mvrv-z-score.html"><span>指南 06</span> <strong>MVRV Z分数：如何计算以及如何解读</strong></a><a class="related-item" href="/zh/guides/btc-dominance.html"><span>指南 12</span><strong>比特币主导地位：如何使用 BTC.D 解读轮换</strong></a><a class="related-item" href="/zh/guides/200-week-moving-average.html"><span>指南 07</span> <strong>200 周移动平均线，正确解读</strong></a><a class="related-item" href="/zh/guides/bitcoin-mdd-bear-market.html"><span>指南 01</span><strong>比特币 MDD：回撤以及恢复需要什么</strong></a><a class="related-item" href="/zh/bottom.html#bottom-score"><span>工具</span><strong>将其与其他底部指标一起检查</strong></a></div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="内容">
+          <h4>内容</h4>
+          <ul>
+            <li><a href="#what">1. 该指数衡量什么</a></li>
+            <li><a href="#bands">2. 阅读乐队</a></li>
+            <li><a href="#history">3. 2018年以来的年度极值</a></li>
+            <li><a href="#tops">4. 在顶部，该指数从未说过“极端”</a></li>
+            <li><a href="#stats">5. 引用回测之前要检查什么</a></li>
+            <li><a href="#how-to-use">六、四项工作规则</a></li>
+            <li><a href="#combo">7. 可复制的综合检查</a></li>
+            <li><a href="#limits">8. 何时要小心——限制和例外</a></li>
+            <li><a href="#faq">9. 常见问题</a></li>
+            <li><a href="#checklist">10. 现在要检查什么</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>Sentiment plus numbers</strong>
+          <p class="small muted mt-1 mb-0">该指数与回撤、MVRV 和 200 周线并列在一张清单中。</p>
+          <p class="mt-1 mb-0"><a href="/zh/bottom.html#bottom-score">打开相似度得分 →</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/zh/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle<span class="brand-sub">BTCYCLE</span></a>
+        <p>用于阅读比特币周期数字的免费工具和指南。不是购买信号 - 一个计算器，以便您可以自己决定。</p>
+      </div>
+      <div class="footer-col">
+        <h4>工具</h4>
+        <ul>
+          <li><a href="/zh/peak.html">峰值仪表盘</a></li>
+          <li><a href="/zh/cashflow.html">现金流计算器</a></li>
+          <li><a href="/zh/why-bitcoin.html">为什么选择比特币</a></li>
+          <li><a href="/zh/strategies.html">策略与回测</a></li>
+          <li><a href="/zh/halving.html">减半&amp;周期</a></li>
+          <li><a href="/zh/altcoins.html">山寨币前 30 名</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>指南</h4>
+        <ul>
+          <li><a href="/zh/guides/">所有指南</a></li>
+          <li><a href="/zh/guides/bitcoin-mdd-bear-market.html">回撤和熊市</a></li>
+          <li><a href="/zh/guides/200-week-moving-average.html">200周移动平均线</a></li>
+          <li><a href="/zh/guides/fibonacci-retracement.html">斐波那契回撤</a></li>
+          <li><a href="/zh/guides/halving-cycle-timing.html">减半周期时序</a></li>
+          <li><a href="/zh/guides/profit-taking-playbook.html">阶段性获利了结</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">仅供参考；不是投资建议。价格可能会延迟或不准确。 © <span data-year>2026</span>英国电信周期。版权所有。</p>
+    <div class="footer-bottom"><span>运营者：Kim Chiyong · 数据：CoinGecko、alternative.me、mempool.space、Coinbase</span><span><a href="/zh/privacy.html">隐私</a>·<a href="/zh/terms.html">条款</a>·<a href="/zh/about.html">关于</a></span></div>
+  </div>
+</footer>
+<script src="../assets/js/common.js?v=20261217b" defer></script>
+<script src="/assets/js/analytics.js?v=20261217b" defer></script>
+</body>
+</html>

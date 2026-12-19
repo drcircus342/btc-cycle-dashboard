@@ -28,11 +28,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SEG_DIR = os.path.join(HERE, "segments")
 TRANS = os.path.join(HERE, "trans")
 BASE = "https://www.bitcyclelab.com"
-LANGS = ["ko", "en", "de", "ja", "es"]
+LANGS = ["ko", "en", "de", "ja", "es", "zh"]
+# hreflang attribute value when it differs from the folder code
+HREFLANG = {"zh": "zh-CN"}
 CFG = {
     "de": {"html": "de", "locale": "de_DE", "ld": "de-DE"},
     "ja": {"html": "ja", "locale": "ja_JP", "ld": "ja-JP"},
     "es": {"html": "es", "locale": "es_ES", "ld": "es-ES"},
+    "zh": {"html": "zh-CN", "locale": "zh_CN", "ld": "zh-CN"},
 }
 
 
@@ -67,7 +70,9 @@ def rel_for(lang, log):
 
 def url_for(lang, log):
     p = rel_for(lang, log)
-    if p.endswith("index.html"):
+    # only the directory index becomes a folder URL — a page whose name merely ends
+    # in "index.html" (guides/fear-greed-index.html) must stay intact.
+    if p == "index.html" or p.endswith("/index.html"):
         p = p[: -len("index.html")]
     return BASE + "/" + p
 
@@ -92,7 +97,7 @@ def all_pages():
     for lang in LANGS:
         root = ROOT if lang == "ko" else os.path.join(ROOT, lang)
         for base, dirs, fs in os.walk(root):
-            dirs[:] = [d for d in dirs if d not in ("assets", ".git", "tools", "qa", "en", "de", "ja", "es")]
+            dirs[:] = [d for d in dirs if d not in ("assets", ".git", "tools", "qa", "en", "de", "ja", "es", "zh")]
             for f in sorted(fs):
                 if f.endswith(".html"):
                     out.append(os.path.relpath(os.path.join(base, f), ROOT).replace(os.sep, "/"))
@@ -101,11 +106,11 @@ def all_pages():
 
 def lang_of(rel):
     head = rel.split("/", 1)[0]
-    return head if head in ("en", "de", "ja", "es") else "ko"
+    return head if head in ("en", "de", "ja", "es", "zh") else "ko"
 
 
 def log_of(rel):
-    if rel == "en/index.html" or rel == "de/index.html" or rel == "ja/index.html" or rel == "es/index.html":
+    if rel == "en/index.html" or rel == "de/index.html" or rel == "ja/index.html" or rel == "es/index.html" or rel == "zh/index.html":
         return ""
     if rel == "index.html":
         return ""
@@ -125,7 +130,7 @@ def rewrite_head(text, lang, log, attrs, current=None):
     lines = []
     for code in LANGS:
         if exists(code, log) or code == current:
-            lines.append('<link rel="alternate" hreflang="%s" href="%s">' % (code, url_for(code, log)))
+            lines.append('<link rel="alternate" hreflang="%s" href="%s">' % (HREFLANG.get(code, code), url_for(code, log)))
     if exists("ko", log) or current == "ko":
         lines.append('<link rel="alternate" hreflang="x-default" href="%s">' % url_for("ko", log))
     block = "\n".join(lines)
@@ -248,11 +253,11 @@ def apply_segments(text, page, shared, label, missing, page_str=None, allow=None
 
 
 # ---------------------------------------------------------------- lang switch
-SWITCH_LABEL = {"ko": "Language", "en": "Language", "de": "Sprache", "ja": "言語", "es": "Idioma"}
+SWITCH_LABEL = {"ko": "Language", "en": "Language", "de": "Sprache", "ja": "言語", "es": "Idioma", "zh": "语言"}
 
 
 def switch_html(lang, log):
-    items = [("ko", "한국어", "KO"), ("en", "English", "EN"), ("de", "Deutsch", "DE"), ("ja", "日本語", "JA"), ("es", "Español", "ES")]
+    items = [("ko", "한국어", "KO"), ("en", "English", "EN"), ("de", "Deutsch", "DE"), ("ja", "日本語", "JA"), ("es", "Español", "ES"), ("zh", "中文", "ZH")]
     parts = []
     for code, name, short in items:
         if code != lang and not exists(code, log):
@@ -260,8 +265,9 @@ def switch_html(lang, log):
         href = url_for(code, log)
         cls = ' class="is-active"' if code == lang else ""
         cur = ' aria-current="true"' if code == lang else ""
+        hl = HREFLANG.get(code, code)
         parts.append('<a href="%s" hreflang="%s" lang="%s" aria-label="%s"%s%s>%s</a>'
-                     % (href, code, code, name, cur, cls, short))
+                     % (href, hl, hl, name, cur, cls, short))
     return '<div class="lang-switch" aria-label="%s">%s</div>' % (SWITCH_LABEL.get(lang, "Language"), "".join(parts))
 
 

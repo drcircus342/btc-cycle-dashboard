@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>MVRV Z分数：公式、读数和本周期 | BT Cycle</title>
+<meta name="description" content="MVRV Z分数是市值减去其标准差的已实现上限。仪表盘上的 0、2-3 和 3 意味着什么，以及为什么峰值读数从 10.7 下降到 3.4。">
+<meta name="author" content="Chiyong Kim | BitCycleLab">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/zh/guides/mvrv-z-score.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/mvrv-z-score.html">
+<link rel="alternate" hreflang="en" href="https://www.bitcyclelab.com/en/guides/mvrv-z-score.html">
+<link rel="alternate" hreflang="de" href="https://www.bitcyclelab.com/de/guides/mvrv-z-score.html">
+<link rel="alternate" hreflang="ja" href="https://www.bitcyclelab.com/ja/guides/mvrv-z-score.html">
+<link rel="alternate" hreflang="es" href="https://www.bitcyclelab.com/es/guides/mvrv-z-score.html">
+<link rel="alternate" hreflang="zh-CN" href="https://www.bitcyclelab.com/zh/guides/mvrv-z-score.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/mvrv-z-score.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BT Cycle">
+<meta property="og:title" content="MVRV Z分数：如何计算以及如何读取">
+<meta property="og:description" content="MVRV Z分数是市值减去其标准差的已实现上限。 0 和 7 意味着什么，以及为什么峰值读数从 10.7 下降到 3.4。">
+<meta property="og:url" content="https://www.bitcyclelab.com/zh/guides/mvrv-z-score.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MVRV Z分数：如何计算以及如何读取">
+<meta name="twitter:description" content="MVRV Z分数是市值减去其标准差的已实现上限。 0 和 7 意味着什么，以及为什么峰值读数从 10.7 下降到 3.4。">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "MVRV Z分数：如何计算以及如何读取",
+      "description": "MVRV Z分数是市值减去其标准差的已实现上限。 0 和 7 意味着什么，以及为什么峰值读数从 10.7 下降到 3.4。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": {
+        "@type": "Person",
+        "name": "Chiyong Kim",
+        "url": "https://www.bitcyclelab.com/zh/about.html",
+        "jobTitle": "BitCycleLab 运营者"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BT Cycle"
+      },
+      "mainEntityOfPage": "https://www.bitcyclelab.com/zh/guides/mvrv-z-score.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.bitcyclelab.com/zh/#website",
+        "name": "BT Cycle",
+        "url": "https://www.bitcyclelab.com/zh/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.bitcyclelab.com/zh/guides/mvrv-z-score.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BT Cycle",
+          "item": "https://www.bitcyclelab.com/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "指南",
+          "item": "https://www.bitcyclelab.com/zh/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MVRV Z分数：如何计算以及如何读取",
+          "item": "https://www.bitcyclelab.com/zh/guides/mvrv-z-score.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至内容</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/zh/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle<span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="主菜单">
+      <a href="/zh/">仪表盘</a>
+      <a href="/zh/bottom.html">底部</a>
+      <a href="/zh/peak.html">顶部</a>
+      <a href="/zh/halving.html">减半</a>
+      <a href="/zh/wallets.html">钱包</a>
+      <a href="/zh/altcoins.html">山寨币</a>
+      <a href="/zh/cashflow.html">现金流</a>
+      <a href="/zh/why-bitcoin.html">为什么选择比特币</a>
+      <a href="/zh/guides/">指南</a>
+      <a href="/zh/about.html">关于</a>
+      <a href="/contact.html">联系我们</a>
+    </nav>
+    <div class="lang-switch" aria-label="语言"><a href="https://www.bitcyclelab.com/guides/mvrv-z-score.html" hreflang="ko" lang="ko" aria-label="한국어">KO</a><a href="https://www.bitcyclelab.com/en/guides/mvrv-z-score.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="https://www.bitcyclelab.com/de/guides/mvrv-z-score.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="https://www.bitcyclelab.com/ja/guides/mvrv-z-score.html" hreflang="ja" lang="ja" aria-label="日本語">JA</a><a href="https://www.bitcyclelab.com/es/guides/mvrv-z-score.html" hreflang="es" lang="es" aria-label="Español">ES</a><a href="https://www.bitcyclelab.com/zh/guides/mvrv-z-score.html" hreflang="zh-CN" lang="zh-CN" aria-label="中文" aria-current="true" class="is-active">ZH</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">链上指标</span>
+          <h1>MVRV Z分数：如何计算以及如何读取</h1>
+          <div class="article-meta"><span><a class="article-author" href="/zh/about.html">Kim Chiyong |BT Cycle Lab</a></span><span>·</span><time datetime="2026-12-08"> 2026 年 12 月 8 日</time><span>·</span><span>约9分钟</span></div>
+          <p class="article-updated">最后更新: 2026-12-08</p>
+          <p class="article-note-line">仅供教育参考——不提供财务或投资建议。</p>
+        </header>
+
+        <div class="article-body">
+          <p>MVRV Z分数为<strong>（市值 − 已实现市值） ÷ 市值的标准差</strong>。低于 0，整个市场都处于成本基础之下； 2-3是考虑阶段性抛售的区域，3+是过去牛市顶部出现的强烈过热区域。算术很简单；解释是人们出错的地方。最常见的错误是将“低于 0 意味着底部”应用于从未到达底部的周期。本指南涵盖了计算、历史读数以及顶部信号减弱的原因。</p>
+
+          <div class="guide-cta"><a class="btn btn-sm" href="/zh/bottom.html#bottom-score">查看当前读数 →</a><a class="btn btn-sm btn-ghost" href="/zh/peak.html">打开过热分数 →</a></div>
+
+          <h2 id="what">1. 衡量的内容：两个价格</h2>
+          <p>每个比特币最后一次在链上移动都是在某个日期。将每种代币在该日期的价格相加即可得到<strong>已实现的上限</strong>。<strong>市值</strong>，即新闻中的数字，以今天的价格对每枚代币进行估值。它们之间的差异是整个市场所承受的未实现利润或损失。</p>
+          <p>当市值超过已实现上限时，普通持有者就会获利；当它较低时，它们在水下。将差距除以已实现上限即可得出 MVRV 比率；将其除以市值的标准差即可得出 Z 分数。标准差是存在的，因此随着市场的增长，读数保持可比性。 2013 年 5 亿美元的差距和 2026 年 5 亿美元的差距是完全不同的事件，但除以标准差可以将它们归为一个尺度。</p>
+
+          <h2 id="formula">2. 公式和数字说明了什么</h2>
+          <blockquote>
+            <p>MVRV Z分数 = (市值 − 已实现市值) ÷ 市值标准差</p>
+          </blockquote>
+          <p>高值意味着市场的未实现利润相对于其正常点差异常大；低值意味着未实现的损失是不寻常的。两条生产线已在实践中使用多年。</p>
+          <div class="callout callout-accent">
+            <h3>仪表盘使用的三行</h3>
+            <p><strong>0 及以下</strong>— 被低估/底部区域。市值低于已实现市值，平均持有者低于实际市值。见于 2015 年、2018 年、2020 年 3 月和 2022 年的低点。<br> <strong>2-3</strong> — 考虑分阶段销售；在过去的牛市后期，市场经常坐在这里。<br> <strong>3 级及以上</strong>— 严重过热。 2024 年 12 月（3.4）和 2025 年 10 月的峰值（3.9）就在这里。</p>
+            <p class="small muted mb-0">固定的7来自2013年和2017年峰值印在7上方的时代。这个周期在3-4处见顶，因此仪表盘（<a href="/zh/peak.html">峰值页面</a>）使用0、2-3和3作为边界，并与历史进行比较。</p>
+          </div>
+          <p>重要的是，这些线并不是市场设定的规则，而是<em>过去观察的总结</em>。提供商计算已实现上限的方式略有不同，并为标准差选择不同的窗口，因此同一天可以在两个站点上以不同的方式打印。这就是为什么此处的仪表盘从不呈现一个值作为答案，而是使用读数与其他指标一起确认方向。</p>
+
+          <h2 id="history">3. 过去周期的读数</h2>
+          <p>根据公共链上数据编译而成，该模式如下所示。值因方法而异，因此给出了代表性数字和范围。</p>
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">按比特币周期划分的 MVRV Z分数高点和低点</caption>
+              <thead>
+                <tr><th scope="col">周期</th><th scope="col">牛市高点</th><th scope="col">熊市低位</th><th scope="col">笔记</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2011–2012</td><td>7–8</td><td>-0.6左右</td><td>交流少；粗略数据</td></tr>
+                <tr><td>2012–2016</td><td>10 左右（2013 年）</td><td>-0.6</td><td>当“7+=顶级”成立时</td></tr>
+                <tr><td>2016–2020</td><td>10 左右（2017 年）</td><td>-0.5</td><td>读数的峰值几乎与价格的峰值一致</td></tr>
+                <tr><td>2020–2024</td><td>7点左右（2021年2月）</td><td>-0.35</td><td>读数在价格公布前九个月达到峰值</td></tr>
+                <tr><td>2024 年至今</td><td>3.4–3.9（2024年12月、2025年10月）</td><td>永远不会低于 0</td><td>即使在价格高峰时也只有 3-4 个</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">值因提供商和用于标准差的窗口而异。这里或那里有十分之一是正常的。</div>
+          </div>
+          <p>从表中可以得出两件事。</p>
+          <ul>
+            <li><strong>底部信号反复起作用。</strong> 2015 年至 2022 年的所有四个主要低点均在价格低点后的几天内将读数降至 0 以下。</li>
+            <li><strong>每个周期顶部信号都会减弱。</strong> 10.7（2013年）→ 10.1（2017年）→ 7.2（2021年2月）→ 3.4–3.9（2024年12月和2025年10月）。</li>
+          </ul>
+
+          <h2 id="this-cycle">4. 本周期发生了什么变化</h2>
+          <p>2021年周期已经发出警告。该读数于 2021 年 2 月达到峰值，而价格于当年 11 月达到峰值。任何遵循“高于 7 卖出”的人都在 2 月份卖出，错过了 9 个月的涨幅。 2024-2026年的趋势更加明显：2024年12月的3.4是周期的高点，2025年10月价格峰值的读数较低。</p>
+          <p>原因是意识到帽子改变了性格。通过现货ETF 和机构托管持有的代币不会长期移动。已实现上限将其固定在买入价格，因此随着价格上涨，市值会增长，而已实现上限则缓慢增长。这个周期缓慢跟随的数字已经很大，因此相同的价格上涨相对于标准差产生的差距较小。<strong>指示器没有损坏；它测量的事物改变了结构。</strong></p>
+          <div class="callout">
+            <h3>这种下降的奇怪之处</h3>
+            <p>在 2025 年 10 月峰值之后的下降过程中，Z 得分从未低于 0。即使在 2026 年低点附近，大多数分析也将其视为一个较小的正数。鉴于之前所有四个低点均低于 0， <strong>“等待低于 0”的策略可能永远不会在本周期给出买入点。</strong>这个事实就是为什么读数必须相对使用，而不是作为绝对线。</p>
+          </div>
+
+          <h2 id="how-to-use">5. 实践中使用的四种方法</h2>
+          <h3>① 观看方向，而不是表带</h3>
+          <p>读数是接近 0、3 还是 5 并不重要，重要的是它在过去几个月是上升还是下降。价格上涨时的读数下降已经多次出现在顶部附近，并且读数显示上升趋势正在减弱。</p>
+          <h3>② 对照已实现的价格线阅读</h3>
+          <p>已实现上限除以流通供应量就是<strong>已实现价格</strong>——市场的平均成本基础。价格是高于还是低于该线通常比 Z 分数更直观，因为这是平均持有者从盈利转为亏损的点。</p>
+          <h3>③ 添加时间轴</h3>
+          <p>低于 0 的法术持续时间从一周到几个月不等。不要从一两天就得出结论；检查读数是否能保持数天或数周。</p>
+          <h3>④ 与无关指标交叉核对</h3>
+          <p>看看具有完全不同算术的指标（ <a href="/zh/guides/puell-multiple.html">Puell Multiple</a> 、 <a href="/zh/guides/pi-cycle-bottom.html">Pi周期 Bottom</a> 、 <a href="/zh/guides/200-week-moving-average.html">200 周移动平均线</a>）是否指向相同的方向。只有当基于不同逻辑的指标同时发挥作用时，胜算才会提高。</p>
+
+          <h2 id="limits">6. 你必须知道的限制</h2>
+          <ul>
+            <li><strong>值因提供商而异。</strong>已实现上限是根据 UTXO 计算的，丢失或非常旧的代币的处理方式会改变结果。</li>
+            <li><strong>样本很小。</strong> “低于 0 的底部”是四到五个非独立观察结果。这是一种趋势，而不是概率。</li>
+            <li><strong>交换中的转账是不可见的。</strong>从未在链上移动的交易不会改变已实现的价格。衍生品也位于指标之外。</li>
+            <li><strong>它不包含未来。</strong>没有什么可以保证低读数不会继续降低。</li>
+            <li><strong>它滞后。</strong>底部信号往往会随着低点出现，但通常只有在反弹开始后才会得到确认。</li>
+          </ul>
+
+          <h2 id="checklist">7. 签入顺序</h2>
+          <p>不要从一个数字得出结论。 ① Z 分数处于哪个波段，② 三个月内的走势如何，③ 价格高于或低于已实现价格线，④ Puell，200 周线和回撤讲述了相同的故事 - 然后将其写在<a href="/zh/bottom.html#bottom-score">底部相似性得分</a>中。这个命令可以减少错误。</p>
+          <p>该指标的真正用途不是探底，而是<strong>毫不夸张地描述市场状况</strong>。根据该描述，设置您实际可以携带的数量和重量。</p>
+
+          <div class="disclaimer-box"><strong>重要提示</strong>- 本文分析仅供参考，并非购买或出售任何资产的建议。 MVRV Z分数 值因提供商和方法而异；这里的数字是来自公共来源的参考值。加密资产可能会失去全部价值；每个决定都是你的。</div>
+
+          <p class="article-foot-meta"><span class="upd">最后更新时间：2026-12-08</span><span>仅供教育参考——并非财务或投资建议。</span></p>
+        </div>
+
+        <div class="related">
+          <h2>阅读下一篇</h2>
+          <div class="related-list"><a class="related-item" href="/zh/guides/puell-multiple.html"><span>指南 03</span><strong>Puell倍数：矿工收入和投降区</strong></a><a class="related-item" href="/zh/guides/200-week-moving-average.html"><span>指南 07</span><strong>比特币 200 周移动平均线，正确阅读</strong></a><a class="related-item" href="/zh/guides/exchange-reserve-lth.html"><span>指南 13</span><strong>交易所储备和长期持有者供应</strong></a></div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="内容">
+          <h4>内容</h4>
+          <ul>
+            <li><a href="#what">1. 衡量的内容：两个价格</a></li>
+            <li><a href="#formula">2. 公式和数字说明了什么</a></li>
+            <li><a href="#history">3. 过去周期的读数</a></li>
+            <li><a href="#this-cycle">4. 本周期发生了什么变化</a></li>
+            <li><a href="#how-to-use">5. 实践中使用的四种方法</a></li>
+            <li><a href="#limits">6. 你必须知道的限制</a></li>
+            <li><a href="#checklist">7. 签入顺序</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>与其他指标对照着读</strong>
+          <p class="small muted mt-1 mb-0">MVRV 与回撤、Puell 和 200 周线一起位于清单底部。</p>
+          <p class="mt-1 mb-0"><a href="/zh/bottom.html#bottom-score">打开相似度得分 →</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/zh/"><span class="brand-mark" aria-hidden="true">₿</span> BT Cycle<span class="brand-sub">BTCYCLE</span></a>
+        <p>用于阅读比特币周期数字的免费工具和指南。不是购买信号 - 一个计算器，以便您可以自己决定。</p>
+      </div>
+      <div class="footer-col">
+        <h4>工具</h4>
+        <ul>
+          <li><a href="/zh/peak.html">峰值仪表盘</a></li>
+          <li><a href="/zh/cashflow.html">现金流计算器</a></li>
+          <li><a href="/zh/why-bitcoin.html">为什么选择比特币</a></li>
+          <li><a href="/zh/strategies.html">策略与回测</a></li>
+          <li><a href="/zh/halving.html">减半&amp;周期</a></li>
+          <li><a href="/zh/altcoins.html">山寨币前 30 名</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>指南</h4>
+        <ul>
+          <li><a href="/zh/guides/">所有指南</a></li>
+          <li><a href="/zh/guides/bitcoin-mdd-bear-market.html">回撤和熊市</a></li>
+          <li><a href="/zh/guides/200-week-moving-average.html">200周移动平均线</a></li>
+          <li><a href="/zh/guides/fibonacci-retracement.html">斐波那契回撤</a></li>
+          <li><a href="/zh/guides/halving-cycle-timing.html">减半周期时序</a></li>
+          <li><a href="/zh/guides/profit-taking-playbook.html">阶段性获利了结</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">仅供参考；不是投资建议。价格可能会延迟或不准确。 © <span data-year>2026</span>英国电信周期。版权所有。</p>
+    <div class="footer-bottom"><span>运营者：Kim Chiyong · 数据：CoinGecko、alternative.me、mempool.space、Coinbase</span><span><a href="/zh/privacy.html">隐私</a>·<a href="/zh/terms.html">条款</a>·<a href="/zh/about.html">关于</a></span></div>
+  </div>
+</footer>
+<script src="../assets/js/common.js?v=20261217b" defer></script>
+<script src="/assets/js/analytics.js?v=20261217b" defer></script>
+</body>
+</html>
