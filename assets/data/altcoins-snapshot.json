@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-18T19:08:31Z",
- "as_of_utc": "2026-12-18",
- "basis_date": "2026-12-08",
- "fx_usd_krw": 1342.95,
- "btc_dominance": 53.19,
+ "generated_at": "2026-12-19T01:22:34Z",
+ "as_of_utc": "2026-12-19",
+ "basis_date": "2026-12-09",
+ "fx_usd_krw": 1343.96,
+ "btc_dominance": 53.16,
  "source_note": "시총·가격: CoinGecko markets / 10일 전 종가: CoinGecko 일봉, 없으면 거래소 일봉",
  "excluded_rules": [
   "비트코인(BTC)과 랩드 BTC",
@@ -48,13 +48,13 @@
    "reason": "스테이블·금·랩"
   },
   {
-   "symbol": "XAUT",
-   "name": "Tether Gold",
+   "symbol": "RLUSD",
+   "name": "Ripple USD",
    "reason": "스테이블·금·랩"
   },
   {
-   "symbol": "RLUSD",
-   "name": "Ripple USD",
+   "symbol": "XAUT",
+   "name": "Tether Gold",
    "reason": "스테이블·금·랩"
   },
   {
@@ -82,27 +82,23 @@
    "category_label": "L1 · 스마트 컨트랙트",
    "category_label_en": "L1 · smart contracts",
    "risk": null,
-   "price": 1501.46,
-   "market_cap": 183650113256,
-   "fdv": 183650113256,
-   "volume_24h": 11075919664,
-   "change_24h": 1.01201,
-   "change_7d": 3.7856,
-   "change_30d": -15.1608,
+   "price": 1545.06,
+   "market_cap": 189047069549,
+   "fdv": 189047069549,
+   "volume_24h": 11931752544,
+   "change_24h": 6.7539,
+   "change_7d": 6.4024,
+   "change_30d": -13.1395,
    "ath": 4946.05,
-   "ath_change": -69.64322,
+   "ath_change": -68.76174,
    "ath_date": "2025-08-24",
    "circulating_supply": 122314364.2023352,
    "total_supply": 122314364.2023352,
-   "price_basis": 1443.4700489606723,
-   "change_10d": 4.02,
-   "basis_date": "2026-12-08",
+   "price_basis": 1428.579866180493,
+   "change_10d": 8.15,
+   "basis_date": "2026-12-09",
    "basis_source": "CoinGecko",
    "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 1443.4700489606723
-    },
     {
      "d": "2026-12-09",
      "p": 1428.579866180493
@@ -141,7 +137,11 @@
     },
     {
      "d": "2026-12-18",
-     "p": 1501.4412415140046
+     "p": 1435.5028068522247
+    },
+    {
+     "d": "2026-12-19",
+     "p": 1545.0165640940338
     }
    ],
    "rank": 1
@@ -154,27 +154,23 @@
    "category_label": "L1 · 거래소 체인",
    "category_label_en": "L1 · exchange chain",
    "risk": null,
-   "price": 444.02,
-   "market_cap": 58391803026,
-   "fdv": 58391803026,
-   "volume_24h": 413551403,
-   "change_24h": -0.19173,
-   "change_7d": -0.2596,
-   "change_30d": -23.906,
+   "price": 447.5,
+   "market_cap": 58855466623,
+   "fdv": 58855466623,
+   "volume_24h": 436941188,
+   "change_24h": 2.0803,
+   "change_7d": 0.3616,
+   "change_30d": -23.1516,
    "ath": 1369.99,
-   "ath_change": -67.58986,
+   "ath_change": -67.3353,
    "ath_date": "2025-10-13",
-   "circulating_supply": 131508277.63,
-   "total_supply": 131508277.63,
-   "price_basis": 450.06843971668144,
-   "change_10d": -1.34,
-   "basis_date": "2026-12-08",
+   "circulating_supply": 131508267.32,
+   "total_supply": 131508267.32,
+   "price_basis": 446.4130752093987,
+   "change_10d": 0.24,
+   "basis_date": "2026-12-09",
    "basis_source": "CoinGecko",
    "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 450.06843971668144
-    },
     {
      "d": "2026-12-09",
      "p": 446.4130752093987
@@ -213,7 +209,11 @@
     },
     {
      "d": "2026-12-18",
-     "p": 444.0164852772134
+     "p": 435.0141853341825
+    },
+    {
+     "d": "2026-12-19",
+     "p": 447.50364074614265
     }
    ],
    "rank": 2
@@ -226,27 +226,23 @@
    "category_label": "L1 · 결제·송금",
    "category_label_en": "L1 · payments",
    "risk": null,
-   "price": 0.771757,
-   "market_cap": 49196898423,
-   "fdv": 77164537547,
-   "volume_24h": 1630364470,
-   "change_24h": -0.55605,
-   "change_7d": 0.2971,
-   "change_30d": -21.1668,
+   "price": 0.779962,
+   "market_cap": 49721913797,
+   "fdv": 77988015650,
+   "volume_24h": 1606694535,
+   "change_24h": 1.07385,
+   "change_7d": 0.647,
+   "change_30d": -19.3664,
    "ath": 3.65,
-   "ath_change": -78.83497,
+   "ath_change": -78.60995,
    "ath_date": "2025-07-17",
    "circulating_supply": 63746614746.0,
    "total_supply": 99985531706.0,
-   "price_basis": 0.7870418566490365,
-   "change_10d": -1.94,
-   "basis_date": "2026-12-08",
+   "price_basis": 0.7888356375746698,
+   "change_10d": -1.12,
+   "basis_date": "2026-12-09",
    "basis_source": "CoinGecko",
    "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 0.7870418566490365
-    },
     {
      "d": "2026-12-09",
      "p": 0.7888356375746698
@@ -285,7 +281,11 @@
     },
     {
      "d": "2026-12-18",
-     "p": 0.7716143929483746
+     "p": 0.761394540923574
+    },
+    {
+     "d": "2026-12-19",
+     "p": 0.7799408456388315
     }
    ],
    "rank": 3
@@ -298,27 +298,23 @@
    "category_label": "L1 · 고성능 체인",
    "category_label_en": "L1 · high-throughput chain",
    "risk": null,
-   "price": 57.95,
-   "market_cap": 34518413921,
-   "fdv": 37055985204,
-   "volume_24h": 2668414039,
-   "change_24h": 0.10318,
-   "change_7d": 1.6375,
-   "change_30d": -21.3143,
+   "price": 58.93,
+   "market_cap": 35108558146,
+   "fdv": 37689512229,
+   "volume_24h": 3154163808,
+   "change_24h": 4.78035,
+   "change_7d": 3.0328,
+   "change_30d": -19.7474,
    "ath": 293.31,
-   "ath_change": -80.24435,
+   "ath_change": -79.90976,
    "ath_date": "2025-01-19",
-   "circulating_supply": 595703460.7213858,
-   "total_supply": 639495739.2094368,
-   "price_basis": 59.16416843589594,
-   "change_10d": -2.05,
-   "basis_date": "2026-12-08",
+   "circulating_supply": 595703363.6877544,
+   "total_supply": 639495621.4779141,
+   "price_basis": 59.685730698323255,
+   "change_10d": -1.27,
+   "basis_date": "2026-12-09",
    "basis_source": "CoinGecko",
    "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 59.16416843589594
-    },
     {
      "d": "2026-12-09",
      "p": 59.685730698323255
@@ -357,7 +353,11 @@
     },
     {
      "d": "2026-12-18",
-     "p": 57.94146596997488
+     "p": 56.01603681457949
+    },
+    {
+     "d": "2026-12-19",
+     "p": 58.93465376625217
     }
    ],
    "rank": 4
@@ -370,27 +370,23 @@
    "category_label": "L1 · TRON",
    "category_label_en": "L1 · TRON",
    "risk": null,
-   "price": 0.281119,
-   "market_cap": 26732616342,
-   "fdv": 26732744984,
-   "volume_24h": 273493320,
-   "change_24h": 0.16617,
-   "change_7d": 4.6005,
-   "change_30d": -8.9009,
+   "price": 0.280955,
+   "market_cap": 26718361281,
+   "fdv": 26718641593,
+   "volume_24h": 236883230,
+   "change_24h": 0.74627,
+   "change_7d": 4.8844,
+   "change_30d": -9.2404,
    "ath": 0.431288,
-   "ath_change": -34.81869,
+   "ath_change": -34.85687,
    "ath_date": "2024-12-03",
    "circulating_supply": 95093463977.06955,
-   "total_supply": 95093921584.60916,
-   "price_basis": 0.27166,
-   "change_10d": 3.48,
-   "basis_date": "2026-12-08",
+   "total_supply": 95094461638.31056,
+   "price_basis": 0.2703,
+   "change_10d": 3.94,
+   "basis_date": "2026-12-09",
    "basis_source": "OKX",
    "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 0.27166
-    },
     {
      "d": "2026-12-09",
      "p": 0.2703
@@ -429,7 +425,7 @@
     },
     {
      "d": "2026-12-18",
-     "p": 0.28136
+     "p": 0.28111
     }
    ],
    "rank": 5
@@ -442,27 +438,23 @@
    "category_label": "L1 · 탈중앙 거래소",
    "category_label_en": "L1 · on-chain exchange",
    "risk": "high",
-   "price": 65.47,
-   "market_cap": 15411821744,
-   "fdv": 62077373298,
-   "volume_24h": 737664303,
-   "change_24h": 0.14687,
-   "change_7d": 10.837,
-   "change_30d": -1.9778,
+   "price": 66.1,
+   "market_cap": 15562285008,
+   "fdv": 62689646731,
+   "volume_24h": 695272807,
+   "change_24h": 5.05666,
+   "change_7d": 10.5395,
+   "change_30d": -1.2096,
    "ath": 97.96,
-   "ath_change": -33.16651,
+   "ath_change": -32.52542,
    "ath_date": "2026-09-23",
-   "circulating_supply": 235395560.1901189,
-   "total_supply": 948151250.7513793,
-   "price_basis": 63.996,
-   "change_10d": 2.3,
-   "basis_date": "2026-12-08",
+   "circulating_supply": 235370462.6167313,
+   "total_supply": 948144256.7713794,
+   "price_basis": 62.416,
+   "change_10d": 5.9,
+   "basis_date": "2026-12-09",
    "basis_source": "OKX",
    "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 63.996
-    },
     {
      "d": "2026-12-09",
      "p": 62.416
@@ -501,7 +493,7 @@
     },
     {
      "d": "2026-12-18",
-     "p": 65.544
+     "p": 66.043
     }
    ],
    "rank": 6
@@ -514,27 +506,23 @@
    "category_label": "프라이버시",
    "category_label_en": "Privacy coin",
    "risk": null,
-   "price": 659.01,
-   "market_cap": 11269523266,
-   "fdv": 11270828022,
-   "volume_24h": 371557655,
-   "change_24h": -3.72437,
-   "change_7d": -7.0074,
-   "change_30d": -28.9772,
+   "price": 685.1,
+   "market_cap": 11725684171,
+   "fdv": 11727342335,
+   "volume_24h": 425088462,
+   "change_24h": 4.05801,
+   "change_7d": -4.4833,
+   "change_30d": -24.9477,
    "ath": 3191.93,
-   "ath_change": -79.35394,
+   "ath_change": -78.53652,
    "ath_date": "2016-10-28",
    "circulating_supply": 17100746.61913058,
-   "total_supply": 17102726.4989599,
-   "price_basis": 778.82,
-   "change_10d": -15.38,
-   "basis_date": "2026-12-08",
+   "total_supply": 17103164.88701036,
+   "price_basis": 761.31,
+   "change_10d": -10.01,
+   "basis_date": "2026-12-09",
    "basis_source": "OKX",
    "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 778.82
-    },
     {
      "d": "2026-12-09",
      "p": 761.31
@@ -573,7 +561,7 @@
     },
     {
      "d": "2026-12-18",
-     "p": 660.44
+     "p": 685.19
     }
    ],
    "rank": 7
@@ -587,26 +575,22 @@
    "category_label_en": "Exchange token",
    "risk": "low-liq",
    "price": 8.99,
-   "market_cap": 8272401927,
-   "fdv": 8860387673,
-   "volume_24h": 800498,
-   "change_24h": -0.21132,
-   "change_7d": -3.5214,
-   "change_30d": -3.34,
+   "market_cap": 8273839123,
+   "fdv": 8861927021,
+   "volume_24h": 723326,
+   "change_24h": 0.21044,
+   "change_7d": -3.3122,
+   "change_30d": -3.2721,
    "ath": 10.61,
-   "ath_change": -15.26469,
+   "ath_change": -15.2493,
    "ath_date": "2026-05-04",
    "circulating_supply": 919857851.9,
    "total_supply": 985239504.0,
-   "price_basis": 9.022,
-   "change_10d": -0.35,
-   "basis_date": "2026-12-08",
+   "price_basis": 9.135,
+   "change_10d": -1.59,
+   "basis_date": "2026-12-09",
    "basis_source": "OKX",
    "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 9.022
-    },
     {
      "d": "2026-12-09",
      "p": 9.135
@@ -658,27 +642,23 @@
    "category_label": "밈 · 최초의 밈코인",
    "category_label_en": "Meme · the original",
    "risk": "meme",
-   "price": 0.04760383,
-   "market_cap": 7483539266,
-   "fdv": 7483860592,
-   "volume_24h": 448734491,
-   "change_24h": 0.32982,
-   "change_7d": 0.925,
-   "change_30d": -19.0474,
+   "price": 0.048901,
+   "market_cap": 7689678764,
+   "fdv": 7690172807,
+   "volume_24h": 416024651,
+   "change_24h": 5.72939,
+   "change_7d": 3.024,
+   "change_30d": -17.0066,
    "ath": 0.731578,
-   "ath_change": -93.49299,
+   "ath_change": -93.31568,
    "ath_date": "2021-05-07",
    "circulating_supply": 157204572858.98807,
-   "total_supply": 157211322858.98807,
-   "price_basis": 0.05029,
-   "change_10d": -5.34,
-   "basis_date": "2026-12-08",
+   "total_supply": 157214672858.98807,
+   "price_basis": 0.04761,
+   "change_10d": 2.71,
+   "basis_date": "2026-12-09",
    "basis_source": "OKX",
    "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 0.05029
-    },
     {
      "d": "2026-12-09",
      "p": 0.04761
@@ -717,7 +697,7 @@
     },
     {
      "d": "2026-12-18",
-     "p": 0.04767
+     "p": 0.04899
     }
    ],
    "rank": 9
@@ -730,27 +710,23 @@
    "category_label": "프라이버시 · 모네로",
    "category_label_en": "Privacy · Monero",
    "risk": null,
-   "price": 365.97,
-   "market_cap": 6896961744,
-   "fdv": 6896961744,
-   "volume_24h": 47078326,
-   "change_24h": 0.90563,
-   "change_7d": 12.4821,
-   "change_30d": -26.9677,
+   "price": 362.96,
+   "market_cap": 6841070310,
+   "fdv": 6841070310,
+   "volume_24h": 47065322,
+   "change_24h": 1.12476,
+   "change_7d": 7.6937,
+   "change_30d": -28.4335,
    "ath": 797.73,
-   "ath_change": -54.12366,
+   "ath_change": -54.5011,
    "ath_date": "2026-01-14",
-   "circulating_supply": 18845627.210819297,
-   "total_supply": 18845627.210819297,
-   "price_basis": 347.09,
-   "change_10d": 5.44,
-   "basis_date": "2026-12-08",
+   "circulating_supply": 18845732.20830908,
+   "total_supply": 18845732.20830908,
+   "price_basis": 356.3,
+   "change_10d": 1.87,
+   "basis_date": "2026-12-09",
    "basis_source": "Bitfinex",
    "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 347.09
-    },
     {
      "d": "2026-12-09",
      "p": 356.3
@@ -789,7 +765,11 @@
     },
     {
      "d": "2026-12-18",
-     "p": 366.71
+     "p": 358.29
+    },
+    {
+     "d": "2026-12-19",
+     "p": 363.09
     }
    ],
    "rank": 10
@@ -802,27 +782,23 @@
    "category_label": "오라클 · 데이터",
    "category_label_en": "Oracle · data",
    "risk": null,
-   "price": 7.76,
-   "market_cap": 5947294067,
-   "fdv": 7755485814,
-   "volume_24h": 185309145,
-   "change_24h": 2.20929,
-   "change_7d": 7.7602,
-   "change_30d": -14.4309,
+   "price": 7.95,
+   "market_cap": 6099625305,
+   "fdv": 7954131239,
+   "volume_24h": 199755758,
+   "change_24h": 5.09313,
+   "change_7d": 9.9664,
+   "change_30d": -12.3958,
    "ath": 52.7,
-   "ath_change": -85.2827,
+   "ath_change": -84.90613,
    "ath_date": "2021-05-09",
    "circulating_supply": 766849970.424884,
    "total_supply": 1000000000.0,
-   "price_basis": 7.609,
-   "change_10d": 1.98,
-   "basis_date": "2026-12-08",
+   "price_basis": 7.265,
+   "change_10d": 9.43,
+   "basis_date": "2026-12-09",
    "basis_source": "OKX",
    "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 7.609
-    },
     {
      "d": "2026-12-09",
      "p": 7.265
@@ -861,7 +837,7 @@
     },
     {
      "d": "2026-12-18",
-     "p": 7.767
+     "p": 7.965
     }
    ],
    "rank": 11
@@ -874,27 +850,23 @@
    "category_label": "L1 · 카르다노",
    "category_label_en": "L1 · Cardano",
    "risk": null,
-   "price": 0.130096,
-   "market_cap": 4892817640,
-   "fdv": 5854303520,
-   "volume_24h": 208024978,
-   "change_24h": 0.06453,
-   "change_7d": 3.3486,
-   "change_30d": -14.2164,
+   "price": 0.132928,
+   "market_cap": 5000740265,
+   "fdv": 5983433982,
+   "volume_24h": 221879559,
+   "change_24h": 2.23786,
+   "change_7d": 6.1146,
+   "change_30d": -12.2421,
    "ath": 3.09,
-   "ath_change": -95.78557,
+   "ath_change": -95.69383,
    "ath_date": "2021-09-01",
    "circulating_supply": 37609391629.82664,
    "total_supply": 45000000000.0,
-   "price_basis": 0.132,
-   "change_10d": -1.44,
-   "basis_date": "2026-12-08",
+   "price_basis": 0.1277,
+   "change_10d": 4.09,
+   "basis_date": "2026-12-09",
    "basis_source": "OKX",
    "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 0.132
-    },
     {
      "d": "2026-12-09",
      "p": 0.1277
@@ -933,7 +905,7 @@
     },
     {
      "d": "2026-12-18",
-     "p": 0.1302
+     "p": 0.1332
     }
    ],
    "rank": 12
@@ -946,66 +918,62 @@
    "category_label": "L1 · 결제·송금",
    "category_label_en": "L1 · payments",
    "risk": null,
-   "price": 0.117727,
-   "market_cap": 4196308169,
-   "fdv": 5886582879,
-   "volume_24h": 127045151,
-   "change_24h": -2.59718,
-   "change_7d": -4.1618,
-   "change_30d": -15.2603,
+   "price": 0.119336,
+   "market_cap": 4257700550,
+   "fdv": 5968458043,
+   "volume_24h": 113989952,
+   "change_24h": -0.67186,
+   "change_7d": -3.6875,
+   "change_30d": -13.3729,
    "ath": 0.875563,
-   "ath_change": -86.55409,
+   "ath_change": -86.37041,
    "ath_date": "2018-01-02",
-   "circulating_supply": 35644262709.73616,
+   "circulating_supply": 35669620827.61004,
    "total_supply": 50001786837.29497,
-   "price_basis": 0.12350715338189036,
-   "change_10d": -4.68,
-   "basis_date": "2026-12-08",
-   "basis_source": "CoinGecko",
+   "price_basis": 0.11816,
+   "change_10d": 1.0,
+   "basis_date": "2026-12-09",
+   "basis_source": "OKX",
    "spark": [
     {
-     "d": "2026-12-08",
-     "p": 0.12350715338189036
-    },
-    {
      "d": "2026-12-09",
-     "p": 0.12132137167831523
+     "p": 0.11816
     },
     {
      "d": "2026-12-10",
-     "p": 0.12295077343534658
+     "p": 0.12128
     },
     {
      "d": "2026-12-11",
-     "p": 0.11730928343554888
+     "p": 0.12372
     },
     {
      "d": "2026-12-12",
-     "p": 0.12362218919652683
+     "p": 0.12345
     },
     {
      "d": "2026-12-13",
-     "p": 0.12302082310222828
+     "p": 0.12126
     },
     {
      "d": "2026-12-14",
-     "p": 0.1233255397746163
+     "p": 0.11797
     },
     {
      "d": "2026-12-15",
-     "p": 0.11891136651871423
+     "p": 0.11282
     },
     {
      "d": "2026-12-16",
-     "p": 0.11653049294009465
+     "p": 0.11862
     },
     {
      "d": "2026-12-17",
-     "p": 0.11348051445502345
+     "p": 0.11679
     },
     {
      "d": "2026-12-18",
-     "p": 0.11769708009271479
+     "p": 0.11942
     }
    ],
    "rank": 13
@@ -1018,27 +986,23 @@
    "category_label": "L1 · 비트코인 포크",
    "category_label_en": "L1 · Bitcoin fork",
    "risk": null,
-   "price": 179.03,
-   "market_cap": 3604227639,
-   "fdv": 3604234353,
-   "volume_24h": 91230673,
-   "change_24h": -3.19375,
-   "change_7d": -5.9799,
-   "change_30d": -13.9714,
+   "price": 181.33,
+   "market_cap": 3651174328,
+   "fdv": 3651180562,
+   "volume_24h": 98950310,
+   "change_24h": -0.01528,
+   "change_7d": -4.0623,
+   "change_30d": -13.1867,
    "ath": 3785.82,
-   "ath_change": -95.27107,
+   "ath_change": -95.21022,
    "ath_date": "2017-12-19",
-   "circulating_supply": 20132115.52165076,
-   "total_supply": 20132153.02165076,
-   "price_basis": 185.57656507312663,
-   "change_10d": -3.53,
-   "basis_date": "2026-12-08",
+   "circulating_supply": 20132209.27165076,
+   "total_supply": 20132243.64665076,
+   "price_basis": 187.20794580670352,
+   "change_10d": -3.14,
+   "basis_date": "2026-12-09",
    "basis_source": "CoinGecko",
    "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 185.57656507312663
-    },
     {
      "d": "2026-12-09",
      "p": 187.20794580670352
@@ -1077,7 +1041,11 @@
     },
     {
      "d": "2026-12-18",
-     "p": 179.14150699110343
+     "p": 179.82361042594235
+    },
+    {
+     "d": "2026-12-19",
+     "p": 181.19899017604507
     }
    ],
    "rank": 14
@@ -1090,27 +1058,23 @@
    "category_label": "결제 · 비트코인 포크",
    "category_label_en": "Payments · Bitcoin fork",
    "risk": null,
-   "price": 41.34,
-   "market_cap": 3222188475,
-   "fdv": 3222337296,
-   "volume_24h": 198815439,
-   "change_24h": -0.71851,
-   "change_7d": 3.0297,
-   "change_30d": -5.2891,
+   "price": 42.35,
+   "market_cap": 3302399967,
+   "fdv": 3302396260,
+   "volume_24h": 193580341,
+   "change_24h": 3.07,
+   "change_7d": 9.9387,
+   "change_30d": -3.4763,
    "ath": 410.26,
-   "ath_change": -89.92377,
+   "ath_change": -89.67668,
    "ath_date": "2021-05-09",
-   "circulating_supply": 77945431.55703627,
-   "total_supply": 77949031.57202622,
-   "price_basis": 35.04237220939037,
-   "change_10d": 17.97,
-   "basis_date": "2026-12-08",
+   "circulating_supply": 77947325.32547776,
+   "total_supply": 77947237.82479776,
+   "price_basis": 34.93878696632935,
+   "change_10d": 21.21,
+   "basis_date": "2026-12-09",
    "basis_source": "CoinGecko",
    "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 35.04237220939037
-    },
     {
      "d": "2026-12-09",
      "p": 34.93878696632935
@@ -1149,7 +1113,11 @@
     },
     {
      "d": "2026-12-18",
-     "p": 41.44877666217677
+     "p": 41.03156291304277
+    },
+    {
+     "d": "2026-12-19",
+     "p": 42.32541046568945
     }
    ],
    "rank": 15
@@ -1162,27 +1130,23 @@
    "category_label": "L1 · AI 친화 체인",
    "category_label_en": "L1 · AI-friendly chain",
    "risk": null,
-   "price": 2.34,
-   "market_cap": 3079464937,
-   "fdv": 3079465080,
-   "volume_24h": 222358200,
-   "change_24h": 0.27907,
-   "change_7d": -8.7878,
-   "change_30d": -28.158,
+   "price": 2.39,
+   "market_cap": 3142161390,
+   "fdv": 3142161409,
+   "volume_24h": 255007356,
+   "change_24h": 5.86916,
+   "change_7d": -7.2065,
+   "change_30d": -27.8078,
    "ath": 20.44,
-   "ath_change": -88.53965,
+   "ath_change": -88.31429,
    "ath_date": "2022-01-16",
-   "circulating_supply": 1314729162.0,
-   "total_supply": 1314729223.0,
-   "price_basis": 2.929611093898546,
-   "change_10d": -20.13,
-   "basis_date": "2026-12-08",
+   "circulating_supply": 1314729009.0,
+   "total_supply": 1314729017.0,
+   "price_basis": 2.935535057182595,
+   "change_10d": -18.58,
+   "basis_date": "2026-12-09",
    "basis_source": "CoinGecko",
    "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 2.929611093898546
-    },
     {
      "d": "2026-12-09",
      "p": 2.935535057182595
@@ -1221,7 +1185,11 @@
     },
     {
      "d": "2026-12-18",
-     "p": 2.3426677605650053
+     "p": 2.2315724199654445
+    },
+    {
+     "d": "2026-12-19",
+     "p": 2.386582273874422
     }
    ],
    "rank": 16
@@ -1234,66 +1202,66 @@
    "category_label": "기관용 프라이빗 체인",
    "category_label_en": "Institutional chain",
    "risk": "low-liq",
-   "price": 0.076143,
-   "market_cap": 3064324869,
-   "fdv": 3064324869,
-   "volume_24h": 14598432,
-   "change_24h": -0.03061,
-   "change_7d": 8.8035,
-   "change_30d": -7.6331,
+   "price": 0.077753,
+   "market_cap": 3129610539,
+   "fdv": 3129610539,
+   "volume_24h": 12606563,
+   "change_24h": 5.03426,
+   "change_7d": 11.3223,
+   "change_30d": -5.5504,
    "ath": 0.194152,
-   "ath_change": -60.78192,
+   "ath_change": -59.9525,
    "ath_date": "2026-02-03",
-   "circulating_supply": 40244581830.64881,
-   "total_supply": 40244581830.64881,
-   "price_basis": 0.0719,
-   "change_10d": 5.9,
-   "basis_date": "2026-12-08",
-   "basis_source": "OKX",
+   "circulating_supply": 40245529012.01911,
+   "total_supply": 40245529012.01911,
+   "price_basis": 0.06781414227501993,
+   "change_10d": 14.66,
+   "basis_date": "2026-12-09",
+   "basis_source": "CoinGecko",
    "spark": [
     {
-     "d": "2026-12-08",
-     "p": 0.0719
-    },
-    {
      "d": "2026-12-09",
-     "p": 0.06936
+     "p": 0.06781414227501993
     },
     {
      "d": "2026-12-10",
-     "p": 0.07078
+     "p": 0.0702115183907178
     },
     {
      "d": "2026-12-11",
-     "p": 0.06961
+     "p": 0.0685041098528268
     },
     {
      "d": "2026-12-12",
-     "p": 0.07022
+     "p": 0.06946597670080838
     },
     {
      "d": "2026-12-13",
-     "p": 0.07204
+     "p": 0.06980287287596369
     },
     {
      "d": "2026-12-14",
-     "p": 0.07266
+     "p": 0.0700573677167784
     },
     {
      "d": "2026-12-15",
-     "p": 0.07191
+     "p": 0.06997113527987972
     },
     {
      "d": "2026-12-16",
-     "p": 0.07411
+     "p": 0.0728464930681784
     },
     {
      "d": "2026-12-17",
-     "p": 0.07504
+     "p": 0.07230637629568977
     },
     {
      "d": "2026-12-18",
-     "p": 0.07625
+     "p": 0.07314972749069375
+    },
+    {
+     "d": "2026-12-19",
+     "p": 0.07772445815364738
     }
    ],
    "rank": 17
@@ -1306,141 +1274,69 @@
    "category_label": "L1 · 서브넷",
    "category_label_en": "L1 · subnets",
    "risk": null,
-   "price": 6.02,
-   "market_cap": 2691421576,
-   "fdv": 2841924479,
-   "volume_24h": 140396544,
-   "change_24h": -0.59102,
-   "change_7d": 5.9443,
-   "change_30d": -13.8896,
+   "price": 6.11,
+   "market_cap": 2732907726,
+   "fdv": 2885758842,
+   "volume_24h": 140688968,
+   "change_24h": 2.44895,
+   "change_7d": 7.6749,
+   "change_30d": -12.9661,
    "ath": 144.96,
-   "ath_change": -95.84671,
+   "ath_change": -95.78253,
    "ath_date": "2021-11-21",
-   "circulating_supply": 447024865.2969794,
-   "total_supply": 472022264.6325762,
-   "price_basis": 5.899,
-   "change_10d": 2.05,
-   "basis_date": "2026-12-08",
-   "basis_source": "OKX",
+   "circulating_supply": 447025370.5798243,
+   "total_supply": 472027431.97861165,
+   "price_basis": 5.677673011325281,
+   "change_10d": 7.61,
+   "basis_date": "2026-12-09",
+   "basis_source": "CoinGecko",
    "spark": [
     {
-     "d": "2026-12-08",
-     "p": 5.899
-    },
-    {
      "d": "2026-12-09",
-     "p": 5.631
+     "p": 5.677673011325281
     },
     {
      "d": "2026-12-10",
-     "p": 5.645
+     "p": 5.780028356396618
     },
     {
      "d": "2026-12-11",
-     "p": 5.799
+     "p": 5.583685691545734
     },
     {
      "d": "2026-12-12",
-     "p": 5.81
+     "p": 5.680942740565945
     },
     {
      "d": "2026-12-13",
-     "p": 5.737
+     "p": 5.71681866205883
     },
     {
      "d": "2026-12-14",
-     "p": 5.517
+     "p": 5.743539183186717
     },
     {
      "d": "2026-12-15",
-     "p": 5.505
+     "p": 5.55957268626741
     },
     {
      "d": "2026-12-16",
-     "p": 5.978
+     "p": 5.494533223355675
     },
     {
      "d": "2026-12-17",
-     "p": 5.997
+     "p": 5.679961977908375
     },
     {
      "d": "2026-12-18",
-     "p": 6.031
+     "p": 5.909417424713077
+    },
+    {
+     "d": "2026-12-19",
+     "p": 6.112595509246822
     }
    ],
    "rank": 18
-  },
-  {
-   "symbol": "BTW",
-   "name": "Bitway",
-   "id": "bitway",
-   "category": "Etc",
-   "category_label": "신규 · 고희석",
-   "category_label_en": "New listing · high dilution",
-   "risk": "high",
-   "price": 3.61,
-   "market_cap": 2595650297,
-   "fdv": 36138500962,
-   "volume_24h": 5881750,
-   "change_24h": 2.08138,
-   "change_7d": -15.8361,
-   "change_30d": 643.9202,
-   "ath": 5.11,
-   "ath_change": -29.30903,
-   "ath_date": "2026-12-12",
-   "circulating_supply": 718250682.3386612,
-   "total_supply": 10000000000.0,
-   "price_basis": 1.935835,
-   "change_10d": 86.48,
-   "basis_date": "2026-12-08",
-   "basis_source": "HTX",
-   "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 1.935835
-    },
-    {
-     "d": "2026-12-09",
-     "p": 2.427973
-    },
-    {
-     "d": "2026-12-10",
-     "p": 4.13854
-    },
-    {
-     "d": "2026-12-11",
-     "p": 4.340576
-    },
-    {
-     "d": "2026-12-12",
-     "p": 4.350846
-    },
-    {
-     "d": "2026-12-13",
-     "p": 4.182909
-    },
-    {
-     "d": "2026-12-14",
-     "p": 3.688039
-    },
-    {
-     "d": "2026-12-15",
-     "p": 3.786901
-    },
-    {
-     "d": "2026-12-16",
-     "p": 3.712072
-    },
-    {
-     "d": "2026-12-17",
-     "p": 3.5
-    },
-    {
-     "d": "2026-12-18",
-     "p": 3.602938
-    }
-   ],
-   "rank": 19
   },
   {
    "symbol": "UNI",
@@ -1450,27 +1346,23 @@
    "category_label": "DeFi · 탈중앙 거래소",
    "category_label_en": "DeFi · DEX",
    "risk": null,
-   "price": 4.16,
-   "market_cap": 2522663415,
-   "fdv": 3681657119,
-   "volume_24h": 167207826,
-   "change_24h": 0.76565,
-   "change_7d": 10.2353,
-   "change_30d": -19.8419,
+   "price": 4.38,
+   "market_cap": 2653645909,
+   "fdv": 3872825286,
+   "volume_24h": 252970559,
+   "change_24h": 8.57568,
+   "change_7d": 16.1061,
+   "change_30d": -15.4606,
    "ath": 44.92,
-   "ath_change": -90.72775,
+   "ath_change": -90.25045,
    "ath_date": "2021-05-02",
-   "circulating_supply": 605713785.383995,
-   "total_supply": 883998418.7861971,
-   "price_basis": 3.978,
-   "change_10d": 4.58,
-   "basis_date": "2026-12-08",
+   "circulating_supply": 605709785.383995,
+   "total_supply": 883994418.7861971,
+   "price_basis": 3.839,
+   "change_10d": 14.09,
+   "basis_date": "2026-12-09",
    "basis_source": "OKX",
    "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 3.978
-    },
     {
      "d": "2026-12-09",
      "p": 3.839
@@ -1509,7 +1401,75 @@
     },
     {
      "d": "2026-12-18",
-     "p": 4.178
+     "p": 4.392
+    }
+   ],
+   "rank": 19
+  },
+  {
+   "symbol": "BTW",
+   "name": "Bitway",
+   "id": "bitway",
+   "category": "Etc",
+   "category_label": "신규 · 고희석",
+   "category_label_en": "New listing · high dilution",
+   "risk": "high",
+   "price": 3.6,
+   "market_cap": 2588705457,
+   "fdv": 36041809916,
+   "volume_24h": 5703289,
+   "change_24h": 2.44556,
+   "change_7d": -20.4091,
+   "change_30d": 659.7559,
+   "ath": 5.11,
+   "ath_change": -29.49826,
+   "ath_date": "2026-12-12",
+   "circulating_supply": 718250682.3386612,
+   "total_supply": 10000000000.0,
+   "price_basis": 2.427973,
+   "change_10d": 48.27,
+   "basis_date": "2026-12-09",
+   "basis_source": "HTX",
+   "spark": [
+    {
+     "d": "2026-12-09",
+     "p": 2.427973
+    },
+    {
+     "d": "2026-12-10",
+     "p": 4.13854
+    },
+    {
+     "d": "2026-12-11",
+     "p": 4.340576
+    },
+    {
+     "d": "2026-12-12",
+     "p": 4.350846
+    },
+    {
+     "d": "2026-12-13",
+     "p": 4.182909
+    },
+    {
+     "d": "2026-12-14",
+     "p": 3.688039
+    },
+    {
+     "d": "2026-12-15",
+     "p": 3.786901
+    },
+    {
+     "d": "2026-12-16",
+     "p": 3.712072
+    },
+    {
+     "d": "2026-12-17",
+     "p": 3.5
+    },
+    {
+     "d": "2026-12-18",
+     "p": 3.596216
     }
    ],
    "rank": 20
@@ -1522,27 +1482,23 @@
    "category_label": "L1 · Move 언어",
    "category_label_en": "L1 · Move language",
    "risk": null,
-   "price": 0.589138,
-   "market_cap": 2450603014,
-   "fdv": 5891381614,
-   "volume_24h": 184813439,
-   "change_24h": 2.49889,
-   "change_7d": 1.3266,
-   "change_30d": -17.7318,
+   "price": 0.599546,
+   "market_cap": 2494628876,
+   "fdv": 5997222157,
+   "volume_24h": 199079126,
+   "change_24h": 5.21591,
+   "change_7d": 3.6979,
+   "change_30d": -16.8006,
    "ath": 5.35,
-   "ath_change": -88.981,
+   "ath_change": -88.78634,
    "ath_date": "2025-01-04",
    "circulating_supply": 4159640598.620363,
    "total_supply": 10000000000.0,
-   "price_basis": 0.6085,
-   "change_10d": -3.18,
-   "basis_date": "2026-12-08",
+   "price_basis": 0.5898,
+   "change_10d": 1.65,
+   "basis_date": "2026-12-09",
    "basis_source": "OKX",
    "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 0.6085
-    },
     {
      "d": "2026-12-09",
      "p": 0.5898
@@ -1581,7 +1537,7 @@
     },
     {
      "d": "2026-12-18",
-     "p": 0.5899
+     "p": 0.6014
     }
    ],
    "rank": 21
@@ -1594,27 +1550,23 @@
    "category_label": "L1 · 텔레그램 생태계",
    "category_label_en": "L1 · Telegram ecosystem",
    "risk": "high",
-   "price": 0.754766,
-   "market_cap": 2208444558,
-   "fdv": 4002785339,
-   "volume_24h": 25358289,
-   "change_24h": -2.15562,
-   "change_7d": -2.6183,
-   "change_30d": -25.5356,
+   "price": 0.752947,
+   "market_cap": 2203706491,
+   "fdv": 3994103692,
+   "volume_24h": 26201688,
+   "change_24h": -0.87225,
+   "change_7d": -4.1573,
+   "change_30d": -26.6716,
    "ath": 8.25,
-   "ath_change": -90.85533,
+   "ath_change": -90.87736,
    "ath_date": "2024-06-14",
-   "circulating_supply": 2926000788.426246,
-   "total_supply": 5303349371.731923,
-   "price_basis": 0.7898,
-   "change_10d": -4.44,
-   "basis_date": "2026-12-08",
+   "circulating_supply": 2926149253.29126,
+   "total_supply": 5303493721.14339,
+   "price_basis": 0.7426,
+   "change_10d": 1.39,
+   "basis_date": "2026-12-09",
    "basis_source": "OKX",
    "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 0.7898
-    },
     {
      "d": "2026-12-09",
      "p": 0.7426
@@ -1653,7 +1605,7 @@
     },
     {
      "d": "2026-12-18",
-     "p": 0.7555
+     "p": 0.7536
     }
    ],
    "rank": 22
@@ -1666,27 +1618,23 @@
    "category_label": "L1 · 기업용 해시그래프",
    "category_label_en": "L1 · enterprise hashgraph",
    "risk": null,
-   "price": 0.04746143,
-   "market_cap": 2104881386,
-   "fdv": 2373071333,
-   "volume_24h": 59601381,
-   "change_24h": 0.45027,
-   "change_7d": 1.4759,
-   "change_30d": -15.3563,
+   "price": 0.04795955,
+   "market_cap": 2126736659,
+   "fdv": 2397711449,
+   "volume_24h": 56089703,
+   "change_24h": 0.09396,
+   "change_7d": 2.3029,
+   "change_30d": -14.8084,
    "ath": 0.569229,
-   "ath_change": -91.66215,
+   "ath_change": -91.57465,
    "ath_date": "2021-09-15",
-   "circulating_supply": 44349307102.63251,
+   "circulating_supply": 44349303583.608055,
    "total_supply": 50000000000.0,
-   "price_basis": 0.04889,
-   "change_10d": -2.92,
-   "basis_date": "2026-12-08",
+   "price_basis": 0.04777,
+   "change_10d": 0.4,
+   "basis_date": "2026-12-09",
    "basis_source": "OKX",
    "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 0.04889
-    },
     {
      "d": "2026-12-09",
      "p": 0.04777
@@ -1725,7 +1673,7 @@
     },
     {
      "d": "2026-12-18",
-     "p": 0.04754
+     "p": 0.04797
     }
    ],
    "rank": 23
@@ -1738,27 +1686,23 @@
    "category_label": "AI · 분산 학습",
    "category_label_en": "AI · decentralized training",
    "risk": null,
-   "price": 164.54,
-   "market_cap": 1930554207,
-   "fdv": 1930554207,
-   "volume_24h": 84852102,
-   "change_24h": 0.28671,
-   "change_7d": 11.6009,
-   "change_30d": -14.6036,
+   "price": 168.62,
+   "market_cap": 1979489183,
+   "fdv": 1979489183,
+   "volume_24h": 97348267,
+   "change_24h": 5.17307,
+   "change_7d": 14.8265,
+   "change_30d": -12.3853,
    "ath": 757.6,
-   "ath_change": -78.28163,
+   "ath_change": -77.74271,
    "ath_date": "2024-03-07",
    "circulating_supply": 11733079.376417076,
    "total_supply": 11733079.376417076,
-   "price_basis": 153.66,
-   "change_10d": 7.08,
-   "basis_date": "2026-12-08",
+   "price_basis": 147.7,
+   "change_10d": 14.16,
+   "basis_date": "2026-12-09",
    "basis_source": "OKX",
    "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 153.66
-    },
     {
      "d": "2026-12-09",
      "p": 147.7
@@ -1797,7 +1741,7 @@
     },
     {
      "d": "2026-12-18",
-     "p": 163.98
+     "p": 168.79
     }
    ],
    "rank": 24
@@ -1810,27 +1754,23 @@
    "category_label": "밈 · 시바이누",
    "category_label_en": "Meme · Shiba Inu",
    "risk": "meme",
-   "price": 3.22e-06,
-   "market_cap": 1898150322,
-   "fdv": 1898980630,
-   "volume_24h": 40640447,
-   "change_24h": -1.52907,
-   "change_7d": -0.3538,
-   "change_30d": -14.7429,
+   "price": 3.28e-06,
+   "market_cap": 1936220954,
+   "fdv": 1937067915,
+   "volume_24h": 41409427,
+   "change_24h": 1.95332,
+   "change_7d": 1.0628,
+   "change_30d": -13.7608,
    "ath": 8.616e-05,
-   "ath_change": -96.26113,
+   "ath_change": -96.1895,
    "ath_date": "2021-10-27",
-   "circulating_supply": 589237765223709.1,
-   "total_supply": 589495515577359.2,
-   "price_basis": 3.396e-06,
-   "change_10d": -5.18,
-   "basis_date": "2026-12-08",
+   "circulating_supply": 589237762475123.4,
+   "total_supply": 589495512828773.5,
+   "price_basis": 3.261e-06,
+   "change_10d": 0.58,
+   "basis_date": "2026-12-09",
    "basis_source": "OKX",
    "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 3.396e-06
-    },
     {
      "d": "2026-12-09",
      "p": 3.261e-06
@@ -1869,7 +1809,7 @@
     },
     {
      "d": "2026-12-18",
-     "p": 3.226e-06
+     "p": 3.288e-06
     }
    ],
    "rank": 25
@@ -1882,66 +1822,62 @@
    "category_label": "L1 · 크립토닷컴 체인",
    "category_label_en": "L1 · Crypto.com chain",
    "risk": null,
-   "price": 0.03519554,
-   "market_cap": 1871274549,
-   "fdv": 3487731839,
-   "volume_24h": 5924497,
-   "change_24h": -1.75466,
-   "change_7d": 3.9686,
-   "change_30d": -17.7062,
+   "price": 0.03504821,
+   "market_cap": 1863483571,
+   "fdv": 3473196349,
+   "volume_24h": 5430342,
+   "change_24h": -0.92392,
+   "change_7d": 2.856,
+   "change_30d": -18.3721,
    "ath": 0.891544,
-   "ath_change": -96.0523,
+   "ath_change": -96.06882,
    "ath_date": "2021-11-23",
-   "circulating_supply": 53167952151.511,
-   "total_supply": 99095859394.6473,
-   "price_basis": 0.034816412020116094,
-   "change_10d": 1.09,
-   "basis_date": "2026-12-08",
-   "basis_source": "CoinGecko",
+   "circulating_supply": 53168393023.625946,
+   "total_supply": 99096268618.8687,
+   "price_basis": 0.03527,
+   "change_10d": -0.63,
+   "basis_date": "2026-12-09",
+   "basis_source": "OKX",
    "spark": [
     {
-     "d": "2026-12-08",
-     "p": 0.034816412020116094
-    },
-    {
      "d": "2026-12-09",
-     "p": 0.03478336201139843
+     "p": 0.03527
     },
     {
      "d": "2026-12-10",
-     "p": 0.036389785423985944
+     "p": 0.0337
     },
     {
      "d": "2026-12-11",
-     "p": 0.03495221237647998
+     "p": 0.03411
     },
     {
      "d": "2026-12-12",
-     "p": 0.0340885523218363
+     "p": 0.03273
     },
     {
      "d": "2026-12-13",
-     "p": 0.033940169532360544
+     "p": 0.03656
     },
     {
      "d": "2026-12-14",
-     "p": 0.03297455629605937
+     "p": 0.03354
     },
     {
      "d": "2026-12-15",
-     "p": 0.03610241412825372
+     "p": 0.03202
     },
     {
      "d": "2026-12-16",
-     "p": 0.033244408161442786
+     "p": 0.0341
     },
     {
      "d": "2026-12-17",
-     "p": 0.033090613618586125
+     "p": 0.03497
     },
     {
      "d": "2026-12-18",
-     "p": 0.035198798710445
+     "p": 0.03517
     }
    ],
    "rank": 26
@@ -1954,141 +1890,65 @@
    "category_label": "인프라 · 상호운용",
    "category_label_en": "Infra · interoperability",
    "risk": null,
-   "price": 120.86,
-   "market_cap": 1759267235,
-   "fdv": 1766073476,
-   "volume_24h": 33070223,
-   "change_24h": 1.78319,
-   "change_7d": 4.0995,
-   "change_30d": -20.4944,
+   "price": 123.46,
+   "market_cap": 1797846411,
+   "fdv": 1804801906,
+   "volume_24h": 34562803,
+   "change_24h": 5.86472,
+   "change_7d": 8.4895,
+   "change_30d": -18.6005,
    "ath": 427.42,
-   "ath_change": -71.7234,
+   "ath_change": -71.11622,
    "ath_date": "2021-09-11",
    "circulating_supply": 14556178.164081175,
    "total_supply": 14612493.0,
-   "price_basis": 118.25870878203104,
-   "change_10d": 2.2,
-   "basis_date": "2026-12-08",
-   "basis_source": "CoinGecko",
+   "price_basis": 118.28,
+   "change_10d": 4.38,
+   "basis_date": "2026-12-09",
+   "basis_source": "HTX",
    "spark": [
     {
-     "d": "2026-12-08",
-     "p": 118.25870878203104
-    },
-    {
      "d": "2026-12-09",
-     "p": 118.98536859811553
+     "p": 118.28
     },
     {
      "d": "2026-12-10",
-     "p": 120.92387825567849
+     "p": 115.15
     },
     {
      "d": "2026-12-11",
-     "p": 114.62715246533948
+     "p": 113.5
     },
     {
      "d": "2026-12-12",
-     "p": 114.12779324079055
+     "p": 117.83
     },
     {
      "d": "2026-12-13",
-     "p": 123.14022515673389
+     "p": 114.89
     },
     {
      "d": "2026-12-14",
-     "p": 119.3356948173494
+     "p": 114.7
     },
     {
      "d": "2026-12-15",
-     "p": 111.23145809006782
+     "p": 109.25
     },
     {
      "d": "2026-12-16",
-     "p": 113.81981465207309
+     "p": 115.16
     },
     {
      "d": "2026-12-17",
-     "p": 112.569605162886
+     "p": 119.53
     },
     {
      "d": "2026-12-18",
-     "p": 120.8487135766515
+     "p": 123.57
     }
    ],
    "rank": 27
-  },
-  {
-   "symbol": "OKB",
-   "name": "OKB",
-   "id": "okb",
-   "category": "Etc",
-   "category_label": "거래소 토큰 · OKX",
-   "category_label_en": "Exchange token · OKX",
-   "risk": null,
-   "price": 79.33,
-   "market_cap": 1666000328,
-   "fdv": 1666000328,
-   "volume_24h": 16098799,
-   "change_24h": -2.4611,
-   "change_7d": -4.7719,
-   "change_30d": -8.4621,
-   "ath": 228.74,
-   "ath_change": -65.31715,
-   "ath_date": "2025-10-04",
-   "circulating_supply": 21000000.0,
-   "total_supply": 21000000.0,
-   "price_basis": 75.51454117775098,
-   "change_10d": 5.05,
-   "basis_date": "2026-12-08",
-   "basis_source": "CoinGecko",
-   "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 75.51454117775098
-    },
-    {
-     "d": "2026-12-09",
-     "p": 78.72213689088645
-    },
-    {
-     "d": "2026-12-10",
-     "p": 84.67471126915775
-    },
-    {
-     "d": "2026-12-11",
-     "p": 79.69064411686912
-    },
-    {
-     "d": "2026-12-12",
-     "p": 84.01737782624981
-    },
-    {
-     "d": "2026-12-13",
-     "p": 86.87641678715481
-    },
-    {
-     "d": "2026-12-14",
-     "p": 85.3638975385348
-    },
-    {
-     "d": "2026-12-15",
-     "p": 81.35393750751976
-    },
-    {
-     "d": "2026-12-16",
-     "p": 79.07511966035612
-    },
-    {
-     "d": "2026-12-17",
-     "p": 78.55154259290036
-    },
-    {
-     "d": "2026-12-18",
-     "p": 79.34616879395259
-    }
-   ],
-   "rank": 28
   },
   {
    "symbol": "PEPE",
@@ -2098,27 +1958,23 @@
    "category_label": "밈 · PEPE",
    "category_label_en": "Meme · PEPE",
    "risk": "meme",
-   "price": 3.81e-06,
-   "market_cap": 1601534404,
-   "fdv": 1601534404,
-   "volume_24h": 235770330,
-   "change_24h": -2.20574,
-   "change_7d": 3.998,
-   "change_30d": 1.9856,
+   "price": 4.14e-06,
+   "market_cap": 1743032806,
+   "fdv": 1743032806,
+   "volume_24h": 296138068,
+   "change_24h": 7.98201,
+   "change_7d": 15.5767,
+   "change_30d": 10.6428,
    "ath": 2.803e-05,
-   "ath_change": -86.41752,
+   "ath_change": -85.21577,
    "ath_date": "2024-12-09",
    "circulating_supply": 420690000000000.0,
    "total_supply": 420690000000000.0,
-   "price_basis": 3.5961896429784284e-06,
-   "change_10d": 5.95,
-   "basis_date": "2026-12-08",
+   "price_basis": 3.703171342349069e-06,
+   "change_10d": 11.8,
+   "basis_date": "2026-12-09",
    "basis_source": "CoinGecko",
    "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 3.5961896429784284e-06
-    },
     {
      "d": "2026-12-09",
      "p": 3.703171342349069e-06
@@ -2157,7 +2013,83 @@
     },
     {
      "d": "2026-12-18",
-     "p": 3.811967699941178e-06
+     "p": 3.749531268516081e-06
+    },
+    {
+     "d": "2026-12-19",
+     "p": 4.149635039454805e-06
+    }
+   ],
+   "rank": 28
+  },
+  {
+   "symbol": "OKB",
+   "name": "OKB",
+   "id": "okb",
+   "category": "Etc",
+   "category_label": "거래소 토큰 · OKX",
+   "category_label_en": "Exchange token · OKX",
+   "risk": null,
+   "price": 81.37,
+   "market_cap": 1708584937,
+   "fdv": 1708584937,
+   "volume_24h": 17796187,
+   "change_24h": 2.2081,
+   "change_7d": -3.3572,
+   "change_30d": -6.3595,
+   "ath": 228.74,
+   "ath_change": -64.4287,
+   "ath_date": "2025-10-04",
+   "circulating_supply": 21000000.0,
+   "total_supply": 21000000.0,
+   "price_basis": 78.72213689088645,
+   "change_10d": 3.36,
+   "basis_date": "2026-12-09",
+   "basis_source": "CoinGecko",
+   "spark": [
+    {
+     "d": "2026-12-09",
+     "p": 78.72213689088645
+    },
+    {
+     "d": "2026-12-10",
+     "p": 84.67471126915775
+    },
+    {
+     "d": "2026-12-11",
+     "p": 79.69064411686912
+    },
+    {
+     "d": "2026-12-12",
+     "p": 84.01737782624981
+    },
+    {
+     "d": "2026-12-13",
+     "p": 86.87641678715481
+    },
+    {
+     "d": "2026-12-14",
+     "p": 85.3638975385348
+    },
+    {
+     "d": "2026-12-15",
+     "p": 81.35393750751976
+    },
+    {
+     "d": "2026-12-16",
+     "p": 79.07511966035612
+    },
+    {
+     "d": "2026-12-17",
+     "p": 78.55154259290036
+    },
+    {
+     "d": "2026-12-18",
+     "p": 78.82668801054697
+    },
+    {
+     "d": "2026-12-19",
+     "p": 81.23581900784677
     }
    ],
    "rank": 29
@@ -2170,27 +2102,23 @@
    "category_label": "DeFi · 합성 달러",
    "category_label_en": "DeFi · synthetic dollar",
    "risk": null,
-   "price": 0.116064,
-   "market_cap": 1577740554,
-   "fdv": 1740955094,
-   "volume_24h": 246608956,
-   "change_24h": -0.81541,
-   "change_7d": 20.6379,
-   "change_30d": 4.0514,
+   "price": 0.120166,
+   "market_cap": 1634638463,
+   "fdv": 1803738994,
+   "volume_24h": 247894908,
+   "change_24h": 1.53953,
+   "change_7d": 25.6943,
+   "change_30d": 8.2611,
    "ath": 1.52,
-   "ath_change": -92.35267,
+   "ath_change": -92.08238,
    "ath_date": "2024-04-11",
    "circulating_supply": 13593750000.0,
    "total_supply": 15000000000.0,
-   "price_basis": 0.08826997058613249,
-   "change_10d": 31.49,
-   "basis_date": "2026-12-08",
+   "price_basis": 0.10975326595345507,
+   "change_10d": 9.49,
+   "basis_date": "2026-12-09",
    "basis_source": "CoinGecko",
    "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 0.08826997058613249
-    },
     {
      "d": "2026-12-09",
      "p": 0.10975326595345507
@@ -2229,7 +2157,11 @@
     },
     {
      "d": "2026-12-18",
-     "p": 0.11656654524554748
+     "p": 0.11561075562288516
+    },
+    {
+     "d": "2026-12-19",
+     "p": 0.12015841002703986
     }
    ],
    "rank": 30
@@ -2242,66 +2174,66 @@
    "category_label": "DeFi · 렌딩",
    "category_label_en": "DeFi · lending",
    "risk": null,
-   "price": 95.22,
-   "market_cap": 1470879097,
-   "fdv": 1523554886,
-   "volume_24h": 117545132,
-   "change_24h": 1.40805,
-   "change_7d": 6.4373,
-   "change_30d": -12.1174,
+   "price": 98.74,
+   "market_cap": 1525407287,
+   "fdv": 1580035708,
+   "volume_24h": 134294816,
+   "change_24h": 7.15615,
+   "change_7d": 11.742,
+   "change_30d": -9.5013,
    "ath": 661.69,
-   "ath_change": -85.60919,
+   "ath_change": -85.07696,
    "ath_date": "2021-05-18",
-   "circulating_supply": 15446811.773924358,
+   "circulating_supply": 15446813.298833786,
    "total_supply": 16000000.0,
-   "price_basis": 92.62,
-   "change_10d": 2.81,
-   "basis_date": "2026-12-08",
-   "basis_source": "OKX",
+   "price_basis": 88.58407372008652,
+   "change_10d": 11.46,
+   "basis_date": "2026-12-09",
+   "basis_source": "CoinGecko",
    "spark": [
     {
-     "d": "2026-12-08",
-     "p": 92.62
-    },
-    {
      "d": "2026-12-09",
-     "p": 92.99
+     "p": 88.58407372008652
     },
     {
      "d": "2026-12-10",
-     "p": 88.96
+     "p": 92.66096000421514
     },
     {
      "d": "2026-12-11",
-     "p": 88.44
+     "p": 90.09513667828116
     },
     {
      "d": "2026-12-12",
-     "p": 90.16
+     "p": 88.52690294648843
     },
     {
      "d": "2026-12-13",
-     "p": 88.35
+     "p": 89.08842837297348
     },
     {
      "d": "2026-12-14",
-     "p": 87.07
+     "p": 90.01680952761622
     },
     {
      "d": "2026-12-15",
-     "p": 83.89
+     "p": 86.58077253563376
     },
     {
      "d": "2026-12-16",
-     "p": 92.79
+     "p": 85.71122433699077
     },
     {
      "d": "2026-12-17",
-     "p": 93.71
+     "p": 86.22070771081087
     },
     {
      "d": "2026-12-18",
-     "p": 95.23
+     "p": 91.56363353174567
+    },
+    {
+     "d": "2026-12-19",
+     "p": 98.52929606727947
     }
    ],
    "rank": 31
@@ -2314,66 +2246,66 @@
    "category_label": "AI · Venice",
    "category_label_en": "AI · Venice",
    "risk": null,
-   "price": 27.57,
-   "market_cap": 1368322009,
-   "fdv": 2243466970,
-   "volume_24h": 45721277,
-   "change_24h": 5.37035,
-   "change_7d": 23.9848,
-   "change_30d": 32.5768,
+   "price": 28.57,
+   "market_cap": 1417780087,
+   "fdv": 2324433786,
+   "volume_24h": 54494947,
+   "change_24h": 8.3716,
+   "change_7d": 30.8215,
+   "change_30d": 32.0331,
    "ath": 34.53,
-   "ath_change": -20.14255,
+   "ath_change": -17.25331,
    "ath_date": "2026-09-21",
-   "circulating_supply": 49625949.75301164,
-   "total_supply": 81365481.53009394,
-   "price_basis": 24.19,
-   "change_10d": 13.97,
-   "basis_date": "2026-12-08",
-   "basis_source": "OKX",
+   "circulating_supply": 49629201.01643069,
+   "total_supply": 81366491.66949433,
+   "price_basis": 23.019657730460747,
+   "change_10d": 24.11,
+   "basis_date": "2026-12-09",
+   "basis_source": "CoinGecko",
    "spark": [
     {
-     "d": "2026-12-08",
-     "p": 24.19
-    },
-    {
      "d": "2026-12-09",
-     "p": 25.58
+     "p": 23.019657730460747
     },
     {
      "d": "2026-12-10",
-     "p": 22.08
+     "p": 24.788223589694333
     },
     {
      "d": "2026-12-11",
-     "p": 22.13
+     "p": 23.188949373799677
     },
     {
      "d": "2026-12-12",
-     "p": 23.08
+     "p": 21.88232640093648
     },
     {
      "d": "2026-12-13",
-     "p": 22.56
+     "p": 22.238914089567437
     },
     {
      "d": "2026-12-14",
-     "p": 21.89
+     "p": 23.4373526785064
     },
     {
      "d": "2026-12-15",
-     "p": 23.64
+     "p": 21.541877857810846
     },
     {
      "d": "2026-12-16",
-     "p": 25.95
+     "p": 23.008978465128322
     },
     {
      "d": "2026-12-17",
-     "p": 27.68
+     "p": 24.734382102920293
     },
     {
      "d": "2026-12-18",
-     "p": 27.61
+     "p": 26.08471301454011
+    },
+    {
+     "d": "2026-12-19",
+     "p": 28.583937075317564
     }
    ],
    "rank": 32
@@ -2386,27 +2318,23 @@
    "category_label": "밈 · MemeCore",
    "category_label_en": "Meme · MemeCore",
    "risk": "meme",
-   "price": 0.589371,
-   "market_cap": 1361658889,
-   "fdv": 3211669345,
-   "volume_24h": 946356,
-   "change_24h": 9.98272,
-   "change_7d": 9.6548,
-   "change_30d": -34.117,
+   "price": 0.583008,
+   "market_cap": 1346981856,
+   "fdv": 3176987099,
+   "volume_24h": 876371,
+   "change_24h": 4.43137,
+   "change_7d": 6.7266,
+   "change_30d": -34.6371,
    "ath": 5.64,
-   "ath_change": -89.55645,
+   "ath_change": -89.66919,
    "ath_date": "2026-07-02",
-   "circulating_supply": 2310360594.617748,
-   "total_supply": 5449319470.701443,
-   "price_basis": 0.546233,
-   "change_10d": 7.9,
-   "basis_date": "2026-12-08",
+   "circulating_supply": 2310453172.945406,
+   "total_supply": 5449427468.731822,
+   "price_basis": 0.532925,
+   "change_10d": 9.4,
+   "basis_date": "2026-12-09",
    "basis_source": "HTX",
    "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 0.546233
-    },
     {
      "d": "2026-12-09",
      "p": 0.532925
@@ -2445,7 +2373,7 @@
     },
     {
      "d": "2026-12-18",
-     "p": 0.566274
+     "p": 0.56679
     }
    ],
    "rank": 33
@@ -2458,27 +2386,23 @@
    "category_label": "DeFi · TRON",
    "category_label_en": "DeFi · TRON",
    "risk": null,
-   "price": 0.161655,
-   "market_cap": 1296156184,
-   "fdv": 1296156184,
-   "volume_24h": 14084358,
-   "change_24h": -0.32148,
-   "change_7d": 9.567,
-   "change_30d": 11.1183,
+   "price": 0.15978,
+   "market_cap": 1281254408,
+   "fdv": 1281254408,
+   "volume_24h": 15261739,
+   "change_24h": -0.88523,
+   "change_7d": 7.0956,
+   "change_30d": 10.0605,
    "ath": 0.193254,
-   "ath_change": -16.35088,
+   "ath_change": -17.32139,
    "ath_date": "2021-04-04",
    "circulating_supply": 8018019872.441736,
    "total_supply": 8018019872.441736,
-   "price_basis": 0.14501,
-   "change_10d": 11.48,
-   "basis_date": "2026-12-08",
+   "price_basis": 0.143113,
+   "change_10d": 11.65,
+   "basis_date": "2026-12-09",
    "basis_source": "HTX",
    "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 0.14501
-    },
     {
      "d": "2026-12-09",
      "p": 0.143113
@@ -2517,7 +2441,7 @@
     },
     {
      "d": "2026-12-18",
-     "p": 0.161843
+     "p": 0.159839
     }
    ],
    "rank": 34
@@ -2530,27 +2454,23 @@
    "category_label": "결제 카드 · 신규",
    "category_label_en": "Payments card · new",
    "risk": "high",
-   "price": 0.00173918,
-   "market_cap": 1242495761,
-   "fdv": 1986844977,
-   "volume_24h": 5253062,
-   "change_24h": -1.57147,
-   "change_7d": -3.7687,
-   "change_30d": -62.9441,
+   "price": 0.00173891,
+   "market_cap": 1242307995,
+   "fdv": 1986544725,
+   "volume_24h": 5354159,
+   "change_24h": 0.44153,
+   "change_7d": -5.8049,
+   "change_30d": -61.1523,
    "ath": 0.01946402,
-   "ath_change": -91.06465,
+   "ath_change": -91.06601,
    "ath_date": "2026-08-25",
    "circulating_supply": 714415499426.0042,
    "total_supply": 1142404579039.5525,
-   "price_basis": 0.001669,
-   "change_10d": 4.2,
-   "basis_date": "2026-12-08",
+   "price_basis": 0.002127,
+   "change_10d": -18.25,
+   "basis_date": "2026-12-09",
    "basis_source": "HTX",
    "spark": [
-    {
-     "d": "2026-12-08",
-     "p": 0.001669
-    },
     {
      "d": "2026-12-09",
      "p": 0.002127
@@ -2589,7 +2509,7 @@
     },
     {
      "d": "2026-12-18",
-     "p": 0.00174
+     "p": 0.001734
     }
    ],
    "rank": 35
