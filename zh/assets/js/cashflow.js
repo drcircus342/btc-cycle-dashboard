@@ -213,10 +213,10 @@
     if (!body) return;
     var rate = taxRate();
     var rows = [
-      { y: 3, tag: "保守的" },
+      { y: 3, tag: "保守" },
       { y: 4, tag: "基本情况" },
       { y: 5, tag: "均衡" },
-      { y: 6, tag: "高产" }
+      { y: 6, tag: "高收益" }
     ];
     var base = null;
     var frag = document.createDocumentFragment();
@@ -288,7 +288,7 @@
     var last = rows[rows.length - 1];
     var lastOff = rowsOff[rowsOff.length - 1];
 
-    setText("endAssetLabel", "之后的预计投资组合" + years + "年");
+    setText("endAssetLabel", "之后的预计投资组合" + years + " 年");
     setText("endAsset", shortMoney(last.asset));
     setText("endAssetSub", money(last.asset));
     setText("endDivGross", money(last.divGross));
@@ -299,7 +299,7 @@
     var offEnd = lastOff.asset;
     var diff = onEnd - offEnd;
     var pct = offEnd > 0 ? (diff / offEnd) * 100 : 0;
-    setText("dripEffect", (drip ? "" : "与滴水") +
+    setText("dripEffect", (drip ? "" : "含复投 ") +
       (diff >= 0 ? "+" : "−") + shortMoney(Math.abs(diff)) +
       " (" + (diff >= 0 ? "+" : "−") + Math.abs(pct).toFixed(0) + "%)");
     setText("dripOnOut", shortMoney(onEnd));
@@ -336,14 +336,14 @@
         "即使40年后。提高供款额、延长期限或调整收益。";
     } else if (reachYear <= years) {
       banner.className = "goal-banner is-ok";
-      title.textContent = "年内达成目标" + reachYear;
+      title.textContent = "达成目标：第 " + reachYear;
       desc.textContent = "税后月度现金流通行证" + money(goalMonthly) +
-        "年" + reachYear + "，在您的 " + years + " 年窗口内。";
+        " 年 " + reachYear + "，在您的 " + years + " 年窗口内。";
     } else {
       banner.className = "goal-banner is-no";
-      title.textContent = "达到一年左右" + reachYear + "（窗外）";
-      desc.textContent = "不在范围之内" + years + "年。在同样的假设下，它达到" +
-        money(goalMonthly) + "年" + reachYear + "。延长时间看表中的情况。";
+      title.textContent = "约在第 " + reachYear + "（窗口之外）";
+      desc.textContent = "未在 " + years + "年。在同样的假设下，它达到" +
+        money(goalMonthly) + " 年 " + reachYear + "。延长时间看表中的情况。";
     }
   }
 
@@ -359,7 +359,7 @@
       if (hit) { reached = true; tr.className = "is-current"; }
 
       var c1 = document.createElement("td");
-      c1.textContent = "年" + r.year;
+      c1.textContent = "第 " + r.year;
       var c2 = document.createElement("td");
       c2.textContent = shortMoney(r.asset);
       var c3 = document.createElement("td");
@@ -455,7 +455,7 @@
         fill: "url(#cfBarGrad)"
       });
       var tt = svgEl("title", null);
-      tt.textContent = "年" + r.year + " portfolio " + shortMoney(r.asset);
+      tt.textContent = "第 " + r.year + " portfolio " + shortMoney(r.asset);
       rect.appendChild(tt);
       svg.appendChild(rect);
     });
@@ -473,7 +473,7 @@
       var cy = pad.t + ph - ph * (r.monthly / mMax);
       var c = svgEl("circle", { cx: cxList[idx], cy: cy, r: n > 20 ? 1.8 : 2.6, fill: "#0b1220", stroke: "#38bdf8", "stroke-width": 1.6 });
       var tt = svgEl("title", null);
-      tt.textContent = "年" + r.year + " 税后每月 " + money(r.monthly);
+      tt.textContent = "第 " + r.year + " 税后每月 " + money(r.monthly);
       c.appendChild(tt);
       svg.appendChild(c);
     });

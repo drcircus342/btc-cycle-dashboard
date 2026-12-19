@@ -63,7 +63,7 @@
       var ac = signClass(d.athChange);
       if (ac) ui.athMdd.classList.add(ac);
     }
-    if (ui.athDate) ui.athDate.textContent = D.fmtDate(d.athDate) + "顶峰";
+    if (ui.athDate) ui.athDate.textContent = D.fmtDate(d.athDate) + " 顶部";
     if (ui.athDays) {
       var days = kstDaysSince(d.athDate);
       ui.athDays.textContent = days !== null ? days + "天" : "—";
@@ -194,8 +194,8 @@
       var lvl382 = mode === "rebound" ? low + range * 0.382 : high - range * 0.382;
       var lvl618 = mode === "rebound" ? low + range * 0.618 : high - range * 0.618;
       fib.note.innerHTML = mode === "rebound"
-        ? "从低位" + D.fmtUsd(low) + "， <strong>0.382 水平</strong>" + D.fmtUsd(lvl382) + "和<strong>0.618 水平</strong>" + D.fmtUsd(lvl618) + "是通常引用的第一和第二上行目标。"
-        : "从高处" + D.fmtUsd(high) + "，观察<strong>0.382 支撑位</strong>" + D.fmtUsd(lvl382) + "以及<strong>0.618 的支撑位</strong>" + D.fmtUsd(lvl618) + "</strong>.";
+        ? "自低点 " + D.fmtUsd(low) + "， <strong>0.382 水平</strong>" + D.fmtUsd(lvl382) + "和<strong>0.618 水平</strong>" + D.fmtUsd(lvl618) + "是通常引用的第一和第二上行目标。"
+        : "自高点 " + D.fmtUsd(high) + "，观察<strong>0.382 支撑位</strong>" + D.fmtUsd(lvl382) + "以及<strong>0.618 的支撑位</strong>" + D.fmtUsd(lvl618) + "</strong>.";
     }
   }
 

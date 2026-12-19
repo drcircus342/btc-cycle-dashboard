@@ -14,7 +14,7 @@
     stampDate: "{d} prediction",
     title: "通过周期倍数的下一个峰值",
     lowLabel: "周期低点",
-    multLabel: "多种的",
+    multLabel: "倍数",
     targetLabel: "预计峰值",
     nowLabel: "现在价格",
     unitTimes: "x",

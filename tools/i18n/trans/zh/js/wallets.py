@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""wallets.js — 중국어 간체 (원문: en/assets/js/wallets.js)."""
+"""wallets.js — 中文 (原: en/assets/js/wallets.js)."""
 
 LIT = {
- "Clear this step as done": "清除此步骤已完成",
+ "Clear this step as done": "取消此步的完成标记",
  "Mark this step as done": "将此步骤标记为已完成",
  "Start with a single exchange wallet": "从单一交易所钱包开始",
- "Exchange wallet": "兑换钱包",
+ "Exchange wallet": "交易所钱包",
  "A mobile wallet is optional": "手机钱包是可选的",
  "If you trade under $750 often, you do not need a hardware wallet yet. Trade on the exchange, and move only the small amount you will sit on to a mobile wallet.": "如果您经常进行 750 美元以下的交易，则还不需要硬件钱包。在交易所进行交易，只将您持有的少量资金转移到手机钱包中。",
  "What you need now: <strong>an exchange account</strong> (cost $0)": "您现在需要：<strong>一个兑换账户</strong>（费用 0 美元）",

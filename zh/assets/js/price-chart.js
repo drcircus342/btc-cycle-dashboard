@@ -17,7 +17,7 @@
     legendArea: "每周收盘",
     nowLabel: "现在",
     athLabel: "历史新高",
-    fromAth: "来自 ATH",
+    fromAth: "距ATH",
     fail: "无法加载价格数据。请重新加载。",
     aria: "比特币每周收盘价为虚线标记的当前价格"
   };

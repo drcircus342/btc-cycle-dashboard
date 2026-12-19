@@ -115,7 +115,7 @@ PAGE = {
  "The lower capital requirement at 6% is paid for with higher risk, not a discount.": "6% 的较低资本要求是用较高的风险来支付的，而不是折扣。",
  "3. What DRIP does over ten years": "3. DRIP 十年来做了什么",
  "Reinvesting dividends grows the base, so each year's dividend is calculated on a larger portfolio. The difference compounds. The card above compares DRIP on and off with your current inputs.": "再投资股息会增加基数，因此每年的股息都是根据更大的投资组合计算的。差异复合。上面的卡片将 DRIP 的打开和关闭与您当前的输入进行比较。",
- "<span>After the period · DRIP on</span><span id=\"dripOnOut\">—</span>": "<span>经期后 · DRIP on</span> <span id=\"dripOnOut\">—</span>",
+ "<span>After the period · DRIP on</span><span id=\"dripOnOut\">—</span>": "<span>期末 · 股息再投资开启</span> <span id=\"dripOnOut\">—</span>",
  "<span>After the period · DRIP off</span><span id=\"dripOffOut\">—</span>": "<span>经期过后·滴落</span><span id=\"dripOffOut\">—</span>",
  "<span>Difference</span><span id=\"dripGapOut\">—</span>": "<span>不同之处</span><span id=\"dripGapOut\">-</span>",
  "Taking cash today stops the compounding. Which is right depends on your living costs.": "今天拿现金就可以停止复利。哪个是正确的取决于您的生活费用。",

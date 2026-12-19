@@ -38,7 +38,7 @@
         var key = buttons[i].getAttribute("data-check");
         var on = !!state[key];
         buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
-        buttons[i].setAttribute("aria-label", on ? "清除此步骤已完成" : "将此步骤标记为已完成");
+        buttons[i].setAttribute("aria-label", on ? "取消此步的完成标记" : "将此步骤标记为已完成");
         var card = buttons[i].closest(".wl-step");
         if (card) card.classList.toggle("is-done", on);
         if (on) done++;
@@ -75,7 +75,7 @@
   var RECS = {
     "small+trade": {
       title: "从单一交易所钱包开始",
-      tags: ["兑换钱包", "手机钱包是可选的"],
+      tags: ["交易所钱包", "手机钱包是可选的"],
       note: "如果您经常进行 750 美元以下的交易，则还不需要硬件钱包。在交易所进行交易，只将您持有的少量资金转移到手机钱包中。",
       bullets: [
         "您现在需要：<strong>一个兑换账户</strong>（费用 0 美元）",
@@ -101,7 +101,7 @@
     },
     "mid+trade": {
       title: "划分：交易所+手机钱包",
-      tags: ["兑换钱包", "手机钱包"],
+      tags: ["交易所钱包", "手机钱包"],
       note: "经常交易 750-7,500 美元，将交易流通量保留在交易所，并将尚未出售的代币存放在移动钱包中。",
       bullets: [
         "交易所：仅<strong>您将在未来一两个月内交易的内容</strong>",
@@ -127,7 +127,7 @@
     },
     "large+trade": {
       title: "交易所用于交易，硬件钱包用于其余",
-      tags: ["兑换钱包", "硬件钱包"],
+      tags: ["交易所钱包", "硬件钱包"],
       note: "超过 7,500 美元，请勿将其全部存放在交易所。只留下交易金额，其余的转移到硬件钱包。",
       bullets: [
         "交易所：仅限<strong>您在一两个月内交易的内容</strong>",

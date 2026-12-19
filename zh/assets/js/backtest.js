@@ -455,14 +455,14 @@
   function customRuleText() {
     var c = state.custom;
     var buy;
-    if (c.buyMode === "always") buy = "每个月都买";
-    else if (c.buyMode === "dd") buy = "购买于 -" + c.buyVal + "距 ATH % 或更深";
-    else buy = "等于或低于购买" + c.buyVal + "× 200 周移动平均线";
+    if (c.buyMode === "always") buy = "每月买入";
+    else if (c.buyMode === "dd") buy = "较持仓高点 -" + c.buyVal + "距 ATH % 或更深";
+    else buy = "买入价 ≤ " + c.buyVal + "× 200 周移动平均线";
     var sell;
     if (c.sellMode === "none") sell = "不卖";
-    else if (c.sellMode === "target") sell = "+ 之后每月销售 20%" + c.sellVal + "% 总回报";
-    else if (c.sellMode === "ma") sell = "每月销售 25%" + c.sellVal + "× 200周移动平均线或以上";
-    else sell = "出售所有物品 -" + c.sellVal + "% 距高位";
+    else if (c.sellMode === "target") sell = "+ 之后每月销售 20%" + c.sellVal + "% 总收益";
+    else if (c.sellMode === "ma") sell = "每月卖出 25%，价格达到 " + c.sellVal + "× 200周移动平均线或以上";
+    else sell = "全部卖出，价格达到 -" + c.sellVal + "% 时买入";
     return buy + " · " + sell;
   }
 
@@ -509,7 +509,7 @@
       tr.appendChild(cell(fmtPct(r.ret, 1), "期内总回报", r.ret >= 0 ? "bt-up" : "bt-down"));
       tr.appendChild(cell(r.cagr === null ? "—" : fmtPct(r.cagr, 1), "复合年增长率"));
       tr.appendChild(cell(fmtPct(r.mdd, 1), "单位价值的最大回撤（去除贡献时间）", "bt-down"));
-      tr.appendChild(cell(r.cashWeight.toFixed(0) + "%", "最终现金重量"));
+      tr.appendChild(cell(r.cashWeight.toFixed(0) + "%", "最终现金占比"));
       tr.appendChild(cell(r.buys + " / " + r.sells, "买入/卖出"));
       body.appendChild(tr);
     });
@@ -519,7 +519,7 @@
       var last = WEEKS[ctx.finalIdx];
       var p0 = priceOf(first, cur);
       var p1 = priceOf(last, cur);
-      els.tableNote.textContent = "时期" + fmtYm(ctx.start) + " – " + fmtYm(ctx.end) +
+      els.tableNote.textContent = "第 " + fmtYm(ctx.start) + " – " + fmtYm(ctx.end) +
         " · " + ctx.months.length + "月 · 比特币" + fmtMoney(p0, cur) + " → " + fmtMoney(p1, cur) +
         "· 策略 MDD 是根据单位价值来衡量的，因此消除了贡献时间（与账户价值提取不同）。费用和税费假设为 0。";
     }
@@ -787,8 +787,8 @@
     var price = priceOf(w, cur);
     var maPrice = w.m200 ? (cur === "krw" ? w.m200 * w.x : w.m200) : null;
     var items = [
-      { k: "截止日期", v: fmtMoneyFull(price, cur) },
-      { k: "来自 ATH", v: fmtPct(w.d, 1), cls: w.d < 0 ? "bt-down" : "bt-up" },
+      { k: "当日收盘", v: fmtMoneyFull(price, cur) },
+      { k: "距ATH", v: fmtPct(w.d, 1), cls: w.d < 0 ? "bt-down" : "bt-up" },
       { k: "200周MA", v: maPrice ? fmtMoneyFull(maPrice, cur) : "—" },
       { k: "", v: w.m200 ? (w.c / w.m200).toFixed(2) + "×" : "—" },
       { k: "vs 周期低点", v: w.l ? (w.c / w.l).toFixed(2) + "×" : "—" }
@@ -808,7 +808,7 @@
     });
     var note = document.createElement("p");
     note.className = "bt-kpi-note";
-    note.textContent = "每周收盘时间为" + WEEKS[WEEKS.length - 1].w + "· ATH = 数据中最高周收盘价，周期低点 = 该高点之后的最低周收盘价";
+    note.textContent = "周收盘价：" + WEEKS[WEEKS.length - 1].w + "· ATH = 数据中最高周收盘价，周期低点 = 该高点之后的最低周收盘价";
     box.appendChild(note);
   }
 
@@ -900,7 +900,7 @@
     if (c.sellMode === "none") return "买入并持有而不卖出。";
     if (c.sellMode === "target") return "一旦总回报超过 +，每月出售 20% 的头寸" + c.sellVal + "%.";
     if (c.sellMode === "ma") return "每月出售 25% 的头寸" + c.sellVal + "× 200周均线或以上。";
-    return "出售所有商品 -" + c.sellVal + "% 从头寸高位开始，然后在再次满足买入规则时重新入场。";
+    return "全部卖出，价格达到 -" + c.sellVal + "% 从头寸高位开始，然后在再次满足买入规则时重新入场。";
   }
 
   /* ---------------------------------------------------------------- events */

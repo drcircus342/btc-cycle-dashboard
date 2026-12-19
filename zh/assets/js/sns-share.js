@@ -6,8 +6,8 @@
    2) '分享图片' — where the Web Share API accepts files (iPhone, Android), opens the OS
       share sheet so the image goes straight to the Instagram, Threads or Facebook app; on a
       desktop browser it saves the 1:1 PNG, copies the caption and says so.
-   3) '发布到主题' saves the 1:1 PNG and opens the threads.net composer;
-      '在脸书上分享' opens sharer.php and '复制标题' writes the clipboard.
+   3) '发布到 Threads' saves the 1:1 PNG and opens the threads.net composer;
+      '分享到 Facebook' opens sharer.php and '复制文案' writes the clipboard.
    Figures are read from what each tool already rendered on screen; nothing is sent to a server.
    ========================================================================== */
 (function () {
@@ -23,10 +23,10 @@
     sizeBadge: "1080×1080 · 1200×630",
     actShare: "分享图片",
     actSquare: "为 Instagram 保存 1:1",
-    actWide: "宽保存",
-    actThreads: "发布到主题",
-    actFacebook: "在脸书上分享",
-    actCaption: "复制标题",
+    actWide: "保存宽图",
+    actThreads: "发布到 Threads",
+    actFacebook: "分享到 Facebook",
+    actCaption: "复制文案",
     noteReady: "等待数字加载，然后重试。",
     noteFail: "无法构建图像。请稍后重试。",
     noteShareOk: "打开的共享表 — 选择 Instagram、Threads 或 Facebook。",
@@ -47,17 +47,17 @@
     lblPrice: "比特币价格",
     lblMdd: "从 ATH (MDD)",
     lblAth: "历史新高",
-    lblMa: "200W毫安倍数",
+    lblMa: "200周均线倍数",
     lblTarget: "预计峰值",
-    lblVsAth: "来自 ATH",
-    lblProgress: "进度减半",
+    lblVsAth: "距ATH",
+    lblProgress: "减半进度",
     lblDday: "剩余天数",
-    lblEst: "预计。日期",
+    lblEst: "预计日期",
     lblSince: "第四次减半",
-    lblBlock: "块高度",
+    lblBlock: "区块高度",
     lblGoal: "目标/月",
     lblAsset: "10年投资组合",
-    lblMonthly: "那一年的月刊",
+    lblMonthly: "当年每月",
     lblDominance: "比特币占据主导地位",
     peakLowCoverage: "输入 4 个以上指标以显示分数",
     peakLowMain: "不够",

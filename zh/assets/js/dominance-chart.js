@@ -17,7 +17,7 @@
     loLabel: "山寨币旋转 45%-",
     lowMark: "创历史新低",
     now: "现在",
-    live: "现场统治力",
+    live: "实时主导率",
     fail: "无法加载优势数据。",
     note: "CoinMarketCap 的每周样本（2013 年 4 月起，每 7 天）。上面的实时图来自 CoinGecko（CoinPaprika 作为后备）；币宇宙不同，因此两者可能相差2-3分。",
     aria: "2013年至今比特币占据主导地位"

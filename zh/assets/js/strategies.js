@@ -90,9 +90,9 @@
   /* ---------- collapse / expand cards (accordion) ---------- */
   var ACC = {
     open: "查看详情▾",
-    close: "崩溃▴",
+    close: "收起 ▴",
     expandAll: "全部展开",
-    collapseAll: "全部折叠",
+    collapseAll: "全部收起",
     ariaOpen: "显示完整策略",
     ariaClose: "隐藏完整策略"
   };
@@ -249,8 +249,8 @@
       card.appendChild(btLine);
     }
 
-    card.appendChild(makeBlock("buy", "购买规则", s.buy));
-    card.appendChild(makeBlock("sell", "销售和风险规则", s.sell));
+    card.appendChild(makeBlock("buy", "买入规则", s.buy));
+    card.appendChild(makeBlock("sell", "卖出与风险规则", s.sell));
     if (s.ind) card.appendChild(makeBlock("ind", "指标", s.ind));
 
     var foot = el("div", "st-foot");
@@ -449,8 +449,8 @@
     var cards = compareIds.map(cardById).filter(Boolean);
     var narrow = window.matchMedia("(max-width: 760px)").matches;
     var rows = [
-      { k: "购买规则", field: "buy" },
-      { k: "销售与风险", field: "sell" },
+      { k: "买入规则", field: "buy" },
+      { k: "卖出与风险", field: "sell" },
       { k: "指标", field: "ind" },
       { k: "优势", field: "pro" },
       { k: "弱点", field: "con" }

@@ -46,13 +46,13 @@
 
   /* four phases of the 4-year cycle (months) */
   var PHASES = [
-    { id: 1, from: 0, to: 12, name: "应计和预支", cls: "ph1",
+    { id: 1, from: 0, to: 12, name: "吸筹与推进", cls: "ph1",
       desc: "就在减半之后。供应减少开始体现在价格上，市场缓慢攀升至新高。" },
-    { id: 2, from: 12, to: 18, name: "过热·阶段性抛售", cls: "ph2",
+    { id: 2, from: 12, to: 18, name: "过热·分批卖出", cls: "ph2",
       desc: "过去的每个高峰都在这里（12.2-18.0 个月）。热度指标开启，分阶段销售计划得到执行。" },
     { id: 3, from: 18, to: 34, name: "熊市·底部形成", cls: "ph3",
       desc: "高峰后低点形成后大约有一年的下降。过去的低点出现在高点之后 363-406 天。" },
-    { id: 4, from: 34, to: 48, name: "恢复·下一次减半", cls: "ph4",
+    { id: 4, from: 34, to: 48, name: "复苏·下一次减半", cls: "ph4",
       desc: "价格回升，下一次减半即将到来。新周期大约在此之前六个月开始。" }
   ];
 
@@ -176,7 +176,7 @@
     var blkYmd = blkDate.getUTCFullYear() + "." + pad2(blkDate.getUTCMonth() + 1) + "." + pad2(blkDate.getUTCDate());
     var lvEn = true;
     var monthName = ["", "一月", "二月", "行进", "四月", "可能", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"][estM];
-    var enMonth = ["", "扬", "二月", "三月", "四月", "可能", "君", "七月", "八月", "九月", "十月", "十一月", "十二月"][estM];
+    var enMonth = ["", "1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"][estM];
     setText("hvDaysNum", fmtInt(estDays));
     setText("hvEstDate", estYmd);
     setText("hvChipDate", estY + "." + pad2(estM) + (lvEn ? "（预计）" : "（期待）"));
@@ -539,7 +539,7 @@
 
   var STRATS = [
     {
-      id: "switch", name: "周期开关", tag: "低买·高卖",
+      id: "switch", name: "周期策略", tag: "低买·高卖",
       rule: "在减半后的 24-36 个月（低窗口）和下一次减半前的六个月（42-47 个月）用捐款购买，然后在 15-18 个月分四批出售所有东西，等待现金。",
       step: function (s) {
         var ms = s.m.ms;
@@ -775,7 +775,7 @@
     setText("hvSimCagr", r.cagr === null ? "—" : fmtPct(r.cagr, 1));
     setText("hvSimMdd", r.mdd.toFixed(1) + "%");
     setText("hvSimCash", r.cashWeight.toFixed(0) + "%");
-    setText("hvSimTrades", r.buys + "买·" + r.sells + "卖");
+    setText("hvSimTrades", r.buys + " 次买入 · " + r.sells + " 卖出");
     setText("hvSimYears", SIM.years.toFixed(1) + " years (" + fmtDateKo(SIM.firstDate) + " – " + fmtDateKo(SIM.lastDate) + ")");
     var ruleEl = $("hvSimRule");
     if (ruleEl) ruleEl.innerHTML = "<strong>" + r.name + "</strong> · " + r.rule;
@@ -790,7 +790,7 @@
       var html = "";
       lastResults.forEach(function (x) {
         html += '<tr' + (x.id === opts.preset ? ' class="is-current"' : "") + ">" +
-          '<td><strong>' + x.name + '</strong><br><span class="tiny muted">' + (x.id === "custom" ? "购买+" + opts.B + "莫·卖+" + opts.S + " mo" : x.tag) + "</span></td>" +
+          '<td><strong>' + x.name + '</strong><br><span class="tiny muted">' + (x.id === "custom" ? "购买+" + opts.B + " 个月 · 卖出 +" + opts.S + " mo" : x.tag) + "</span></td>" +
           '<td class="num">' + fmtMoney(x.invested, cur) + "</td>" +
           '<td class="num">' + fmtMoney(x.finalValue, cur) + "</td>" +
           '<td class="num ' + (x.ret >= 0 ? "up" : "down") + '">' + fmtPct(x.ret, 1) + "</td>" +

@@ -1,24 +1,24 @@
 # -*- coding: utf-8 -*-
-"""cycle-charts.js — 중국어 간체 (원문: en/assets/js/cycle-charts.js)."""
+"""cycle-charts.js — 中文 (原: en/assets/js/cycle-charts.js)."""
 
 LIT = {
- "Band: {b}": "乐队：{b}",
+ "Band: {b}": "区间：{b}",
  "below the Low line": "低于低线",
  "above the Red top": "红顶上方",
  "{r}x the model · {l}x the Low line": "{r}x 模型 · {l}x 低线",
- "Low · support": "低·支持",
+ "Low · support": "低点·支撑",
  "Power law regression": "幂律回归",
  "H5 (est.)": "H5（预计）",
- "Cheap": "便宜的",
- "Neutral": "中性的",
- "Hot": "热的",
- "Fear": "害怕",
+ "Cheap": "便宜",
+ "Neutral": "中性",
+ "Hot": "过热",
+ "Fear": "恐惧",
  "Greed": "贪婪",
  "Rainbow": "彩虹",
  "Price ÷ 200-week (1,400-day) average": "价格 ÷ 200 周（1,400 天）平均值",
  "{r}x the 200-week MA": "{r}x 200 周移动平均线",
  "vs the 200-week MA": "与 200 周移动平均线相比",
- "Mayer {v}x": "梅耶尔 {v}x",
+ "Mayer {v}x": "梅耶倍数 {v}x",
  "Price ÷ 200-day MA · below 0.8 cheap, above 2.4 overheated": "价格 ÷ 200 天 MA · 低于 0.8 便宜，高于 2.4 过热",
  "MVRV Z {v}": "MVRV Z {v}",
  "Below 0 means market cap < realized cap (unrealized losses)": "低于 0 表示市值 &lt; 已实现上限（未实现损失）",
@@ -35,8 +35,8 @@ LIT = {
  "111-day MA": "111 天移动平均线",
  "350-day × 2": "350 天 × 2",
  "3+ · heavily overheated": "3+ · 严重过热",
- "Cheap below 0.8": "便宜0.8以下",
- "Hot above 2.4": "热销2.4以上",
+ "Cheap below 0.8": "0.8 以下便宜",
+ "Hot above 2.4": "2.4 以上过热",
  "Now": "现在",
  "Halving {n} +{d} days · {p}% of the 4-year cycle": "将 4 年周期的 {n} +{d} 天减半 · {p}%",
  "Halving {l}": "减半 {l}",
@@ -48,10 +48,10 @@ LIT = {
  "Bottom · cheap zone": "底部·廉价区",
  "Cheap to neutral": "便宜到中性",
  "Neutral zone": "中立区",
- "Sell-review zone": "销售审查区",
+ "Sell-review zone": "考虑卖出区",
  "Overheated zone": "过热区",
- "{g} of 6 green · {r} in sell review or overheated": "{g} 共 6 个绿色 · {r} 处于销售审核中或过热",
- "{g} of 6 green · loading Fear & Greed": "{g} 共 6 个绿色 · 加载恐惧与贪婪",
+ "{g} of 6 green · {r} in sell review or overheated": "{g}/6 项绿色 · {r} 项考虑卖出或过热",
+ "{g} of 6 green · loading Fear & Greed": "{g}/6 项绿色 · 正在加载恐惧与贪婪",
  "{d} days · {p}%": "{d} 天 · {p}%",
  "between Low and trend": "低点和趋势之间",
  "Low {v}x": "低{v}x",
@@ -61,7 +61,7 @@ LIT = {
  "Extreme Greed": "极度贪婪",
  "Extreme fear": "极度恐惧",
  "Extreme greed": "极度贪婪",
- "2.0 sell review": "2.0 销售评论",
+ "2.0 sell review": "2.0 考虑卖出",
  "3.0 overheated": "3.0过热",
  " days": "天",
  "yr": "年",
@@ -74,21 +74,24 @@ LIT = {
  "{d} days to the next halving": "距离下一次减半还有 {d} 天",
  "peak {m}x": "峰值{m}x",
  "H1": "H1",
- "H2": "氢2",
+ "H2": "H2",
  "H3": "H3",
  "H4": "H4",
- "1st": "第一名",
- "2nd": "第二名",
- "3rd": "第三名",
- "4th": "第四名",
+ "1st": "第1次",
+ "2nd": "第2次",
+ "3rd": "第3次",
+ "4th": "第4次",
  "Halving ": "减半",
- "1m ago": ""
+ "1m ago": "1个月前"
 }
 
-
 REPLACE = [
-    ('return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });',
-     'return d.toLocaleDateString("zh-CN", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });'),
-    ('var list = EN && DATA.rainbow.bandsEn ? DATA.rainbow.bandsEn : DATA.rainbow.bands;',
-     'var list = ["紫色", "蓝色", "绿色", "黄色", "橙色", "红色"];'),
+ [
+  "return d.toLocaleDateString(\"en-US\", { month: \"short\", day: \"numeric\", year: \"numeric\", timeZone: \"UTC\" });",
+  "return d.toLocaleDateString(\"zh-CN\", { month: \"short\", day: \"numeric\", year: \"numeric\", timeZone: \"UTC\" });"
+ ],
+ [
+  "var list = EN && DATA.rainbow.bandsEn ? DATA.rainbow.bandsEn : DATA.rainbow.bands;",
+  "var list = [\"紫色\", \"蓝色\", \"绿色\", \"黄色\", \"橙色\", \"红色\"];"
+ ]
 ]

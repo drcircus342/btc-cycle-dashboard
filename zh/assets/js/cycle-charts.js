@@ -7,25 +7,25 @@
 
     /* @@CYC-TX@@ */
   var TX = {
-    band: "乐队：{b}",
+    band: "区间：{b}",
     bandBelow: "低于低线",
     bandAbove: "红顶上方",
     bandSub: "{r}x 模型 · {l}x 低线",
-    legendLow: "低·支持",
+    legendLow: "低点·支撑",
     legendModel: "幂律回归",
-    h1: "H1", h2: "氢2", h3: "H3", h4: "H4", h5: "H5（预计）",
-    lvCheap: "便宜的", lvNeutral: "中性的", lvHot: "热的", lvFear: "害怕", lvGreed: "贪婪",
+    h1: "H1", h2: "H2", h3: "H3", h4: "H4", h5: "H5（预计）",
+    lvCheap: "便宜", lvNeutral: "中性", lvHot: "过热", lvFear: "恐惧", lvGreed: "贪婪",
     bandTag: "彩虹",
     trendNote: "{r}x 幂律模型",
     ma200wNote2: "价格 ÷ 200 周（1,400 天）平均值",
     ma200w: "{r}x 200 周移动平均线",
     ma200wNote: "价格 ÷ 200 周（1,400 天）平均值",
     maHeatLegend: "与 200 周移动平均线相比",
-    mayer: "梅耶尔 {v}x",
+    mayer: "梅耶倍数 {v}x",
     mayerNote: "价格 ÷ 200 天 MA · 低于 0.8 便宜，高于 2.4 过热",
     z: "MVRV Z {v}",
     zNote: "低于 0 表示市值 &lt; 已实现上限（未实现损失）",
-    zSellLine: "2.0 销售评论",
+    zSellLine: "2.0 考虑卖出",
     zHotLine: "3.0过热",
     lvSell: "卖",
     pi: "111 天 {v}",
@@ -33,7 +33,7 @@
     piSignal: "峰值信号",
     fng: "恐惧与贪婪 {v}",
     fngNote: "{l} · 0（极度恐惧）到 100（极度贪婪）",
-    monthAgo: "",
+    monthAgo: "1个月前",
     legendPrice: "比特币价格",
     legendMa200w: "200 周移动平均线 (1,400 天)",
     legendSma1458: "4 年 MA（1,458 天）",
@@ -43,8 +43,8 @@
     legendPi350: "350 天 × 2",
     legendBand: "与 200 周相比",
     over: "3+ · 严重过热",
-    cheap: "便宜0.8以下",
-    hot: "热销2.4以上",
+    cheap: "0.8 以下便宜",
+    hot: "2.4 以上过热",
     now: "现在",
     daysToHalving: "距离下一次减半还有 {d} 天",
     pos: "将 4 年周期的 {n} +{d} 天减半 · {p}%",
@@ -63,10 +63,10 @@
     posKeyGreen: "底部·廉价区",
     posKeyCheap: "便宜到中性",
     posKeyNeutral: "中立区",
-    posKeySell: "销售审查区",
+    posKeySell: "考虑卖出区",
     posKeyHot: "过热区",
-    posSub: "{g} 共 6 个绿色 · {r} 处于销售审核中或过热",
-    posSubPending: "{g} 共 6 个绿色 · 加载恐惧与贪婪",
+    posSub: "{g}/6 项绿色 · {r} 项考虑卖出或过热",
+    posSubPending: "{g}/6 项绿色 · 正在加载恐惧与贪婪",
     tlNow: "{d} 天 · {p}%",
     plBelow: "低于低线",
     plIn: "低点和趋势之间",
@@ -87,7 +87,7 @@
 
   var EN = true;
 
-  var CYCLE_EN = ["第一名", "第二名", "第三名", "第四名"];
+  var CYCLE_EN = ["第1次", "第2次", "第3次", "第4次"];
 
   function cycleLabel(c, idx) {
     return EN && CYCLE_EN[idx] ? CYCLE_EN[idx] : c.label;
@@ -379,7 +379,7 @@
   }
 
   /* ------------------------------------------------------- 4. MVRV Z-Score */
-  /*范围（共识标准）：0或更少绿色（低估/底部）·0~2中性·2~3橙色（销售评论/分割利润）·3或更多红色（强烈过热）该点是每个半衰期中每日Z（zLows）最低的一天。*/
+  /*范围（共识标准）：0或更少绿色（低估/底部）·0~2中性·2~3橙色（考虑卖出/分割利润）·3或更多红色（强烈过热）该点是每个半衰期中每日Z（zLows）最低的一天。*/
   var Z_PIN = "#4ade80";
 
   function zSeries() {
@@ -810,7 +810,7 @@
   /* --------------------------------------------------------------- fear & greed */
   var FNG_LABEL = {
     ko: {
-      "极度恐惧": "极度恐惧", "害怕": "恐怖", "中性的": "中立性",
+      "极度恐惧": "极度恐惧", "恐惧": "恐怖", "中性": "中立性",
       "贪婪": "贪婪", "极度贪婪": "极度贪婪"
     },
     en: { "Extreme Fear": "极度恐惧", "Fear": "恐惧", "Neutral": "中立", "Greed": "贪婪", "Extreme Greed": "极度贪婪" }

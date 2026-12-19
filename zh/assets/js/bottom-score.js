@@ -25,18 +25,18 @@
      The English build (en/) swaps this TX block for the English copy. */
   var TX = {
     ind: {
-      mdd:    { name: "ATH 的提款 (MDD)", desc: "价格距峰值有多远。过去的底部：-75% 至 -87%", src: "币壁虎", guide: "bitcoin-mdd-bear-market.html" },
+      mdd:    { name: "ATH 的提款 (MDD)", desc: "价格距峰值有多远。过去的底部：-75% 至 -87%", src: "CoinGecko", guide: "bitcoin-mdd-bear-market.html" },
       ma200w: { name: "200周移动平均倍数", desc: "价格 ÷ 200W MA。低于 1× 是过去低点附近常见的读数", src: "Coinbase日报", guide: "200-week-moving-average.html" },
       mayer:  { name: "梅耶倍数（200 天均线）", desc: "价格 ÷ 200D MA。高于2.4×为过热，低于0.8×为低估", src: "Coinbase日报", guide: "200-week-moving-average.html" },
       fng:    { name: "恐惧与贪婪指数", desc: "群众情绪。极度恐惧时得分较高（10 或以下）", src: "alternative.me", guide: "" },
       hash:   { name: "挖矿算力（对比一年高点）", desc: "网络萎缩是矿工投降的信号", src: "mempool.space", guide: "" },
       diff:   { name: "难度调整（预估）", desc: "负面意味着矿工正在离开", src: "mempool.space", guide: "" },
       volume: { name: "投降量（30 天 ÷ 1 年平均值）", desc: "高于平均水平的飙升标志着被迫抛售", src: "Coinbase日报", guide: "" },
-      dom:    { name: "比特币占据主导地位", desc: "比特币占总市值的比重（参考权重）", src: "币壁虎", guide: "" }
+      dom:    { name: "比特币占据主导地位", desc: "比特币占总市值的比重（参考权重）", src: "CoinGecko", guide: "" }
     },
     bands: [
       { max: 20, cls: "b1", name: "过热 · 接近顶部", desc: "分数低。指标仍位于峰值附近。" },
-      { max: 40, cls: "b2", name: "及早纠正", desc: "下跌已经开始，但几乎没有指标达到过去的低点。" },
+      { max: 40, cls: "b2", name: "早期调整", desc: "下跌已经开始，但几乎没有指标达到过去的低点。" },
       { max: 60, cls: "b3", name: "中立·观望", desc: "只有部分指标处于过去低点的范围内。值得多看一会儿。" },
       { max: 80, cls: "b4", name: "接近底部", desc: "多项指标接近过去低点的读数。" },
       { max: 101, cls: "b5", name: "与过去的底部情况类似", desc: "深度下跌、极度恐惧和跌破移动平均线重叠——尽管没有信号确认底部。" }
@@ -54,14 +54,14 @@
       badge: "自动同步",
       mult: "×",
       hash: "{a} EH/s · 一年高点的 {p}%",
-      diff: "{背心。）",
+      diff: "{v}%（预计）",
       fngSep: " · ",
       justNow: "刚刚",
       minAgo: "{n} 分钟前",
       hourAgo: "{n} h ago",
       dayAgo: "{n} d ago",
       scoreTitle: "底部相似度得分",
-      guide: "指导",
+      guide: "指南",
       srcName: { price: "price", candles: "移动平均线·成交量", fng: "恐惧与贪婪", net: "hashrate", dom: "dominance" },
       freshAll: "实时 · {d} 已更新",
       freshPart: "部分实时 · {d}（实时 {n}/{t} 源） · 其余为参考数据（最后成功值）",
@@ -447,7 +447,7 @@
         var d = num(j && j.data && j.data.market_cap_percentage && j.data.market_cap_percentage.btc);
         if (d === null) throw new Error("主导率解析失败");
         state.v.dom = d;
-        state.domSrc = "币壁虎";
+        state.domSrc = "CoinGecko";
       })
       .catch(function () {
         return fetchJson("https://api.coinpaprika.com/v1/global").then(function (j) {

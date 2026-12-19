@@ -241,7 +241,7 @@
     var live = state && state.status === "live" && d.source !== "fallback";
     if (lang === "en") {
       return live
-        ? { live: true, text: "居住 ·" + when }
+        ? { live: true, text: "实时 · " + when }
         : { live: false, text: "参考数据（上次成功值）·" + when };
     }
     return live
@@ -255,11 +255,11 @@
     if (isNaN(t)) return "—";
     var diff = Math.max(0, Date.now() - t);
     var min = Math.floor(diff / 60000);
-    if (min < 1) return "现在";
-    if (min < 60) return min + "分钟前";
+    if (min < 1) return "刚刚";
+    if (min < 60) return min + " 分钟前";
     var hr = Math.floor(min / 60);
-    if (hr < 24) return hr + "小时前";
-    return Math.floor(hr / 24) + "几天前";
+    if (hr < 24) return hr + " 小时前";
+    return Math.floor(hr / 24) + " 天前";
   }
 
   function daysBetween(fromIso, toDate) {

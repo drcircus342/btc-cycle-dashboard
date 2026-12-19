@@ -39,7 +39,7 @@
     multSub: "{y} 年后·今天的供应倍数 = 1.0x",
     multAria: "{y} 年中现金（{r}%）、黄金（1.7%）和比特币供应增长的条形图",
     multCash: "现金",
-    multGold: "金子",
+    multGold: "黄金",
     multBtc: "比特币",
     multCashSub: "假设一年 {r}%",
     multGoldSub: "每年开采约 1.7%（估计）",
@@ -47,13 +47,13 @@
     multX: "{v}x",
     /* 02 radar */
     radarAria: "雷达图比较现金、黄金、房地产和比特币的稀缺性、可移植性、可分割性、可验证性和抗夺取性",
-    axScarcity: "缺乏",
+    axScarcity: "稀缺性",
     axPortable: "可移植性",
-    axDivisible: "整除性",
+    axDivisible: "可分割性",
     axVerifiable: "可验证性",
-    axSeizure: "抗咬合性",
+    axSeizure: "抗扣押性",
     asCash: "现金",
-    asGold: "金子",
+    asGold: "黄金",
     asRE: "房地产",
     asBtc: "比特币",
     /* 03 halving */
@@ -73,9 +73,9 @@
     simTitle: "本金与价值",
     simSub: "每周休息 · {a} 至 {b}",
     simAria: "从 {a} 到 {b} 每月贡献 {m} 时的本金和价值图表",
-    simPrincipal: "主要的",
+    simPrincipal: "本金",
     simValue: "价值",
-    simPnl: "返回",
+    simPnl: "回报",
     simBtc: "持有比特币",
     simAvg: "平均成本",
     simLump: "与一开始投入的资金相同",
@@ -87,7 +87,7 @@
     simMonthsV: "{n}个月",
     simErr: "无法加载价格数据，因此模拟器无法计算。请重新加载。",
     dca: "DCA",
-    lump: "总金额"
+    lump: "一次性投入"
   };
   /* @@WB-TX-END@@ */
 

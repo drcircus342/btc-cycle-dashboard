@@ -6,7 +6,7 @@ LIT = {
  "TIMECAPSULE - to future me": "TIMECAPSULE - 未来的我",
  "The next peak through cycle multiples": "通过周期倍数的下一个峰值",
  "Cycle low": "周期低点",
- "Multiple": "多种的",
+ "Multiple": "倍数",
  "Projected peak": "预计峰值",
  "Price now": "现在价格",
  "Just for fun - not investment advice, no guarantee": "只是为了好玩 - 不是投资建议，不做任何保证",

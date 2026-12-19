@@ -8,7 +8,7 @@ PAGE = {
  "<a class=\"btn btn-sm btn-primary\" href=\"/en/bottom.html\">Open the bottom dashboard →</a> <a class=\"btn btn-sm\" href=\"/en/peak.html\">Open the peak dashboard →</a> <a class=\"btn btn-sm btn-ghost\" href=\"/en/halving.html\">Halving countdown →</a> <a class=\"btn btn-sm btn-ghost\" href=\"#rainbow\">Jump to the six charts →</a>": "<a class=\"btn btn-sm btn-primary\" href=\"/en/bottom.html\">打开底部仪表盘→</a><a class=\"btn btn-sm\" href=\"/en/peak.html\">打开峰值仪表盘→</a><a class=\"btn btn-sm btn-ghost\" href=\"/en/halving.html\">减半倒计时→</a><a class=\"btn btn-sm btn-ghost\" href=\"#rainbow\">跳转到六个图表→</a>",
  "<span class=\"cyc-pl-label\">Where the cycle stands</span> <span class=\"cyc-pl-tag\">6 signal tiles</span>": "<span class=\"cyc-pl-label\">周期所在位置有</span><span class=\"cyc-pl-tag\">6 个信号块</span>",
  "Bottom · cheap zone": "底部·廉价区",
- "5 of 6 green · loading Fear & Greed": "5 of 6 绿色 · 加载恐惧与贪婪",
+ "5 of 6 green · loading Fear & Greed": "5/6 项绿色 · 加载恐惧与贪婪",
  "<span>Accumulate</span><span>Neutral</span><span>Sell review</span><span>Overheated</span>": "<span>收集</span><span>中立</span><span>考虑卖出</span><span>过热</span>",
  "<span class=\"cyc-pl-label\">Four-year halving cycle</span> <a class=\"cyc-pl-link\" href=\"/en/halving.html\">Halving details →</a>": "<span class=\"cyc-pl-label\">四年减半周期</span><a class=\"cyc-pl-link\" href=\"/en/halving.html\">减半详情 →</a>",
  "<span id=\"cycDays\">973 days</span><em>cycle <b id=\"cycHalvingPct\">67%</b> done</em>": "<span id=\"cycDays\">973 天</span><em>周期 完成<b id=\"cycHalvingPct\">67%</b></em>",

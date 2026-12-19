@@ -1,19 +1,19 @@
 # -*- coding: utf-8 -*-
-"""flow-charts.js — 중국어 간체 (원문: en/assets/js/flow-charts.js)."""
+"""flow-charts.js — 中文 (原: en/assets/js/flow-charts.js)."""
 
 LIT = {
- "US buyers paying up": "美国买家付款",
- "US sellers in control": "美国卖家掌控局面",
- "No clear premium": "无明确保费",
- "Korea overheated": "韩国过热",
- "Korean demand ahead": "韩国需求前景广阔",
+ "US buyers paying up": "美国买家推动溢价",
+ "US sellers in control": "美国卖家主导",
+ "No clear premium": "无明确溢价",
+ "Korea overheated": "韩国溢价过热",
+ "Korean demand ahead": "韩国需求领先",
  "Almost no premium": "几乎没有溢价",
  "Korea discount": "韩国折扣",
  "{n} days of inflows": "{n} 天的资金流入",
  "Net inflow": "净流入",
  "{n} days of outflows": "{n} 天的资金流出",
  "Net outflow": "净流出",
- "Flat": "平坦的",
+ "Flat": "持平",
  "US institutions and individuals are paying more than the global price.": "美国机构和个人付出的代价超过了全球的代价。",
  "US traders are paying less than the global price — a sign that US demand is weak.": "美国交易商支付的价格低于全球价格——这表明美国需求疲软。",
  "The US price is in line with the global price — no strong signal either way.": "美国价格与全球价格一致——两者都没有强烈的信号。",
@@ -31,10 +31,10 @@ LIT = {
  "vs yesterday · {p} → {v} (live)": "与昨天相比 · {p} → {v}（现场）",
  "{n}-day average {a}": "{n} 天平均值 {a}",
  "today": "今天",
- "live": "居住",
+ "live": "实时",
  "as of {d}": "截至 {d}",
  "%p": "%p",
  "The flow data could not be loaded. Please refresh the page.": "无法加载流量数据。请刷新页面。",
- "{n} days positive": "{n} 天呈阳性",
- "{n} days negative": "{n} 天负数"
+ "{n} days positive": "连续 {n} 天为正",
+ "{n} days negative": "连续 {n} 天为负"
 }

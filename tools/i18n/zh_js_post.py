@@ -49,6 +49,47 @@ HALVING_ZH = {
 
 LIT_STR = r'"(?:[^"\\]|\\.)*"'
 
+SMA50_ZH = {
+    "BUY · Uptrend": "买入 · 上升趋势",
+    "SELL · Cash Wait": "卖出 · 现金等待",
+    "Slowing Drop · Watch": "跌势放缓 · 观察",
+    "50W SMA": "50周均线",
+    "1st Deriv (Slope)": "一阶导数（斜率）",
+    "2nd Deriv (Accel)": "二阶导数（加速度）",
+    "BTC Price (Log)": "BTC 价格（对数）",
+    "Slope Buy": "斜率买入",
+    "Slope Sell": "斜率卖出",
+    "%/wk": "%/周",
+    "pp/wk": "百分点/周",
+    "The 50W SMA slope has stayed positive for 2+ weeks, confirming a macro uptrend.": "50周均线斜率已连续 2 周以上保持正值，确认了宏观上升趋势。",
+    "The 50W SMA slope is negative. Historically safer to hold cash until the 2nd derivative turns positive.": "50周均线斜率为负。从历史看，在二阶导数转正前持有现金更安全。",
+    "Slope is still negative, but 2nd derivative (acceleration) turned positive — bearish momentum is slowing.": "斜率仍为负，但二阶导数（加速度）已转正——看跌动能正在放缓。",
+    "120D Cross vs 50W Cross vs 50W Derivative vs Hybrid — Growth of $10,000": "120日线突破 vs 50周线突破 vs 50周线导数 vs 混合策略 — 初始 $10,000 的资产增长",
+    "Equity curve since Jan 2015 (flat lines = sitting safely in cash during bear markets)": "2015年1月以来的资产曲线（水平线 = 熊市期间安全持有现金）",
+    "Win rate": "胜率",
+    "⚡ 120D + 50W Accel Hybrid (No.1 return & defense)": "⚡ 120日线 + 50周线加速度混合策略（回报与防守均第1）",
+    "Buys when the close is above the 120D SMA, that SMA is rising, and the 50W SMA 2nd derivative (acceleration) is positive. Exits on a close below the 120D SMA or a -25% trailing stop from the peak — fast in and out.": "周收盘价高于120日SMA、该SMA向上且50周SMA二阶导数（加速度）为正时买入。周收盘价跌破120日SMA或较峰值回撤25%的追踪止损时退出——快进快出。",
+    "Price 50W Cross (No.2 defense)": "价格 50周线突破（防守第2）",
+    "Buy above 50W SMA, sell below. Solid defense (-68.6%) with fewer trades, moderate whipsaws.": "站上50周SMA买入，跌破卖出。防守稳健（-68.6%），交易次数较少，来回打脸程度中等。",
+    "Price 120D Cross (No.2 return)": "价格 120日线突破（回报第2）",
+    "~17W SMA. Very fast entry and high return (No.2), but requires frequent trading with 50% whipsaw rate.": "约17周SMA。入场很快、回报高（第2），但交易频繁，来回打脸率50%。",
+    "50W SMA Derivative": "50周SMA导数",
+    "Buy/sell on 2-week 50W slope flip. Enters 2–3 months later, 100% win rate since 2015.": "按50周线斜率2周翻转买卖。入场晚2–3个月，2015年以来胜率100%。",
+    "Buy & Hold": "买入并持有",
+    "Hold through every cycle. No timing errors, but suffers full -77% to -84% drawdowns.": "穿越每个周期一直持有。没有择时错误，但要承受 -77% 至 -84% 的完整回撤。",
+    "W": "胜",
+    "L": "负",
+    "Max Drawdown": "最大回撤",
+    "Now": "现在",
+    "Cash": "现金",
+    "BTC": "BTC",
+    "Recent Trades (2020 – Present)": "近期交易（2020年至今）",
+    "Price 50W Cross": "价格 50周线突破",
+    "50W Derivative": "50周线导数",
+    "Hybrid (120D + 50W Accel)": "混合策略（120日线 + 50周线加速度）",
+    "Open": "持仓中",
+}
+
 
 def js_str(s):
     """Chinese text as a JS double-quoted literal."""
@@ -196,8 +237,8 @@ def build_sma50():
 
     def rep(m):
         en = unesc(m.group(0))
-        zh = zg.fix(zg._cache.get("en>zh-CN::%s" % en, en)).replace('"', '\\"')
-        return '"' + zh + '"'
+        zh = SMA50_ZH.get(en) or zg.fix(zg._cache.get("en>zh-CN::%s" % en, en))
+        return '"' + zh.replace('"', '\\"') + '"'
 
     zh_inner = re.sub(LIT_STR, rep, inner)
     i18n_end = src.find("\n  };", d_start)

@@ -78,7 +78,7 @@
     },
     {
       id: "puell",
-      name: "Puell多重",
+      name: "Puell倍数",
       unit: "×",
       w: 14,
       min: 0.2, max: 6, step: 0.01, dec: 2,
@@ -251,8 +251,8 @@
       var v = state.values[ind.id];
       var has = isNum(v);
       var tagText = ind.auto
-        ? (has ? (state.liveAuto[ind.id] ? "汽车" : "参考") : "汽车")
-        : (has ? "已进入" : "未设置·排除");
+        ? (has ? (state.liveAuto[ind.id] ? "自动" : "参考值") : "自动")
+        : (has ? "已输入" : "未设置·排除");
       html +=
         '<div class="pk-ind' + (has ? "" : " is-empty") + '" data-ind="' + ind.id + '">' +
           '<div class="pk-ind-head">' +
@@ -307,7 +307,7 @@
         state.values[ind.id] = v;
         state.manual[ind.id] = true;
         rng.value = clamp(v, ind.min, ind.max);
-        if (ind.auto) setTag(ind.id, "手动的", "");
+        if (ind.auto) setTag(ind.id, "手动", "");
         recalcScore();
         renderRefTable();
         saveStore();
@@ -317,7 +317,7 @@
         inp.value = v;
         state.values[ind.id] = v;
         state.manual[ind.id] = true;
-        if (ind.auto) setTag(ind.id, "手动的", "");
+        if (ind.auto) setTag(ind.id, "手动", "");
         recalcScore();
         renderRefTable();
         saveStore();
@@ -330,7 +330,7 @@
         rng.value = clamp(v, ind.min, ind.max);
         state.values[ind.id] = v;
         state.manual[ind.id] = false;
-        setTag(ind.id, state.liveAuto[ind.id] ? "汽车" : "参考", state.liveAuto[ind.id] ? "pk-tag-auto" : "");
+        setTag(ind.id, state.liveAuto[ind.id] ? "自动" : "参考值", state.liveAuto[ind.id] ? "pk-tag-auto" : "");
         recalcScore();
         saveStore();
       });
@@ -395,7 +395,7 @@
     if (lowCov) setText("pkScoreMinN", LANG === "en" ? n + "/" + IND.length + " metrics" : n + "/" + IND.length + " metrics");
 
     setText("pkCoverage", LANG === "en"
-      ? "使用" + n + "/" + IND.length + " · " + (IND.length - n) + "未设置，排除"
+      ? "使用 " + n + "/" + IND.length + " · " + (IND.length - n) + "未设置，排除"
       : "反映" + n + "/" + IND.length + "物种 · 未输入" + (IND.length - n) + "不计入计算范围的物种");
 
     /*仅包含少数指标的分数无法与反映所有七个指标的过去高分直接比较。*/
@@ -406,7 +406,7 @@
       warn.className = "pk-coverage-warn " + (n <= 3 ? "is-strong" : "");
       if (!full) {
         warn.textContent = LANG === "en"
-          ? "部分的：" + n + "/" + IND.length + "指标——不能直接与历史 7 指标峰值进行比较"
+          ? "部分：" + n + "/" + IND.length + "指标——不能直接与历史 7 指标峰值进行比较"
           : n + "/" + IND.length + "指标反映——不能直接与过去7个指标得分进行比较";
       }
     }
@@ -430,7 +430,7 @@
       if (!ind.auto) {
         var tagEl = document.querySelector('[data-tag="' + ind.id + '"]');
         if (tagEl) {
-          tagEl.textContent = has ? "已进入" : "未设置·排除";
+          tagEl.textContent = has ? "已输入" : "未设置·排除";
           tagEl.className = "pk-tag" + (has ? "" : " pk-tag-empty");
         }
       }
@@ -488,7 +488,7 @@
     state.autoValues[id] = value;
     state.liveAuto[id] = isLive === undefined ? true : !!isLive;
     var btn = $("auto-" + id);
-    if (btn) btn.textContent = "汽车" + formatInd(ind, value);
+    if (btn) btn.textContent = "自动 " + formatInd(ind, value);
     if (!state.manual[id]) {
       var inp = $("ind-" + id), rng = $("rng-" + id);
       if (inp) inp.value = value;
@@ -498,7 +498,7 @@
     }
     var hint = $("hint-" + id);
     if (hint && note) hint.textContent = note;
-    setTag(id, state.manual[id] ? "手动的" : (state.liveAuto[id] ? "汽车" : "参考"),
+    setTag(id, state.manual[id] ? "手动" : (state.liveAuto[id] ? "自动" : "参考值"),
       state.manual[id] ? "" : (state.liveAuto[id] ? "pk-tag-auto" : ""));
     renderRefTable();
     updateBadge();
@@ -517,7 +517,7 @@
       if (state.manual[ind.id]) manual++; else autoOk++;
     });
     var total = autoOk + manual;
-    setText("pkSourceBadge", "汽车" + autoOk + "· 进入" + manual + "· 未设置" + (IND.length - total));
+    setText("pkSourceBadge", "自动 " + autoOk + "· 进入" + manual + "· 未设置" + (IND.length - total));
   }
 
   function loadFng() {
@@ -533,7 +533,7 @@
         if (!isFinite(v)) throw new Error("数值无效");
         var at = new Date(parseInt(d.timestamp, 10) * 1000);
         state.fng = { value: v, label: d.value_classification, at: at };
-        applyAuto("fng", v, "汽车 ·" + v + " (" + koreanFng(d.value_classification) + ") · " +
+        applyAuto("fng", v, "自动 · " + v + " (" + koreanFng(d.value_classification) + ") · " +
           (at.getMonth() + 1) + "/" + at.getDate());
       })
       .catch(function () {
@@ -544,7 +544,7 @@
         var hint = $("hint-fng");
         if (hint) hint.textContent = "自动同步·参考值5 (2026.12.09)";
         state.liveAuto.fng = false;
-        setTag("fng", "参考", "");
+        setTag("fng", "参考值", "");
         recalcScore();
         updateBadge();
       })
@@ -580,8 +580,8 @@
   function applyMvrv(z, isLive) {
     var note;
     if (isLive) {
-      note = "汽车" + Number(z).toFixed(2) + "（MVRV Z分数）" +
-        (refDateLabel() ? " · " + refDateLabel() + "关闭" : "");
+      note = "自动 " + Number(z).toFixed(2) + "（MVRV Z分数）" +
+        (refDateLabel() ? " · " + refDateLabel() + " 收盘" : "");
     } else {
       note = "自动同步参考" + MVZ_FALLBACK + "· 可编辑";
     }
@@ -591,9 +591,9 @@
   function applyPi(ratio, spread, isLive) {
     var note;
     if (isLive) {
-      note = "汽车" + Number(ratio).toFixed(2) +
+      note = "自动 " + Number(ratio).toFixed(2) +
         (isNum(spread) ? "· Pi 传播" + spread.toFixed(1) + "%" : "") +
-        (refDateLabel() ? " · " + refDateLabel() + "关闭" : "");
+        (refDateLabel() ? " · " + refDateLabel() + " 收盘" : "");
     } else {
       note = "自动同步参考" + PI_RATIO_FALLBACK + "· 可编辑";
     }
@@ -605,7 +605,7 @@
   function applyPuell(v, isLive) {
     var note;
     if (isLive) {
-      note = "汽车" + Number(v).toFixed(2) + "(Puell) · 矿工收入 ÷ 之前 365 天平均值" +
+      note = "自动 " + Number(v).toFixed(2) + "(Puell) · 矿工收入 ÷ 之前 365 天平均值" +
         (puellDate ? " · " + puellDate.replace(/-/g, ".") + "数据" : "");
     } else {
       note = "自动同步参考" + PUELL_FALLBACK + "· 可编辑";
@@ -616,8 +616,8 @@
   function applyNupl(v, isLive) {
     var note;
     if (isLive) {
-      note = "汽车" + Number(v).toFixed(3) + "(NUPL = 1 − 1/MVRV)" +
-        (refDateLabel() ? " · " + refDateLabel() + "关闭" : "");
+      note = "自动 " + Number(v).toFixed(3) + "(NUPL = 1 − 1/MVRV)" +
+        (refDateLabel() ? " · " + refDateLabel() + " 收盘" : "");
     } else {
       note = "自动同步参考" + NUPL_FALLBACK + "· 可编辑";
     }
@@ -627,7 +627,7 @@
   function applyFunding(v, isLive) {
     var note;
     if (isLive) {
-      note = "汽车" + Number(v).toFixed(4) + "%（OKX 8小时）·" +
+      note = "自动 " + Number(v).toFixed(4) + "%（OKX 8小时）·" +
         (v * 3 * 365).toFixed(1) + "年化百分比";
     } else {
       note = "自动同步参考" + FUNDING_FALLBACK + "% · editable";
@@ -785,12 +785,12 @@
       recalcScore();
     }
     var btn = $("auto-ma");
-    if (btn) btn.textContent = "汽车" + round(multiple, 2) + "×";
+    if (btn) btn.textContent = "自动 " + round(multiple, 2) + "×";
     var hint = $("hint-ma");
     if (hint) {
       hint.textContent = "200周MA" + usd(ma) + " · " + how + "· 3×或更多=过热";
     }
-    setTag("ma", state.liveAuto.ma ? "汽车" : "参考", state.liveAuto.ma ? "pk-tag-auto" : "");
+    setTag("ma", state.liveAuto.ma ? "自动" : "参考值", state.liveAuto.ma ? "pk-tag-auto" : "");
     updateBadge();
     renderRefTable();
   }
