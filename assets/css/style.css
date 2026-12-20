@@ -137,14 +137,17 @@ li { margin-bottom: 0.4em; }
 .brand-mark {
   display: grid;
   place-items: center;
+  flex: 0 0 auto;
   width: 30px;
   height: 30px;
-  border-radius: 9px;
-  background: linear-gradient(145deg, #f7931a, #c96f06);
-  color: #0b0f17;
+  border-radius: 0;
+  background: #f7931a url('/assets/img/logo-192.png') center / contain no-repeat;
+  color: transparent;
   font-weight: 900;
-  font-size: 1rem;
+  font-size: 0;
   letter-spacing: 0;
+  line-height: 0;
+  overflow: hidden;
 }
 .brand-sub {
   font-size: 0.66rem;
