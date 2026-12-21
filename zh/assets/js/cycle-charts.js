@@ -682,6 +682,14 @@
     setBadge("pi", n.piSpread.toFixed(0) + "%");
     setText("sumMvrv", n.mvrv.toFixed(2));
     setText("cycSrcDate", DATA.meta.lastDate.replace(/-/g, "."));
+    /* Fill #cycPos (4th-cycle track end day) from the latest data date so the static text never goes stale. */
+    (function () {
+      var cp = document.getElementById("cycPos");
+      if (!cp) return;
+      var lastMs = parseD(String(DATA.meta.lastDate));
+      var posDays = Math.round((lastMs - Date.UTC(2024, 3, 20)) / 86400000);
+      if (isFinite(posDays) && posDays >= 0) cp.textContent = "第 " + posDays;
+    })();
     paintDiffs();
 
     var pct = 0, cnt = 0;

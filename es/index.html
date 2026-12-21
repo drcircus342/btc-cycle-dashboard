@@ -221,10 +221,10 @@
           <div class="cyc-pl-big"><span id="cycDays">975 días</span><em>ciclo <b id="cycHalvingPct">67%</b> completado</em></div>
           <div class="cyc-tl" role="img" aria-label="línea de tiempo del 4.º al 5.º halving con el último techo y dónde estamos ahora">
             <div class="cyc-tl-track"><span class="cyc-tl-fill" id="tlFill" style="width:66.9%"></span> <span class="cyc-tl-tick" style="left:0"></span> <span class="cyc-tl-tick is-peak" id="tlPeakTick" style="left:36.6%"></span> <span class="cyc-tl-now" id="tlNow" style="left:66.9%"><b>Ahora</b></span> <span class="cyc-tl-tick is-end"></span></div>
-            <div class="cyc-tl-labels"><span class="cyc-tl-lb is-start">4.º halving<em>20 abr 2024</em></span> <span class="cyc-tl-lb is-peak" id="tlPeakLb" style="left:36.6%">Último techo<em>6 oct 2025</em></span> <span class="cyc-tl-lb is-now" id="tlNowLb" style="left:66.9%">Ahora<em id="tlNowText">975 días · 67%</em></span> <span class="cyc-tl-lb is-end">5.º halving<em>16 may 2028</em></span></div>
+            <div class="cyc-tl-labels"><span class="cyc-tl-lb is-start">4.º halving<em>20 abr 2024</em></span> <span class="cyc-tl-lb is-peak" id="tlPeakLb" style="left:36.6%">Último techo<em>6 oct 2025</em></span> <span class="cyc-tl-lb is-now" id="tlNowLb" style="left:66.9%">Ahora<em id="tlNowText">975 días · 67%</em></span> <span class="cyc-tl-lb is-end">5.º halving<em>16 may 2028 (est.)</em></span></div>
           </div>
           <div class="cyc-pl-sub cyc-pl-auto"><span>Mínimo del ciclo <b id="tlLow">$40,832</b> · <span id="tlLowDate">5 dic 2026</span></span> <span>frente al techo <b id="tlLowMdd">−67.6%</b></span></div>
-          <div class="cyc-pl-ref"><span>Desde el techo <b id="athDays">441 días</b></span> <span>Próximo halving <b>16 may 2028</b></span> <span>Faltan <b id="cycToHalving">512 días</b></span></div>
+          <div class="cyc-pl-ref"><span>Desde el techo <b id="athDays">441 días</b></span> <span>Próximo halving <b>alrededor del 16 may 2028</b> (estimado a la velocidad de bloque actual) · en teoría, mediados de abril de 2028 (210.000 bloques × 10 min)</span> <span>Faltan <b id="cycToHalving">512 días</b></span></div>
         </div>
 
         <!-- 3 · Price vs the power law trend line -->
@@ -416,7 +416,7 @@
           <h3 class="cyc-h3">Múltiplo de precio desde cada halving <span class="badge">4.º en curso</span></h3>
           <div class="chart-box cyc-box" id="cycleChart" role="img" aria-label="múltiplo de precio por días desde cada halving de Bitcoin, ciclos superpuestos"></div>
           <div class="cyc-legend" id="cycleLegend"></div>
-          <p class="small muted mb-0 mt-2">El eje vertical es el múltiplo del precio del día del halving (log) y el horizontal, los días desde el halving. El 4.º ciclo llega al día <strong id="cycPos">964</strong>.</p>
+          <p class="small muted mb-0 mt-2">El eje vertical es el múltiplo del precio del día del halving (log) y el horizontal, los días desde el halving. El 4.º ciclo llega al día <strong id="cycPos">973</strong>.</p>
         </div>
         <div class="card cyc-fng-card">
           <h3 class="cyc-h3">Miedo y Codicia</h3>
@@ -561,7 +561,7 @@
       <div class="grid grid-2">
         <div class="card">
           <h3>¿Cómo leo el gráfico del arcoíris de ley de potencia?</h3>
-          <p class="small muted mb-0">El tiempo en el eje horizontal y el precio en log en el vertical. La regresión de ley de potencia pasa por el centro, y cada banda es esa misma línea movida 18 meses adelante o atrás. La banda morada inferior y la línea Low significan que el precio está por debajo del modelo de largo plazo; las bandas naranja y roja son donde el precio se adelantó. Las bandas llegan a 2030, pero nada de eso pronostica el precio.</p>
+          <p class="small muted mb-0">El tiempo en el eje horizontal y el precio en log en el vertical. Ajustamos una ley de potencia (log10 precio = a + b·log10 días desde el génesis del 3 de enero de 2009) a los cierres diarios. Las bandas son esa misma línea de regresión desplazada en el eje temporal ±9, 27, 45, 63 y 81 meses (la línea de soporte Low se mueve 27 meses atrás), de modo que los límites vecinos quedan a 18 meses de distancia. La banda morada inferior y la línea Low significan que el precio está por debajo del modelo de largo plazo; las bandas naranja y roja son donde el precio se adelantó. Las bandas llegan a 2030, pero nada de eso pronostica el precio.</p>
         </div>
         <div class="card">
           <h3>¿Qué significa un MVRV Z-Score negativo?</h3>
