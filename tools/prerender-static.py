@@ -411,7 +411,7 @@ def patch_cycle_top(s, lang):
         "es": ["Suelo · zona barata", "Barato a neutral", "Zona neutral", "Zona de revisar venta", "Zona de sobrecalentamiento"],
         "zh": ["底部 · 廉价区", "廉价至中性", "中性区", "考虑卖出区", "过热区"],
     }
-    U6 = {"ko": f"6개 지표 중 초록 {0} · 공포·탐욕 확인 중", "en": "{0} of 6 green · loading Fear & Greed",
+    U6 = {"ko": "6개 지표 중 초록 {0} · 공포·탐욕 확인 중", "en": "{0} of 6 green · loading Fear & Greed",
           "de": "{0} von 6 grün · Fear &amp; Greed lädt", "ja": "6つ中{0}つが緑 · 恐怖強欲指数を読み込み中",
           "es": "{0} de 6 en verde · cargando Miedo y Codicia",
           "zh": "6 个指标中 {0} 个绿色 · 正在加载恐惧与贪婪"}
@@ -551,6 +551,94 @@ def patch_diffs(s, lang):
     return s
 
 
+
+# ---------------------------------------------------------------- 50주선 미분 정적값
+# sma50-deriv.js와 같은 식(주간 표본 series로 50주선·1차/2차 미분·신호 상태)을 미리 계산해
+# 자바스크립트가 없어도 상단 배지·KPI·해설이 실제 값으로 보이게 한다.
+def _sma50_calc():
+    pr = CYCLE["series"]["p"]
+    n = len(pr)
+    ma = [None] * n
+    d1 = [None] * n
+    d1s = [None] * n
+    d2 = [None] * n
+    for i in range(49, n):
+        ma[i] = sum(pr[i - 49:i + 1]) / 50.0
+    for i in range(50, n):
+        d1[i] = (ma[i] / ma[i - 1] - 1) * 100
+    for i in range(53, n):
+        d1s[i] = sum(d1[i - k] for k in range(4)) / 4.0
+    for i in range(54, n):
+        d2[i] = d1s[i] - d1s[i - 1]
+    state = "CASH"
+    for i in range(52, n):
+        if state == "CASH" and d1[i] > 0 and d1[i - 1] > 0 and d1[i - 2] <= 0:
+            state = "BTC"
+        elif state == "BTC" and d1[i] < 0 and d1[i - 1] < 0 and d1[i - 2] >= 0:
+            state = "CASH"
+    return ma[-1], d1[-1], d2[-1], state
+
+
+SMA50_VAL, SMA50_D1, SMA50_D2, SMA50_STATE = _sma50_calc()
+SMA50_T = {
+    "ko": {"buy": "매수 · 상승 추세", "sell": "매도 · 현금 대기", "early": "하락 둔화 · 조기 관찰",
+           "perWeek": "%/주", "ppPerWeek": "%p/주",
+           "noteBuy": "50주선 기울기가 2주 연속 플러스(+)입니다. 대세 상승 추세가 유지되고 있습니다.",
+           "noteSell": "50주선 기울기가 마이너스(-)입니다. 2차 미분이 플러스로 꺾일 때까지 현금 대기가 유리한 구간입니다.",
+           "noteEarly": "1차 미분은 아직 마이너스(-)지만 2차 미분(가속도)이 플러스(+)로 꺾여 하락 둔화가 시작됐습니다."},
+    "en": {"buy": "BUY · Uptrend", "sell": "SELL · Cash Wait", "early": "Slowing Drop · Watch",
+           "perWeek": "%/wk", "ppPerWeek": "pp/wk",
+           "noteBuy": "The 50W SMA slope has stayed positive for 2+ weeks, confirming a macro uptrend.",
+           "noteSell": "The 50W SMA slope is negative. Historically safer to hold cash until the 2nd derivative turns positive.",
+           "noteEarly": "Slope is still negative, but 2nd derivative (acceleration) turned positive — bearish momentum is slowing."},
+    "de": {"buy": "KAUFEN · Aufwärtstrend", "sell": "VERKAUFEN · Cash", "early": "Verlangsamung · Fokus",
+           "perWeek": "%/W", "ppPerWeek": "Pp/W",
+           "noteBuy": "Die 50W-SMA-Steigung ist seit 2+ Wochen positiv — Makro-Aufwärtstrend bestätigt.",
+           "noteSell": "Die 50W-SMA-Steigung ist negativ. Historisch sicherer, Bargeld zu halten, bis die 2. Ableitung dreht.",
+           "noteEarly": "Steigung noch negativ, aber die 2. Ableitung dreht ins Plus — der Abwärtsdruck lässt nach."},
+    "ja": {"buy": "買い · 上昇トレンド", "sell": "売り · 現金待機", "early": "下落鈍化 · 注目",
+           "perWeek": "%/週", "ppPerWeek": "pt/週",
+           "noteBuy": "50週線の傾きが2週連続プラスです。大局的な上昇トレンドが維持されています。",
+           "noteSell": "50週線の傾きがマイナスです。2次微分がプラスに転じるまで現金待機が有利な局面です。",
+           "noteEarly": "傾きはまだマイナスですが、2次微分（加速度）がプラスに転じ、下落の勢いが鈍化しています。"},
+    "es": {"buy": "COMPRAR · Alcista", "sell": "VENDER · Efectivo", "early": "Frenando caída · Ojo",
+           "perWeek": "%/sem", "ppPerWeek": "pp/sem",
+           "noteBuy": "La pendiente de la SMA de 50 semanas lleva 2+ semanas en positivo, confirmando tendencia alcista.",
+           "noteSell": "La pendiente es negativa. Históricamente conviene esperar en efectivo hasta que gire la 2.ª derivada.",
+           "noteEarly": "La pendiente sigue negativa, pero la 2.ª derivada pasó a positivo: la caída pierde fuerza."},
+    "zh": {"buy": "买入 · 上升趋势", "sell": "卖出 · 现金观望", "early": "跌势放缓 · 观察",
+           "perWeek": "%/周", "ppPerWeek": "%p/周",
+           "noteBuy": "50周线斜率已连续2周为正，宏观上升趋势得到确认。",
+           "noteSell": "50周线斜率为负。在二阶导数转正之前，历史上现金观望更有利。",
+           "noteEarly": "斜率仍为负，但二阶导数（加速度）已转正——下跌动能正在减弱。"},
+}
+BAND_BELOW_T = {
+    "ko": "지금 밴드: 지지선(Low) 아래", "en": "Band: below Low", "de": "Band: unter Low",
+    "ja": "帯: Low 未満", "es": "Banda: bajo Low", "zh": "当前区间：低于支撑线",
+}
+FNG_LABEL_T = {"ko": "극단적 공포", "en": "Extreme fear", "de": "Extreme Angst",
+               "ja": "極度の恐怖", "es": "Miedo extremo", "zh": "极度恐惧"}
+FNG_TAG_T = {"ko": "공포", "en": "Fear", "de": "Angst", "ja": "恐怖", "es": "Miedo", "zh": "恐惧"}
+
+
+def patch_sma50(s, lang):
+    t = SMA50_T[lang]
+    is_buy = SMA50_STATE == "BTC"
+    is_early = (not is_buy) and SMA50_D2 > 0
+    badge_txt = t["buy"] if is_buy else (t["early"] if is_early else t["sell"])
+    badge_cls = "is-green" if is_buy else ("is-yellow" if is_early else "is-red")
+    note_txt = t["noteBuy"] if is_buy else (t["noteEarly"] if is_early else t["noteSell"])
+    s = re.sub(r'<span class="badge[^"]*" id="sma50SignalBadge">.*?</span>',
+               '<span class="badge ' + badge_cls + '" id="sma50SignalBadge">' + esc(badge_txt) + '</span>', s, count=1)
+    s = set_span(s, "sma50CurVal", usd(SMA50_VAL))
+    d1_txt = ("+" if SMA50_D1 >= 0 else "") + f"{SMA50_D1:.2f}" + esc(t["perWeek"])
+    d2_txt = ("+" if SMA50_D2 >= 0 else "") + f"{SMA50_D2:.2f}" + esc(t["ppPerWeek"])
+    s = set_span(s, "sma50CurD1", d1_txt)
+    s = set_span(s, "sma50CurD2", d2_txt)
+    s = set_span(s, "sma50SignalNote", esc(note_txt))
+    return s
+
+
 def patch_index(path, lang):
     s = open(path, encoding="utf-8").read()
     ko = lang == "ko"
@@ -568,6 +656,15 @@ def patch_index(path, lang):
     s = set_span(s, "sumMvrv", f"{MVRV:.2f}")
     s = set_span(s, "sumPi", f"{PI:.0f}%")
     s = set_span(s, "athUsd", usd(ATH))
+    s = set_span(s, "sumBandVal", f"{CYC_RTREND:.2f}{zunit}")
+    btxt = BAND_BELOW_T[lang] if CYC_BAND < 0 else (
+        "지금 밴드: " if lang == "ko" else ("Band: " if lang == "en" else ("Band: " if lang == "de" else ("帯: " if lang == "ja" else ("Banda: " if lang == "es" else "当前区间："))))) + (
+        CYCLE["rainbow"]["bandsEn"][CYC_BAND] if lang == "en" else CYCLE["rainbow"]["bands"][CYC_BAND])
+    s = set_span(s, "sumBand", btxt)
+    s = set_span(s, "bandChip", btxt)
+    s = set_span(s, "sumFng", f"{FNG_REF:.0f} · {FNG_LABEL_T[lang]}")
+    s = set_span(s, "tagFng", FNG_TAG_T[lang])
+    s = patch_sma50(s, lang)
     s = set_span(s, "dataStatusText", STAMP[lang])
     s = set_span(s, "cycSrcDate", {"ko": f"{AS_OF:%Y.%m.%d}", "en": f"{AS_OF:%b} {AS_OF.day}, {AS_OF.year}",
                                    "de": f"{AS_OF.day}. {AS_OF.month}. {AS_OF.year}",

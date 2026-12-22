@@ -246,7 +246,7 @@
       <p class="cyc-light-key"><i class="cyc-dot" style="background:#22c55e"></i>割安 · 買い場 <i class="cyc-dot" style="background:#eab308"></i>中立 · 様子見 <i class="cyc-dot" style="background:#f97316"></i>売却検討 · 一部利確 <i class="cyc-dot" style="background:#ef4444"></i>過熱 · 注意</p>
       <div class="cyc-sum-grid"><a class="cyc-sum" id="tile-rainbow" href="#rainbow">
           <span class="cyc-sum-k"><i class="cyc-dot"></i>パワーロー帯<em class="cyc-tag" id="tagRainbow">割安</em></span>
-          <span class="cyc-sum-v" id="sumBandVal">0.32x</span>
+          <span class="cyc-sum-v" id="sumBandVal">0.30×</span>
           <span class="cyc-sum-n" id="sumBand">帯: Low 未満</span>
           <span class="cyc-sum-d is-green" id="diffBand"><span class="cyc-dl">1か月前</span><i class="cyc-dot"></i>0.42倍</span>
         </a>
@@ -275,7 +275,7 @@
           <span class="cyc-sum-d is-green" id="diffPi"><span class="cyc-dl">1か月前</span><i class="cyc-dot"></i>-49%</span>
         </a>
         <a class="cyc-sum" id="tile-fng" href="#sentiment">
-          <span class="cyc-sum-k"><i class="cyc-dot"></i>恐怖強欲指数<em class="cyc-tag" id="tagFng">—</em></span>
+          <span class="cyc-sum-k"><i class="cyc-dot"></i>恐怖強欲指数<em class="cyc-tag" id="tagFng">恐怖</em></span>
           <span class="cyc-sum-v" id="sumFng">5 · 極度の恐怖</span>
           <span class="cyc-sum-n">alternative.me</span>
           <span class="cyc-sum-d" id="diffFng">—</span>
@@ -468,7 +468,7 @@
       <div class="section-head">
         <div>
           <span class="eyebrow">50週線・微分＋ハイブリッド</span>
-          <h2>50週移動平均線の微分 · 4戦略比較 <span class="badge" id="sma50SignalBadge">計算中</span></h2>
+          <h2>50週移動平均線の微分 · 4戦略比較 <span class="badge is-red" id="sma50SignalBadge">売り · 現金待機</span></h2>
           <p>50週線の1次・2次微分シグナルに加え、120日線ブレイク、50週線ブレイク、⚡ハイブリッド（120日線＋50週線加速）の4戦略を2015年以降の収益・勝率・最大下落で比較します。</p>
         </div>
         <a class="btn btn-sm" href="halving.html#sim">バックテストへ →</a>
@@ -477,20 +477,20 @@
         <div class="hv-kpis" style="margin-bottom:14px;">
           <div class="cf-kpi">
             <div class="k">現在の50週線</div>
-            <div class="v" id="sma50CurVal">—</div>
+            <div class="v" id="sma50CurVal">$71,561</div>
           </div>
           <div class="cf-kpi">
             <div class="k">1次微分（傾き）</div>
-            <div class="v" id="sma50CurD1">—</div>
+            <div class="v" id="sma50CurD1">-1.35%/週</div>
           </div>
           <div class="cf-kpi">
             <div class="k">2次微分（加速度）</div>
-            <div class="v" id="sma50CurD2">—</div>
+            <div class="v" id="sma50CurD2">-0.14pt/週</div>
           </div>
         </div>
         <div class="chart-box cyc-box" id="sma50DerivChart" role="img" aria-label="ビットコイン50週移動平均線および1次微分チャート"></div>
         <div class="cyc-legend" id="sma50DerivLegend"></div>
-        <p class="small muted mb-0 mt-2" id="sma50SignalNote">データを読み込んでいます...</p>
+        <p class="small muted mb-0 mt-2" id="sma50SignalNote">50週線の傾きがマイナスです。2次微分がプラスに転じるまで現金待機が有利な局面です。</p>
       </div>
     </div>
   </section>

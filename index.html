@@ -198,7 +198,7 @@
             <span class="cyc-pl-tag">6개 지표 신호등</span>
           </div>
           <div class="cyc-pos-badge is-green" id="posBadge">바닥·저평가 구간</div>
-          <div class="cyc-pos-sub" id="posBadgeSub">6개 지표 중 초록 0 · 공포·탐욕 확인 중</div>
+          <div class="cyc-pos-sub" id="posBadgeSub">6개 지표 중 초록 5 · 공포·탐욕 확인 중</div>
           <div class="cyc-gauge" role="img" aria-label="사이클 위치 게이지 — 저평가·축적, 중립, 매도 검토, 과열 4구간 중 현재 위치">
             <span class="cyc-gauge-pin" id="posPin" style="left:12.5%"><b>지금</b><i></i></span>
             <div class="cyc-gauge-track">
@@ -291,7 +291,7 @@
       <div class="cyc-sum-grid">
         <a class="cyc-sum" id="tile-rainbow" href="#rainbow">
           <span class="cyc-sum-k"><i class="cyc-dot"></i>파워법칙 밴드<em class="cyc-tag" id="tagRainbow">저평가</em></span>
-          <span class="cyc-sum-v" id="sumBandVal">0.32배</span>
+          <span class="cyc-sum-v" id="sumBandVal">0.30배</span>
           <span class="cyc-sum-n" id="sumBand">지금 밴드: 지지선(Low) 아래</span>
           <span class="cyc-sum-d is-green" id="diffBand"><span class="cyc-dl">1개월 전</span><i class="cyc-dot"></i>0.42배</span>
         </a>
@@ -320,11 +320,35 @@
           <span class="cyc-sum-d is-green" id="diffPi"><span class="cyc-dl">1개월 전</span><i class="cyc-dot"></i>-49%</span>
         </a>
         <a class="cyc-sum" id="tile-fng" href="#sentiment">
-          <span class="cyc-sum-k"><i class="cyc-dot"></i>공포·탐욕 지수<em class="cyc-tag" id="tagFng">—</em></span>
+          <span class="cyc-sum-k"><i class="cyc-dot"></i>공포·탐욕 지수<em class="cyc-tag" id="tagFng">공포</em></span>
           <span class="cyc-sum-v" id="sumFng">5 · 극단적 공포</span>
           <span class="cyc-sum-n">alternative.me</span>
           <span class="cyc-sum-d" id="diffFng">—</span>
         </a>
+      </div>
+
+      <!-- 주간 코멘트 — 자바스크립트 없이도 현재 수치와 해석을 읽을 수 있는 정적 단락 (2026-12-23 스냅샷) -->
+      <div class="card" id="weekly-comment" style="margin-top:18px">
+        <span class="eyebrow">Weekly Read · 주간 코멘트</span>
+        <h3 class="cyc-h3" style="margin-top:4px">이번 주 사이클 읽기 — 2026-12-23 기준</h3>
+        <p class="small" style="margin:0 0 8px">
+          <strong>2026-12-21 종가 기준 BTC는 $44,962</strong>입니다. 전고점($126,080, 2025-10-06) 대비 −64.3%,
+          이번 사이클 최저($40,832, 2026-12-05) 대비로는 +10.1% 올라온 자리입니다.
+          4차 반감기(2024-04-20) 이후 977일째(사이클의 약 67%)이고, 5차 반감기(2028-05-16경 예상)까지 510일 남았습니다.
+        </p>
+        <ul class="small" style="margin:0;padding-left:18px">
+          <li><strong>파워법칙 레인보우</strong> — 가격은 장기 추세선($148,312) 대비 0.30배, 지지선($69,884) 대비 0.64배로 <strong>지지선(Low) 아래</strong> 밴드입니다. 장기 모델보다 싼 구간이고, 지지선까지 +55%·추세선까지 +230% 거리입니다.</li>
+          <li><strong>200주선 · Mayer</strong> — 200주선($68,722) 대비 0.65배, 200일선($68,708) 대비 Mayer Multiple 0.65배로 둘 다 1배 아래입니다(1개월 전 0.88배·0.83배).</li>
+          <li><strong>MVRV Z-Score</strong> — −0.15로 0 아래, 즉 <strong>시장 전체가 평균 매입가보다 낮은 미실현 손실 구간</strong>입니다. MVRV는 0.91(1개월 전 0.22)입니다.</li>
+          <li><strong>Pi Cycle</strong> — 111일선이 350일선×2보다 50% 아래로 벌어져 고점 신호와는 거리가 멉니다.</li>
+          <li><strong>공포·탐욕 지수</strong> — 5점(<strong>극단적 공포</strong>)으로 심리가 바닥권에 머물러 있습니다.</li>
+          <li><strong>추세 · 수급</strong> — 50주선($71,561) 1차 미분 −1.35%/주, 2차 미분 −0.14%p/주로 <strong>매도 · 현금 대기</strong> 신호입니다. 코인베이스 프리미엄 −0.16%(13일 연속 마이너스)로 미국 수요가 약하고, 김치 프리미엄은 +1.32%(30일 연속 플러스)입니다. 현물 ETF는 12-18 기준 최근 5일 합계 −$902M 순유출입니다.</li>
+        </ul>
+        <p class="small muted" style="margin:8px 0 0">
+          여섯 지표 가운데 다섯이 저평가 구간이고 공포·탐욕도 '극단적 공포'여서, 사이클 위치는 <strong>바닥·저평가 구간</strong>으로 읽힙니다.
+          다만 50주선 기울기와 ETF 자금은 아직 방향을 돌리지 않았으므로, 지표가 함께 반등을 확인할 때까지는 나눠서 접근하는 자리입니다.
+          이 단락은 2026-12-23 04시 스냅샷(마지막 일별 종가 2026-12-21) 기준 주간 해설이며, 위 타일과 차트는 6시간마다 자동 갱신됩니다.
+        </p>
       </div>
 
       <div class="ad-slot" aria-hidden="true"></div>
@@ -542,9 +566,9 @@
       <div class="section-head">
         <div>
           <span class="eyebrow">50-Week SMA Derivative + Hybrid</span>
-          <h2>50주선 미분 · 120일선 · ⚡ 하이브리드 4종 전략 비교 <span class="badge" id="sma50SignalBadge">계산 중</span></h2>
+          <h2>50주선 미분 · 120일선 · ⚡ 하이브리드 4종 전략 비교 <span class="badge is-red" id="sma50SignalBadge">매도 · 현금 대기</span></h2>
           <p>50주 이동평균선의 1차·2차 미분 신호와 함께, 120일선 돌파 · 50주선 돌파 · ⚡ 하이브리드(120일선+50주선 가속도) 4가지 전략의 2015년 이후 수익률·승률·최대 낙폭을 비교합니다.
-            값은 페이지를 열면 브라우저에서 일별 종가로 계산합니다. 배지의 ‘계산 중’은 계산이 끝나기 전 임시 표시이고, 계산이 끝나면 신호 이름으로 바뀝니다. 데이터를 받지 못하면 마지막으로 성공한 값과 기준 시각을 함께 표시합니다.</p>
+            아래 수치는 2026-12-21 종가 기준이며, 페이지를 열면 브라우저에서 최신 일별 종가로 다시 계산합니다. 데이터를 받지 못하면 마지막으로 성공한 값과 기준 시각을 함께 표시합니다.</p>
         </div>
         <a class="btn btn-sm" href="/halving.html#sim">내 투자금 백테스트 →</a>
       </div>
@@ -552,20 +576,20 @@
         <div class="hv-kpis" style="margin-bottom:14px;">
           <div class="cf-kpi">
             <div class="k">현재 50주선</div>
-            <div class="v" id="sma50CurVal">—</div>
+            <div class="v" id="sma50CurVal">$71,561</div>
           </div>
           <div class="cf-kpi">
             <div class="k">1차 미분 (기울기)</div>
-            <div class="v" id="sma50CurD1">—</div>
+            <div class="v" id="sma50CurD1">-1.35%/주</div>
           </div>
           <div class="cf-kpi">
             <div class="k">2차 미분 (가속도)</div>
-            <div class="v" id="sma50CurD2">—</div>
+            <div class="v" id="sma50CurD2">-0.14%p/주</div>
           </div>
         </div>
         <div class="chart-box cyc-box" id="sma50DerivChart" role="img" aria-label="비트코인 50주 이동평균선 및 1차 미분 기울기 차트"></div>
         <div class="cyc-legend" id="sma50DerivLegend"></div>
-        <p class="small muted mb-0 mt-2" id="sma50SignalNote">데이터를 불러오는 중입니다.</p>
+        <p class="small muted mb-0 mt-2" id="sma50SignalNote">50주선 기울기가 마이너스(-)입니다. 2차 미분이 플러스로 꺾일 때까지 현금 대기가 유리한 구간입니다.</p>
       </div>
     </div>
   </section>
@@ -651,49 +675,49 @@
         <div>
           <span class="eyebrow">05 · Guides</span>
           <h2>차트와 함께 읽는 가이드</h2>
-          <p>그래프 뒤에 있는 계산 원리와 한계를 정리했습니다.</p>
+          <p><strong>핵심</strong>은 차트를 읽는 사이클 지표 5편, <strong>보조 참고</strong>는 세금·거시 일정 2편입니다. 그래프 뒤에 있는 계산 원리와 한계를 정리했습니다.</p>
         </div>
         <a class="btn btn-sm" href="/guides/">전체 보기 →</a>
       </div>
       <div class="grid grid-2">
         <a class="guide-card" href="/guides/bear-market-indicator-backtest.html">
-          <span class="num">REPORT · 자체 분석</span>
+          <span class="num">REPORT · 핵심 분석</span>
           <h3>역대 약세장 4회 분석 — 바닥 지표는 실제로 얼마나 정확했나?</h3>
           <p>CoinMetrics 일별 데이터로 2013~2026년 4회 약세장을 다시 계산. MVRV Z·200주선·Mayer·MDD·공포탐욕이 저점과 며칠·몇 % 차이 났는지, 적중과 실패를 함께 공개합니다.</p>
           <span class="meta">약 14분 · 2026.12.22</span>
         </a>
         <a class="guide-card" href="/guides/200-week-moving-average.html">
-          <span class="num">GUIDE</span>
+          <span class="num">GUIDE · 핵심 지표</span>
           <h3>200주 이동평균과 4년 사이클 바닥선</h3>
           <p>왜 1,400일선이 장기 바닥선으로 불리는지, 이탈 기간과 회복까지의 역사.</p>
           <span class="meta">약 9분 · 2026.12.10</span>
         </a>
         <a class="guide-card" href="/guides/mvrv-z-score.html">
-          <span class="num">GUIDE</span>
+          <span class="num">GUIDE · 핵심 지표</span>
           <h3>MVRV Z-Score 계산법과 과열·저평가 구간</h3>
           <p>시가총액과 실현시총의 차이를 표준편차로 나누는 이유와 한계.</p>
           <span class="meta">약 8분 · 2026.12.10</span>
         </a>
         <a class="guide-card" href="/guides/pi-cycle-bottom.html">
-          <span class="num">GUIDE</span>
+          <span class="num">GUIDE · 핵심 지표</span>
           <h3>파이 사이클 계산법과 한계</h3>
           <p>111일선과 350일선×2의 교차가 고점과 얼마나 가까웠는지 실제 날짜로 검증.</p>
           <span class="meta">약 7분 · 2026.12.10</span>
         </a>
         <a class="guide-card" href="/guides/fear-greed-index.html">
-          <span class="num">GUIDE</span>
+          <span class="num">GUIDE · 핵심 지표</span>
           <h3>공포·탐욕 지수 읽는 법</h3>
           <p>0~100 숫자가 무엇으로 만들어지고, 극단적 공포가 바닥을 뜻하지 않는 이유.</p>
           <span class="meta">약 8분 · 2026.12.10</span>
         </a>
         <a class="guide-card" href="/guides/isa-pension-year-end-checklist.html">
-          <span class="num">GUIDE</span>
+          <span class="num">GUIDE · 보조 참고 (세금)</span>
           <h3>ISA·연금저축, 12월에 확인할 다섯 가지</h3>
           <p>연금저축·IRP 세액공제 900만 원, ISA 비과세 200만 원과 9% 분리과세, 납입 순서와 12월 체크리스트.</p>
           <span class="meta">약 8분 · 2026.12.11</span>
         </a>
         <a class="guide-card" href="/guides/2027-fomc-cpi-calendar.html">
-          <span class="num">GUIDE</span>
+          <span class="num">GUIDE · 보조 참고 (매크로)</span>
           <h3>2027년 FOMC·CPI 일정 — 한국 시간 캘린더</h3>
           <p>2027년 FOMC 8회와 CPI 12회 발표일을 한국 시간으로. 서머타임 규칙과 발표 전후 확인할 것.</p>
           <span class="meta">약 8분 · 2026.12.11</span>
