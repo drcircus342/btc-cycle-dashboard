@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57Q9JVQK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5269886012356494">
+<meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
+<meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
+<title>역대 비트코인 약세장 4회 분석: 바닥 지표는 실제로 얼마나 정확했을까? | 비트사이클</title>
+<meta name="description" content="CoinMetrics 일별 데이터로 2013~2026년 4회 약세장에서 MVRV Z-Score, 200주 이동평균, Mayer Multiple, MDD, 공포·탐욕 지수가 저점과 며칠・몇 % 차이 났는지 직접 계산해 비교했습니다. 적중 사례와 함께 오차・실패 사례, 데이터 기준의 한계도 공개합니다.">
+<meta name="author" content="김치용 | 비트사이클 운영자">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.bitcyclelab.com/guides/bear-market-indicator-backtest.html">
+<link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/bear-market-indicator-backtest.html">
+<link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/bear-market-indicator-backtest.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비트사이클">
+<meta property="og:title" content="역대 비트코인 약세장 4회 분석: 바닥 지표는 실제로 얼마나 정확했을까?">
+<meta property="og:description" content="2013~2026년 4회 약세장에서 MVRV Z-Score, 200주선, Mayer, MDD, 공포・탐욕 지수가 실제 저점과 며칠・몇 % 차이 났는지 일별 데이터로 다시 계산했습니다.">
+<meta property="og:url" content="https://www.bitcyclelab.com/guides/bear-market-indicator-backtest.html">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/img/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "역대 비트코인 약세장(2013~2026) 4회 분석: 바닥 지표는 실제로 얼마나 정확했을까?",
+  "description": "CoinMetrics 일별 데이터로 2013~2026년 4회 약세장에서 MVRV Z-Score, 200주 이동평균, Mayer Multiple, MDD, 공포·탐욕 지수가 저점과 며칠·몇 % 차이 났는지 직접 계산해 비교하고, 적중 사례와 오차·실패 사례 및 한계를 공개합니다.",
+  "inLanguage": "ko-KR",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "author": { "@type": "Person", "name": "김치용", "url": "https://www.bitcyclelab.com/about.html", "jobTitle": "비트사이클 운영자" },
+  "publisher": { "@type": "Organization", "name": "비트사이클" },
+  "mainEntityOfPage": "https://www.bitcyclelab.com/guides/bear-market-indicator-backtest.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://www.bitcyclelab.com/guides/bear-market-indicator-backtest.html#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "비트사이클",
+      "item": "https://www.bitcyclelab.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "가이드",
+      "item": "https://www.bitcyclelab.com/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "역대 약세장 4회 바닥 지표 검증",
+      "item": "https://www.bitcyclelab.com/guides/bear-market-indicator-backtest.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko-KR",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "저점을 가장 가깝게 맞힌 바닥 지표는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 보고서 기준으로는 200주 이동평균과 MDD -75%가 2015~2018년 저점 부근에서 가장 가깝게 나타났습니다(2015년 저점 당일 0.91배, 2018년 저점 당일 1.005배, 2018년 -75% 도달은 저점 26일 전). 다만 2021~2022년과 2025~2026년에는 200주선 이탈이 저점보다 148일·183일 빨랐고, 2026년은 MDD -75%에 아직 도달하지 않았습니다. 네 사이클 모두에서 저점에 가깝게 맞힌 지표는 하나도 없었습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "MVRV Z-Score가 0 아래로 내려가면 저점인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "4회 모두 저점 전에 Z-Score가 0 아래로 내려갔지만, 첫 진입은 저점보다 1일~149일 빨랐고 그 시점 가격은 최종 저점보다 5%~87% 높았습니다. 2014년 10월 신호 뒤에는 100일 넘게 더 하락했습니다. 저점을 맞히는 타이머가 아니라 저평가 구간에 들어섰다는 상태 표시로 읽어야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "200주 이동평균에 닿으면 바닥인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2015년과 2018년에는 저점 무렵에 200주선에 닿았지만(2015년 저점 당일 0.91배, 2018년 저점 당일 1.005배), 2017~2018년은 종가 기준으로 한 번도 아래로 내려가지 않았습니다. 반대로 2022년과 2026년에는 이탈이 저점보다 148일·183일 빨랐고, 2026년에는 이탈 후 아래에 머문 날이 47일, 최저 0.63배였습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 결과는 다음 약세장에도 그대로 적용되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "알 수 없습니다. 표본이 4회뿐이고, 장중·종가 기준과 데이터 제공처에 따라 날짜와 비율이 달라집니다. 2026년 사이클은 저점이 더 낮아질 수 있어 확정된 저점이 아니며, 2013~2015년은 공포·탐욕 지수 이력이 없어 비교에서 빠졌습니다. 과거 관측의 요약으로만 봐야 합니다."
+      }
+    }
+  ]
+}
+</script>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">₿</span>비트사이클 <span class="brand-sub">BTCYCLE</span></a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="/">대시보드</a>
+      <a href="/bottom.html">바닥 예측</a>
+      <a href="/peak.html">꼭지 예측</a>
+      <a href="/halving.html">반감기</a>
+      <a href="/wallets.html">지갑 비교</a>
+      <a href="/altcoins.html">알트코인</a>
+      <a href="/cashflow.html">현금흐름</a>
+      <a href="/why-bitcoin.html">비트코인 입문</a>
+      <a href="/guides/">가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+    </nav>
+    <div class="lang-switch" aria-label="Language"><a href="https://www.bitcyclelab.com/guides/bear-market-indicator-backtest.html" hreflang="ko" lang="ko" aria-label="한국어" aria-current="true" class="is-active">KO</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="article-layout">
+      <article>
+        <header class="article-header">
+          <span class="badge badge-btc">자체 데이터 분석</span>
+          <h1>역대 비트코인 약세장(2013~2026) 4회 분석: 바닥 지표는 실제로 얼마나 정확했을까?</h1>
+          <div class="article-meta">
+            <span><a class="article-author" href="/about.html">김치용 | 비트사이클 운영자</a></span><span>·</span>
+            <time datetime="2026-12-22">2026년 12월 22일</time><span>·</span>
+            <span>읽는 시간 약 14분</span>
+          </div>
+          <p class="article-updated">최종 업데이트: 2026-12-22</p>
+          <p class="article-note-line">이 글은 정보 제공·교육 목적이며 특정 자산의 매수·매도 권유가 아닙니다.</p>
+        </header>
+
+        <div class="article-body">
+
+          <p>
+            “MVRV Z-Score가 0 아래로 내려가면 바닥”, “200주선에 닿으면 산다”, “공포·탐욕 10 이하는 극단적 공포” 같은 문장은 어느 사이트에서나 볼 수 있습니다. 그런데 그 문장이
+            <strong>실제로 각 약세장 저점과 며칠 차이로, 몇 % 차이로 나타났는지</strong>를 같은 기준으로 끝까지 계산해 보여 주는 곳은 드뭅니다.
+            이 글은 이 사이트가 매일 쓰는 CoinMetrics 일별 데이터와 alternative.me 공포·탐욕 지수 이력으로
+            <strong>2013~2015, 2017~2018, 2021~2022, 2025~2026 네 번의 약세장</strong>을 다시 계산해,
+            MVRV Z-Score · 200주 이동평균 · Mayer Multiple · MDD · 공포·탐욕 지수가 저점과 얼마나 가깝게, 또는 얼마나 일찍 신호를 냈는지 비교합니다.
+            잘 맞은 사례만 나열하지 않고, 빗나간 사례와 데이터 기준의 한계까지 그대로 적었습니다.
+          </p>
+
+          <div class="callout callout-accent">
+            <h3>한 줄 결론</h3>
+            <p>
+              네 번의 약세장에서 <strong>모든 저점에 가깝게 맞힌 지표는 하나도 없었습니다.</strong>
+              MVRV Z 0 이하는 4회 모두 저점 전에 진입했지만 1~149일 빨랐고(신호 시점 가격은 저점보다 5~87% 높음),
+              200주선은 2015·2018년에는 저점 당일이었지만 2022·2026년에는 5~6개월 빨랐습니다.
+              Mayer 0.8 이하는 매번 9~13개월 빨랐고, MDD −75%는 3회 도달했지만 2026년에는 아직 도달하지 않았습니다.
+              이 지표들은 <strong>시점을 맞히는 신호가 아니라 현재 상태를 서술하는 자</strong>로 쓰는 편이 안전합니다.
+            </p>
+          </div>
+
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="/bottom.html#bottom-score">지금 저점 유사도 점수 보기 →</a>
+            <a class="btn btn-sm btn-ghost" href="/bottom.html#cycles">역대 약세장 비교표 →</a>
+            <a class="btn btn-sm btn-ghost" href="/about.html#verification">데이터 검증 방법론 →</a>
+          </div>
+
+          <h2 id="method">1. 어떻게 비교했나 — 데이터와 기준</h2>
+          <p>
+            비교에 쓴 데이터는 이 사이트의 사이클 대시보드와 같은 원천입니다.
+            <strong>CoinMetrics Community API</strong>의 일별 PriceUSD · CapMrktCurUSD · CapMVRVCur(2010-07-18 ~ 2026-12-21, 6,001일)로
+            일별 종가 기준 지표를 직접 계산했습니다. 공포·탐욕 지수는 <strong>alternative.me</strong> 공개 API의 일별 이력(2018-02-01 ~ 2026-12-22, 3,243일)을 조회해 사용했습니다.
+          </p>
+          <ul>
+            <li><strong>MVRV Z-Score</strong> — (시가총액 − 실현시가총액) ÷ 그날까지 전체 일별 시가총액의 표준편차(확장 창). 이 사이트 <a href="/guides/mvrv-z-score.html">MVRV Z-Score 해설</a>과 같은 계산식입니다.</li>
+            <li><strong>200주 이동평균</strong> — 최근 1,400일(200주) 단순이동평균. 가격 ÷ 1,400일선이 1배 아래이면 “200주선 아래”로 봤습니다.</li>
+            <li><strong>Mayer Multiple</strong> — 가격 ÷ 200일 단순이동평균. 0.8배 이하를 저평가 구간으로 봤습니다.</li>
+            <li><strong>MDD</strong> — 각 사이클 고점 종가 대비 낙폭(%). −75% 이하를 과거 바닥 범위 진입으로 봤습니다.</li>
+            <li><strong>공포·탐욕 지수</strong> — 0~100. 10 이하를 “극단적 공포”로 봤습니다. 지수 이력이 2018년 2월부터여서 2013~2015년 사이클은 비교에서 빠집니다.</li>
+          </ul>
+          <p>
+            “며칠 전”은 모두 <strong>그 사이클의 일별 종가 최저일</strong>을 기준으로 셉니다. 표에 자주 인용되는 장중 고점·저점과는 날짜와 가격이 조금 다릅니다.
+            예를 들어 2021~2022년 사이클은 표 기준 장중 저점이 2022-11-21($15,476)이지만, CoinMetrics 일별 종가 최저일은 2022-11-09($15,758)로 12일 빠릅니다.
+            아래 표의 “저점”은 두 기준을 나란히 적었습니다.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">2013~2026년 4회 비트코인 약세장의 고점·저점·낙폭·기간</caption>
+              <thead>
+                <tr><th scope="col">사이클</th><th scope="col">고점 → 저점 (장중 표 기준)</th><th scope="col">낙폭·기간</th><th scope="col">일별 종가 기준 고점 → 저점</th><th scope="col">종가 낙폭</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2013~2015</td><td>$1,163 <span class="tiny muted">2013-12-04</span> → $152 <span class="tiny muted">2015-01-14</span></td><td>−86.9% · 406일</td><td>$1,135 → $176 <span class="tiny muted">2015-01-14</span></td><td>−84.5%</td></tr>
+                <tr><td>2017~2018</td><td>$19,783 <span class="tiny muted">2017-12-17</span> → $3,122 <span class="tiny muted">2018-12-15</span></td><td>−84.2% · 363일</td><td>$19,641 <span class="tiny muted">2017-12-16</span> → $3,185 <span class="tiny muted">2018-12-15</span></td><td>−83.8%</td></tr>
+                <tr><td>2021~2022</td><td>$69,000 <span class="tiny muted">2021-11-10</span> → $15,476 <span class="tiny muted">2022-11-21</span></td><td>−77.6% · 376일</td><td>$67,542 <span class="tiny muted">2021-11-08</span> → $15,758 <span class="tiny muted">2022-11-09</span></td><td>−76.7%</td></tr>
+                <tr class="is-current"><td><strong>2025~2026</strong> <span class="badge badge-btc">진행 중</span></td><td>$126,080 <span class="tiny muted">2025-10-06</span> → $40,832 <span class="tiny muted">2026-12-05</span></td><td>−67.6% · 425일</td><td>$124,824 → $42,835 <span class="tiny muted">2026-12-05</span></td><td>−65.7%</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">장중 표 기준은 <a href="/bottom.html#cycles">역대 약세장 비교표</a>의 대표값이고, 종가 기준은 CoinMetrics 일별 PriceUSD로 이 보고서가 직접 계산한 값입니다. 2011년 사이클은 거래소 가격 표본이 얇고 공포·탐욕 지수 이력이 없어 이 보고서의 범위에서 제외했습니다.</div>
+          </div>
+
+          <p>
+            같은 날 저점이라도 장중과 종가가 10% 넘게 다른 경우가 있습니다. 2015년 1월 14일 장중 저점은 $152였지만 종가는 $176이었고,
+            2026년 12월 5일도 장중 $40,832·종가 $42,835로 차이가 났습니다. 아래 지표 비교는 모두 일별 종가 기준으로 통일했습니다.
+          </p>
+
+          <h2 id="at-trough">2. 저점 당일, 지표는 얼마였나</h2>
+          <p>
+            먼저 각 사이클의 <strong>일별 종가 최저일</strong>에 지표가 어느 수준이었는지 봅니다. “바닥 범위에 들어왔는가”를 묻는 표입니다.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">각 약세장 일별 종가 최저일의 지표 값</caption>
+              <thead>
+                <tr><th scope="col">저점 당일 값</th><th scope="col">2013~2015<br><span class="tiny muted">2015-01-14</span></th><th scope="col">2017~2018<br><span class="tiny muted">2018-12-15</span></th><th scope="col">2021~2022<br><span class="tiny muted">2022-11-09</span></th><th scope="col">2025~2026<br><span class="tiny muted">2026-12-05</span></th></tr>
+              </thead>
+              <tbody>
+                <tr><td>MVRV Z-Score</td><td>−0.60</td><td>−0.49</td><td>−0.36</td><td>−0.29</td></tr>
+                <tr><td>200주선 배수 (가격÷1,400일선)</td><td>0.91배</td><td>1.005배</td><td>0.66배</td><td>0.63배</td></tr>
+                <tr><td>Mayer Multiple (가격÷200일선)</td><td>0.40배</td><td>0.51배</td><td>0.67배</td><td>0.61배</td></tr>
+                <tr><td>MDD (사이클 고점 대비)</td><td>−84.5%</td><td>−83.8%</td><td>−76.7%</td><td>−65.7%</td></tr>
+                <tr><td>공포·탐욕 지수</td><td>— <span class="tiny muted">이력 없음</span></td><td>11</td><td>29</td><td>9</td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">일별 종가 기준. 2013~2015년의 Z-Score −0.60, 2018년 −0.49, 2022년 −0.36은 이 사이트 저점 핀(<code>zLows</code>)과 같은 값입니다.</div>
+          </div>
+
+          <p>
+            흥미로운 점이 두 가지 있습니다. 첫째, <strong>MVRV Z-Score의 최저점은 네 사이클 모두 가격 종가 저점과 같은 날</strong>이었습니다(−0.60, −0.49, −0.36, −0.29).
+            다만 이는 그 사이클의 최저일을 사후에 찾은 결과라서, 실시간에는 “오늘이 최저 Z 날”임을 알 수 없습니다.
+            둘째, 2022년 저점 당일의 공포·탐욕 지수는 <strong>29(공포)</strong>였습니다. “저점에는 극단적 공포가 온다”는 이미지와 달리, 그날의 지수는 10 이하가 아니었습니다.
+          </p>
+
+          <h2 id="timing">3. 신호는 저점보다 며칠·몇 % 일찍 떴나</h2>
+          <p>
+            이제 실전에서 더 중요한 질문입니다. 각 지표가 <strong>처음</strong> 바닥 기준선을 넘은 날이 저점보다 며칠 전이었고,
+            그날 가격이 최종 저점보다 얼마나 높았는지 봅니다. “신호가 떴으니 지금 산다”고 했을 때 감내해야 했던 차이입니다.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data prose">
+              <caption class="visually-hidden">바닥 신호가 저점보다 며칠 먼저 떴고 신호 시점 가격이 저점보다 얼마나 높았는지</caption>
+              <thead>
+                <tr><th scope="col">첫 신호</th><th scope="col">2013~2015</th><th scope="col">2017~2018</th><th scope="col">2021~2022</th><th scope="col">2025~2026</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>MVRV Z ≤ 0</strong></td><td>102일 전<br><span class="tiny muted">+87% · $329</span></td><td>26일 전<br><span class="tiny muted">+50% · $4,792</span></td><td>149일 전<br><span class="tiny muted">+42% · $22,316</span></td><td>1일 전<br><span class="tiny muted">+5% · $45,168</span></td></tr>
+                <tr><td><strong>200주선 아래</strong></td><td>저점 당일<br><span class="tiny muted">0.91배 · 1일만</span></td><td>신호 없음<br><span class="tiny muted">최저 1.005배</span></td><td>148일 전<br><span class="tiny muted">+40% · 123일 아래</span></td><td>183일 전<br><span class="tiny muted">+42% · 47일 아래</span></td></tr>
+                <tr><td><strong>Mayer ≤ 0.8</strong></td><td>287일 전<br><span class="tiny muted">+150%</span></td><td>261일 전<br><span class="tiny muted">+123%</span></td><td>292일 전<br><span class="tiny muted">+132%</span></td><td>380일 전<br><span class="tiny muted">+103%</span></td></tr>
+                <tr><td><strong>MDD ≤ −75%</strong></td><td>10일 전<br><span class="tiny muted">+50%</span></td><td>26일 전<br><span class="tiny muted">+50%</span></td><td>저점 당일<br><span class="tiny muted">−76.7%</span></td><td>미도달<br><span class="tiny muted">최대 −65.7%</span></td></tr>
+                <tr><td><strong>공포·탐욕 ≤ 10</strong></td><td>— <span class="tiny muted">이력 없음</span></td><td>312일 전<br><span class="tiny muted">+143% · 지수 8</span></td><td>305일 전<br><span class="tiny muted">+165% · 지수 10</span></td><td>385일 전<br><span class="tiny muted">+123% · 지수 10</span></td></tr>
+              </tbody>
+            </table>
+            <div class="table-note">“며칠 전”은 일별 종가 최저일 기준. 아래 회색 숫자는 신호가 난 날의 가격이 최종 저점보다 몇 % 높았는지(가격)입니다. 200주선 “아래”는 일별 종가가 1,400일 단순이동평균을 밑돈 첫날입니다.</div>
+          </div>
+
+          <p>
+            숫자만 읽으면 이렇게 정리됩니다.
+          </p>
+          <ul>
+            <li><strong>MVRV Z ≤ 0</strong> — 4회 모두 저점 전에 들어왔지만 편차가 컸습니다. 2026년은 1일 전(+5%)이었지만, 2014년 10월 신호는 저점 102일 전·가격 +87%였고 2022년 6월 신호는 149일 전·+42%였습니다. 신호 후 추가 하락이 3~5개월 이어질 수 있다는 뜻입니다.</li>
+            <li><strong>200주선 아래</strong> — 2015년과 2018년에는 저점 무렵에 딱 닿았습니다(2015년 저점 당일 0.91배·그날 하루, 2018년 1.005배). 그러나 2022년에는 148일 전·+40%, 2026년에는 183일 전·+42%에 먼저 이탈했고, 2022년은 123일, 2026년은 47일을 선 아래에서 보냈습니다.</li>
+            <li><strong>Mayer ≤ 0.8</strong> — 네 번 모두 261~380일 빨랐고, 신호 시점 가격은 저점보다 103~150% 높았습니다. 저점 타이머로는 부적합하고, “장기적으로 싼 구간에 들어왔다”는 상태 표시에 가깝습니다.</li>
+            <li><strong>MDD ≤ −75%</strong> — 닿은 세 번은 모두 저점 0~26일 전이었습니다(2015년 10일 전, 2018년 26일 전, 2022년 당일). 다만 2026년은 종가 기준 최대 −65.7%로 아직 −75%에 닿지 않아, “역대 바닥은 −75~−87%”라는 범위를 이번 사이클에 그대로 기대하면 신호 자체가 없습니다.</li>
+            <li><strong>공포·탐욕 ≤ 10</strong> — 이력이 있는 세 번 모두 저점보다 10~13개월 먼저 떴습니다(312일·305일·385일 전). 하락장 초입의 첫 패닉에서 이미 10 아래로 내려갔고, 그 뒤에도 계속 “극단적 공포” 구간이 이어졌습니다(10 이하 일수: 2017~18년 3일, 2021~22년 19일, 2025~26년 37일).</li>
+          </ul>
+
+          <figure style="margin:1.6em 0">
+            <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
+<svg viewBox="0 0 760 360" role="img" aria-labelledby="bmChart1T bmChart1D" xmlns="http://www.w3.org/2000/svg" style="min-width:620px;width:100%;height:auto;display:block">
+<title id="bmChart1T">역대 4회 비트코인 약세장 고점 이후 낙폭 곡선</title>
+<desc id="bmChart1D">2013~2015, 2017~2018, 2021~2022, 2025~2026 네 번의 약세장에서 고점 대비 종가 낙폭이 경과일에 따라 어떻게 깊어졌는지 겹쳐 그린 선 그래프. 저점은 각 사이클 종가 최저일 기준.</desc>
+<line x1="54" y1="54.0" x2="742" y2="54.0" stroke="#1e2a3f" stroke-width="1"/>
+<text x="46" y="58.0" text-anchor="end" font-size="11" fill="#6b7c93">0%</text>
+<line x1="54" y1="125.7" x2="742" y2="125.7" stroke="#1e2a3f" stroke-width="1"/>
+<text x="46" y="129.7" text-anchor="end" font-size="11" fill="#6b7c93">-25%</text>
+<line x1="54" y1="197.5" x2="742" y2="197.5" stroke="#1e2a3f" stroke-width="1"/>
+<text x="46" y="201.5" text-anchor="end" font-size="11" fill="#6b7c93">-50%</text>
+<line x1="54" y1="269.2" x2="742" y2="269.2" stroke="#1e2a3f" stroke-width="1"/>
+<text x="46" y="273.2" text-anchor="end" font-size="11" fill="#6b7c93">-75%</text>
+<line x1="54.0" y1="54" x2="54.0" y2="318" stroke="#182234" stroke-width="1"/>
+<text x="54.0" y="336" text-anchor="middle" font-size="11" fill="#6b7c93">0일</text>
+<line x1="191.6" y1="54" x2="191.6" y2="318" stroke="#182234" stroke-width="1"/>
+<text x="191.6" y="336" text-anchor="middle" font-size="11" fill="#6b7c93">90일</text>
+<line x1="329.2" y1="54" x2="329.2" y2="318" stroke="#182234" stroke-width="1"/>
+<text x="329.2" y="336" text-anchor="middle" font-size="11" fill="#6b7c93">180일</text>
+<line x1="466.8" y1="54" x2="466.8" y2="318" stroke="#182234" stroke-width="1"/>
+<text x="466.8" y="336" text-anchor="middle" font-size="11" fill="#6b7c93">270일</text>
+<line x1="604.4" y1="54" x2="604.4" y2="318" stroke="#182234" stroke-width="1"/>
+<text x="604.4" y="336" text-anchor="middle" font-size="11" fill="#6b7c93">360일</text>
+<line x1="742.0" y1="54" x2="742.0" y2="318" stroke="#182234" stroke-width="1"/>
+<text x="742.0" y="336" text-anchor="middle" font-size="11" fill="#6b7c93">450일</text>
+<text x="54" y="352" font-size="11" fill="#6b7c93">고점 이후 경과일</text>
+<polyline points="54.0,54.0 58.6,163.0 63.2,93.9 67.8,118.7 72.3,169.6 76.9,167.6 81.5,185.5 86.1,169.5 90.7,160.0 95.3,156.5 99.9,136.9 104.5,109.7 109.0,130.8 113.6,127.3 118.2,128.3 122.8,136.2 127.4,132.7 132.0,143.5 136.6,153.2 141.1,138.8 145.7,135.0 150.3,142.6 154.9,169.6 159.5,171.1 164.1,171.9 168.7,181.3 173.3,198.4 177.8,186.7 182.4,192.4 187.0,197.5 191.6,170.4 196.2,181.2 200.8,182.1 205.4,178.3 209.9,180.6 214.5,186.6 219.1,198.2 223.7,193.4 228.3,214.9 232.9,225.8 237.5,227.3 242.1,225.0 246.6,229.0 251.2,233.7 255.8,209.1 260.4,218.8 265.0,215.0 269.6,213.7 274.2,230.0 278.7,227.5 283.3,230.0 287.9,232.2 292.5,226.5 297.1,229.4 301.7,227.9 306.3,227.9 310.9,216.1 315.4,207.5 320.0,195.8 324.6,184.0 329.2,173.2 333.8,173.7 338.4,174.6 343.0,181.3 347.5,195.4 352.1,187.0 356.7,191.4 361.3,191.9 365.9,194.1 370.5,189.0 375.1,176.3 379.7,181.5 384.2,183.0 388.8,180.5 393.4,184.4 398.0,183.1 402.6,182.9 407.2,184.3 411.8,190.6 416.3,193.3 420.9,190.1 425.5,192.4 430.1,192.8 434.7,191.9 439.3,202.3 443.9,209.0 448.5,217.9 453.0,210.5 457.6,214.1 462.2,212.9 466.8,220.0 471.4,221.1 476.0,219.4 480.6,221.2 485.1,221.1 489.7,221.5 494.3,233.0 498.9,239.7 503.5,233.8 508.1,239.7 512.7,242.5 517.3,250.5 521.8,258.3 526.4,249.5 531.0,245.4 535.6,241.2 540.2,242.0 544.8,243.6 549.4,250.6 553.9,252.5 558.5,253.8 563.1,259.0 567.7,255.3 572.3,253.5 576.9,248.0 581.5,240.2 586.1,243.0 590.6,250.9 595.2,248.0 599.8,248.0 604.4,245.9 609.0,244.1 613.6,245.3 618.2,249.1 622.7,252.8 627.3,250.9 631.9,260.0 636.5,257.5 641.1,256.0 645.7,257.7 650.3,261.8 654.9,261.4 659.4,274.4 664.0,265.7 668.6,271.1 673.2,284.3 674.7,296.5" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="674.7" cy="296.5" r="3" fill="#94a3b8"/>
+<polyline points="54.0,54.0 58.6,83.0 63.2,131.9 67.8,135.2 72.3,132.2 76.9,137.6 81.5,121.6 86.1,91.1 90.7,130.9 95.3,139.5 99.9,142.4 104.5,176.6 109.0,174.1 113.6,176.9 118.2,175.6 122.8,195.4 127.4,212.6 132.0,240.9 136.6,220.9 141.1,222.7 145.7,202.6 150.3,179.0 154.9,176.6 159.5,192.5 164.1,190.3 168.7,181.4 173.3,173.5 177.8,196.3 182.4,212.6 187.0,207.1 191.6,218.6 196.2,216.2 200.8,213.7 205.4,217.6 209.9,225.0 214.5,239.8 219.1,232.5 223.7,244.4 228.3,242.5 232.9,225.5 237.5,219.1 242.1,221.7 246.6,211.5 251.2,199.9 255.8,209.7 260.4,206.1 265.0,198.5 269.6,200.8 274.2,205.2 278.7,217.0 283.3,216.9 287.9,220.7 292.5,218.2 297.1,230.3 301.7,233.7 306.3,233.2 310.9,229.4 315.4,229.8 320.0,229.6 324.6,240.9 329.2,244.1 333.8,246.7 338.4,242.3 343.0,250.7 347.5,251.9 352.1,250.1 356.7,244.4 361.3,245.5 365.9,243.0 370.5,247.8 375.1,249.6 379.7,234.0 384.2,233.9 388.8,228.2 393.4,225.3 398.0,220.7 402.6,230.0 407.2,238.7 411.8,242.7 416.3,251.3 420.9,249.4 425.5,249.0 430.1,246.1 434.7,248.0 439.3,242.4 443.9,237.3 448.5,238.3 453.0,234.9 457.6,246.2 462.2,249.7 466.8,248.5 471.4,245.6 476.0,248.3 480.6,242.5 485.1,244.9 489.7,243.4 494.3,244.5 498.9,246.5 503.5,245.3 508.1,244.7 512.7,250.5 517.3,246.8 521.8,247.5 526.4,247.2 531.0,247.2 535.6,247.3 540.2,249.3 544.8,248.2 549.4,247.4 553.9,247.4 558.5,248.4 563.1,259.5 567.7,260.6 572.3,277.9 576.9,278.3 581.5,286.9 586.1,279.0 590.6,281.1 595.2,286.8 599.8,291.2 604.4,292.0 609.0,294.2 610.5,294.4" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="610.5" cy="294.4" r="3" fill="#38bdf8"/>
+<polyline points="54.0,54.0 58.6,65.0 63.2,64.7 67.8,85.4 72.3,87.1 76.9,96.1 81.5,112.4 86.1,94.9 90.7,100.6 95.3,131.4 99.9,126.4 104.5,131.4 109.0,135.8 113.6,144.1 118.2,141.5 122.8,125.5 127.4,125.1 132.0,143.5 136.6,138.9 141.1,145.9 145.7,164.6 150.3,163.3 154.9,159.9 159.5,157.6 164.1,163.4 168.7,192.3 173.3,184.0 177.8,180.5 182.4,177.5 187.0,183.5 191.6,161.0 196.2,152.3 200.8,161.8 205.4,151.8 209.9,170.8 214.5,183.3 219.1,178.3 223.7,180.9 228.3,154.1 232.9,173.6 237.5,176.4 242.1,176.0 246.6,172.5 251.2,166.9 255.8,165.5 260.4,159.4 265.0,151.8 269.6,139.3 274.2,144.5 278.7,142.7 283.3,155.8 287.9,161.4 292.5,166.1 297.1,169.1 301.7,164.7 306.3,172.1 310.9,169.0 315.4,172.1 320.0,177.6 324.6,172.5 329.2,190.1 333.8,209.3 338.4,216.5 343.0,214.0 347.5,212.4 352.1,212.1 356.7,215.3 361.3,217.6 365.9,205.7 370.5,214.9 375.1,207.8 379.7,213.2 384.2,227.0 388.8,245.3 393.4,260.2 398.0,253.1 402.6,250.5 407.2,252.8 411.8,258.8 416.3,259.1 420.9,253.6 425.5,249.3 430.1,258.8 434.7,252.5 439.3,246.2 443.9,242.6 448.5,244.7 453.0,243.7 457.6,240.6 462.2,243.1 466.8,242.2 471.4,239.8 476.0,239.3 480.6,237.7 485.1,241.8 489.7,251.1 494.3,249.5 498.9,254.9 503.5,254.8 508.1,255.5 512.7,256.1 517.3,259.0 521.8,248.7 526.4,255.3 531.0,257.1 535.6,257.9 540.2,258.5 544.8,261.1 549.4,258.3 553.9,258.9 558.5,254.5 563.1,257.9 567.7,259.6 572.3,258.6 576.9,259.1 581.5,259.7 586.1,259.4 590.6,255.6 595.2,253.4 599.8,253.9 604.4,255.1 609.0,252.0 613.6,274.0" fill="none" stroke="#c084fc" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="613.6" cy="274.0" r="3" fill="#c084fc"/>
+<polyline points="54.0,54.0 58.6,61.4 63.2,76.2 67.8,86.1 72.3,94.6 76.9,91.1 81.5,85.7 86.1,78.7 90.7,92.6 95.3,87.2 99.9,102.1 104.5,105.7 109.0,104.2 113.6,123.7 118.2,129.7 122.8,141.2 127.4,141.2 132.0,133.0 136.6,132.1 141.1,130.5 145.7,135.7 150.3,132.5 154.9,128.0 159.5,138.4 164.1,143.1 168.7,138.0 173.3,140.1 177.8,140.2 182.4,140.6 187.0,137.1 191.6,130.9 196.2,131.3 200.8,133.1 205.4,121.9 209.9,121.4 214.5,128.2 219.1,135.4 223.7,142.2 228.3,135.9 232.9,160.0 237.5,167.0 242.1,178.5 246.6,179.5 251.2,188.7 255.8,183.2 260.4,188.4 265.0,184.6 269.6,193.5 274.2,189.5 278.7,182.5 283.3,177.8 287.9,188.8 292.5,179.3 297.1,177.4 301.7,170.6 306.3,178.9 310.9,178.4 315.4,183.0 320.0,189.3 324.6,184.4 329.2,186.3 333.8,175.3 338.4,173.3 343.0,169.4 347.5,168.3 352.1,171.1 356.7,160.9 361.3,162.5 365.9,165.6 370.5,161.3 375.1,157.4 379.7,157.1 384.2,151.9 388.8,158.7 393.4,161.3 398.0,164.4 402.6,167.2 407.2,163.4 411.8,172.0 416.3,171.8 420.9,193.3 425.5,201.2 430.1,199.3 434.7,195.0 439.3,188.7 443.9,196.5 448.5,195.3 453.0,200.9 457.6,203.1 462.2,206.4 466.8,197.1 471.4,193.7 476.0,195.7 480.6,194.4 485.1,192.1 489.7,192.0 494.3,188.3 498.9,193.6 503.5,194.5 508.1,191.9 512.7,195.1 517.3,192.4 521.8,191.7 526.4,194.9 531.0,196.3 535.6,192.8 540.2,173.0 544.8,162.6 549.4,159.4 553.9,161.1 558.5,163.0 563.1,157.8 567.7,159.2 572.3,164.7 576.9,164.5 581.5,166.1 586.1,154.1 590.6,142.8 595.2,147.7 599.8,149.0 604.4,146.1 609.0,142.1 613.6,149.5 618.2,150.3 622.7,149.8 627.3,153.5 631.9,152.6 636.5,154.2 641.1,157.0 645.7,154.2 650.3,163.0 654.9,162.4 659.4,166.6 664.0,168.2 668.6,177.1 673.2,191.1 677.8,196.4 682.4,202.7 687.0,203.5 691.5,203.5 696.1,204.0 700.7,219.2 702.2,237.1 703.8,242.5" fill="none" stroke="#f7931a" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="703.8" cy="242.5" r="3.6" fill="#f7931a"/>
+<circle cx="674.7" cy="296.5" r="7" fill="transparent"><title>2013~2015 저점 2015-01-14 · 낙폭 -84.5%</title></circle>
+<circle cx="610.5" cy="294.4" r="7" fill="transparent"><title>2017~2018 저점 2018-12-15 · 낙폭 -83.8%</title></circle>
+<circle cx="613.6" cy="274.0" r="7" fill="transparent"><title>2021~2022 저점 2022-11-09 · 낙폭 -76.7%</title></circle>
+<circle cx="703.8" cy="242.5" r="8" fill="transparent"><title>2025~2026 저점 2026-12-05 · 낙폭 -65.7%</title></circle>
+<line x1="54" y1="22" x2="76" y2="22" stroke="#94a3b8" stroke-width="1.8"/>
+<text x="82" y="26" font-size="12" fill="#93a3b8">2013~2015</text>
+<line x1="204" y1="22" x2="226" y2="22" stroke="#38bdf8" stroke-width="1.8"/>
+<text x="232" y="26" font-size="12" fill="#93a3b8">2017~2018</text>
+<line x1="354" y1="22" x2="376" y2="22" stroke="#c084fc" stroke-width="1.8"/>
+<text x="382" y="26" font-size="12" fill="#93a3b8">2021~2022</text>
+<line x1="504" y1="22" x2="526" y2="22" stroke="#f7931a" stroke-width="2.8"/>
+<text x="532" y="26" font-size="12" fill="#93a3b8">2025~2026 (현재)</text>
+</svg>
+            </div>
+            <figcaption>
+              <strong>그림 1. 네 번의 약세장, 고점 이후 낙폭 곡선.</strong> CoinMetrics 일별 종가, 각 사이클 종가 고점 대비. 선의 끝점이 각 사이클의 종가 최저일입니다 —
+              2015.01.14(−84.5%), 2018.12.15(−83.8%), 2022.11.09(−76.7%), 2026.12.05(−65.7%). 2025~2026년은 진행 중입니다.
+            </figcaption>
+          </figure>
+
+          <figure style="margin:1.6em 0">
+            <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
+<svg viewBox="0 0 760 360" role="img" aria-labelledby="bmChart2T bmChart2D" xmlns="http://www.w3.org/2000/svg" style="min-width:620px;width:100%;height:auto;display:block">
+<title id="bmChart2T">바닥 지표가 저점보다 며칠 먼저 신호를 냈나</title>
+<desc id="bmChart2D">MVRV Z 0 이하, 200주선 아래, Mayer 0.8 이하, MDD -75% 이하, 공포탐욕 10 이하 신호가 각 약세장 저점보다 며칠 전에 처음 나타났는지 점으로 나타낸 그래프. 점이 오른쪽일수록 저점보다 일찍 신호가 났다는 뜻.</desc>
+<line x1="132.0" y1="46" x2="132.0" y2="314" stroke="#182234" stroke-width="1"/>
+<text x="132.0" y="332" text-anchor="middle" font-size="11" fill="#6b7c93">0일</text>
+<line x1="282.5" y1="46" x2="282.5" y2="314" stroke="#182234" stroke-width="1"/>
+<text x="282.5" y="332" text-anchor="middle" font-size="11" fill="#6b7c93">100일</text>
+<line x1="433.0" y1="46" x2="433.0" y2="314" stroke="#182234" stroke-width="1"/>
+<text x="433.0" y="332" text-anchor="middle" font-size="11" fill="#6b7c93">200일</text>
+<line x1="583.5" y1="46" x2="583.5" y2="314" stroke="#182234" stroke-width="1"/>
+<text x="583.5" y="332" text-anchor="middle" font-size="11" fill="#6b7c93">300일</text>
+<line x1="734.0" y1="46" x2="734.0" y2="314" stroke="#182234" stroke-width="1"/>
+<text x="734.0" y="332" text-anchor="middle" font-size="11" fill="#6b7c93">400일</text>
+<text x="132" y="350" font-size="11" fill="#6b7c93">저점보다 먼저 신호가 난 일수 (0 = 저점 당일)</text>
+<line x1="132" y1="72.8" x2="734" y2="72.8" stroke="#182234" stroke-width="1"/>
+<text x="122" y="76.8" text-anchor="end" font-size="12" fill="#c9d6e6">MVRV Z ≤ 0</text>
+<circle cx="285.5" cy="54.8" r="5" fill="#94a3b8" stroke="#080b12" stroke-width="1.5"><title>2013~2015 · MVRV Z ≤ 0 · 저점 102일 전 신호</title></circle>
+<circle cx="171.1" cy="66.8" r="5" fill="#38bdf8" stroke="#080b12" stroke-width="1.5"><title>2017~2018 · MVRV Z ≤ 0 · 저점 26일 전 신호</title></circle>
+<circle cx="356.2" cy="78.8" r="5" fill="#c084fc" stroke="#080b12" stroke-width="1.5"><title>2021~2022 · MVRV Z ≤ 0 · 저점 149일 전 신호</title></circle>
+<circle cx="133.5" cy="90.8" r="5" fill="#f7931a" stroke="#080b12" stroke-width="1.5"><title>2025~2026 · MVRV Z ≤ 0 · 저점 1일 전 신호</title></circle>
+<line x1="132" y1="126.4" x2="734" y2="126.4" stroke="#182234" stroke-width="1"/>
+<text x="122" y="130.4" text-anchor="end" font-size="12" fill="#c9d6e6">200주선 아래</text>
+<circle cx="132.0" cy="108.4" r="5" fill="#94a3b8" stroke="#080b12" stroke-width="1.5"><title>2013~2015 · 200주선 아래 · 저점 0일 전 신호</title></circle>
+<circle cx="354.7" cy="132.4" r="5" fill="#c084fc" stroke="#080b12" stroke-width="1.5"><title>2021~2022 · 200주선 아래 · 저점 148일 전 신호</title></circle>
+<circle cx="407.4" cy="144.4" r="5" fill="#f7931a" stroke="#080b12" stroke-width="1.5"><title>2025~2026 · 200주선 아래 · 저점 183일 전 신호</title></circle>
+<text x="734" y="130.4" text-anchor="end" font-size="10.5" fill="#6b7c93">2017~18: 종가로는 이탈 없음 (최저 1.005배)</text>
+<line x1="132" y1="180.0" x2="734" y2="180.0" stroke="#182234" stroke-width="1"/>
+<text x="122" y="184.0" text-anchor="end" font-size="12" fill="#c9d6e6">Mayer ≤ 0.8</text>
+<circle cx="563.9" cy="162.0" r="5" fill="#94a3b8" stroke="#080b12" stroke-width="1.5"><title>2013~2015 · Mayer ≤ 0.8 · 저점 287일 전 신호</title></circle>
+<circle cx="524.8" cy="174.0" r="5" fill="#38bdf8" stroke="#080b12" stroke-width="1.5"><title>2017~2018 · Mayer ≤ 0.8 · 저점 261일 전 신호</title></circle>
+<circle cx="571.5" cy="186.0" r="5" fill="#c084fc" stroke="#080b12" stroke-width="1.5"><title>2021~2022 · Mayer ≤ 0.8 · 저점 292일 전 신호</title></circle>
+<circle cx="703.9" cy="198.0" r="5" fill="#f7931a" stroke="#080b12" stroke-width="1.5"><title>2025~2026 · Mayer ≤ 0.8 · 저점 380일 전 신호</title></circle>
+<line x1="132" y1="233.6" x2="734" y2="233.6" stroke="#182234" stroke-width="1"/>
+<text x="122" y="237.6" text-anchor="end" font-size="12" fill="#c9d6e6">MDD ≤ −75%</text>
+<circle cx="147.1" cy="215.6" r="5" fill="#94a3b8" stroke="#080b12" stroke-width="1.5"><title>2013~2015 · MDD ≤ −75% · 저점 10일 전 신호</title></circle>
+<circle cx="171.1" cy="227.6" r="5" fill="#38bdf8" stroke="#080b12" stroke-width="1.5"><title>2017~2018 · MDD ≤ −75% · 저점 26일 전 신호</title></circle>
+<circle cx="132.0" cy="239.6" r="5" fill="#c084fc" stroke="#080b12" stroke-width="1.5"><title>2021~2022 · MDD ≤ −75% · 저점 0일 전 신호</title></circle>
+<text x="734" y="237.6" text-anchor="end" font-size="10.5" fill="#6b7c93">2025~26: −75% 미도달 (최대 −65.7%)</text>
+<line x1="132" y1="287.2" x2="734" y2="287.2" stroke="#182234" stroke-width="1"/>
+<text x="122" y="291.2" text-anchor="end" font-size="12" fill="#c9d6e6">공포·탐욕 ≤ 10</text>
+<circle cx="601.6" cy="281.2" r="5" fill="#38bdf8" stroke="#080b12" stroke-width="1.5"><title>2017~2018 · 공포·탐욕 ≤ 10 · 저점 312일 전 신호</title></circle>
+<circle cx="591.0" cy="293.2" r="5" fill="#c084fc" stroke="#080b12" stroke-width="1.5"><title>2021~2022 · 공포·탐욕 ≤ 10 · 저점 305일 전 신호</title></circle>
+<circle cx="711.4" cy="305.2" r="5" fill="#f7931a" stroke="#080b12" stroke-width="1.5"><title>2025~2026 · 공포·탐욕 ≤ 10 · 저점 385일 전 신호</title></circle>
+<text x="148" y="291.2" text-anchor="start" font-size="10.5" fill="#6b7c93">2013~15: 이력 없음 (2018-02~)</text>
+<circle cx="137" cy="20" r="5" fill="#94a3b8"/>
+<text x="147" y="24" font-size="12" fill="#93a3b8">2013~2015</text>
+<circle cx="265" cy="20" r="5" fill="#38bdf8"/>
+<text x="275" y="24" font-size="12" fill="#93a3b8">2017~2018</text>
+<circle cx="393" cy="20" r="5" fill="#c084fc"/>
+<text x="403" y="24" font-size="12" fill="#93a3b8">2021~2022</text>
+<circle cx="521" cy="20" r="5" fill="#f7931a"/>
+<text x="531" y="24" font-size="12" fill="#93a3b8">2025~2026</text>
+</svg>
+            </div>
+            <figcaption>
+              <strong>그림 2. 바닥 신호가 저점보다 며칠 먼저 떴나.</strong> 점이 오른쪽일수록 저점보다 일찍 신호가 났다는 뜻입니다. 정확한 날짜와 신호 시점 가격은 위 표에 있습니다.
+              공포·탐욕 지수는 2018년 2월부터 이력이 있고, 2017~2018년·2025~2026년의 200주선은 각각 “종가로는 이탈 없음”, MDD −75%는 “미도달”입니다.
+            </figcaption>
+          </figure>
+
+          <h2 id="failures">4. 오차와 실패 사례 — 잘 맞은 것만 말하지 않습니다</h2>
+          <p>
+            위 결과에서 “지표가 틀렸다”고 부를 수 있는 사례를 따로 모았습니다.
+          </p>
+          <div class="callout">
+            <h3>① 2017~2018년: 200주선은 “이탈”하지 않았다</h3>
+            <p>
+              2018년 12월 15일 종가는 $3,185, 같은 날 1,400일선은 $3,170으로 <strong>배수 1.005</strong>이었습니다. “200주선을 밑돌면 바닥”이라는 규칙을 쓰면 이 저점에서는 신호가 아예 나지 않습니다.
+              같은 날 200주선에 “닿았다”고 부르면 맞지만, “아래로 내려가면 산다”는 식의 규칙과는 다릅니다.
+            </p>
+          </div>
+          <div class="callout">
+            <h3>② 2022·2026년: 200주선 이탈이 5~6개월 빨랐다</h3>
+            <p>
+              2022년은 6월 14일(저점 148일 전), 2026년은 6월 5일(저점 183일 전)에 종가가 200주선을 밑돌기 시작했습니다. 그 시점 가격은 각각 최종 저점보다 +40%, +42% 높았습니다.
+              200주선이 계속 올라오기 때문에 가격이 횡보해도 선 아래로 내려갈 수 있고, 이번 사이클처럼 하락이 길게 이어지면 이탈 상태가 몇 달간 유지됩니다.
+            </p>
+          </div>
+          <div class="callout">
+            <h3>③ Mayer 0.8 이하·공포·탐욕 10 이하·MVRV Z 0 이하는 “너무 이르게” 온다</h3>
+            <p>
+              Mayer 0.8 이하는 네 번 모두 저점보다 9~13개월 빨랐고(신호 시점 가격 +103~150%), 공포·탐욕 10 이하도 세 번 모두 10~13개월 빨랐습니다.
+              MVRV Z 0 이하는 4회 모두 저점 전에 들어왔지만 2014~2015년에는 102일 전·+87%에서 시작해 반년 넘게 더 하락했습니다.
+              이 지표들은 “저점 신호”라기보다 <strong>“비싸지 않은 구간에 들어섰다”는 상태 표시</strong>로 읽어야 합니다.
+            </p>
+          </div>
+          <div class="callout">
+            <h3>④ 2026년은 아직 “역대 바닥 범위”에 닿지 않았다</h3>
+            <p>
+              이번 사이클의 일별 종가 최대 낙폭은 2026년 12월 5일 기준 −65.7%(장중 −67.6%)입니다. 과거 세 번의 저점은 모두 −75%보다 깊었습니다.
+              “MDD −75% 이하에서 바닥”이라는 기준을 쓰면 이번 사이클에는 아직 신호가 없습니다. 저점이 더 낮아질 가능성도 열려 있어, 2026년 저점은 “현재까지의 최저점”으로만 봐야 합니다.
+            </p>
+          </div>
+          <div class="callout">
+            <h3>⑤ 사후에 고른 최저점은 미래를 예측하지 않는다</h3>
+            <p>
+              MVRV Z의 최저값이 네 번 모두 가격 저점과 같은 날이었던 것은, 그 사이클에서 가장 낮았던 날을 <strong>나중에</strong> 찾았기 때문입니다.
+              실시간에는 “오늘이 최저 Z인지” 알 수 없습니다. 같은 이유로 이 보고서의 “며칠 전” 수치도 사후 계산입니다.
+            </p>
+          </div>
+
+          <h2 id="pi">5. 참고: 파이 사이클 바텀은 이번 사이클에 교차하지 않았다</h2>
+          <p>
+            이 사이트가 대시보드에서 쓰는 파이 사이클 <strong>톱</strong>(111일선 vs 350일선×2)과 달리, 파이 사이클 <strong>바텀</strong>(150일 EMA vs 471일 SMA×0.745)은
+            일별 종가로 직접 계산했습니다. 두 선이 교차한 날은 <strong>2015-01-14, 2018-12-16, 2022-07-13</strong> 세 번이었습니다.
+            2015년과 2018년은 저점 당일·다음 날이었지만, 2022년 교차는 저점(2022-11-09 종가 기준)보다 <strong>약 4개월 빨랐고</strong> 그 시점 가격($20,156)은 저점보다 28% 높았습니다.
+            2026년에는 8월 18일에 150일 EMA가 기준선 바로 위(1.03배)까지 내려왔다가 12월 21일 1.13배로 벌어져, <strong>아직 교차가 나오지 않았습니다</strong>.
+            “교차가 없었다”는 사실을 “바닥이 아니다”로 읽을 수 없다는 점을 보여 주는 사례입니다.
+          </p>
+
+          <h2 id="limits">6. 이 분석의 한계</h2>
+          <ul>
+            <li><strong>표본이 4회뿐입니다.</strong> 통계적 확률을 말할 수 있는 숫자가 아닙니다. “4회 중 3회 맞았다”는 경향의 요약이고, 다음 사이클을 보장하지 않습니다.</li>
+            <li><strong>기준에 따라 숫자가 달라집니다.</strong> 장중 고점·저점 기준과 일별 종가 기준은 최대 10% 이상 다르고, 거래소·데이터 제공처에 따라 저점 날짜가 며칠에서 몇 주 다를 수 있습니다(예: 2022년 종가 저점 11월 9일 vs 장중 저점 11월 21일).</li>
+            <li><strong>2013~2015년은 공포·탐욕 이력이 없습니다.</strong> alternative.me 공개 이력이 2018년 2월부터 시작해, 2017~2018년 사이클의 공포·탐욕도 2018년 2월 이후 구간만 썼습니다.</li>
+            <li><strong>2011년 사이클은 제외했습니다.</strong> 거래소 가격 표본이 얇고 이 보고서의 기준(공포·탐욕 등)을 같은 방식으로 비교하기 어렵습니다.</li>
+            <li><strong>MVRV Z는 계산 방식에 민감합니다.</strong> 실현시가총액 산정과 표준편차 기간(확장 창 vs 고정 창)에 따라 값이 달라집니다. 이 보고서는 이 사이트가 쓰는 확장 창 방식을 따랐습니다.</li>
+            <li><strong>2026년 저점은 확정되지 않았습니다.</strong> 2026-12-21 종가 $44,962는 12월 5일 종가 저점($42,835)보다 5% 높은 수준이며, 저점이 더 낮아지면 모든 수치가 바뀝니다.</li>
+          </ul>
+
+          <h2 id="how-to-use">7. 그래서 어떻게 쓸까</h2>
+          <p>
+            이 결과가 말하는 바는 “지표를 버려라”가 아니라 <strong>용도를 바꿔라</strong>입니다.
+          </p>
+          <ol>
+            <li><strong>시점을 맞히는 자가 아니라 상태를 서술하는 자로 씁니다.</strong> MVRV Z 0 이하, 200주선 아래, Mayer 0.8 이하, 공포·탐욕 10 이하는 “지금 시장이 평소보다 싸다”를 알려 줍니다. 그 상태가 몇 달 이어질 수 있습니다.</li>
+            <li><strong>신호가 뜬 날의 가격을 기록합니다.</strong> 이번 사이클의 MVRV Z 0 이하 첫날은 2026-12-04, 가격 $45,168이었습니다. 신호 이후 가격이 어디까지 더 내려갔는지 적어 두면 다음 사이클에서 자기 기준이 됩니다.</li>
+            <li><strong>여러 지표가 같은 방향인지 봅니다.</strong> 한 지표의 신호만으로 한 번에 투입하지 않고, <a href="/guides/dca-vs-dip-buying.html">적립식과 폭락 분할 매수</a>처럼 미리 정한 규칙에 따라 나눠 담습니다.</li>
+            <li><strong>MDD −75%처럼 “깊이” 기준은 사이클마다 어긋날 수 있음을 압니다.</strong> 2026년처럼 −65%대에서 저점이 만들어지면 그 기준은 작동하지 않습니다.</li>
+          </ol>
+
+          <div class="guide-cta">
+            <a class="btn btn-sm" href="/bottom.html#bottom-score">저점 유사도 점수판 →</a>
+            <a class="btn btn-sm btn-ghost" href="/guides/mvrv-z-score.html">MVRV Z-Score 해설 →</a>
+            <a class="btn btn-sm btn-ghost" href="/guides/200-week-moving-average.html">200주선 해설 →</a>
+            <a class="btn btn-sm btn-ghost" href="/guides/bitcoin-mdd-bear-market.html">MDD 해설 →</a>
+          </div>
+
+          <h2 id="faq">8. 자주 묻는 질문</h2>
+          <h3>저점을 가장 가깝게 맞힌 바닥 지표는 무엇인가요?</h3>
+          <p>
+            이 보고서 기준으로는 200주 이동평균과 MDD −75%가 2015~2018년 저점 부근에서 가장 가깝게 나타났습니다(2015년 저점 당일 0.91배, 2018년 저점 당일 1.005배, 2018년 −75% 도달은 저점 26일 전).
+            다만 2021~2022년과 2025~2026년에는 200주선 이탈이 저점보다 148일·183일 빨랐고, 2026년은 MDD −75%에 아직 도달하지 않았습니다. 네 사이클 모두에서 저점에 가깝게 맞힌 지표는 하나도 없었습니다.
+          </p>
+          <h3>MVRV Z-Score가 0 아래로 내려가면 저점인가요?</h3>
+          <p>
+            4회 모두 저점 전에 Z-Score가 0 아래로 내려갔지만, 첫 진입은 저점보다 1일~149일 빨랐고 그 시점 가격은 최종 저점보다 5%~87% 높았습니다.
+            2014년 10월 신호 뒤에는 100일 넘게 더 하락했습니다. 저점을 맞히는 타이머가 아니라 저평가 구간에 들어섰다는 상태 표시로 읽어야 합니다.
+          </p>
+          <h3>200주 이동평균에 닿으면 바닥인가요?</h3>
+          <p>
+            2015년과 2018년에는 저점 무렵에 200주선에 닿았지만(2015년 저점 당일 0.91배, 2018년 저점 당일 1.005배), 2017~2018년은 종가 기준으로 한 번도 아래로 내려가지 않았습니다.
+            반대로 2022년과 2026년에는 이탈이 저점보다 148일·183일 빨랐고, 2026년에는 이탈 후 아래에 머문 날이 47일, 최저 0.63배였습니다.
+          </p>
+          <h3>이 결과는 다음 약세장에도 그대로 적용되나요?</h3>
+          <p>
+            알 수 없습니다. 표본이 4회뿐이고, 장중·종가 기준과 데이터 제공처에 따라 날짜와 비율이 달라집니다. 2026년 사이클은 저점이 더 낮아질 수 있어 확정된 저점이 아니며,
+            2013~2015년은 공포·탐욕 지수 이력이 없어 비교에서 빠졌습니다. 과거 관측의 요약으로만 봐야 합니다.
+          </p>
+
+          <h2 id="reproduce">9. 데이터와 재현 방법</h2>
+          <ul>
+            <li><strong>사이클 지표·Z 최저점</strong> — <code>assets/data/cycle-metrics.json</code>의 일별 Z 시리즈(<code>zDaily</code>, 2010-08-17~2026-12-21)와 저점 핀(<code>zLows</code>), 계산 스크립트 <code>tools/build-cycle-metrics.py</code>.</li>
+            <li><strong>원천 데이터</strong> — CoinMetrics Community API의 <code>PriceUSD</code>·<code>CapMrktCurUSD</code>·<code>CapMVRVCur</code> 일별 값(2010-07-18~2026-12-21, 6,001일). 실현시가총액은 시가총액 ÷ MVRV로 산출했습니다.</li>
+            <li><strong>공포·탐욕 지수</strong> — alternative.me 공개 API 일별 이력(2018-02-01~2026-12-22 조회).</li>
+            <li><strong>장중 기준 고점·저점</strong> — <a href="/bottom.html#cycles">역대 약세장 비교표</a>의 공개 보도·시장 데이터 정리 값.</li>
+            <li><strong>기준일</strong> — 모든 수치는 2026-12-22에 다시 계산했고, 데이터 마지막 날은 2026-12-21(일별 종가)입니다.</li>
+          </ul>
+
+          <p class="article-foot-meta"><span class="upd">최종 업데이트: 2026-12-22</span><span>이 글은 정보 제공·교육 목적이며 특정 자산의 매수·매도 권유가 아닙니다.</span></p>
+
+          <div class="disclaimer-box">
+            <strong>투자 유의</strong> — 이 글은 공개 데이터를 직접 계산한 정보 제공·교육 목적의 분석이며 특정 자산의 매수·매도 권유나 투자 자문이 아닙니다.
+            과거 약세장의 관측 결과는 미래를 보장하지 않습니다. 데이터 제공처와 기준(장중·종가)에 따라 수치가 달라질 수 있으며, 가상자산 투자는 원금 전액 손실이 가능합니다.
+            모든 판단과 책임은 투자자 본인에게 있습니다.
+          </div>
+
+        </div>
+
+        <div class="related">
+          <h2>함께 읽으면 좋은 글</h2>
+          <div class="related-list">
+            <a class="related-item" href="/guides/bitcoin-mdd-bear-market.html"><span>GUIDE 01</span><strong>비트코인 MDD 계산기 — 고점 대비 낙폭과 회복률</strong></a>
+            <a class="related-item" href="/guides/200-week-moving-average.html"><span>GUIDE 07</span><strong>비트코인 200주 이동평균선 보는 법</strong></a>
+            <a class="related-item" href="/guides/mvrv-z-score.html"><span>GUIDE 06</span><strong>MVRV Z-Score 계산법과 해석</strong></a>
+            <a class="related-item" href="/guides/fear-greed-index.html"><span>GUIDE 08</span><strong>공포·탐욕 지수 읽는 법</strong></a>
+            <a class="related-item" href="/guides/pi-cycle-bottom.html"><span>GUIDE 04</span><strong>파이 사이클 바텀 계산법과 한계</strong></a>
+            <a class="related-item" href="/bottom.html#cycles"><span>TOOL</span><strong>역대 비트코인 약세장 비교표</strong></a>
+          </div>
+        </div>
+      </article>
+
+      <aside>
+        <nav class="toc" aria-label="목차">
+          <h4>목차</h4>
+          <ul>
+            <li><a href="#method">1. 데이터와 기준</a></li>
+            <li><a href="#at-trough">2. 저점 당일 지표 값</a></li>
+            <li><a href="#timing">3. 신호가 며칠·몇 % 일찍?</a></li>
+            <li><a href="#failures">4. 오차·실패 사례</a></li>
+            <li><a href="#pi">5. 파이 사이클 바텀</a></li>
+            <li><a href="#limits">6. 이 분석의 한계</a></li>
+            <li><a href="#how-to-use">7. 그래서 어떻게 쓸까</a></li>
+            <li><a href="#faq">8. 자주 묻는 질문</a></li>
+            <li><a href="#reproduce">9. 데이터와 재현</a></li>
+          </ul>
+        </nav>
+        <div class="cta-box">
+          <strong>지금 수치는?</strong>
+          <p class="small muted mt-1 mb-0">저점 유사도 점수와 8개 지표를 실시간으로 확인할 수 있습니다.</p>
+          <p class="mt-1 mb-0"><a href="/bottom.html#bottom-score">저점 유사도 점수판 →</a></p>
+        </div>
+        <div class="ad-slot" aria-hidden="true"></div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 비트사이클 · 정보 제공 목적, 투자 권유 아님 · 데이터: CoinMetrics Community API · CoinGecko · alternative.me</span>
+      <span><a href="/about.html">소개</a> · <a href="/about.html#verification">방법론</a> · <a href="/about.html#sources">데이터 출처</a> · <a href="/about.html#disclaimer">면책 고지</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">이용약관</a> · <a href="/contact.html">문의</a> · <a href="/wallets.html">지갑 비교</a> · <a href="/strategies.html">전략 비교</a> · <a href="/altcoins.html">알트코인</a> · <a href="/why-bitcoin.html">비트코인 입문</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/common.js" defer></script>
+<script src="../assets/js/analytics.js" defer></script>
+</body>
+</html>

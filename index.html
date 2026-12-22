@@ -543,7 +543,8 @@
         <div>
           <span class="eyebrow">50-Week SMA Derivative + Hybrid</span>
           <h2>50주선 미분 · 120일선 · ⚡ 하이브리드 4종 전략 비교 <span class="badge" id="sma50SignalBadge">계산 중</span></h2>
-          <p>50주 이동평균선의 1차·2차 미분 신호와 함께, 120일선 돌파 · 50주선 돌파 · ⚡ 하이브리드(120일선+50주선 가속도) 4가지 전략의 2015년 이후 수익률·승률·최대 낙폭을 비교합니다.</p>
+          <p>50주 이동평균선의 1차·2차 미분 신호와 함께, 120일선 돌파 · 50주선 돌파 · ⚡ 하이브리드(120일선+50주선 가속도) 4가지 전략의 2015년 이후 수익률·승률·최대 낙폭을 비교합니다.
+            값은 페이지를 열면 브라우저에서 일별 종가로 계산합니다. 배지의 ‘계산 중’은 계산이 끝나기 전 임시 표시이고, 계산이 끝나면 신호 이름으로 바뀝니다. 데이터를 받지 못하면 마지막으로 성공한 값과 기준 시각을 함께 표시합니다.</p>
         </div>
         <a class="btn btn-sm" href="/halving.html#sim">내 투자금 백테스트 →</a>
       </div>
@@ -578,7 +579,7 @@
           <h2>여섯 그래프를 함께 보는 법</h2>
           <p>어떤 지표도 단독으로 바닥이나 꼭지를 확정하지 않습니다. 서로 다른 계산 방식이 같은 방향을 가리키는지 확인하는 용도입니다.</p>
         </div>
-        <a class="btn btn-sm" href="/guides/">가이드 26편 →</a>
+        <a class="btn btn-sm" href="/guides/">가이드 27편 →</a>
       </div>
       <div class="grid grid-3">
         <div class="card">
@@ -614,6 +615,7 @@
       <p class="small muted mt-2 mb-0">
         데이터 출처: 가격·시가총액·MVRV는 CoinMetrics Community API(무료), 공포·탐욕은 alternative.me, 실시간 시세는 CoinGecko입니다.
         지표는 일별 종가로 계산하고 차트는 7일 간격으로 표본화해 그립니다. 계산식은 <a href="/about.html#sources">데이터 출처</a>와 <a href="/about.html">소개</a>에 정리했습니다.
+        화면의 기준 시각은 6시간마다 갱신되는 마지막 일별 종가이고, 브라우저에서 실시간 API 연결이 실패하면 화면이 ‘기준 데이터(마지막 성공값) · 기준 시각’으로 바뀝니다.
       </p>
     </div>
   </section>
@@ -654,6 +656,12 @@
         <a class="btn btn-sm" href="/guides/">전체 보기 →</a>
       </div>
       <div class="grid grid-2">
+        <a class="guide-card" href="/guides/bear-market-indicator-backtest.html">
+          <span class="num">REPORT · 자체 분석</span>
+          <h3>역대 약세장 4회 분석 — 바닥 지표는 실제로 얼마나 정확했나?</h3>
+          <p>CoinMetrics 일별 데이터로 2013~2026년 4회 약세장을 다시 계산. MVRV Z·200주선·Mayer·MDD·공포탐욕이 저점과 며칠·몇 % 차이 났는지, 적중과 실패를 함께 공개합니다.</p>
+          <span class="meta">약 14분 · 2026.12.22</span>
+        </a>
         <a class="guide-card" href="/guides/200-week-moving-average.html">
           <span class="num">GUIDE</span>
           <h3>200주 이동평균과 4년 사이클 바닥선</h3>

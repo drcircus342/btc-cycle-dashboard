@@ -13,7 +13,7 @@
 <meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
 <meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
 <title>소개 및 데이터 출처 | 비트사이클</title>
-<meta name="description" content="비트사이클은 비트코인 사이클 지표를 누구나 계산해 볼 수 있게 만든 무료 정보 사이트입니다. 운영자(김치용), 데이터 출처와 검증 방식, 편집 원칙과 투자 유의 사항을 안내합니다.">
+<meta name="description" content="비트사이클은 비트코인 사이클 지표를 누구나 계산해 볼 수 있게 만든 무료 정보 사이트입니다. 운영자(김치용), 데이터 출처와 검증 방식, 바닥 유사도 점수 8개 지표의 가중치·환산식·한계, 데이터 누락 시 표시 방식, 편집 원칙과 투자 유의 사항을 안내합니다.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.bitcyclelab.com/about.html">
 <link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/about.html">
@@ -84,18 +84,19 @@
         특정 가격대를 목표로 제시하거나 매수 시점을 알려 주는 사이트가 아닙니다.
       </p>
 
-      <h2>운영자</h2>
+      <h2 id="operator">운영자</h2>
       <p>
-        비트사이클은 <strong>김치용</strong>이 개인으로 운영하는 무료 정보 사이트입니다.
-        공개 API로 받은 가격·온체인 데이터를 직접 계산해 누구나 검산할 수 있는 형태로 공개하고,
-        계산식과 데이터 한계를 함께 적는 것을 원칙으로 합니다.
-        별도의 투자 자문업·금융업 등록은 하지 않았고, 그런 서비스를 제공하지 않습니다.
+        비트사이클은 <strong>김치용</strong>이 개인으로 운영하는 무료 정보·도구 사이트입니다.
+        운영자는 투자 전문가나 자문가가 아니라, <strong>독립적으로 공개 데이터를 수집·계산·검증해 도구를 운영하는 개발자이자 운영자</strong>입니다.
+        공개 API로 받은 가격·온체인 데이터를 직접 계산해 누구나 검산할 수 있는 형태로 공개하고, 계산식과 데이터 한계를 함께 적는 것을 원칙으로 합니다.
+        별도의 투자 자문업·금융업 등록은 하지 않았고, 종목 추천·수익 보장·대리 매매 같은 서비스를 제공하지 않습니다.
       </p>
       <div class="table-wrap">
         <table class="data">
           <caption class="visually-hidden">사이트 운영자 정보</caption>
           <tbody>
             <tr><th scope="row">운영자</th><td>김치용 (개인 운영)</td></tr>
+            <tr><th scope="row">역할</th><td>독립적으로 공개 데이터를 수집·계산·검증해 도구를 운영하는 개발자·운영자 (투자 전문가·자문가 아님)</td></tr>
             <tr><th scope="row">사이트</th><td>bitcyclelab.com — 비트사이클(BTCYCLE)</td></tr>
             <tr><th scope="row">연락처</th><td><a href="mailto:drcircus@gmail.com">drcircus@gmail.com</a></td></tr>
             <tr><th scope="row">운영 형태</th><td>무료 정보·계산 도구 제공, 광고 수익으로 운영</td></tr>
@@ -123,7 +124,63 @@
         <li><strong>받지 못한 값은 숨기지 않습니다.</strong> 연결이 실패하면 마지막으로 확인한 값과 그 시각을 <em>최근값</em>으로 표시하고, 어떤 소스가 지연됐는지 화면에 적습니다.</li>
         <li><strong>계산식과 데이터를 함께 공개합니다.</strong> 가중치와 환산 구간은 화면과 가이드 글에 적었고, 백테스트 데이터 파일과 생성 스크립트도 저장소에 두었습니다.</li>
         <li><strong>정기 갱신.</strong> 시세·지표는 페이지를 열 때마다 갱신됩니다. 고점·저점 같은 사이클 기준값과 참고 자료는 <strong>월 1회 이상</strong> 다시 확인해 바뀐 내용을 반영하고, 바뀐 날짜를 이 페이지와 해당 글에 남깁니다.</li>
+        <li><strong>한계를 직접 계산해 공개합니다.</strong> MVRV Z-Score·200주 이동평균·Mayer Multiple·MDD·공포·탐욕 지수가 역대 약세장 저점과 며칠·몇 % 차이 났는지 일별 데이터로 다시 계산한 자체 분석 리포트(<a href="/guides/bear-market-indicator-backtest.html">역대 약세장 4회 분석</a>, 2026-12-22)를 공개합니다. 잘 맞은 사례와 빗나간 사례를 함께 적었습니다.</li>
       </ul>
+
+      <h2 id="bottom-score-model">바닥 유사도 점수 — 8개 지표의 가중치와 환산 방식</h2>
+      <p>
+        <a href="/bottom.html#bottom-score">저점 유사도 점수</a>는 8개 지표를 각각 0~100점으로 환산한 뒤 가중치를 곱해 더한 값입니다(가중치 합계 100).
+        통계적으로 보정된 <strong>확률이 아니라</strong>, 서로 다른 지표를 같은 잣대로 비교하기 위한 점수입니다. 환산식과 가중치는
+        <code>assets/js/bottom-score.js</code>의 <code>MODEL</code>에 그대로 공개되어 있습니다.
+      </p>
+      <div class="table-wrap">
+        <table class="data prose">
+          <caption class="visually-hidden">저점 유사도 점수 8개 지표의 가중치와 0~100점 환산식</caption>
+          <thead>
+            <tr><th scope="col">지표</th><th scope="col">데이터 출처</th><th scope="col">가중치</th><th scope="col">0~100점 환산 (v = 지표 값)</th><th scope="col">0점 / 100점 구간</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>사상 최고가 대비 낙폭 (MDD)</td><td>CoinGecko 시세·사상 최고가</td><td>20</td><td>clamp(|v| ÷ 85 × 100)</td><td>낙폭 0% / −85% 이상</td></tr>
+            <tr><td>200주 이동평균 배수</td><td>Coinbase 일봉 1,500일의 1,400일 단순이동평균</td><td>16</td><td>clamp((2.6 − v) ÷ 2.1 × 100)</td><td>2.6배 이상 / 0.5배 이하</td></tr>
+            <tr><td>Mayer Multiple (200일선 배수)</td><td>Coinbase 일봉 1,500일의 200일 단순이동평균</td><td>12</td><td>clamp((2.4 − v) ÷ 1.8 × 100)</td><td>2.4배 이상 / 0.6배 이하</td></tr>
+            <tr><td>공포·탐욕 지수</td><td>alternative.me</td><td>14</td><td>clamp((100 − v) ÷ 90 × 100)</td><td>100 / 10 이하</td></tr>
+            <tr><td>채굴 해시레이트 (1년 최고 대비)</td><td>mempool.space (v = 현재 ÷ 최근 1년 최고)</td><td>12</td><td>clamp((1 − v) ÷ 0.35 × 100)</td><td>1.0배(최고) / 0.65배 이하</td></tr>
+            <tr><td>채굴 난이도 조정 (예상)</td><td>mempool.space (v = 예상 조정률 %)</td><td>6</td><td>clamp(50 − v ÷ 12 × 50)</td><td>+12% 이상 / −12% 이하 (0% = 50점)</td></tr>
+            <tr><td>투매 거래량 (30일 ÷ 1년 평균)</td><td>Coinbase 일봉 1,500일</td><td>12</td><td>clamp((v − 1) ÷ 1.2 × 100)</td><td>1.0배 이하 / 2.2배 이상</td></tr>
+            <tr><td>BTC 도미넌스</td><td>CoinGecko (제한 시 CoinPaprika)</td><td>8</td><td>clamp((v − 40) ÷ 25 × 100)</td><td>40% 이하 / 65% 이상</td></tr>
+          </tbody>
+        </table>
+        <div class="table-note">clamp(x)는 x를 0~100 안으로 자릅니다. 도미넌스는 “참고 가중”으로 8점만 반영합니다. 총점 = Σ(지표 점수 × 가중치 ÷ 100)을 소수 첫째 자리로 반올림한 값입니다.</div>
+      </div>
+      <p>
+        총점 구간은 <strong>0~20 과열·고점권, 20~40 조정 초입, 40~60 중립·관찰, 60~80 저점 근접, 80~100 과거 바닥 조건과 유사</strong>의 다섯 단계입니다.
+        점수가 높을수록 과거 약세장 바닥에서 관측된 값에 가깝다는 뜻이며, “바닥을 확정하는 신호”는 아닙니다.
+      </p>
+
+      <h2 id="bottom-score-limits">바닥 지표가 틀리거나 늦을 수 있는 사례 (한계)</h2>
+      <ul>
+        <li><strong>이 점수는 과거 사이클을 소급한 백테스트가 아닙니다.</strong> 해시레이트·난이도·투매 거래량·공포·탐욕 지수의 장기 이력은 무료 API로 확보되지 않아, 8개 지표를 모두 과거의 어느 날 값으로 되돌려 재현할 수 없습니다. 그래서 “이 점수가 과거 바닥을 맞혔다”고 말하지 않습니다.</li>
+        <li><strong>구성 지표 일부는 저점보다 훨씬 일찍 임계값에 닿았습니다.</strong> 이 사이트가 일별 데이터로 직접 계산한 결과, Mayer 0.8 이하는 네 번의 약세장 모두에서 저점보다 261~380일 빨랐고(신호 시점 가격은 최저점보다 +103~150%), MVRV Z 0 이하 첫 진입도 1~149일 빨랐습니다(신호 시점 가격 +5~87%). 200주선 이탈은 2021~2022년·2025~2026년에 각각 148일·183일 빨랐습니다. <a href="/guides/bear-market-indicator-backtest.html">자체 분석 리포트</a>에 전체 표가 있습니다.</li>
+        <li><strong>어떤 지표는 아예 신호가 나지 않기도 합니다.</strong> 2017~2018년 약세장에서는 일별 종가가 200주선을 한 번도 밑돌지 않았고(저점 당일 최저 1.005배), 2025~2026년 사이클은 종가 기준 MDD 최대 −65.7%로 “MDD −75% 이하” 조건에 아직 닿지 않았습니다.</li>
+        <li><strong>지표끼리 같은 현상을 겹쳐 셉니다.</strong> 200주선·Mayer·MDD·공포·탐욕은 모두 하락장에서 함께 움직이는 경향이 있어, 8개 지표가 서로 독립된 확인 8개라고 보기는 어렵습니다. 100점에 가깝더라도 “서로 다른 8가지 근거가 모두 바닥을 말한다”는 뜻이 아닙니다.</li>
+        <li><strong>일부 지표는 바닥과의 연결이 간접적입니다.</strong> 해시레이트·난이도는 채굴자 항복을, 도미넌스는 전체 가상자산 시가총액에서 비트코인의 비중을 봅니다. 도미넌스는 스테이블코인·신규 상장의 영향을 받아 가중치를 낮춰 두었습니다.</li>
+        <li><strong>표본이 적습니다.</strong> “과거 바닥에서 이런 값이 관측됐다”는 관측은 사이클 4회 남짓의 요약이며, 다음 사이클에 그대로 반복된다는 보장이 없습니다.</li>
+      </ul>
+
+      <h2 id="data-fallback">데이터 누락·갱신 지연 시 표시 방식</h2>
+      <p>
+        저점 유사도 점수판은 페이지를 열 때 브라우저가 5개 공개 API(CoinGecko 시세, alternative.me 공포·탐욕, mempool.space 해시레이트·난이도, Coinbase 일봉 1,500일, 도미넌스)를 직접 호출하고 60초마다 다시 계산합니다(요청 제한 시간 9초).
+        값이 비거나 연결이 지연될 때는 다음 순서로 대체합니다.
+      </p>
+      <ol>
+        <li><strong>마지막 성공값(localStorage 캐시)</strong> — 최근 7일 안에 성공적으로 받은 값이 있으면 그 값을 씁니다. 일봉 캔들 캐시는 3일간 유지합니다.</li>
+        <li><strong>내장 기준값</strong> — 저장된 값도 없으면 코드에 들어 있는 기준값을 씁니다. 이 기준값은 2026-12-09 18:13 KST에 실측한 값(BTC $48,406, MDD −61.61%, 200주선 $68,467, 200일선 $70,246, 공포·탐욕 5, 해시레이트 985.4 EH/s·1년 최고 1,242.1 EH/s, 난이도 예상 −6.14%, 거래량 배수 2.20, 도미넌스 53.29%)입니다.</li>
+        <li><strong>기준 시각 표시</strong> — 화면 위에 “일부 실시간 · {갱신 시각} (실시간 n/5개 소스) · 나머지는 기준 데이터(마지막 성공값)”, 전부 실패하면 “기준 데이터(마지막 성공값) · {날짜} 기준”이라고 표시하고, 개별 지표 카드에는 <em>최근값</em> 표시를 붙입니다.</li>
+        <li><strong>일별 종가 기반 지표</strong> — 200주선·MVRV Z·Pi Cycle 등은 사이트가 6시간마다 자동 갱신하는 <code>assets/data/cycle-metrics.json</code>의 마지막 일자와 기준 시각을 함께 표시합니다. 갱신이 지연되면 숫자는 마지막 성공값 그대로 남고, 기준 시각이 오래된 것을 보고 알 수 있습니다.</li>
+      </ol>
+      <p class="small muted">
+        화면에 표시된 값이 항상 최신이라고 가정하지 마세요. 실시간 연결이 실패한 상태에서는 표시된 숫자가 며칠 전 값일 수 있습니다.
+      </p>
 
       <h2 id="sources">데이터 출처</h2>
       <ul>
@@ -193,7 +250,7 @@
         데이터 오류 제보, 내용 정정 요청, 제휴 문의는 <a href="/contact.html">문의 페이지</a>를 이용해 주세요.
         투자 종목 추천이나 매매 시점 문의에는 답변드리지 않습니다.
       </p>
-      <p class="small muted">최종 수정일: 2026년 12월 11일 · 운영자: 김치용</p>
+      <p class="small muted">최종 수정일: 2026년 12월 22일 · 운영자: 김치용</p>
     </div>
   </div>
 </main>
