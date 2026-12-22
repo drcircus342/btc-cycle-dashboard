@@ -13,7 +13,7 @@
 <meta name="google-site-verification" content="JKORv9r5mbYk0DsGjeopg1cc8YV_ilF0mCA6feWlz6Q" />
 <meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
 <title>소개 및 데이터 출처 | 비트사이클</title>
-<meta name="description" content="비트사이클은 비트코인 사이클 지표를 누구나 계산해 볼 수 있게 만든 무료 정보 사이트입니다. 운영자(김치용), 데이터 출처와 검증 방식, 바닥 유사도 점수 8개 지표의 가중치·환산식·한계, 데이터 누락 시 표시 방식, 편집 원칙과 투자 유의 사항을 안내합니다.">
+<meta name="description" content="비트사이클은 비트코인 사이클 지표를 누구나 계산해 볼 수 있게 만든 무료 정보 사이트입니다. 운영자(김치용), 데이터 출처와 검증 방식, 공개 저장소의 빌드 스크립트, 바닥 유사도 점수 8개 지표의 가중치·환산식·한계, 데이터 누락 시 표시 방식, 데이터·본문 정정 이력, 편집 원칙과 투자 유의 사항을 안내합니다.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.bitcyclelab.com/about.html">
 <link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/about.html">
@@ -73,6 +73,16 @@
     </section>
 
     <div class="prose-page">
+      <div class="callout callout-accent" id="open-data">
+        <p class="mb-0">
+          <strong>공개 저장소에서 직접 검산하세요.</strong> 이 사이트의 지표 계산에 쓰는 원본·결과 데이터와 빌드 스크립트는
+          GitHub 저장소 <a href="https://github.com/drcircus342/btc-cycle-dashboard" target="_blank" rel="noopener">drcircus342/btc-cycle-dashboard</a>에
+          공개되어 있습니다. <a href="https://github.com/drcircus342/btc-cycle-dashboard/blob/main/assets/data/cycle-metrics.json" target="_blank" rel="noopener">assets/data/cycle-metrics.json</a>과
+          <a href="https://github.com/drcircus342/btc-cycle-dashboard/blob/main/tools/build-cycle-metrics.py" target="_blank" rel="noopener">tools/build-cycle-metrics.py</a>를 내려받아 같은 값을 다시 계산해 볼 수 있고,
+          데이터 파일의 <code>meta.lastDate</code>·<code>meta.fetchedAt</code>에 기준일이 담겨 있습니다.
+        </p>
+      </div>
+
       <h2>무엇을 하는 사이트인가요</h2>
       <p>
         비트사이클은 비트코인의 사이클 지표(파워법칙 레인보우·200주선·Mayer·MVRV Z·Pi Cycle)와
@@ -90,6 +100,7 @@
         운영자는 투자 전문가나 자문가가 아니라, <strong>독립적으로 공개 데이터를 수집·계산·검증해 도구를 운영하는 개발자이자 운영자</strong>입니다.
         공개 API로 받은 가격·온체인 데이터를 직접 계산해 누구나 검산할 수 있는 형태로 공개하고, 계산식과 데이터 한계를 함께 적는 것을 원칙으로 합니다.
         별도의 투자 자문업·금융업 등록은 하지 않았고, 종목 추천·수익 보장·대리 매매 같은 서비스를 제공하지 않습니다.
+        2026-12-08 최초 공개 이후 공개 데이터를 일별로 다시 계산·대조하고, 수정한 내용은 아래 <a href="#changelog">정정 이력</a>과 저장소 커밋 기록에 남겨 왔습니다.
       </p>
       <div class="table-wrap">
         <table class="data">
@@ -118,11 +129,22 @@
         <li><strong>오류는 고칩니다.</strong> 잘못된 수치를 발견하면 <a href="/contact.html">문의</a>로 알려 주세요. 확인 후 수정하고 수정일을 남깁니다.</li>
       </ul>
 
+      <section aria-labelledby="changelog">
+        <h2 id="changelog">데이터·본문 정정 이력</h2>
+        <ul>
+          <li><strong>2026-12-23:</strong> 3차 진단 점검을 반영해 화면의 개발 메모(JSON-LD 배지 등)를 지우고, 홈에 정적 <a href="/index.html#cycle-brief">주간 사이클 요약</a>·해설을 추가했습니다. <a href="/guides/btc-dominance.html">BTC 도미넌스 가이드</a>를 2026년 실제 데이터로 다시 쓰고 가이드·지표 개수 표기를 실제 값(한국어 27편, 다국어 26편, 홈 6개·저점 8개·과열 7개 지표)으로 통일했습니다.</li>
+          <li><strong>2026-12-22:</strong> 한국어 가이드 26편에 운영자 메모(직접 계산·대조 기록)를 완성하고 <a href="/guides/bear-market-indicator-backtest.html">역대 약세장 4회 분석</a> 리포트를 공개했습니다. MVRV Z-Score 가이드의 “이번 사이클은 0 아래로 내려가지 않았다”는 서술을 실제 값(2026-12-05 −0.29)으로 정정하고, <a href="/guides/btc-etf-vs-spot.html">BTC ETF vs 현물</a> 운영자 메모의 1.50% 보수 예시를 1,390달러에서 1,403달러로 다시 계산해 고쳤습니다.</li>
+          <li><strong>2026-12-11:</strong> <a href="/terms.html">이용약관</a> 시행(2026-12-11)과 국외이전 고지를 반영하고, 알트코인 TOP 30 정적 표와 사이클 지표 빌드 기준일을 통일했습니다.</li>
+          <li><strong>2026-12-10:</strong> 기준 저점을 2026-12-05 장중 $40,832로 확정하고, 이전 기준값($46,159)으로 계산돼 있던 MDD·피보나치 목표가를 한·영 47개 파일에서 일괄 정정했습니다.</li>
+        </ul>
+      </section>
+
       <h2 id="verification">데이터 검증과 갱신</h2>
       <ul>
         <li><strong>실시간 값은 공개 API로 직접 받습니다.</strong> 시세는 CoinGecko, 공포·탐욕지수는 alternative.me, 해시레이트·난이도는 mempool.space, 이동평균·거래량은 Coinbase 일봉으로 계산합니다. 페이지를 열 때 브라우저가 직접 요청하고 60초마다 다시 계산합니다.</li>
         <li><strong>받지 못한 값은 숨기지 않습니다.</strong> 연결이 실패하면 마지막으로 확인한 값과 그 시각을 <em>최근값</em>으로 표시하고, 어떤 소스가 지연됐는지 화면에 적습니다.</li>
         <li><strong>계산식과 데이터를 함께 공개합니다.</strong> 가중치와 환산 구간은 화면과 가이드 글에 적었고, 백테스트 데이터 파일과 생성 스크립트도 저장소에 두었습니다.</li>
+        <li><strong>빌드 스크립트의 설계 의도.</strong> <code>tools/fetch-cycle-metrics.py</code>가 CoinMetrics Community API(<span class="mono">PriceUSD</span>·<span class="mono">CapMrktCurUSD</span>·<span class="mono">CapMVRVCur</span>)와 보조 소스에서 원본을 받아 캐시하면, <code>tools/build-cycle-metrics.py</code>가 그 원본만으로 200일선·200주선(1,400일)·MVRV Z·Pi Cycle·파워법칙 레인보우 회귀와 주간 표본을 계산해 <a href="https://github.com/drcircus342/btc-cycle-dashboard/blob/main/assets/data/cycle-metrics.json" target="_blank" rel="noopener"><code>assets/data/cycle-metrics.json</code></a>을 만듭니다. <code>tools/build-btc-history.py</code>는 Bitstamp 일봉과 ECB 환율로 백테스트용 주봉 <a href="https://github.com/drcircus342/btc-cycle-dashboard/blob/main/assets/data/btc-history.json" target="_blank" rel="noopener"><code>assets/data/btc-history.json</code></a>을, <code>tools/build-altcoins-snapshot.py</code>는 알트코인 상위 30개 스냅샷을, <code>tools/build-btc-dominance.py</code>는 주간 BTC 도미넌스 이력을, <code>tools/build-flow-metrics.py</code>는 코인베이스·김치 프리미엄과 미국 현물 ETF 순유출입을 계산합니다. <code>tools/prerender-static.py</code>는 같은 JSON으로 자바스크립트 없이 읽는 크롤러에도 최신 기준값이 보이도록 정적 HTML 숫자를 다시 씁니다. 수집과 계산을 분리해 두어 원본에서 결과를 다시 만들어 검산할 수 있습니다.</li>
         <li><strong>정기 갱신.</strong> 시세·지표는 페이지를 열 때마다 갱신됩니다. 고점·저점 같은 사이클 기준값과 참고 자료는 <strong>월 1회 이상</strong> 다시 확인해 바뀐 내용을 반영하고, 바뀐 날짜를 이 페이지와 해당 글에 남깁니다.</li>
         <li><strong>한계를 직접 계산해 공개합니다.</strong> MVRV Z-Score·200주 이동평균·Mayer Multiple·MDD·공포·탐욕 지수가 역대 약세장 저점과 며칠·몇 % 차이 났는지 일별 데이터로 다시 계산한 자체 분석 리포트(<a href="/guides/bear-market-indicator-backtest.html">역대 약세장 4회 분석</a>, 2026-12-22)를 공개합니다. 잘 맞은 사례와 빗나간 사례를 함께 적었습니다.</li>
       </ul>
@@ -250,7 +272,7 @@
         데이터 오류 제보, 내용 정정 요청, 제휴 문의는 <a href="/contact.html">문의 페이지</a>를 이용해 주세요.
         투자 종목 추천이나 매매 시점 문의에는 답변드리지 않습니다.
       </p>
-      <p class="small muted">최종 수정일: 2026년 12월 22일 · 운영자: 김치용</p>
+      <p class="small muted">최종 수정일: 2026년 12월 23일 · 운영자: 김치용</p>
     </div>
   </div>
 </main>

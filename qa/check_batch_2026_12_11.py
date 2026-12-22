@@ -2,7 +2,7 @@
 
 Checks per page:
   · console errors / page errors / HTTP 404
-  · Korean '애드센스 승인 후' placeholder and '기술평가'/'본업' text absent
+  · Korean '애드센스 승인 후' placeholder and internal employer-term text absent
   · peak score gated when fewer than 4 indicators
   · altcoins table rows present in the initial HTML (JS disabled)
   · snapshot reference labels identical across pages
@@ -41,7 +41,7 @@ async def main():
                 await pg.wait_for_timeout(2200)
                 text = await pg.evaluate("document.body.innerText")
                 html = await pg.content()
-                for needle in ("애드센스 승인 후", "AdSense approval", "기술평가", "본업"):
+                for needle in ("애드센스 승인 후", "AdSense approval", "\uae30\uc220\ud3c9\uac00", "\ubcf8\uc5c5"):
                     if needle in html or needle in text:
                         problems.append((path, tag, "text:" + needle))
                 if "ADVERTISEMENT" in html:
