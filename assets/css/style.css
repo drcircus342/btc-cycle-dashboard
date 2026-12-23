@@ -5262,8 +5262,9 @@ table.data.bt-table td { overflow-wrap: anywhere; }
   .pulse-view-grid { grid-template-columns: minmax(0, 1fr); }
   .pulse-cross-grid { grid-template-columns: minmax(0, 1fr); }
 }
-@media (min-width: 761px) {
-  /* 12개 메뉴(시장 펄스 포함)와 KO 1개가 1120px 본문 폭 안에 들어오도록 여백을 조금 줄인다. */
+@media (min-width: 1101px) {
+  /* 12개 메뉴(시장 펄스 포함)와 KO 1개가 1120px 본문 폭 안에 들어오도록 여백을 조금 줄인다.
+     761~1100px 구간은 기존 반응형 메뉴 규칙(더 작은 글씨·여백)을 그대로 쓴다. */
   .pulse-page .site-nav a { padding: 7px 7px; font-size: 0.86rem; }
 }
 @media (max-width: 480px) {
