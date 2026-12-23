@@ -44,12 +44,7 @@ jobs:
         run: |
           git config user.name  "btcycle-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add assets/data \
-        altcoins.html en/altcoins.html de/altcoins.html ja/altcoins.html es/altcoins.html zh/altcoins.html \
-        index.html en/index.html de/index.html ja/index.html es/index.html zh/index.html \
-        bottom.html en/bottom.html de/bottom.html ja/bottom.html es/bottom.html zh/bottom.html \
-        peak.html en/peak.html de/peak.html ja/peak.html es/peak.html zh/peak.html \
-        halving.html en/halving.html de/halving.html ja/halving.html es/halving.html zh/halving.html
+                    git add assets/data altcoins.html en/altcoins.html de/altcoins.html ja/altcoins.html es/altcoins.html zh/altcoins.html index.html en/index.html de/index.html ja/index.html es/index.html zh/index.html bottom.html en/bottom.html de/bottom.html ja/bottom.html es/bottom.html zh/bottom.html peak.html en/peak.html de/peak.html ja/peak.html es/peak.html zh/peak.html halving.html en/halving.html de/halving.html ja/halving.html es/halving.html zh/halving.html
           if git diff --cached --quiet; then
             echo "No data change; nothing to commit."
             exit 0
