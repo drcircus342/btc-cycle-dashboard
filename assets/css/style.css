@@ -5032,3 +5032,239 @@ table.data.bt-table td { overflow-wrap: anywhere; }
   .flow-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .flow-val { font-size: 1.8rem; }
 }
+
+/* ==========================================================================
+   시장 펄스 (pulse.html) — X 시선 온도계 · 오늘의 이유 3카드 · 시선 카드 5
+   · 낙관 = 초록 / 중립 = 슬레이트 / 방어 = 빨강
+   ========================================================================== */
+.pulse-stamp { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.pulse-gauge-card {
+  position: relative;
+  overflow: hidden;
+  padding: 24px 24px 20px;
+  background:
+    radial-gradient(460px 240px at 0% 0%, rgba(34, 197, 94, 0.10), transparent 70%),
+    radial-gradient(460px 240px at 100% 0%, rgba(239, 68, 68, 0.10), transparent 70%),
+    linear-gradient(180deg, var(--card), #0e1523);
+}
+.pulse-gauge-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
+}
+.pulse-gauge-k {
+  display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted);
+  letter-spacing: 0.03em;
+}
+.pulse-gauge-verdict {
+  margin: 4px 0 0; font-size: clamp(1.5rem, 3.6vw, 2.1rem);
+  letter-spacing: -0.035em; color: #fff;
+}
+.pulse-gauge-verdict .hl { color: var(--warn); }
+.pulse-gauge-n {
+  font-size: 0.74rem; font-weight: 700; color: var(--muted-2);
+  border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px;
+  white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.pulse-gauge-track {
+  display: flex; height: 34px; border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--line); background: var(--bg-2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.pulse-seg {
+  display: flex; align-items: center; justify-content: center;
+  min-width: 0; height: 100%;
+}
+.pulse-seg + .pulse-seg { border-left: 2px solid #080b12; }
+.pulse-seg.is-opt { background: linear-gradient(180deg, #4ade80, #16a34a); }
+.pulse-seg.is-neu { background: linear-gradient(180deg, #94a3b8, #475569); }
+.pulse-seg.is-def { background: linear-gradient(180deg, #f87171, #dc2626); }
+.pulse-seg b {
+  font-size: 0.8rem; font-weight: 900; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.pulse-seg.is-opt b { color: #052e16; }
+.pulse-seg.is-neu b { color: #f8fafc; }
+.pulse-seg.is-def b { color: #450a0a; }
+.pulse-legend {
+  list-style: none; margin: 14px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+}
+.pulse-legend li {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px;
+  background: rgba(13, 18, 28, 0.72);
+}
+.pulse-legend li.is-opt { border-color: rgba(34, 197, 94, 0.35); }
+.pulse-legend li.is-neu { border-color: rgba(148, 163, 184, 0.35); }
+.pulse-legend li.is-def { border-color: rgba(239, 68, 68, 0.35); }
+.pulse-legend-k {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.78rem; font-weight: 800; color: var(--muted);
+}
+.pulse-legend-k i {
+  width: 9px; height: 9px; border-radius: 999px; flex: 0 0 auto;
+  box-shadow: 0 0 8px currentColor;
+}
+.pulse-legend li.is-opt .pulse-legend-k i { background: #22c55e; color: #22c55e; }
+.pulse-legend li.is-neu .pulse-legend-k i { background: #94a3b8; color: #94a3b8; }
+.pulse-legend li.is-def .pulse-legend-k i { background: #ef4444; color: #ef4444; }
+.pulse-legend strong {
+  font-size: 1.35rem; font-weight: 900; letter-spacing: -0.03em;
+  line-height: 1.15; font-variant-numeric: tabular-nums;
+}
+.pulse-legend li.is-opt strong { color: #4ade80; }
+.pulse-legend li.is-neu strong { color: #e2e8f0; }
+.pulse-legend li.is-def strong { color: #f87171; }
+.pulse-legend em {
+  font-style: normal; font-size: 0.76rem; font-weight: 700;
+  color: var(--muted-2); margin-left: 4px;
+}
+.pulse-gauge-read {
+  margin: 14px 0 0; font-size: 0.9rem; color: var(--muted); line-height: 1.6;
+}
+.pulse-gauge-read strong { color: var(--text); }
+
+.pulse-why-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+}
+.pulse-why {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 20px; border: 1px solid var(--line); border-top: 3px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--card), #0f1624);
+}
+.pulse-why.is-up {
+  border-top-color: #22c55e;
+  background:
+    radial-gradient(280px 140px at 0% 0%, rgba(34, 197, 94, 0.14), transparent 70%),
+    linear-gradient(180deg, var(--card), #0f1624);
+}
+.pulse-why.is-down {
+  border-top-color: #ef4444;
+  background:
+    radial-gradient(280px 140px at 0% 0%, rgba(239, 68, 68, 0.14), transparent 70%),
+    linear-gradient(180deg, var(--card), #0f1624);
+}
+.pulse-why.is-flow {
+  border-top-color: #38bdf8;
+  background:
+    radial-gradient(280px 140px at 0% 0%, rgba(56, 189, 248, 0.14), transparent 70%),
+    linear-gradient(180deg, var(--card), #0f1624);
+}
+.pulse-why-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.pulse-why-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.78rem; font-weight: 800; padding: 4px 10px;
+  border-radius: 999px; border: 1px solid var(--line); white-space: nowrap;
+}
+.pulse-why.is-up .pulse-why-badge { color: #86efac; background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.42); }
+.pulse-why.is-down .pulse-why-badge { color: #fca5a5; background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.42); }
+.pulse-why.is-flow .pulse-why-badge { color: #7dd3fc; background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.42); }
+.pulse-why-k { font-size: 0.72rem; font-weight: 700; color: var(--muted-2); }
+.pulse-why-num {
+  font-size: clamp(1.6rem, 3vw, 2.05rem); font-weight: 900;
+  letter-spacing: -0.035em; line-height: 1.1; font-variant-numeric: tabular-nums;
+}
+.pulse-why.is-up .pulse-why-num { color: #4ade80; }
+.pulse-why.is-down .pulse-why-num { color: #f87171; }
+.pulse-why.is-flow .pulse-why-num { color: #7dd3fc; }
+.pulse-why p { margin: 0; font-size: 0.9rem; color: #c9d6e6; line-height: 1.65; }
+.pulse-why p strong { color: #fff; }
+
+.pulse-view-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+}
+.pulse-view {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 20px; border: 1px solid var(--line); border-left: 4px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--card), #0f1624);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.pulse-view:hover { transform: translateY(-1px); }
+.pulse-view.is-opt { border-left-color: #22c55e; }
+.pulse-view.is-neu { border-left-color: #94a3b8; }
+.pulse-view.is-def { border-left-color: #ef4444; }
+.pulse-view.is-opt:hover { border-color: rgba(34, 197, 94, 0.55); border-left-color: #22c55e; }
+.pulse-view.is-neu:hover { border-color: rgba(148, 163, 184, 0.55); border-left-color: #94a3b8; }
+.pulse-view.is-def:hover { border-color: rgba(239, 68, 68, 0.55); border-left-color: #ef4444; }
+.pulse-view-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap;
+}
+.pulse-tag {
+  display: inline-flex; align-items: center;
+  font-size: 0.74rem; font-weight: 800; padding: 3px 10px;
+  border-radius: 999px; border: 1px solid var(--line); white-space: nowrap;
+}
+.pulse-tag.is-opt { color: #86efac; background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.45); }
+.pulse-tag.is-neu { color: #cbd5e1; background: rgba(148, 163, 184, 0.14); border-color: rgba(148, 163, 184, 0.45); }
+.pulse-tag.is-def { color: #fca5a5; background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.45); }
+.pulse-date {
+  font-size: 0.74rem; font-weight: 700; color: var(--muted-2);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.pulse-handle {
+  margin: 0; font-family: var(--mono); font-size: 0.98rem; font-weight: 800;
+  color: #fff; letter-spacing: -0.01em;
+}
+.pulse-role {
+  display: block; margin-top: -6px; font-size: 0.78rem; font-weight: 600;
+  color: var(--muted);
+}
+.pulse-summary {
+  margin: 0; font-size: 0.92rem; color: #c9d6e6; line-height: 1.68; flex: 1;
+}
+.pulse-src { align-self: flex-start; margin-top: 2px; }
+
+.pulse-cross {
+  background:
+    radial-gradient(560px 280px at 0% 0%, rgba(247, 147, 26, 0.12), transparent 70%),
+    linear-gradient(180deg, var(--card), #0e1523);
+  border-color: rgba(247, 147, 26, 0.28);
+}
+.pulse-cross .eyebrow { margin-bottom: 6px; }
+.pulse-cross h2 { margin: 0 0 8px; }
+.pulse-cross-lead { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.pulse-cross-lead strong { color: var(--text); }
+.pulse-cross-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px; margin: 16px 0 0;
+}
+.pulse-tool {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px;
+  background: rgba(13, 18, 28, 0.72); color: var(--text);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.pulse-tool:hover {
+  border-color: rgba(247, 147, 26, 0.6); text-decoration: none;
+  transform: translateY(-1px);
+}
+.pulse-tool-k {
+  font-size: 0.68rem; font-weight: 800; color: var(--btc);
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.pulse-tool strong { font-size: 1rem; font-weight: 800; }
+.pulse-tool-d { font-size: 0.8rem; color: var(--muted); }
+.pulse-operator-note {
+  margin: 16px 0 0; padding: 12px 14px; border-left: 3px solid var(--btc);
+  background: rgba(247, 147, 26, 0.08); border-radius: 8px;
+  font-size: 0.88rem; color: var(--text); line-height: 1.6;
+}
+.pulse-operator-note strong { color: var(--btc); }
+
+@media (max-width: 900px) {
+  .pulse-why-grid { grid-template-columns: minmax(0, 1fr); }
+  .pulse-view-grid { grid-template-columns: minmax(0, 1fr); }
+  .pulse-cross-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .pulse-gauge-card { padding: 18px 16px 16px; }
+  .pulse-legend { grid-template-columns: minmax(0, 1fr); }
+  .pulse-seg b { font-size: 0.68rem; }
+  .pulse-gauge-track { height: 30px; }
+}
