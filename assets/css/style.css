@@ -5262,9 +5262,18 @@ table.data.bt-table td { overflow-wrap: anywhere; }
   .pulse-view-grid { grid-template-columns: minmax(0, 1fr); }
   .pulse-cross-grid { grid-template-columns: minmax(0, 1fr); }
 }
+@media (min-width: 761px) {
+  /* 12개 메뉴(시장 펄스 포함)와 KO 1개가 1120px 본문 폭 안에 들어오도록 여백을 조금 줄인다. */
+  .pulse-page .site-nav a { padding: 7px 7px; font-size: 0.86rem; }
+}
 @media (max-width: 480px) {
   .pulse-gauge-card { padding: 18px 16px 16px; }
-  .pulse-legend { grid-template-columns: minmax(0, 1fr); }
+  .pulse-legend { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .pulse-legend li { padding: 8px 8px; }
+  .pulse-legend-k { font-size: 0.7rem; gap: 4px; }
+  .pulse-legend-k i { width: 7px; height: 7px; }
+  .pulse-legend strong { font-size: 1.12rem; }
+  .pulse-legend em { font-size: 0.68rem; margin-left: 2px; }
   .pulse-seg b { font-size: 0.68rem; }
   .pulse-gauge-track { height: 30px; }
 }
