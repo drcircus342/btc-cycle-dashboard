@@ -5681,3 +5681,116 @@ table.data.bt-table td { overflow-wrap: anywhere; }
   .ledger-official { padding: 16px; }
   .ledger-official-cta { width: 100%; }
 }
+
+/* ==========================================================================
+   빗썸(Bithumb) 친구초대 코드 카드 — 한국어 지갑·송금 가이드 전용
+   ========================================================================== */
+.bth-card {
+  border: 1px solid rgba(247, 147, 26, 0.38);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(247, 147, 26, 0.1), var(--card) 55%);
+  padding: 24px 26px;
+  min-width: 0;
+}
+.bth-badge {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 10px;
+  border: 1px solid rgba(247, 147, 26, 0.45);
+  border-radius: 999px;
+  background: rgba(247, 147, 26, 0.1);
+  color: #ffd479;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.bth-head h2 { margin: 0 0 8px; font-size: 1.4rem; line-height: 1.35; }
+.bth-lead { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.65; }
+.bth-code-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px dashed rgba(247, 147, 26, 0.5);
+  border-radius: 14px;
+  background: rgba(8, 11, 18, 0.55);
+  min-width: 0;
+}
+.bth-code-box { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-width: 0; flex: 1 1 auto; }
+.bth-code-k { font-size: 0.76rem; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; }
+.bth-code {
+  font-family: var(--mono);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #ffd479;
+  line-height: 1.3;
+  word-break: break-all;
+  user-select: all;
+  -webkit-user-select: all;
+}
+.bth-copy { flex: none; min-width: 108px; white-space: nowrap; }
+.bth-copy.is-copied { background: linear-gradient(145deg, #22c55e, #16a34a); border-color: #22c55e; color: #06210f; }
+.bth-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.bth-block {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(13, 18, 28, 0.6);
+  padding: 14px 16px;
+  min-width: 0;
+}
+.bth-block h3 {
+  margin: 0 0 8px;
+  font-size: 0.94rem;
+  line-height: 1.4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.bth-var {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #fde68a;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  background: rgba(251, 191, 36, 0.08);
+  border-radius: 999px;
+  padding: 1px 7px;
+  white-space: nowrap;
+}
+.bth-list, .bth-steps { margin: 0; padding-left: 18px; font-size: 0.86rem; line-height: 1.65; color: var(--text); }
+.bth-list li + li, .bth-steps li + li { margin-top: 4px; }
+.bth-list strong, .bth-steps strong { color: #ffd479; }
+.bth-block .bth-steps strong { color: var(--text); }
+.bth-site { margin-top: 10px; text-decoration: none; }
+.bth-warn {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border: 1px solid rgba(251, 191, 36, 0.32);
+  border-radius: 14px;
+  background: rgba(251, 191, 36, 0.06);
+  min-width: 0;
+}
+.bth-warn > strong { display: block; margin-bottom: 4px; font-size: 0.86rem; color: #fde68a; }
+.bth-warn .bth-list { font-size: 0.82rem; color: #e8d9a8; }
+.bth-warn .bth-list strong { color: #fde68a; }
+.bth-disclosure {
+  margin: 14px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+@media (max-width: 720px) {
+  .bth-card { padding: 18px 16px; }
+  .bth-head h2 { font-size: 1.2rem; }
+  .bth-grid { grid-template-columns: minmax(0, 1fr); }
+  .bth-code { font-size: 1.2rem; }
+  .bth-copy { flex: 1 1 100%; }
+}
