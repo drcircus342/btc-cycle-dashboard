@@ -46,7 +46,14 @@
     var ext = document.querySelectorAll('a[href^="http"]');
     for (var k = 0; k < ext.length; k++) {
       if (ext[k].hostname && ext[k].hostname !== location.hostname) {
-        ext[k].setAttribute("rel", "noopener noreferrer");
+        /* 기존 rel(예: 쿠팡 파트너스 sponsored)은 보존하고 noopener·noreferrer만 보탠다. */
+        var rel = ext[k].getAttribute("rel") || "";
+        var tokens = rel ? rel.split(/\s+/) : [];
+        var add = ["noopener", "noreferrer"];
+        for (var r = 0; r < add.length; r++) {
+          if (tokens.indexOf(add[r]) < 0) tokens.push(add[r]);
+        }
+        ext[k].setAttribute("rel", tokens.join(" ").replace(/^\s+|\s+$/g, ""));
       }
     }
   });
