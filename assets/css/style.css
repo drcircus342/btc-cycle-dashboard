@@ -6051,12 +6051,44 @@ table.data.bt-table td { overflow-wrap: anywhere; }
 
 .pulse-figure.is-infog { padding: 10px; }
 
+/* 2026-12-26 시장 펄스 — '산타랠리, 진짜일까? 3가지 확인' HTML/CSS 인포그래픽 (6개국어 공통) */
+.pulse-infog-ladder { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.pulse-infog-ladder > span {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 10px; border-radius: 9px; border: 1px solid var(--line); min-width: 0;
+}
+.pulse-infog-ladder em { font-style: normal; font-size: 0.66rem; font-weight: 700; line-height: 1.35; min-width: 0; }
+.pulse-infog-ladder b { font-size: 0.92rem; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pulse-infog-ladder .is-high { border-color: rgba(167, 139, 250, 0.55); background: rgba(167, 139, 250, 0.12); color: #c4b5fd; }
+.pulse-infog-ladder .is-high b { color: #b9a6ff; }
+.pulse-infog-ladder .is-now { border-color: rgba(255, 138, 30, 0.6); background: rgba(255, 138, 30, 0.12); color: #ffb066; }
+.pulse-infog-ladder .is-now b { color: #ff9a3c; }
+.pulse-infog-ladder .is-low { border-color: rgba(56, 189, 248, 0.5); background: rgba(56, 189, 248, 0.1); color: #7dd3fc; }
+.pulse-infog-ladder .is-low b { color: #7dd3fc; }
+
+.pulse-infog-meter { display: flex; height: 32px; margin-top: 10px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--bg-2); }
+.pulse-infog-meter span { display: flex; align-items: center; justify-content: center; min-width: 0; padding: 0 4px; white-space: nowrap; overflow: hidden; font-size: 0.72rem; font-weight: 900; line-height: 1.2; }
+.pulse-infog-meter .is-have { width: 61%; background: linear-gradient(180deg, #f6a723, #c97a0a); color: #2a1601; }
+.pulse-infog-meter .is-gap { width: 39%; background: repeating-linear-gradient(135deg, rgba(148, 163, 184, 0.32) 0 6px, rgba(148, 163, 184, 0.12) 6px 12px); color: #cbd5e1; border-left: 2px solid #080b12; }
+
+.pulse-infog-diff { display: flex; align-items: stretch; gap: 8px; margin-top: 10px; }
+.pulse-infog-diff > span { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 1px; padding: 7px 9px; border-radius: 9px; border: 1px solid var(--line); }
+.pulse-infog-diff em { font-style: normal; font-size: 0.62rem; font-weight: 700; line-height: 1.35; }
+.pulse-infog-diff b { font-size: 0.98rem; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pulse-infog-diff .is-plus { border-color: rgba(34, 197, 94, 0.55); background: rgba(34, 197, 94, 0.12); color: #86efac; }
+.pulse-infog-diff .is-plus b { color: #4ade80; }
+.pulse-infog-diff .is-minus { border-color: rgba(239, 68, 68, 0.55); background: rgba(239, 68, 68, 0.12); color: #fca5a5; text-align: right; }
+.pulse-infog-diff .is-minus b { color: #f87171; }
+
 @media (max-width: 480px) {
   .pulse-infog-title { font-size: 0.98rem; }
   .pulse-infog-bar span { font-size: 0.68rem; }
   .pulse-infog-prices b { font-size: 0.92rem; }
   .pulse-infog-gap { margin-left: 22%; gap: 4px; }
   .pulse-infog-gap b { font-size: 0.68rem; padding: 3px 8px; }
+  .pulse-infog-ladder em { font-size: 0.62rem; }
+  .pulse-infog-diff { flex-direction: column; }
+  .pulse-infog-diff .is-minus { text-align: left; }
 }
 
 /* ==========================================================================

@@ -5,14 +5,63 @@
     <link>https://www.bitcyclelab.com/</link>
     <description>비트코인 바닥·과열 점수, 200주선·MVRV Z·공포탐욕지수와 시장 펄스를 한눈에 보는 무료 대시보드입니다.</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 25 Dec 2026 07:15:49 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 07:23:07 +0900</lastBuildDate>
     <atom:link href="https://www.bitcyclelab.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>비트코인 오늘 왜 올랐을까? 한눈에 시장 심리 | 비트사이클</title>
+      <link>https://www.bitcyclelab.com/pulse.html</link>
+      <guid isPermaLink="true">https://www.bitcyclelab.com/pulse.html</guid>
+      <description>오늘 비트코인이 오르내린 이유와 투자자 심리를 그림과 3줄로 쉽게 풀어주는 매일 아침 브리핑. 낙관 40%·중립 20%·방어 40%.</description>
+      <pubDate>Fri, 25 Dec 2026 09:07:13 +0900</pubDate>
+    </item>
+    <item>
+      <title>비트코인 입문 | 3분 만에 이해하는 비트코인의 가치 | 비트사이클</title>
+      <link>https://www.bitcyclelab.com/why-bitcoin.html</link>
+      <guid isPermaLink="true">https://www.bitcyclelab.com/why-bitcoin.html</guid>
+      <description>비트코인이 처음이라면 이 페이지 하나로 충분합니다. 법정화폐와 희소성 비교, 현금·금·부동산·비트코인 4대 자산 레이더 비교, 반감기 발행 규칙, 적립식 체감 시뮬레이터와 초보자 오해 5가지 Q&amp;A를 그림과 그래프로 정리했습니다.</description>
+      <pubDate>Fri, 25 Dec 2026 08:17:02 +0900</pubDate>
+    </item>
     <item>
       <title>비트코인 지갑 비교 | 초보자용 지갑 3종·옮기는 4단계 | 비트사이클</title>
       <link>https://www.bitcyclelab.com/wallets.html</link>
       <guid isPermaLink="true">https://www.bitcyclelab.com/wallets.html</guid>
       <description>지갑이 뭔지 모르는 분을 위한 비트코인 지갑 안내. 거래소·모바일·하드웨어 지갑을 그림과 게이지로 비교하고, 내 지갑으로 코인을 옮기는 4단계와 송금 사고를 막는 체크리스트, 10초 지갑 추천을 한 페이지에 담았습니다.</description>
-      <pubDate>Thu, 24 Dec 2026 19:33:23 +0900</pubDate>
+      <pubDate>Fri, 25 Dec 2026 08:17:02 +0900</pubDate>
+    </item>
+    <item>
+      <title>비트코인 지금 고점일까? 과열 점수 한눈에 | 비트사이클</title>
+      <link>https://www.bitcyclelab.com/peak.html</link>
+      <guid isPermaLink="true">https://www.bitcyclelab.com/peak.html</guid>
+      <description>비트코인 꼭지·과열 신호를 신호등 점수로 쉽게 확인하고 매도 타이밍을 가늠하는 무료 대시보드입니다.</description>
+      <pubDate>Fri, 25 Dec 2026 07:43:07 +0900</pubDate>
+    </item>
+    <item>
+      <title>비트코인 반감기 후 언제 오를까? 4년 주기 | 비트사이클</title>
+      <link>https://www.bitcyclelab.com/halving.html</link>
+      <guid isPermaLink="true">https://www.bitcyclelab.com/halving.html</guid>
+      <description>비트코인 반감기 이후 과거 상승 패턴과 4년 사이클을 쉬운 그래프와 계산기로 확인하세요.</description>
+      <pubDate>Fri, 25 Dec 2026 07:43:07 +0900</pubDate>
+    </item>
+    <item>
+      <title>비트코인 다음은 알트코인? 지금 순환매 시점 | 비트사이클</title>
+      <link>https://www.bitcyclelab.com/altcoins.html</link>
+      <guid isPermaLink="true">https://www.bitcyclelab.com/altcoins.html</guid>
+      <description>비트코인 도미넌스와 알트코인 시즌 지수로 지금 어느 쪽이 강한지 한눈에 보는 무료 가이드입니다.</description>
+      <pubDate>Fri, 25 Dec 2026 07:43:07 +0900</pubDate>
+    </item>
+    <item>
+      <title>비트사이클(bitcyclelab) | 비트코인 사이클 대시보드</title>
+      <link>https://www.bitcyclelab.com/</link>
+      <guid isPermaLink="true">https://www.bitcyclelab.com/</guid>
+      <description>비트코인 바닥·과열 점수, 200주선·MVRV Z·공포탐욕지수와 시장 펄스를 한눈에 보는 무료 대시보드입니다.</description>
+      <pubDate>Fri, 25 Dec 2026 04:12:16 +0900</pubDate>
+    </item>
+    <item>
+      <title>비트코인 바닥 예측 | MDD·피보나치 계산기·저점 유사도 | 비트사이클</title>
+      <link>https://www.bitcyclelab.com/bottom.html</link>
+      <guid isPermaLink="true">https://www.bitcyclelab.com/bottom.html</guid>
+      <description>비트코인 MDD 계산기와 피보나치 되돌림 계산기, 저점 유사도 점수(통계 확률 아님), 역대 약세장 비교, 과거 저점 겹쳐보기를 한 화면에서 확인하세요. 지표 8종을 60초마다 다시 계산하는 무료 도구입니다.</description>
+      <pubDate>Fri, 25 Dec 2026 04:12:16 +0900</pubDate>
     </item>
     <item>
       <title>비트코인 지갑으로 옮기는 방법 4단계 | 화면 그림으로 따라하기 | 비트사이클</title>
@@ -20,41 +69,6 @@
       <guid isPermaLink="true">https://www.bitcyclelab.com/guides/bitcoin-wallet-transfer.html</guid>
       <description>업비트·빗썸·바이낸스에서 내 지갑(블루월렛·렛저)으로 비트코인을 옮기는 방법을 화면 그림으로 하나씩 안내합니다. 출금 수수료 비교표, 네트워크 Bitcoin 확인, 1~2만 원 소액 테스트, 복구 단어 보관까지 4단계.</description>
       <pubDate>Thu, 24 Dec 2026 19:33:23 +0900</pubDate>
-    </item>
-    <item>
-      <title>비트코인 입문 | 3분 만에 이해하는 비트코인의 가치 | 비트사이클</title>
-      <link>https://www.bitcyclelab.com/why-bitcoin.html</link>
-      <guid isPermaLink="true">https://www.bitcyclelab.com/why-bitcoin.html</guid>
-      <description>비트코인이 처음이라면 이 페이지 하나로 충분합니다. 법정화폐와 희소성 비교, 현금·금·부동산·비트코인 4대 자산 레이더 비교, 반감기 발행 규칙, 적립식 체감 시뮬레이터와 초보자 오해 5가지 Q&amp;A를 그림과 그래프로 정리했습니다.</description>
-      <pubDate>Thu, 24 Dec 2026 16:54:56 +0900</pubDate>
-    </item>
-    <item>
-      <title>비트코인 시장 펄스 | 오늘 왜 오르내렸나 · X 시선 5건 | 비트사이클</title>
-      <link>https://www.bitcyclelab.com/pulse.html</link>
-      <guid isPermaLink="true">https://www.bitcyclelab.com/pulse.html</guid>
-      <description>2026-12-25 기준 X(트위터) 공개 시선 5건으로 오늘 비트코인이 오르내린 이유와 시장 온도를 낙관·중립·방어 온도계로 정리했습니다. 장중 $49,950 터치 후 $48,340 반납, 12/23 현물 ETF +$19.82M 순유입 전환과 크리스마스 옵션 만기 $12B.</description>
-      <pubDate>Thu, 24 Dec 2026 16:54:56 +0900</pubDate>
-    </item>
-    <item>
-      <title>비트코인 꼭지 예측 | 과열 점수 계산기·MVRV·공포탐욕지수 | 비트사이클</title>
-      <link>https://www.bitcyclelab.com/peak.html</link>
-      <guid isPermaLink="true">https://www.bitcyclelab.com/peak.html</guid>
-      <description>MVRV·Puell·Pi Cycle·200주선·공포탐욕지수·NUPL·펀딩비 7종을 자동으로 불러와 가중 합산한 과열 점수(0~100) 계산기입니다. 구간 판정, 사이클 상승 배수 목표가, 피보나치 확장, 분할 익절 계산기와 반영 지표 수·갱신 시각을 함께 보여 줍니다.</description>
-      <pubDate>Thu, 24 Dec 2026 16:54:56 +0900</pubDate>
-    </item>
-    <item>
-      <title>비트사이클(bitcyclelab) | 비트코인 사이클 대시보드</title>
-      <link>https://www.bitcyclelab.com/</link>
-      <guid isPermaLink="true">https://www.bitcyclelab.com/</guid>
-      <description>비트코인 바닥·과열 점수, 200주선·MVRV Z·공포탐욕지수와 시장 펄스를 한눈에 보는 무료 대시보드입니다.</description>
-      <pubDate>Thu, 24 Dec 2026 16:54:56 +0900</pubDate>
-    </item>
-    <item>
-      <title>비트코인 반감기 날짜·D-day | 2028년 5월 16일 카운트다운 | 비트사이클</title>
-      <link>https://www.bitcyclelab.com/halving.html</link>
-      <guid isPermaLink="true">https://www.bitcyclelab.com/halving.html</guid>
-      <description>비트코인 반감기 날짜(5차 2028년 5월 16일)와 남은 날짜(D-day) 카운트다운, 4년 사이클 위치, 역대 1~4차 반감기 이후 가격을 1.0배로 겹쳐 비교하고 2015~2026년 주봉으로 매수·매도 규칙을 백테스트하는 무료 도구입니다.</description>
-      <pubDate>Thu, 24 Dec 2026 16:54:56 +0900</pubDate>
     </item>
     <item>
       <title>비트코인 현물 ETF 자금 유출입 보는 법과 가격과의 시차 | 비트사이클</title>
@@ -243,20 +257,6 @@
       <link>https://www.bitcyclelab.com/cashflow.html</link>
       <guid isPermaLink="true">https://www.bitcyclelab.com/cashflow.html</guid>
       <description>목돈을 커버드콜 ETF·고배당주에 나눠 투자했을 때 세후 월 현금흐름과 FIRE 달성률을 계산합니다. 계좌별 세금 반영.</description>
-      <pubDate>Thu, 24 Dec 2026 16:54:56 +0900</pubDate>
-    </item>
-    <item>
-      <title>비트코인 바닥 예측 | MDD·피보나치 계산기·저점 유사도 | 비트사이클</title>
-      <link>https://www.bitcyclelab.com/bottom.html</link>
-      <guid isPermaLink="true">https://www.bitcyclelab.com/bottom.html</guid>
-      <description>비트코인 MDD 계산기와 피보나치 되돌림 계산기, 저점 유사도 점수(통계 확률 아님), 역대 약세장 비교, 과거 저점 겹쳐보기를 한 화면에서 확인하세요. 지표 8종을 60초마다 다시 계산하는 무료 도구입니다.</description>
-      <pubDate>Thu, 24 Dec 2026 16:54:56 +0900</pubDate>
-    </item>
-    <item>
-      <title>알트코인 시가총액 TOP 30 | 10일 수익률·비트코인 도미넌스 | 비트사이클</title>
-      <link>https://www.bitcyclelab.com/altcoins.html</link>
-      <guid isPermaLink="true">https://www.bitcyclelab.com/altcoins.html</guid>
-      <description>비트코인과 스테이블코인을 뺀 알트코인 시가총액 상위 30개의 순위, 최근 10일 수익률, 고점 대비 낙폭을 한 표에서 봅니다. 비트코인 도미넌스와 FDV 희석·토큰 언락 위험까지 함께 짚어 주는 설치 없이 무료인 도구입니다.</description>
       <pubDate>Thu, 24 Dec 2026 16:54:56 +0900</pubDate>
     </item>
     <item>
