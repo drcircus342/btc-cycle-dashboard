@@ -5915,3 +5915,193 @@ table.data.bt-table td { overflow-wrap: anywhere; }
   .bth-code { font-size: 1.2rem; }
   .bth-copy { flex: 1 1 100%; }
 }
+
+/* ==========================================================================
+   다국어 시장 펄스 (/{en,de,ja,es,zh}/pulse.html) — 옵션 만기 HTML/CSS 인포그래픽
+   한국어판 PNG 인포그래픽과 같은 내용(콜 63% vs 풋 37%, $48,300 vs $60,000,
+   +$11,700, 체크포인트 3개)을 언어별 HTML/CSS로 선명하게 그린다.
+   ========================================================================== */
+.pulse-infog { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pulse-infog-top {
+  padding: 13px 14px 12px; border-radius: 12px;
+  border: 1px solid rgba(247, 147, 26, 0.35);
+  background:
+    radial-gradient(240px 120px at 0% 0%, rgba(247, 147, 26, 0.18), transparent 70%),
+    linear-gradient(180deg, #16223a, #101927);
+}
+.pulse-infog-kicker {
+  display: inline-block; padding: 2px 9px; border-radius: 999px;
+  font-size: 0.66rem; font-weight: 800; letter-spacing: 0.03em; line-height: 1.5;
+  color: #7dd3fc; background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+.pulse-infog-title {
+  display: block; margin-top: 8px; font-size: 1.06rem; font-weight: 900;
+  letter-spacing: -0.02em; line-height: 1.3; color: #fff;
+}
+.pulse-infog-sub { margin: 4px 0 0; font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
+.pulse-infog-box {
+  padding: 12px; border: 1px solid var(--line); border-radius: 12px;
+  background: rgba(13, 18, 28, 0.72); min-width: 0;
+}
+.pulse-infog-h { margin: 0; font-size: 0.86rem; font-weight: 800; color: #fff; line-height: 1.4; }
+.pulse-infog-note { margin: 4px 0 0; font-size: 0.73rem; color: var(--muted); line-height: 1.5; }
+
+.pulse-infog-bar {
+  display: flex; height: 34px; margin-top: 10px;
+  border-radius: 10px; overflow: hidden; border: 1px solid var(--line);
+  background: var(--bg-2);
+}
+.pulse-infog-bar span {
+  display: flex; align-items: center; justify-content: center;
+  min-width: 0; padding: 0 4px; white-space: nowrap; overflow: hidden;
+  font-size: 0.74rem; font-weight: 900; letter-spacing: -0.01em; line-height: 1.2;
+}
+.pulse-infog-bar .is-call { width: 63%; background: linear-gradient(180deg, #3ecf6c, #1f9d4d); color: #04240f; }
+.pulse-infog-bar .is-put { width: 37%; background: linear-gradient(180deg, #f05a5a, #c72a2a); color: #2a0505; border-left: 2px solid #080b12; }
+.pulse-infog-bar-cap {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px;
+}
+.pulse-infog-bar-cap span {
+  display: flex; align-items: center; padding: 5px 8px; border-radius: 8px;
+  font-size: 0.66rem; font-weight: 800; line-height: 1.35; min-width: 0;
+}
+.pulse-infog-bar-cap .is-call { color: #86efac; background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.3); }
+.pulse-infog-bar-cap .is-put { color: #fca5a5; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); }
+
+.pulse-infog-prices { display: flex; align-items: stretch; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.pulse-infog-prices > span {
+  display: flex; flex-direction: column; gap: 1px; min-width: 0;
+  padding: 6px 9px; border-radius: 9px; border: 1px solid var(--line);
+}
+.pulse-infog-prices em { font-style: normal; font-size: 0.64rem; font-weight: 700; line-height: 1.35; }
+.pulse-infog-prices b { font-size: 1rem; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pulse-infog-prices .is-now { border-color: rgba(255, 138, 30, 0.6); background: rgba(255, 138, 30, 0.12); color: #ffb066; }
+.pulse-infog-prices .is-now b { color: #ff9a3c; }
+.pulse-infog-prices .is-pain { border-color: rgba(167, 139, 250, 0.6); background: rgba(167, 139, 250, 0.12); color: #c4b5fd; text-align: right; }
+.pulse-infog-prices .is-pain b { color: #b9a6ff; }
+
+.pulse-infog-axis { position: relative; margin: 10px 0 0; padding: 0 8px; }
+.pulse-infog-track {
+  position: relative; height: 10px; border-radius: 999px;
+  background: linear-gradient(90deg, #3b4a63 0 22%, #6d5bd0 22% 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.pulse-infog-dot {
+  position: absolute; top: 50%; width: 15px; height: 15px;
+  transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid #0b1220;
+}
+.pulse-infog-dot.is-now { left: 22%; background: #ff8a1e; box-shadow: 0 0 0 4px rgba(255, 138, 30, 0.22); }
+.pulse-infog-dot.is-pain { left: 100%; background: #a78bfa; box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.22); }
+.pulse-infog-ticks { position: relative; height: 18px; margin-top: 5px; }
+.pulse-infog-ticks span {
+  position: absolute; top: 0; transform: translateX(-50%);
+  font-size: 0.64rem; font-weight: 700; color: var(--muted-2);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.pulse-infog-ticks span.is-first { transform: none; }
+.pulse-infog-ticks span.is-last { transform: translateX(-100%); }
+
+.pulse-infog-gap { display: flex; align-items: center; gap: 6px; margin: 8px 0 0 22%; }
+.pulse-infog-gap-line { position: relative; flex: 1 1 0; height: 2px; background: linear-gradient(90deg, #7c6cf2, #a78bfa); min-width: 12px; }
+.pulse-infog-gap-line:first-child::before {
+  content: ""; position: absolute; left: 0; top: -4px;
+  border: 5px solid transparent; border-right-color: #7c6cf2; border-left: 0;
+}
+.pulse-infog-gap-line:last-child::after {
+  content: ""; position: absolute; right: 0; top: -4px;
+  border: 5px solid transparent; border-left-color: #a78bfa; border-right: 0;
+}
+.pulse-infog-gap b {
+  flex: 0 0 auto; padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+  border: 1px solid rgba(167, 139, 250, 0.65); background: rgba(124, 108, 242, 0.15);
+  color: #d8ccff; font-size: 0.74rem; font-weight: 900; letter-spacing: -0.01em;
+}
+
+.pulse-infog-key {
+  margin: 10px 0 0; padding: 8px 10px; border-radius: 9px;
+  border: 1px solid rgba(250, 204, 21, 0.45); background: rgba(250, 204, 21, 0.08);
+  font-size: 0.73rem; font-weight: 700; color: #fde68a; line-height: 1.5;
+}
+
+.pulse-infog-checks { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.pulse-infog-checks li {
+  display: flex; align-items: flex-start; gap: 8px; margin: 0;
+  padding: 8px 9px; border-radius: 9px; border: 1px solid var(--line-soft);
+}
+.pulse-infog-checks li b {
+  flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; margin-top: 1px; border-radius: 50%;
+  font-size: 0.68rem; font-weight: 900; color: #fff; line-height: 1;
+}
+.pulse-infog-checks li > div { min-width: 0; }
+.pulse-infog-checks strong { display: block; font-size: 0.78rem; font-weight: 800; color: #fff; line-height: 1.35; }
+.pulse-infog-checks span { display: block; margin-top: 1px; font-size: 0.7rem; color: #c9d6e6; line-height: 1.45; }
+.pulse-infog-checks li.is-1 { background: rgba(59, 130, 246, 0.08); border-color: rgba(59, 130, 246, 0.26); }
+.pulse-infog-checks li.is-1 b { background: #2563eb; }
+.pulse-infog-checks li.is-2 { background: rgba(168, 85, 247, 0.08); border-color: rgba(168, 85, 247, 0.26); }
+.pulse-infog-checks li.is-2 b { background: #7c3aed; }
+.pulse-infog-checks li.is-3 { background: rgba(34, 197, 94, 0.08); border-color: rgba(34, 197, 94, 0.26); }
+.pulse-infog-checks li.is-3 b { background: #16a34a; }
+
+.pulse-infog-foot {
+  margin: 0; padding-top: 2px; text-align: center;
+  font-size: 0.64rem; color: var(--muted-2); line-height: 1.45;
+}
+
+.pulse-figure.is-infog { padding: 10px; }
+
+@media (max-width: 480px) {
+  .pulse-infog-title { font-size: 0.98rem; }
+  .pulse-infog-bar span { font-size: 0.68rem; }
+  .pulse-infog-prices b { font-size: 0.92rem; }
+  .pulse-infog-gap { margin-left: 22%; gap: 4px; }
+  .pulse-infog-gap b { font-size: 0.68rem; padding: 3px 8px; }
+}
+
+/* ==========================================================================
+   다국어 헤더 — 12개 메뉴(시장 펄스 포함)가 한 줄에 들어가도록 외국어 페이지만 압축
+   (2026-12-25 시장 펄스 5개국어 확장). 한국어 페이지 규칙은 건드리지 않는다.
+   ========================================================================== */
+@media (min-width: 1101px) {
+  html[lang="en"] .brand-sub, html[lang="de"] .brand-sub, html[lang="ja"] .brand-sub,
+  html[lang="es"] .brand-sub, html[lang="zh-CN"] .brand-sub { display: none; }
+  html[lang="en"] .header-inner, html[lang="de"] .header-inner, html[lang="ja"] .header-inner,
+  html[lang="es"] .header-inner, html[lang="zh-CN"] .header-inner { gap: 6px; }
+  html[lang="en"] .site-nav, html[lang="de"] .site-nav, html[lang="ja"] .site-nav,
+  html[lang="es"] .site-nav, html[lang="zh-CN"] .site-nav { gap: 1px; }
+  html[lang="en"] .site-nav a, html[lang="de"] .site-nav a, html[lang="es"] .site-nav a,
+  html[lang="zh-CN"] .site-nav a { font-size: 0.84rem; padding: 7px 5px; white-space: nowrap; }
+  html[lang="ja"] .site-nav a { font-size: 0.78rem; padding: 6px 4px; white-space: nowrap; }
+  html[lang="en"] .lang-switch a, html[lang="de"] .lang-switch a, html[lang="ja"] .lang-switch a,
+  html[lang="es"] .lang-switch a, html[lang="zh-CN"] .lang-switch a {
+    font-size: 0.62rem; padding: 2px 4px; letter-spacing: 0.01em;
+  }
+}
+@media (min-width: 961px) and (max-width: 1100px) {
+  html[lang="en"] .brand-sub, html[lang="de"] .brand-sub, html[lang="ja"] .brand-sub,
+  html[lang="es"] .brand-sub, html[lang="zh-CN"] .brand-sub { display: none; }
+  html[lang="en"] .nav-toggle, html[lang="de"] .nav-toggle, html[lang="ja"] .nav-toggle,
+  html[lang="es"] .nav-toggle, html[lang="zh-CN"] .nav-toggle { display: block; margin-left: auto; }
+  html[lang="en"] .site-nav, html[lang="de"] .site-nav, html[lang="ja"] .site-nav,
+  html[lang="es"] .site-nav, html[lang="zh-CN"] .site-nav {
+    position: absolute; top: 64px; left: 0; right: 0;
+    display: none; flex-direction: column; align-items: stretch; gap: 2px;
+    background: #0b1220; border-bottom: 1px solid var(--line);
+    padding: 10px 16px 16px; z-index: 30;
+  }
+  html[lang="en"] .site-nav.is-open, html[lang="de"] .site-nav.is-open, html[lang="ja"] .site-nav.is-open,
+  html[lang="es"] .site-nav.is-open, html[lang="zh-CN"] .site-nav.is-open { display: flex; }
+  html[lang="en"] .site-nav a, html[lang="de"] .site-nav a, html[lang="ja"] .site-nav a,
+  html[lang="es"] .site-nav a, html[lang="zh-CN"] .site-nav a { padding: 11px 12px; font-size: 0.95rem; }
+}
+
+/* 한국어 헤더 — 12개 메뉴 + 6개 언어 버튼이 1201px 이상(본문 폭 1120px)에서도 한 줄에 들어오도록
+   (2026-12-25 시장 펄스 언어 전환 6개국어 보강에 맞춰 넘침 방지). */
+@media (min-width: 1201px) {
+  html[lang="ko"] .header-inner { gap: 8px; }
+  html[lang="ko"] .brand-sub { display: none; }
+  html[lang="ko"] .site-nav { gap: 2px; }
+  html[lang="ko"] .site-nav a { font-size: 0.84rem; padding: 7px 5px; white-space: nowrap; }
+  html[lang="ko"] .lang-switch a { font-size: 0.62rem; padding: 2px 4px; letter-spacing: 0.01em; }
+}
