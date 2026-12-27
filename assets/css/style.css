@@ -5590,6 +5590,18 @@ table.data.bt-table td { overflow-wrap: anywhere; }
   line-height: 1.55;
   color: var(--muted);
 }
+/* FIRE v2.1 (2026-12-27): AI 추천 프리셋 + 상장 3년 미만 안내 배지 */
+.chip-ai { border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; }
+.chip-ai:hover { border-color: rgba(56, 189, 248, 0.8); color: #bae6fd; }
+.chip-ai[aria-pressed="true"] { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.7); color: #7dd3fc; }
+.fire-ai-note { margin: -4px 0 14px; font-size: 0.78rem; line-height: 1.55; color: var(--muted-2); }
+.fire-ai-note strong { color: #7dd3fc; }
+.fire-bt-notice { margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(251, 191, 36, 0.45); background: rgba(251, 191, 36, 0.08); font-size: 0.82rem; line-height: 1.6; color: var(--muted); }
+.fire-bt-notice strong { display: block; color: #fde68a; font-size: 0.9rem; margin-bottom: 2px; }
+.fire-bt-notice ul { margin: 4px 0 0; padding-left: 18px; }
+.fire-bt-notice li { margin: 1px 0; }
+.fire-bt-tag { display: inline-block; font-size: 0.66rem; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.4); color: #fde68a; margin-left: 4px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fire-bt-tag.is-cash { background: rgba(148, 163, 184, 0.14); border-color: rgba(148, 163, 184, 0.4); color: #cbd5e1; }
 
 .fire-assets { display: flex; flex-direction: column; gap: 10px; }
 .fire-asset { border: 1px solid var(--line); border-radius: 12px; background: #0b1220; padding: 12px 14px; min-width: 0; }

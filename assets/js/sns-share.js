@@ -21,8 +21,10 @@
     barTitle: "이 결과, 이미지로 공유하기",
     barHint: "인스타 · 스레드 · 페이스북에 바로 올려보세요",
     sizeBadge: "1080×1080 · 1200×630",
+    sizeBadgeCard: "1080×1350 · 1200×630",
     actShare: "이미지 공유",
     actSquare: "인스타용 1:1 저장",
+    actCard: "4:5 카드 저장",
     actWide: "가로형 저장",
     actThreads: "스레드 올리기",
     actFacebook: "페이스북 공유",
@@ -32,6 +34,7 @@
     noteShareOk: "공유 시트를 열었습니다. 인스타·스레드·페북 앱을 골라 올려보세요.",
     noteShareFallback: "이미지를 저장하고 공유 문구를 복사했어요. 인스타·스레드에 붙여넣어 올려보세요!",
     noteSquare: "1:1(1080×1080) 이미지를 저장했습니다.",
+    noteCard: "4:5(1080×1350) 공유 카드를 저장했습니다.",
     noteWide: "가로형(1200×630) 이미지를 저장했습니다.",
     noteThreads: "1:1 이미지를 저장했어요. 열린 스레드 글에 사진을 첨부해 주세요.",
     noteThreadsBlocked: "새 창이 막혔습니다. 캡션은 복사해 두었으니 스레드 앱에서 붙여넣어 주세요.",
@@ -95,12 +98,12 @@
         detail: "{period}"
       },
       cashflow: {
-        label: "월 현금흐름 목표에 필요한 원금",
-        rowsTitle: "시뮬레이션 결과",
-        caveat: "가정에 따른 계산 결과 · 투자 권유 아님",
-        hash: "#비트코인현금흐름 #배당투자 #비트사이클 #암호화폐",
-        head: "[비트사이클] 월 {goal} 현금흐름 목표 · 필요 원금 {main}",
-        detail: "{label} {asset} · 그해 월 {monthly}"
+        label: "FIRE 계산기 — 내 포트폴리오 세후 월 현금흐름",
+        rowsTitle: "내 포트폴리오 요약",
+        caveat: "실제 최근 1년 분배율·최근 3년 시세 기반 · 계좌 세금 가정 반영 · 투자 권유 아님",
+        hash: "#FIRE계산기 #배당투자 #월배당 #ETF #비트사이클",
+        head: "[비트사이클] FIRE 계산기 · {preset} {acc} 세후 월 {main} · 달성률 {rate}",
+        detail: "목돈 {principal} · 최근 1년 가중 분배율 {yield} · 백테스트 1년 {r1} / 2년 {r2} / 3년 {r3}"
       },
       altcoins: {
         label: "비트코인 도미넌스와 10일 상위",
@@ -117,7 +120,7 @@
 
   var SITE_URL = "https://www.bitcyclelab.com";
   var FONT_STACK = '"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",system-ui,-apple-system,sans-serif';
-  var SIZE = { square: [1080, 1080], wide: [1200, 630] };
+  var SIZE = { square: [1080, 1080], wide: [1200, 630], card: [1080, 1350] };
 
   function $(id) { return document.getElementById(id); }
   function txt(id) {
@@ -322,27 +325,39 @@
   }
 
   function cardCashflow() {
-    var principal = txt("needPrincipal");
-    var asset = txt("endAsset");
-    if (!principal || principal === "—" || !asset || asset === "—") return null;
-    var goal = txt("goalMonthlyOut");
-    var assetLabel = txt("endAssetLabel") || TX.lblAsset;
-    var rowLabel = assetLabel.length > 20 ? TX.lblAsset : assetLabel;
-    var monthly = txt("endMonthly");
-    var goalTitle = txt("goalTitle");
-    var loading = !goalTitle || goalTitle.indexOf("…") >= 0;
+    /* FIRE 계산기 v2 (2026-12-27): 옛 v1 입력칸(needPrincipal·endAsset…) 대신 현재 포트폴리오 요약을 읽는다. */
+    var F = window.BTCFire && typeof window.BTCFire.shareData === "function" ? window.BTCFire.shareData() : null;
+    if (!F || !F.monthlyNetTxt || F.monthlyNetTxt === "—") return null;
+    var per = F.periods || {};
+    var fmtRet = function (p) {
+      if (!p || !isNum(p.retPct)) return "—";
+      return (p.retPct >= 0 ? "+" : "−") + Math.abs(p.retPct).toFixed(1) + "%";
+    };
+    var r1 = fmtRet(per[12]), r2 = fmtRet(per[24]), r3 = fmtRet(per[36]);
+    var p3 = per[36] || {};
+    var late = F.lateNow && F.lateNow.length ? " · 상장 3년 미만 종목(" + F.lateNow.join("·") + ")은 실제 상장일부터 편입" : "";
+    var rateNum = numOf(F.rateTxt);
+    var tone = (isNum(rateNum) && rateNum >= 100) ? "#22c55e" : "#f7931a";
     return finish({
       title: TX.kinds.cashflow.label,
-      main: principal,
+      main: F.monthlyNetTxt,
       unit: "",
-      band: loading ? "" : goalTitle,
-      tone: "#f7931a",
+      band: "FIRE 달성률 " + F.rateTxt + " · 목표 월 " + F.goalTxt,
+      tone: tone,
+      gauge: { pct: clamp(isNum(rateNum) ? rateNum : 0, 0, 100), kind: "bar" },
       rows: [
-        { label: TX.lblGoal, value: goal },
-        { label: rowLabel, value: asset },
-        { label: TX.lblMonthly, value: monthly }
+        { label: "투자 목돈", value: F.principalTxt },
+        { label: "가중평균 분배율(최근 1년)", value: F.yieldTxt },
+        { label: "세전 월 현금흐름", value: F.monthlyGrossTxt },
+        { label: "3년 백테스트 총수익", value: r3 + (p3.lateCount ? "*" : ""), tone: (p3.retPct >= 0 ? "pos" : "neg") }
       ],
-      map: { main: principal, goal: goal, asset: asset, label: assetLabel, monthly: monthly }
+      caveat: "세금 가정 " + F.taxShort + " · 실제 최근 1년 분배율·최근 3년 시세 기반 · 투자 권유 아님" + late,
+      map: {
+        main: F.monthlyNetTxt, rate: F.rateTxt, preset: F.presetLabel, acc: F.accountLabel,
+        principal: F.principalTxt, yield: F.yieldTxt, r1: r1, r2: r2, r3: r3,
+        goal: F.goalTxt
+      },
+      fire: F
     }, "cashflow");
   }
 
@@ -789,15 +804,270 @@
     return c;
   }
 
+  /* ---------------------------------------------------------------- FIRE 4:5 카드 (1080×1350) */
+  function signedPct(v) {
+    if (!isNum(v)) return "—";
+    return (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(1) + "%";
+  }
+  function shortWonKo(won) {
+    if (!isNum(won)) return "—";
+    var eok = won / 100000000;
+    if (Math.abs(eok) >= 1) return (eok >= 100 ? Math.round(eok).toLocaleString("ko-KR") : (Math.round(eok * 100) / 100).toLocaleString("ko-KR", { maximumFractionDigits: 2 })) + "억 원";
+    return Math.round(won / 10000).toLocaleString("ko-KR") + "만 원";
+  }
+  function paintMiniBars(ctx, flow, goalWon, x, y, w, h) {
+    var rows = (flow || []).slice(-12);
+    var n = rows.length;
+    if (!n) return;
+    var maxV = Math.max(goalWon || 0, 1);
+    for (var i = 0; i < n; i++) if (rows[i].net > maxV) maxV = rows[i].net;
+    var top = maxV * 1.22;
+    var slot = w / n;
+    var bw = Math.max(22, Math.min(58, slot * 0.58));
+    var base = y + h;
+    var gy = (goalWon > 0) ? (base - Math.min(h, goalWon / top * h)) : null;
+    ctx.fillStyle = "rgba(255,255,255,0.10)";
+    ctx.fillRect(x, base, w, 2);
+    for (i = 0; i < n; i++) {
+      var v = rows[i].net;
+      var bh = Math.max(0, Math.min(h, v / top * h));
+      var cx = x + slot * (i + 0.5);
+      ctx.fillStyle = (goalWon > 0 && v >= goalWon) ? "#4ade80" : "#f7931a";
+      roundRect(ctx, cx - bw / 2, base - bh, bw, Math.max(3, bh), 7);
+      ctx.fill();
+      /* 값 라벨 — 목표 점선과 겹치는 막대는 숫자를 생략한다 */
+      if (gy === null || Math.abs((base - bh - 10) - gy) > 16) {
+        ctx.fillStyle = "#93a3b8";
+        setFont(ctx, 700, 19);
+        ctx.textAlign = "center";
+        ctx.fillText(String(Math.round(v / 10000)), cx, base - bh - 10);
+      }
+      var mon = +rows[i].ym.slice(5, 7);
+      ctx.fillStyle = "#6b7c93";
+      setFont(ctx, 600, 18);
+      ctx.fillText(i === 0 ? (rows[i].ym.slice(2, 4) + "." + mon) : String(mon), cx, base + 26);
+    }
+    ctx.textAlign = "left";
+    if (gy !== null) {
+      ctx.strokeStyle = "#fbbf24";
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([9, 7]);
+      ctx.beginPath();
+      ctx.moveTo(x, gy);
+      ctx.lineTo(x + w, gy);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#fbbf24";
+      setFont(ctx, 700, 20);
+      ctx.textAlign = "right";
+      ctx.fillText("목표 " + Math.round(goalWon / 10000).toLocaleString("ko-KR") + "만 원", x + w, gy - 8);
+      ctx.textAlign = "left";
+    }
+  }
+  function drawPortrait(card) {
+    var W = SIZE.card[0], H = SIZE.card[1], pad = 64;
+    var F = card.fire || {};
+    var c = document.createElement("canvas");
+    c.width = W;
+    c.height = H;
+    var ctx = c.getContext("2d");
+    if (!ctx) return null;
+    paintBase(ctx, W, H, card);
+    var innerW = W - pad * 2;
+    var per = F.periods || {};
+    var i;
+
+    /* 머리글 */
+    paintBrand(ctx, W, pad, 96, 40);
+    ctx.fillStyle = "rgba(255,255,255,0.07)";
+    ctx.fillRect(pad, 128, innerW, 2);
+
+    /* 제목: 프리셋 이름 */
+    ctx.fillStyle = "#f7931a";
+    setFont(ctx, 800, 24);
+    ctx.fillText("FIRE PORTFOLIO CARD", pad, 180);
+    ctx.fillStyle = "#e8eef7";
+    fitFont(ctx, String(F.presetLabel || "내 포트폴리오"), innerW, 800, 60, 34);
+    ctx.fillText(String(F.presetLabel || "내 포트폴리오"), pad, 248);
+    ctx.fillStyle = "#8fa3bb";
+    setFont(ctx, 600, 25);
+    ctx.fillText([F.accountLabel ? F.accountLabel + " 세후" : "", (F.picks ? F.picks.length : 0) + "종 ETF·종목", "목표 월 " + (F.goalTxt || "—")].filter(Boolean).join("  ·  "), pad, 288);
+
+    /* 큰 수치 패널 */
+    var py = 316, ph = 262;
+    ctx.fillStyle = "rgba(255,255,255,0.04)";
+    roundRect(ctx, pad, py, innerW, ph, 28);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.09)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = "#93a3b8";
+    setFont(ctx, 700, 28);
+    ctx.fillText("세후 월 현금흐름", pad + 34, py + 56);
+    var mainTxt = String(card.main || F.monthlyNetTxt || "—");
+    var mainSize = fitFont(ctx, mainTxt, innerW * 0.56, 800, 126, 56);
+    ctx.fillStyle = card.tone || "#f7931a";
+    setFont(ctx, 800, mainSize);
+    ctx.fillText(mainTxt, pad + 34, py + 168);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#93a3b8";
+    setFont(ctx, 700, 24);
+    ctx.fillText("FIRE 달성률", W - pad - 34, py + 52);
+    ctx.fillStyle = card.tone || "#f7931a";
+    setFont(ctx, 800, 66);
+    ctx.fillText(String(F.rateTxt || "—"), W - pad - 34, py + 122);
+    ctx.fillStyle = "#8fa3bb";
+    setFont(ctx, 600, 22);
+    ctx.fillText("목표 월 " + (F.goalTxt || "—"), W - pad - 34, py + 156);
+    ctx.textAlign = "left";
+
+    /* 달성률 막대 */
+    var bx = pad + 34, bw = innerW - 68, by = py + 196, bh = 16;
+    ctx.fillStyle = "rgba(255,255,255,0.10)";
+    roundRect(ctx, bx, by, bw, bh, bh / 2);
+    ctx.fill();
+    var pctv = clamp(isNum(F.rate) ? F.rate : 0, 0, 100);
+    if (pctv > 0) {
+      ctx.fillStyle = card.tone || "#f7931a";
+      roundRect(ctx, bx, by, Math.max(bh, bw * pctv / 100), bh, bh / 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = "#8fa3bb";
+    setFont(ctx, 600, 21);
+    var taxYear = (isNum(F.annualGross) && isNum(F.annualNet)) ? Math.round((F.annualGross - F.annualNet) / 10000).toLocaleString("ko-KR") + "만 원" : "—";
+    ctx.fillText("세전 월 " + (F.monthlyGrossTxt || "—") + "  ·  연 세금 " + taxYear, bx, py + 242);
+
+    /* 지표 3칸 */
+    var sy = 598, sh = 128, gap = 18, sw = (innerW - gap * 2) / 3;
+    var stats = [
+      ["투자 목돈", F.principalTxt || "—"],
+      ["가중평균 분배율 (최근 1년)", F.yieldTxt || "—"],
+      ["세전 월 현금흐름", F.monthlyGrossTxt || "—"]
+    ];
+    for (i = 0; i < 3; i++) {
+      var sx = pad + i * (sw + gap);
+      ctx.fillStyle = "rgba(255,255,255,0.035)";
+      roundRect(ctx, sx, sy, sw, sh, 20);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.08)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = "#6b7c93";
+      setFont(ctx, 700, 20);
+      ctx.fillText(ellipsis(ctx, stats[i][0], sw - 36, 700, 20), sx + 22, sy + 40);
+      ctx.fillStyle = "#e8eef7";
+      fitFont(ctx, stats[i][1], sw - 40, 800, 40, 22);
+      ctx.fillText(stats[i][1], sx + 22, sy + 94);
+    }
+
+    /* 백테스트 1·2·3년 */
+    var ty = 742, th = 214;
+    ctx.fillStyle = "rgba(255,255,255,0.035)";
+    roundRect(ctx, pad, ty, innerW, th, 24);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.08)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = "#6b7c93";
+    setFont(ctx, 700, 21);
+    ctx.fillText("실제 데이터 백테스팅 — 기간별 총수익률 (가격+분배금, 세전)", pad + 28, ty + 40);
+    var cols = [["1년", per[12]], ["2년", per[24]], ["3년", per[36]]];
+    var cw = (innerW - 56) / 3;
+    for (i = 0; i < 3; i++) {
+      var cx0 = pad + 28 + i * cw;
+      var p = cols[i][1] || {};
+      var ret = p.retPct;
+      ctx.fillStyle = "#93a3b8";
+      setFont(ctx, 700, 22);
+      ctx.fillText(cols[i][0], cx0, ty + 84);
+      ctx.fillStyle = isNum(ret) ? (ret >= 0 ? "#4ade80" : "#f87171") : "#8fa3bb";
+      fitFont(ctx, signedPct(ret), cw - 26, 800, 52, 30);
+      ctx.fillText(signedPct(ret), cx0, ty + 138);
+      ctx.fillStyle = "#6b7c93";
+      setFont(ctx, 600, 19);
+      var sub = isNum(p.endNav) ? ("평가액 " + shortWonKo(p.endNav)) : "";
+      if (p.lateCount) sub += (sub ? " · " : "") + "상장 " + p.lateCount + "종";
+      ctx.fillText(ellipsis(ctx, sub, cw - 22, 600, 19), cx0, ty + 170);
+      if (i < 2) {
+        ctx.fillStyle = "rgba(255,255,255,0.07)";
+        ctx.fillRect(cx0 + cw - 14, ty + 60, 2, 100);
+      }
+    }
+    if ((per[36] || {}).lateCount) {
+      ctx.fillStyle = "#6b7c93";
+      setFont(ctx, 600, 17);
+      ctx.fillText("* 3년 구간은 상장 3년 미만 종목(" + (per[36].lateTickers || []).join("·") + ")을 실제 상장일부터 편입해 계산", pad + 28, ty + 196);
+    }
+
+    /* 월별 막대 */
+    var my = 970, mh = 236;
+    ctx.fillStyle = "rgba(255,255,255,0.035)";
+    roundRect(ctx, pad, my, innerW, mh, 24);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.08)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = "#6b7c93";
+    setFont(ctx, 700, 21);
+    ctx.fillText("최근 12개월 월별 세후 현금흐름 (만 원) · 노란 점선 = 목표 월 생활비", pad + 28, my + 38);
+    paintMiniBars(ctx, F.flow12, isNum(F.goalWon) ? F.goalWon : 0, pad + 30, my + 58, innerW - 60, mh - 58 - 36);
+
+    /* 담은 종목 (종목코드 + 비중) */
+    var cy0 = 1214;
+    var picks = F.picks || [];
+    if (picks.length) {
+      var pgap = 10;
+      var pcw = (innerW - pgap * (picks.length - 1)) / picks.length;
+      for (i = 0; i < picks.length; i++) {
+        var pk = picks[i];
+        var px0 = pad + i * (pcw + pgap);
+        ctx.fillStyle = pk.color || "#f7931a";
+        ctx.beginPath();
+        ctx.arc(px0 + 10, cy0 + 14, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#e8eef7";
+        setFont(ctx, 800, 22);
+        ctx.fillText(ellipsis(ctx, String(pk.ticker), pcw * 0.62, 800, 22), px0 + 26, cy0 + 22);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#f7931a";
+        setFont(ctx, 800, 22);
+        ctx.fillText(Math.round(pk.eff) + "%", px0 + pcw, cy0 + 22);
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#6b7c93";
+        setFont(ctx, 600, 16);
+        ctx.fillText(ellipsis(ctx, String(pk.name || ""), pcw, 600, 16), px0, cy0 + 46);
+      }
+    }
+
+    /* 꼬리: 주의 문구(최대 2줄) · 출처 · 기준일 */
+    ctx.fillStyle = "rgba(255,255,255,0.07)";
+    ctx.fillRect(pad, H - 84, innerW, 2);
+    var cl = wrapLines(ctx, "※ " + (card.caveat || ""), innerW - 350, 600, 18, 2);
+    ctx.fillStyle = "#8fa3bb";
+    setFont(ctx, 600, 18);
+    for (i = 0; i < cl.length; i++) ctx.fillText(cl[i], pad, H - 52 + i * 25);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#f7931a";
+    setFont(ctx, 800, 21);
+    ctx.fillText("bitcyclelab.com/cashflow.html", W - pad, H - 24);
+    ctx.fillStyle = "#7f8fa6";
+    setFont(ctx, 600, 16);
+    ctx.fillText("기준 " + (F.asOf || "") + " · " + card.stamp + " " + TX.tz, W - pad, H - 50);
+    ctx.textAlign = "left";
+    return c;
+  }
+
   function draw(card, mode) {
     if (!card) return null;
+    if (mode === "card") return drawPortrait(card);
     return mode === "wide" ? drawWide(card) : drawSquare(card);
   }
 
   /* ---------------------------------------------------------------- 저장 · 공유 */
   function fileName(card, mode) {
     var d = card.at || new Date();
-    return "bitcyclelab-" + card.kind + "-" + (mode === "wide" ? "1200x630" : "1080x1080") + "-" +
+    var sz = mode === "wide" ? "1200x630" : mode === "card" ? "1080x1350" : "1080x1080";
+    return "bitcyclelab-" + card.kind + "-" + sz + "-" +
       d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + "-" + pad2(d.getHours()) + pad2(d.getMinutes()) + ".png";
   }
   function download(canvas, name) {
@@ -880,13 +1150,22 @@
     tt.appendChild(hint);
     var badge = document.createElement("span");
     badge.className = "sns-share-badge";
-    badge.textContent = TX.sizeBadge;
+    /* FIRE 계산기는 4:5 공유 카드가 기본 (2026-12-27) */
+    var useCard = kind === "cashflow" && !!TX.actCard;
+    badge.textContent = useCard && TX.sizeBadgeCard ? TX.sizeBadgeCard : TX.sizeBadge;
     head.appendChild(tt);
     head.appendChild(badge);
 
     var btns = document.createElement("div");
     btns.className = "sns-share-btns";
-    var acts = [
+    var acts = useCard ? [
+      ["share", TX.actShare, "btn-primary"],
+      ["card", TX.actCard, ""],
+      ["wide", TX.actWide, ""],
+      ["threads", TX.actThreads, ""],
+      ["facebook", TX.actFacebook, ""],
+      ["caption", TX.actCaption, ""]
+    ] : [
       ["share", TX.actShare, "btn-primary"],
       ["square", TX.actSquare, ""],
       ["wide", TX.actWide, ""],
@@ -894,6 +1173,7 @@
       ["facebook", TX.actFacebook, ""],
       ["caption", TX.actCaption, ""]
     ];
+    var mainMode = useCard ? "card" : "square";
     for (var i = 0; i < acts.length; i++) {
       var b = document.createElement("button");
       b.type = "button";
@@ -927,14 +1207,14 @@
       var canvas = draw(card, mode);
       if (!canvas) { say(TX.noteFail, false); return; }
       download(canvas, fileName(card, mode));
-      say(mode === "wide" ? TX.noteWide : TX.noteSquare, true);
+      say(mode === "wide" ? TX.noteWide : mode === "card" ? (TX.noteCard || TX.noteSquare) : TX.noteSquare, true);
     }
     function share() {
       var card = ready();
       if (!card) return;
-      var canvas = draw(card, "square");
+      var canvas = draw(card, mainMode);
       if (!canvas) { say(TX.noteFail, false); return; }
-      var file = fileOf(canvas, fileName(card, "square"));
+      var file = fileOf(canvas, fileName(card, mainMode));
       var canFiles = false;
       try {
         canFiles = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] }));
@@ -953,16 +1233,16 @@
       }
     }
     function fallback(card, canvas) {
-      download(canvas, fileName(card, "square"));
+      download(canvas, fileName(card, mainMode));
       copyText(captionOf(card));
       say(TX.noteShareFallback, true);
     }
     function threads() {
       var card = ready();
       if (!card) return;
-      var canvas = draw(card, "square");
+      var canvas = draw(card, mainMode);
       if (!canvas) { say(TX.noteFail, false); return; }
-      download(canvas, fileName(card, "square"));
+      download(canvas, fileName(card, mainMode));
       var url = "https://www.threads.net/intent/post?text=" + encodeURIComponent(captionOf(card));
       var w = openExternal(url);
       if (!w) {
@@ -998,6 +1278,7 @@
       var act = btn.getAttribute("data-act");
       if (act === "share") share();
       else if (act === "square") save("square");
+      else if (act === "card") save("card");
       else if (act === "wide") save("wide");
       else if (act === "threads") threads();
       else if (act === "facebook") facebook();
@@ -1026,12 +1307,12 @@
     caption: function (kind) { var c = cardFor(kind); return c ? captionOf(c) : ""; },
     png: function (kind, mode) {
       var c = cardFor(kind);
-      var canvas = c ? draw(c, mode === "wide" ? "wide" : "square") : null;
+      var canvas = c ? draw(c, mode === "wide" ? "wide" : mode === "card" ? "card" : "square") : null;
       return canvas ? canvas.toDataURL("image/png") : null;
     },
     size: function (kind, mode) {
       var c = cardFor(kind);
-      var canvas = c ? draw(c, mode === "wide" ? "wide" : "square") : null;
+      var canvas = c ? draw(c, mode === "wide" ? "wide" : mode === "card" ? "card" : "square") : null;
       return canvas ? [canvas.width, canvas.height] : null;
     }
   };

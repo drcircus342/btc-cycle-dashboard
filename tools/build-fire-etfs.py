@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
 """Build assets/data/fire-etfs.json — FIRE 계산기 5개 분류 × 대표 ETF·종목 5개 (25종).
 
-cashflow.html(한국어 FIRE 계산기)의 02 포트폴리오 구성 · 04 최근 1년 백테스팅이 읽는 데이터다.
+cashflow.html(한국어 FIRE 계산기)의 02 포트폴리오 구성 · 04 백테스팅(최근 3년 · 2년 · 1년 · 6개월 · 3개월)이 읽는 데이터다.
 
 무엇을 담나
   · 5개 분류(한국 커버드콜 ETF · 미국 커버드콜 ETF · 한국 고배당주 · 미국 고배당·배당성장 ·
     단기 안전자산/현금)마다 "자산규모(AUM)·인지도·거래량" 기준 대표 5개, 모두 25종.
-  · 종마다 최근 약 13개월 일별 종가(prices) + 월별 종가(monthly) + 실제 배당·분배금 이력(dividends).
+    단기 안전자산/현금은 국내 파킹형 ETF 4종 + 미국 0~3개월 초단기 국채 ETF SGOV(2026-12-27 추가, 357870 제외).
+  · 종마다 최근 3년+ (3년 시작일 30일 전 ~ 기준일) 일별 종가(prices) + 실제 배당·분배금 이력(dividends).
   · 최근가(price) · 최근 12개월 분배금 합계(ttmDividend) · 최근 12개월 분배수익률(ttmYield, %).
-  · 원/달러 환율 최신값(open.er-api.com)과 일별 환율 이력(Yahoo USDKRW=X). 미국 종목은 JSON에서
-    USD 그대로 두고, 화면(JS)이 날짜별 환율로 원화 환산한다.
+  · 원/달러 환율 최신값(open.er-api.com)과 일별 환율 이력(Yahoo USDKRW=X) — 최근 3년+. 미국 종목(USD)은
+    JSON에서 USD 그대로 두고, 화면(JS)이 날짜별 환율로 원화 환산한다(SGOV 포함).
+  · 3년보다 짧게 상장된 종목(예: 498400·486290·494300·QQQI·481050)은 실제로 있는 데이터만 싣는다.
+    가상 가격을 지어내지 않으며, prices[0][0](= firstDate)이 그 종목의 실제 첫 거래일이다. 화면(JS)이
+    선택 기간 시작일보다 늦게 상장된 종목을 그 첫 거래일부터 편입하고 안내 배지를 띄운다.
 
 출처
-  · 주가·배당: Yahoo Finance chart API (query1.finance.yahoo.com/v8/finance/chart/<symbol>)
+  · 주가·배당: Yahoo Finance chart API (query1.finance.yahoo.com/v8/finance/chart/<symbol>?range=4y)
+    Yahoo의 close·배당 amount 는 액면분할이 이미 반영된 값이라 추가 보정하지 않는다(SCHD 2024-10-11 3:1 분할 확인).
   · 환율: open.er-api.com/v6/latest/USD (최신) + Yahoo USDKRW=X (일별 이력)
   · 순자산·보수 등 메타데이터는 2026-12-24 전후 공개 자료(운용사·ETF 정보 사이트)를 사람이
     확인해 CATALOG에 적어 둔 값이다. 시세·배당은 매 실행마다 새로 받는다.
@@ -32,6 +37,7 @@ cashflow.html(한국어 FIRE 계산기)의 02 포트폴리오 구성 · 04 최�
 
 Usage: python3 tools/build-fire-etfs.py
 """
+import calendar
 import datetime as dt
 import json
 import os
@@ -76,8 +82,8 @@ CATEGORIES = [
     },
     {
         "id": "cash", "name": "단기 안전자산 / 현금", "color": "#94a3b8",
-        "basis": "국내 파킹형(CD·KOFR) ETF 중 순자산 상위 5종 (2026-12-24 기준)",
-        "desc": "CD·KOFR 금리를 따라가는 파킹형 ETF입니다. 원금 변동이 거의 없고 이자가 분배금이나 기준가 상승으로 쌓입니다.",
+        "basis": "국내 파킹형(CD·KOFR) ETF 4종 + 미국 0~3개월 초단기 국채 ETF SGOV (2026-12-27 기준)",
+        "desc": "CD·KOFR 금리를 따라가는 원화 파킹형 ETF 4종과 미국 만기 0~3개월 초단기 국채 ETF(SGOV)입니다. SGOV는 달러로 사고 매월 분배받으며, 원화 수령액은 원/달러 환율에 따라 달라집니다.",
     },
 ]
 
@@ -161,9 +167,9 @@ CATALOG = [
     {"cat": "cash", "ticker": "423160", "symbol": "423160.KS", "name": "KODEX KOFR금리액티브(합성)",
      "nameEn": "KODEX KOFR Rate Active (Synthetic)", "currency": "KRW", "freq": "월배당",
      "size": "약 3.8조 원", "fee": "0.05%", "note": "하루짜리 국채담보 금리(KOFR)를 따라가는 파킹형 ETF, 매월 분배"},
-    {"cat": "cash", "ticker": "357870", "symbol": "357870.KS", "name": "TIGER CD금리투자KIS(합성)",
-     "nameEn": "TIGER CD Rate Investment KIS (Synthetic)", "currency": "KRW", "freq": "연 1회",
-     "size": "약 3.6조 원", "fee": "0.03%", "note": "CD 금리를 따라가는 장수 파킹형 ETF — 이자가 기준가에 쌓이고 분배는 연 1회"},
+    {"cat": "cash", "ticker": "SGOV", "symbol": "SGOV", "name": "SGOV · iShares 0-3개월 미국 국채",
+     "nameEn": "iShares 0-3 Month Treasury Bond ETF", "currency": "USD", "freq": "월배당",
+     "size": "$127.1B", "fee": "0.09%", "note": "미국 만기 0~3개월 초단기 국채 ETF — 매월 분배, 달러로 사서 원화 수령액은 환율에 따라 달라짐"},
     {"cat": "cash", "ticker": "481050", "symbol": "481050.KS", "name": "KODEX CD1년금리플러스액티브(합성)",
      "nameEn": "KODEX 1Y CD Rate Plus Active (Synthetic)", "currency": "KRW", "freq": "월배당",
      "size": "약 2.7조 원", "fee": "0.05%", "note": "1년물 CD 금리에 추가 수익을 더해 추구하는 파킹형 ETF, 매월 분배"},
@@ -172,8 +178,24 @@ CATALOG = [
      "size": "약 2.3조 원", "fee": "0.03%", "note": "KOFR 금리를 따라가는 파킹형 ETF — 보수 0.03%, 분배는 연 1회"},
 ]
 
-# 일별 시계열을 저장할 시작일 (백테스트 시작 1년 전 + 여유)
-SERIES_FROM = dt.date(2025, 11, 1)
+# 백테스팅 최장 구간(3년)과 시계열 시작 여유 — 일별 시계열은 3년 시작일 30일 전부터 저장한다.
+MAX_PERIOD_MONTHS = 36
+SERIES_PAD_DAYS = 30
+FETCH_RANGE = "4y"
+
+
+def _sub_months(d, n):
+    """d 에서 n개월 전 같은 날(그 달에 없으면 말일). JS monthsBefore 와 같은 규칙."""
+    total = d.year * 12 + (d.month - 1) - n
+    ny, nm0 = divmod(total, 12)
+    nm = nm0 + 1
+    return dt.date(ny, nm, min(d.day, calendar.monthrange(ny, nm)[1]))
+
+
+def _num(v, nd):
+    """반올림 후 정수면 정수로(JSON 바이트 절약)."""
+    r = round(float(v), nd)
+    return int(r) if r == int(r) else r
 
 
 # ---------------------------------------------------------------------------
@@ -201,12 +223,12 @@ def _date_utc(ts):
 # Yahoo chart
 # ---------------------------------------------------------------------------
 def fetch_symbol(symbol):
-    """Yahoo chart(2년 일별 + 배당 + 분할) → (prices, dividends, priceDate).
+    """Yahoo chart(4년 일별 + 배당) → (prices, dividends).
 
-    prices:     [(date, close)] — 분할이 있으면 과거 가격을 분할 조정한다.
-    dividends:  [(ex_date, amount)] — 분할 조정 포함, 최근 2년.
+    prices:     [(date, close)] — Yahoo close 는 액면분할이 이미 반영된 값이라 그대로 쓴다.
+    dividends:  [(ex_date, amount)] — Yahoo amount 도 분할 반영 값, 최근 4년.
     """
-    url = CHART + urllib.parse.quote(symbol) + "?range=2y&interval=1d&events=div%2Csplits"
+    url = CHART + urllib.parse.quote(symbol) + "?range=%s&interval=1d&events=div" % FETCH_RANGE
     j = _get_json(url)
     res = ((j.get("chart") or {}).get("result") or [None])[0]
     if not res:
@@ -220,42 +242,20 @@ def fetch_symbol(symbol):
     if not ts or not closes:
         raise RuntimeError("no prices for " + symbol)
 
-    # 분할 이벤트: 분할일 이전 가격·배당을 나눠 과거 시리즈를 현재 주식 수 기준으로 맞춘다.
-    splits = []
-    for k, v in ((res.get("events") or {}).get("splits") or {}).items():
-        try:
-            num = float(v.get("numerator") or 0)
-            den = float(v.get("denominator") or 0)
-            ratio = num / den if num > 0 and den > 0 else 1.0
-            if ratio > 0 and ratio != 1:
-                splits.append((_date_utc(k), ratio))
-        except Exception:  # noqa: BLE001
-            pass
-    splits.sort()
-
-    def adj_factor(d):
-        f = 1.0
-        for sd, ratio in splits:
-            if d < sd:
-                f /= ratio
-        return f
-
     prices = []
     for t, c in zip(ts, closes):
         if c is None:
             continue
-        d = _date_utc(t)
-        prices.append((d, round(float(c) * adj_factor(d), 4)))
+        prices.append((_date_utc(t), float(c)))
     if not prices:
         raise RuntimeError("no valid closes for " + symbol)
 
     divs = []
     for k, v in ((res.get("events") or {}).get("dividends") or {}).items():
         try:
-            d = _date_utc(k)
-            amt = float(v.get("amount") or 0) * adj_factor(d)
+            amt = float(v.get("amount") or 0)
             if amt > 0:
-                divs.append((d, round(amt, 4)))
+                divs.append((_date_utc(k), amt))
         except Exception:  # noqa: BLE001
             pass
     divs.sort()
@@ -263,7 +263,7 @@ def fetch_symbol(symbol):
 
 
 def fetch_fx():
-    """최신 달러/원 환율(open.er-api.com) + 일별 환율 이력(Yahoo USDKRW=X)."""
+    """최신 달러/원 환율(open.er-api.com) + 일별 환율 이력(Yahoo USDKRW=X, 4년)."""
     latest = None
     source = None
     as_of = None
@@ -277,7 +277,7 @@ def fetch_fx():
     except Exception as exc:  # noqa: BLE001
         print("  [fx] open.er-api failed:", exc)
     hist_prices, _ = fetch_symbol(FX_HISTORY_SYMBOL)
-    hist = [(d, r) for d, r in hist_prices if d >= SERIES_FROM]
+    hist = list(hist_prices)
     if latest is None and hist:
         latest = round(hist[-1][1], 2)
         source = "Yahoo USDKRW=X"
@@ -289,56 +289,33 @@ def fetch_fx():
         "asOf": as_of,
         "historyDate": hist[-1][0].isoformat() if hist else None,
         "source": source,
-        "history": [[d.isoformat(), round(r, 2)] for d, r in hist],
+        "history": hist,  # [(date, rate)] — build() 에서 시계열 시작일부터 자른다
     }
 
 
 # ---------------------------------------------------------------------------
 # 조립
 # ---------------------------------------------------------------------------
-def _month_end_series(prices, anchor_date, end_date):
-    """월별 종가: 시작 앵커(1년 전 오늘) + 매월 마지막 거래일 종가."""
-    out = []
-    dates = [d for d, _ in prices]
-    start_i = None
-    for i, d in enumerate(dates):
-        if d <= anchor_date:
-            start_i = i
-        else:
-            break
-    if start_i is None:
-        return out
-    out.append([dates[start_i].isoformat(), prices[start_i][1]])
-    # anchor 다음 달부터 end_date 가 있는 달까지 각 달의 마지막 거래일
-    y, m = anchor_date.year, anchor_date.month
-    while True:
-        m += 1
-        if m > 12:
-            m = 1
-            y += 1
-        if (y, m) > (end_date.year, end_date.month):
-            break
-        last = None
-        for d, c in prices:
-            if d.year == y and d.month == m and d <= end_date:
-                last = (d, c)
-        if last:
-            out.append([last[0].isoformat(), last[1]])
-    return out
+def build_item(meta, prices, divs, anchor_date, end_date, series_from):
+    """카탈로그 메타 + Yahoo 시계열 → fire-etfs.json 종목 하나.
 
-
-def build_item(meta, prices, divs, anchor_date, end_date):
-    """카탈로그 메타 + Yahoo 시계열 → fire-etfs.json 종목 하나."""
-    px = [(d, c) for d, c in prices if d <= end_date]
+    prices 는 series_from(3년 시작일 30일 전) ~ end_date 만 남긴다. 3년보다 짧게 상장된
+    종목은 데이터가 있는 첫 거래일부터만 실린다(가상 가격을 만들지 않는다).
+    """
+    cur = meta.get("currency")
+    pnd = 2 if cur == "USD" else 1
+    dnd = 4 if cur == "USD" else 2
+    px = [(d, _num(c, pnd)) for d, c in prices if series_from <= d <= end_date]
     if not px:
-        raise RuntimeError("no prices up to end date")
-    # 앵커(1년 전)와 종료일 시세
+        raise RuntimeError("no prices in series window")
+    first_date, first_price = px[0]
+    # 1년 전 앵커(최근 12개월 분배율 기준) — 상장이 앵커보다 늦으면 시리즈 첫 가격
     start_px = None
     for d, c in px:
         if d <= anchor_date:
             start_px = (d, c)
     if not start_px:
-        raise RuntimeError("no price at 1y anchor")
+        start_px = px[0]
     end_date_eff, end_price = px[-1]
 
     # 최근 12개월(앵커 다음 날 ~ 종료일) 배당: 분배락일(ex-date) 기준
@@ -346,25 +323,25 @@ def build_item(meta, prices, divs, anchor_date, end_date):
     ttm_sum = round(sum(a for _, a in ttm), 4)
     ttm_yield = round(ttm_sum / end_price * 100, 2) if end_price > 0 else 0.0
 
-    series = [[d.isoformat(), c] for d, c in px if d >= SERIES_FROM]
-    monthly = _month_end_series(px, anchor_date, end_date_eff)
-    # 백테스트용 배당 이력은 앵커 6개월 전부터 (기간 토글 3/6/12개월 대비)
-    div_from = anchor_date - dt.timedelta(days=200)
-    div_hist = [[d.isoformat(), a] for d, a in divs if div_from <= d <= end_date_eff]
+    series = [[d.isoformat(), c] for d, c in px]
+    # 백테스트용 배당 이력은 시리즈 시작일부터 (기간 토글 3/6/12/24/36개월)
+    div_hist = [[d.isoformat(), _num(a, dnd)] for d, a in divs
+                if series_from <= d <= end_date_eff and a > 0]
 
     out = dict(meta)
     out.update({
-        "price": round(end_price, 4),
+        "price": _num(end_price, pnd),
         "priceDate": end_date_eff.isoformat(),
+        "firstDate": first_date.isoformat(),
+        "firstPrice": first_price,
         "startDate": start_px[0].isoformat(),
-        "startPrice": round(start_px[1], 4),
-        "ttmDividend": ttm_sum,
+        "startPrice": start_px[1],
+        "ttmDividend": _num(ttm_sum, dnd),
         "ttmYield": ttm_yield,
         "ttmCount": len(ttm),
-        "lastDividend": (ttm[-1][1] if ttm else (divs[-1][1] if divs else 0)),
+        "lastDividend": _num(ttm[-1][1] if ttm else (divs[-1][1] if divs else 0), dnd),
         "dividends": div_hist,
         "prices": series,
-        "monthly": monthly,
         "stale": False,
     })
     return out, end_date_eff
@@ -430,9 +407,18 @@ def build(force=False):
     # 3) 공통 기준일 = 성공한 종목의 마지막 거래일 중 가장 최근 (대부분 2026-12-24)
     end_date = max(prices[-1][0] for prices, _ in fetched.values())
     try:
-        anchor_date = end_date.replace(year=end_date.year - 1)  # 1년 전 같은 날
+        anchor_date = end_date.replace(year=end_date.year - 1)  # 1년 전 같은 날 (TTM 분배율 기준)
     except ValueError:  # 2월 29일
         anchor_date = end_date.replace(year=end_date.year - 1, day=28)
+    backtest_from = _sub_months(end_date, MAX_PERIOD_MONTHS)  # 3년 전 같은 날 (최장 백테스트 시작)
+    series_from = backtest_from - dt.timedelta(days=SERIES_PAD_DAYS)  # 일별 시계열 시작 (3년 + 30일)
+
+    # 환율 이력도 시계열 시작일부터만 남긴다 (3년 백테스트의 날짜별 환산용)
+    fx_hist = fx.get("history") or []
+    fx_hist = [h for h in fx_hist if str(h[0]) >= series_from.isoformat()]
+    fx["history"] = [[str(h[0]), round(float(h[1]), 2)] for h in fx_hist]
+    if fx_hist:
+        fx["historyDate"] = str(fx_hist[-1][0])
 
     items = {}
     stale_n = 0
@@ -441,7 +427,7 @@ def build(force=False):
         try:
             if tk in fetched:
                 prices, divs = fetched[tk]
-                item, _ = build_item(meta, prices, divs, anchor_date, end_date)
+                item, _ = build_item(meta, prices, divs, anchor_date, end_date, series_from)
             else:
                 raise RuntimeError("fetch failed")
         except Exception as exc:  # noqa: BLE001
@@ -469,18 +455,21 @@ def build(force=False):
             if tk in items:
                 items[tk]["rank"] = idx + 1
 
-    # 4) 월별 환율(차트·표시용) — 일별 history 에서 각 월 마지막 영업일 값
+    # 4) 메타 — recent 1년(TTM) 앵커와 최장 3년 백테스트 시작일을 함께 싣는다.
     data = {
-        "schema": 1,
+        "schema": 2,
         "updatedAt": dt.datetime.now(KST).replace(microsecond=0).isoformat(),
         "asOf": end_date.isoformat(),
         "anchor": anchor_date.isoformat(),
-        "windowLabel": "최근 1년 (%s ~ %s)" % (anchor_date.isoformat(), end_date.isoformat()),
+        "backtestFrom": backtest_from.isoformat(),
+        "seriesFrom": series_from.isoformat(),
+        "maxPeriodMonths": MAX_PERIOD_MONTHS,
+        "windowLabel": "최근 3년 (%s ~ %s)" % (backtest_from.isoformat(), end_date.isoformat()),
         "source": {
-            "prices": "Yahoo Finance chart API (일별 종가·배당, 분할 조정)",
+            "prices": "Yahoo Finance chart API (일별 종가·배당, 분할 반영값)",
             "fx": fx.get("source"),
             "meta": "순자산·보수·특징: 2026-12-24 전후 공개 자료(운용사·ETF 정보 사이트)에서 확인",
-            "note": "배당·분배금은 Yahoo Finance가 제공하는 분배락일(ex-date) 기준 내역이며 일부 누락이 있을 수 있습니다.",
+            "note": "배당·분배금은 Yahoo Finance가 제공하는 분배락일(ex-date) 기준 내역이며 일부 누락이 있을 수 있습니다. 3년보다 짧게 상장된 종목은 실제 데이터가 있는 첫 거래일부터만 수록합니다.",
         },
         "fx": fx,
         "categories": cats_out,
@@ -493,16 +482,17 @@ def build(force=False):
 
     # 5) 로그 요약
     size_kb = os.path.getsize(OUT) // 1024
-    print("wrote %s (%d KB) — %d items, %d stale, asOf %s, anchor %s, USD/KRW %.2f"
-          % (OUT, size_kb, len(items), stale_n, end_date, anchor_date, fx.get("usdkrw", 0)))
+    print("wrote %s (%d KB = %.1f KB) — %d items, %d stale, asOf %s, anchor %s, backtestFrom %s, seriesFrom %s, USD/KRW %.2f"
+          % (OUT, size_kb, os.path.getsize(OUT) / 1024.0, len(items), stale_n, end_date, anchor_date, backtest_from, series_from, fx.get("usdkrw", 0)))
     for meta in CATALOG:
         it = items.get(meta["ticker"])
         if not it:
             continue
         r = (it["price"] / it["startPrice"] - 1) * 100 if it.get("startPrice") else 0
-        print("  %-8s %-7s px %10.2f  ttmYield %6.2f%%  ttmCnt %2d  priceChg1y %+7.2f%%  %s%s"
+        late = " | 상장 %s (3년 미만 → 그 전 구간 데이터 없음)" % it["firstDate"] if it.get("firstDate", "") > backtest_from.isoformat() else ""
+        print("  %-8s %-7s px %10.2f  ttmYield %6.2f%%  ttmCnt %2d  priceChg1y %+7.2f%%  px %d  %s%s%s"
               % (it["ticker"], it["cat"], it["price"], it["ttmYield"], it.get("ttmCount", 0),
-                 r, it["name"][:26], " [stale]" if it.get("stale") else ""))
+                 r, len(it.get("prices", [])), it["name"][:26], (" [stale]" if it.get("stale") else ""), late))
     return "ok %d items (%d stale) asOf %s" % (len(items), stale_n, end_date)
 
 

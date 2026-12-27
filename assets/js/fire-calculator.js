@@ -1,11 +1,14 @@
 /* ==========================================================================
-   fire-calculator.js — FIRE 계산기 v2 (2026-12-27)
+   fire-calculator.js — FIRE 계산기 v2.1 (2026-12-27)
    1) 5개 분류 × 대표 5종(총 25종) 실제 데이터(assets/data/fire-etfs.json)를 불러와
       카드로 직접 고르고 종목별 비중을 조절 → 최근 1년 실제 분배율로 세후 월 현금흐름 계산
    2) 계좌 유형별 세금 가정: 일반계좌 15.4% / 연금저축·IRP 3.3~5.5% / ISA 비과세+9.9%
    3) FIRE 달성률(목표 월 생활비 대비) 프로그레스 바
-   4) 04 최근 1년 백테스팅: 실제 일별 시세·분배금·환율로
+   4) 04 백테스팅(3년 · 2년 · 1년 · 6개월 · 3개월): 실제 일별 시세·분배금·환율로
       ① 수익률 변화 ② NAV(평가액) 변화 ③ 매월 세후 현금흐름 (순수 SVG 3종)
+      · 상장한 지 선택 기간보다 짧은 종목은 가격을 지어내지 않고, 실제 첫 거래일부터 편입하고
+        그 전 기간은 현금(수익률 0%)으로 계산한다. 화면에 안내 배지·공통 가능 기간을 표시한다.
+   5) 원클릭 프리셋 4종(안정형·균형형·고현금흐름형·AI 추천) — AI 추천은 참고용 데이터 조합
    외부 라이브러리 없이 동작합니다. 세율·분배율 연장은 모두 가정값입니다.
    ========================================================================== */
 (function () {
@@ -34,10 +37,25 @@
     income: {
       picks: { "498400": 30, "JEPQ": 35, "105560": 20, "SCHD": 5, "459580": 10 },
       note: "고현금흐름형 — 커버드콜 65%(한국 30·미국 35) 중심. 세전 현금흐름은 가장 크지만 상승 여력이 제한되고 분배율 변동 위험이 큽니다."
+    },
+    // 2026-12-27 추가 — 실측 데이터(최근 12개월 분배율·분배 주기·기간별 총수익률·변동성)로 검토한
+    // 방어·성장·월현금흐름·달러 분산 균형 조합. 5종 모두 3년 내내 실제 데이터가 있어 빈 구간이 없다.
+    // 참고용 데이터 조합이며 투자 추천이 아니다.
+    ai: {
+      picks: { "441640": 20, "JEPI": 15, "105560": 15, "SCHD": 25, "SGOV": 25 },
+      note: "✨ AI 추천 (참고용 데이터 조합 · 투자 추천 아님) — 방어·성장·월현금흐름·달러를 고르게 섞은 5종. " +
+        "441640 KODEX 미국배당커버드콜액티브 20% (한국 상장 미국배당 커버드콜, 월배당, 한국 커버드콜 중 변동성 가장 낮음) · " +
+        "JEPI 15% (미국 대형주 커버드콜, 월배당, 낮은 변동성) · " +
+        "KB금융 105560 15% (한국 대표 고배당 금융주, 분기배당, 강한 성장) · " +
+        "SCHD 25% (미국 배당성장, 분기배당) · " +
+        "SGOV 25% (미국 0~3개월 초단기 국채, 월배당, 가격 변동 거의 없음). " +
+        "달러 표시 자산(JEPI·SCHD·SGOV) 65% · 원화 표시 자산 35%, 5종 모두 3년 내내 실제 데이터가 있어 3년 백테스트에도 빈 구간이 없습니다."
     }
   };
-  var PERIOD_LABEL = { 12: "최근 1년", 6: "최근 6개월", 3: "최근 3개월" };
-  var PERIOD_WORD = { 12: "1년 전", 6: "6개월 전", 3: "3개월 전" };
+  var PERIOD_LABEL = { 36: "최근 3년", 24: "최근 2년", 12: "최근 1년", 6: "최근 6개월", 3: "최근 3개월" };
+  var PERIOD_WORD = { 36: "3년 전", 24: "2년 전", 12: "1년 전", 6: "6개월 전", 3: "3개월 전" };
+  var PERIODS = [36, 24, 12, 6, 3];
+  function periodWord(p) { return p === 36 ? "3년" : p === 24 ? "2년" : p === 12 ? "1년" : p + "개월"; }
 
   var DATA = null;      // fire-etfs.json
   var ITEMS = {};       // ticker -> item
@@ -648,7 +666,7 @@
   }
 
   /* ======================================================================
-     04 · 최근 1년 백테스팅
+     04 · 백테스팅 (3년 · 2년 · 1년 · 6개월 · 3개월)
      ====================================================================== */
   function monthsBefore(iso, n) {
     var y = +iso.slice(0, 4), m = +iso.slice(5, 7), d = +iso.slice(8, 10);
@@ -687,24 +705,31 @@
 
     var details = [];
     var totalDivGross = 0;
+    var lateListed = [];   // 선택 기간 시작일보다 늦게 상장된 종목 (가격을 지어내지 않고 상장일부터 편입)
+    var commonStart = start;
     for (var d = 0; d < holdings.length; d++) {
       var hd = holdings[d], it = hd.item;
       var alloc = principalWon * hd.eff / 100;
-      var p0 = priceAt(it, start) || it.startPrice || it.price;
-      var fx0 = it.currency === "USD" ? fxAt(start) : 1;
-      var units = alloc / (p0 * fx0);
+      var firstD = it.prices[0][0];
+      var entry = firstD > start ? firstD : start;   // 상장 전이면 실제 첫 거래일부터 편입
+      var p0 = entry === start ? (priceAt(it, start) || it.startPrice || it.price) : priceAt(it, entry);
+      var fx0 = it.currency === "USD" ? fxAt(entry) : 1;
+      var units = p0 ? alloc / (p0 * fx0) : 0;
+      if (firstD > commonStart) commonStart = firstD;
       var divs = [];
       var dArr = it.dividends || [];
       for (var q = 0; q < dArr.length; q++) {
         var dd = dArr[q][0], amt = dArr[q][1];
-        if (dd > start && dd <= end) {
+        if (dd > entry && dd <= end) {
           var fx = it.currency === "USD" ? fxAt(dd) : 1;
           var krw = units * amt * fx;
           divs.push({ date: dd, amount: amt, krw: krw });
           totalDivGross += krw;
         }
       }
-      details.push({ h: hd, it: it, alloc: alloc, p0: p0, units: units, divs: divs });
+      var late = entry > start;
+      if (late) lateListed.push({ ticker: it.ticker, name: it.name, entry: entry, alloc: alloc });
+      details.push({ h: hd, it: it, alloc: alloc, entry: entry, late: late, p0: p0, units: units, divs: divs });
     }
 
     // 전체 분배 이벤트(날짜순)
@@ -720,6 +745,7 @@
       var val = 0;
       for (var m = 0; m < details.length; m++) {
         var det = details[m];
+        if (ds < det.entry) { val += det.alloc; continue; }  // 상장 전: 현금 보유 (수익률 0%)
         var px = priceAt(det.it, ds);
         var fx2 = det.it.currency === "USD" ? fxAt(ds) : 1;
         val += det.units * px * fx2;
@@ -745,7 +771,8 @@
         eff: x.h.eff, yieldPct: x.h.yieldPct,
         alloc: x.alloc, valueEnd: valE, divGross: divTot,
         retPct: (valE + divTot) / x.alloc * 100 - 100,
-        gain: valE + divTot - x.alloc
+        gain: valE + divTot - x.alloc,
+        late: x.late, entry: x.entry
       });
     }
 
@@ -789,7 +816,13 @@
       flow: flow, maxFlow: maxFlow, minFlow: minFlow, nonZeroMonths: nonZero,
       totalDivGross: totalDivGross, totalDivNet: totalDivNet, netFactor: netFactor,
       avgNet: totalDivNet / P, tax: tax, table: table,
-      fxEnd: fxAt(end), fxStart: fxAt(start)
+      fxEnd: fxAt(end), fxStart: fxAt(start),
+      lateListed: lateListed, commonStart: commonStart,
+      commonMonths: (function () {
+        var cy = +commonStart.slice(0, 4), cm = +commonStart.slice(5, 7);
+        var ey = +end.slice(0, 4), em = +end.slice(5, 7);
+        return Math.max(0, (ey - cy) * 12 + (em - cm));
+      })()
     };
   }
 
@@ -888,25 +921,41 @@
       out.push('<line x1="' + f.ml + '" y1="' + gy.toFixed(1) + '" x2="' + (w - f.mr) + '" y2="' + gy.toFixed(1) + '" stroke="#1e2a3f" stroke-width="1"/>');
       out.push('<text x="' + (f.ml - 5) + '" y="' + (gy + 3.2).toFixed(1) + '" text-anchor="end" font-size="9" fill="#6b7c93">' + comma(gv / 10000) + '</text>');
     }
+    var dense = n > 13;   // 2년·3년(24·36개월)은 막대가 촘촘해 값·월 눈금을 솎아 표시한다
+    var lastLab = -99;
     for (i = 0; i < n; i++) {
       var v = flow[i].net;
       var cx = f.ml + slot * (i + 0.5);
       var bh = Math.max(0, (v / hi) * f.ph);
       var by = f.mt + f.ph - bh;
       var col = v <= 0 ? "#2b3a55" : (v >= goalNet ? "#4ade80" : "#f7931a");
-      out.push('<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, bh).toFixed(1) + '" rx="2.2" fill="' + col + '"/>');
-      if (v > 0.5) {
-        out.push('<text x="' + cx.toFixed(1) + '" y="' + (by - 3.2).toFixed(1) + '" text-anchor="middle" font-size="7.4" fill="#93a3b8">' + comma(Math.round(v / 10000)) + '</text>');
+      out.push('<rect class="bt-bar" x="' + (cx - bw / 2).toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, bh).toFixed(1) + '" rx="2.2" fill="' + col + '"/>');
+      if (v > 0.5 && (!dense || i % 3 === 0 || i === n - 1)) {
+        out.push('<text x="' + cx.toFixed(1) + '" y="' + (by - 3.2).toFixed(1) + '" text-anchor="middle" font-size="' + (dense ? "6.6" : "7.4") + '" fill="#93a3b8">' + comma(Math.round(v / 10000)) + '</text>');
       }
-      var lab = i === 0 ? (flow[i].ym.slice(2, 4) + "." + (+flow[i].ym.slice(5, 7))) : String(+flow[i].ym.slice(5, 7));
-      out.push('<text x="' + cx.toFixed(1) + '" y="' + (h - 10) + '" text-anchor="middle" font-size="8" fill="#6b7c93">' + lab + '</text>');
+      var mon = +flow[i].ym.slice(5, 7);
+      var lab = null;
+      if (!dense) lab = i === 0 ? (flow[i].ym.slice(2, 4) + "." + mon) : String(mon);
+      else if (i === 0) lab = flow[i].ym.slice(2, 4) + "." + mon;
+      else if (mon === 1) lab = flow[i].ym.slice(2, 4) + ".1";
+      else if (mon === 4 || mon === 7 || mon === 10) lab = String(mon);
+      else if (i === n - 1) lab = String(mon);
+      if (lab != null && (!dense || i === 0 || i - lastLab >= 2)) {
+        lastLab = i;
+        out.push('<text x="' + cx.toFixed(1) + '" y="' + (h - 10) + '" text-anchor="middle" font-size="8" fill="#6b7c93">' + lab + '</text>');
+      }
     }
-    // 목표 월 생활비 선
+    // 목표 월 생활비 선 (라벨은 왼쪽 위에 — 오른쪽은 큰 막대·값 라벨과 겹칠 수 있음)
     if (goalNet > 0) {
       var gy2 = y(goalNet);
       if (gy2 >= f.mt - 2) {
         out.push('<line x1="' + f.ml + '" y1="' + gy2.toFixed(1) + '" x2="' + (w - f.mr) + '" y2="' + gy2.toFixed(1) + '" stroke="#fbbf24" stroke-width="1.3" stroke-dasharray="4 3"/>');
-        out.push('<text x="' + (w - f.mr) + '" y="' + (gy2 - 4).toFixed(1) + '" text-anchor="end" font-size="8.5" fill="#fbbf24">목표 ' + esc(manWon1(goalNet)) + '</text>');
+        var gtxt = '목표 ' + manWon1(goalNet);
+        var gtw = 5;
+        for (var gi = 0; gi < gtxt.length; gi++) gtw += gtxt.charCodeAt(gi) > 255 ? 8.8 : 4.6;
+        var gx = f.ml + 2, gty = gy2 - 4;
+        out.push('<rect class="bt-goal-bg" x="' + gx.toFixed(1) + '" y="' + (gty - 8).toFixed(1) + '" width="' + gtw.toFixed(1) + '" height="10.5" rx="2.5" fill="#0b1220" fill-opacity="0.85"/>');
+        out.push('<text x="' + (gx + 2.5).toFixed(1) + '" y="' + gty.toFixed(1) + '" text-anchor="start" font-size="8.5" fill="#fbbf24">' + esc(gtxt) + '</text>');
       }
     }
     out.push('</svg>');
@@ -921,7 +970,8 @@
       setText("btKpiDiv", "—"); setText("btKpiDivSub", "—");
       setText("btKpiReturn", "—"); setText("btKpiReturnSub", "—");
       ["btReturnChart", "btNavChart", "btFlowChart"].forEach(function (id) { var el = $(id); if (el) el.innerHTML = '<p class="small muted mb-0 fire-bt-empty">2번에서 상품을 하나 이상 고르면 여기에 그래프가 나타납니다.</p>'; });
-      if (rep) rep.innerHTML = "2번 포트폴리오에서 상품을 고르고 비중을 정하면, 그 비중대로 1년 전에 투자했을 때의 결과를 여기에 계산합니다.";
+      if (rep) rep.innerHTML = "2번 포트폴리오에서 상품을 고르고 비중을 정하면, 그 비중대로 선택한 기간 전에 투자했을 때의 결과를 여기에 계산합니다.";
+      var notice0 = $("btListNotice"); if (notice0) { notice0.innerHTML = ""; notice0.hidden = true; }
       setText("btFlowStats", "");
       var tb = $("btTableBody"); if (tb) tb.innerHTML = '<tr><td colspan="6">고른 상품이 없습니다.</td></tr>';
       var basis = $("btBasis"); if (basis) basis.textContent = "—";
@@ -934,7 +984,28 @@
 
     // KPI 카드
     setText("btKpiPrincipal", eokman(bt.principal));
-    setText("btKpiPrincipalSub", PERIOD_WORD[P] + "(" + ymdDot(bt.start) + ") 종가에 비중대로 매수 · 분배금 재투자 안 함");
+    setText("btKpiPrincipalSub", PERIOD_WORD[P] + "(" + ymdDot(bt.start) + ") 종가에 비중대로 매수 · 분배금 재투자 안 함" + (bt.lateListed.length ? " · 상장 전 종목은 실제 상장일부터 편입" : ""));
+
+    // 상장 3년 미만 종목 안내 배지 (가격을 지어내지 않고 실제 첫 거래일부터 반영)
+    var notice = $("btListNotice");
+    if (notice) {
+      if (bt.lateListed.length) {
+        var liHtml = [];
+        for (var li = 0; li < bt.lateListed.length; li++) {
+          var ll = bt.lateListed[li];
+          liHtml.push("<li><strong>" + esc(ll.ticker) + "</strong> " + esc(ll.name) + " — 실제 첫 거래일 " + ymdDot(ll.entry) + "부터 편입 (그 전 기간은 현금 보유 · 수익률 0%)" +
+            (ll.entry > bt.commonStart ? "" : "") + "</li>");
+        }
+        notice.innerHTML =
+          "<strong>⚠ 일부 종목은 " + periodWord(P) + " 구간 시작(" + ymdDot(bt.start) + ") 전에 상장되지 않았습니다 — 상장 전 구간은 데이터가 없어 현금(수익률 0%)으로 두고 실제 상장일부터 반영했습니다</strong>" +
+          "<ul>" + liHtml.join("") + "</ul>" +
+          '<span class="small muted">선택한 조합 전체가 함께 데이터를 가진 기간은 ' + ymdDot(bt.commonStart) + ' ~ ' + ymdDot(bt.end) + ' (약 ' + bt.commonMonths + '개월)입니다.</span>';
+        notice.hidden = false;
+      } else {
+        notice.innerHTML = "";
+        notice.hidden = true;
+      }
+    }
     setText("btKpiNav", eokman(bt.endNav));
     setText("btKpiNavSub", "원금 대비 주가만 " + pctStr(bt.priceOnlyPct, 1) + " (" + ymdDot(bt.end) + " 기준)");
     setText("btKpiDiv", manWon1(bt.totalDivNet));
@@ -972,7 +1043,7 @@
     stats.push('<div class="fire-bt-stat"><span>월 평균 (세후)</span><strong>' + fm(bt.avgNet) + '</strong></div>');
     stats.push('<div class="fire-bt-stat"><span>가장 많은 달</span><strong>' + fm(bt.maxFlow) + '</strong></div>');
     stats.push('<div class="fire-bt-stat"><span>가장 적은 달</span><strong>' + fm(bt.minFlow) + '</strong></div>');
-    stats.push('<div class="fire-bt-stat"><span>' + (P === 12 ? "1년" : P + "개월") + ' 누적 (세후)</span><strong>' + fm(bt.totalDivNet) + '</strong></div>');
+    stats.push('<div class="fire-bt-stat"><span>' + periodWord(P) + ' 누적 (세후)</span><strong>' + fm(bt.totalDivNet) + '</strong></div>');
     stats.push('<div class="fire-bt-stat"><span>목표 월 생활비</span><strong>' + fm(goalNet) + '</strong></div>');
     stats.push('<div class="fire-bt-stat"><span>목표 대비 (월 평균)</span><strong>' + (goalNet > 0 ? (bt.avgNet / goalNet * 100).toFixed(0) + "%" : "—") + '</strong></div>');
     $("btFlowStats").innerHTML = stats.join("");
@@ -981,8 +1052,9 @@
     var rows = [];
     for (var i = 0; i < bt.table.length; i++) {
       var t = bt.table[i];
+      var tag = t.late ? ' <span class="fire-bt-tag" title="선택 기간 시작 전에는 상장되지 않아 실제 첫 거래일부터 편입">상장 ' + ymdDot(t.entry).slice(2) + '부터</span>' : "";
       rows.push(
-        '<tr><td><span class="fire-dot" style="--c:' + t.color + '"></span>' + esc(t.name) + ' <span class="small muted">' + esc(t.ticker) + '</span></td>' +
+        '<tr><td><span class="fire-dot" style="--c:' + t.color + '"></span>' + esc(t.name) + ' <span class="small muted">' + esc(t.ticker) + '</span>' + tag + '</td>' +
         '<td>' + t.eff.toFixed(1) + '%</td>' +
         '<td style="color:' + (t.retPct >= 0 ? "#4ade80" : "#f87171") + ';font-weight:700">' + pctStr(t.retPct, 1) + '</td>' +
         '<td>' + eokman(t.valueEnd) + '</td>' +
@@ -1009,6 +1081,11 @@
     if (bt.nonZeroMonths < flowCount) {
       ex.push(" 분배가 없는 달이 " + (flowCount - bt.nonZeroMonths) + "개 있어 달마다 들어오는 금액 차이가 큽니다.");
     }
+    if (bt.lateListed.length) {
+      var llNames = [];
+      for (var lj = 0; lj < bt.lateListed.length; lj++) llNames.push(bt.lateListed[lj].ticker + "(" + ymdDot(bt.lateListed[lj].entry) + ")");
+      ex.push(" 다만 " + llNames.join(", ") + "은(는) " + periodWord(P) + " 전에 상장되지 않아, 상장 전 기간은 현금(수익률 0%)으로 두고 실제 첫 거래일부터 편입했다고 계산했습니다(조합 전체 공통 기간 " + bt.commonMonths + "개월).");
+    }
     if (rep) rep.innerHTML = ex.join("");
 
     // 근거·가정
@@ -1016,10 +1093,11 @@
     if (basis) {
       basis.innerHTML =
         '<strong>계산 근거</strong> · 기준일 ' + ymdDot(DATA.asOf) + ' 종가 · 기간 ' + ymdDot(bt.start) + ' ~ ' + ymdDot(bt.end) +
+        (bt.lateListed.length ? ' · 상장 3년 미만 종목 ' + bt.lateListed.length + '개는 실제 상장일부터 편입(상장 전 기간은 현금 보유·수익률 0%)' : '') +
         ' · 미국 종목은 기간 중 매일의 원/달러 환율(Yahoo USDKRW=X)로 원화 환산(마지막 날 ' + comma(bt.fxEnd) + '원) · ' +
         '세금: ' + esc(bt.tax.label) + ' · 분배금은 분배락일(ex-date) 기준으로 받은 현금으로 계산(재투자 안 함) · ' +
         '매수 수수료·환전 수수료·총보수·물가 미반영 · 데이터 갱신 ' + esc(stampKst(DATA.updatedAt)) + ' (Yahoo Finance) · ' +
-        '<strong>과거 ' + (P === 12 ? "1년" : P + "개월") + ' 실측 백테스트이며 미래 수익을 보장하지 않습니다.</strong>';
+        '<strong>과거 ' + periodWord(P) + ' 실측 백테스트이며 미래 수익을 보장하지 않습니다.</strong>';
     }
   }
 
@@ -1050,6 +1128,68 @@
       var rep = $("btExplain");
       if (rep) rep.textContent = "백테스트 계산 중 문제가 생겼습니다. 입력을 조금 바꿔 다시 시도해 주세요.";
     }
+  }
+
+  /* ---------- 공유 카드용 요약 (sns-share.js 가 읽어 감) ---------- */
+  function presetInfo() {
+    var btns = document.querySelectorAll("[data-fire-preset]");
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].getAttribute("aria-pressed") === "true") {
+        var k = btns[i].getAttribute("data-fire-preset");
+        var label = k === "ai" ? "AI 추천" : String(btns[i].textContent || "").replace(/\s+/g, " ").trim();
+        return { key: k, label: label };
+      }
+    }
+    return { key: "custom", label: "내 포트폴리오" };
+  }
+  function backtestFor(c, P) {
+    var keep = state.period;
+    state.period = P;
+    var b = null;
+    try { b = computeBacktest(c); } catch (e) { b = null; }
+    state.period = keep;
+    return b;
+  }
+  function shareData() {
+    if (!DATA || !lastCalc) return null;
+    var c = lastCalc;
+    if (!c.items.length || c.sumW <= 0) return null;
+    var pn = presetInfo();
+    var accLabel = state.account === "pension" ? "연금저축·IRP" : state.account === "isa" ? "ISA" : "일반계좌";
+    var periods = {};
+    var flow12 = [];
+    [12, 24, 36].forEach(function (p) {
+      var b = backtestFor(c, p);
+      if (!b) return;
+      periods[p] = {
+        retPct: b.totalRetPct, priceOnlyPct: b.priceOnlyPct, endNav: b.endNav,
+        totalDivNet: b.totalDivNet, totalDivGross: b.totalDivGross,
+        start: b.start, end: b.end, lateCount: b.lateListed.length,
+        lateTickers: b.lateListed.map(function (x) { return x.ticker; })
+      };
+      if (p === 12) flow12 = b.flow.map(function (f) { return { ym: f.ym, net: f.net }; });
+    });
+    var picks = c.items.map(function (a) {
+      return {
+        ticker: a.ticker, name: a.item.name, eff: a.eff, yieldPct: a.yieldPct,
+        cat: a.cat, color: a.color
+      };
+    });
+    return {
+      presetKey: pn.key, presetLabel: pn.label,
+      account: state.account, accountLabel: accLabel, taxShort: c.tax.short, taxLabel: c.tax.label,
+      principalWon: c.principalWon, principalTxt: eokman(c.principalWon),
+      weightedYield: c.weightedYield, yieldTxt: c.weightedYield.toFixed(2) + "%",
+      monthlyNet: c.monthlyNet, monthlyNetTxt: manWon1(c.monthlyNet),
+      monthlyGross: c.monthlyGross, monthlyGrossTxt: manWon1(c.monthlyGross),
+      annualGross: c.annualGross, annualNet: c.annualNet,
+      goalWon: c.goalWon, goalTxt: state.goal.toLocaleString("ko-KR") + "만 원",
+      rate: c.rate, rateTxt: (c.rate >= 1000 ? "999+" : c.rate.toFixed(1)) + "%",
+      needPrincipalTxt: c.needPrincipal > 0 ? eokman(c.needPrincipal) : "—",
+      picks: picks, periods: periods, flow12: flow12,
+      asOf: DATA.asOf, updatedAt: DATA.updatedAt, period: state.period,
+      lateNow: (lastBt && lastBt.lateListed) ? lastBt.lateListed.map(function (x) { return x.ticker; }) : []
+    };
   }
 
   /* ---------- 입력값 저장 ---------- */
@@ -1085,7 +1225,7 @@
     if (!silent) updateAndSave();
   }
   function setPeriod(p, silent) {
-    state.period = (p === 6 || p === 3) ? p : 12;
+    state.period = PERIODS.indexOf(p) >= 0 ? p : 12;
     var btns = document.querySelectorAll("[data-fire-period]");
     for (var i = 0; i < btns.length; i++) {
       btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-fire-period") === String(state.period) ? "true" : "false");
@@ -1301,6 +1441,9 @@
     bind();
     loadData();
   }
+
+  /* 공유 카드(sns-share.js)가 읽는 요약 API */
+  window.BTCFire = { shareData: shareData, preset: presetInfo };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);

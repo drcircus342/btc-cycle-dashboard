@@ -14,8 +14,8 @@
 <meta name="bitmedia-site-verification" content="1abe45c7192899b8968239951df7eb4e" />
 <meta name="naver-site-verification" content="15ef0366ad24c88346e36aec59587d436caeef8c" />
 <title>FIRE 계산기 | 커버드콜·고배당 월 현금흐름 포트폴리오 | 비트사이클</title>
-<meta name="description" content="5개 분류 25개 실제 ETF·종목 중 직접 골라 포트폴리오를 만들고, 최근 1년 실제 주가·분배금으로 백테스팅(수익률·평가액·매월 세후 현금흐름)과 FIRE 달성률을 계산합니다.">
-<meta name="keywords" content="FIRE 계산기, ETF 선택, 포트폴리오 백테스팅, 1년 백테스팅, 커버드콜 ETF, 고배당주, 월배당, 월 현금흐름, 배당소득세 15.4%, ISA 비과세, 연금저축 연금소득세, FIRE 달성률, JEPI, JEPQ, SCHD, KODEX 200타겟위클리커버드콜">
+<meta name="description" content="5개 분류 25개 실제 ETF·종목 중 직접 골라 포트폴리오를 만들고, 최근 3년(3년·2년·1년·6개월·3개월) 실제 주가·분배금으로 백테스팅(수익률·평가액·매월 세후 현금흐름)과 FIRE 달성률을 계산합니다.">
+<meta name="keywords" content="FIRE 계산기, ETF 선택, 포트폴리오 백테스팅, 3년 백테스팅, 2년 백테스팅, 커버드콜 ETF, 고배당주, 월배당, 월 현금흐름, 배당소득세 15.4%, ISA 비과세, 연금저축 연금소득세, FIRE 달성률, JEPI, JEPQ, SCHD, SGOV, KODEX 200타겟위클리커버드콜">
 <meta name="author" content="김치용 | 비트사이클 운영자">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.bitcyclelab.com/cashflow.html">
@@ -28,22 +28,26 @@
 <link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/cashflow.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="비트사이클">
-<meta property="og:title" content="FIRE 계산기 | 커버드콜·고배당 월 현금흐름 포트폴리오 | 비트사이클">
-<meta property="og:description" content="목돈을 한국·미국 커버드콜 ETF와 고배당주에 나눠 담았을 때의 세후 월 현금흐름과 FIRE 달성률을 계좌 유형(일반·연금저축·ISA)별 세금까지 반영해 시뮬레이션하는 무료 계산기입니다.">
+<meta property="og:title" content="FIRE 계산기 | 커버드콜·고배당 ETF 세후 월 현금흐름·3년 백테스팅 | 비트사이클">
+<meta property="og:description" content="25개 실제 ETF·종목 중 직접 골라 최근 3년 실제 주가·분배금으로 백테스팅하고, 계좌 유형별 세금까지 반영한 세후 월 현금흐름과 FIRE 달성률을 계산하는 무료 계산기입니다.">
 <meta property="og:url" content="https://www.bitcyclelab.com/cashflow.html">
-<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta property="og:image" content="https://www.bitcyclelab.com/assets/img/og-fire.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FIRE 현금흐름 계산기 — 25종 ETF·종목 선택 · 3년 백테스팅 · 월 세후 현금흐름">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="FIRE 계산기 — 커버드콜·고배당 월 현금흐름">
-<meta name="twitter:description" content="커버드콜·고배당 포트폴리오의 세후 월 현금흐름과 FIRE 달성률을 한 화면에서 계산합니다.">
-<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-cover.png">
+<meta name="twitter:title" content="FIRE 계산기 — 커버드콜·고배당 ETF 세후 월 현금흐름">
+<meta name="twitter:description" content="25개 실제 ETF·종목 선택, 최근 3년 백테스팅, 세후 월 현금흐름과 FIRE 달성률을 한 화면에서 계산합니다.">
+<meta name="twitter:image" content="https://www.bitcyclelab.com/assets/img/og-fire.png">
+<meta name="twitter:image:alt" content="FIRE 현금흐름 계산기 — 25종 ETF·종목 선택 · 3년 백테스팅 · 월 세후 현금흐름">
 
 <meta name="theme-color" content="#080b12">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/assets/img/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261227a">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261227b">
 
 <script type="application/ld+json">
 {
@@ -74,10 +78,10 @@
       "description": "투자 목돈을 한국·미국 커버드콜 ETF와 고배당주, 단기 안전자산에 나눠 담았을 때의 세후 월 현금흐름과 목표 생활비 대비 FIRE 달성률을 계좌 유형별 세금 가정과 함께 계산하는 무료 웹 도구.",
       "featureList": [
         "5개 분류 × 대표 5개(총 25개) 실제 ETF·종목 직접 선택과 비중 조절",
-        "최근 1년 실제 주가·분배금 백테스팅(수익률 변화·NAV 변화·매월 세후 현금흐름)",
+        "최근 3년·2년·1년·6개월·3개월 실제 주가·분배금 백테스팅(수익률 변화·NAV 변화·매월 세후 현금흐름)",
         "투자 목돈·계좌 유형별 세후 월 현금흐름 계산",
         "최근 12개월 실제 분배금 기반 TTM 분배율",
-        "안정형·균형형·고현금흐름형 원클릭 프리셋",
+        "안정형·균형형·고현금흐름형·AI 추천 원클릭 프리셋",
         "일반계좌 15.4%·연금저축 3.3~5.5%·ISA 비과세+9.9% 비교",
         "FIRE 달성률 프로그레스 바",
         "분류별 비중 도넛 차트와 월 현금흐름 막대 비교",
@@ -126,13 +130,18 @@
         },
         {
           "@type": "Question",
-          "name": "ETF를 직접 골라 1년 백테스팅은 어떻게 계산하나요?",
-          "acceptedAnswer": {"@type": "Answer", "text": "2번에서 고른 종목과 비중대로 1년 전 종가에 투자했다고 가정하고, 최근 1년 실제 일별 주가와 분배금으로 계산합니다. 미국 종목은 그날그날의 원/달러 환율로 원화 환산하고, 분배금은 분배락일(ex-date) 기준으로 받은 현금으로 봅니다(재투자 안 함). 매월 세후 현금흐름에는 선택한 계좌의 세금 가정(일반 15.4%·연금 3.3~5.5%·ISA 비과세+9.9%)을 반영했습니다. 과거 1년의 실측 결과이며 미래 수익을 보장하지 않습니다."}
+          "name": "ETF를 직접 골라 2년·3년 백테스팅은 어떻게 계산하나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "2번에서 고른 종목과 비중대로 선택한 기간(3년·2년·1년·6개월·3개월) 시작일 종가에 투자했다고 가정하고, 그 기간의 실제 일별 주가와 분배금으로 계산합니다. 미국 종목은 그날그날의 원/달러 환율로 원화 환산하고, 분배금은 분배락일(ex-date) 기준으로 받은 현금으로 봅니다(재투자 안 함). 매월 세후 현금흐름에는 선택한 계좌의 세금 가정(일반 15.4%·연금 3.3~5.5%·ISA 비과세+9.9%)을 반영했습니다. 상장한 지 선택한 기간보다 짧은 ETF는 가격을 지어내지 않고 실제 첫 거래일부터 편입하며, 그 전 기간은 현금(수익률 0%)으로 계산하고 화면에 안내 배지를 표시합니다. 과거의 실측 결과이며 미래 수익을 보장하지 않습니다."}
         },
         {
           "@type": "Question",
           "name": "25개 ETF·종목은 어떤 기준으로 골랐나요?",
-          "acceptedAnswer": {"@type": "Answer", "text": "자산규모(순자산)·인지도·거래량을 기준으로 한국 커버드콜 ETF 5종, 미국 커버드콜 ETF 5종, 한국 고배당주 5종목, 미국 고배당·배당성장 5종, 단기 안전자산(CD·KOFR) ETF 5종을 골랐습니다. 가격·분배금·환율은 매일 자동으로 갱신되며, 특정 상품의 추천이 아닙니다."}
+          "acceptedAnswer": {"@type": "Answer", "text": "자산규모(순자산)·인지도·거래량을 기준으로 한국 커버드콜 ETF 5종, 미국 커버드콜 ETF 5종, 한국 고배당주 5종목, 미국 고배당·배당성장 5종, 단기 안전자산(국내 CD·KOFR ETF 4종 + 미국 0~3개월 초단기 국채 ETF SGOV) 5종을 골랐습니다. 가격·분배금·환율은 매일 자동으로 갱신되며, 특정 상품의 추천이 아닙니다."}
+        },
+        {
+          "@type": "Question",
+          "name": "AI 추천 프리셋은 어떤 기준으로 만들었나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "각 분류 대표 1종으로 방어·성장·월현금흐름·달러 분산을 고르게 섞은 참고용 조합입니다. 한국 커버드콜 441640(KODEX 미국배당커버드콜액티브)·미국 커버드콜 JEPI·한국 고배당 KB금융(105560)·미국 배당성장 SCHD·미국 초단기 국채 SGOV를 최근 12개월 실제 분배율, 분배 주기, 기간별 총수익률, 변동성을 비교해 비중을 정했습니다. 투자 추천이 아닌 데이터 기반 예시입니다."}
         },
         {
           "@type": "Question",
@@ -219,13 +228,13 @@
       <span class="eyebrow">FIRE Portfolio Calculator</span>
       <h1>FIRE 계산기 — 커버드콜·고배당 <span class="hl">월 현금흐름</span></h1>
       <p class="hero-lead">
-        한국·미국 커버드콜 ETF, 고배당주, 현금성 ETF까지 <strong>5개 분류 × 대표 5개(총 25개)</strong> 중 원하는 상품을 직접 골라
-        포트폴리오를 만들면, <strong>최근 1년 실제 주가와 분배금</strong>으로 백테스팅(수익률 변화·평가액 변화·매월 세후 현금흐름)과
+        한국·미국 커버드콜 ETF, 고배당주, 단기 안전자산까지 <strong>5개 분류 × 대표 5개(총 25개)</strong> 중 원하는 상품을 직접 골라
+        포트폴리오를 만들면, <strong>최근 3년 실제 주가와 분배금</strong>으로 백테스팅(3년·2년·1년·6개월·3개월, 수익률 변화·평가액 변화·매월 세후 현금흐름)과
         FIRE 달성률을 바로 계산합니다.
       </p>
       <div class="cf-hero-facts">
         <span class="cf-fact">직접 고르는 <strong>25개 ETF·종목</strong></span>
-        <span class="cf-fact">실제 최근 1년 데이터 <strong>백테스팅</strong></span>
+        <span class="cf-fact">실제 최근 3년 데이터 <strong>백테스팅</strong></span>
         <span class="cf-fact">계좌 유형 <strong>3종 세금 비교</strong></span>
         <span class="cf-fact"><strong>투자 조언 아님</strong></span>
       </div>
@@ -366,8 +375,10 @@
             <button class="chip" type="button" data-fire-preset="stable" aria-pressed="false">안정형(배당성장 중심)</button>
             <button class="chip" type="button" data-fire-preset="balanced" aria-pressed="true">균형형(월배당 믹스)</button>
             <button class="chip" type="button" data-fire-preset="income" aria-pressed="false">고현금흐름형(커버드콜 중심)</button>
+            <button class="chip chip-ai" type="button" data-fire-preset="ai" aria-pressed="false">✨ AI 추천</button>
           </div>
           <p class="fire-preset-note" id="firePresetNote">불러오는 중…</p>
+          <p class="fire-ai-note">✨ <strong>AI 추천</strong>은 최근 12개월 실제 분배율·분배 주기와 최근 3년 총수익률·변동성을 비교해 방어·성장·월현금흐름·달러 분산을 고르게 섞은 <strong>참고용 데이터 조합</strong>입니다. 투자 추천이 아닙니다.</p>
 
           <div class="fire-picked-head">
             <h3 class="mb-0">내가 담은 상품 <span id="firePickedCount">0개</span></h3>
@@ -472,21 +483,25 @@
     </div>
   </section>
 
-  <!-- ============================ 04 · 최근 1년 백테스팅 ============================ -->
+  <!-- ============================ 04 · 백테스팅 (3년·2년·1년·6개월·3개월) ============================ -->
   <section class="section" id="backtest">
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">04 · 최근 1년 백테스팅</span>
-          <h2>1년 전 이 포트폴리오로 투자했다면?</h2>
-          <p>2번에서 고른 <strong>종목·비중·투자 원금·계좌 세금</strong>을 그대로 넣어, 실제 최근 1년 주가와 분배금으로 계산합니다. 입력을 바꾸면 아래 3개 그래프가 바로 다시 그려집니다.</p>
+          <span class="eyebrow">04 · 백테스팅 (최근 3년)</span>
+          <h2>3년·2년·1년 전 이 포트폴리오로 투자했다면?</h2>
+          <p>2번에서 고른 <strong>종목·비중·투자 원금·계좌 세금</strong>을 그대로 넣어, 실제 최근 3년 주가와 분배금으로 계산합니다. 입력이나 기간을 바꾸면 아래 3개 그래프가 바로 다시 그려집니다.</p>
         </div>
         <div class="fire-period" role="group" aria-label="백테스트 기간">
+          <button class="chip" type="button" data-fire-period="36" aria-pressed="false">3년</button>
+          <button class="chip" type="button" data-fire-period="24" aria-pressed="false">2년</button>
           <button class="chip" type="button" data-fire-period="12" aria-pressed="true">최근 1년</button>
           <button class="chip" type="button" data-fire-period="6" aria-pressed="false">6개월</button>
           <button class="chip" type="button" data-fire-period="3" aria-pressed="false">3개월</button>
         </div>
       </div>
+
+      <div class="fire-bt-notice" id="btListNotice" hidden></div>
 
       <div class="fire-kpi-grid fire-bt-kpis" aria-live="polite">
         <div class="fire-kpi">
@@ -533,7 +548,7 @@
         <div class="card fire-bt-card fire-bt-card-wide">
           <div class="fire-bt-card-head">
             <h3>③ 매월 세후 현금흐름</h3>
-            <span>분배락일 기준 월별 분배금에서 선택한 계좌의 세금을 뺀 금액(만 원) · 점선 = 목표 월 생활비 · 가로축 숫자는 월(첫 칸은 연.월)</span>
+            <span>분배락일 기준 월별 분배금에서 선택한 계좌의 세금을 뺀 금액(만 원) · 점선 = 목표 월 생활비 · 가로축 숫자는 월(첫 칸은 연.월, 장기 구간은 분기 눈금)</span>
           </div>
           <div class="fire-bt-chart fire-bt-chart-flow" id="btFlowChart" role="img" aria-label="매월 세후 현금흐름 그래프">
             <p class="small muted mb-0 fire-bt-empty">계산 중…</p>
@@ -547,7 +562,7 @@
       <div class="mt-2">
         <div class="table-wrap">
           <table class="data">
-            <caption class="visually-hidden">선택한 종목별 최근 1년 성과: 비중, 1년 수익률, 지금 평가액, 받은 분배금, 기여 손익</caption>
+            <caption class="visually-hidden">선택한 종목별 기간 성과: 비중, 기간 수익률, 지금 평가액, 받은 분배금, 기여 손익</caption>
             <thead>
               <tr>
                 <th scope="col">선택 종목</th>
@@ -562,7 +577,7 @@
               <tr><td colspan="6">계산 중…</td></tr>
             </tbody>
           </table>
-          <div class="table-note" id="btTableNote">기여 손익 = 지금 평가액 + 받은 분배금 − 처음 투자금. 표의 금액은 모두 세전이며, 세후 현금흐름은 위 ③번 그래프와 요약에 반영했습니다.</div>
+          <div class="table-note" id="btTableNote">기여 손익 = 지금 평가액 + 받은 분배금 − 처음 투자금. 표의 금액은 모두 세전이며, 세후 현금흐름은 위 ③번 그래프와 요약에 반영했습니다. ‘상장 …부터’ 배지가 붙은 종목은 선택 기간 시작 전에 상장되지 않아 실제 첫 거래일부터 편입한 종목입니다(그 전 기간은 현금 보유·수익률 0% 가정, 기간 수익률도 상장일 이후 기준).</div>
         </div>
         <p class="table-hint">좌우로 넘기면 분배금과 기여 손익까지 볼 수 있습니다 →</p>
       </div>
@@ -578,7 +593,7 @@
         <div>
           <span class="eyebrow">05 · 가정과 위험</span>
           <h2>숫자를 읽기 전에 알아야 할 것</h2>
-          <p>이 계산기는 실제 최근 1년 데이터로 과거를 계산하는 도구입니다. 수익률 예측이나 투자 조언이 아닙니다.</p>
+          <p>이 계산기는 실제 최근 3년 데이터로 과거를 계산하는 도구입니다. 수익률 예측이나 투자 조언이 아닙니다.</p>
         </div>
       </div>
 
@@ -600,7 +615,8 @@
             <li><strong>해외 배당 과세.</strong> 미국 상장 ETF는 현지 원천징수 뒤 국내에서 과세·외국납부세액공제로 정산됩니다. 위 계좌별 세후 금액은 이를 단순화한 가정이므로 실제와 차이가 납니다.</li>
             <li><strong>세법 변경.</strong> 세율·비과세 한도·종합과세 기준은 정부 정책에 따라 바뀔 수 있으며, 최신 세법 개정은 반영하지 않았습니다.</li>
             <li><strong>물가·수수료 미반영.</strong> ETF 총보수, 매매 수수료, 환전 수수료, 인플레이션은 넣지 않았습니다.</li>
-            <li><strong>백테스트는 과거의 실측값입니다.</strong> 최근 1년의 실제 주가·분배금·환율로 계산했으며, 분배금은 분배락일(ex-date) 기준으로 현금 수령·재투자 안 함을 가정했습니다. 과거 성과가 미래 수익을 보장하지 않습니다.</li>
+            <li><strong>백테스트는 과거의 실측값입니다.</strong> 최근 3년(3년·2년·1년·6개월·3개월 중 선택)의 실제 주가·분배금·환율로 계산했으며, 분배금은 분배락일(ex-date) 기준으로 현금 수령·재투자 안 함을 가정했습니다. 과거 성과가 미래 수익을 보장하지 않습니다.</li>
+            <li><strong>상장 3년 미만 ETF는 가격을 지어내지 않습니다.</strong> 선택한 기간 시작일보다 늦게 상장된 ETF(예: 498400·486290·494300·QQQI·481050)는 상장 전 구간을 현금(수익률 0%)으로 보유했다고 가정하고, 실제 첫 거래일 종가부터 편입합니다. 해당 구간은 화면의 노란 안내 배지와 종목별 표에 표시되며, 조합 전체가 함께 데이터를 가진 기간도 안내합니다.</li>
             <li><strong>데이터 출처.</strong> 주가·배당·환율 이력은 Yahoo Finance, 최신 환율은 open.er-api.com 기준입니다. Yahoo Finance의 배당 내역은 일부 누락이 있을 수 있고, 순자산·보수 등 상품 정보는 2026-12-24 전후 공개 자료를 옮긴 값입니다.</li>
             <li><strong>투자 조언 아님.</strong> 화면에 나오는 종목은 분류별 대표 상품일 뿐 매수·매도 추천이 아니며, 이 도구는 정보 제공·교육 목적입니다.</li>
           </ul>
@@ -1055,19 +1071,30 @@
           </p>
         </div>
         <div class="card">
-          <h3>ETF를 직접 골라 1년 백테스팅은 어떻게 계산하나요?</h3>
+          <h3>ETF를 직접 골라 2년·3년 백테스팅은 어떻게 계산하나요?</h3>
           <p class="small muted mb-0">
-            2번에서 고른 종목과 비중대로 <strong>1년 전(2025-12-24) 종가</strong>에 투자했다고 가정하고, 최근 1년 실제 일별 주가와 분배금으로 계산합니다.
+            2번에서 고른 종목과 비중대로 <strong>선택한 기간(3년·2년·1년·6개월·3개월) 시작일 종가</strong>에 투자했다고 가정하고, 그 기간의 실제 일별 주가와 분배금으로 계산합니다.
             미국 종목은 그날그날의 원/달러 환율로 원화 환산하고, 분배금은 분배락일(ex-date) 기준으로 받은 현금으로 봅니다(재투자 안 함).
             ③ 매월 세후 현금흐름에는 선택한 계좌의 세금 가정(일반 15.4%·연금 3.3~5.5%·ISA 비과세+9.9%)을 반영했습니다.
-            과거 1년의 실측 결과이며 미래 수익을 보장하지 않습니다.
+            상장한 지 선택한 기간보다 짧은 ETF는 가격을 지어내지 않고 실제 첫 거래일부터 편입하며, 그 전 기간은 현금(수익률 0%)으로 계산하고 노란 안내 배지로 표시합니다.
+            과거의 실측 결과이며 미래 수익을 보장하지 않습니다.
           </p>
         </div>
         <div class="card">
           <h3>25개 ETF·종목은 어떤 기준으로 골랐나요?</h3>
           <p class="small muted mb-0">
-            자산규모(순자산)·인지도·거래량을 기준으로 <strong>한국 커버드콜 ETF 5종, 미국 커버드콜 ETF 5종, 한국 고배당주 5종목, 미국 고배당·배당성장 5종, 단기 안전자산(CD·KOFR) ETF 5종</strong>을 골랐습니다.
+            자산규모(순자산)·인지도·거래량을 기준으로 <strong>한국 커버드콜 ETF 5종, 미국 커버드콜 ETF 5종, 한국 고배당주 5종목, 미국 고배당·배당성장 5종, 단기 안전자산 5종</strong>을 골랐습니다.
+            단기 안전자산은 국내 CD·KOFR 파킹형 ETF 4종과 미국 만기 0~3개월 초단기 국채 ETF <strong>SGOV</strong>입니다(SGOV는 달러로 사고 원화 수령액은 환율에 따라 달라집니다).
             가격·분배금·환율은 매일 자동으로 갱신되며, 특정 상품의 추천이 아닙니다.
+          </p>
+        </div>
+        <div class="card">
+          <h3>AI 추천 프리셋은 어떤 기준으로 만들었나요?</h3>
+          <p class="small muted mb-0">
+            각 분류 대표 1종으로 <strong>방어·성장·월현금흐름·달러 분산</strong>을 고르게 섞은 참고용 조합입니다.
+            한국 커버드콜 441640(KODEX 미국배당커버드콜액티브)·미국 커버드콜 JEPI·한국 고배당 KB금융(105560)·미국 배당성장 SCHD·미국 초단기 국채 SGOV를
+            최근 12개월 실제 분배율, 분배 주기(월·분기), 기간별 총수익률, 변동성을 비교해 비중을 정했습니다.
+            세 종목이 3년 내내 실제 데이터가 있어 3년 백테스트에도 빈 구간이 없고, 투자 추천이 아닌 데이터 기반 예시입니다.
           </p>
         </div>
         <div class="card">
@@ -1197,7 +1224,7 @@
 <script src="assets/js/common.js" defer></script>
 <script src="assets/js/analytics.js" defer></script>
 <script src="assets/js/cashflow.js" defer></script>
-<script src="assets/js/fire-calculator.js?v=20261227a" defer></script>
-<script src="assets/js/sns-share.js" defer></script>
+<script src="assets/js/fire-calculator.js?v=20261227c" defer></script>
+<script src="assets/js/sns-share.js?v=20261227b" defer></script>
 </body>
 </html>
