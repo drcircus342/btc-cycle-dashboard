@@ -2913,6 +2913,14 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 }
 .sns-share-note.is-ok { color: #6ee7a0; }
 .sns-share-note.is-err { color: #fca5a5; }
+.sns-share-note .sns-share-link {
+  color: var(--btc);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+.sns-share-note .sns-share-link:hover { color: #ffb457; }
 
 .check-guide {
   display: inline-block;

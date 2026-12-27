@@ -1,8 +1,9 @@
 /* ==========================================================================
    sns-share.js — 결과값을 인스타그램 · 스레드 · 페이스북 이미지로 공유
-   1) HTML5 Canvas로 두 규격의 PNG를 그립니다.
+   1) HTML5 Canvas로 규격별 PNG를 그립니다.
       · 1080×1080 정사각형 — 인스타그램 피드 · 스레드용(큰 글씨)
       · 1200×630 가로형 — 페이스북 링크 · 일반 공유용
+      · FIRE 계산기 전용: 1080×1920 9:16 스토리·릴스 카드(인스타 공유) + 1080×1350 4:5 피드 카드
    2) '이미지 공유' — Web Share API가 파일 공유를 지원하면(iPhone·Android 등) OS 공유 시트를
       열어 인스타·스레드·페북 앱으로 바로 보내고, 지원하지 않는 PC 브라우저에서는
       1:1 PNG 저장 + 캡션 복사로 대체한 뒤 안내 문구를 띄웁니다.
@@ -21,10 +22,12 @@
     barTitle: "이 결과, 이미지로 공유하기",
     barHint: "인스타 · 스레드 · 페이스북에 바로 올려보세요",
     sizeBadge: "1080×1080 · 1200×630",
-    sizeBadgeCard: "1080×1350 · 1200×630",
+    sizeBadgeCard: "9:16 · 4:5 · 1200×630",
     actShare: "이미지 공유",
     actSquare: "인스타용 1:1 저장",
     actCard: "4:5 카드 저장",
+    actStory: "9:16 스토리 저장",
+    actInstagram: "인스타 공유",
     actWide: "가로형 저장",
     actThreads: "스레드 올리기",
     actFacebook: "페이스북 공유",
@@ -35,6 +38,10 @@
     noteShareFallback: "이미지를 저장하고 공유 문구를 복사했어요. 인스타·스레드에 붙여넣어 올려보세요!",
     noteSquare: "1:1(1080×1080) 이미지를 저장했습니다.",
     noteCard: "4:5(1080×1350) 공유 카드를 저장했습니다.",
+    noteStory: "9:16(1080×1920) 스토리·릴스 이미지를 저장했습니다.",
+    noteInstaPc: "인스타 공유 준비 완료! 캡션이 복사됐고 9:16 이미지가 저장됐어요. 인스타에서 스토리/릴스로 올리고 붙여넣기 하세요.",
+    noteInstaSheet: "인스타 공유 준비 완료! 공유 시트에서 인스타그램을 골라 스토리/릴스로 올리고 캡션을 붙여넣으세요.",
+    linkInsta: "인스타그램 열기 ↗",
     noteWide: "가로형(1200×630) 이미지를 저장했습니다.",
     noteThreads: "1:1 이미지를 저장했어요. 열린 스레드 글에 사진을 첨부해 주세요.",
     noteThreadsBlocked: "새 창이 막혔습니다. 캡션은 복사해 두었으니 스레드 앱에서 붙여넣어 주세요.",
@@ -120,7 +127,7 @@
 
   var SITE_URL = "https://www.bitcyclelab.com";
   var FONT_STACK = '"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",system-ui,-apple-system,sans-serif';
-  var SIZE = { square: [1080, 1080], wide: [1200, 630], card: [1080, 1350] };
+  var SIZE = { square: [1080, 1080], wide: [1200, 630], card: [1080, 1350], story: [1080, 1920] };
 
   function $(id) { return document.getElementById(id); }
   function txt(id) {
@@ -1057,16 +1064,228 @@
     return c;
   }
 
+  /* ---------------------------------------------------------------- FIRE 9:16 스토리·릴스 카드 (1080×1920) */
+  function drawStory(card) {
+    var W = SIZE.story[0], H = SIZE.story[1], pad = 64;
+    var F = card.fire || {};
+    var c = document.createElement("canvas");
+    c.width = W;
+    c.height = H;
+    var ctx = c.getContext("2d");
+    if (!ctx) return null;
+    paintBase(ctx, W, H, card);
+    var innerW = W - pad * 2;
+    var per = F.periods || {};
+    var tone = card.tone || "#f7931a";
+    var i;
+
+    /* 인스타그램 스토리 UI 세이프존: 상단 프로필·진행 바(~250px) 아래에서 시작해
+       하단 답장·공유 바(~250px) 위에서 끝난다. 배경은 전체를 채우고 글자·패널만 안쪽(268~1670)에 둔다. */
+    var top = 268;
+
+    /* 머리글 */
+    paintBrand(ctx, W, pad, top + 40, 40);
+    ctx.fillStyle = "rgba(255,255,255,0.08)";
+    ctx.fillRect(pad, top + 64, innerW, 2);
+
+    /* 제목: 프리셋 이름 */
+    ctx.fillStyle = "#f7931a";
+    setFont(ctx, 800, 24);
+    ctx.fillText("FIRE PORTFOLIO CARD", pad, top + 110);
+    var presetTxt = String(F.presetLabel || "내 포트폴리오");
+    ctx.fillStyle = "#e8eef7";
+    fitFont(ctx, presetTxt, innerW, 800, 62, 34);
+    ctx.fillText(presetTxt, pad, top + 182);
+    ctx.fillStyle = "#8fa3bb";
+    setFont(ctx, 600, 26);
+    ctx.fillText([F.accountLabel ? F.accountLabel + " 세후" : "", (F.picks ? F.picks.length : 0) + "종 ETF·종목", "목표 월 " + (F.goalTxt || "—")].filter(Boolean).join("  ·  "), pad, top + 224);
+
+    /* 큰 수치 패널 */
+    var py = 514, ph = 280;
+    ctx.fillStyle = "rgba(255,255,255,0.04)";
+    roundRect(ctx, pad, py, innerW, ph, 28);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.09)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = "#93a3b8";
+    setFont(ctx, 700, 28);
+    ctx.fillText("세후 월 현금흐름", pad + 34, py + 54);
+    var mainTxt = String(card.main || F.monthlyNetTxt || "—");
+    var mainSize = fitFont(ctx, mainTxt, innerW * 0.56, 800, 118, 56);
+    ctx.fillStyle = tone;
+    setFont(ctx, 800, mainSize);
+    ctx.fillText(mainTxt, pad + 34, py + 158);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#93a3b8";
+    setFont(ctx, 700, 24);
+    ctx.fillText("FIRE 달성률", W - pad - 34, py + 50);
+    ctx.fillStyle = tone;
+    setFont(ctx, 800, 66);
+    ctx.fillText(String(F.rateTxt || "—"), W - pad - 34, py + 118);
+    ctx.fillStyle = "#8fa3bb";
+    setFont(ctx, 600, 22);
+    ctx.fillText("목표 월 " + (F.goalTxt || "—"), W - pad - 34, py + 152);
+    ctx.textAlign = "left";
+
+    /* 달성률 막대 */
+    var bx = pad + 34, bw = innerW - 68, by = py + 198, bh = 16;
+    ctx.fillStyle = "rgba(255,255,255,0.10)";
+    roundRect(ctx, bx, by, bw, bh, bh / 2);
+    ctx.fill();
+    var pctv = clamp(isNum(F.rate) ? F.rate : 0, 0, 100);
+    if (pctv > 0) {
+      ctx.fillStyle = tone;
+      roundRect(ctx, bx, by, Math.max(bh, bw * pctv / 100), bh, bh / 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = "#8fa3bb";
+    setFont(ctx, 600, 21);
+    var taxYear = (isNum(F.annualGross) && isNum(F.annualNet)) ? Math.round((F.annualGross - F.annualNet) / 10000).toLocaleString("ko-KR") + "만 원" : "—";
+    ctx.fillText("세전 월 " + (F.monthlyGrossTxt || "—") + "  ·  연 세금 " + taxYear, bx, py + 244);
+
+    /* 지표 3칸 */
+    var sy = 812, sh = 132, gap = 18, sw = (innerW - gap * 2) / 3;
+    var stats = [
+      ["투자 목돈", F.principalTxt || "—"],
+      ["가중평균 분배율 (최근 1년)", F.yieldTxt || "—"],
+      ["세전 월 현금흐름", F.monthlyGrossTxt || "—"]
+    ];
+    for (i = 0; i < 3; i++) {
+      var sx = pad + i * (sw + gap);
+      ctx.fillStyle = "rgba(255,255,255,0.035)";
+      roundRect(ctx, sx, sy, sw, sh, 20);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.08)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = "#6b7c93";
+      setFont(ctx, 700, 20);
+      ctx.fillText(ellipsis(ctx, stats[i][0], sw - 36, 700, 20), sx + 22, sy + 42);
+      ctx.fillStyle = "#e8eef7";
+      fitFont(ctx, stats[i][1], sw - 40, 800, 40, 22);
+      ctx.fillText(stats[i][1], sx + 22, sy + 98);
+    }
+
+    /* 백테스트 1·2·3년 */
+    var ty = 962, th = 236;
+    ctx.fillStyle = "rgba(255,255,255,0.035)";
+    roundRect(ctx, pad, ty, innerW, th, 24);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.08)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = "#6b7c93";
+    setFont(ctx, 700, 21);
+    ctx.fillText("실제 데이터 백테스팅 — 기간별 총수익률 (가격+분배금, 세전)", pad + 28, ty + 42);
+    var cols = [["1년", per[12]], ["2년", per[24]], ["3년", per[36]]];
+    var cw = (innerW - 56) / 3;
+    for (i = 0; i < 3; i++) {
+      var cx0 = pad + 28 + i * cw;
+      var p = cols[i][1] || {};
+      var ret = p.retPct;
+      ctx.fillStyle = "#93a3b8";
+      setFont(ctx, 700, 22);
+      ctx.fillText(cols[i][0], cx0, ty + 88);
+      ctx.fillStyle = isNum(ret) ? (ret >= 0 ? "#4ade80" : "#f87171") : "#8fa3bb";
+      fitFont(ctx, signedPct(ret), cw - 26, 800, 52, 30);
+      ctx.fillText(signedPct(ret), cx0, ty + 146);
+      ctx.fillStyle = "#6b7c93";
+      setFont(ctx, 600, 19);
+      var sub = isNum(p.endNav) ? ("평가액 " + shortWonKo(p.endNav)) : "";
+      if (p.lateCount) sub += (sub ? " · " : "") + "상장 " + p.lateCount + "종";
+      ctx.fillText(ellipsis(ctx, sub, cw - 22, 600, 19), cx0, ty + 182);
+      if (i < 2) {
+        ctx.fillStyle = "rgba(255,255,255,0.07)";
+        ctx.fillRect(cx0 + cw - 14, ty + 64, 2, 104);
+      }
+    }
+    if ((per[36] || {}).lateCount) {
+      ctx.fillStyle = "#6b7c93";
+      setFont(ctx, 600, 17);
+      ctx.fillText("* 3년 구간은 상장 3년 미만 종목(" + (per[36].lateTickers || []).join("·") + ")을 실제 상장일부터 편입해 계산", pad + 28, ty + 216);
+    }
+
+    /* 월별 막대 */
+    var my = 1216, mh = 240;
+    ctx.fillStyle = "rgba(255,255,255,0.035)";
+    roundRect(ctx, pad, my, innerW, mh, 24);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.08)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = "#6b7c93";
+    setFont(ctx, 700, 21);
+    ctx.fillText("최근 12개월 월별 세후 현금흐름 (만 원) · 노란 점선 = 목표 월 생활비", pad + 28, my + 40);
+    paintMiniBars(ctx, F.flow12, isNum(F.goalWon) ? F.goalWon : 0, pad + 30, my + 54, innerW - 60, mh - 54 - 32);
+
+    /* 담은 종목 (비중 높은 순 최대 6종) */
+    var allPicks = (F.picks || []).slice().sort(function (a, b) { return (b.eff || 0) - (a.eff || 0); });
+    var picks = allPicks.slice(0, 6);
+    if (picks.length) {
+      var more = allPicks.length - picks.length;
+      ctx.fillStyle = "#6b7c93";
+      setFont(ctx, 700, 19);
+      ctx.fillText("구성 종목 · 비중", pad, 1484);
+      if (more > 0) {
+        ctx.textAlign = "right";
+        ctx.fillText("외 " + more + "종", W - pad, 1484);
+        ctx.textAlign = "left";
+      }
+      var pgap = picks.length > 5 ? 8 : 10;
+      var pcw = (innerW - pgap * (picks.length - 1)) / picks.length;
+      var cy0 = 1500;
+      var pfs = picks.length > 5 ? 21 : 23;
+      for (i = 0; i < picks.length; i++) {
+        var pk = picks[i];
+        var px0 = pad + i * (pcw + pgap);
+        ctx.fillStyle = pk.color || "#f7931a";
+        ctx.beginPath();
+        ctx.arc(px0 + 9, cy0 + 12, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#e8eef7";
+        setFont(ctx, 800, pfs);
+        ctx.fillText(ellipsis(ctx, String(pk.ticker), pcw * 0.6, 800, pfs), px0 + 24, cy0 + 20);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#f7931a";
+        setFont(ctx, 800, pfs);
+        ctx.fillText(Math.round(pk.eff) + "%", px0 + pcw, cy0 + 20);
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#6b7c93";
+        setFont(ctx, 600, 16);
+        ctx.fillText(ellipsis(ctx, String(pk.name || ""), pcw - 2, 600, 16), px0, cy0 + 44);
+      }
+    }
+
+    /* 꼬리: 주의 문구(최대 2줄) · 구분선 · 출처·기준일 */
+    var cl = wrapLines(ctx, "※ " + (card.caveat || ""), innerW, 600, 18, 2);
+    ctx.fillStyle = "#8fa3bb";
+    setFont(ctx, 600, 18);
+    for (i = 0; i < cl.length; i++) ctx.fillText(cl[i], pad, 1576 + i * 24);
+    ctx.fillStyle = "rgba(255,255,255,0.07)";
+    ctx.fillRect(pad, 1618, innerW, 2);
+    ctx.fillStyle = "#f7931a";
+    setFont(ctx, 800, 24);
+    ctx.fillText("bitcyclelab.com/cashflow.html", pad, 1652);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#7f8fa6";
+    setFont(ctx, 600, 18);
+    ctx.fillText("기준 " + (F.asOf || "") + " · " + card.stamp + " " + TX.tz, W - pad, 1652);
+    ctx.textAlign = "left";
+    return c;
+  }
+
   function draw(card, mode) {
     if (!card) return null;
     if (mode === "card") return drawPortrait(card);
+    if (mode === "story") return drawStory(card);
     return mode === "wide" ? drawWide(card) : drawSquare(card);
   }
 
   /* ---------------------------------------------------------------- 저장 · 공유 */
   function fileName(card, mode) {
     var d = card.at || new Date();
-    var sz = mode === "wide" ? "1200x630" : mode === "card" ? "1080x1350" : "1080x1080";
+    var sz = mode === "wide" ? "1200x630" : mode === "card" ? "1080x1350" : mode === "story" ? "1080x1920" : "1080x1080";
     return "bitcyclelab-" + card.kind + "-" + sz + "-" +
       d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + "-" + pad2(d.getHours()) + pad2(d.getMinutes()) + ".png";
   }
@@ -1150,7 +1369,7 @@
     tt.appendChild(hint);
     var badge = document.createElement("span");
     badge.className = "sns-share-badge";
-    /* FIRE 계산기는 4:5 공유 카드가 기본 (2026-12-27) */
+    /* FIRE 계산기는 9:16 스토리 카드(인스타 공유) + 4:5 피드 카드가 기본 (2026-12-27) */
     var useCard = kind === "cashflow" && !!TX.actCard;
     badge.textContent = useCard && TX.sizeBadgeCard ? TX.sizeBadgeCard : TX.sizeBadge;
     head.appendChild(tt);
@@ -1159,7 +1378,9 @@
     var btns = document.createElement("div");
     btns.className = "sns-share-btns";
     var acts = useCard ? [
-      ["share", TX.actShare, "btn-primary"],
+      ["instagram", TX.actInstagram, "btn-primary"],
+      ["share", TX.actShare, ""],
+      ["story", TX.actStory, ""],
       ["card", TX.actCard, ""],
       ["wide", TX.actWide, ""],
       ["threads", TX.actThreads, ""],
@@ -1192,8 +1413,19 @@
     box.appendChild(btns);
     box.appendChild(note);
 
-    function say(msg, ok) {
-      note.textContent = msg;
+    function say(msg, ok, link) {
+      note.textContent = "";
+      note.appendChild(document.createTextNode(msg));
+      if (link && link.href) {
+        var a = document.createElement("a");
+        a.href = link.href;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.className = "sns-share-link";
+        a.textContent = link.text || link.href;
+        note.appendChild(document.createTextNode(" "));
+        note.appendChild(a);
+      }
       note.className = "sns-share-note" + (ok === true ? " is-ok" : ok === false ? " is-err" : "");
     }
     function ready() {
@@ -1207,7 +1439,7 @@
       var canvas = draw(card, mode);
       if (!canvas) { say(TX.noteFail, false); return; }
       download(canvas, fileName(card, mode));
-      say(mode === "wide" ? TX.noteWide : mode === "card" ? (TX.noteCard || TX.noteSquare) : TX.noteSquare, true);
+      say(mode === "wide" ? TX.noteWide : mode === "card" ? (TX.noteCard || TX.noteSquare) : mode === "story" ? TX.noteStory : TX.noteSquare, true);
     }
     function share() {
       var card = ready();
@@ -1236,6 +1468,39 @@
       download(canvas, fileName(card, mainMode));
       copyText(captionOf(card));
       say(TX.noteShareFallback, true);
+    }
+    /* 인스타그램은 웹 인텐트로 본문을 채울 수 없어 9:16 이미지를 만들어
+       모바일은 OS 공유 시트로, PC는 이미지 저장 + 캡션 복사 + 인스타그램 링크로 안내한다. */
+    var IG_URL = "https://www.instagram.com/";
+    function instaPc(card, canvas, name) {
+      download(canvas, name);
+      copyText(captionOf(card));
+      say(TX.noteInstaPc, true, { href: IG_URL, text: TX.linkInsta });
+    }
+    function instagram() {
+      var card = ready();
+      if (!card) return;
+      var canvas = draw(card, "story");
+      if (!canvas) { say(TX.noteFail, false); return; }
+      var name = fileName(card, "story");
+      var file = fileOf(canvas, name);
+      var canFiles = false;
+      try {
+        canFiles = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] }));
+      } catch (e) { canFiles = false; }
+      if (!canFiles) { instaPc(card, canvas, name); return; }
+      var cap = captionOf(card);
+      copyText(cap);
+      try {
+        navigator.share({ files: [file], text: cap }).then(function () {
+          say(TX.noteInstaSheet, true, { href: IG_URL, text: TX.linkInsta });
+        }).catch(function (err) {
+          if (err && (err.name === "AbortError" || err.name === "NotAllowedError")) return;
+          instaPc(card, canvas, name);
+        });
+      } catch (e) {
+        instaPc(card, canvas, name);
+      }
     }
     function threads() {
       var card = ready();
@@ -1276,9 +1541,11 @@
       var btn = e.target && e.target.closest ? e.target.closest("button[data-act]") : null;
       if (!btn) return;
       var act = btn.getAttribute("data-act");
-      if (act === "share") share();
+      if (act === "instagram") instagram();
+      else if (act === "share") share();
       else if (act === "square") save("square");
       else if (act === "card") save("card");
+      else if (act === "story") save("story");
       else if (act === "wide") save("wide");
       else if (act === "threads") threads();
       else if (act === "facebook") facebook();
@@ -1301,18 +1568,21 @@
   }
 
   /* QA·디버깅용 (헤드리스 브라우저에서 캔버스 결과를 확인할 때) */
+  function modeOf(mode) {
+    return mode === "wide" || mode === "card" || mode === "story" ? mode : "square";
+  }
   window.BTCSns = {
     kinds: Object.keys(GETTERS),
     card: cardFor,
     caption: function (kind) { var c = cardFor(kind); return c ? captionOf(c) : ""; },
     png: function (kind, mode) {
       var c = cardFor(kind);
-      var canvas = c ? draw(c, mode === "wide" ? "wide" : mode === "card" ? "card" : "square") : null;
+      var canvas = c ? draw(c, modeOf(mode)) : null;
       return canvas ? canvas.toDataURL("image/png") : null;
     },
     size: function (kind, mode) {
       var c = cardFor(kind);
-      var canvas = c ? draw(c, mode === "wide" ? "wide" : mode === "card" ? "card" : "square") : null;
+      var canvas = c ? draw(c, modeOf(mode)) : null;
       return canvas ? [canvas.width, canvas.height] : null;
     }
   };
