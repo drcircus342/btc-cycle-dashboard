@@ -347,6 +347,21 @@ def main():
     except Exception as exc:  # noqa: BLE001
         print("flow metrics skipped:", exc)
 
+    # ---- FIRE 계산기 ETF·종목 25종 (2026-12-27) ----
+    # 같은 실행에서 tools/build-fire-etfs.py 를 돌려 assets/data/fire-etfs.json 을 새로 만든다.
+    # refresh-data.yml 은 이 스크립트만 실행하므로 workflow 파일을 고치지 않아도
+    # 6시간마다 ETF 25종 시세·배당·환율이 함께 갱신된다(최근 3시간 안에 갱신됐으면 건너뜀).
+    # 실패해도 사이클 지표 빌드는 그대로 끝나고, fire-etfs.json 은 직전 값이 남는다.
+    try:
+        import importlib.util
+        fire_py = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build-fire-etfs.py")
+        spec = importlib.util.spec_from_file_location("build_fire_etfs", fire_py)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        print("fire-etfs:", mod.build())
+    except Exception as exc:  # noqa: BLE001
+        print("fire-etfs skipped:", exc)
+
 
 if __name__ == "__main__":
     main()

@@ -1,48 +1,61 @@
 /* ==========================================================================
-   fire-calculator.js — FIRE 계산기 (커버드콜·고배당 월 현금흐름 포트폴리오)
-   1) 투자 목돈 × 자산군 비중(자동 정규화) × 가정 분배율 → 월 세전/세후 현금흐름
+   fire-calculator.js — FIRE 계산기 v2 (2026-12-27)
+   1) 5개 분류 × 대표 5종(총 25종) 실제 데이터(assets/data/fire-etfs.json)를 불러와
+      카드로 직접 고르고 종목별 비중을 조절 → 최근 1년 실제 분배율로 세후 월 현금흐름 계산
    2) 계좌 유형별 세금 가정: 일반계좌 15.4% / 연금저축·IRP 3.3~5.5% / ISA 비과세+9.9%
    3) FIRE 달성률(목표 월 생활비 대비) 프로그레스 바
-   4) 순수 SVG 도넛 차트 + 막대 비교 + 자산군별 표
-   외부 라이브러리 없이 동작합니다. 모든 분배율·세율은 단순 가정값입니다.
+   4) 04 최근 1년 백테스팅: 실제 일별 시세·분배금·환율로
+      ① 수익률 변화 ② NAV(평가액) 변화 ③ 매월 세후 현금흐름 (순수 SVG 3종)
+   외부 라이브러리 없이 동작합니다. 세율·분배율 연장은 모두 가정값입니다.
    ========================================================================== */
 (function () {
   "use strict";
 
-  var STORE_KEY = "btcycle.fire.v1";
-  var TAX_GENERAL = 0.154;      // 소득세 14% + 지방소득세 1.4%
-  var TAX_ISA_EXCESS = 0.099;   // ISA 비과세 한도 초과분 분리과세
-  var COMP_TAX_LIMIT = 20000000; // 금융소득 종합과세 기준 (연 2,000만 원)
+  var STORE_KEY = "btcycle.fire.v2";
+  var OLD_KEY = "btcycle.fire.v1";
+  var DATA_URL = "/assets/data/fire-etfs.json";
+  var TAX_GENERAL = 0.154;        // 소득세 14% + 지방소득세 1.4%
+  var TAX_ISA_EXCESS = 0.099;     // ISA 비과세 한도 초과분 분리과세
+  var COMP_TAX_LIMIT = 20000000;  // 금융소득 종합과세 기준 (연 2,000만 원)
 
-  var ASSETS = [
-    { id: "krcc", name: "한국 커버드콜 ETF", color: "#f7931a", defYield: 9.0 },
-    { id: "uscc", name: "미국 커버드콜 ETF", color: "#38bdf8", defYield: 9.0 },
-    { id: "krhd", name: "한국 고배당주", color: "#22c55e", defYield: 5.5 },
-    { id: "ushd", name: "미국 고배당·배당성장", color: "#a78bfa", defYield: 4.5 },
-    { id: "cash", name: "단기 안전자산 / 현금", color: "#94a3b8", defYield: 3.0 }
-  ];
-  var PRESETS = {
-    stable: {
-      weights: { krcc: 5, uscc: 10, krhd: 15, ushd: 45, cash: 25 },
-      note: "안정형 — 미국 배당성장(SCHD·O) 중심. 가중 분배율은 낮지만 배당 성장과 가격 상승 여력을 더 봅니다."
-    },
-    balanced: {
-      weights: { krcc: 15, uscc: 20, krhd: 20, ushd: 30, cash: 15 },
-      note: "균형형 — 커버드콜 35%와 배당성장·고배당 50%, 현금 15%를 섞은 월배당 믹스입니다."
-    },
-    income: {
-      weights: { krcc: 30, uscc: 35, krhd: 20, ushd: 5, cash: 10 },
-      note: "고현금흐름형 — 커버드콜 65% 중심. 세전 현금흐름은 가장 크지만 상승 여력이 제한되고 분배율 변동 위험이 큽니다."
-    }
-  };
   var DEFAULTS = {
     principal: 30000, goal: 250, account: "general",
-    pensionRate: 4.4, isaType: 200
+    pensionRate: 4.4, isaType: 200, period: 12
   };
+  var PRESETS = {
+    stable: {
+      picks: { "498400": 5, "JEPI": 10, "105560": 15, "SCHD": 25, "O": 20, "459580": 25 },
+      note: "안정형 — 커버드콜 15%(한국 5·미국 10), 배당주 60%(한국 15·미국 45), 현금 25%. 배당·현금 비중이 커서 가격 변동과 분배율 변동이 상대적으로 작습니다."
+    },
+    balanced: {
+      picks: { "498400": 15, "JEPI": 20, "105560": 20, "SCHD": 30, "459580": 15 },
+      note: "균형형 — 커버드콜 35%(한국 15·미국 20), 배당주 50%(한국 20·미국 30), 현금 15%를 섞은 월배당 믹스입니다."
+    },
+    income: {
+      picks: { "498400": 30, "JEPQ": 35, "105560": 20, "SCHD": 5, "459580": 10 },
+      note: "고현금흐름형 — 커버드콜 65%(한국 30·미국 35) 중심. 세전 현금흐름은 가장 크지만 상승 여력이 제한되고 분배율 변동 위험이 큽니다."
+    }
+  };
+  var PERIOD_LABEL = { 12: "최근 1년", 6: "최근 6개월", 3: "최근 3개월" };
+  var PERIOD_WORD = { 12: "1년 전", 6: "6개월 전", 3: "3개월 전" };
+
+  var DATA = null;      // fire-etfs.json
+  var ITEMS = {};       // ticker -> item
+  var CATS = [];        // categories
+  var CAT_BY_ID = {};
+  var FX_HISTORY = [];
+  var state = {
+    principal: DEFAULTS.principal, goal: DEFAULTS.goal, account: DEFAULTS.account,
+    pensionRate: DEFAULTS.pensionRate, isaType: DEFAULTS.isaType, period: DEFAULTS.period,
+    weights: {}         // ticker -> 비중(%), 선택된 종목만 키가 있다 (0도 선택 상태)
+  };
+  var lastCalc = null;
+  var lastBt = null;
 
   /* ---------- 유틸 ---------- */
   function $(id) { return document.getElementById(id); }
   function setText(id, text) { var el = $(id); if (el) el.textContent = text; }
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
   function num(v, min, max, fb) {
     var n = parseFloat(String(v == null ? "" : v).replace(/[,\s]/g, ""));
     if (!isFinite(n)) return fb;
@@ -51,6 +64,13 @@
     return n;
   }
   function comma(n) { return Math.round(n).toLocaleString("ko-KR"); }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function round1(n) { return Math.round(n * 10) / 10; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
   function eokman(won) {
     var neg = won < 0;
     var man = Math.round(Math.abs(won) / 10000);
@@ -68,7 +88,17 @@
     var m = Math.round(Math.abs(won) / 10000 * 10) / 10;
     return (won < 0 ? "−" : "") + m.toLocaleString("ko-KR", { maximumFractionDigits: 1 }) + "만 원";
   }
-  function round1(n) { return Math.round(n * 10) / 10; }
+  function pctStr(v, digits) {
+    var d = digits == null ? 1 : digits;
+    var s = Math.abs(v).toFixed(d);
+    return (v < 0 ? "−" : v > 0 ? "+" : "") + s + "%";
+  }
+  function priceStr(it) {
+    if (it.currency === "USD") {
+      return "$" + Number(it.price).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    return "₩" + comma(it.price);
+  }
 
   /* ---------- 세금 가정 ---------- */
   function isaNet(gross, limit) {
@@ -83,23 +113,13 @@
   function taxInfo(account, pensionRate, isaType, gross) {
     if (account === "pension") {
       var r = pensionRate / 100;
-      return {
-        net: gross * (1 - r),
-        label: "연금소득세 " + pensionRate + "% 가정 (수령 전 과세이연)"
-      };
+      return { net: gross * (1 - r), label: "연금소득세 " + pensionRate + "% 가정 (수령 전 과세이연)", short: "연금소득세 " + pensionRate + "%" };
     }
     if (account === "isa") {
       var limit = isaType * 10000;
-      var net = isaNet(gross, limit);
-      return {
-        net: net,
-        label: "ISA 비과세 " + isaType + "만 원 + 초과분 9.9% 분리과세"
-      };
+      return { net: isaNet(gross, limit), label: "ISA 비과세 " + isaType + "만 원 + 초과분 9.9% 분리과세", short: "ISA 비과세 " + isaType + "만 원 + 초과분 9.9%" };
     }
-    return {
-      net: gross * (1 - TAX_GENERAL),
-      label: "배당소득세 15.4% 원천징수"
-    };
+    return { net: gross * (1 - TAX_GENERAL), label: "배당소득세 15.4% 원천징수", short: "일반계좌 15.4%" };
   }
   function neededGross(account, pensionRate, isaType, neededNet) {
     if (account === "pension") return neededNet / (1 - pensionRate / 100);
@@ -107,93 +127,104 @@
     return neededNet / (1 - TAX_GENERAL);
   }
 
-  /* ---------- 상태 읽기 ---------- */
-  function readState() {
-    var st = {
-      principal: num($("firePrincipal").value, 100, 1000000, DEFAULTS.principal),
-      goal: num($("fireGoal").value, 10, 10000, DEFAULTS.goal),
-      account: DEFAULTS.account,
-      pensionRate: num($("firePensionRate").value, 3.3, 5.5, DEFAULTS.pensionRate),
-      isaType: num($("fireIsaType").value, 200, 400, DEFAULTS.isaType),
-      weights: {},
-      yields: {}
-    };
+  /* ---------- 입력 읽기 ---------- */
+  function readInputs() {
+    var pEl = $("firePrincipal"), gEl = $("fireGoal");
+    if (pEl) state.principal = num(pEl.value, 100, 1000000, DEFAULTS.principal);
+    if (gEl) state.goal = num(gEl.value, 10, 10000, DEFAULTS.goal);
     var acc = document.querySelector('input[name="fireAccount"]:checked');
-    if (acc) st.account = acc.value;
-    for (var i = 0; i < ASSETS.length; i++) {
-      var id = ASSETS[i].id;
-      var wEl = document.querySelector('[data-fire-weight-num="' + id + '"]');
-      var yEl = document.querySelector('[data-fire-yield="' + id + '"]');
-      st.weights[id] = wEl ? num(wEl.value, 0, 100, 0) : 0;
-      st.yields[id] = yEl ? num(yEl.value, 0, 30, ASSETS[i].defYield) : ASSETS[i].defYield;
-    }
-    return st;
+    state.account = acc ? acc.value : DEFAULTS.account;
+    var pr = $("firePensionRate"), it = $("fireIsaType");
+    if (pr) state.pensionRate = num(pr.value, 3.3, 5.5, DEFAULTS.pensionRate);
+    if (it) state.isaType = num(it.value, 200, 400, DEFAULTS.isaType);
   }
 
-  /* ---------- 계산 ---------- */
-  function compute(st) {
-    var principalWon = st.principal * 10000;
-    var sumW = 0;
-    var i;
-    for (i = 0; i < ASSETS.length; i++) sumW += st.weights[ASSETS[i].id];
+  /* ---------- 선택 종목 (분류 순서대로) ---------- */
+  function orderedPicks() {
+    var out = [];
+    for (var c = 0; c < CATS.length; c++) {
+      var cat = CATS[c];
+      for (var i = 0; i < cat.items.length; i++) {
+        var it = ITEMS[cat.items[i]];
+        if (it && has(state.weights, it.ticker)) out.push({ item: it, w: state.weights[it.ticker] });
+      }
+    }
+    return out;
+  }
+  function catColor(catId) { return (CAT_BY_ID[catId] && CAT_BY_ID[catId].color) || "#f7931a"; }
+
+  /* ---------- 계산 (세후 월 현금흐름) ---------- */
+  function compute() {
+    var principalWon = state.principal * 10000;
+    var picks = orderedPicks();
+    var sumW = 0, i;
+    for (i = 0; i < picks.length; i++) sumW += picks[i].w;
 
     var items = [];
     var weightedYield = 0;
-    for (i = 0; i < ASSETS.length; i++) {
-      var a = ASSETS[i];
-      var w = st.weights[a.id];
-      var eff = sumW > 0 ? (w / sumW) * 100 : 0;
-      var y = st.yields[a.id];
-      var alloc = principalWon * (sumW > 0 ? w / sumW : 0);
+    for (i = 0; i < picks.length; i++) {
+      var p = picks[i];
+      var eff = sumW > 0 ? (p.w / sumW) * 100 : 0;
+      var y = p.item.ttmYield || 0;
+      var alloc = principalWon * (sumW > 0 ? p.w / sumW : 0);
       var monthlyGross = alloc * (y / 100) / 12;
       weightedYield += (eff / 100) * y;
       items.push({
-        id: a.id, name: a.name, color: a.color,
-        w: w, eff: eff, yieldPct: y, alloc: alloc, monthlyGross: monthlyGross
+        ticker: p.item.ticker, item: p.item, cat: p.item.cat, name: p.item.name,
+        color: catColor(p.item.cat), w: p.w, eff: eff, yieldPct: y,
+        alloc: alloc, monthlyGross: monthlyGross
       });
     }
 
     var annualGross = principalWon * weightedYield / 100;
-    var tax = taxInfo(st.account, st.pensionRate, st.isaType, annualGross);
+    var tax = taxInfo(state.account, state.pensionRate, state.isaType, annualGross);
     var annualNet = tax.net;
     var monthlyNet = annualNet / 12;
-    var goalWon = st.goal * 10000; // 목표 월 생활비 (원, 월 기준)
+    var goalWon = state.goal * 10000;
     var rate = goalWon > 0 ? (monthlyNet / goalWon) * 100 : 0;
-
-    var needGross = weightedYield > 0
-      ? neededGross(st.account, st.pensionRate, st.isaType, goalWon * 12)
-      : 0;
+    var needGross = weightedYield > 0 ? neededGross(state.account, state.pensionRate, state.isaType, goalWon * 12) : 0;
     var needPrincipal = weightedYield > 0 ? needGross / (weightedYield / 100) : 0;
 
-    // 계좌별 비교 (연금은 현재 선택된 연금소득세율을 그대로 적용)
     var comp = {
       general: annualGross * (1 - TAX_GENERAL) / 12,
-      pension: annualGross * (1 - st.pensionRate / 100) / 12,
+      pension: annualGross * (1 - state.pensionRate / 100) / 12,
       isa200: isaNet(annualGross, 200 * 10000) / 12,
       isa400: isaNet(annualGross, 400 * 10000) / 12
     };
 
     return {
-      st: st, sumW: sumW, items: items, weightedYield: weightedYield,
+      sumW: sumW, items: items, weightedYield: weightedYield,
       annualGross: annualGross, monthlyGross: annualGross / 12,
       annualNet: annualNet, monthlyNet: monthlyNet, tax: tax,
-      goalWon: goalWon, rate: rate, needPrincipal: needPrincipal, comp: comp
+      goalWon: goalWon, rate: rate, needPrincipal: needPrincipal, comp: comp,
+      principalWon: principalWon
     };
   }
 
-  /* ---------- 도넛 차트 ---------- */
+  /* ---------- 도넛 차트 (분류별) ---------- */
   function renderDonut(c) {
     var box = $("fireDonut");
     if (!box) return;
-    var r = 70, C = 2 * Math.PI * r, offset = 0;
-    var html = ['<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">'];
-    html.push('<circle cx="100" cy="100" r="70" fill="none" stroke="#162034" stroke-width="24"/>');
+    var groups = [], byId = {};
     for (var i = 0; i < c.items.length; i++) {
       var it = c.items[i];
       if (it.eff <= 0) continue;
-      var len = C * it.eff / 100;
+      if (!byId[it.cat]) {
+        byId[it.cat] = { id: it.cat, name: (CAT_BY_ID[it.cat] || {}).name || it.cat, color: it.color, eff: 0, monthlyGross: 0 };
+        groups.push(byId[it.cat]);
+      }
+      byId[it.cat].eff += it.eff;
+      byId[it.cat].monthlyGross += it.monthlyGross;
+    }
+    var r = 70, C = 2 * Math.PI * r, offset = 0;
+    var html = ['<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">'];
+    html.push('<circle cx="100" cy="100" r="70" fill="none" stroke="#162034" stroke-width="24"/>');
+    for (var g = 0; g < groups.length; g++) {
+      var gr = groups[g];
+      if (gr.eff <= 0) continue;
+      var len = C * gr.eff / 100;
       html.push(
-        '<circle cx="100" cy="100" r="70" fill="none" stroke="' + it.color +
+        '<circle cx="100" cy="100" r="70" fill="none" stroke="' + gr.color +
         '" stroke-width="24" stroke-dasharray="' + len.toFixed(2) + " " + (C - len).toFixed(2) +
         '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 100 100)"/>'
       );
@@ -203,33 +234,33 @@
     html.push('<text x="100" y="119" text-anchor="middle" font-size="10.5" fill="#93a3b8">가중 평균 분배율</text>');
     html.push('</svg>');
     box.innerHTML = html.join("");
-    box.setAttribute("aria-label", "자산군 비중 도넛 차트. 가중평균 연 분배율 " + c.weightedYield.toFixed(2) + "%");
+    box.setAttribute("aria-label", "선택 상품의 분류별 비중 도넛 차트. 가중평균 최근 1년 분배율 " + c.weightedYield.toFixed(2) + "%");
 
     var lg = $("fireDonutLegend");
     if (!lg) return;
     var out = [];
-    for (var j = 0; j < c.items.length; j++) {
-      var a = c.items[j];
+    for (var j = 0; j < groups.length; j++) {
+      var a = groups[j];
       out.push(
         '<li><span class="fire-dot" style="--c:' + a.color + '"></span>' +
-        '<span class="nm">' + a.name + '</span>' +
+        '<span class="nm">' + esc(a.name) + '</span>' +
         '<span class="pct">' + a.eff.toFixed(1) + '%</span>' +
         '<span class="amt">· ' + manWon1(a.monthlyGross) + '</span></li>'
       );
     }
+    if (!out.length) out.push('<li><span class="nm">고른 상품이 없습니다</span></li>');
     lg.innerHTML = out.join("");
   }
 
   /* ---------- 월 현금흐름 막대 비교 ---------- */
   function renderBars(c) {
-    var st = c.st;
     var goalMonth = c.goalWon;
     var rows = [
       { label: "세전", val: c.monthlyGross, cls: "is-gross" },
-      { label: "일반계좌 세후", val: c.comp.general, cls: st.account === "general" ? "is-active" : "" },
-      { label: "연금저축·IRP 세후", val: c.comp.pension, cls: st.account === "pension" ? "is-active" : "" },
-      { label: "ISA 일반형 세후", val: c.comp.isa200, cls: (st.account === "isa" && st.isaType === 200) ? "is-active" : "" },
-      { label: "ISA 서민형 세후", val: c.comp.isa400, cls: (st.account === "isa" && st.isaType === 400) ? "is-active" : "" }
+      { label: "일반계좌 세후", val: c.comp.general, cls: state.account === "general" ? "is-active" : "" },
+      { label: "연금저축·IRP 세후", val: c.comp.pension, cls: state.account === "pension" ? "is-active" : "" },
+      { label: "ISA 일반형 세후", val: c.comp.isa200, cls: (state.account === "isa" && state.isaType === 200) ? "is-active" : "" },
+      { label: "ISA 서민형 세후", val: c.comp.isa400, cls: (state.account === "isa" && state.isaType === 400) ? "is-active" : "" }
     ];
     var maxV = Math.max(c.monthlyGross, goalMonth, 1);
     var scaleMax = maxV * 1.05;
@@ -251,10 +282,10 @@
     }
     var bars = $("fireBars");
     if (bars) bars.innerHTML = html.join("");
-    setText("fireBarsNote", "막대 길이는 가장 큰 금액을 기준으로 비교한 값입니다. 목표 월 생활비는 " + manWon1(goalMonth) + "이고, 점선이 그 위치입니다. 연금저축·IRP는 위에서 고른 연금소득세율(" + st.pensionRate + "%)을 기준으로 계산했습니다.");
+    setText("fireBarsNote", "막대 길이는 가장 큰 금액을 기준으로 비교한 값입니다. 목표 월 생활비는 " + manWon1(goalMonth) + "이고, 점선이 그 위치입니다. 연금저축·IRP는 위에서 고른 연금소득세율(" + state.pensionRate + "%)을 기준으로 계산했습니다.");
   }
 
-  /* ---------- 자산군별 표 ---------- */
+  /* ---------- 선택 종목별 표 ---------- */
   function renderTable(c) {
     var body = $("fireBreakBody");
     if (!body) return;
@@ -263,38 +294,274 @@
       var a = c.items[i];
       var share = c.monthlyGross > 0 ? a.monthlyGross / c.monthlyGross : 0;
       rows.push(
-        '<tr><td><span class="fire-dot" style="--c:' + a.color + '"></span>' + a.name + '</td>' +
+        '<tr><td><span class="fire-dot" style="--c:' + a.color + '"></span>' + esc(a.name) +
+        ' <span class="small muted">' + esc(a.ticker) + '</span></td>' +
         '<td>' + a.eff.toFixed(1) + '%</td>' +
-        '<td>' + a.yieldPct.toFixed(1) + '%</td>' +
+        '<td>' + a.yieldPct.toFixed(2) + '%</td>' +
         '<td>' + eokman(a.alloc) + '</td>' +
         '<td>' + manWon1(a.monthlyGross) + '</td>' +
         '<td>' + manWon1(c.monthlyNet * share) + '</td></tr>'
       );
     }
+    if (!rows.length) rows.push('<tr><td colspan="6">고른 상품이 없습니다. 2번에서 상품을 골라 주세요.</td></tr>');
     rows.push(
       '<tr class="is-current"><td>합계 · 가중평균</td>' +
       '<td>' + (c.sumW > 0 ? "100.0%" : "0.0%") + '</td>' +
       '<td>' + c.weightedYield.toFixed(2) + '%</td>' +
-      '<td>' + eokman(c.st.principal * 10000) + '</td>' +
+      '<td>' + eokman(c.principalWon) + '</td>' +
       '<td>' + manWon1(c.monthlyGross) + '</td>' +
       '<td>' + manWon1(c.monthlyNet) + '</td></tr>'
     );
     body.innerHTML = rows.join("");
   }
 
-  /* ---------- 화면 갱신 ---------- */
+  /* ======================================================================
+     카드 선택 UI
+     ====================================================================== */
+  function priceAt(item, date) {
+    var arr = item.prices;
+    if (!arr || !arr.length) return null;
+    var lo = 0, hi = arr.length - 1, ans = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (arr[mid][0] <= date) { ans = mid; lo = mid + 1; } else hi = mid - 1;
+    }
+    return ans >= 0 ? arr[ans][1] : null;
+  }
+  function fxAt(date) {
+    var arr = FX_HISTORY;
+    if (!arr.length) return DATA && DATA.fx ? DATA.fx.usdkrw : 1350;
+    var lo = 0, hi = arr.length - 1, ans = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (arr[mid][0] <= date) { ans = mid; lo = mid + 1; } else hi = mid - 1;
+    }
+    return ans >= 0 ? arr[ans][1] : arr[0][1];
+  }
+
+  function buildPicker() {
+    var box = $("firePicker");
+    if (!box) return;
+    var html = [];
+    for (var c = 0; c < CATS.length; c++) {
+      var cat = CATS[c];
+      html.push('<div class="fire-cat" data-cat="' + cat.id + '">');
+      html.push('<div class="fire-cat-head">' +
+        '<span class="fire-dot" style="--c:' + cat.color + '"></span>' +
+        '<div class="fire-cat-title"><strong>' + esc(cat.name) + '</strong>' +
+        '<span class="fire-cat-basis">' + esc(cat.basis || "") + '</span></div>' +
+        '<span class="fire-cat-sum" data-cat-sum="' + cat.id + '">선택 없음</span>' +
+        '</div>');
+      html.push('<p class="fire-cat-desc">' + esc(cat.desc || "") + '</p>');
+      html.push('<div class="fire-cards">');
+      for (var i = 0; i < cat.items.length; i++) {
+        var tk = cat.items[i];
+        var it = ITEMS[tk];
+        if (!it) continue;
+        var yTxt = it.ttmYield > 0 ? it.ttmYield.toFixed(2) + "%" : "—";
+        html.push(
+          '<div class="fire-pick" role="button" tabindex="0" data-pick="' + esc(tk) + '" aria-pressed="false" style="--c:' + cat.color + '" title="' + esc(it.nameEn || it.name) + '">' +
+          '<div class="fp-top"><span class="fp-tick">' + esc(tk) + '</span><span class="fp-mark" aria-hidden="true">＋</span></div>' +
+          '<strong class="fp-name">' + esc(it.name) + '</strong>' +
+          '<span class="fp-meta"><b>' + priceStr(it) + '</b><span class="fp-dot">·</span>최근 1년 분배율 <b>' + yTxt + '</b></span>' +
+          '<span class="fp-sub">' + esc(it.size || "") + ' · ' + esc(it.freq || "") + (it.fee && it.fee !== "—" ? " · 보수 " + esc(it.fee) : "") + '</span>' +
+          '<span class="fp-note">' + esc(it.note || "") + '</span>' +
+          '<div class="fp-w" data-fp-w="' + esc(tk) + '" hidden>' +
+          '<label class="fp-ctrl"><span>비중</span>' +
+          '<input type="range" data-fp-range="' + esc(tk) + '" min="0" max="100" step="1" value="0" aria-label="' + esc(it.name) + ' 비중 조절">' +
+          '<input class="input" type="number" inputmode="numeric" data-fp-num="' + esc(tk) + '" min="0" max="100" step="1" value="0" aria-label="' + esc(it.name) + ' 비중 (%)">' +
+          '<span class="fire-unit">%</span></label>' +
+          '</div>' +
+          '</div>'
+        );
+      }
+      html.push('</div></div>');
+    }
+    box.innerHTML = html.join("");
+
+    // 카드 클릭/키보드
+    var cards = box.querySelectorAll("[data-pick]");
+    for (var k = 0; k < cards.length; k++) {
+      (function (card) {
+        var tk = card.getAttribute("data-pick");
+        card.addEventListener("click", function (e) {
+          if (e.target && e.target.closest && e.target.closest(".fp-w")) return; // 비중 조절은 선택 토글이 아님
+          togglePick(tk);
+        });
+        card.addEventListener("keydown", function (e) {
+          if (e.target && e.target.closest && e.target.closest(".fp-w")) return;
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            togglePick(tk);
+          }
+        });
+      })(cards[k]);
+    }
+    // 비중 입력
+    var ranges = box.querySelectorAll("[data-fp-range]");
+    for (var r = 0; r < ranges.length; r++) {
+      (function (el) {
+        var tk = el.getAttribute("data-fp-range");
+        var nEl = box.querySelector('[data-fp-num="' + tk + '"]');
+        el.addEventListener("input", function () {
+          state.weights[tk] = num(el.value, 0, 100, 0);
+          if (nEl) nEl.value = state.weights[tk];
+          clearPresetPressed();
+          updateAndSave();
+        });
+        el.addEventListener("click", function (e) { e.stopPropagation(); });
+      })(ranges[r]);
+    }
+    var nums = box.querySelectorAll("[data-fp-num]");
+    for (var n = 0; n < nums.length; n++) {
+      (function (el) {
+        var tk = el.getAttribute("data-fp-num");
+        var rEl = box.querySelector('[data-fp-range="' + tk + '"]');
+        el.addEventListener("input", function () {
+          var v = num(el.value, 0, 100, 0);
+          state.weights[tk] = v;
+          if (rEl) rEl.value = v;
+          clearPresetPressed();
+          updateAndSave();
+        });
+        el.addEventListener("change", function () {
+          var v = num(el.value, 0, 100, 0);
+          el.value = v;
+          if (state.weights[tk] !== v) {
+            state.weights[tk] = v;
+            updateAndSave();
+          }
+        });
+        el.addEventListener("click", function (e) { e.stopPropagation(); });
+      })(nums[n]);
+    }
+  }
+
+  function togglePick(tk) {
+    if (!ITEMS[tk]) return;
+    if (has(state.weights, tk)) {
+      delete state.weights[tk];
+    } else {
+      var it = ITEMS[tk];
+      // 같은 분류에 이미 담은 상품이 있으면 분류 합계를 나눠 갖는다 (합계 유지)
+      var picks = orderedPicks();
+      var same = [];
+      for (var i = 0; i < picks.length; i++) {
+        if (picks[i].item.cat === it.cat && picks[i].w > 0) same.push(picks[i]);
+      }
+      var catW = 0;
+      for (var s = 0; s < same.length; s++) catW += same[s].w;
+      if (same.length && catW > 0) {
+        var n = same.length + 1;
+        var newW = Math.max(1, Math.round(catW / n));
+        var remain = catW - newW;
+        var used = 0, maxIdx = 0, maxV = -1;
+        var vals = [];
+        for (var j = 0; j < same.length; j++) {
+          var v = Math.round(same[j].w / catW * remain);
+          vals.push(v);
+          used += v;
+          if (v > maxV) { maxV = v; maxIdx = j; }
+        }
+        vals[maxIdx] = Math.max(0, vals[maxIdx] + (remain - used));
+        for (var k = 0; k < same.length; k++) state.weights[same[k].item.ticker] = vals[k];
+        state.weights[tk] = newW;
+      } else {
+        state.weights[tk] = 10;
+      }
+    }
+    clearPresetPressed();
+    updateAndSave();
+  }
+
+  function syncCards() {
+    var box = $("firePicker");
+    if (!box) return;
+    var cards = box.querySelectorAll("[data-pick]");
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      var tk = card.getAttribute("data-pick");
+      var on = has(state.weights, tk);
+      card.classList.toggle("is-on", on);
+      card.setAttribute("aria-pressed", on ? "true" : "false");
+      var mark = card.querySelector(".fp-mark");
+      if (mark) mark.textContent = on ? "✓" : "＋";
+      var wbox = card.querySelector(".fp-w");
+      if (wbox) wbox.hidden = !on;
+      if (on) {
+        var v = state.weights[tk];
+        var r = card.querySelector("[data-fp-range]");
+        var n = card.querySelector("[data-fp-num]");
+        if (r && document.activeElement !== r) r.value = v;
+        if (n && document.activeElement !== n) n.value = v;
+      }
+    }
+    for (var c = 0; c < CATS.length; c++) {
+      var cat = CATS[c];
+      var sum = 0, cnt = 0;
+      for (var k = 0; k < cat.items.length; k++) {
+        var t = cat.items[k];
+        if (has(state.weights, t)) { cnt++; sum += state.weights[t]; }
+      }
+      var el = box.querySelector('[data-cat-sum="' + cat.id + '"]');
+      if (el) el.textContent = cnt ? ("선택 " + cnt + "개 · 비중 " + round1(sum).toLocaleString("ko-KR") + "%") : "선택 없음";
+    }
+  }
+
+  /* ---------- 담은 상품 목록 (오른쪽 카드) ---------- */
+  function syncPicked(c) {
+    var list = $("firePicked");
+    if (!list) return;
+    var out = [];
+    for (var i = 0; i < c.items.length; i++) {
+      var it = c.items[i];
+      out.push(
+        '<li class="fire-picked-row">' +
+        '<span class="fire-dot" style="--c:' + it.color + '"></span>' +
+        '<span class="nm">' + esc(it.name) + '</span>' +
+        '<span class="w">' + round1(it.w).toLocaleString("ko-KR") + '%</span>' +
+        '<button type="button" class="fire-picked-x" data-fire-remove="' + esc(it.ticker) + '" aria-label="' + esc(it.name) + ' 빼기" title="빼기">×</button>' +
+        '</li>'
+      );
+    }
+    if (!out.length) out.push('<li class="fire-picked-empty">아직 고른 상품이 없습니다. 아래 카드를 눌러 담아 보세요.</li>');
+    var html = out.join("");
+    setText("firePickedCount", c.items.length + "개");
+    // 같은 내용이면 다시 그리지 않는다 (입력칸 blur→change 때 버튼이 바뀌어 클릭이 씹히지 않게)
+    if (list.__html === html) return;
+    list.__html = html;
+    list.innerHTML = html;
+
+    var xs = list.querySelectorAll("[data-fire-remove]");
+    for (var k = 0; k < xs.length; k++) {
+      (function (el) {
+        el.addEventListener("click", function () {
+          var tk = el.getAttribute("data-fire-remove");
+          if (has(state.weights, tk)) {
+            delete state.weights[tk];
+            clearPresetPressed();
+            updateAndSave();
+          }
+        });
+      })(xs[k]);
+    }
+  }
+
+  /* ======================================================================
+     화면 갱신 (01 · 03)
+     ====================================================================== */
   function update() {
-    var st = readState();
-    var c = compute(st);
-    var principalWon = st.principal * 10000;
-    var i;
+    if (!DATA) return;
+    readInputs();
+    var c = compute();
+    lastCalc = c;
 
     // 비중 합계·정규화 안내
     setText("fireWeightSum", round1(c.sumW).toLocaleString("ko-KR"));
     var note = $("fireNormNote");
     if (note) {
       if (c.sumW <= 0) {
-        note.textContent = "비중 합계가 0%입니다 — 슬라이더를 올려 주세요";
+        note.textContent = "비중 합계가 0%입니다 — 카드를 눌러 상품을 담아 주세요";
         note.className = "fire-norm-note is-warn";
       } else if (Math.abs(c.sumW - 100) < 0.05) {
         note.textContent = "합계 100% — 입력한 비중을 그대로 적용합니다";
@@ -304,22 +571,17 @@
         note.className = "fire-norm-note is-warn";
       }
     }
-    for (i = 0; i < c.items.length; i++) {
-      var effEl = document.querySelector('[data-fire-eff="' + c.items[i].id + '"]');
-      if (effEl) effEl.textContent = c.items[i].eff.toFixed(1) + "%";
-    }
 
     // 계좌별 하위 입력 표시
-    var pBox = $("firePensionBox");
-    var iBox = $("fireIsaBox");
-    if (pBox) pBox.hidden = st.account !== "pension";
-    if (iBox) iBox.hidden = st.account !== "isa";
+    var pBox = $("firePensionBox"), iBox = $("fireIsaBox");
+    if (pBox) pBox.hidden = state.account !== "pension";
+    if (iBox) iBox.hidden = state.account !== "isa";
 
     // 상단 KPI
-    setText("fireKpiPrincipal", eokman(principalWon));
-    setText("fireKpiPrincipalSub", wonStr(principalWon));
+    setText("fireKpiPrincipal", eokman(c.principalWon));
+    setText("fireKpiPrincipalSub", wonStr(c.principalWon));
     setText("fireKpiYield", c.weightedYield.toFixed(2) + "%");
-    setText("fireKpiYieldSub", "비중 가중 합계 (가정값 · 직접 수정 가능)");
+    setText("fireKpiYieldSub", "선택 상품의 최근 1년 실제 분배율 가중평균 (세전)");
     setText("fireKpiMonthly", manWon1(c.monthlyNet));
     setText("fireKpiMonthlySub", "세전 " + manWon1(c.monthlyGross) + " · 연 세금 " + manWon1(c.annualGross - c.annualNet));
     setText("fireKpiRate", (c.rate >= 1000 ? "999+" : c.rate.toFixed(1)) + "%");
@@ -328,7 +590,7 @@
       : "목표 " + manWon1(c.goalWon) + " 대비 부족 " + manWon1(c.goalWon - c.monthlyNet));
 
     // 프로그레스 바
-    setText("fireGoalLabel", st.goal.toLocaleString("ko-KR") + "만 원");
+    setText("fireGoalLabel", state.goal.toLocaleString("ko-KR") + "만 원");
     setText("fireRateNum", c.rate >= 1000 ? "999+" : c.rate.toFixed(1));
     var valBox = $("fireRateVal");
     var fill = $("fireProgressFill");
@@ -349,12 +611,16 @@
       : "목표까지 월 " + manWon1(c.goalWon - c.monthlyNet) + " 부족");
 
     var note2;
-    if (c.weightedYield <= 0) {
-      note2 = "분배율이 모두 0%라 현금흐름을 계산할 수 없습니다. 자산군의 가정 분배율을 입력해 주세요.";
+    if (c.items.length === 0) {
+      note2 = "2번 포트폴리오에서 상품을 골라 주세요.";
+    } else if (c.sumW <= 0) {
+      note2 = "비중 합계가 0%라 현금흐름을 계산할 수 없습니다. 상품 카드의 비중을 올려 주세요.";
+    } else if (c.weightedYield <= 0) {
+      note2 = "고른 상품의 최근 1년 분배율이 0%입니다. 다른 상품을 함께 골라 보세요.";
     } else if (over) {
       note2 = "현재 목돈으로 목표 월 생활비를 채웁니다. 같은 가정에서 목표를 채우는 데 필요한 목돈은 약 " + eokman(c.needPrincipal) + "입니다.";
     } else {
-      var extra = c.needPrincipal - principalWon;
+      var extra = c.needPrincipal - c.principalWon;
       note2 = "같은 가정으로 목표를 채우려면 목돈이 약 " + eokman(c.needPrincipal) + " 필요합니다. 지금 목돈보다 " + eokman(extra) + " 더 있어야 합니다.";
     }
     setText("fireProgressNote", note2);
@@ -362,7 +628,7 @@
     // 종합과세 경고 (일반계좌 + 연 2,000만 원 초과)
     var warn = $("fireWarn");
     if (warn) {
-      if (st.account === "general" && c.annualGross > COMP_TAX_LIMIT) {
+      if (state.account === "general" && c.annualGross > COMP_TAX_LIMIT) {
         warn.hidden = false;
         setText("fireWarnText",
           "연 세전 분배금이 " + manWon1(c.annualGross) + "으로 금융소득 2,000만 원을 넘습니다. 다른 이자·배당 소득까지 합치면 " +
@@ -376,136 +642,546 @@
     renderDonut(c);
     renderBars(c);
     renderTable(c);
+    syncPicked(c);
+    syncCards();
+    updateBacktest();
+  }
+
+  /* ======================================================================
+     04 · 최근 1년 백테스팅
+     ====================================================================== */
+  function monthsBefore(iso, n) {
+    var y = +iso.slice(0, 4), m = +iso.slice(5, 7), d = +iso.slice(8, 10);
+    var total = y * 12 + (m - 1) - n;
+    var ny = Math.floor(total / 12), nm = total % 12 + 1;
+    var lastDay = new Date(Date.UTC(ny, nm, 0)).getUTCDate();
+    return ny + "-" + pad2(nm) + "-" + pad2(Math.min(d, lastDay));
+  }
+  function dayNum(iso) {
+    return Math.round(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 86400000);
+  }
+  function ymdShort(iso) { return iso.slice(2, 4) + "." + iso.slice(5, 7); }
+  function ymdDot(iso) { return iso.slice(0, 4) + "." + iso.slice(5, 7) + "." + iso.slice(8, 10); }
+
+  function computeBacktest(c) {
+    var P = state.period;
+    var end = DATA.asOf;
+    var start = monthsBefore(end, P);
+    var principalWon = state.principal * 10000;
+    var holdings = [];
+    for (var i = 0; i < c.items.length; i++) {
+      if (c.items[i].eff > 0 && c.items[i].item.prices && c.items[i].item.prices.length) holdings.push(c.items[i]);
+    }
+    if (!holdings.length || c.sumW <= 0 || principalWon <= 0) return null;
+
+    // 공통 날짜 축 (시작일 + 보유 종목들의 거래일 합집합)
+    var set = {};
+    set[start] = 1;
+    for (var h = 0; h < holdings.length; h++) {
+      var pr = holdings[h].item.prices;
+      for (var k = 0; k < pr.length; k++) {
+        if (pr[k][0] > start && pr[k][0] <= end) set[pr[k][0]] = 1;
+      }
+    }
+    var axis = Object.keys(set).sort();
+
+    var details = [];
+    var totalDivGross = 0;
+    for (var d = 0; d < holdings.length; d++) {
+      var hd = holdings[d], it = hd.item;
+      var alloc = principalWon * hd.eff / 100;
+      var p0 = priceAt(it, start) || it.startPrice || it.price;
+      var fx0 = it.currency === "USD" ? fxAt(start) : 1;
+      var units = alloc / (p0 * fx0);
+      var divs = [];
+      var dArr = it.dividends || [];
+      for (var q = 0; q < dArr.length; q++) {
+        var dd = dArr[q][0], amt = dArr[q][1];
+        if (dd > start && dd <= end) {
+          var fx = it.currency === "USD" ? fxAt(dd) : 1;
+          var krw = units * amt * fx;
+          divs.push({ date: dd, amount: amt, krw: krw });
+          totalDivGross += krw;
+        }
+      }
+      details.push({ h: hd, it: it, alloc: alloc, p0: p0, units: units, divs: divs });
+    }
+
+    // 전체 분배 이벤트(날짜순)
+    var allDivs = [];
+    for (var t = 0; t < details.length; t++) {
+      for (var u = 0; u < details[t].divs.length; u++) allDivs.push(details[t].divs[u]);
+    }
+    allDivs.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+
+    var nav = [], retPct = [], cumDiv = 0, di = 0;
+    for (var a = 0; a < axis.length; a++) {
+      var ds = axis[a];
+      var val = 0;
+      for (var m = 0; m < details.length; m++) {
+        var det = details[m];
+        var px = priceAt(det.it, ds);
+        var fx2 = det.it.currency === "USD" ? fxAt(ds) : 1;
+        val += det.units * px * fx2;
+      }
+      while (di < allDivs.length && allDivs[di].date <= ds) { cumDiv += allDivs[di].krw; di++; }
+      nav.push({ date: ds, v: val });
+      retPct.push({ date: ds, v: (val + cumDiv) / principalWon * 100 - 100 });
+    }
+    var navEnd = nav[nav.length - 1].v;
+    var totalRetPct = retPct[retPct.length - 1].v;
+
+    // 종목별 최종 성과
+    var table = [];
+    for (var r = 0; r < details.length; r++) {
+      var x = details[r];
+      var pxE = priceAt(x.it, end);
+      var fxE = x.it.currency === "USD" ? fxAt(end) : 1;
+      var valE = x.units * pxE * fxE;
+      var divTot = 0;
+      for (var v = 0; v < x.divs.length; v++) divTot += x.divs[v].krw;
+      table.push({
+        ticker: x.it.ticker, name: x.h.name, cat: x.h.cat, color: x.h.color,
+        eff: x.h.eff, yieldPct: x.h.yieldPct,
+        alloc: x.alloc, valueEnd: valE, divGross: divTot,
+        retPct: (valE + divTot) / x.alloc * 100 - 100,
+        gain: valE + divTot - x.alloc
+      });
+    }
+
+    // 계좌 세금 (기간 총 분배금에 선택 계좌의 세금 가정을 적용)
+    var tax = taxInfo(state.account, state.pensionRate, state.isaType, totalDivGross);
+    var netFactor = totalDivGross > 0 ? tax.net / totalDivGross : 0;
+    var totalDivNet = totalDivGross * netFactor;
+
+    // 월별 버킷 (시작 달 ~ 종료 달)
+    var months = [];
+    var sy = +start.slice(0, 4), sm = +start.slice(5, 7);
+    var ey = +end.slice(0, 4), em = +end.slice(5, 7);
+    var yy = sy, mm = sm;
+    while (yy < ey || (yy === ey && mm <= em)) {
+      months.push(yy + "-" + pad2(mm));
+      mm++; if (mm > 12) { mm = 1; yy++; }
+    }
+    var byMonth = {};
+    for (var z = 0; z < months.length; z++) byMonth[months[z]] = 0;
+    for (var w = 0; w < allDivs.length; w++) {
+      var key = allDivs[w].date.slice(0, 7);
+      if (has(byMonth, key)) byMonth[key] += allDivs[w].krw;
+    }
+    var flow = [];
+    var maxFlow = 0, minFlow = Infinity, nonZero = 0;
+    for (var f = 0; f < months.length; f++) {
+      var g = byMonth[months[f]];
+      var nv = g * netFactor;
+      if (nv > maxFlow) maxFlow = nv;
+      if (nv < minFlow) minFlow = nv;
+      if (nv > 0.5) nonZero++;
+      flow.push({ ym: months[f], gross: g, net: nv });
+    }
+    if (!isFinite(minFlow)) minFlow = 0;
+
+    return {
+      period: P, start: start, end: end, principal: principalWon,
+      axis: axis, nav: nav, retPct: retPct,
+      endNav: navEnd, totalRetPct: totalRetPct,
+      priceOnlyPct: (navEnd / principalWon - 1) * 100,
+      flow: flow, maxFlow: maxFlow, minFlow: minFlow, nonZeroMonths: nonZero,
+      totalDivGross: totalDivGross, totalDivNet: totalDivNet, netFactor: netFactor,
+      avgNet: totalDivNet / P, tax: tax, table: table,
+      fxEnd: fxAt(end), fxStart: fxAt(start)
+    };
+  }
+
+  /* ---------- SVG 공통 ---------- */
+  function niceStep(raw) {
+    if (!(raw > 0)) return 1;
+    var pow = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+    var f = raw / pow;
+    var nf = f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10;
+    return nf * pow;
+  }
+  function shortWon(v) {
+    var a = Math.abs(v);
+    if (a >= 1e8) return (v / 1e8).toFixed(a >= 1e9 ? 0 : 1) + "억";
+    if (a >= 1e4) return Math.round(v / 1e4).toLocaleString("ko-KR") + "만";
+    return comma(v);
+  }
+  function chartFrame(w, h, ml, mr, mt, mb) {
+    return { w: w, h: h, ml: ml, mr: mr, mt: mt, mb: mb, pw: w - ml - mr, ph: h - mt - mb };
+  }
+  function lineChartSvg(series, opts) {
+    // series: [{date, v}], opts: {color, fill, baseValue, valueFmt, aria, labelFinal, zeroLine}
+    var w = 360, h = 214;
+    var f = chartFrame(w, h, 44, 12, 16, 26);
+    var t0 = dayNum(series[0].date), t1 = dayNum(series[series.length - 1].date);
+    var span = Math.max(1, t1 - t0);
+    var vmin = Infinity, vmax = -Infinity, i;
+    for (i = 0; i < series.length; i++) { if (series[i].v < vmin) vmin = series[i].v; if (series[i].v > vmax) vmax = series[i].v; }
+    if (opts.baseValue != null) { if (opts.baseValue < vmin) vmin = opts.baseValue; if (opts.baseValue > vmax) vmax = opts.baseValue; }
+    if (vmin === vmax) { vmin -= 1; vmax += 1; }
+    var pad = (vmax - vmin) * 0.12;
+    vmin -= pad; vmax += pad;
+    var step = niceStep((vmax - vmin) / 4);
+    var lo = Math.floor(vmin / step) * step, hi = Math.ceil(vmax / step) * step;
+    if (lo === hi) hi = lo + step;
+    var x = function (d) { return f.ml + (dayNum(d) - t0) / span * f.pw; };
+    var y = function (v) { return f.mt + f.ph - (v - lo) / (hi - lo) * f.ph; };
+
+    var out = ['<svg viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true" focusable="false">'];
+    out.push('<defs><linearGradient id="' + opts.gid + '" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="' + opts.color + '" stop-opacity="0.28"/>' +
+      '<stop offset="100%" stop-color="' + opts.color + '" stop-opacity="0.02"/></linearGradient></defs>');
+    // 가로 격자 + y 라벨
+    for (var gv = lo; gv <= hi + step * 0.001; gv += step) {
+      var gy = y(gv);
+      out.push('<line x1="' + f.ml + '" y1="' + gy.toFixed(1) + '" x2="' + (w - f.mr) + '" y2="' + gy.toFixed(1) + '" stroke="#1e2a3f" stroke-width="1"/>');
+      out.push('<text x="' + (f.ml - 5) + '" y="' + (gy + 3.2).toFixed(1) + '" text-anchor="end" font-size="9" fill="#6b7c93">' + esc(opts.yFmt(gv)) + '</text>');
+    }
+    // 기준선 (0% 또는 원금)
+    if (opts.baseValue != null) {
+      var by = y(opts.baseValue);
+      out.push('<line x1="' + f.ml + '" y1="' + by.toFixed(1) + '" x2="' + (w - f.mr) + '" y2="' + by.toFixed(1) + '" stroke="' + (opts.baseColor || "#fbbf24") + '" stroke-width="1.2" stroke-dasharray="4 3"/>');
+      if (opts.baseLabel) {
+        out.push('<text x="' + (w - f.mr) + '" y="' + (by - 4).toFixed(1) + '" text-anchor="end" font-size="8.5" fill="' + (opts.baseColor || "#fbbf24") + '">' + esc(opts.baseLabel) + '</text>');
+      }
+    }
+    // 선 + 면
+    var dLine = "";
+    for (i = 0; i < series.length; i++) {
+      dLine += (i === 0 ? "M" : "L") + x(series[i].date).toFixed(1) + "," + y(series[i].v).toFixed(1);
+    }
+    var baseY = Math.max(f.mt, Math.min(f.mt + f.ph, y(opts.fillBase != null ? opts.fillBase : lo)));
+    out.push('<path d="' + dLine + 'L' + x(series[series.length - 1].date).toFixed(1) + ',' + baseY.toFixed(1) +
+      'L' + x(series[0].date).toFixed(1) + ',' + baseY.toFixed(1) + 'Z" fill="url(#' + opts.gid + ')"/>');
+    out.push('<path d="' + dLine + '" fill="none" stroke="' + opts.color + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>');
+    // 마지막 점
+    var lx = x(series[series.length - 1].date), ly = y(series[series.length - 1].v);
+    out.push('<circle cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="3.2" fill="' + opts.color + '"/>');
+    // x 라벨 (시작·중간·끝)
+    var midD = series[Math.floor(series.length / 2)].date;
+    out.push('<text x="' + f.ml + '" y="' + (h - 8) + '" font-size="8.5" fill="#6b7c93">' + ymdShort(series[0].date) + '</text>');
+    out.push('<text x="' + (f.ml + f.pw / 2).toFixed(1) + '" y="' + (h - 8) + '" text-anchor="middle" font-size="8.5" fill="#6b7c93">' + ymdShort(midD) + '</text>');
+    out.push('<text x="' + (w - f.mr) + '" y="' + (h - 8) + '" text-anchor="end" font-size="8.5" fill="#6b7c93">' + ymdShort(series[series.length - 1].date) + '</text>');
+    out.push('</svg>');
+    return out.join("");
+  }
+
+  function barsChartSvg(flow, goalNet, period) {
+    var w = 360, h = 220;
+    var f = chartFrame(w, h, 36, 8, 22, 28);
+    var n = flow.length;
+    var maxV = Math.max(goalNet, 1);
+    var i;
+    for (i = 0; i < n; i++) if (flow[i].net > maxV) maxV = flow[i].net;
+    var top = maxV * 1.16;
+    var step = niceStep(top / 4);
+    var hi = Math.ceil(top / step) * step;
+    var y = function (v) { return f.mt + f.ph - (v / hi) * f.ph; };
+    var slot = f.pw / n;
+    var bw = Math.max(5, Math.min(22, slot * 0.62));
+
+    var out = ['<svg viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true" focusable="false">'];
+    out.push('<text x="' + f.ml + '" y="' + (f.mt - 8) + '" font-size="8.5" fill="#6b7c93">만 원</text>');
+    for (var gv = 0; gv <= hi + step * 0.001; gv += step) {
+      var gy = y(gv);
+      out.push('<line x1="' + f.ml + '" y1="' + gy.toFixed(1) + '" x2="' + (w - f.mr) + '" y2="' + gy.toFixed(1) + '" stroke="#1e2a3f" stroke-width="1"/>');
+      out.push('<text x="' + (f.ml - 5) + '" y="' + (gy + 3.2).toFixed(1) + '" text-anchor="end" font-size="9" fill="#6b7c93">' + comma(gv / 10000) + '</text>');
+    }
+    for (i = 0; i < n; i++) {
+      var v = flow[i].net;
+      var cx = f.ml + slot * (i + 0.5);
+      var bh = Math.max(0, (v / hi) * f.ph);
+      var by = f.mt + f.ph - bh;
+      var col = v <= 0 ? "#2b3a55" : (v >= goalNet ? "#4ade80" : "#f7931a");
+      out.push('<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, bh).toFixed(1) + '" rx="2.2" fill="' + col + '"/>');
+      if (v > 0.5) {
+        out.push('<text x="' + cx.toFixed(1) + '" y="' + (by - 3.2).toFixed(1) + '" text-anchor="middle" font-size="7.4" fill="#93a3b8">' + comma(Math.round(v / 10000)) + '</text>');
+      }
+      var lab = i === 0 ? (flow[i].ym.slice(2, 4) + "." + (+flow[i].ym.slice(5, 7))) : String(+flow[i].ym.slice(5, 7));
+      out.push('<text x="' + cx.toFixed(1) + '" y="' + (h - 10) + '" text-anchor="middle" font-size="8" fill="#6b7c93">' + lab + '</text>');
+    }
+    // 목표 월 생활비 선
+    if (goalNet > 0) {
+      var gy2 = y(goalNet);
+      if (gy2 >= f.mt - 2) {
+        out.push('<line x1="' + f.ml + '" y1="' + gy2.toFixed(1) + '" x2="' + (w - f.mr) + '" y2="' + gy2.toFixed(1) + '" stroke="#fbbf24" stroke-width="1.3" stroke-dasharray="4 3"/>');
+        out.push('<text x="' + (w - f.mr) + '" y="' + (gy2 - 4).toFixed(1) + '" text-anchor="end" font-size="8.5" fill="#fbbf24">목표 ' + esc(manWon1(goalNet)) + '</text>');
+      }
+    }
+    out.push('</svg>');
+    return out.join("");
+  }
+
+  function renderBacktest(bt) {
+    var rep = $("btExplain");
+    if (!bt) {
+      setText("btKpiPrincipal", "—"); setText("btKpiPrincipalSub", "—");
+      setText("btKpiNav", "—"); setText("btKpiNavSub", "—");
+      setText("btKpiDiv", "—"); setText("btKpiDivSub", "—");
+      setText("btKpiReturn", "—"); setText("btKpiReturnSub", "—");
+      ["btReturnChart", "btNavChart", "btFlowChart"].forEach(function (id) { var el = $(id); if (el) el.innerHTML = '<p class="small muted mb-0 fire-bt-empty">2번에서 상품을 하나 이상 고르면 여기에 그래프가 나타납니다.</p>'; });
+      if (rep) rep.innerHTML = "2번 포트폴리오에서 상품을 고르고 비중을 정하면, 그 비중대로 1년 전에 투자했을 때의 결과를 여기에 계산합니다.";
+      setText("btFlowStats", "");
+      var tb = $("btTableBody"); if (tb) tb.innerHTML = '<tr><td colspan="6">고른 상품이 없습니다.</td></tr>';
+      var basis = $("btBasis"); if (basis) basis.textContent = "—";
+      return;
+    }
+
+    var P = bt.period;
+    var flowCount = bt.flow.length;
+    var positive = bt.totalRetPct >= 0;
+
+    // KPI 카드
+    setText("btKpiPrincipal", eokman(bt.principal));
+    setText("btKpiPrincipalSub", PERIOD_WORD[P] + "(" + ymdDot(bt.start) + ") 종가에 비중대로 매수 · 분배금 재투자 안 함");
+    setText("btKpiNav", eokman(bt.endNav));
+    setText("btKpiNavSub", "원금 대비 주가만 " + pctStr(bt.priceOnlyPct, 1) + " (" + ymdDot(bt.end) + " 기준)");
+    setText("btKpiDiv", manWon1(bt.totalDivNet));
+    setText("btKpiDivSub", "세전 " + manWon1(bt.totalDivGross) + " · " + bt.tax.short + " 적용");
+    setText("btKpiReturn", pctStr(bt.totalRetPct, 1));
+    var retEl = $("btKpiReturn");
+    if (retEl) retEl.style.color = positive ? "#4ade80" : "#f87171";
+    setText("btKpiReturnSub", "가격 변화 " + pctStr(bt.priceOnlyPct, 1) + " + 받은 분배금 (세전)");
+
+    // 차트 1: 수익률 변화 (%)
+    $("btReturnChart").innerHTML = lineChartSvg(bt.retPct, {
+      gid: "btgRet", color: positive ? "#f7931a" : "#f87171",
+      baseValue: 0, baseLabel: "0%", fillBase: 0,
+      yFmt: function (v) { return (Math.abs(v) < 0.05 ? "0" : v.toFixed(Math.abs(v) < 10 ? 1 : 0)) + "%"; }
+    });
+    $("btReturnChart").setAttribute("aria-label", PERIOD_LABEL[P] + " 누적 총수익률 변화 그래프. 최종 " + bt.totalRetPct.toFixed(1) + "%");
+
+    // 차트 2: NAV (평가액)
+    $("btNavChart").innerHTML = lineChartSvg(bt.nav, {
+      gid: "btgNav", color: "#38bdf8",
+      baseValue: bt.principal, baseColor: "#fbbf24",
+      fillBase: Math.min(bt.principal, bt.endNav),
+      yFmt: function (v) { return shortWon(v); }
+    });
+    $("btNavChart").setAttribute("aria-label", PERIOD_LABEL[P] + " 포트폴리오 평가액 변화 그래프. 최종 " + Math.round(bt.endNav / 10000).toLocaleString("ko-KR") + "만 원");
+
+    // 차트 3: 매월 세후 현금흐름
+    var goalNet = state.goal * 10000;
+    $("btFlowChart").innerHTML = barsChartSvg(bt.flow, goalNet, P);
+    $("btFlowChart").setAttribute("aria-label", PERIOD_LABEL[P] + " 월별 세후 분배금 막대 그래프. 월 평균 " + Math.round(bt.avgNet / 10000).toLocaleString("ko-KR") + "만 원, 가장 많은 달 " + Math.round(bt.maxFlow / 10000).toLocaleString("ko-KR") + "만 원");
+
+    // 월별 통계
+    var fm = function (w) { return w > 0 ? manWon1(w) : "0원"; };
+    var stats = [];
+    stats.push('<div class="fire-bt-stat"><span>월 평균 (세후)</span><strong>' + fm(bt.avgNet) + '</strong></div>');
+    stats.push('<div class="fire-bt-stat"><span>가장 많은 달</span><strong>' + fm(bt.maxFlow) + '</strong></div>');
+    stats.push('<div class="fire-bt-stat"><span>가장 적은 달</span><strong>' + fm(bt.minFlow) + '</strong></div>');
+    stats.push('<div class="fire-bt-stat"><span>' + (P === 12 ? "1년" : P + "개월") + ' 누적 (세후)</span><strong>' + fm(bt.totalDivNet) + '</strong></div>');
+    stats.push('<div class="fire-bt-stat"><span>목표 월 생활비</span><strong>' + fm(goalNet) + '</strong></div>');
+    stats.push('<div class="fire-bt-stat"><span>목표 대비 (월 평균)</span><strong>' + (goalNet > 0 ? (bt.avgNet / goalNet * 100).toFixed(0) + "%" : "—") + '</strong></div>');
+    $("btFlowStats").innerHTML = stats.join("");
+
+    // 종목별 표
+    var rows = [];
+    for (var i = 0; i < bt.table.length; i++) {
+      var t = bt.table[i];
+      rows.push(
+        '<tr><td><span class="fire-dot" style="--c:' + t.color + '"></span>' + esc(t.name) + ' <span class="small muted">' + esc(t.ticker) + '</span></td>' +
+        '<td>' + t.eff.toFixed(1) + '%</td>' +
+        '<td style="color:' + (t.retPct >= 0 ? "#4ade80" : "#f87171") + ';font-weight:700">' + pctStr(t.retPct, 1) + '</td>' +
+        '<td>' + eokman(t.valueEnd) + '</td>' +
+        '<td>' + manWon1(t.divGross) + '</td>' +
+        '<td style="color:' + (t.gain >= 0 ? "#4ade80" : "#f87171") + ';font-weight:700">' + (t.gain >= 0 ? "+" : "−") + eokman(Math.abs(t.gain)) + '</td></tr>'
+      );
+    }
+    rows.push(
+      '<tr class="is-current"><td>합계 · 포트폴리오</td>' +
+      '<td>100.0%</td>' +
+      '<td style="font-weight:800;color:' + (bt.totalRetPct >= 0 ? "#4ade80" : "#f87171") + '">' + pctStr(bt.totalRetPct, 1) + '</td>' +
+      '<td>' + eokman(bt.endNav) + '</td>' +
+      '<td>' + manWon1(bt.totalDivGross) + '</td>' +
+      '<td style="font-weight:800">' + (bt.endNav + bt.totalDivGross - bt.principal >= 0 ? "+" : "−") + eokman(Math.abs(bt.endNav + bt.totalDivGross - bt.principal)) + '</td></tr>'
+    );
+    $("btTableBody").innerHTML = rows.join("");
+
+    // 쉽게 말하면
+    var goalCov = goalNet > 0 ? (bt.avgNet / goalNet * 100) : 0;
+    var ex = [];
+    ex.push("<strong>쉽게 말하면</strong> — " + PERIOD_WORD[P] + "(" + ymdDot(bt.start) + ") " + eokman(bt.principal) + "으로 이 포트폴리오를 샀다면, ");
+    ex.push("지금 평가액은 <strong>" + eokman(bt.endNav) + "</strong>(주가만 " + pctStr(bt.priceOnlyPct, 1) + "), 그동안 받은 분배금은 세전 " + manWon1(bt.totalDivGross) + " · 세후 <strong>" + manWon1(bt.totalDivNet) + "</strong>입니다. ");
+    ex.push("분배금까지 더한 총수익률은 <strong>" + pctStr(bt.totalRetPct, 1) + "</strong>(세전)이고, 매달 평균 세후 <strong>" + manWon1(bt.avgNet) + "</strong>이 들어와 목표 월 생활비 " + manWon1(goalNet) + "의 <strong>" + goalCov.toFixed(0) + "%</strong>를 채웠습니다.");
+    if (bt.nonZeroMonths < flowCount) {
+      ex.push(" 분배가 없는 달이 " + (flowCount - bt.nonZeroMonths) + "개 있어 달마다 들어오는 금액 차이가 큽니다.");
+    }
+    if (rep) rep.innerHTML = ex.join("");
+
+    // 근거·가정
+    var basis = $("btBasis");
+    if (basis) {
+      basis.innerHTML =
+        '<strong>계산 근거</strong> · 기준일 ' + ymdDot(DATA.asOf) + ' 종가 · 기간 ' + ymdDot(bt.start) + ' ~ ' + ymdDot(bt.end) +
+        ' · 미국 종목은 기간 중 매일의 원/달러 환율(Yahoo USDKRW=X)로 원화 환산(마지막 날 ' + comma(bt.fxEnd) + '원) · ' +
+        '세금: ' + esc(bt.tax.label) + ' · 분배금은 분배락일(ex-date) 기준으로 받은 현금으로 계산(재투자 안 함) · ' +
+        '매수 수수료·환전 수수료·총보수·물가 미반영 · 데이터 갱신 ' + esc(stampKst(DATA.updatedAt)) + ' (Yahoo Finance) · ' +
+        '<strong>과거 ' + (P === 12 ? "1년" : P + "개월") + ' 실측 백테스트이며 미래 수익을 보장하지 않습니다.</strong>';
+    }
+  }
+
+  function stampKst(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return iso || "";
+    try {
+      var parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+      }).formatToParts(d);
+      var o = {};
+      for (var i = 0; i < parts.length; i++) o[parts[i].type] = parts[i].value;
+      return o.year + "." + o.month + "." + o.day + " " + o.hour + ":" + o.minute + " KST";
+    } catch (e) {
+      return iso;
+    }
+  }
+
+  function updateBacktest() {
+    if (!DATA || !lastCalc) return;
+    try {
+      lastBt = computeBacktest(lastCalc);
+      renderBacktest(lastBt);
+    } catch (e) {
+      lastBt = null;
+      renderBacktest(null);
+      var rep = $("btExplain");
+      if (rep) rep.textContent = "백테스트 계산 중 문제가 생겼습니다. 입력을 조금 바꿔 다시 시도해 주세요.";
+    }
   }
 
   /* ---------- 입력값 저장 ---------- */
   function persist() {
     try {
-      var st = readState();
-      localStorage.setItem(STORE_KEY, JSON.stringify(st));
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        principal: state.principal, goal: state.goal, account: state.account,
+        pensionRate: state.pensionRate, isaType: state.isaType, period: state.period,
+        weights: state.weights
+      }));
     } catch (e) { /* 저장 불가 환경 무시 */ }
   }
-  function setPair(assetId, value) {
-    var r = document.querySelector('[data-fire-weight="' + assetId + '"]');
-    var n = document.querySelector('[data-fire-weight-num="' + assetId + '"]');
-    if (r) r.value = value;
-    if (n) n.value = value;
+  function updateAndSave() {
+    update();
+    persist();
+  }
+  function clearPresetPressed() {
+    var btns = document.querySelectorAll("[data-fire-preset]");
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", "false");
   }
   function applyPreset(name, silent) {
     var p = PRESETS[name];
     if (!p) return;
-    for (var i = 0; i < ASSETS.length; i++) {
-      var a = ASSETS[i];
-      setPair(a.id, p.weights[a.id]);
-      var yEl = document.querySelector('[data-fire-yield="' + a.id + '"]');
-      if (yEl) yEl.value = a.defYield;
+    state.weights = {};
+    for (var tk in p.picks) {
+      if (has(p.picks, tk) && ITEMS[tk]) state.weights[tk] = p.picks[tk];
     }
     var btns = document.querySelectorAll("[data-fire-preset]");
     for (var j = 0; j < btns.length; j++) {
       btns[j].setAttribute("aria-pressed", btns[j].getAttribute("data-fire-preset") === name ? "true" : "false");
     }
     setText("firePresetNote", p.note);
-    if (!silent) { update(); persist(); }
+    if (!silent) updateAndSave();
+  }
+  function setPeriod(p, silent) {
+    state.period = (p === 6 || p === 3) ? p : 12;
+    var btns = document.querySelectorAll("[data-fire-period]");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-fire-period") === String(state.period) ? "true" : "false");
+    }
+    if (!silent) updateAndSave();
   }
   function loadSaved() {
+    var d = null;
     try {
       var raw = localStorage.getItem(STORE_KEY);
-      if (!raw) return false;
-      var d = JSON.parse(raw);
-      if (!d || typeof d !== "object") return false;
-      if (d.principal != null && $("firePrincipal")) {
-        var pv = num(d.principal, 100, 1000000, DEFAULTS.principal);
-        $("firePrincipal").value = pv;
-        $("firePrincipalRange").value = Math.min(300000, Math.max(1000, pv));
-      }
-      if (d.goal != null && $("fireGoal")) {
-        var gv = num(d.goal, 10, 10000, DEFAULTS.goal);
-        $("fireGoal").value = gv;
-        $("fireGoalRange").value = Math.min(2000, Math.max(50, gv));
-      }
-      if (d.account && $("fireAccGeneral")) {
-        var radios = document.querySelectorAll('input[name="fireAccount"]');
-        for (var k = 0; k < radios.length; k++) radios[k].checked = (radios[k].value === d.account);
-      }
-      if (d.pensionRate != null && $("firePensionRate")) $("firePensionRate").value = String(num(d.pensionRate, 3.3, 5.5, DEFAULTS.pensionRate));
-      if (d.isaType != null && $("fireIsaType")) $("fireIsaType").value = String(num(d.isaType, 200, 400, DEFAULTS.isaType));
-      for (var i = 0; i < ASSETS.length; i++) {
-        var id = ASSETS[i].id;
-        if (d.weights && d.weights[id] != null) setPair(id, num(d.weights[id], 0, 100, 0));
-        if (d.yields && d.yields[id] != null) {
-          var yEl = document.querySelector('[data-fire-yield="' + id + '"]');
-          if (yEl) yEl.value = num(d.yields[id], 0, 30, ASSETS[i].defYield);
+      if (raw) d = JSON.parse(raw);
+    } catch (e) { d = null; }
+    // v1(옛 계산기)의 목돈·목표·계좌만 물려받는다
+    if (!d) {
+      try {
+        var old = JSON.parse(localStorage.getItem(OLD_KEY) || "null");
+        if (old && typeof old === "object") {
+          d = { principal: old.principal, goal: old.goal, account: old.account, pensionRate: old.pensionRate, isaType: old.isaType };
+        }
+      } catch (e) { /* noop */ }
+    }
+    if (!d || typeof d !== "object") return false;
+
+    if (d.principal != null && $("firePrincipal")) {
+      var pv = num(d.principal, 100, 1000000, DEFAULTS.principal);
+      $("firePrincipal").value = pv;
+      $("firePrincipalRange").value = Math.min(300000, Math.max(1000, pv));
+    }
+    if (d.goal != null && $("fireGoal")) {
+      var gv = num(d.goal, 10, 10000, DEFAULTS.goal);
+      $("fireGoal").value = gv;
+      $("fireGoalRange").value = Math.min(2000, Math.max(50, gv));
+    }
+    if (d.account && $("fireAccGeneral")) {
+      var radios = document.querySelectorAll('input[name="fireAccount"]');
+      for (var k = 0; k < radios.length; k++) radios[k].checked = (radios[k].value === d.account);
+    }
+    if (d.pensionRate != null && $("firePensionRate")) $("firePensionRate").value = String(num(d.pensionRate, 3.3, 5.5, DEFAULTS.pensionRate));
+    if (d.isaType != null && $("fireIsaType")) $("fireIsaType").value = String(num(d.isaType, 200, 400, DEFAULTS.isaType));
+    setPeriod(d.period != null ? Number(d.period) : DEFAULTS.period, true);
+
+    if (d.weights && typeof d.weights === "object") {
+      var valid = {}, any = false;
+      for (var tk in d.weights) {
+        if (has(d.weights, tk) && ITEMS[tk]) {
+          valid[tk] = num(d.weights[tk], 0, 100, 0);
+          any = true;
         }
       }
-      var btns = document.querySelectorAll("[data-fire-preset]");
-      for (var b = 0; b < btns.length; b++) btns[b].setAttribute("aria-pressed", "false");
-      setText("firePresetNote", "이 브라우저에 저장된 설정으로 계산합니다. 비중·분배율을 바꾸면 자동으로 다시 계산되고 저장됩니다.");
-      return true;
-    } catch (e) {
-      return false;
+      if (any) {
+        state.weights = valid;
+        clearPresetPressed();
+        setText("firePresetNote", "이 브라우저에 저장된 포트폴리오로 계산합니다. 카드를 누르거나 비중을 바꾸면 자동으로 저장됩니다.");
+        return true;
+      }
     }
+    return false;
   }
 
   /* ---------- 이벤트 연결 ---------- */
   function bind() {
     var pr = $("firePrincipalRange"), pn = $("firePrincipal");
     if (pr && pn) {
-      pr.addEventListener("input", function () { pn.value = pr.value; update(); persist(); });
+      pr.addEventListener("input", function () { pn.value = pr.value; updateAndSave(); });
       pn.addEventListener("input", function () {
         var v = num(pn.value, 100, 1000000, DEFAULTS.principal);
         pr.value = Math.min(300000, Math.max(1000, v));
-        update(); persist();
+        updateAndSave();
       });
-      pn.addEventListener("change", function () { pn.value = num(pn.value, 100, 1000000, DEFAULTS.principal); update(); persist(); });
+      pn.addEventListener("change", function () {
+        var v = num(pn.value, 100, 1000000, DEFAULTS.principal);
+        pn.value = v;
+        if (state.principal !== v) { state.principal = v; updateAndSave(); }
+      });
     }
     var gr = $("fireGoalRange"), gn = $("fireGoal");
     if (gr && gn) {
-      gr.addEventListener("input", function () { gn.value = gr.value; update(); persist(); });
+      gr.addEventListener("input", function () { gn.value = gr.value; updateAndSave(); });
       gn.addEventListener("input", function () {
         var v = num(gn.value, 10, 10000, DEFAULTS.goal);
         gr.value = Math.min(2000, Math.max(50, v));
-        update(); persist();
+        updateAndSave();
       });
-      gn.addEventListener("change", function () { gn.value = num(gn.value, 10, 10000, DEFAULTS.goal); update(); persist(); });
+      gn.addEventListener("change", function () {
+        var v = num(gn.value, 10, 10000, DEFAULTS.goal);
+        gn.value = v;
+        if (state.goal !== v) { state.goal = v; updateAndSave(); }
+      });
     }
 
     var radios = document.querySelectorAll('input[name="fireAccount"]');
-    for (var i = 0; i < radios.length; i++) {
-      radios[i].addEventListener("change", function () { update(); persist(); });
-    }
+    for (var i = 0; i < radios.length; i++) radios[i].addEventListener("change", updateAndSave);
     ["firePensionRate", "fireIsaType"].forEach(function (id) {
       var el = $(id);
-      if (el) el.addEventListener("change", function () { update(); persist(); });
+      if (el) el.addEventListener("change", updateAndSave);
     });
-
-    for (var a = 0; a < ASSETS.length; a++) {
-      (function (id) {
-        var r = document.querySelector('[data-fire-weight="' + id + '"]');
-        var n = document.querySelector('[data-fire-weight-num="' + id + '"]');
-        var y = document.querySelector('[data-fire-yield="' + id + '"]');
-        if (r && n) {
-          r.addEventListener("input", function () {
-            n.value = r.value;
-            clearPresetPressed();
-            update(); persist();
-          });
-          n.addEventListener("input", function () {
-            var v = num(n.value, 0, 100, 0);
-            r.value = v;
-            clearPresetPressed();
-            update(); persist();
-          });
-          n.addEventListener("change", function () {
-            n.value = num(n.value, 0, 100, 0);
-            update(); persist();
-          });
-        }
-        if (y) {
-          y.addEventListener("input", function () { clearPresetPressed(); update(); persist(); });
-          y.addEventListener("change", function () { y.value = num(y.value, 0, 30, ASSETS[a].defYield); update(); persist(); });
-        }
-      })(ASSETS[a].id);
-    }
 
     var presetBtns = document.querySelectorAll("[data-fire-preset]");
     for (var p = 0; p < presetBtns.length; p++) {
@@ -514,33 +1190,40 @@
         if (name && PRESETS[name]) applyPreset(name);
       });
     }
+    var periodBtns = document.querySelectorAll("[data-fire-period]");
+    for (var q = 0; q < periodBtns.length; q++) {
+      periodBtns[q].addEventListener("click", function (e) {
+        var v = Number((e.currentTarget || e.target).getAttribute("data-fire-period"));
+        setPeriod(v);
+      });
+    }
 
     var norm = $("fireNormalize");
     if (norm) {
       norm.addEventListener("click", function () {
-        var st = readState();
+        var picks = orderedPicks();
         var sum = 0, k;
-        for (k = 0; k < ASSETS.length; k++) sum += st.weights[ASSETS[k].id];
+        for (k = 0; k < picks.length; k++) sum += picks[k].w;
         if (sum <= 0) { applyPreset("balanced"); return; }
         var vals = [], acc = 0, maxIdx = 0;
-        for (k = 0; k < ASSETS.length; k++) {
-          var v = Math.round(st.weights[ASSETS[k].id] / sum * 100);
+        for (k = 0; k < picks.length; k++) {
+          var v = Math.round(picks[k].w / sum * 100);
           vals.push(v);
           acc += v;
           if (vals[k] > vals[maxIdx]) maxIdx = k;
         }
         var diff = 100 - acc;
         if (diff !== 0) vals[maxIdx] = Math.max(0, vals[maxIdx] + diff);
-        for (k = 0; k < ASSETS.length; k++) setPair(ASSETS[k].id, vals[k]);
+        for (k = 0; k < picks.length; k++) state.weights[picks[k].item.ticker] = vals[k];
         clearPresetPressed();
-        update(); persist();
+        updateAndSave();
       });
     }
 
     var reset = $("fireReset");
     if (reset) {
       reset.addEventListener("click", function () {
-        try { localStorage.removeItem(STORE_KEY); } catch (e) { /* noop */ }
+        try { localStorage.removeItem(STORE_KEY); localStorage.removeItem(OLD_KEY); } catch (e) { /* noop */ }
         $("firePrincipal").value = DEFAULTS.principal;
         $("firePrincipalRange").value = DEFAULTS.principal;
         $("fireGoal").value = DEFAULTS.goal;
@@ -548,21 +1231,75 @@
         $("fireAccGeneral").checked = true;
         $("firePensionRate").value = String(DEFAULTS.pensionRate);
         $("fireIsaType").value = String(DEFAULTS.isaType);
+        setPeriod(DEFAULTS.period, true);
         applyPreset("balanced", true);
-        update();
+        updateAndSave();
       });
     }
   }
-  function clearPresetPressed() {
-    var btns = document.querySelectorAll("[data-fire-preset]");
-    for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", "false");
+
+  /* ---------- 데이터 로드 ---------- */
+  function formatStamp(iso) { return stampKst(iso); }
+
+  function onDataReady() {
+    ITEMS = DATA.items || {};
+    CATS = (DATA.categories || []).map(function (c) {
+      var list = [];
+      (c.items || []).forEach(function (tk) { if (ITEMS[tk]) list.push(tk); });
+      return { id: c.id, name: c.name, color: c.color, basis: c.basis, desc: c.desc, items: list };
+    });
+    CAT_BY_ID = {};
+    CATS.forEach(function (c) { CAT_BY_ID[c.id] = c; });
+    // categories[].items 가 없는 예전 데이터는 rank 순으로 채운다 (숫자형 티커는 Object.keys 가 오름차순으로 정렬하므로)
+    if (CATS.some(function (c) { return !c.items.length; })) {
+      var keyOrder = Object.keys(ITEMS);
+      CATS.forEach(function (c) {
+        if (c.items.length) return;
+        keyOrder.filter(function (k) { return ITEMS[k].cat === c.id; })
+          .sort(function (a, b) { return (ITEMS[a].rank || 99) - (ITEMS[b].rank || 99); })
+          .forEach(function (k) { c.items.push(k); });
+      });
+    }
+    FX_HISTORY = (DATA.fx && DATA.fx.history) || [];
+    buildPicker();
+    var loaded = loadSaved();
+    if (!loaded) applyPreset("balanced", true);
+    var foot = $("fireDataStamp");
+    if (foot) foot.textContent = "데이터 기준일 " + DATA.asOf + " · 갱신 " + formatStamp(DATA.updatedAt) + " · 원/달러 " + comma(DATA.fx.usdkrw) + "원 (" + (DATA.fx.source || "") + ")";
+    update();
+  }
+
+  function loadData() {
+    var box = $("firePicker");
+    if (!window.fetch) {
+      if (box) box.innerHTML = '<p class="small muted fire-picker-loading">이 브라우저에서는 종목 데이터를 불러올 수 없습니다.</p>';
+      return;
+    }
+    fetch(DATA_URL, { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (j) {
+        if (!j || !j.items || !j.categories) throw new Error("bad data");
+        DATA = j;
+        onDataReady();
+      })
+      .catch(function (err) {
+        if (box) {
+          box.innerHTML =
+            '<div class="fire-picker-error"><strong>종목 데이터를 불러오지 못했습니다.</strong>' +
+            '<span class="small muted">잠시 후 다시 시도해 주세요. (' + esc(err && err.message ? err.message : "error") + ')</span>' +
+            '<button type="button" class="btn btn-sm" id="fireRetry">다시 불러오기</button></div>';
+          var rb = $("fireRetry");
+          if (rb) rb.addEventListener("click", loadData);
+        }
+      });
   }
 
   function init() {
     bind();
-    var loaded = loadSaved();
-    if (!loaded) applyPreset("balanced", true);
-    update();
+    loadData();
   }
 
   if (document.readyState === "loading") {
