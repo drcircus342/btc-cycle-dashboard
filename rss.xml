@@ -5,48 +5,55 @@
     <link>https://www.bitcyclelab.com/</link>
     <description>비트코인 바닥·과열 점수, 200주선·MVRV Z·공포탐욕지수와 시장 펄스를 한눈에 보는 무료 대시보드입니다.</description>
     <language>ko</language>
-    <lastBuildDate>Sun, 27 Dec 2026 07:45:07 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 07:39:47 +0900</lastBuildDate>
     <atom:link href="https://www.bitcyclelab.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>비트코인 오늘 왜 올랐을까? 한눈에 시장 심리 | 비트사이클</title>
       <link>https://www.bitcyclelab.com/pulse.html</link>
       <guid isPermaLink="true">https://www.bitcyclelab.com/pulse.html</guid>
-      <description>오늘 비트코인이 오르내린 이유와 투자자 심리를 그림과 3줄로 쉽게 풀어주는 매일 아침 브리핑. 낙관 40%·중립 40%·방어 20%.</description>
-      <pubDate>Sun, 27 Dec 2026 07:45:01 +0900</pubDate>
+      <description>오늘 비트코인이 오르내린 이유와 투자자 심리를 그림과 3줄로 쉽게 풀어주는 매일 아침 브리핑. 낙관 20%·중립 60%·방어 20%.</description>
+      <pubDate>Mon, 28 Dec 2026 07:39:44 +0900</pubDate>
+    </item>
+    <item>
+      <title>FIRE 계산기 | 커버드콜·고배당 월 현금흐름 포트폴리오 | 비트사이클</title>
+      <link>https://www.bitcyclelab.com/cashflow.html</link>
+      <guid isPermaLink="true">https://www.bitcyclelab.com/cashflow.html</guid>
+      <description>5개 분류 25개 실제 ETF·종목 중 직접 골라 포트폴리오를 만들고, 최근 3년(3년·2년·1년·6개월·3개월) 실제 주가·분배금으로 백테스팅(수익률·평가액·매월 세후 현금흐름)과 FIRE 달성률을 계산합니다.</description>
+      <pubDate>Sun, 27 Dec 2026 23:51:16 +0900</pubDate>
     </item>
     <item>
       <title>비트코인 지금 고점일까? 과열 점수 한눈에 | 비트사이클</title>
       <link>https://www.bitcyclelab.com/peak.html</link>
       <guid isPermaLink="true">https://www.bitcyclelab.com/peak.html</guid>
       <description>비트코인 꼭지·과열 신호를 신호등 점수로 쉽게 확인하고 매도 타이밍을 가늠하는 무료 대시보드입니다.</description>
-      <pubDate>Sun, 27 Dec 2026 04:06:07 +0900</pubDate>
+      <pubDate>Sun, 27 Dec 2026 16:25:34 +0900</pubDate>
     </item>
     <item>
       <title>비트사이클(bitcyclelab) | 비트코인 사이클 대시보드</title>
       <link>https://www.bitcyclelab.com/</link>
       <guid isPermaLink="true">https://www.bitcyclelab.com/</guid>
       <description>비트코인 바닥·과열 점수, 200주선·MVRV Z·공포탐욕지수와 시장 펄스를 한눈에 보는 무료 대시보드입니다.</description>
-      <pubDate>Sun, 27 Dec 2026 04:06:07 +0900</pubDate>
-    </item>
-    <item>
-      <title>비트코인 반감기 후 언제 오를까? 4년 주기 | 비트사이클</title>
-      <link>https://www.bitcyclelab.com/halving.html</link>
-      <guid isPermaLink="true">https://www.bitcyclelab.com/halving.html</guid>
-      <description>비트코인 반감기 이후 과거 상승 패턴과 4년 사이클을 쉬운 그래프와 계산기로 확인하세요.</description>
-      <pubDate>Sun, 27 Dec 2026 04:06:07 +0900</pubDate>
+      <pubDate>Sun, 27 Dec 2026 16:25:34 +0900</pubDate>
     </item>
     <item>
       <title>비트코인 바닥 예측 | MDD·피보나치 계산기·저점 유사도 | 비트사이클</title>
       <link>https://www.bitcyclelab.com/bottom.html</link>
       <guid isPermaLink="true">https://www.bitcyclelab.com/bottom.html</guid>
       <description>비트코인 MDD 계산기와 피보나치 되돌림 계산기, 저점 유사도 점수(통계 확률 아님), 역대 약세장 비교, 과거 저점 겹쳐보기를 한 화면에서 확인하세요. 지표 8종을 60초마다 다시 계산하는 무료 도구입니다.</description>
-      <pubDate>Sun, 27 Dec 2026 04:06:07 +0900</pubDate>
+      <pubDate>Sun, 27 Dec 2026 16:25:34 +0900</pubDate>
     </item>
     <item>
       <title>비트코인 다음은 알트코인? 지금 순환매 시점 | 비트사이클</title>
       <link>https://www.bitcyclelab.com/altcoins.html</link>
       <guid isPermaLink="true">https://www.bitcyclelab.com/altcoins.html</guid>
       <description>비트코인 도미넌스와 알트코인 시즌 지수로 지금 어느 쪽이 강한지 한눈에 보는 무료 가이드입니다.</description>
+      <pubDate>Sun, 27 Dec 2026 16:25:34 +0900</pubDate>
+    </item>
+    <item>
+      <title>비트코인 반감기 후 언제 오를까? 4년 주기 | 비트사이클</title>
+      <link>https://www.bitcyclelab.com/halving.html</link>
+      <guid isPermaLink="true">https://www.bitcyclelab.com/halving.html</guid>
+      <description>비트코인 반감기 이후 과거 상승 패턴과 4년 사이클을 쉬운 그래프와 계산기로 확인하세요.</description>
       <pubDate>Sun, 27 Dec 2026 04:06:07 +0900</pubDate>
     </item>
     <item>
@@ -250,13 +257,6 @@
       <link>https://www.bitcyclelab.com/guides/200-week-moving-average.html</link>
       <guid isPermaLink="true">https://www.bitcyclelab.com/guides/200-week-moving-average.html</guid>
       <description>비트코인 200주 이동평균선(200W MA)의 계산법과 차트에서 보는 법, 2015·2018·2020·2022년 이탈 사례를 정리했습니다. 가격이 이 선을 밑돌 때 무엇을 확인해야 하는지 숫자로 설명합니다.</description>
-      <pubDate>Thu, 24 Dec 2026 16:54:56 +0900</pubDate>
-    </item>
-    <item>
-      <title>FIRE 계산기 | 커버드콜·고배당 월 현금흐름 포트폴리오 | 비트사이클</title>
-      <link>https://www.bitcyclelab.com/cashflow.html</link>
-      <guid isPermaLink="true">https://www.bitcyclelab.com/cashflow.html</guid>
-      <description>목돈을 커버드콜 ETF·고배당주에 나눠 투자했을 때 세후 월 현금흐름과 FIRE 달성률을 계산합니다. 계좌별 세금 반영.</description>
       <pubDate>Thu, 24 Dec 2026 16:54:56 +0900</pubDate>
     </item>
     <item>
