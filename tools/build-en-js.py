@@ -922,7 +922,8 @@ ALT_STR_EN = '''  var STR = {
     trEok: "B",
     trMan: "M",
     won: "KRW",
-    noBasis: "no baseline"
+    noBasis: "no baseline",
+    pending: "{n} awaiting 10-day price"
   };'''
 
 ALT_KRW_EN = '''  function fmtKrwPrice(v) {

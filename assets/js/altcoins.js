@@ -48,7 +48,8 @@
     trEok: "억",
     trMan: "만",
     won: "원",
-    noBasis: "기준가 없음"
+    noBasis: "기준가 없음",
+    pending: "{n}개 10일 전 가격 집계 대기"
   };
   /* @@ALT-STR-END@@ */
 
@@ -83,6 +84,8 @@
   };
 
   function isNum(v) { return typeof v === "number" && isFinite(v); }
+  /* 10일 전 종가가 아직 없는 코인 수를 한 줄 안내 문구로 */
+  function pendingNote(n) { return STR.pending.replace("{n}", n); }
   function $(id) { return document.getElementById(id); }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -473,8 +476,9 @@
     vals.sort(function (a, b) { return a - b; });
     var med = vals.length ? (vals.length % 2 ? vals[(vals.length - 1) / 2] : (vals[vals.length / 2 - 1] + vals[vals.length / 2]) / 2) : null;
 
+    var missing = Math.max(0, TOP - vals.length);
     setText("altKpiUp", vals.length ? up + " / " + vals.length : "—");
-    setText("altKpiUpSub", STR.up);
+    setText("altKpiUpSub", vals.length && missing ? pendingNote(missing) : STR.up);
     setText("altKpiMedian", fmtPct(med));
     colorEl("altKpiMedian", med);
     setText("altKpiBest", best ? fmtPct(best.ch10) : "—");
@@ -515,7 +519,9 @@
 
     var sig = $("altHeroSignal");
     if (sig) { sig.className = "alt-signal " + t.cls; sig.textContent = t.label; }
-    setText("altHeroSignalSub", total ? (total + "개 중 " + up + "개 상승 · 10일 중간값 " + fmtPct(med)) : "");
+    var missing = Math.max(0, TOP - total);
+    setText("altHeroSignalSub", total ? (total + "개 중 " + up + "개 상승 · 10일 중간값 " + fmtPct(med) +
+      (missing ? " (" + pendingNote(missing) + ")" : "")) : "");
     setText("altHeroNote", t.note);
 
     var lights = document.querySelectorAll("[data-season]");

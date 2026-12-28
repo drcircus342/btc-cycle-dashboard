@@ -3,7 +3,8 @@
 
 역할
   1) CoinGecko /coins/markets 한 번으로 상위 250개 코인의 시총·가격·FDV·ATH를 받는다.
-  2) 비트코인·스테이블코인·금 토큰·토큰화 펀드를 빼고 '실제 알트코인' 상위 30개를 고른다.
+  2) 비트코인·스테이블코인·금 토큰·토큰화 펀드를 빼고 '실제 알트코인' 상위 30개와
+     순위 변동 여유분을 합쳐 상위 60개를 고른다(화면은 TOP 30만 표시).
   3) 코인마다 10일 전 일봉 종가를 받아 10일 수익률의 기준값으로 저장한다.
      · CoinGecko market_chart(일봉) → Coinbase → OKX → Bitfinex → HTX 순서로 시도
   4) 브라우저는 이 파일을 폴백이자 '10일 전 기준가'로 쓰고, 실시간 시세는
@@ -22,6 +23,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets", "data", "altcoins-snapshot.json")
+KEEP = 60   # 화면 표시 TOP 30 + 순위 변동 여유분 30개
 
 UA = {"User-Agent": "btcyclelab-snapshot/1.0 (+https://bitcyclelab.com)", "accept": "application/json"}
 
@@ -103,6 +105,20 @@ CATEGORY = {
     "VET": ("L1", "L1 · 공급망", "L1 · supply chain", None),
     "STX": ("L2", "L2 · 비트코인 L2", "L2 · Bitcoin L2", None),
     "IMX": ("L2", "L2 · 게임", "L2 · gaming", None),
+    "WBT": ("Etc", "거래소 토큰 · WhiteBIT", "Exchange token · WhiteBIT", None),
+    "PUMP": ("DeFi", "DeFi · 토큰 런치패드", "DeFi · token launchpad", "high"),
+    "MORPHO": ("DeFi", "DeFi · 렌딩", "DeFi · lending", None),
+    "SKY": ("DeFi", "DeFi · DAI 생태계", "DeFi · DAI ecosystem", None),
+    "ASTER": ("DeFi", "DeFi · 탈중앙 거래소", "DeFi · DEX", "high"),
+    "NIGHT": ("L1", "L1 · 프라이버시", "L1 · privacy", "high"),
+    "GT": ("Etc", "거래소 토큰 · Gate", "Exchange token · Gate", None),
+    "LIT": ("DeFi", "DeFi · 영구 선물 거래소", "DeFi · perp DEX", None),
+    "JUP": ("DeFi", "DeFi · Solana 거래소", "DeFi · Solana DEX", None),
+    "PI": ("L1", "L1 · Pi Network", "L1 · Pi Network", None),
+    "MNT": ("L2", "L2 · Mantle", "L2 · Mantle", None),
+    "CAKE": ("DeFi", "DeFi · BNB 체인 거래소", "DeFi · BNB Chain DEX", None),
+    "币安人生": ("Meme", "밈 · BinanceLife", "Meme · BinanceLife", "meme"),
+    "PEARL": ("AI", "AI · Pearl", "AI · Pearl", None),
 }
 
 
@@ -265,7 +281,7 @@ def main():
         alts.append(c)
 
     print("   알트 후보 %d개 (제외 %d개)" % (len(alts), len(excluded)))
-    picked = alts[:36]   # 표시 30 + 순위 변동 대비 여유 6개(나중에 30위로 들어와도 기준가가 있도록)
+    picked = alts[:KEEP]   # 표시 30 + 순위 변동 대비 여유 30개(나중에 30위로 들어와도 기준가가 있도록)
 
     fx = None
     try:
@@ -306,7 +322,7 @@ def main():
         print("      10일 전 %s %.6f → %.2f%% (CoinGecko)" % (basis, closes[basis], coins[-1]["change_10d"]))
 
     coins.sort(key=lambda r: r["market_cap"], reverse=True)
-    coins = coins[:36]
+    coins = coins[:KEEP]
     for n, c in enumerate(coins, start=1):
         c["rank"] = n
 

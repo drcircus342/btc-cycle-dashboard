@@ -5,6 +5,7 @@ LIT = {
  "daily close": "每日收市",
  "updated": "已更新",
  "up out of 30": "30 个中上涨",
+ "{n} awaiting 10-day price": "{n} 个等待 10 天前价格统计",
  "median": "中位数",
  "higher is worse for altcoins": "对于山寨币来说越高则越差",
  "circulating": "流通",

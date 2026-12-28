@@ -47,7 +47,8 @@
     trEok: "B",
     trMan: "M",
     won: "KRW",
-    noBasis: "无基线"
+    noBasis: "无基线",
+    pending: "{n} 个等待 10 天前价格统计"
   };
 
   /* ---------------- exclusions (same rules as the snapshot) ---------------- */
@@ -81,6 +82,8 @@
   };
 
   function isNum(v) { return typeof v === "number" && isFinite(v); }
+  /* pending note for coins still waiting on their 10-day baseline */
+  function pendingNote(n) { return STR.pending.replace("{n}", n); }
   function $(id) { return document.getElementById(id); }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -466,8 +469,9 @@
     vals.sort(function (a, b) { return a - b; });
     var med = vals.length ? (vals.length % 2 ? vals[(vals.length - 1) / 2] : (vals[vals.length / 2 - 1] + vals[vals.length / 2]) / 2) : null;
 
+    var missing = Math.max(0, TOP - vals.length);
     setText("altKpiUp", vals.length ? up + " / " + vals.length : "—");
-    setText("altKpiUpSub", STR.up);
+    setText("altKpiUpSub", vals.length && missing ? pendingNote(missing) : STR.up);
     setText("altKpiMedian", fmtPct(med));
     colorEl("altKpiMedian", med);
     setText("altKpiBest", best ? fmtPct(best.ch10) : "—");

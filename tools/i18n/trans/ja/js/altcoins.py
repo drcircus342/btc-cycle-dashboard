@@ -5,6 +5,7 @@ LIT = {
     "daily close": "終値",
     "updated": "更新",
     "up out of 30": "30銘柄中",
+    "{n} awaiting 10-day price": "{n}銘柄は10日前価格を集計待ち",
     "median": "中央値",
     "higher is worse for altcoins": "高いほどアルトに不利",
     "circulating": "流通",

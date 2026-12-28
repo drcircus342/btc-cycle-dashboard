@@ -5,6 +5,7 @@ LIT = {
     "daily close": "cierre diario",
     "updated": "actualizado",
     "up out of 30": "suben de 30",
+    "{n} awaiting 10-day price": "{n} pendiente del precio de hace 10 días",
     "median": "mediana",
     "higher is worse for altcoins": "cuanto más alta, peor para las altcoins",
     "circulating": "circulante",
