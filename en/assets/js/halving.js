@@ -8,11 +8,8 @@
 (function () {
   "use strict";
 
-  var DATA_URL = (function () {
-    /* 다국어 페이지(/en/, /de/, /ja/, /es/)는 한 단계 위의 공용 데이터를 읽는다. */
-    var p = String((window.location && window.location.pathname) || "").toLowerCase();
-    return /^\/(en|de|ja|es)(\/|$)/.test(p) ? "../assets/data/btc-history.json" : "assets/data/btc-history.json";
-  })();
+  /* 모든 언어판이 동일 출처 루트의 공용 데이터를 읽는다. */
+  var DATA_URL = "/assets/data/btc-history.json";
   var STORE = "btc.hv.settings.v1.en";
 
   /* ---------------------------------------------------------------- constants */

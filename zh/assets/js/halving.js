@@ -8,11 +8,8 @@
 (function () {
   "use strict";
 
-  var DATA_URL = (function () {
-    /*多语言页面（/en/、/de/、/ja/、/es/）读取上一级的公共数据。*/
-    var p = String((window.location && window.location.pathname) || "").toLowerCase();
-    return /^\/(en|de|ja|es)(\/|$)/.test(p) ? "../assets/data/btc-history.json" : "assets/data/btc-history.json";
-  })();
+  /* 所有语言页面都从站点根目录读取公共数据。 */
+  var DATA_URL = "/assets/data/btc-history.json";
   var STORE = "btc.hv.settings.v1.en";
 
   /* ---------------------------------------------------------------- constants */
