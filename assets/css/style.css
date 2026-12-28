@@ -5829,8 +5829,9 @@ table.data.bt-table td { overflow-wrap: anywhere; }
 .fire-tax-chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
 .fire-tax-chart-head h4 { margin: 0; font-size: 0.92rem; color: var(--text); }
 .fire-tax-chart-head span { font-size: 0.72rem; color: var(--muted-2); }
-.fire-tax-chart { width: 100%; margin-top: 6px; }
+.fire-tax-chart { width: 100%; margin-top: 8px; }
 .fire-tax-chart svg { display: block; width: 100%; height: auto; }
+.fire-tax-chart svg text { font-family: var(--font); font-variant-numeric: tabular-nums; }
 .fire-tax-chart-note { margin: 6px 0 0; font-size: 0.78rem; color: var(--muted); line-height: 1.55; font-variant-numeric: tabular-nums; }
 .fire-tax-details { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, 0.015); padding: 0 12px; }
 .fire-tax-details > summary { cursor: pointer; padding: 10px 2px; font-size: 0.84rem; font-weight: 700; color: var(--muted); }

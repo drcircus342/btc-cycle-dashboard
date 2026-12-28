@@ -419,64 +419,133 @@
   /* ======================================================================
      금융소득종합과세 계산기 (다른 수입 0원 기준) — 2026-12-28
      ====================================================================== */
-  function financeTaxChartSvg(r) {
-    var W = 360, H = 230, ml = 40, mr = 12, mt = 30, mb = 34;
+  /* 실효세율 그래프 (2026-12-28 리디자인)
+     - viewBox 폭 = 차트 컨테이너의 실제 폭(px)이라 글자·선이 확대/축소되지 않고 주변 본문과 같은 크기(11px)로 보인다.
+     - 높이는 데스크톱 256px · 좁은 화면 212px 고정 → 슬림한 와이드 카드 비율.
+     - 알약 배지는 렌더 직후 financeTaxPillsLayout()이 실제 글자 폭을 재서 폭·X 위치를 맞춘다(가장자리 잘림 방지). */
+  function financeTaxChartSvg(r, W) {
+    var narrow = W < 560;
+    var H = narrow ? 212 : 256;
+    var ml = narrow ? 38 : 46, mr = narrow ? 12 : 14;
+    var mt = narrow ? 36 : 40, mb = narrow ? 28 : 32;
     var pw = W - ml - mr, ph = H - mt - mb;
     var xmin = FIN_GRAPH_MIN, xmax = FIN_GRAPH_MAX;
-    var ymin = 0.15, ymax = 0.29;
+    var ymin = 0.145, ymax = 0.30;
     var cross = financeTaxCrossover();
+    var fs = 11;
+    var baseY = mt + ph;
     var X = function (v) { return ml + (Math.min(xmax, Math.max(xmin, v)) - xmin) / (xmax - xmin) * pw; };
-    var Y = function (rate) { return mt + ph - (Math.min(ymax, Math.max(ymin, rate)) - ymin) / (ymax - ymin) * ph; };
-    var out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true" focusable="false">'];
-    // 추가 세금 0원 구간(2,000만 ~ 교차점) 음영
-    out.push('<rect x="' + ml + '" y="' + mt + '" width="' + (X(cross) - ml).toFixed(1) + '" height="' + ph + '" fill="rgba(74,222,128,0.10)"/>');
-    // y 격자 + 라벨 (15.4% = 원천징수 기준선)
-    var yticks = [0.154, 0.20, 0.25, 0.28];
+    var Y = function (rate) { return baseY - (Math.min(ymax, Math.max(ymin, rate)) - ymin) / (ymax - ymin) * ph; };
+    var out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" aria-hidden="true" focusable="false" data-w="' + W + '" data-ml="' + ml + '" data-mr="' + mr + '">'];
+    out.push('<defs>' +
+      '<linearGradient id="fxTaxOrange" gradientUnits="userSpaceOnUse" x1="0" y1="' + mt + '" x2="0" y2="' + baseY + '">' +
+      '<stop offset="0%" stop-color="#f59e0b" stop-opacity="0.28"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="fxTaxZero" gradientUnits="userSpaceOnUse" x1="0" y1="' + mt + '" x2="0" y2="' + baseY + '">' +
+      '<stop offset="0%" stop-color="#10b981" stop-opacity="0.14"/><stop offset="100%" stop-color="#10b981" stop-opacity="0.025"/></linearGradient>' +
+      '</defs>');
+    // ① 추가 세금 0원 구간(2,000만 ~ 8,120만) — 아주 연한 에메랄드 세로 음영
+    out.push('<rect x="' + ml + '" y="' + mt + '" width="' + (X(cross) - ml).toFixed(1) + '" height="' + ph + '" fill="url(#fxTaxZero)"/>');
+    // ② Y 눈금 4개 — 가는 점선 + 연한 회색 라벨 (15.4%는 원천징수 기준선이라 조금 밝게)
+    var yticks = [[0.154, "15.4%"], [0.20, "20%"], [0.25, "25%"], [0.28, "28%"]];
     for (var yi = 0; yi < yticks.length; yi++) {
-      var gy = Y(yticks[yi]);
-      out.push('<line x1="' + ml + '" y1="' + gy.toFixed(1) + '" x2="' + (W - mr) + '" y2="' + gy.toFixed(1) + '" stroke="#1e2a3f" stroke-width="1"/>');
-      out.push('<text x="' + (ml - 5) + '" y="' + (gy + 3.2).toFixed(1) + '" text-anchor="end" font-size="8.5" fill="' + (yi === 0 ? "#93a3b8" : "#6b7c93") + '">' + (yticks[yi] * 100).toFixed(1) + '%</text>');
+      var gy = Y(yticks[yi][0]);
+      var isBase = yi === 0;
+      out.push('<line x1="' + ml + '" y1="' + gy.toFixed(1) + '" x2="' + (W - mr) + '" y2="' + gy.toFixed(1) + '" stroke="' + (isBase ? "rgba(148,163,184,0.42)" : "rgba(148,163,184,0.15)") + '" stroke-width="1" stroke-dasharray="' + (isBase ? "4 4" : "2 4") + '"/>');
+      out.push('<text x="' + (ml - 8) + '" y="' + (gy + fs * 0.36).toFixed(1) + '" text-anchor="end" font-size="' + fs + '" fill="' + (isBase ? "#93a3b8" : "#66788f") + '">' + yticks[yi][1] + '</text>');
     }
-    out.push('<line x1="' + ml + '" y1="' + Y(0.154).toFixed(1) + '" x2="' + (W - mr) + '" y2="' + Y(0.154).toFixed(1) + '" stroke="#93a3b8" stroke-width="1.1" stroke-dasharray="4 3"/>');
-    // x 축 + 교차점 세로선
-    out.push('<line x1="' + ml + '" y1="' + (mt + ph) + '" x2="' + (W - mr) + '" y2="' + (mt + ph) + '" stroke="#1e2a3f" stroke-width="1"/>');
-    out.push('<line x1="' + X(cross).toFixed(1) + '" y1="' + mt + '" x2="' + X(cross).toFixed(1) + '" y2="' + (mt + ph) + '" stroke="#4ade80" stroke-width="1" stroke-dasharray="3 3"/>');
-    // 실효세율 곡선(면 + 선)
+    // ③ X 축선 + 8,120만 교차점 세로 점선 (내 위치 점선과 3px 안에 겹치면 교차점선은 생략)
+    out.push('<line x1="' + ml + '" y1="' + baseY + '" x2="' + (W - mr) + '" y2="' + baseY + '" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>');
+    var meX = r.income > 0 ? X(r.income) : null;
+    if (meX == null || Math.abs(meX - X(cross)) >= 3) {
+      out.push('<line x1="' + X(cross).toFixed(1) + '" y1="' + mt + '" x2="' + X(cross).toFixed(1) + '" y2="' + baseY + '" stroke="rgba(52,211,153,0.45)" stroke-width="1" stroke-dasharray="3 3"/>');
+    }
+    // ④ 실효세율 곡선 — 세금이 생기는 구간(8,120만 ~ 2억) 아래만 오렌지 그라데이션으로 채운다
+    var pts = [], v;
+    for (v = xmin; v <= xmax + 1; v += 2000000) pts.push(Math.min(v, xmax));
+    pts.push(cross);
+    pts = pts.filter(function (x, i) { return i === 0 || x !== pts[i - 1]; }).sort(function (a, b) { return a - b; });
     var dLine = "", dArea = "";
-    for (var v = xmin; v <= xmax; v += 2000000) {
-      var rr = financeTax(v);
-      var px = X(v).toFixed(1), py = Y(rr.eff).toFixed(1);
-      dLine += (v === xmin ? "M" : "L") + px + "," + py;
-      dArea += (v === xmin ? "M" : "L") + px + "," + py;
+    for (var pi = 0; pi < pts.length; pi++) {
+      var rr = financeTax(pts[pi]);
+      var pt = X(pts[pi]).toFixed(1) + "," + Y(rr.eff).toFixed(1);
+      dLine += (pi === 0 ? "M" : "L") + pt;
+      if (pts[pi] >= cross) dArea += (dArea === "" ? "M" : "L") + pt;
     }
-    var rrEnd = financeTax(xmax);
-    dLine += "L" + (W - mr) + "," + Y(rrEnd.eff).toFixed(1);
-    dArea += "L" + (W - mr) + "," + Y(rrEnd.eff).toFixed(1);
-    var baseY = Y(0.15).toFixed(1);
-    dArea += "L" + (W - mr) + "," + baseY + "L" + ml + "," + baseY + "Z";
-    out.push('<path d="' + dArea + '" fill="rgba(247,147,26,0.12)"/>');
-    out.push('<path d="' + dLine + '" fill="none" stroke="#f7931a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>');
-    // 구간 라벨 (초록 음영 안에만 들어가게 짧게)
-    out.push('<text x="' + (ml + 4) + '" y="' + (mt + ph - 6) + '" font-size="7.8" fill="#86efac">추가 세금 0원 구간</text>');
-    // x 라벨
-    var xticks = [[xmin, "2,000만", "start"], [50000000, "5,000만", "middle"], [100000000, "1억", "middle"], [150000000, "1.5억", "middle"], [xmax, "2억", "end"]];
-    for (var xi = 0; xi < xticks.length; xi++) {
-      var xt = xticks[xi];
-      out.push('<text x="' + X(xt[0]).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + xt[2] + '" font-size="8.5" fill="#6b7c93">' + xt[1] + '</text>');
-    }
-    out.push('<text x="' + X(cross).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="8" font-weight="700" fill="#86efac">' + (cross / 1e4).toLocaleString("ko-KR") + '만</text>');
-    // 현재 내 위치
+    dArea += "L" + (W - mr).toFixed(1) + "," + baseY + "L" + X(cross).toFixed(1) + "," + baseY + "Z";
+    out.push('<path d="' + dArea + '" fill="url(#fxTaxOrange)"/>');
+    out.push('<path d="' + dLine + '" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>');
+    // ⑤ '추가 세금 0원 · ~8,120만' 알약 배지 — 플롯 왼쪽 위 빈 여백(곡선과 겹치지 않음)
+    //    좁은 화면에서는 에메랄드 영역(≈87px) 안에 들어가도록 두 줄로 나눠 쓴다.
+    var zTop = mt + (narrow ? 7 : 10), zH = narrow ? 34 : 22;
+    var crossMan = (cross / 1e4).toLocaleString("ko-KR") + "만";
+    out.push('<g data-fxp="zero" data-x="' + (ml + 7) + '" data-pad="' + (narrow ? 8 : 10) + '">' +
+      '<rect x="0" y="' + zTop + '" width="0" height="' + zH + '" rx="' + (narrow ? 11 : zH / 2) + '" fill="rgba(16,185,129,0.14)" stroke="rgba(52,211,153,0.36)" stroke-width="1"/>' +
+      (narrow
+        ? '<text x="0" y="' + (zTop + 14.5).toFixed(1) + '" font-size="10.5" font-weight="700" fill="#6ee7b7">추가 세금 0원</text>' +
+          '<text x="0" y="' + (zTop + 27).toFixed(1) + '" font-size="10" font-weight="600" fill="#34d399">~' + crossMan + '</text>'
+        : '<text x="0" y="' + (zTop + zH / 2 + fs * 0.36).toFixed(1) + '" font-size="' + fs + '" font-weight="700" fill="#6ee7b7">추가 세금 0원 · ~' + crossMan + '</text>') +
+      '</g>');
+    // ⑥ 내 위치 — 가는 점선 가이드 + 글로우 링 + 흰 테두리 파란 점 + 위쪽 알약 배지
     if (r.income > 0) {
       var mx = X(r.income), my = Y(r.eff);
-      out.push('<line x1="' + mx.toFixed(1) + '" y1="' + mt + '" x2="' + mx.toFixed(1) + '" y2="' + (mt + ph) + '" stroke="#38bdf8" stroke-width="1.3"/>');
-      out.push('<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="4.2" fill="#38bdf8" stroke="#080b12" stroke-width="1.5"/>');
-      var lab = "내 위치 " + incomeShort(r.income) + " · " + (r.eff * 100).toFixed(1) + "%";
-      var anchor = mx > ml + pw * 0.70 ? "end" : mx < ml + pw * 0.22 ? "start" : "middle";
-      var lx = anchor === "end" ? mx - 4 : anchor === "start" ? mx + 4 : mx;
-      out.push('<text x="' + lx.toFixed(1) + '" y="' + (mt - 10) + '" text-anchor="' + anchor + '" font-size="9.5" font-weight="800" fill="#7dd3fc" stroke="#080b12" stroke-width="3" paint-order="stroke">' + esc(lab) + '</text>');
+      var meH = narrow ? 21 : 24, meTop = narrow ? 2 : 3, meFs = narrow ? 11.2 : 11.5;
+      out.push('<line x1="' + mx.toFixed(1) + '" y1="' + (meTop + meH) + '" x2="' + mx.toFixed(1) + '" y2="' + baseY + '" stroke="rgba(56,189,248,0.65)" stroke-width="1.1" stroke-dasharray="3 3"/>');
+      out.push('<path d="M' + (mx - 11).toFixed(1) + ',' + my.toFixed(1) + 'a11,11 0 1,0 22,0a11,11 0 1,0 -22,0" fill="rgba(56,189,248,0.15)" stroke="rgba(56,189,248,0.35)" stroke-width="1"/>');
+      out.push('<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="4.2" fill="#38bdf8" stroke="#ffffff" stroke-width="1.7"/>');
+      out.push('<g data-fxp="me" data-mx="' + mx.toFixed(1) + '" data-pad="11">' +
+        '<rect x="0" y="' + meTop + '" width="0" height="' + meH + '" rx="' + (meH / 2) + '" fill="#0d2436" stroke="rgba(56,189,248,0.6)" stroke-width="1"/>' +
+        '<text x="0" y="' + (meTop + meH / 2 + meFs * 0.36).toFixed(1) + '" font-size="' + meFs + '">' +
+        '<tspan font-size="' + (meFs - 1.3).toFixed(1) + '" font-weight="600" fill="#7dd3fc">내 위치 </tspan>' +
+        '<tspan font-weight="800" fill="#e0f2fe">' + esc(incomeShort(r.income) + " · " + (r.eff * 100).toFixed(1) + "%") + '</tspan></text>' +
+        '</g>');
+    }
+    // ⑦ X 눈금 — 아주 좁을 때만 5천만을 빼고 1억을 오른쪽 정렬로 밀어 겹침 0 (8,120만만 에메랄드 강조)
+    var compactTick = pw < 345;
+    var xt = compactTick
+      ? [[xmin, "2천만", "start", 0, 0], [cross, "8,120만", "middle", 1, 0], [100000000, "1억", "start", 0, 3], [150000000, "1.5억", "middle", 0, 0], [xmax, "2억", "end", 0, 0]]
+      : [[xmin, "2천만", "start", 0, 0], [50000000, "5천만", "middle", 0, 0], [cross, "8,120만", "middle", 1, 0], [100000000, "1억", "middle", 0, 0], [150000000, "1.5억", "middle", 0, 0], [xmax, "2억", "end", 0, 0]];
+    var xLy = H - (narrow ? 9 : 11);
+    for (var xi = 0; xi < xt.length; xi++) {
+      out.push('<text x="' + (X(xt[xi][0]) + xt[xi][4]).toFixed(1) + '" y="' + xLy.toFixed(1) + '" text-anchor="' + xt[xi][2] + '" font-size="' + (xt[xi][3] ? fs + 0.5 : fs) + '" font-weight="' + (xt[xi][3] ? 700 : 500) + '" fill="' + (xt[xi][3] ? "#34d399" : "#66788f") + '">' + xt[xi][1] + '</text>');
     }
     out.push('</svg>');
     return out.join("");
+  }
+
+  /* 알약 배지(추가 세금 0원 · 내 위치) 폭·X 보정 — 실제 글자 폭을 잰 뒤 rect를 맞춘다.
+     '내 위치' 배지는 mx 기준 가운데 정렬이되 플롯 좌우(ml ~ W-mr) 밖으로 나가지 않게 잘라낸다. */
+  function financeTaxPillsLayout(chartEl) {
+    var svg = chartEl.querySelector("svg");
+    if (!svg) return;
+    var W = +svg.getAttribute("data-w") || 0;
+    var ml = +svg.getAttribute("data-ml") || 0;
+    var mr = +svg.getAttribute("data-mr") || 0;
+    var gs = svg.querySelectorAll("g[data-fxp]");
+    for (var i = 0; i < gs.length; i++) {
+      var g = gs[i], rect = g.querySelector("rect"), texts = g.querySelectorAll("text");
+      if (!rect || !texts.length) continue;
+      var tw = 0;
+      for (var k = 0; k < texts.length; k++) {
+        var tk = 0;
+        try { tk = texts[k].getComputedTextLength(); } catch (e) { tk = 0; }
+        if (!(tk > 0)) tk = texts[k].textContent.length * 10;
+        if (tk > tw) tw = tk;
+      }
+      var pad = +g.getAttribute("data-pad") || 10;
+      var bw = Math.ceil(tw + pad * 2);
+      var bx;
+      if (g.getAttribute("data-fxp") === "me") {
+        var mx = +g.getAttribute("data-mx") || 0;
+        bx = mx - bw / 2;
+        bx = Math.min(W - mr - bw, Math.max(ml, bx));
+      } else {
+        bx = +g.getAttribute("data-x") || 0;
+        if (bx + bw > W - mr) bx = Math.max(ml, W - mr - bw);
+      }
+      rect.setAttribute("x", bx.toFixed(1));
+      rect.setAttribute("width", bw);
+      for (var m = 0; m < texts.length; m++) texts[m].setAttribute("x", (bx + pad).toFixed(1));
+    }
   }
 
   function renderFinanceTax() {
@@ -557,10 +626,13 @@
       }
     }
 
-    // 그래프
+    // 그래프 — 컨테이너 실제 폭(px)을 viewBox 폭으로 넘겨 1:1 크기로 그린다
     var chartEl = $("fireTaxChart");
     if (chartEl) {
-      chartEl.innerHTML = financeTaxChartSvg(r);
+      var chartW = Math.round(chartEl.clientWidth || 0);
+      if (chartW < 240) chartW = 640;
+      chartEl.innerHTML = financeTaxChartSvg(r, chartW);
+      financeTaxPillsLayout(chartEl);
       if (income > 0) {
         chartEl.setAttribute("aria-label", "연 금융소득 구간별 실효세율 그래프. 현재 금융소득 " + eokman(income) + ", 실효세율 " + (r.eff * 100).toFixed(1) + "%. 2,000만 원 초과 " + incomeShort(cross) + " 원까지는 추가 세금 0원, 이후 실효세율이 올라갑니다.");
       }
@@ -1747,8 +1819,25 @@
       });
   }
 
+  /* 창 폭이 바뀌면(회전·리사이즈) 그래프를 컨테이너 폭에 맞춰 다시 그린다 */
+  function bindFinanceTaxResize() {
+    if (!window.addEventListener) return;
+    var timer = null;
+    window.addEventListener("resize", function () {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function () {
+        var chartEl = $("fireTaxChart");
+        if (!chartEl) return;
+        var svg = chartEl.querySelector("svg");
+        var w = Math.round(chartEl.clientWidth || 0);
+        if (w >= 240 && (!svg || +svg.getAttribute("data-w") !== w)) renderFinanceTax();
+      }, 150);
+    });
+  }
+
   function init() {
     bind();
+    bindFinanceTaxResize();
     loadData();
   }
 
