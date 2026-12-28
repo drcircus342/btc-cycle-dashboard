@@ -65,6 +65,8 @@
   var state = {
     principal: DEFAULTS.principal, goal: DEFAULTS.goal, account: DEFAULTS.account,
     pensionRate: DEFAULTS.pensionRate, isaType: DEFAULTS.isaType, period: DEFAULTS.period,
+    taxIncome: 0,       // 금융소득종합과세 계산기의 연 금융소득 (만 원)
+    taxSync: true,      // true면 2번 포트폴리오의 연 세전 분배금을 자동 연동
     weights: {}         // ticker -> 비중(%), 선택된 종목만 키가 있다 (0도 선택 상태)
   };
   var lastCalc = null;
@@ -143,6 +145,87 @@
     if (account === "pension") return neededNet / (1 - pensionRate / 100);
     if (account === "isa") return isaGrossFor(neededNet, isaType * 10000);
     return neededNet / (1 - TAX_GENERAL);
+  }
+
+  /* ---------- 금융소득종합과세 비교과세 (2026년 귀속) ----------
+     소득세법 제62조: 금융소득이 2,000만 원을 넘으면 아래 둘 중 큰 금액이 국세(산출세액).
+       A 종합과세 : 2,000만 × 14% + (2,000만 초과 금융소득 − 기본공제 150만) × 기본세율(6~45%, 누진공제)
+       B 분리과세 : 금융소득 전액 × 14%
+     다른 종합소득 0원, 본인 기본공제 150만 원만 반영. 지방소득세 = 국세의 10%.
+     원천징수 15.4%(소득세 14% + 지방세 1.4%)는 선납한 세금 → 총세액 − 원천징수 = 5월 추가 납부. */
+  var FIN_BASE_RATE = 0.14;        // 금융소득 원천징수세율(소득세)
+  var LOCAL_INCOME_RATE = 0.10;    // 지방소득세 = 소득세의 10%
+  var BASIC_DEDUCTION = 1500000;   // 종합소득 기본공제 150만 원(본인 1명)
+  var FIN_GRAPH_MIN = 20000000, FIN_GRAPH_MAX = 200000000;
+  var TAX_BRACKETS = [
+    { upTo: 14000000, rate: 0.06, deduct: 0 },
+    { upTo: 50000000, rate: 0.15, deduct: 1260000 },
+    { upTo: 88000000, rate: 0.24, deduct: 5760000 },
+    { upTo: 150000000, rate: 0.35, deduct: 15440000 },
+    { upTo: 300000000, rate: 0.38, deduct: 19940000 },
+    { upTo: 500000000, rate: 0.40, deduct: 25940000 },
+    { upTo: 1000000000, rate: 0.42, deduct: 35940000 },
+    { upTo: Infinity, rate: 0.45, deduct: 65940000 }
+  ];
+  var TAX_TABLE_LEVELS = [2000, 3000, 5000, 7000, 8000, 10000, 15000, 20000]; // 만 원
+
+  function progressiveTax(base) {
+    if (!(base > 0)) return 0;
+    for (var i = 0; i < TAX_BRACKETS.length; i++) {
+      var b = TAX_BRACKETS[i];
+      if (base <= b.upTo) return base * b.rate - b.deduct;
+    }
+    return 0;
+  }
+  function financeTax(income) {
+    var x = Math.max(0, income || 0);
+    var withheld = x * FIN_BASE_RATE * (1 + LOCAL_INCOME_RATE); // 15.4% 선납
+    if (x <= COMP_TAX_LIMIT) {
+      var nat0 = x * FIN_BASE_RATE;
+      var total0 = nat0 * (1 + LOCAL_INCOME_RATE);
+      return {
+        income: x, over: false, method: "none", base: 0,
+        a: nat0, b: nat0, national: nat0, local: nat0 * LOCAL_INCOME_RATE,
+        total: total0, withheld: withheld, extra: 0,
+        eff: x > 0 ? total0 / x : 0, net: x - total0, monthlyNet: (x - total0) / 12
+      };
+    }
+    var base = Math.max(0, x - COMP_TAX_LIMIT - BASIC_DEDUCTION);
+    var a = COMP_TAX_LIMIT * FIN_BASE_RATE + progressiveTax(base);
+    var b = x * FIN_BASE_RATE;
+    var national = Math.max(a, b);
+    var total = national * (1 + LOCAL_INCOME_RATE);
+    var extra = Math.max(0, total - withheld);
+    return {
+      income: x, over: true, method: a >= b ? "A" : "B", base: base,
+      a: a, b: b, national: national, local: national * LOCAL_INCOME_RATE,
+      total: total, withheld: withheld, extra: extra,
+      eff: x > 0 ? total / x : 0, net: x - total, monthlyNet: (x - total) / 12
+    };
+  }
+  var FIN_CROSSOVER = null;
+  function financeTaxCrossover() {
+    if (FIN_CROSSOVER != null) return FIN_CROSSOVER;
+    var lo = COMP_TAX_LIMIT, hi = FIN_GRAPH_MAX;
+    for (var i = 0; i < 60; i++) {
+      var mid = (lo + hi) / 2;
+      var base = Math.max(0, mid - COMP_TAX_LIMIT - BASIC_DEDUCTION);
+      if (COMP_TAX_LIMIT * FIN_BASE_RATE + progressiveTax(base) > mid * FIN_BASE_RATE) hi = mid; else lo = mid;
+    }
+    FIN_CROSSOVER = Math.round(hi / 100000) * 100000; // 8,120만 원
+    return FIN_CROSSOVER;
+  }
+  function wonShort(won) {
+    if (Math.abs(won) < 1) return "0원";
+    return manWon1(won);
+  }
+  function incomeShort(won) {
+    if (won >= 100000000) {
+      var e = Math.round(won / 10000000) / 10;
+      return e.toLocaleString("ko-KR") + "억";
+    }
+    if (won >= 10000) return comma(Math.round(won / 10000)) + "만";
+    return comma(won) + "원";
   }
 
   /* ---------- 입력 읽기 ---------- */
@@ -331,6 +414,186 @@
       '<td>' + manWon1(c.monthlyNet) + '</td></tr>'
     );
     body.innerHTML = rows.join("");
+  }
+
+  /* ======================================================================
+     금융소득종합과세 계산기 (다른 수입 0원 기준) — 2026-12-28
+     ====================================================================== */
+  function financeTaxChartSvg(r) {
+    var W = 360, H = 230, ml = 40, mr = 12, mt = 30, mb = 34;
+    var pw = W - ml - mr, ph = H - mt - mb;
+    var xmin = FIN_GRAPH_MIN, xmax = FIN_GRAPH_MAX;
+    var ymin = 0.15, ymax = 0.29;
+    var cross = financeTaxCrossover();
+    var X = function (v) { return ml + (Math.min(xmax, Math.max(xmin, v)) - xmin) / (xmax - xmin) * pw; };
+    var Y = function (rate) { return mt + ph - (Math.min(ymax, Math.max(ymin, rate)) - ymin) / (ymax - ymin) * ph; };
+    var out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true" focusable="false">'];
+    // 추가 세금 0원 구간(2,000만 ~ 교차점) 음영
+    out.push('<rect x="' + ml + '" y="' + mt + '" width="' + (X(cross) - ml).toFixed(1) + '" height="' + ph + '" fill="rgba(74,222,128,0.10)"/>');
+    // y 격자 + 라벨 (15.4% = 원천징수 기준선)
+    var yticks = [0.154, 0.20, 0.25, 0.28];
+    for (var yi = 0; yi < yticks.length; yi++) {
+      var gy = Y(yticks[yi]);
+      out.push('<line x1="' + ml + '" y1="' + gy.toFixed(1) + '" x2="' + (W - mr) + '" y2="' + gy.toFixed(1) + '" stroke="#1e2a3f" stroke-width="1"/>');
+      out.push('<text x="' + (ml - 5) + '" y="' + (gy + 3.2).toFixed(1) + '" text-anchor="end" font-size="8.5" fill="' + (yi === 0 ? "#93a3b8" : "#6b7c93") + '">' + (yticks[yi] * 100).toFixed(1) + '%</text>');
+    }
+    out.push('<line x1="' + ml + '" y1="' + Y(0.154).toFixed(1) + '" x2="' + (W - mr) + '" y2="' + Y(0.154).toFixed(1) + '" stroke="#93a3b8" stroke-width="1.1" stroke-dasharray="4 3"/>');
+    // x 축 + 교차점 세로선
+    out.push('<line x1="' + ml + '" y1="' + (mt + ph) + '" x2="' + (W - mr) + '" y2="' + (mt + ph) + '" stroke="#1e2a3f" stroke-width="1"/>');
+    out.push('<line x1="' + X(cross).toFixed(1) + '" y1="' + mt + '" x2="' + X(cross).toFixed(1) + '" y2="' + (mt + ph) + '" stroke="#4ade80" stroke-width="1" stroke-dasharray="3 3"/>');
+    // 실효세율 곡선(면 + 선)
+    var dLine = "", dArea = "";
+    for (var v = xmin; v <= xmax; v += 2000000) {
+      var rr = financeTax(v);
+      var px = X(v).toFixed(1), py = Y(rr.eff).toFixed(1);
+      dLine += (v === xmin ? "M" : "L") + px + "," + py;
+      dArea += (v === xmin ? "M" : "L") + px + "," + py;
+    }
+    var rrEnd = financeTax(xmax);
+    dLine += "L" + (W - mr) + "," + Y(rrEnd.eff).toFixed(1);
+    dArea += "L" + (W - mr) + "," + Y(rrEnd.eff).toFixed(1);
+    var baseY = Y(0.15).toFixed(1);
+    dArea += "L" + (W - mr) + "," + baseY + "L" + ml + "," + baseY + "Z";
+    out.push('<path d="' + dArea + '" fill="rgba(247,147,26,0.12)"/>');
+    out.push('<path d="' + dLine + '" fill="none" stroke="#f7931a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>');
+    // 구간 라벨 (초록 음영 안에만 들어가게 짧게)
+    out.push('<text x="' + (ml + 4) + '" y="' + (mt + ph - 6) + '" font-size="7.8" fill="#86efac">추가 세금 0원 구간</text>');
+    // x 라벨
+    var xticks = [[xmin, "2,000만", "start"], [50000000, "5,000만", "middle"], [100000000, "1억", "middle"], [150000000, "1.5억", "middle"], [xmax, "2억", "end"]];
+    for (var xi = 0; xi < xticks.length; xi++) {
+      var xt = xticks[xi];
+      out.push('<text x="' + X(xt[0]).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + xt[2] + '" font-size="8.5" fill="#6b7c93">' + xt[1] + '</text>');
+    }
+    out.push('<text x="' + X(cross).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="8" font-weight="700" fill="#86efac">' + (cross / 1e4).toLocaleString("ko-KR") + '만</text>');
+    // 현재 내 위치
+    if (r.income > 0) {
+      var mx = X(r.income), my = Y(r.eff);
+      out.push('<line x1="' + mx.toFixed(1) + '" y1="' + mt + '" x2="' + mx.toFixed(1) + '" y2="' + (mt + ph) + '" stroke="#38bdf8" stroke-width="1.3"/>');
+      out.push('<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="4.2" fill="#38bdf8" stroke="#080b12" stroke-width="1.5"/>');
+      var lab = "내 위치 " + incomeShort(r.income) + " · " + (r.eff * 100).toFixed(1) + "%";
+      var anchor = mx > ml + pw * 0.70 ? "end" : mx < ml + pw * 0.22 ? "start" : "middle";
+      var lx = anchor === "end" ? mx - 4 : anchor === "start" ? mx + 4 : mx;
+      out.push('<text x="' + lx.toFixed(1) + '" y="' + (mt - 10) + '" text-anchor="' + anchor + '" font-size="9.5" font-weight="800" fill="#7dd3fc" stroke="#080b12" stroke-width="3" paint-order="stroke">' + esc(lab) + '</text>');
+    }
+    out.push('</svg>');
+    return out.join("");
+  }
+
+  function renderFinanceTax() {
+    var card = $("fire-tax-calc");
+    if (!card) return;
+    var income = Math.max(0, state.taxIncome * 10000);
+    var r = financeTax(income);
+    var cross = financeTaxCrossover();
+
+    // 입력·체크 상태 동기화
+    var sync = $("fireTaxSync"), inc = $("fireTaxIncome"), rng = $("fireTaxIncomeRange");
+    if (sync) sync.checked = !!state.taxSync;
+    if (inc && document.activeElement !== inc) inc.value = state.taxIncome;
+    if (rng) rng.value = Math.min(30000, Math.max(0, state.taxIncome));
+    var qbtns = document.querySelectorAll("[data-fire-tax]");
+    for (var q = 0; q < qbtns.length; q++) {
+      var qv = Number(qbtns[q].getAttribute("data-fire-tax"));
+      qbtns[q].setAttribute("aria-pressed", (!state.taxSync && qv === state.taxIncome) ? "true" : "false");
+    }
+    var syncBtn = $("fireTaxSyncBtn");
+    if (syncBtn) syncBtn.setAttribute("aria-pressed", state.taxSync ? "true" : "false");
+
+    // 핵심 숫자 4개
+    setText("fireTaxKpiIncome", income > 0 ? eokman(income) : "0원");
+    setText("fireTaxKpiIncomeSub", state.taxSync
+      ? "내 포트폴리오의 연 세전 분배금 자동 연동 (일반계좌 기준)"
+      : "직접 입력값 · 이자+배당 합계, 다른 종합소득 0원 가정");
+
+    var resEl = $("fireTaxKpiResult");
+    if (income <= 0) {
+      if (resEl) { resEl.textContent = "—"; resEl.className = "v fire-tax-result"; }
+      setText("fireTaxKpiResultSub", "금융소득을 입력하면 계산됩니다");
+    } else if (!r.over) {
+      if (resEl) { resEl.textContent = "종합과세 대상 아님"; resEl.className = "v fire-tax-result is-none"; }
+      setText("fireTaxKpiResultSub", "2,000만 원 이하 — 15.4% 원천징수로 납세 종결 (추가 세금 0원)");
+    } else if (r.extra < 1) {
+      if (resEl) { resEl.textContent = "추가 세금 0원!"; resEl.className = "v fire-tax-result is-zero"; }
+      setText("fireTaxKpiResultSub", "최종 세액 " + wonShort(r.total) + " · A " + wonShort(r.a) + " vs B " + wonShort(r.b) + " → " + r.method + " 적용");
+    } else {
+      if (resEl) { resEl.textContent = "추가 세금 +" + wonShort(r.extra); resEl.className = "v fire-tax-result is-plus"; }
+      setText("fireTaxKpiResultSub", "최종 세액 " + wonShort(r.total) + " (국세 " + wonShort(r.national) + " + 지방세 " + wonShort(r.local) + ") · " + r.method + " 적용");
+    }
+
+    if (income <= 0) {
+      setText("fireTaxKpiEff", "—");
+      setText("fireTaxKpiEffSub", "금융소득을 입력하면 계산됩니다");
+    } else {
+      setText("fireTaxKpiEff", (r.eff * 100).toFixed(1) + "%");
+      setText("fireTaxKpiEffSub", "국세+지방세 " + wonShort(r.total) + " ÷ 금융소득 " + eokman(r.income) +
+        (r.extra >= 1 ? " · 원천징수 15.4%보다 +" + (r.eff * 100 - 15.4).toFixed(1) + "%p" : " · 원천징수 15.4%와 같음"));
+    }
+    setText("fireTaxKpiMonthly", income > 0 ? wonShort(r.monthlyNet) : "0원");
+    setText("fireTaxKpiMonthlySub", income > 0
+      ? "연 세후 " + wonShort(r.net) + " ÷ 12개월 · 세금 " + wonShort(r.total)
+      : "금융소득을 입력하면 계산됩니다");
+
+    // 계산식·원천징수·추가 납부 안내
+    var fEl = $("fireTaxFormula");
+    if (fEl) {
+      if (income <= 0) {
+        fEl.innerHTML = "금융소득을 입력하거나 위 <strong>빠른 선택</strong> 버튼을 눌러 보세요.";
+      } else if (!r.over) {
+        fEl.innerHTML = "<strong>금융소득 " + eokman(income) + "은 2,000만 원 이하</strong> — 종합과세 대상이 아닙니다. 소득세 14% + 지방소득세 1.4% = <strong>15.4% 원천징수</strong>로 납세가 끝납니다.";
+      } else {
+        fEl.innerHTML = "<strong>방식 A(종합과세)</strong> = 2,000만×14%(280만) + (" + eokman(r.income - COMP_TAX_LIMIT) + " − 기본공제 150만) × 기본세율 = <strong>" + wonShort(r.a) + "</strong> · " +
+          "<strong>방식 B(분리과세)</strong> = " + eokman(r.income) + "×14% = <strong>" + wonShort(r.b) + "</strong> → 더 큰 <strong>" + (r.method === "A" ? "방식 A" : "방식 B") + "</strong> 적용" +
+          (r.extra < 1 ? " → 원천징수 15.4%와 같아 <strong>추가 세금 0원</strong>" : " → 5월 추가 납부 <strong>+" + wonShort(r.extra) + "</strong>");
+      }
+    }
+    var wEl = $("fireTaxWithheldLine");
+    if (wEl) {
+      if (income <= 0) {
+        wEl.innerHTML = "";
+      } else if (r.extra < 1) {
+        wEl.innerHTML = "원천징수 15.4%로 미리 낸 세금 <strong>" + wonShort(r.withheld) + "</strong> → 최종 세액과 같아 <strong>5월에 더 낼 세금이 없습니다(0원)</strong>";
+      } else {
+        wEl.innerHTML = "원천징수 15.4%로 미리 낸 세금 <strong>" + wonShort(r.withheld) + "</strong> → 최종 세액 " + wonShort(r.total) + " → <strong>5월에 추가 납부 +" + wonShort(r.extra) + "</strong>";
+      }
+    }
+
+    // 그래프
+    var chartEl = $("fireTaxChart");
+    if (chartEl) {
+      chartEl.innerHTML = financeTaxChartSvg(r);
+      if (income > 0) {
+        chartEl.setAttribute("aria-label", "연 금융소득 구간별 실효세율 그래프. 현재 금융소득 " + eokman(income) + ", 실효세율 " + (r.eff * 100).toFixed(1) + "%. 2,000만 원 초과 " + incomeShort(cross) + " 원까지는 추가 세금 0원, 이후 실효세율이 올라갑니다.");
+      }
+    }
+    var cn = $("fireTaxChartNote");
+    if (cn) {
+      if (income <= 0) cn.textContent = "금융소득을 입력하면 내 위치가 그래프에 표시됩니다.";
+      else if (r.income <= COMP_TAX_LIMIT) cn.textContent = "현재 금융소득 " + eokman(income) + "은 2,000만 원 이하 — 종합과세 대상이 아닙니다. 파란 점은 그래프 시작점(2,000만 원)에 맞춰 표시했습니다.";
+      else if (r.income > FIN_GRAPH_MAX) cn.textContent = "현재 금융소득 " + eokman(income) + "은 그래프 범위(2억 원)를 넘어 오른쪽 끝에 표시했습니다. 실효세율 " + (r.eff * 100).toFixed(1) + "%.";
+      else if (r.extra < 1) cn.textContent = "현재 금융소득 " + eokman(income) + "은 아직 '추가 세금 0원' 구간(2,000만 ~ " + incomeShort(cross) + " 원)입니다. 실효세율은 원천징수 15.4% 그대로입니다.";
+      else cn.textContent = "현재 금융소득 " + eokman(income) + "은 '추가 세금 발생' 구간입니다. 실효세율 " + (r.eff * 100).toFixed(1) + "% (원천징수 15.4% + " + (r.eff * 100 - 15.4).toFixed(1) + "%p).";
+    }
+
+    // 구간별 비교표
+    var body = $("fireTaxTableBody");
+    if (body) {
+      var rows = [];
+      for (var i = 0; i < TAX_TABLE_LEVELS.length; i++) {
+        var lvl = TAX_TABLE_LEVELS[i];
+        var tr = financeTax(lvl * 10000);
+        var on = Math.abs(lvl * 10000 - income) < 1;
+        var lab2 = lvl >= 10000 ? ((lvl % 10000 === 0) ? (lvl / 10000) + "억 원" : Math.floor(lvl / 10000) + "억 " + comma(lvl % 10000) + "만 원") : comma(lvl) + "만 원";
+        rows.push(
+          '<tr' + (on ? ' class="is-current"' : '') + '><td>' + lab2 + '</td>' +
+          '<td>' + wonShort(tr.a) + '</td>' +
+          '<td>' + wonShort(tr.b) + '</td>' +
+          '<td>' + wonShort(tr.total) + '</td>' +
+          '<td>' + (tr.eff * 100).toFixed(1) + '%</td>' +
+          '<td>' + (tr.extra < 1 ? "0원" : "+" + wonShort(tr.extra)) + '</td></tr>'
+        );
+      }
+      body.innerHTML = rows.join("");
+    }
   }
 
   /* ======================================================================
@@ -648,14 +911,20 @@
     if (warn) {
       if (state.account === "general" && c.annualGross > COMP_TAX_LIMIT) {
         warn.hidden = false;
-        setText("fireWarnText",
-          "연 세전 분배금이 " + manWon1(c.annualGross) + "으로 금융소득 2,000만 원을 넘습니다. 다른 이자·배당 소득까지 합치면 " +
+        var wt = $("fireWarnText");
+        if (wt) wt.innerHTML =
+          "연 세전 분배금이 <strong>" + manWon1(c.annualGross) + "</strong>으로 금융소득 2,000만 원을 넘습니다. 다른 이자·배당 소득까지 합치면 " +
           "6~45% 누진세율로 종합과세되어 세금이 더 늘 수 있습니다(원천징수 15.4%는 선납 처리). " +
-          "ISA·연금저축으로 나눠 담는 방법은 아래 계좌별 절세 가이드를 참고하세요.");
+          "바로 아래 <a href=\"#fire-tax-calc\">💰 금융소득 2,000만 원 초과 예상 세금</a> 카드에서 다른 수입이 0원일 때 추가 세금이 0원인지, 얼마인지 확인하세요. " +
+          "ISA·연금저축으로 나눠 담는 방법은 아래 계좌별 절세 가이드를 참고하세요.";
       } else {
         warn.hidden = true;
       }
     }
+
+    // 금융소득종합과세 계산기: 자동 연동이면 포트폴리오 연 세전 분배금을 따라간다
+    if (state.taxSync) state.taxIncome = Math.round(c.annualGross / 10000);
+    renderFinanceTax();
 
     renderDonut(c);
     renderBars(c);
@@ -1198,6 +1467,7 @@
       localStorage.setItem(STORE_KEY, JSON.stringify({
         principal: state.principal, goal: state.goal, account: state.account,
         pensionRate: state.pensionRate, isaType: state.isaType, period: state.period,
+        taxIncome: state.taxIncome, taxSync: state.taxSync,
         weights: state.weights
       }));
     } catch (e) { /* 저장 불가 환경 무시 */ }
@@ -1266,6 +1536,8 @@
     if (d.pensionRate != null && $("firePensionRate")) $("firePensionRate").value = String(num(d.pensionRate, 3.3, 5.5, DEFAULTS.pensionRate));
     if (d.isaType != null && $("fireIsaType")) $("fireIsaType").value = String(num(d.isaType, 200, 400, DEFAULTS.isaType));
     setPeriod(d.period != null ? Number(d.period) : DEFAULTS.period, true);
+    if (d.taxSync != null) state.taxSync = !!d.taxSync;
+    if (d.taxIncome != null) state.taxIncome = num(d.taxIncome, 0, 100000, 0);
 
     if (d.weights && typeof d.weights === "object") {
       var valid = {}, any = false;
@@ -1338,6 +1610,42 @@
       });
     }
 
+    // 금융소득종합과세 계산기 입력 (빠른 선택·슬라이더·숫자 입력은 자동 연동을 끄고 직접 입력값으로 계산)
+    var taxRange = $("fireTaxIncomeRange"), taxNum = $("fireTaxIncome"), taxSync = $("fireTaxSync");
+    function setTaxManual(v) {
+      state.taxSync = false;
+      state.taxIncome = Math.max(0, Math.min(100000, isFinite(v) ? v : 0));
+      updateAndSave();
+    }
+    if (taxRange) taxRange.addEventListener("input", function () {
+      setTaxManual(num(taxRange.value, 0, 100000, 0));
+      if (taxNum) taxNum.value = state.taxIncome;
+    });
+    if (taxNum) {
+      taxNum.addEventListener("input", function () { setTaxManual(num(taxNum.value, 0, 100000, 0)); });
+      taxNum.addEventListener("change", function () {
+        var v = num(taxNum.value, 0, 100000, 0);
+        taxNum.value = v;
+        setTaxManual(v);
+      });
+    }
+    if (taxSync) taxSync.addEventListener("change", function () {
+      state.taxSync = !!taxSync.checked;
+      updateAndSave();
+    });
+    var taxQuick = document.querySelectorAll("[data-fire-tax]");
+    for (var t = 0; t < taxQuick.length; t++) {
+      taxQuick[t].addEventListener("click", function (e) {
+        var v = Number((e.currentTarget || e.target).getAttribute("data-fire-tax"));
+        if (isFinite(v)) setTaxManual(v);
+      });
+    }
+    var taxSyncBtn = $("fireTaxSyncBtn");
+    if (taxSyncBtn) taxSyncBtn.addEventListener("click", function () {
+      state.taxSync = true;
+      updateAndSave();
+    });
+
     var norm = $("fireNormalize");
     if (norm) {
       norm.addEventListener("click", function () {
@@ -1371,6 +1679,8 @@
         $("fireAccGeneral").checked = true;
         $("firePensionRate").value = String(DEFAULTS.pensionRate);
         $("fireIsaType").value = String(DEFAULTS.isaType);
+        state.taxSync = true;
+        state.taxIncome = 0;
         setPeriod(DEFAULTS.period, true);
         applyPreset("balanced", true);
         updateAndSave();
