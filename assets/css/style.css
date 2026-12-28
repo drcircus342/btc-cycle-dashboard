@@ -6463,3 +6463,176 @@ table.data.bt-table td { overflow-wrap: anywhere; }
 @media print {
   .fire-tabs-wrap, .fire-mbar { display: none !important; }
 }
+
+/* ==========================================================================
+   비트코인 입문 · 알트코인 3초 직관성 UX 개편 (2026-12-28)
+   — why-bitcoin.html (body.page-why) · altcoins.html (body.page-alt) 전용
+   · FIRE 계산기(5679aba)의 디자인 시스템을 .ux-* 공통 클래스로 계승
+   · 기존 클래스는 건드리지 않고 .ux-* / .why-* / .alt-hero* / body.page-* 범위로만 적용
+   ========================================================================== */
+
+/* --- 공통: sticky 알약 3탭 바 · 탭 패널 --- */
+.ux-tabs-wrap { position: sticky; top: var(--ux-head-h, 65px); z-index: 35; background: rgba(8, 11, 18, 0.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); padding: 8px 0; }
+.ux-tabs { display: flex; gap: 8px; }
+.ux-tab { flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--muted); font: inherit; font-size: 0.92rem; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; cursor: pointer; white-space: nowrap; transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease; }
+.ux-tab:hover { color: var(--text); border-color: rgba(247, 147, 26, 0.45); }
+.ux-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ux-tab[aria-selected="true"] { background: linear-gradient(180deg, rgba(247, 147, 26, 0.2), rgba(247, 147, 26, 0.1)); border-color: rgba(247, 147, 26, 0.65); color: #ffd479; box-shadow: inset 0 0 0 1px rgba(247, 147, 26, 0.25); }
+.ux-tab-num { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: rgba(148, 163, 184, 0.18); color: inherit; font-size: 0.72rem; font-weight: 900; }
+.ux-tab[aria-selected="true"] .ux-tab-num { background: var(--btc); color: #0b1220; }
+.ux-tab-short { display: none; }
+
+.ux-panel[hidden] { display: none !important; }
+.ux-panel { scroll-margin-top: 128px; }
+.ux-panel .section { padding: 28px 0; }
+.ux-panel section[id], .ux-panel div[id] { scroll-margin-top: 130px; }
+.ux-panel .section:first-child { padding-top: 20px; }
+.ux-jump-wrap { padding-top: 16px; }
+.ux-jump-wrap .hero-jump { margin: 0 0 2px; }
+
+/* --- 공통: 모바일 하단 고정 요약 바 (≤768px) --- */
+.ux-mbar { display: none; }
+@media (max-width: 768px) {
+  body.page-why, body.page-alt { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
+  .ux-mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 12px calc(7px + env(safe-area-inset-bottom, 0px)); background: rgba(11, 18, 32, 0.96); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--line); box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.4); }
+  .ux-mbar-sum { display: flex; flex-direction: column; min-width: 0; overflow: hidden; line-height: 1.25; }
+  .ux-mbar-sum strong { font-size: 0.95rem; font-weight: 900; color: #ffb457; letter-spacing: -0.02em; white-space: nowrap; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; }
+  .ux-mbar-sum span { font-size: 0.72rem; font-weight: 700; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; }
+  .ux-mbar-tabs { flex: none; display: flex; gap: 4px; }
+  .ux-mbar-tab { appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--muted); font: inherit; font-size: 0.76rem; font-weight: 800; padding: 8px 10px; border-radius: 10px; cursor: pointer; white-space: nowrap; }
+  .ux-mbar-tab.is-active { background: var(--btc-soft); border-color: rgba(247, 147, 26, 0.6); color: #ffd479; }
+}
+@media (max-width: 760px) {
+  .ux-tabs-wrap { top: var(--ux-head-h, 65px); padding: 6px 0; }
+  .ux-tab { font-size: 0.82rem; padding: 8px 6px; gap: 5px; }
+  .ux-tab-long { display: none; }
+  .ux-tab-short { display: inline; }
+  .ux-tab-num { width: 18px; height: 18px; font-size: 0.68rem; }
+  .ux-panel .section { padding: 22px 0; }
+  .ux-jump-wrap { padding-top: 12px; }
+}
+@media print {
+  .ux-tabs-wrap, .ux-mbar { display: none !important; }
+}
+
+/* --- 비트코인 입문 (body.page-why) 히어로 --- */
+.page-why .hero.why-hero { padding: 30px 0 14px; }
+.why-hero-line { margin: 2px 0 12px; font-size: clamp(1.08rem, 2.3vw, 1.4rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.5; color: var(--text); }
+.why-hero-line strong { color: #ffb457; font-weight: 900; }
+.page-why .hero .hero-lead { margin-bottom: 16px; max-width: 820px; }
+.why-hero-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 2px 0 14px; }
+.why-stat { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 18px 20px; border-color: rgba(247, 147, 26, 0.32); background: linear-gradient(155deg, rgba(247, 147, 26, 0.14) 0%, rgba(17, 24, 40, 0.96) 55%, #0f1624 100%); }
+.why-stat-k { font-size: 0.78rem; font-weight: 800; color: #fcd9a8; letter-spacing: 0.01em; }
+.why-stat-v { font-size: clamp(1.9rem, 3.6vw, 2.5rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1.1; color: #ffb457; font-variant-numeric: tabular-nums; margin: 2px 0; }
+.why-stat-v small { font-size: 0.44em; font-weight: 800; color: var(--muted); letter-spacing: -0.01em; margin-left: 3px; }
+.why-stat-s { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+.why-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+.why-hero-cta { font-size: 1.02rem; padding: 12px 22px; border-radius: 12px; box-shadow: 0 8px 22px rgba(247, 147, 26, 0.28); }
+.page-why .wb-facts { margin-top: 2px; }
+
+/* --- 비트코인 입문: 탭 2 실전 가이드 --- */
+.why-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.why-step { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; min-width: 0; }
+.why-step h3 { margin: 0; font-size: 1.02rem; color: #fff; padding-right: 32px; }
+.why-step p { margin: 0; font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+.why-step p strong { color: var(--text); }
+.why-step-n { position: absolute; right: 16px; top: 14px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--btc); color: #0b1220; font-weight: 900; font-size: 0.86rem; line-height: 1; }
+.why-step-tip { margin-top: 4px !important; padding-top: 8px; border-top: 1px dashed var(--line-soft); font-size: 0.8rem !important; color: var(--muted-2) !important; }
+.why-step-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.why-step-links .btn { text-decoration: none; }
+.why-mistakes { margin-top: 14px; }
+.why-mistakes h3 { margin: 0 0 8px; }
+.why-mistakes ul { margin: 0; padding-left: 1.1em; }
+.why-mistakes li { font-size: 0.9rem; color: var(--muted); line-height: 1.65; margin-bottom: 6px; }
+.why-mistakes li strong { color: var(--text); }
+.why-mistakes .guide-cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.why-mistakes .guide-cta .btn { text-decoration: none; }
+@media (max-width: 900px) { .why-steps { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .page-why .hero.why-hero { padding: 22px 0 12px; }
+  .why-hero-grid { gap: 6px; margin-bottom: 12px; }
+  .why-stat { padding: 12px 14px; }
+  .why-stat-v { font-size: clamp(1.5rem, 7vw, 1.9rem); }
+  .why-hero-actions .btn { flex: 1 1 auto; }
+  .why-hero-cta { flex: 1 1 100%; }
+}
+@media (max-width: 600px) {
+  .why-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .why-stat { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 10px 14px; }
+  .why-stat-k { flex: none; }
+  .why-stat-v { margin: 0; font-size: 1.5rem; }
+  .why-stat-s { flex: 1 1 100%; font-size: 0.76rem; }
+}
+
+/* --- 알트코인 (body.page-alt) 히어로 --- */
+.page-alt .hero.alt-hero { padding: 30px 0 14px; }
+.page-alt .hero.alt-hero .hero-lead { margin-bottom: 16px; max-width: 820px; }
+.alt-hero-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 14px; margin: 2px 0 14px; align-items: stretch; }
+.alt-hero-dom { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 20px 22px; border-color: rgba(247, 147, 26, 0.42); background: linear-gradient(155deg, rgba(247, 147, 26, 0.14) 0%, rgba(17, 24, 40, 0.96) 52%, #0f1624 100%); }
+.alt-hero-k { font-size: 0.85rem; font-weight: 800; color: #fcd9a8; letter-spacing: -0.01em; }
+.alt-hero-v { font-size: clamp(2.6rem, 5.8vw, 3.7rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1.08; color: #ffb457; font-variant-numeric: tabular-nums; margin: 0; }
+.alt-hero-sub { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+.alt-hero-signal-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.alt-signal { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: #0b1220; font-size: 0.84rem; font-weight: 800; color: var(--muted); white-space: nowrap; }
+.alt-signal::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+.alt-signal.is-green { color: #6ee7a0; border-color: rgba(34, 197, 94, 0.5); background: rgba(34, 197, 94, 0.12); }
+.alt-signal.is-yellow { color: #fcd34d; border-color: rgba(251, 191, 36, 0.5); background: rgba(251, 191, 36, 0.12); }
+.alt-signal.is-red { color: #fca5a5; border-color: rgba(239, 68, 68, 0.5); background: rgba(239, 68, 68, 0.12); }
+.alt-signal-sub { font-size: 0.8rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.alt-hero-note { margin: 4px 0 0; font-size: 0.86rem; color: var(--muted); line-height: 1.6; }
+.alt-hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 12px; }
+.alt-hero-actions .btn { text-decoration: none; }
+.alt-hero-top { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 18px 20px; }
+.alt-hero-top-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.alt-hero-top-h strong { font-size: 0.95rem; font-weight: 800; color: var(--text); }
+.alt-hero-top-list { display: grid; gap: 8px; align-content: start; }
+.alt-htop-row { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto auto; align-items: center; gap: 10px; padding: 9px 11px; border: 1px solid var(--line-soft); border-radius: 12px; background: rgba(11, 18, 32, 0.72); }
+.alt-htop-rank { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: rgba(148, 163, 184, 0.16); color: var(--muted); font-size: 0.72rem; font-weight: 900; }
+.alt-htop-row:first-child .alt-htop-rank { background: #f7d774; color: #080b12; }
+.alt-htop-id { min-width: 0; }
+.alt-htop-id b { display: block; font-size: 0.94rem; font-weight: 800; line-height: 1.2; }
+.alt-htop-id span { display: block; font-size: 0.72rem; color: var(--muted-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.alt-htop-price { font-size: 0.92rem; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.alt-htop-chg { font-size: 0.86rem; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; min-width: 60px; white-space: nowrap; }
+.alt-htop-chg small { display: block; font-size: 0.64rem; font-weight: 700; color: var(--muted-2); line-height: 1.3; }
+.page-alt .alt-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
+.page-alt .hero .hv-facts { margin-top: 12px; }
+
+/* --- 알트코인: 알트 시즌 신호등 --- */
+.alt-season-card { padding: 20px 22px; }
+.alt-season-lights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.alt-season-light { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 8px; border-radius: 12px; border: 1px solid var(--line); background: #0b1220; font-size: 0.86rem; font-weight: 800; color: var(--muted-2); text-align: center; line-height: 1.3; }
+.alt-season-dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; flex: none; opacity: 0.45; }
+.alt-season-light.is-on { box-shadow: 0 0 0 1px currentColor inset; }
+.alt-season-light.is-on .alt-season-dot { opacity: 1; }
+.alt-season-light.is-green.is-on { color: #6ee7a0; border-color: rgba(34, 197, 94, 0.55); background: rgba(34, 197, 94, 0.14); }
+.alt-season-light.is-yellow.is-on { color: #fcd34d; border-color: rgba(251, 191, 36, 0.55); background: rgba(251, 191, 36, 0.14); }
+.alt-season-light.is-red.is-on { color: #fca5a5; border-color: rgba(239, 68, 68, 0.55); background: rgba(239, 68, 68, 0.14); }
+.alt-season-now { margin-top: 14px; }
+.alt-season-now strong { display: block; font-size: 1.12rem; font-weight: 900; color: #fff; }
+.alt-season-now p { margin: 4px 0 0; font-size: 0.92rem; color: var(--muted); line-height: 1.65; }
+.alt-season-inputs { margin-top: 10px; padding: 9px 12px; border-radius: 10px; border: 1px dashed var(--line); background: rgba(11, 18, 32, 0.6); font-size: 0.84rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.alt-season-rule { margin: 10px 0 0; font-size: 0.78rem; color: var(--muted-2); line-height: 1.65; }
+.alt-season-rule strong { color: var(--muted); margin-right: 6px; }
+
+@media (max-width: 900px) {
+  .alt-hero-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .page-alt .hero.alt-hero { padding: 22px 0 12px; }
+  .alt-hero-dom, .alt-hero-top { padding: 16px 16px; }
+  .alt-hero-v { font-size: clamp(2.3rem, 12vw, 3rem); }
+  .page-alt .alt-kpis { gap: 6px; }
+  .page-alt .alt-kpi { padding: 10px 10px; }
+  .page-alt .alt-kpi .v { font-size: 1.04rem; }
+  .page-alt .alt-kpi .s { font-size: 0.68rem; }
+  .alt-htop-row { gap: 8px; padding: 8px 9px; }
+  .alt-season-card { padding: 16px 14px; }
+  .alt-season-light { font-size: 0.76rem; padding: 9px 4px; gap: 5px; }
+  .alt-hero-actions .btn { flex: 1 1 auto; }
+}
+
+/* 알트코인: 공유 바는 탭 1(한눈에 보기) 맨 위에 둔다 */
+.ux-share-wrap { padding-top: 16px; }
+.ux-share-wrap .sns-share { margin: 0; }
+@media (max-width: 760px) { .ux-share-wrap { padding-top: 12px; } }

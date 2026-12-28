@@ -146,7 +146,7 @@
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body>
+<body class="page-why">
 <a class="skip-link" href="#main">본문 바로가기</a>
 
 <header class="site-header">
@@ -175,32 +175,75 @@
 </header>
 
 <main id="main">
-  <!-- ============================ 히어로 ============================ -->
-  <section class="hero">
+  <!-- ============================ 히어로 — 3초 이해 ============================ -->
+  <section class="hero why-hero" id="why-top">
     <div class="wrap">
       <span class="eyebrow">Why Bitcoin · 비트코인 입문</span>
       <h1>비트코인을 몰라도 3분 만에 이해하는 <span class="hl">자본주의 속 특별한 자산</span>의 가치</h1>
+      <p class="why-hero-line">비트코인은 <strong>중앙은행 없이</strong>, <strong>2,100만 개에서 멈추는 돈</strong>입니다.</p>
       <p class="hero-lead">
         비트코인이 무엇인지, 왜 희소하다고 말하는지, 사기 전에 무엇을 알아야 하는지를
         <strong>그림 4개와 걱정거리 8가지</strong>로 정리했습니다. 외우지 않아도 되고, 슬라이더를 움직이면 숫자가 바로 바뀝니다.
         이 페이지는 이해를 돕기 위한 자료이며 특정 자산의 매수·매도 권유가 아닙니다.
       </p>
+
+      <div class="why-hero-grid">
+        <div class="card why-stat">
+          <div class="why-stat-k">발행 상한</div>
+          <div class="why-stat-v">2,100만<small>개</small></div>
+          <div class="why-stat-s">현금은 더 찍을 수 있지만, 비트코인은 여기서 멈춥니다</div>
+        </div>
+        <div class="card why-stat">
+          <div class="why-stat-k">반감기 주기</div>
+          <div class="why-stat-v">4<small>년</small></div>
+          <div class="why-stat-s">4년마다 블록 보상 절반 · 지금 3.125 BTC → 2028년 1.5625 BTC</div>
+        </div>
+        <div class="card why-stat">
+          <div class="why-stat-k">읽는 시간</div>
+          <div class="why-stat-v">3<small>분</small></div>
+          <div class="why-stat-s">그림 4개 · 걱정 Q&amp;A 8개 · 슬라이더 시뮬레이터 2개</div>
+        </div>
+      </div>
+
+      <div class="why-hero-actions">
+        <a class="btn btn-primary why-hero-cta" href="#tab-why" id="whyStartBtn">입문 시작하기 →</a>
+        <a class="btn btn-ghost" href="#tab-start">초보자 시작 가이드</a>
+        <a class="btn btn-ghost" href="#tab-books">📚 추천 도서 7권 &amp; FAQ</a>
+      </div>
+
       <div class="wb-facts">
         <span class="wb-fact">발행 상한 <strong>2,100만 개</strong></span>
         <span class="wb-fact"><strong>4년</strong>마다 반감기</span>
         <span class="wb-fact"><strong>중앙 통제</strong> 없음</span>
         <span class="wb-fact"><strong>투자 권유 아님</strong></span>
       </div>
-      <div class="hero-jump">
-        <a class="btn btn-sm" href="#money">01 왜 돈의 가치는 떨어질까</a>
-        <a class="btn btn-sm btn-ghost" href="#assets">02 4대 자산 비교</a>
-        <a class="btn btn-sm btn-ghost" href="#supply">03 발행 규칙</a>
-        <a class="btn btn-sm btn-ghost" href="#practice">04 적립식 체험</a>
-        <a class="btn btn-sm btn-ghost" href="#faq">걱정·의문 8가지</a>
-        <a class="btn btn-sm btn-ghost" href="#books">📚 입문서 7권</a>
-      </div>
     </div>
   </section>
+
+  <!-- ============================ 3탭 바 (sticky) ============================ -->
+  <div class="ux-tabs-wrap" id="whyTabsWrap">
+    <div class="wrap">
+      <div class="ux-tabs" role="tablist" aria-label="비트코인 입문 구역">
+        <button type="button" class="ux-tab" role="tab" id="uxTabBtn-why" data-ux-tab="why" aria-controls="uxPanel-why" aria-selected="true"><span class="ux-tab-num" aria-hidden="true">1</span><span class="ux-tab-long">왜 비트코인?</span><span class="ux-tab-short">원리</span></button>
+        <button type="button" class="ux-tab" role="tab" id="uxTabBtn-start" data-ux-tab="start" aria-controls="uxPanel-start" aria-selected="false" tabindex="-1"><span class="ux-tab-num" aria-hidden="true">2</span><span class="ux-tab-long">시작 가이드</span><span class="ux-tab-short">시작</span></button>
+        <button type="button" class="ux-tab" role="tab" id="uxTabBtn-books" data-ux-tab="books" aria-controls="uxPanel-books" aria-selected="false" tabindex="-1"><span class="ux-tab-num" aria-hidden="true">3</span><span class="ux-tab-long">추천 도서 &amp; FAQ</span><span class="ux-tab-short">도서·FAQ</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ 탭 1 · 왜 비트코인? ============================ -->
+  <div class="ux-panel" id="uxPanel-why" role="tabpanel" aria-labelledby="uxTabBtn-why" data-ux-panel="why">
+  <!-- 기존 히어로 바로가기 (탭 1 상단으로 이동) -->
+  <div class="wrap ux-jump-wrap">
+    <div class="hero-jump why-jump">
+      <a class="btn btn-sm" href="#money">01 왜 돈의 가치는 떨어질까</a>
+      <a class="btn btn-sm btn-ghost" href="#assets">02 4대 자산 비교</a>
+      <a class="btn btn-sm btn-ghost" href="#supply">03 발행 규칙</a>
+      <a class="btn btn-sm btn-ghost" href="#practice">04 적립식 체험</a>
+      <a class="btn btn-sm btn-ghost" href="#faq">걱정·의문 8가지</a>
+      <a class="btn btn-sm btn-ghost" href="#books">📚 입문서 7권</a>
+    </div>
+  </div>
 
   <!-- ============================ 작동 원리 (인포그래픽) ============================ -->
   <section class="section-sm" id="how">
@@ -472,13 +515,67 @@
       </div>
     </div>
   </section>
+  </div>
+
+  <!-- ============================ 탭 2 · 시작 가이드 ============================ -->
+  <div class="ux-panel" id="uxPanel-start" role="tabpanel" aria-labelledby="uxTabBtn-start" data-ux-panel="start" hidden aria-hidden="true">
+  <!-- ============================ 04 · 실전 첫걸음 (탭 2 · 시작 가이드) ============================ -->
+  <section class="section" id="start">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">04 · 실전 첫걸음</span>
+          <h2>처음이라면 이 순서대로</h2>
+          <p>비트코인을 처음 시작할 때 지키면 실수를 크게 줄이는 세 단계입니다. 이 페이지는 투자 권유가 아니며, 모든 판단과 책임은 본인에게 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="why-steps">
+        <div class="card why-step">
+          <span class="why-step-n" aria-hidden="true">1</span>
+          <h3>잃어도 되는 돈부터 정합니다</h3>
+          <p>생활비나 비상금이 아니라, 빠져도 생활이 흔들리지 않는 비중만 정합니다. 하루 10%씩 움직이는 자산이라 <strong>잃어도 버틸 수 있는 금액</strong>이 기준입니다.</p>
+          <p class="why-step-tip">기준: 내 자산의 몇 %를 잃어도 견딜 수 있나</p>
+        </div>
+        <div class="card why-step">
+          <span class="why-step-n" aria-hidden="true">2</span>
+          <h3>소액 적립으로 시작합니다</h3>
+          <p>1개를 통째로 살 필요가 없습니다. 1개는 1억 사토시로 나뉘고, 거래소 최소 주문(보통 1,000~5,000원)만 넘으면 월 5만·10만 원도 소수점으로 매수됩니다.</p>
+          <p class="why-step-tip">아래 시뮬레이터에서 매달 같은 금액을 샀다면 어땠는지 먼저 체험해 보세요.</p>
+        </div>
+        <div class="card why-step">
+          <span class="why-step-n" aria-hidden="true">3</span>
+          <h3>장기 보관은 내 지갑으로</h3>
+          <p>거래소에 맡긴 코인은 거래소 파산(FTX, 2022) 때 함께 묶입니다. 장기 보관은 개인 키를 내가 가진 콜드월렛으로 옮기고, 키 백업은 오프라인에 따로 둡니다.</p>
+          <div class="why-step-links">
+            <a class="btn btn-sm" href="/wallets.html">지갑 비교하기 →</a>
+            <a class="btn btn-sm btn-ghost" href="/guides/bitcoin-wallet-transfer.html">지갑 송금 가이드</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card why-mistakes">
+        <h3>초보자가 자주 하는 실수 4가지</h3>
+        <ul>
+          <li><strong>1개 단위로만 살 수 있다고 생각</strong> — 소수점 매수가 가능합니다. 월 5만 원부터 적립할 수 있습니다.</li>
+          <li><strong>급등을 보고 뒤늦게 뛰어들기</strong> — 가격만 보고는 방향을 알 수 없습니다. 잃어도 되는 비중과 분할 적립이 먼저입니다.</li>
+          <li><strong>거래소에 전 재산 보관</strong> — 거래소에 맡긴 코인은 거래소 지급 불능 시 함께 묶입니다.</li>
+          <li><strong>수수료·세금을 빼놓고 수익률만 보기</strong> — 실제 수익은 수수료와 세금 이후 기준으로 계산해야 합니다.</li>
+        </ul>
+        <div class="guide-cta">
+          <a class="btn btn-sm" href="/guides/crypto-tax-22-percent-guide.html">가상자산 세금 22% 가이드 →</a>
+          <a class="btn btn-sm btn-ghost" href="#faq">걱정·의문 8가지 보기</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ============================ 04 · 적립식 체험 ============================ -->
   <section class="section" id="practice">
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">04 · 체감 시뮬레이터</span>
+          <span class="eyebrow">05 · 체감 시뮬레이터</span>
           <h2>매달 같은 금액을 샀다면 어땠을까</h2>
           <p>실제 주간 종가로 계산합니다. 기간과 월 적립 금액을 바꾸면 원금 대비 평가액이 어떻게 달라지는지 바로 보입니다.</p>
         </div>
@@ -533,8 +630,118 @@
       </div>
     </div>
   </section>
+  </div>
 
-  <!-- ============================ 05 · 걱정과 의문 8가지 ============================ -->
+  <!-- ============================ 탭 3 · 추천 도서 & FAQ ============================ -->
+  <div class="ux-panel" id="uxPanel-books" role="tabpanel" aria-labelledby="uxTabBtn-books" data-ux-panel="books" hidden aria-hidden="true">
+  <!-- ============================ 06 · 함께 읽으면 좋은 입문서 (쿠팡 파트너스) ============================ -->
+  <section class="section" id="books">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">06 · 함께 읽기</span>
+          <h2>📚 함께 읽으면 좋은 경제·비트코인 입문서</h2>
+          <p>비트코인을 이해하는 데 도움이 되는 경제서와 비트코인 책 7권입니다. <strong>‘이런 분께’</strong> 한 줄 추천으로 골라 보세요. 가격은 <strong>2026-12-25 조회 기준 · 변동 가능</strong>하며, 실제 가격·재고·배송 조건은 쿠팡 페이지가 우선합니다.</p>
+        </div>
+      </div>
+
+      <p class="aff-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+      <div class="aff-grid">
+        <article class="aff-card">
+          <a class="aff-thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9700581085&amp;itemId=29018332972&amp;vendorItemId=70806080447&amp;traceid=V0-153-1bd7ccc80b08c8e8&amp;requestid=20261225073913601155012895&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=1" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1" aria-hidden="true">
+            <img src="https://ads-partners.coupang.com/image1/1CzNHeHjVH4usgp01DQt0YjEizWvvqPQHFGzOMdxCmjl7Q8St6CpBIXWKZkcn8HMZkDb98qzR_WtgjiB7bM_FY_5Pw69ijq_z8XeMrwL_AZ0qjEU818qrCDlQf93AweVVMQmZZuPPcU0P0ivKq34KF9R7dTxyVFvpS2BO8-vPnbWqtskfiitzqL4aYR-8A277otRpy-83jFTbHWuc15GsF7yGn9incsGbFAidZ5WQwpg3Q6MgsccjflvnHIJPKy6CIMCo81jmf2B5_KE4QDhouTBaFM3QF2zfqUTWbzNWyjo1Ae4G6qPZK30jWlgOWWWKtzqzz3FDQkjcD33W3j6KHiaTGOM0iss9OIqbfsbd88tZAHavzKN51gTszaeVLJhq4HRsTFqbJ4nqhmgX_0ZyrHe5ihWZzMllnhUXJRE0gOwGZlTx2U8BLoEJxG9LW1R0_SdR-YLX3vNOFs2FtW1R_qpNemSYVUv2mrrzUXpRaCWuaZYHMmuQ62oThTE8ASZmCNOYIDeKG_etw5L5vv8ZUM=" alt="돈의 속성 상품 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          </a>
+          <div class="aff-body">
+            <span class="aff-tag">경제 입문서</span>
+            <h3>돈의 속성</h3>
+            <p class="wl-fit"><b>이런 분께</b> · 돈의 기본 원칙을 처음부터 차근히 잡고 싶은 분</p>
+            <div class="aff-price"><strong>16,020원</strong><span class="aff-badge">로켓배송</span></div>
+            <a class="btn btn-sm btn-primary aff-cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9700581085&amp;itemId=29018332972&amp;vendorItemId=70806080447&amp;traceid=V0-153-1bd7ccc80b08c8e8&amp;requestid=20261225073913601155012895&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=1" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a>
+          </div>
+        </article>
+        <article class="aff-card">
+          <a class="aff-thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9291662112&amp;itemId=27518928715&amp;vendorItemId=94483748867&amp;traceid=V0-153-f040eb3cf8dd1472&amp;requestid=20261225074449666258203052&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=6" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1" aria-hidden="true">
+            <img src="https://ads-partners.coupang.com/image1/WfEsu-RVwX9lrpi7WVZ2TJjp9IT71n-PFnFms7XIIFHYyzrXUX-ZqO3Qq4WqNkUpw9SEng-zyTxclF5jgf_XAVJSfK88FG88389n4RYTdou45T5vwjQ2BT3mY_13H1cyh8CYtEKzbEwk2-W_LLg9dYC344G6vsd_Pt6gedd-p3LJ0rjaC4eh00YHtKdkhb1aUFkyXyeXp-QVV2m8awPjyzHwFP8qTMoCa1a1Qj1Ud9wF7EIPxuG67TW4zYWUZdF62oQZX2APWC5sBkUBrY9o4642kRIprZ1-hIJlrNPph50pbzzHPk79a5lzzmB_KSGlZvOQrOoPULkVLoAMwQcZVg0opKvYSS2PshX6O36hos_YfsPDmyBOUsyc40dcp0kBWJMzvPOKZJVCQS3_TA1Z8Fe9zDiVlW5nvPThrIs1dB5xXKHmdWcYU-aePY39d1BOvQBszsF8gP7ms2QcWDDL9mzyDhJ517adCgPN4A9hc_KHi6Znp83NqbS1eJIrxOLImUA9gQcqZCFyShev1X5uWPFpYcg=" alt="돈의 심리학 50만 부 기념 뉴 에디션 상품 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          </a>
+          <div class="aff-body">
+            <span class="aff-tag">경제 입문서</span>
+            <h3>돈의 심리학 50만 부 기념 뉴 에디션</h3>
+            <p class="wl-fit"><b>이런 분께</b> · 오르내릴 때 흔들리는 투자 멘탈을 다잡고 싶은 분</p>
+            <div class="aff-price"><strong>22,320원</strong><span class="aff-badge">로켓배송</span></div>
+            <a class="btn btn-sm btn-primary aff-cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9291662112&amp;itemId=27518928715&amp;vendorItemId=94483748867&amp;traceid=V0-153-f040eb3cf8dd1472&amp;requestid=20261225074449666258203052&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=6" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a>
+          </div>
+        </article>
+        <article class="aff-card">
+          <a class="aff-thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9841857250&amp;itemId=29480585426&amp;vendorItemId=91054006924&amp;traceid=V0-153-e4a9bd0d686ad203&amp;requestid=20261225073915147319474540&amp;token=31850C%7CGM&amp;pt=0&amp;slot=5" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1" aria-hidden="true">
+            <img src="https://ads-partners.coupang.com/image1/cWn6KzdXjMNuUliDcZ5oDhLm0D_7CAf_hyHx7ffsecW5Y4LHIB2XSANlESQruGmudHY3gly2_WPh8izUfH-L92Ht358aumrUPHZ9Deu9rROMq8bdgtmfr3qXC6-nJNLaIobVGJ8vpJ4ycRDBiuQGOhqirqfR95o_SwZZyTZYI5Ilg9V1EkG1hG6EeSC2sqt_k1SZAZ_eb5zvpYBvM5Nv5oTT2BI47Z0diGOChasT1L0hRc599RxIWaCeFFcqOvf5F9Xw6cVOweo7XkYHqujNu5QUTbwa-j9iZxiYaX0Q5kVmRAW0p5JWAfz3hBmwJy4LQyT50yBHxgsV1WUhOTJrHITjvV1OJktCNLr95_HE9NkMNcyIlEvz8gFJVvJHFMEnRBM02amlzkUxuZ7RcRx4alG8bP227nEcZ45q54RQ4Kvyg3vUmi0Ao3M0ol9hWpdNOpCGWpqjAUPSZPZIIkkaPIXAT_QPpDhiILq6jmQuXZgeyZp97kEBQ68cDS3vEe8mn3gNdIi_zVmKZ8vW7I8_UnaLmhc935xjc_0c2jPvRw==" alt="부자 아빠 가난한 아빠 1 (20주년 특별 기념판) 상품 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          </a>
+          <div class="aff-body">
+            <span class="aff-tag">경제 입문서</span>
+            <h3>부자 아빠 가난한 아빠 1 (20주년 특별 기념판)</h3>
+            <p class="wl-fit"><b>이런 분께</b> · 월급 말고 자산·현금흐름 개념을 쉽게 배우고 싶은 분</p>
+            <div class="aff-price"><strong>15,300원</strong></div>
+            <a class="btn btn-sm btn-primary aff-cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9841857250&amp;itemId=29480585426&amp;vendorItemId=91054006924&amp;traceid=V0-153-e4a9bd0d686ad203&amp;requestid=20261225073915147319474540&amp;token=31850C%7CGM&amp;pt=0&amp;slot=5" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a>
+          </div>
+        </article>
+        <article class="aff-card">
+          <a class="aff-thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=6187614393&amp;itemId=12192628756&amp;vendorItemId=79463701028&amp;traceid=V0-153-e603c19e3a566069&amp;requestid=20261225073918362001242677&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=1" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1" aria-hidden="true">
+            <img src="https://ads-partners.coupang.com/image1/XbzgxuL83saMbKRZXTMuW7BVPDaDzRWNPwMrhtO9qqfbuV2A9rjmXBsn7j1Tn_CEfj4ZloBnAwVi_UUA7RRIz9771d9QpWP8c686prGIBTyZsIyWcf1y6X62sJxI1khryHoITUWNyVXVHvz_uMG9FvKlcMfPclN_WrfV_vgn3yKnTBdmGdGuVrJUMX35RRVSpb7jgGGPVbCa0kkLN_x08acYtF1pbPjBZd_ej6vP1FeIDQO_N5c1PkCaM1MT4Yi0gIZzdWvE9IbT_70WGBghamUSeVF6fYlwC5fr0xm_YByEOhKLfhshQRj24CJYs8KvBwRO0eSqvtj1YLtOKgdUCsOihoXQo6iTYo2Y66m5T-IqjXjad-ilYk9nV8XFQHFBAz_vBqNrqQrajt3zX7to11pHggbo4RvOeLoBFmCefgxdcbksFLwuCI7BxzK6kp5XTZe1i8zKPkU4X22ROQG9QFsWXf_rf_sr-91MhCf6xizCpcoLoKp8aUmUZxQuVv5FSuAxhOD_L2kHh5WeFmlWXYPvYPA=" alt="레이어드 머니 돈이 진화한다: 계층 화폐로 살펴본 금 달러 비트코인 디지털 화폐의 미래 상품 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          </a>
+          <div class="aff-body">
+            <span class="aff-tag">비트코인 입문서</span>
+            <h3>레이어드 머니 돈이 진화한다: 계층 화폐로 살펴본 금 달러 비트코인 디지털 화폐의 미래</h3>
+            <p class="wl-fit"><b>이런 분께</b> · 금·달러·비트코인의 차이를 한눈에 보고 싶은 분</p>
+            <div class="aff-price"><strong>14,220원</strong><span class="aff-badge">로켓배송</span></div>
+            <a class="btn btn-sm btn-primary aff-cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=6187614393&amp;itemId=12192628756&amp;vendorItemId=79463701028&amp;traceid=V0-153-e603c19e3a566069&amp;requestid=20261225073918362001242677&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=1" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a>
+          </div>
+        </article>
+        <article class="aff-card">
+          <a class="aff-thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9043829457&amp;itemId=26537274896&amp;vendorItemId=93511288423&amp;traceid=V0-153-45826c81ec42a5ee&amp;requestid=20261224150755235126560178&amp;token=31850C%7CGM&amp;pt=0&amp;slot=1" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1" aria-hidden="true">
+            <img src="https://ads-partners.coupang.com/image1/ahogPdV4M0nVYOwhaihKOT0G21Q81RFLo7plCdKB5XEZYDZpiEGR5Z7YmthBnOBw9mseU0T7eRSQZO4EgNMpdfZ0ZNSYOzWduYKI2fx354L16zHkYYZNwvVSmriwb8AqBlLpdFm6oTIc9gB9ccmkwo1AiW-nDlmW_YHzUFzaq96ttmWTa0p1OWnTgYqPcfoZ1800qrMnj0n-6CrkmrBaIZ5qJPHnVi_D9W5ObBEml57QzTNuyPYS8Kj7y-lM7850WkyflCtcG8koKaQRJf4l6VKUuP4jdr8YOMCxltSIwoYG2JyQB7zcRy0Lhh4TGHPU6_1kMV9ZGN-Alfbkf-jCI4P5cKPKFNf5YOHT28hVhZF7kOZ5Ce3TOmFQKmGDSKXOfw0yvJZhof8QS-l6-AcETtPzX_i1n8BYGJBZM6z4yYS8fQiLpzGlxoyscifoCG_RgnwoGg-3CDpRYLIG4WD2_mUdBoh2KCcF1w0aFYEEIxfQ7QI8E3S3wl1Zt6S0uEH2olCZYAj5Ovvw4GsygMq-eLO9bRLk0Dl_N8N4qe-bx_ye" alt="[제이북스] 달러는 왜 비트코인을 싫어하는가 상품 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          </a>
+          <div class="aff-body">
+            <span class="aff-tag">비트코인 입문서</span>
+            <h3>[제이북스] 달러는 왜 비트코인을 싫어하는가</h3>
+            <p class="wl-fit"><b>이런 분께</b> · 미국 달러 패권과 비트코인의 관계가 궁금한 분</p>
+            <div class="aff-price"><strong>15,300원</strong></div>
+            <a class="btn btn-sm btn-primary aff-cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9043829457&amp;itemId=26537274896&amp;vendorItemId=93511288423&amp;traceid=V0-153-45826c81ec42a5ee&amp;requestid=20261224150755235126560178&amp;token=31850C%7CGM&amp;pt=0&amp;slot=1" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a>
+          </div>
+        </article>
+        <article class="aff-card">
+          <a class="aff-thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=8755224310&amp;itemId=25453577625&amp;vendorItemId=92376247094&amp;traceid=V0-153-c08eed28148e9133&amp;requestid=20261225074136875147297720&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1" aria-hidden="true">
+            <img src="https://ads-partners.coupang.com/image1/kuc3pblgeZt-s5OlklM3rvxjb4-WBNeGULZh6URmIU6E3Lp0DE3wC7bxz60KiO3_M2TeIUc8X72WvM-L9IzolJwxgqujC7eFNUOEFmLc42rA_F-7QhTeNH27m2U0DRIK-PtWGE--58he_rdF6-W7OdWvzZTOTj67v6JiYkbnh2DWl0bpFPfLvgpPjrUwekwlOHZPtnqLvi26kSk-3gglxviZUhJO6ywjDaV1-xcgPispOIVYPh9iA6D-_wtILoAK3rpkYmkktHMJVC1Xx8p0LmbhEasj3RUlhOwMD_CCK9B_R6U1nW_4mGTMexzfFHjH8UhDXqzHULQyFHARAP9yW8fPS-VC2NpnLfutpqSHEJeh4fbGWuQTbWS5gTGIiSbwlsszJGj5n5smw2mV5NCJqYTQnSFo8t28ItRfQLO1yO6uOvrMUaa5u1Cb93Z2DxDPl4QW_3JJvdaK-UctdsIXTra6oFT-YHU43jeh1_mApZm9zXlDOHQAkiuVc9qgOBIzKm_bOyXc8irg51hURWpOGlCsMg==" alt="비트코인 화폐의 미래 상품 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          </a>
+          <div class="aff-body">
+            <span class="aff-tag">비트코인 입문서</span>
+            <h3>비트코인 화폐의 미래</h3>
+            <p class="wl-fit"><b>이런 분께</b> · 왜 비트코인이 화폐 대안인지 깊이 알고 싶은 분</p>
+            <div class="aff-price"><strong>34,200원</strong><span class="aff-badge">로켓배송</span></div>
+            <a class="btn btn-sm btn-primary aff-cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=8755224310&amp;itemId=25453577625&amp;vendorItemId=92376247094&amp;traceid=V0-153-c08eed28148e9133&amp;requestid=20261225074136875147297720&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a>
+          </div>
+        </article>
+        <article class="aff-card">
+          <a class="aff-thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9293182663&amp;itemId=27524626499&amp;vendorItemId=94522945306&amp;traceid=V0-153-e89f1b0e01012d69&amp;requestid=20261225074131971164703353&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=8" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1" aria-hidden="true">
+            <img src="https://ads-partners.coupang.com/image1/l8OjW-5P-dAd9SZWl1sweesBmDp28cegzs96rW3CiPoRk8Wtd4XmHHr8yatoIw0U5sj5pGSHLbR0zYjnELuzWjw4egqgHgO8o7m_JKNfqQ6s1Ek3khkqcM3UaQqNzTGNLkDJQLG69nM0n_hjmkBk1aDSZ1dfa8aPog8diQJ8lX6y7caLSBkcZeLlrTlDZimtGcEGLMYmk6bBJ6dbb01xQvqM5L_zpuGDOMxMFlFPVOCmZlzp5UwDopmy-r5kta5mSh1sCMfPlmzJSlTWPOasptTELEerUHuNi4TMKVLpqgB0WuGdPTt7qaMlSwHA58Bjn1LXf00HORBp4Dcib8tSfZtMkJmC0HwESUaJ_J6SvvvrBzdSqTUPXT3tQVf7RXzJ_swGNl_125culpsI0UHmMgOy60ypumgg4XwgNuh_e407V4XxI8EcUnXsEmyjS4TYvXEoiyElOw06H2cFHTULhGFiHhdXe0kevXHi6PnluxWZL_kYo-DpIsoAfv1TFc5cXsL2HZlrPdhqavXA4gCpBMEEa7OflN2vJlTFKilrPZLeS5pF4FiA9kdHTLjeW2zBBMXmobDNIUpi6WeYENA=" alt="모두를 위한 비트코인 상품 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          </a>
+          <div class="aff-body">
+            <span class="aff-tag">비트코인 입문서</span>
+            <h3>모두를 위한 비트코인</h3>
+            <p class="wl-fit"><b>이런 분께</b> · 어려운 기술 용어 없이 가볍게 시작하고 싶은 분</p>
+            <div class="aff-price"><strong>18,900원</strong><span class="aff-badge">로켓배송</span></div>
+            <a class="btn btn-sm btn-primary aff-cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9293182663&amp;itemId=27524626499&amp;vendorItemId=94522945306&amp;traceid=V0-153-e89f1b0e01012d69&amp;requestid=20261225074131971164703353&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=8" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a>
+          </div>
+        </article>
+      </div>
+
+      <p class="aff-note">
+        가격은 2026-12-25 조회 기준이며 변동될 수 있습니다. 상품 이미지와 정보는 쿠팡 파트너스 API에서 제공받았습니다.
+        이 사이트는 특정 책의 구매를 권유하지 않으며, 구매 결정과 사용 책임은 본인에게 있습니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================ 07 · 걱정과 의문 8가지 ============================ -->
   <section class="section" id="faq">
     <div class="wrap">
       <div class="section-head">
@@ -571,7 +778,7 @@
           </summary>
           <div class="wb-q-body">
             <p><strong>1g 금을 사려고 금괴를 통째로 사지 않는 것과 같습니다.</strong> 비트코인 1개는 <strong>1억 사토시</strong>로 나뉩니다. 거래소는 최소 주문 금액(보통 1,000~5,000원)만 넘으면 소수점 단위로 체결합니다.</p>
-            <p>그래서 월 5만 원, 10만 원처럼 생활비 안에서 적립할 수 있습니다. 위 04 시뮬레이터에서 월 금액을 바꾸면 보유 수량과 평가액이 바로 계산됩니다.</p>
+            <p>그래서 월 5만 원, 10만 원처럼 생활비 안에서 적립할 수 있습니다. ‘시작 가이드’ 탭의 시뮬레이터에서 월 금액을 바꾸면 보유 수량과 평가액이 바로 계산됩니다.</p>
           </div>
         </details>
 
@@ -693,113 +900,20 @@
       </div>
     </div>
   </section>
+  </div>
 
-  <!-- ============================ 06 · 함께 읽으면 좋은 입문서 (쿠팡 파트너스) ============================ -->
-  <section class="section" id="books">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">06 · 함께 읽기</span>
-          <h2>📚 함께 읽으면 좋은 경제·비트코인 입문서</h2>
-          <p>비트코인을 이해하는 데 도움이 되는 경제서와 비트코인 책 7권입니다. <strong>‘이런 분께’</strong> 한 줄 추천으로 골라 보세요. 가격은 <strong>2026-12-25 조회 기준 · 변동 가능</strong>하며, 실제 가격·재고·배송 조건은 쿠팡 페이지가 우선합니다.</p>
-        </div>
-      </div>
-
-      <p class="aff-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-
-      <div class="aff-grid">
-        <article class="aff-card">
-          <a class="aff-thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9700581085&amp;itemId=29018332972&amp;vendorItemId=70806080447&amp;traceid=V0-153-1bd7ccc80b08c8e8&amp;requestid=20261225073913601155012895&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=1" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1" aria-hidden="true">
-            <img src="https://ads-partners.coupang.com/image1/1CzNHeHjVH4usgp01DQt0YjEizWvvqPQHFGzOMdxCmjl7Q8St6CpBIXWKZkcn8HMZkDb98qzR_WtgjiB7bM_FY_5Pw69ijq_z8XeMrwL_AZ0qjEU818qrCDlQf93AweVVMQmZZuPPcU0P0ivKq34KF9R7dTxyVFvpS2BO8-vPnbWqtskfiitzqL4aYR-8A277otRpy-83jFTbHWuc15GsF7yGn9incsGbFAidZ5WQwpg3Q6MgsccjflvnHIJPKy6CIMCo81jmf2B5_KE4QDhouTBaFM3QF2zfqUTWbzNWyjo1Ae4G6qPZK30jWlgOWWWKtzqzz3FDQkjcD33W3j6KHiaTGOM0iss9OIqbfsbd88tZAHavzKN51gTszaeVLJhq4HRsTFqbJ4nqhmgX_0ZyrHe5ihWZzMllnhUXJRE0gOwGZlTx2U8BLoEJxG9LW1R0_SdR-YLX3vNOFs2FtW1R_qpNemSYVUv2mrrzUXpRaCWuaZYHMmuQ62oThTE8ASZmCNOYIDeKG_etw5L5vv8ZUM=" alt="돈의 속성 상품 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          </a>
-          <div class="aff-body">
-            <span class="aff-tag">경제 입문서</span>
-            <h3>돈의 속성</h3>
-            <p class="wl-fit"><b>이런 분께</b> · 돈의 기본 원칙을 처음부터 차근히 잡고 싶은 분</p>
-            <div class="aff-price"><strong>16,020원</strong><span class="aff-badge">로켓배송</span></div>
-            <a class="btn btn-sm btn-primary aff-cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9700581085&amp;itemId=29018332972&amp;vendorItemId=70806080447&amp;traceid=V0-153-1bd7ccc80b08c8e8&amp;requestid=20261225073913601155012895&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=1" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a>
-          </div>
-        </article>
-        <article class="aff-card">
-          <a class="aff-thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9291662112&amp;itemId=27518928715&amp;vendorItemId=94483748867&amp;traceid=V0-153-f040eb3cf8dd1472&amp;requestid=20261225074449666258203052&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=6" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1" aria-hidden="true">
-            <img src="https://ads-partners.coupang.com/image1/WfEsu-RVwX9lrpi7WVZ2TJjp9IT71n-PFnFms7XIIFHYyzrXUX-ZqO3Qq4WqNkUpw9SEng-zyTxclF5jgf_XAVJSfK88FG88389n4RYTdou45T5vwjQ2BT3mY_13H1cyh8CYtEKzbEwk2-W_LLg9dYC344G6vsd_Pt6gedd-p3LJ0rjaC4eh00YHtKdkhb1aUFkyXyeXp-QVV2m8awPjyzHwFP8qTMoCa1a1Qj1Ud9wF7EIPxuG67TW4zYWUZdF62oQZX2APWC5sBkUBrY9o4642kRIprZ1-hIJlrNPph50pbzzHPk79a5lzzmB_KSGlZvOQrOoPULkVLoAMwQcZVg0opKvYSS2PshX6O36hos_YfsPDmyBOUsyc40dcp0kBWJMzvPOKZJVCQS3_TA1Z8Fe9zDiVlW5nvPThrIs1dB5xXKHmdWcYU-aePY39d1BOvQBszsF8gP7ms2QcWDDL9mzyDhJ517adCgPN4A9hc_KHi6Znp83NqbS1eJIrxOLImUA9gQcqZCFyShev1X5uWPFpYcg=" alt="돈의 심리학 50만 부 기념 뉴 에디션 상품 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          </a>
-          <div class="aff-body">
-            <span class="aff-tag">경제 입문서</span>
-            <h3>돈의 심리학 50만 부 기념 뉴 에디션</h3>
-            <p class="wl-fit"><b>이런 분께</b> · 오르내릴 때 흔들리는 투자 멘탈을 다잡고 싶은 분</p>
-            <div class="aff-price"><strong>22,320원</strong><span class="aff-badge">로켓배송</span></div>
-            <a class="btn btn-sm btn-primary aff-cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9291662112&amp;itemId=27518928715&amp;vendorItemId=94483748867&amp;traceid=V0-153-f040eb3cf8dd1472&amp;requestid=20261225074449666258203052&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=6" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a>
-          </div>
-        </article>
-        <article class="aff-card">
-          <a class="aff-thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9841857250&amp;itemId=29480585426&amp;vendorItemId=91054006924&amp;traceid=V0-153-e4a9bd0d686ad203&amp;requestid=20261225073915147319474540&amp;token=31850C%7CGM&amp;pt=0&amp;slot=5" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1" aria-hidden="true">
-            <img src="https://ads-partners.coupang.com/image1/cWn6KzdXjMNuUliDcZ5oDhLm0D_7CAf_hyHx7ffsecW5Y4LHIB2XSANlESQruGmudHY3gly2_WPh8izUfH-L92Ht358aumrUPHZ9Deu9rROMq8bdgtmfr3qXC6-nJNLaIobVGJ8vpJ4ycRDBiuQGOhqirqfR95o_SwZZyTZYI5Ilg9V1EkG1hG6EeSC2sqt_k1SZAZ_eb5zvpYBvM5Nv5oTT2BI47Z0diGOChasT1L0hRc599RxIWaCeFFcqOvf5F9Xw6cVOweo7XkYHqujNu5QUTbwa-j9iZxiYaX0Q5kVmRAW0p5JWAfz3hBmwJy4LQyT50yBHxgsV1WUhOTJrHITjvV1OJktCNLr95_HE9NkMNcyIlEvz8gFJVvJHFMEnRBM02amlzkUxuZ7RcRx4alG8bP227nEcZ45q54RQ4Kvyg3vUmi0Ao3M0ol9hWpdNOpCGWpqjAUPSZPZIIkkaPIXAT_QPpDhiILq6jmQuXZgeyZp97kEBQ68cDS3vEe8mn3gNdIi_zVmKZ8vW7I8_UnaLmhc935xjc_0c2jPvRw==" alt="부자 아빠 가난한 아빠 1 (20주년 특별 기념판) 상품 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          </a>
-          <div class="aff-body">
-            <span class="aff-tag">경제 입문서</span>
-            <h3>부자 아빠 가난한 아빠 1 (20주년 특별 기념판)</h3>
-            <p class="wl-fit"><b>이런 분께</b> · 월급 말고 자산·현금흐름 개념을 쉽게 배우고 싶은 분</p>
-            <div class="aff-price"><strong>15,300원</strong></div>
-            <a class="btn btn-sm btn-primary aff-cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9841857250&amp;itemId=29480585426&amp;vendorItemId=91054006924&amp;traceid=V0-153-e4a9bd0d686ad203&amp;requestid=20261225073915147319474540&amp;token=31850C%7CGM&amp;pt=0&amp;slot=5" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a>
-          </div>
-        </article>
-        <article class="aff-card">
-          <a class="aff-thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=6187614393&amp;itemId=12192628756&amp;vendorItemId=79463701028&amp;traceid=V0-153-e603c19e3a566069&amp;requestid=20261225073918362001242677&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=1" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1" aria-hidden="true">
-            <img src="https://ads-partners.coupang.com/image1/XbzgxuL83saMbKRZXTMuW7BVPDaDzRWNPwMrhtO9qqfbuV2A9rjmXBsn7j1Tn_CEfj4ZloBnAwVi_UUA7RRIz9771d9QpWP8c686prGIBTyZsIyWcf1y6X62sJxI1khryHoITUWNyVXVHvz_uMG9FvKlcMfPclN_WrfV_vgn3yKnTBdmGdGuVrJUMX35RRVSpb7jgGGPVbCa0kkLN_x08acYtF1pbPjBZd_ej6vP1FeIDQO_N5c1PkCaM1MT4Yi0gIZzdWvE9IbT_70WGBghamUSeVF6fYlwC5fr0xm_YByEOhKLfhshQRj24CJYs8KvBwRO0eSqvtj1YLtOKgdUCsOihoXQo6iTYo2Y66m5T-IqjXjad-ilYk9nV8XFQHFBAz_vBqNrqQrajt3zX7to11pHggbo4RvOeLoBFmCefgxdcbksFLwuCI7BxzK6kp5XTZe1i8zKPkU4X22ROQG9QFsWXf_rf_sr-91MhCf6xizCpcoLoKp8aUmUZxQuVv5FSuAxhOD_L2kHh5WeFmlWXYPvYPA=" alt="레이어드 머니 돈이 진화한다: 계층 화폐로 살펴본 금 달러 비트코인 디지털 화폐의 미래 상품 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          </a>
-          <div class="aff-body">
-            <span class="aff-tag">비트코인 입문서</span>
-            <h3>레이어드 머니 돈이 진화한다: 계층 화폐로 살펴본 금 달러 비트코인 디지털 화폐의 미래</h3>
-            <p class="wl-fit"><b>이런 분께</b> · 금·달러·비트코인의 차이를 한눈에 보고 싶은 분</p>
-            <div class="aff-price"><strong>14,220원</strong><span class="aff-badge">로켓배송</span></div>
-            <a class="btn btn-sm btn-primary aff-cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=6187614393&amp;itemId=12192628756&amp;vendorItemId=79463701028&amp;traceid=V0-153-e603c19e3a566069&amp;requestid=20261225073918362001242677&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=1" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a>
-          </div>
-        </article>
-        <article class="aff-card">
-          <a class="aff-thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9043829457&amp;itemId=26537274896&amp;vendorItemId=93511288423&amp;traceid=V0-153-45826c81ec42a5ee&amp;requestid=20261224150755235126560178&amp;token=31850C%7CGM&amp;pt=0&amp;slot=1" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1" aria-hidden="true">
-            <img src="https://ads-partners.coupang.com/image1/ahogPdV4M0nVYOwhaihKOT0G21Q81RFLo7plCdKB5XEZYDZpiEGR5Z7YmthBnOBw9mseU0T7eRSQZO4EgNMpdfZ0ZNSYOzWduYKI2fx354L16zHkYYZNwvVSmriwb8AqBlLpdFm6oTIc9gB9ccmkwo1AiW-nDlmW_YHzUFzaq96ttmWTa0p1OWnTgYqPcfoZ1800qrMnj0n-6CrkmrBaIZ5qJPHnVi_D9W5ObBEml57QzTNuyPYS8Kj7y-lM7850WkyflCtcG8koKaQRJf4l6VKUuP4jdr8YOMCxltSIwoYG2JyQB7zcRy0Lhh4TGHPU6_1kMV9ZGN-Alfbkf-jCI4P5cKPKFNf5YOHT28hVhZF7kOZ5Ce3TOmFQKmGDSKXOfw0yvJZhof8QS-l6-AcETtPzX_i1n8BYGJBZM6z4yYS8fQiLpzGlxoyscifoCG_RgnwoGg-3CDpRYLIG4WD2_mUdBoh2KCcF1w0aFYEEIxfQ7QI8E3S3wl1Zt6S0uEH2olCZYAj5Ovvw4GsygMq-eLO9bRLk0Dl_N8N4qe-bx_ye" alt="[제이북스] 달러는 왜 비트코인을 싫어하는가 상품 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          </a>
-          <div class="aff-body">
-            <span class="aff-tag">비트코인 입문서</span>
-            <h3>[제이북스] 달러는 왜 비트코인을 싫어하는가</h3>
-            <p class="wl-fit"><b>이런 분께</b> · 미국 달러 패권과 비트코인의 관계가 궁금한 분</p>
-            <div class="aff-price"><strong>15,300원</strong></div>
-            <a class="btn btn-sm btn-primary aff-cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9043829457&amp;itemId=26537274896&amp;vendorItemId=93511288423&amp;traceid=V0-153-45826c81ec42a5ee&amp;requestid=20261224150755235126560178&amp;token=31850C%7CGM&amp;pt=0&amp;slot=1" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a>
-          </div>
-        </article>
-        <article class="aff-card">
-          <a class="aff-thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=8755224310&amp;itemId=25453577625&amp;vendorItemId=92376247094&amp;traceid=V0-153-c08eed28148e9133&amp;requestid=20261225074136875147297720&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1" aria-hidden="true">
-            <img src="https://ads-partners.coupang.com/image1/kuc3pblgeZt-s5OlklM3rvxjb4-WBNeGULZh6URmIU6E3Lp0DE3wC7bxz60KiO3_M2TeIUc8X72WvM-L9IzolJwxgqujC7eFNUOEFmLc42rA_F-7QhTeNH27m2U0DRIK-PtWGE--58he_rdF6-W7OdWvzZTOTj67v6JiYkbnh2DWl0bpFPfLvgpPjrUwekwlOHZPtnqLvi26kSk-3gglxviZUhJO6ywjDaV1-xcgPispOIVYPh9iA6D-_wtILoAK3rpkYmkktHMJVC1Xx8p0LmbhEasj3RUlhOwMD_CCK9B_R6U1nW_4mGTMexzfFHjH8UhDXqzHULQyFHARAP9yW8fPS-VC2NpnLfutpqSHEJeh4fbGWuQTbWS5gTGIiSbwlsszJGj5n5smw2mV5NCJqYTQnSFo8t28ItRfQLO1yO6uOvrMUaa5u1Cb93Z2DxDPl4QW_3JJvdaK-UctdsIXTra6oFT-YHU43jeh1_mApZm9zXlDOHQAkiuVc9qgOBIzKm_bOyXc8irg51hURWpOGlCsMg==" alt="비트코인 화폐의 미래 상품 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          </a>
-          <div class="aff-body">
-            <span class="aff-tag">비트코인 입문서</span>
-            <h3>비트코인 화폐의 미래</h3>
-            <p class="wl-fit"><b>이런 분께</b> · 왜 비트코인이 화폐 대안인지 깊이 알고 싶은 분</p>
-            <div class="aff-price"><strong>34,200원</strong><span class="aff-badge">로켓배송</span></div>
-            <a class="btn btn-sm btn-primary aff-cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=8755224310&amp;itemId=25453577625&amp;vendorItemId=92376247094&amp;traceid=V0-153-c08eed28148e9133&amp;requestid=20261225074136875147297720&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a>
-          </div>
-        </article>
-        <article class="aff-card">
-          <a class="aff-thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9293182663&amp;itemId=27524626499&amp;vendorItemId=94522945306&amp;traceid=V0-153-e89f1b0e01012d69&amp;requestid=20261225074131971164703353&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=8" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1" aria-hidden="true">
-            <img src="https://ads-partners.coupang.com/image1/l8OjW-5P-dAd9SZWl1sweesBmDp28cegzs96rW3CiPoRk8Wtd4XmHHr8yatoIw0U5sj5pGSHLbR0zYjnELuzWjw4egqgHgO8o7m_JKNfqQ6s1Ek3khkqcM3UaQqNzTGNLkDJQLG69nM0n_hjmkBk1aDSZ1dfa8aPog8diQJ8lX6y7caLSBkcZeLlrTlDZimtGcEGLMYmk6bBJ6dbb01xQvqM5L_zpuGDOMxMFlFPVOCmZlzp5UwDopmy-r5kta5mSh1sCMfPlmzJSlTWPOasptTELEerUHuNi4TMKVLpqgB0WuGdPTt7qaMlSwHA58Bjn1LXf00HORBp4Dcib8tSfZtMkJmC0HwESUaJ_J6SvvvrBzdSqTUPXT3tQVf7RXzJ_swGNl_125culpsI0UHmMgOy60ypumgg4XwgNuh_e407V4XxI8EcUnXsEmyjS4TYvXEoiyElOw06H2cFHTULhGFiHhdXe0kevXHi6PnluxWZL_kYo-DpIsoAfv1TFc5cXsL2HZlrPdhqavXA4gCpBMEEa7OflN2vJlTFKilrPZLeS5pF4FiA9kdHTLjeW2zBBMXmobDNIUpi6WeYENA=" alt="모두를 위한 비트코인 상품 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          </a>
-          <div class="aff-body">
-            <span class="aff-tag">비트코인 입문서</span>
-            <h3>모두를 위한 비트코인</h3>
-            <p class="wl-fit"><b>이런 분께</b> · 어려운 기술 용어 없이 가볍게 시작하고 싶은 분</p>
-            <div class="aff-price"><strong>18,900원</strong><span class="aff-badge">로켓배송</span></div>
-            <a class="btn btn-sm btn-primary aff-cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9293182663&amp;itemId=27524626499&amp;vendorItemId=94522945306&amp;traceid=V0-153-e89f1b0e01012d69&amp;requestid=20261225074131971164703353&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=8" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a>
-          </div>
-        </article>
-      </div>
-
-      <p class="aff-note">
-        가격은 2026-12-25 조회 기준이며 변동될 수 있습니다. 상품 이미지와 정보는 쿠팡 파트너스 API에서 제공받았습니다.
-        이 사이트는 특정 책의 구매를 권유하지 않으며, 구매 결정과 사용 책임은 본인에게 있습니다.
-      </p>
+  <!-- ============================ 모바일 하단 고정 요약 바 (≤768px) ============================ -->
+  <div class="ux-mbar why-mbar" id="whyMbar" role="region" aria-label="비트코인 입문 요약과 탭 이동">
+    <div class="ux-mbar-sum">
+      <strong>발행 상한 2,100만 개</strong>
+      <span>4년마다 반감기 · 중앙 통제 없음</span>
     </div>
-  </section>
+    <div class="ux-mbar-tabs" role="group" aria-label="탭 이동">
+      <button type="button" class="ux-mbar-tab is-active" data-ux-tab="why" aria-pressed="true">원리</button>
+      <button type="button" class="ux-mbar-tab" data-ux-tab="start" aria-pressed="false">시작</button>
+      <button type="button" class="ux-mbar-tab" data-ux-tab="books" aria-pressed="false">도서</button>
+    </div>
+  </div>
 
   <div class="wrap">
     <div class="ad-slot" aria-hidden="true"></div>
@@ -865,5 +979,6 @@
 <script src="assets/js/analytics.js" defer></script>
 <script src="assets/js/fx.js" defer></script>
 <script src="assets/js/why-bitcoin.js" defer></script>
+<script src="assets/js/ux-tabs.js" defer></script>
 </body>
 </html>

@@ -485,6 +485,65 @@
     setText("altKpiDom", isNum(dom) ? dom.toFixed(1) + "%" : "—");
     setText("altKpiDomSub", STR.domHigh);
     setText("altDomValue", isNum(dom) ? dom.toFixed(2) + "%" : "—");
+    renderHero(list, vals.length, up, med, dom);
+  }
+
+  /* ---------------- 히어로 · 알트 시즌 신호등 (2026-12-28) ----------------
+     한국어 페이지(altcoins.html)에만 있는 히어로 요소를 채운다. 다른 언어 페이지는
+     해당 id 가 없으므로 setText 가 조용히 지나간다. */
+  var SEASON_TXT = {
+    alt: { label: "알트 강세", cls: "is-green", note: "자금이 알트코인으로 퍼지는 구간입니다. 도미넌스가 꺾이고 상승 종목이 늘고 있습니다." },
+    mix: { label: "혼조 · 순환매", cls: "is-yellow", note: "방향이 엇갈리는 구간입니다. 도미넌스와 상승 종목 수를 함께 보세요." },
+    btc: { label: "비트코인 우위", cls: "is-red", note: "자금이 비트코인에 머무는 구간입니다. 도미넌스가 높으면 알트코인은 함께 밀리기 쉽습니다." }
+  };
+
+  /* 비트사이클 자체 기준(참고용):
+     BTC 도미넌스(50% 아래 +2 · 52% 미만 +1) + 10일 상승 비율(65% 이상 +2 · 45% 이상 +1)
+     합계 4 이상 = 알트 강세 · 2 이상 = 혼조 · 그 아래 = 비트코인 우위 */
+  function seasonInfo(dom, up, total, med) {
+    var breadth = total ? (up / total) * 100 : 0;
+    var score = 0;
+    if (isNum(dom)) score += dom < 50 ? 2 : dom < 52 ? 1 : 0;
+    score += breadth >= 65 ? 2 : breadth >= 45 ? 1 : 0;
+    return { key: score >= 4 ? "alt" : score >= 2 ? "mix" : "btc", score: score, breadth: breadth, up: up, total: total, med: med, dom: dom };
+  }
+
+  function renderHero(list, total, up, med, dom) {
+    var info = seasonInfo(dom, up, total, med);
+    var t = SEASON_TXT[info.key];
+    var domTxt = isNum(dom) ? dom.toFixed(1) + "%" : "—";
+
+    var sig = $("altHeroSignal");
+    if (sig) { sig.className = "alt-signal " + t.cls; sig.textContent = t.label; }
+    setText("altHeroSignalSub", total ? (total + "개 중 " + up + "개 상승 · 10일 중간값 " + fmtPct(med)) : "");
+    setText("altHeroNote", t.note);
+
+    var lights = document.querySelectorAll("[data-season]");
+    for (var i = 0; i < lights.length; i++) {
+      lights[i].classList.toggle("is-on", lights[i].getAttribute("data-season") === info.key);
+    }
+    setText("altSeasonLabel", "지금은 " + t.label + " 구간");
+    setText("altSeasonNote", t.note);
+    setText("altSeasonInputs", "BTC 도미넌스 " + domTxt + " · 10일 상승 " + up + "/" + total +
+      " (" + Math.round(info.breadth) + "%) · 10일 중간값 " + fmtPct(med));
+
+    setText("altMbarDom", "BTC 도미넌스 " + domTxt);
+    setText("altMbarState", t.label + " · 중간값 " + fmtPct(med));
+
+    var host = $("altHeroTop");
+    if (host) {
+      var html = "";
+      for (var k = 0; k < list.length && k < 3; k++) {
+        var c = list[k];
+        html += '<div class="alt-htop-row">' +
+          '<span class="alt-htop-rank">' + (k + 1) + "</span>" +
+          '<span class="alt-htop-id"><b>' + esc(c.sym) + "</b><span>" + esc(c.name) + " · " + esc(c.label) + "</span></span>" +
+          '<span class="alt-htop-price">' + money(c.price, false) + "</span>" +
+          '<span class="alt-htop-chg ' + cls(c.ch10) + '">' + fmtPct(c.ch10) + "<small>10일</small></span>" +
+        "</div>";
+      }
+      host.innerHTML = html;
+    }
   }
 
   function setText(id, t) {
