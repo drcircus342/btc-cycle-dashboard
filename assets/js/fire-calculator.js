@@ -9,6 +9,8 @@
       · 상장한 지 선택 기간보다 짧은 종목은 가격을 지어내지 않고, 실제 첫 거래일부터 편입하고
         그 전 기간은 현금(수익률 0%)으로 계산한다. 화면에 안내 배지·공통 가능 기간을 표시한다.
    5) 원클릭 프리셋 4종(안정형·균형형·고현금흐름형·AI 추천) — AI 추천은 참고용 데이터 조합
+   6) 01 요약에 '내 포트폴리오 장단점 분석 & 제언' — 선택 상품·비중·계좌·목돈·백테스트를
+      실제로 계산해 성향 배지·지표와 장점·단점·제언 문장을 실시간 갱신 (2026-12-28)
    외부 라이브러리 없이 동작합니다. 세율·분배율 연장은 모두 가정값입니다.
    ========================================================================== */
 (function () {
@@ -1004,6 +1006,321 @@
     syncPicked(c);
     syncCards();
     updateBacktest();
+    renderProsCons(c);
+  }
+
+  /* ======================================================================
+     01 요약 · 내 포트폴리오 장단점 분석 & 제언 (2026-12-28)
+     선택한 상품·비중·계좌·목돈·목표와 최근 백테스트(lastBt)를 실제로 계산해
+     장점 2~3 · 단점 2~3 · 제언 2개를 문장으로 만들고, 성향 배지·지표를 갱신한다.
+     투자 권유가 아닌 수치 기반 참고용 분석이다.
+     ====================================================================== */
+  function pctClean(v) {
+    var n = Math.round(v * 10) / 10;
+    return (Math.abs(n - Math.round(n)) < 0.05 ? String(Math.round(n)) : n.toFixed(1)) + "%";
+  }
+  function pcB(t) { return "<b>" + t + "</b>"; }
+
+  function portfolioStats(c) {
+    var s = {
+      ok: false, n: 0, dollar: 0, krw: 0, cash: 0, cc: 0, krcc: 0, uscc: 0,
+      krhd: 0, ushd: 0, dividend: 0, monthly: 0, fee: null, maxItem: null,
+      topCat: null, topCatShare: 0, catsUsed: 0, yield: 0
+    };
+    if (!c || !c.items.length || !(c.sumW > 0)) return s;
+    var feeSum = 0, feeW = 0, byCat = {}, catOrder = [];
+    for (var i = 0; i < c.items.length; i++) {
+      var a = c.items[i];
+      if (!(a.eff > 0)) continue;
+      s.n++;
+      var it = a.item;
+      if (it.currency === "USD") s.dollar += a.eff; else s.krw += a.eff;
+      if (a.cat === "cash") s.cash += a.eff;
+      if (a.cat === "krcc") { s.krcc += a.eff; s.cc += a.eff; }
+      if (a.cat === "uscc") { s.uscc += a.eff; s.cc += a.eff; }
+      if (a.cat === "krhd") { s.krhd += a.eff; s.dividend += a.eff; }
+      if (a.cat === "ushd") { s.ushd += a.eff; s.dividend += a.eff; }
+      if (it.freq === "월배당") s.monthly += a.eff;
+      var feeStr = String(it.fee == null ? "" : it.fee);
+      if (feeStr.indexOf("%") >= 0) {
+        var f = parseFloat(feeStr);
+        if (isFinite(f)) { feeSum += a.eff * f; feeW += a.eff; }
+      }
+      if (!s.maxItem || a.eff > s.maxItem.eff) s.maxItem = a;
+      if (!has(byCat, a.cat)) { byCat[a.cat] = 0; catOrder.push(a.cat); }
+      byCat[a.cat] += a.eff;
+    }
+    if (!s.n) return s;
+    s.ok = true;
+    s.catsUsed = catOrder.length;
+    for (var k = 0; k < catOrder.length; k++) {
+      if (byCat[catOrder[k]] > s.topCatShare) { s.topCatShare = byCat[catOrder[k]]; s.topCat = catOrder[k]; }
+    }
+    s.fee = feeW > 0 ? feeSum / feeW : null;
+    s.yield = c.weightedYield || 0;
+    return s;
+  }
+
+  function styleBadge(s) {
+    if (!s.ok) return { key: "none", label: "—" };
+    if (s.cash >= 40) return { key: "ultra", label: "초안정형" };
+    if (s.cc >= 40 || s.yield >= 8) return { key: "income", label: "현금흐름형" };
+    if (s.cc <= 10 && s.dividend >= 60) return { key: "growth", label: "성장·배당형" };
+    if (s.cc <= 20 && s.dividend >= 50 && s.cash >= 15) return { key: "steady", label: "안정·배당형" };
+    return { key: "balanced", label: "균형형" };
+  }
+
+  function renderProsCons(c) {
+    var box = $("firePcCard");
+    if (!box) return;
+    var s = portfolioStats(c);
+    var badge = $("fireStyleBadge");
+    var metrics = $("fireStyleMetrics");
+    var prosEl = $("firePcPros"), consEl = $("firePcCons"), tipsEl = $("firePcTips");
+    var bt = lastBt;
+    var pLabel = PERIOD_LABEL[state.period] || "최근 1년";
+    var pWord = periodWord(state.period);
+
+    // 선택한 상품이 없거나 비중 합계가 0%일 때
+    if (!s.ok) {
+      var why = (c && c.items.length) ? "비중 합계가 0%예요 — 2번에서 상품 비중을 올려 주면 바로 분석해 드려요."
+        : "2번 포트폴리오에서 상품을 고르고 비중을 정하면 장점·단점·제언이 여기에 바로 표시됩니다.";
+      if (badge) { badge.textContent = "—"; badge.className = "fire-pc-badge is-none"; }
+      if (metrics) metrics.innerHTML = '<span class="fire-pc-chip">' + esc(why) + '</span>';
+      var emptyLi = '<li class="fire-pc-empty">' + esc(why) + '</li>';
+      if (prosEl) prosEl.innerHTML = emptyLi;
+      if (consEl) consEl.innerHTML = emptyLi;
+      if (tipsEl) tipsEl.innerHTML = emptyLi;
+      return;
+    }
+
+    var bd = styleBadge(s);
+    if (badge) {
+      badge.textContent = bd.label;
+      badge.className = "fire-pc-badge is-" + bd.key;
+      badge.title = "선택한 포트폴리오의 비중 구조(안전자산·커버드콜·배당주)로 분류한 성향";
+    }
+
+    var topTick = s.maxItem ? (s.maxItem.item.ticker || s.maxItem.name) : "—";
+    var topNameEsc = esc(topTick);
+    var annualMan = eokman(c.annualGross);
+    var overLimit = c.annualGross > COMP_TAX_LIMIT;
+    var cross = financeTaxCrossover();
+    var isaComp = state.isaType === 400 ? c.comp.isa400 : c.comp.isa200;
+    var genComp = c.comp.general;
+
+    // ---- 한눈에 보는 지표 1줄 ----
+    var chips = [];
+    chips.push('<span class="fire-pc-chip">환율 노출 <strong>달러 ' + pctClean(s.dollar) + ' / 원화 ' + pctClean(s.krw) + '</strong></span>');
+    chips.push('<span class="fire-pc-chip">안전자산 <strong>' + pctClean(s.cash) + '</strong></span>');
+    chips.push('<span class="fire-pc-chip">상위 1종목 <strong>' + topNameEsc + ' ' + pctClean(s.maxItem.eff) + '</strong></span>');
+    if (s.fee != null) chips.push('<span class="fire-pc-chip">가중 총보수 <strong>' + s.fee.toFixed(2) + '%</strong></span>');
+    if (bt && bt.totalRetPct != null) chips.push('<span class="fire-pc-chip">' + pLabel + ' 백테스트 <strong>' + pctStr(bt.totalRetPct, 1) + '</strong></span>');
+    if (metrics) {
+      var mHtml = chips.join("");
+      if (bt && bt.lateListed && bt.lateListed.length) {
+        var ln = [];
+        for (var t0 = 0; t0 < bt.lateListed.length && t0 < 3; t0++) ln.push(esc(bt.lateListed[t0].ticker));
+        mHtml += '<span class="fire-pc-note">※ 상장 전 기간이 있는 ' + bt.lateListed.length + '종목(' + ln.join("·") + (bt.lateListed.length > 3 ? " 외 " + (bt.lateListed.length - 3) + "종목" : "") + ')은 실제 상장일부터 편입해 그 전 구간을 현금(0%)으로 계산했어요.</span>';
+      }
+      metrics.innerHTML = mHtml;
+    }
+
+    // ---- 👍 장점 ----
+    var pros = [];
+    function addPro(score, html) { pros.push({ s: score, html: html }); }
+    if (s.yield >= 5) {
+      addPro(80 + Math.min(s.yield, 14), "<strong>현금흐름이 커요</strong> — 최근 1년 분배율 가중평균 " + pcB(s.yield.toFixed(2) + "%") + ", 지금 목돈 " + pcB(eokman(c.principalWon)) + "이면 세후 월 " + pcB(manWon1(c.monthlyNet)) + "이 들어와요.");
+    } else if (s.yield >= 3) {
+      addPro(56, "<strong>적당한 현금흐름</strong> — 가중 분배율 " + pcB(s.yield.toFixed(2) + "%") + "로 세후 월 " + pcB(manWon1(c.monthlyNet)) + "이 들어와요.");
+    }
+    if (s.dollar >= 30 && s.dollar <= 70) {
+      addPro(76, "<strong>달러·원화 균형</strong> — 달러 " + pcB(pctClean(s.dollar)) + " / 원화 " + pcB(pctClean(s.krw)) + "로 나뉘어 환율 변동을 한쪽으로만 받지 않아요.");
+    } else if (s.dollar > 70) {
+      addPro(52, "<strong>달러 자산 중심</strong> — 달러 " + pcB(pctClean(s.dollar)) + "로 해외 우량자산과 환율 효과를 함께 담았어요.");
+    } else if (s.dollar >= 10) {
+      addPro(58, "<strong>원화 중심에 달러 보탬</strong> — 달러 " + pcB(pctClean(s.dollar)) + "를 섞어 원화만 담는 것보다 분산됐어요.");
+    }
+    if (s.cash >= 10) {
+      addPro(72, "<strong>하락장 버팀목</strong> — 단기 안전자산 " + pcB(pctClean(s.cash)) + "를 담아 시장이 빠질 때 현금흐름이 덜 흔들려요.");
+    }
+    if (s.fee != null && s.fee <= 0.25) {
+      addPro(68, "<strong>보수가 낮아요</strong> — 가중평균 총보수 " + pcB(s.fee.toFixed(2) + "%") + "로 장기 보유 비용 부담이 적어요.");
+    }
+    if (s.dividend >= 30) {
+      addPro(62, "<strong>배당주 축이 있어요</strong> — 배당주(배당성장·고배당) " + pcB(pctClean(s.dividend)) + "가 배당 성장과 주가 상승 여력을 맡아요.");
+    }
+    if (s.monthly >= 60) {
+      addPro(64, "<strong>월배당 비중이 높아요</strong> — 자산의 " + pcB(pctClean(s.monthly)) + "가 매월 분배해 생활비 계획을 세우기 쉬워요.");
+    }
+    if (s.n >= 4 && s.maxItem.eff <= 30) {
+      addPro(60, "<strong>고르게 분산</strong> — " + pcB(s.n + "개 상품") + ", 상위 1종목 " + pcB(topNameEsc + " " + pctClean(s.maxItem.eff)) + "로 한 종목 쏠림이 작아요.");
+    }
+    if (state.account === "pension") {
+      addPro(66, "<strong>연금 계좌 절세</strong> — 수령 시 연금소득세 " + pcB(state.pensionRate + "%") + "만 떼, 일반계좌(15.4%)보다 세후 금액이 커요.");
+    } else if (state.account === "isa") {
+      addPro(66, "<strong>ISA 절세</strong> — 비과세 " + pcB(state.isaType + "만 원") + " + 초과분 9.9% 분리과세로 일반계좌(15.4%)보다 세후 금액이 커요.");
+    }
+    if (c.rate >= 100) {
+      addPro(88, "<strong>목표 달성</strong> — 세후 월 " + pcB(manWon1(c.monthlyNet)) + "으로 목표 " + pcB(state.goal.toLocaleString("ko-KR") + "만 원") + "을 채우고 월 " + pcB(manWon1(c.monthlyNet - c.goalWon)) + "이 남아요.");
+    } else if (c.rate >= 70) {
+      addPro(55, "<strong>목표에 가까워요</strong> — FIRE 달성률 " + pcB(c.rate.toFixed(1) + "%") + "로 목표의 대부분을 채웠어요.");
+    }
+    if (bt && bt.totalRetPct > 0) {
+      addPro(50 + Math.min(bt.totalRetPct, 40) * 0.5, "<strong>" + pLabel + " 백테스트 " + pctStr(bt.totalRetPct, 1) + "</strong> — 그동안 받은 분배금(세전 " + pcB(manWon1(bt.totalDivGross)) + ")까지 더한 총수익률이 플러스예요.");
+    }
+    if (s.n <= 2) {
+      addPro(25, "<strong>관리가 단순해요</strong> — 상품 " + pcB(s.n + "개") + "로 비중 조절과 세금 기록이 쉬워요.");
+    }
+
+    // ---- ⚠️ 단점 ----
+    var cons = [];
+    function addCon(score, html) { cons.push({ s: score, html: html }); }
+    if (state.account === "general") {
+      if (c.annualGross > cross) {
+        addCon(98, "<strong>종합과세·건보료 부담</strong> — 일반계좌 연 금융소득이 " + pcB(annualMan) + "으로 2,000만 원과 8,120만 원을 모두 넘어요. 다른 소득이 없어도 5월에 추가 세금이 생기고, 건강보험 피부양자 자격도 잃을 수 있어요.");
+      } else if (overLimit) {
+        addCon(92, "<strong>종합과세·건보료 경계</strong> — 일반계좌 연 금융소득이 " + pcB(annualMan) + "으로 2,000만 원을 넘어요. 다른 소득이 없으면 추가 세금은 8,120만 원까지 0원이지만, 건강보험 피부양자 자격이 흔들릴 수 있어요.");
+      } else if (c.annualGross >= 17000000) {
+        addCon(58, "<strong>2,000만 원 문턱 임박</strong> — 연 금융소득이 " + pcB(annualMan) + "으로 2,000만 원의 " + pcB(Math.round(c.annualGross / COMP_TAX_LIMIT * 100) + "%") + "예요. 목돈을 조금만 늘려도 종합과세·건보료 대상이 돼요.");
+      }
+    }
+    if (state.account === "pension" && c.annualGross > 15000000) {
+      addCon(72, "<strong>연금 수령 1,500만 원 초과</strong> — 수령 기준 연 " + pcB(annualMan) + "이면 사적연금 종합과세(6~45%) 대상이 될 수 있어요.");
+    }
+    if (s.cc >= 50) {
+      addCon(88, "<strong>커버드콜 쏠림</strong> — 비중이 " + pcB(pctClean(s.cc)) + "로 높아요. 상승장에서 오름폭을 다 누리지 못하고, 분배금 일부가 원금·옵션 프리미엄 성격이라 원금이 줄어들 수 있어요.");
+    } else if (s.cc >= 25) {
+      addCon(64, "<strong>커버드콜 " + pctClean(s.cc) + "</strong> — 커버드콜은 시장이 크게 오를 때 상승분을 다 누리지 못하고, 분배금 일부가 원금에서 나올 수 있어요.");
+    }
+    if (s.n === 1) {
+      addCon(84, "<strong>분산 부족</strong> — 상품이 " + pcB(topNameEsc) + " 1개뿐이라 그 상품의 분배금·주가에 통째로 달려 있어요.");
+    } else if (s.maxItem.eff >= 35) {
+      addCon(80, "<strong>1종목 쏠림</strong> — " + pcB(topNameEsc + " " + pctClean(s.maxItem.eff)) + "로 상위 1종목 비중이 높아요. 그 상품이 부진하면 전체 현금흐름이 흔들려요.");
+    } else if (s.maxItem.eff >= 28) {
+      addCon(46, "<strong>상위 1종목 " + topNameEsc + " " + pctClean(s.maxItem.eff) + "</strong> — 한 종목 비중이 30%에 가까워요.");
+    }
+    if (s.topCatShare >= 60 && s.catsUsed > 1) {
+      addCon(74, "<strong>한 분류에 몰림</strong> — " + pcB(esc((CAT_BY_ID[s.topCat] || {}).name || s.topCat)) + " 한 분류에 " + pcB(pctClean(s.topCatShare)) + "가 모여 있어요.");
+    }
+    if (s.dollar >= 70) {
+      addCon(72, "<strong>환율 쏠림</strong> — 달러 자산이 " + pcB(pctClean(s.dollar)) + "로 높아 원/달러 환율이 내리면 원화 수령액이 그대로 줄어요(현재 " + pcB(comma(DATA.fx.usdkrw) + "원") + ").");
+    } else if (s.dollar <= 10) {
+      addCon(68, "<strong>달러 분산이 거의 없어요</strong> — 달러 자산이 " + pcB(pctClean(s.dollar)) + "라 달러 강세·해외 자산 효과를 거의 못 받아요.");
+    }
+    if (c.rate < 100) {
+      addCon(c.rate < 50 ? 84 : 78, "<strong>목표까지 부족</strong> — FIRE 달성률 " + pcB(c.rate.toFixed(1) + "%") + "로 세후 월 " + pcB(manWon1(c.goalWon - c.monthlyNet)) + "이 부족해요. 같은 조합으로 목표를 채우려면 목돈이 " + pcB(eokman(c.needPrincipal - c.principalWon)) + " 더 있어야 해요.");
+    }
+    if (bt && bt.priceOnlyPct <= -3) {
+      addCon(80, "<strong>가격은 내렸어요</strong> — " + pLabel + " 가격만 보면 " + pcB(pctStr(bt.priceOnlyPct, 1)) + "(분배금 제외)예요. 분배금을 다 받아도 원금 평가액은 줄어든 상태예요.");
+    }
+    if (s.fee != null && s.fee >= 0.5) {
+      addCon(66, "<strong>보수가 높은 편</strong> — 가중평균 총보수 " + pcB(s.fee.toFixed(2) + "%") + "로 수익과 상관없이 매년 빠져나가요.");
+    }
+    if (s.monthly < 50) {
+      addCon(67, "<strong>분배가 들쭉날쭉</strong> — 월배당 비중이 " + pcB(pctClean(s.monthly)) + "뿐이라 분배가 없는 달이 생겨 매달 같은 금액이 들어오지 않아요.");
+    }
+    if (s.cash <= 0) {
+      addCon(56, "<strong>안전자산 없음</strong> — 현금성 자산 없이 주식·커버드콜 " + pcB(pctClean(100 - s.cash)) + "라 하락장에서 버팀목이 없어요.");
+    } else if (s.cash >= 40) {
+      addCon(58, "<strong>수익률이 낮은 안전자산이 많아요</strong> — 안전자산 " + pcB(pctClean(s.cash)) + "는 금리가 내리면 분배율도 따라 내려가요.");
+    } else if (s.cash >= 20) {
+      addCon(42, "<strong>안전자산 " + pctClean(s.cash) + "</strong> — 금리가 내리면 분배율이 따라 내려가 상승장 수익이 제한될 수 있어요.");
+    }
+    if (s.yield >= 10) {
+      addCon(62, "<strong>분배율 " + s.yield.toFixed(1) + "%의 지속 여부</strong> — 옵션 프리미엄·원금 반환이 섞일 수 있어 최근 1년 분배율이 계속 이어진다고 보기 어려워요.");
+    }
+    if (bt && bt.lateListed && bt.lateListed.length) {
+      var ll = [];
+      for (var t1 = 0; t1 < bt.lateListed.length && t1 < 3; t1++) ll.push(esc(bt.lateListed[t1].ticker));
+      var llTxt = ll.join("·") + (bt.lateListed.length > 3 ? " 외 " + (bt.lateListed.length - 3) + "종목" : "");
+      addCon(45, "<strong>" + pWord + " 백테스트 한계</strong> — 상장 전 기간이 있는 " + pcB(bt.lateListed.length + "종목(" + llTxt + ")") + "은 " + pWord + " 전에 상장돼, 상장 전 구간을 현금(0%)으로 계산했어요(실제 상장일부터 편입).");
+    }
+    if (state.account === "pension") addCon(50, "<strong>연금 인출 제약</strong> — 55세 전 인출은 세금 부담이 커서 당장 쓸 돈은 따로 두는 게 좋아요.");
+    if (state.account === "isa") addCon(40, "<strong>ISA 의무 기간</strong> — 3년 만기 전 중도 해지하면 세제 혜택이 줄어들 수 있어요.");
+    if (cons.length < 2) addCon(20, "<strong>시장 변동</strong> — 주식·커버드콜 " + pcB(pctClean(100 - s.cash)) + "는 시장이 내리면 평가액이 함께 줄어요.");
+    if (cons.length < 2) addCon(15, "<strong>분배금은 약속이 아니에요</strong> — 분배금이 줄거나 멈추면 세후 월 " + pcB(manWon1(c.monthlyNet)) + "도 함께 줄어요.");
+
+    // ---- 💡 피드백 · 제언 ----
+    var tips = [];
+    function addTip(score, html) { tips.push({ s: score, html: html }); }
+    var isaGain = isaComp - genComp, penGain = c.comp.pension - genComp;
+    if (state.account === "general") {
+      if (c.annualGross > cross) {
+        addTip(96, "<strong>ISA·연금저축으로 먼저 옮겨 보세요</strong> — 연금계좌에서 받으면 금융소득 합산과 건보료 부담을 크게 줄일 수 있어요. 같은 조건에서 ISA 세후 월 " + pcB(manWon1(isaComp)) + ", 연금저축(" + state.pensionRate + "%) " + pcB(manWon1(c.comp.pension)) + "이에요.");
+      } else if (overLimit) {
+        addTip(94, "<strong>ISA·연금저축으로 옮겨 담아 보세요</strong> — 같은 조건에서 ISA 세후 월 " + pcB(manWon1(isaComp)) + ", 연금저축(" + state.pensionRate + "%) " + pcB(manWon1(c.comp.pension)) + "으로 일반계좌(" + pcB(manWon1(genComp)) + ")보다 각각 " + pcB(manWon1(isaGain)) + "·" + pcB(manWon1(penGain)) + " 많아요.");
+      } else if (c.annualGross >= 17000000) {
+        addTip(74, "<strong>2,000만 원 문턱이 가까워요</strong> — 목돈을 늘릴 때는 ISA·연금저축에 먼저 담아 금융소득 합산을 피해 보세요. 같은 조건 ISA 세후 월 " + pcB(manWon1(isaComp)) + "으로 일반계좌(" + pcB(manWon1(genComp)) + ")보다 " + pcB(manWon1(isaGain)) + " 많아요.");
+      } else if (isaGain > 1000) {
+        addTip(56, "<strong>계좌를 나눠 보세요</strong> — 같은 조합이면 ISA 세후 월 " + pcB(manWon1(isaComp)) + ", 연금저축(" + state.pensionRate + "%) " + pcB(manWon1(c.comp.pension)) + "으로 일반계좌(" + pcB(manWon1(genComp)) + ")보다 ISA는 " + pcB(manWon1(isaGain)) + ", 연금저축은 " + pcB(manWon1(penGain)) + " 많아요.");
+      }
+    }
+    if (s.cc >= 50) {
+      addTip(86, "<strong>배당성장 ETF를 20~30% 섞어 보세요</strong> — 커버드콜 비중이 " + pcB(pctClean(s.cc)) + "로 높으니 SCHD·VIG 같은 배당성장 ETF로 원금 성장을 지켜 보세요.");
+    } else if (s.cc >= 20 && s.ushd < 20) {
+      addTip(68, "<strong>배당성장 축을 보태 보세요</strong> — 커버드콜 " + pcB(pctClean(s.cc)) + "는 상승 여력이 제한돼요. SCHD·VIG 같은 배당성장 ETF를 20~30% 넣으면 성장 축이 생겨요.");
+    }
+    if (s.cash < 10) {
+      addTip(82, "<strong>단기 안전자산을 10~20% 넣어 보세요</strong> — SGOV·CD금리 ETF를 담으면 하락장에서 버팀목이 돼요.");
+    } else if (s.cash > 35) {
+      addTip(75, "<strong>안전자산을 일부 덜어 보세요</strong> — " + pctClean(s.cash) + "가 안전자산이라 현금흐름이 작아요. 일부를 커버드콜·배당주로 옮기면 세후 월이 늘어요.");
+    }
+    if (s.maxItem.eff >= 35 && s.n > 1) {
+      addTip(76, "<strong>1종목 비중을 25~30% 이하로</strong> — " + pcB(topNameEsc + " " + pctClean(s.maxItem.eff)) + "로 쏠려 있어요. 나눠 담으면 한 상품 부진을 덜 받아요.");
+    }
+    if (s.n <= 2) {
+      addTip(72, "<strong>상품을 3~5개로 나눠 보세요</strong> — 지금은 " + pcB(s.n + "개") + "뿐이라 한 상품에 통째로 달려 있어요.");
+    }
+    if (s.dollar >= 70) {
+      addTip(72, "<strong>원화 파킹형 ETF를 10~20% 섞어 보세요</strong> — 달러가 " + pcB(pctClean(s.dollar)) + "로 높아 환율이 내릴 때 원화 수령액이 줄어요.");
+    } else if (s.dollar <= 10) {
+      addTip(70, "<strong>달러 자산을 20~30% 섞어 보세요</strong> — SGOV·미국 배당성장 ETF로 담으면 달러 분산이 생겨요.");
+    }
+    if (c.rate < 100 && s.yield > 0) {
+      var needYield = neededGross(state.account, state.pensionRate, state.isaType, c.goalWon * 12) / c.principalWon * 100;
+      addTip(c.rate < 50 ? 86 : 80, "<strong>목표까지 세후 월 " + manWon1(c.goalWon - c.monthlyNet) + " 부족</strong> — 같은 목돈이면 가중 분배율이 " + pcB(needYield.toFixed(2) + "%") + "는 돼야 해요. 목돈을 " + pcB(eokman(c.needPrincipal - c.principalWon)) + " 늘리거나 커버드콜 비중을 조금 높여 보세요.");
+    } else if (c.rate >= 100) {
+      addTip(74, "<strong>남는 현금흐름은 재투자로</strong> — 목표를 넘는 세후 월 " + pcB(manWon1(c.monthlyNet - c.goalWon)) + "을 배당 재투자(DRIP)로 돌리면 원금이 더 빨리 늘어요.");
+    }
+    if (s.monthly < 50) {
+      addTip(69, "<strong>월배당을 섞어 보세요</strong> — 월배당 비중이 " + pcB(pctClean(s.monthly)) + "뿐이라 분배가 없는 달이 생겨요. 분배월이 다른 상품을 더하면 매달 현금이 고르게 들어와요.");
+    }
+    if (s.fee != null && s.fee >= 0.5) {
+      addTip(70, "<strong>보수가 낮은 대안과 비교해 보세요</strong> — 평균 총보수 " + pcB(s.fee.toFixed(2) + "%") + "로 높아요. 441640(0.19%)·SCHD(0.06%) 같은 대안이 있어요.");
+    }
+    if (s.yield >= 10) {
+      addTip(64, "<strong>분배금이 유지되는지 매달 확인하세요</strong> — 분배율 " + pcB(s.yield.toFixed(1) + "%") + "가 줄면 세후 월 현금흐름도 함께 줄어요.");
+    }
+    if (bt && bt.priceOnlyPct <= -3) {
+      addTip(78, "<strong>원금(NAV) 흐름을 함께 확인하세요</strong> — " + pLabel + " 가격이 " + pcB(pctStr(bt.priceOnlyPct, 1)) + " 내려 고분배가 원금을 깎고 있지 않은지 봐야 해요.");
+    }
+    if (bt && bt.lateListed && bt.lateListed.length) {
+      addTip(46, "<strong>기간을 바꿔 비교해 보세요</strong> — " + pWord + " 백테스트엔 상장 전 기간이 현금(0%)으로 들어 있어요. 1년·2년 결과와 함께 보세요.");
+    }
+    if (state.account === "pension") {
+      addTip(52, "<strong>연 1,500만 원 이하로 인출 계획</strong> — 연금 수령액이 1,500만 원을 넘으면 종합과세로 세금이 올라갈 수 있어요.");
+    }
+    if (state.account === "isa") {
+      addTip(44, "<strong>급한 생활비는 일반계좌에 따로</strong> — ISA는 3년 만기라 중도 해지하면 혜택이 줄어요.");
+    }
+    if (!tips.length) addTip(10, "<strong>분배금은 약속이 아니에요</strong> — 지난달 분배금과 비교하며 분배율이 유지되는지 확인해 보세요.");
+
+    function top(list, n) {
+      return list.slice().sort(function (x, y) { return y.s - x.s; }).slice(0, n);
+    }
+    function toHtml(list) {
+      var h = [];
+      for (var i = 0; i < list.length; i++) h.push("<li>" + list[i].html + "</li>");
+      return h.join("");
+    }
+    var proOut = top(pros, 3), conOut = top(cons, 3), tipOut = top(tips, 2);
+    if (proOut.length < 2) {
+      proOut.push({ html: "<strong>현재 조합</strong> — " + pcB(s.n + "개 상품") + ", 가중 분배율 " + pcB(s.yield.toFixed(2) + "%") + ", 세후 월 " + pcB(manWon1(c.monthlyNet)) + "예요." });
+    }
+    if (prosEl) prosEl.innerHTML = toHtml(proOut);
+    if (consEl) consEl.innerHTML = toHtml(conOut);
+    if (tipsEl) tipsEl.innerHTML = toHtml(tipOut);
   }
 
   /* ======================================================================

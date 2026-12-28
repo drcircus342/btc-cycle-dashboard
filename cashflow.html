@@ -47,7 +47,7 @@
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/assets/img/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261228a">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261228b">
 
 <script type="application/ld+json">
 {
@@ -302,6 +302,36 @@
       <div class="fire-warn" id="fireWarn" hidden>
         <strong>⚠ 종합과세 주의 — 연 금융소득 2,000만 원 초과</strong>
         <p id="fireWarnText">—</p>
+      </div>
+
+      <!-- ============================ 내 포트폴리오 장단점 분석 & 제언 (실시간 수치 기반) ============================ -->
+      <div class="card fire-pc-card mt-2" id="firePcCard">
+        <div class="fire-pc-head">
+          <div>
+            <span class="eyebrow">포트폴리오 진단</span>
+            <h3 class="fire-pc-title">🧭 내 포트폴리오 장단점 분석 &amp; 제언</h3>
+            <p class="fire-pc-sub">2번에서 고른 상품·비중·계좌·목돈이 바뀌면 장점·단점·제언이 실제 숫자와 함께 바로 바뀝니다.</p>
+          </div>
+          <span class="fire-pc-badge is-none" id="fireStyleBadge">—</span>
+        </div>
+        <div class="fire-pc-metrics" id="fireStyleMetrics" aria-live="polite">
+          <span class="fire-pc-chip">분석할 포트폴리오를 불러오는 중…</span>
+        </div>
+        <div class="fire-pc-grid">
+          <div class="fire-pc-col is-pro">
+            <h4>👍 장점 <span>강점</span></h4>
+            <ul id="firePcPros"><li class="fire-pc-empty">계산 중…</li></ul>
+          </div>
+          <div class="fire-pc-col is-con">
+            <h4>⚠️ 단점 <span>주의할 점</span></h4>
+            <ul id="firePcCons"><li class="fire-pc-empty">계산 중…</li></ul>
+          </div>
+          <div class="fire-pc-col is-tip">
+            <h4>💡 피드백 · 제언 <span>액션 제안</span></h4>
+            <ul id="firePcTips"><li class="fire-pc-empty">계산 중…</li></ul>
+          </div>
+        </div>
+        <p class="fire-pc-disclaimer">투자 권유가 아닌 선택된 포트폴리오 수치 기반의 단순 분석·참고용입니다.</p>
       </div>
 
       <!-- ============================ 금융소득종합과세 계산기 (다른 수입 0원 기준) ============================ -->
@@ -1440,7 +1470,7 @@
 <script src="assets/js/common.js" defer></script>
 <script src="assets/js/analytics.js" defer></script>
 <script src="assets/js/cashflow.js" defer></script>
-<script src="assets/js/fire-calculator.js?v=20261228a" defer></script>
+<script src="assets/js/fire-calculator.js?v=20261228b" defer></script>
 <script src="assets/js/sns-share.js?v=20261227c" defer></script>
 </body>
 </html>

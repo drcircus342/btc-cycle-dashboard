@@ -5845,6 +5845,56 @@ table.data.bt-table td { overflow-wrap: anywhere; }
   .fire-tax-quick { width: 100%; }
 }
 
+/* ---- FIRE (2026-12-28): 01 요약 — 내 포트폴리오 장단점 분석 & 제언 ---- */
+.fire-pc-card { padding: 20px 22px 16px; }
+.fire-pc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px 14px; flex-wrap: wrap; }
+.fire-pc-head > div { flex: 1 1 320px; min-width: 0; }
+.fire-pc-title { margin: 2px 0 4px; font-size: 1.16rem; letter-spacing: -0.02em; line-height: 1.4; }
+.fire-pc-sub { margin: 0; font-size: 0.84rem; color: var(--muted); line-height: 1.6; }
+.fire-pc-badge { flex: none; display: inline-flex; align-items: center; padding: 5px 14px; border-radius: 999px; font-size: 0.86rem; font-weight: 800; letter-spacing: -0.01em; border: 1px solid rgba(148, 163, 184, 0.45); background: rgba(148, 163, 184, 0.12); color: #cbd5e1; white-space: nowrap; }
+.fire-pc-badge.is-income { border-color: rgba(247, 147, 26, 0.55); background: rgba(247, 147, 26, 0.14); color: #ffd479; }
+.fire-pc-badge.is-balanced { border-color: rgba(56, 189, 248, 0.55); background: rgba(56, 189, 248, 0.12); color: #7dd3fc; }
+.fire-pc-badge.is-growth { border-color: rgba(34, 197, 94, 0.55); background: rgba(34, 197, 94, 0.12); color: #86efac; }
+.fire-pc-badge.is-steady { border-color: rgba(45, 212, 191, 0.5); background: rgba(45, 212, 191, 0.1); color: #5eead4; }
+.fire-pc-badge.is-ultra { border-color: rgba(148, 163, 184, 0.5); background: rgba(148, 163, 184, 0.12); color: #cbd5e1; }
+.fire-pc-badge.is-none { color: var(--muted-2); }
+.fire-pc-metrics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.fire-pc-chip { display: inline-flex; align-items: baseline; gap: 5px; flex-wrap: wrap; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: #0b1220; font-size: 0.74rem; color: var(--muted-2); line-height: 1.5; white-space: nowrap; }
+.fire-pc-chip strong { color: var(--text); font-weight: 800; font-variant-numeric: tabular-nums; }
+.fire-pc-note { flex: 1 1 100%; margin-top: 1px; font-size: 0.72rem; color: var(--muted-2); line-height: 1.55; }
+.fire-pc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.fire-pc-col { border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px 12px; min-width: 0; }
+.fire-pc-col h4 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 7px; margin: 0 0 9px; font-size: 0.9rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35; }
+.fire-pc-col h4 span { font-size: 0.7rem; font-weight: 600; opacity: 0.75; }
+.fire-pc-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.fire-pc-col li { position: relative; padding-left: 13px; font-size: 0.8rem; line-height: 1.62; color: #c7d2e0; word-break: keep-all; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.fire-pc-col li::before { content: ""; position: absolute; left: 0; top: 0.64em; width: 5px; height: 5px; border-radius: 50%; background: #94a3b8; }
+.fire-pc-col li strong { font-weight: 800; color: var(--text); }
+.fire-pc-col li b { color: #fff; font-weight: 800; }
+.fire-pc-col.is-pro { border-color: rgba(34, 197, 94, 0.3); background: linear-gradient(180deg, rgba(34, 197, 94, 0.1) 0%, rgba(34, 197, 94, 0.02) 100%); }
+.fire-pc-col.is-pro h4 { color: #86efac; }
+.fire-pc-col.is-pro li strong { color: #86efac; }
+.fire-pc-col.is-pro li::before { background: #4ade80; }
+.fire-pc-col.is-con { border-color: rgba(251, 191, 36, 0.3); background: linear-gradient(180deg, rgba(251, 191, 36, 0.09) 0%, rgba(251, 191, 36, 0.02) 100%); }
+.fire-pc-col.is-con h4 { color: #fde68a; }
+.fire-pc-col.is-con li strong { color: #fde68a; }
+.fire-pc-col.is-con li::before { background: #fbbf24; }
+.fire-pc-col.is-tip { border-color: rgba(56, 189, 248, 0.3); background: linear-gradient(180deg, rgba(56, 189, 248, 0.09) 0%, rgba(56, 189, 248, 0.02) 100%); }
+.fire-pc-col.is-tip h4 { color: #7dd3fc; }
+.fire-pc-col.is-tip li strong { color: #7dd3fc; }
+.fire-pc-col.is-tip li::before { background: #38bdf8; }
+.fire-pc-col li.fire-pc-empty { color: var(--muted-2); padding-left: 0; }
+.fire-pc-col li.fire-pc-empty::before { display: none; }
+.fire-pc-disclaimer { margin: 12px 0 0; font-size: 0.72rem; color: var(--muted-2); line-height: 1.55; }
+@media (max-width: 900px) {
+  .fire-pc-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .fire-pc-card { padding: 16px 14px 14px; }
+  .fire-pc-chip { white-space: normal; }
+  .fire-pc-col { padding: 12px 12px 10px; }
+}
+
 /* 12개 메뉴 + 'FIRE 계산기' 라벨 길이 보정 — 좁은 데스크톱 구간 여유 확보 */
 @media (min-width: 961px) and (max-width: 1000px) {
   .site-nav a { padding: 5px 3px; }
