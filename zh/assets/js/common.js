@@ -176,7 +176,7 @@
 
   function fetchJson(url) {
     if (cache[url]) return cache[url];
-    cache[url] = fetch(url, { cache: "no-store" })
+    cache[url] = fetch(url, { cache: "default" })
       .then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.json();
@@ -317,4 +317,89 @@
     measure: measure,
     esc: esc
   };
+})();
+
+/* ==========================================================================
+   즉시 화면 전환 — Speculation Rules(크롬·엣지·안드로이드 크롬) + hover/touchstart
+   프리페치 폴백(사파리·파이어폭스 등).
+   · 같은 출처의 내부 HTML 링크만 대상으로 한다(외부·파일·#앵커·같은 페이지 제외).
+   · 데이터 절약 모드(saveData)·2G 환경에서는 동작하지 않는다.
+   ========================================================================== */
+(function () {
+  "use strict";
+  if (typeof document === "undefined" || !document.addEventListener) return;
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (conn && conn.saveData) return;
+  if (conn && /(^|-)2g$/.test(String(conn.effectiveType || ""))) return;
+
+  function eligible(a) {
+    if (!a || !a.getAttribute) return null;
+    var href = a.getAttribute("href");
+    if (!href || href.charAt(0) === "#") return null;
+    if (/^(mailto:|tel:|javascript:|blob:|data:)/i.test(href)) return null;
+    if (a.target && a.target !== "_self") return null;
+    if (a.hasAttribute("download")) return null;
+    var u;
+    try { u = new URL(a.href, location.href); } catch (e) { return null; }
+    if (u.origin !== location.origin) return null;
+    if (u.protocol !== "http:" && u.protocol !== "https:") return null;
+    if (u.pathname === location.pathname && u.search === location.search) return null;
+    if (/\.(json|xml|txt|png|jpe?g|webp|gif|svg|ico|pdf|zip|css|js|mp4|webm|mp3|csv|woff2?)$/i.test(u.pathname)) return null;
+    if (/^\/(qa|tools|api|_vercel)\//.test(u.pathname)) return null;
+    u.hash = "";
+    return u.href;
+  }
+
+  var seen = {}, urls = [];
+  var links = document.querySelectorAll("a[href]");
+  for (var i = 0; i < links.length && urls.length < 24; i++) {
+    var h = eligible(links[i]);
+    if (h && !seen[h]) { seen[h] = 1; urls.push(h); }
+  }
+  if (!urls.length) return;
+
+  var supportsSpeculation =
+    typeof HTMLScriptElement !== "undefined" &&
+    HTMLScriptElement.supports &&
+    HTMLScriptElement.supports("speculationrules");
+
+  if (supportsSpeculation) {
+    try {
+      var spec = {
+        prefetch: [{ urls: urls, eagerness: "moderate" }],
+        prerender: [{ urls: urls, eagerness: "moderate" }]
+      };
+      var s = document.createElement("script");
+      s.type = "speculationrules";
+      s.textContent = JSON.stringify(spec);
+      document.head.appendChild(s);
+      return;
+    } catch (e) { /* 폴백으로 진행 */ }
+  }
+
+  /* Safari·Firefox 등: hover·touchstart 즉시 프리페치로 HTTP 캐시·연결을 미리 데운다. */
+  var done = {};
+  function prefetch(a) {
+    var h = eligible(a);
+    if (!h || done[h]) return;
+    done[h] = 1;
+    try {
+      if (window.fetch) {
+        var opts = { credentials: "same-origin" };
+        try { opts.priority = "low"; } catch (e) {}
+        fetch(h, opts).then(function (r) {
+          if (r && r.body && r.body.cancel) { try { r.body.cancel(); } catch (e) {} }
+        }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+  document.addEventListener("pointerover", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (a) prefetch(a);
+  }, { capture: true, passive: true });
+  document.addEventListener("touchstart", function (e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest("a[href]") : null;
+    if (a) prefetch(a);
+  }, { capture: true, passive: true });
 })();

@@ -247,7 +247,7 @@
         if (ctrl) ctrl.abort();
         reject(new Error("timeout"));
       }, TIMEOUT_MS);
-      fetch(url, { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
+      fetch(url, { cache: url.indexOf("assets/data/") >= 0 ? "default" : "no-store", signal: ctrl ? ctrl.signal : undefined })
         .then(function (r) {
           if (!r.ok) throw new Error("HTTP " + r.status);
           return r.json();

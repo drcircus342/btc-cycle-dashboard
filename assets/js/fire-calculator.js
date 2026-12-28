@@ -2114,7 +2114,7 @@
       if (box) box.innerHTML = '<p class="small muted fire-picker-loading">이 브라우저에서는 종목 데이터를 불러올 수 없습니다.</p>';
       return;
     }
-    fetch(DATA_URL, { cache: "no-store" })
+    fetch(DATA_URL, { cache: "default" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();

@@ -668,7 +668,7 @@
       applyFunding(FUNDING_FALLBACK, false);
       return;
     }
-    fetch(CYCLE_URL, { cache: "no-store" })
+    fetch(CYCLE_URL, { cache: "default" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (j) {
         var now = j && j.now;
