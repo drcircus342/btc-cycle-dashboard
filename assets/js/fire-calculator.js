@@ -68,7 +68,7 @@
     principal: DEFAULTS.principal, goal: DEFAULTS.goal, account: DEFAULTS.account,
     pensionRate: DEFAULTS.pensionRate, isaType: DEFAULTS.isaType, period: DEFAULTS.period,
     taxIncome: 0,       // 금융소득종합과세 계산기의 연 금융소득 (만 원)
-    taxSync: true,      // true면 2번 포트폴리오의 연 세전 분배금을 자동 연동
+    taxSync: true,      // true면 내 포트폴리오의 연 세전 분배금을 자동 연동
     weights: {}         // ticker -> 비중(%), 선택된 종목만 키가 있다 (0도 선택 상태)
   };
   var lastCalc = null;
@@ -406,7 +406,7 @@
         '<td>' + manWon1(c.monthlyNet * share) + '</td></tr>'
       );
     }
-    if (!rows.length) rows.push('<tr><td colspan="6">고른 상품이 없습니다. 2번에서 상품을 골라 주세요.</td></tr>');
+    if (!rows.length) rows.push('<tr><td colspan="6">고른 상품이 없습니다. 「ETF 편집 & 백테스트」 탭에서 상품을 골라 주세요.</td></tr>');
     rows.push(
       '<tr class="is-current"><td>합계 · 가중평균</td>' +
       '<td>' + (c.sumW > 0 ? "100.0%" : "0.0%") + '</td>' +
@@ -967,7 +967,7 @@
 
     var note2;
     if (c.items.length === 0) {
-      note2 = "2번 포트폴리오에서 상품을 골라 주세요.";
+      note2 = "「ETF 편집 & 백테스트」 탭에서 상품을 골라 주세요.";
     } else if (c.sumW <= 0) {
       note2 = "비중 합계가 0%라 현금흐름을 계산할 수 없습니다. 상품 카드의 비중을 올려 주세요.";
     } else if (c.weightedYield <= 0) {
@@ -989,8 +989,8 @@
         if (wt) wt.innerHTML =
           "연 세전 분배금이 <strong>" + manWon1(c.annualGross) + "</strong>으로 금융소득 2,000만 원을 넘습니다. 다른 이자·배당 소득까지 합치면 " +
           "6~45% 누진세율로 종합과세되어 세금이 더 늘 수 있습니다(원천징수 15.4%는 선납 처리). " +
-          "바로 아래 <a href=\"#fire-tax-calc\">💰 금융소득 2,000만 원 초과 예상 세금</a> 카드에서 다른 수입이 0원일 때 추가 세금이 0원인지, 얼마인지 확인하세요. " +
-          "ISA·연금저축으로 나눠 담는 방법은 아래 계좌별 절세 가이드를 참고하세요.";
+          "<a href=\"#fire-tax-calc\">💰 세금 계산 탭</a>에서 다른 수입이 0원일 때 추가 세금이 0원인지, 얼마인지 확인하세요. " +
+          "ISA·연금저축으로 나눠 담는 방법은 아래 「더 알아보기」의 계좌별 절세 가이드를 참고하세요.";
       } else {
         warn.hidden = true;
       }
@@ -1006,6 +1006,7 @@
     syncPicked(c);
     syncCards();
     updateBacktest();
+    updateHero(c);
     renderProsCons(c);
   }
 
@@ -1083,9 +1084,10 @@
 
     // 선택한 상품이 없거나 비중 합계가 0%일 때
     if (!s.ok) {
-      var why = (c && c.items.length) ? "비중 합계가 0%예요 — 2번에서 상품 비중을 올려 주면 바로 분석해 드려요."
-        : "2번 포트폴리오에서 상품을 고르고 비중을 정하면 장점·단점·제언이 여기에 바로 표시됩니다.";
+      var why = (c && c.items.length) ? "비중 합계가 0%예요 — 「ETF 편집 & 백테스트」 탭에서 상품 비중을 올려 주면 바로 분석해 드려요."
+        : "「ETF 편집 & 백테스트」 탭에서 상품을 고르고 비중을 정하면 장점·단점·제언이 여기에 바로 표시됩니다.";
       if (badge) { badge.textContent = "—"; badge.className = "fire-pc-badge is-none"; }
+      var hb0 = $("fireHeroBadge"); if (hb0) { hb0.textContent = "—"; hb0.className = "fire-pc-badge is-none"; }
       if (metrics) metrics.innerHTML = '<span class="fire-pc-chip">' + esc(why) + '</span>';
       var emptyLi = '<li class="fire-pc-empty">' + esc(why) + '</li>';
       if (prosEl) prosEl.innerHTML = emptyLi;
@@ -1099,6 +1101,12 @@
       badge.textContent = bd.label;
       badge.className = "fire-pc-badge is-" + bd.key;
       badge.title = "선택한 포트폴리오의 비중 구조(안전자산·커버드콜·배당주)로 분류한 성향";
+    }
+    var hb = $("fireHeroBadge");
+    if (hb) {
+      hb.textContent = bd.label;
+      hb.className = "fire-pc-badge is-" + bd.key;
+      hb.title = "선택한 포트폴리오의 비중 구조(안전자산·커버드콜·배당주)로 분류한 성향";
     }
 
     var topTick = s.maxItem ? (s.maxItem.item.ticker || s.maxItem.name) : "—";
@@ -1627,8 +1635,8 @@
       setText("btKpiNav", "—"); setText("btKpiNavSub", "—");
       setText("btKpiDiv", "—"); setText("btKpiDivSub", "—");
       setText("btKpiReturn", "—"); setText("btKpiReturnSub", "—");
-      ["btReturnChart", "btNavChart", "btFlowChart"].forEach(function (id) { var el = $(id); if (el) el.innerHTML = '<p class="small muted mb-0 fire-bt-empty">2번에서 상품을 하나 이상 고르면 여기에 그래프가 나타납니다.</p>'; });
-      if (rep) rep.innerHTML = "2번 포트폴리오에서 상품을 고르고 비중을 정하면, 그 비중대로 선택한 기간 전에 투자했을 때의 결과를 여기에 계산합니다.";
+      ["btReturnChart", "btNavChart", "btFlowChart"].forEach(function (id) { var el = $(id); if (el) el.innerHTML = '<p class="small muted mb-0 fire-bt-empty">「ETF 편집 & 백테스트」 탭에서 상품을 하나 이상 고르면 여기에 그래프가 나타납니다.</p>'; });
+      if (rep) rep.innerHTML = "「ETF 편집 & 백테스트」 탭에서 상품을 고르고 비중을 정하면, 그 비중대로 선택한 기간 전에 투자했을 때의 결과를 여기에 계산합니다.";
       var notice0 = $("btListNotice"); if (notice0) { notice0.innerHTML = ""; notice0.hidden = true; }
       setText("btFlowStats", "");
       var tb = $("btTableBody"); if (tb) tb.innerHTML = '<tr><td colspan="6">고른 상품이 없습니다.</td></tr>';
@@ -2143,6 +2151,8 @@
     window.addEventListener("resize", function () {
       if (timer) clearTimeout(timer);
       timer = setTimeout(function () {
+        var hh = document.querySelector(".site-header"), root = document.documentElement;
+        if (hh && hh.offsetHeight && root && root.style) root.style.setProperty("--fire-head-h", hh.offsetHeight + "px");
         var chartEl = $("fireTaxChart");
         if (!chartEl) return;
         var svg = chartEl.querySelector("svg");
@@ -2152,8 +2162,195 @@
     });
   }
 
+  /* ======================================================================
+     3초 UX (2026-12-28) — 히어로 큰 숫자 · 3탭 전환 · 모바일 하단 고정 바
+     ====================================================================== */
+  var FIRE_TABS = ["summary", "portfolio", "tax"];
+  var currentTab = "summary";
+
+  function accountShortLabel() {
+    if (state.account === "pension") return "연금저축·IRP (연금소득세 " + state.pensionRate + "%)";
+    if (state.account === "isa") return "ISA (비과세 " + state.isaType + "만 원 + 9.9%)";
+    return "일반계좌 (배당소득세 15.4%)";
+  }
+
+  function updateHero(c) {
+    setText("fireHeroMonthly", manWon1(c.monthlyNet));
+    setText("fireHeroYield", "가중 분배율 " + c.weightedYield.toFixed(2) + "%");
+    setText("fireHeroAcc", accountShortLabel());
+    setText("fireSettingsVal", "계좌 유형 · " + accountShortLabel());
+    setText("fireMbarMonthly", "월 세후 " + manWon1(c.monthlyNet));
+    setText("fireMbarYield", "연 " + c.weightedYield.toFixed(2) + "%");
+    var goalTxt = state.goal.toLocaleString("ko-KR") + "만 원";
+    var sub;
+    if (!c.items.length) sub = "「ETF 편집 & 백테스트」 탭에서 상품을 고르면 바로 계산됩니다.";
+    else if (c.sumW <= 0) sub = "비중 합계가 0%예요. 「ETF 편집 & 백테스트」 탭에서 비중을 올려 주세요.";
+    else if (c.rate >= 100) sub = "목표 월 " + goalTxt + " 달성 · 월 " + manWon1(c.monthlyNet - c.goalWon) + " 여유 (달성률 " + (c.rate >= 1000 ? "999+" : c.rate.toFixed(1)) + "%)";
+    else sub = "목표 월 " + goalTxt + "의 " + c.rate.toFixed(1) + "% · 목표까지 월 " + manWon1(c.goalWon - c.monthlyNet) + " 부족";
+    setText("fireHeroSub", sub);
+    var fill = $("fireHeroProgFill"), prog = $("fireHeroProg");
+    var pct = Math.max(0, Math.min(100, c.rate));
+    if (fill) fill.style.width = pct.toFixed(1) + "%";
+    if (prog) {
+      prog.className = c.rate >= 100 ? "fire-hero-prog is-over" : "fire-hero-prog";
+      prog.setAttribute("aria-valuenow", String(Math.round(pct)));
+      prog.setAttribute("aria-valuetext", "목표 월 현금흐름 대비 FIRE 달성률 " + c.rate.toFixed(1) + "%");
+    }
+  }
+
+  function activateTab(name, opts) {
+    if (FIRE_TABS.indexOf(name) < 0) name = "summary";
+    currentTab = name;
+    var panels = document.querySelectorAll("[data-fire-panel]");
+    for (var i = 0; i < panels.length; i++) {
+      var on = panels[i].getAttribute("data-fire-panel") === name;
+      panels[i].hidden = !on;
+      panels[i].setAttribute("aria-hidden", on ? "false" : "true");
+    }
+    var btns = document.querySelectorAll("[data-fire-tab]");
+    for (var j = 0; j < btns.length; j++) {
+      var b = btns[j], sel = b.getAttribute("data-fire-tab") === name;
+      if (b.getAttribute("role") === "tab") {
+        b.setAttribute("aria-selected", sel ? "true" : "false");
+        b.setAttribute("tabindex", sel ? "0" : "-1");
+      } else {
+        b.setAttribute("aria-pressed", sel ? "true" : "false");
+      }
+      if (b.classList) b.classList.toggle("is-active", sel);
+    }
+    // 숨겨진 동안 그려진 세금 그래프는 폭을 다시 재서 그려야 한다
+    if (name === "tax") { try { renderFinanceTax(); } catch (e) { /* noop */ } }
+    if (!opts || !opts.noHash) {
+      try { history.replaceState(null, "", "#tab-" + name); } catch (e) { /* noop */ }
+    }
+  }
+
+  function scrollToPanel(name) {
+    var panel = document.querySelector('[data-fire-panel="' + name + '"]');
+    if (!panel) return;
+    var wrapEl = $("fireTabsWrap"), headEl = document.querySelector(".site-header");
+    var offset = (headEl && headEl.offsetHeight ? headEl.offsetHeight : 65) + (wrapEl ? wrapEl.offsetHeight : 54);
+    var y = panel.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - offset;
+    instantScrollTo(Math.max(0, y));
+  }
+
+  /* 사이트 공통 scroll-behavior: smooth 를 무시하고 즉시 이동(탭 전환 0ms 유지) */
+  function instantScrollTo(y) {
+    try { window.scrollTo({ top: y, left: 0, behavior: "instant" }); }
+    catch (e) { try { window.scrollTo(0, y); } catch (e2) { /* noop */ } }
+  }
+  function instantScrollToEl(el) {
+    try { el.scrollIntoView({ behavior: "instant", block: "start" }); }
+    catch (e) { try { el.scrollIntoView(); } catch (e2) { /* noop */ } }
+  }
+
+  function applyHashTarget(hash, scroll) {
+    var h = String(hash || "").replace(/^#/, "");
+    if (!h) return false;
+    if (h.indexOf("tab-") === 0) {
+      var nm = h.slice(4);
+      if (FIRE_TABS.indexOf(nm) >= 0) { activateTab(nm, { noHash: true }); return true; }
+      return false;
+    }
+    var el = document.getElementById(h);
+    if (!el) return false;
+    var panel = el.closest ? el.closest("[data-fire-panel]") : null;
+    if (!panel) return false;
+    activateTab(panel.getAttribute("data-fire-panel"), { noHash: true });
+    if (scroll) { try { instantScrollToEl(el); } catch (e) { /* noop */ } }
+    return true;
+  }
+
+  function initTabs() {
+    var headEl = document.querySelector(".site-header");
+    if (headEl && headEl.offsetHeight && document.documentElement.style) {
+      document.documentElement.style.setProperty("--fire-head-h", headEl.offsetHeight + "px");
+    }
+    var btns = document.querySelectorAll("[data-fire-tab]");
+    for (var i = 0; i < btns.length; i++) {
+      (function (btn) {
+        var name = btn.getAttribute("data-fire-tab");
+        btn.addEventListener("click", function () {
+          activateTab(name);
+          scrollToPanel(name);
+        });
+        if (btn.getAttribute("role") === "tab") {
+          btn.addEventListener("keydown", function (e) {
+            var idx = FIRE_TABS.indexOf(name);
+            var next = null;
+            if (e.key === "ArrowRight") next = FIRE_TABS[(idx + 1) % FIRE_TABS.length];
+            else if (e.key === "ArrowLeft") next = FIRE_TABS[(idx - 1 + FIRE_TABS.length) % FIRE_TABS.length];
+            else if (e.key === "Home") next = FIRE_TABS[0];
+            else if (e.key === "End") next = FIRE_TABS[FIRE_TABS.length - 1];
+            if (!next) return;
+            e.preventDefault();
+            activateTab(next);
+            var nb = $("fireTabBtn-" + next);
+            if (nb) nb.focus();
+          });
+        }
+      })(btns[i]);
+    }
+    // 본문 안의 앵커(#fire-tax-calc 등)가 숨은 탭의 요소를 가리키면 그 탭을 먼저 연다
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      var href = a.getAttribute("href") || "";
+      if (href.length < 2) return;
+      var id = href.slice(1);
+      var el = document.getElementById(id);
+      if (!el) return;
+      var panel = el.closest ? el.closest("[data-fire-panel]") : null;
+      if (!panel) return;
+      e.preventDefault();
+      activateTab(panel.getAttribute("data-fire-panel"), { noHash: true });
+      try { history.replaceState(null, "", "#" + id); } catch (err) { /* noop */ }
+      try { instantScrollToEl(el); } catch (err2) { /* noop */ }
+    });
+    window.addEventListener("hashchange", function () { applyHashTarget(location.hash, true); });
+    // 첫 진입: #tab-tax · #backtest · #fire-tax-calc 같은 해시에 맞는 탭을 연다
+    var opened = applyHashTarget(location.hash, true);
+    if (!opened) activateTab("summary", { noHash: true });
+  }
+
+  /* 히어로의 [인스타 공유] · [공유하기] 버튼 — 탭 1의 공유 바 버튼을 그대로 눌러 주고 안내 문구를 히어로에 미러링한다 */
+  function initHeroShare() {
+    var insta = $("fireHeroInsta"), share = $("fireHeroShare"), note = $("fireHeroShareNote");
+    if (!insta && !share) return;
+    function boxButton(act) {
+      var bs = document.querySelectorAll('.sns-share [data-act="' + act + '"]');
+      for (var i = 0; i < bs.length; i++) {
+        var p = bs[i].closest ? bs[i].closest("[data-fire-panel]") : null;
+        if (!p || !p.hidden) return bs[i];
+      }
+      return bs[0] || null;
+    }
+    function mirror() {
+      if (!note) return;
+      var box = document.querySelector("#firePanel-summary .sns-share .sns-share-note");
+      if (!box) return;
+      note.textContent = String(box.textContent || "").replace(/\s+/g, " ").trim();
+      note.className = "fire-hero-share-note" + (box.className.indexOf("is-ok") >= 0 ? " is-ok" : box.className.indexOf("is-err") >= 0 ? " is-err" : "");
+    }
+    if (insta) insta.addEventListener("click", function () {
+      var b = boxButton("instagram");
+      if (b) { b.click(); setTimeout(mirror, 80); }
+    });
+    if (share) share.addEventListener("click", function () {
+      var b = boxButton("share");
+      if (b) { b.click(); setTimeout(mirror, 80); }
+    });
+    var box0 = document.querySelector("#firePanel-summary .sns-share");
+    if (box0 && window.MutationObserver) {
+      var mo = new MutationObserver(function () { mirror(); });
+      mo.observe(box0, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class"] });
+    }
+  }
+
   function init() {
     bind();
+    initTabs();
+    initHeroShare();
     bindFinanceTaxResize();
     loadData();
   }

@@ -132,7 +132,7 @@
         {
           "@type": "Question",
           "name": "ETF를 직접 골라 2년·3년 백테스팅은 어떻게 계산하나요?",
-          "acceptedAnswer": {"@type": "Answer", "text": "2번에서 고른 종목과 비중대로 선택한 기간(3년·2년·1년·6개월·3개월) 시작일 종가에 투자했다고 가정하고, 그 기간의 실제 일별 주가와 분배금으로 계산합니다. 미국 종목은 그날그날의 원/달러 환율로 원화 환산하고, 분배금은 분배락일(ex-date) 기준으로 받은 현금으로 봅니다(재투자 안 함). 매월 세후 현금흐름에는 선택한 계좌의 세금 가정(일반 15.4%·연금 3.3~5.5%·ISA 비과세+9.9%)을 반영했습니다. 상장한 지 선택한 기간보다 짧은 ETF는 가격을 지어내지 않고 실제 첫 거래일부터 편입하며, 그 전 기간은 현금(수익률 0%)으로 계산하고 화면에 안내 배지를 표시합니다. 과거의 실측 결과이며 미래 수익을 보장하지 않습니다."}
+          "acceptedAnswer": {"@type": "Answer", "text": "ETF 편집 탭에서 고른 종목과 비중대로 선택한 기간(3년·2년·1년·6개월·3개월) 시작일 종가에 투자했다고 가정하고, 그 기간의 실제 일별 주가와 분배금으로 계산합니다. 미국 종목은 그날그날의 원/달러 환율로 원화 환산하고, 분배금은 분배락일(ex-date) 기준으로 받은 현금으로 봅니다(재투자 안 함). 매월 세후 현금흐름에는 선택한 계좌의 세금 가정(일반 15.4%·연금 3.3~5.5%·ISA 비과세+9.9%)을 반영했습니다. 상장한 지 선택한 기간보다 짧은 ETF는 가격을 지어내지 않고 실제 첫 거래일부터 편입하며, 그 전 기간은 현금(수익률 0%)으로 계산하고 화면에 안내 배지를 표시합니다. 과거의 실측 결과이며 미래 수익을 보장하지 않습니다."}
         },
         {
           "@type": "Question",
@@ -198,7 +198,7 @@
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body>
+<body class="page-fire">
 <a class="skip-link" href="#main">본문 바로가기</a>
 
 <header class="site-header">
@@ -227,17 +227,114 @@
 </header>
 
 <main id="main">
-
-  <!-- ============================ 히어로 ============================ -->
-  <section class="hero">
+  <!-- ============================ 히어로 — 3초 입력 → 큰 숫자 결과 ============================ -->
+  <section class="hero fire-hero" id="fire-top">
     <div class="wrap">
       <span class="eyebrow">FIRE Portfolio Calculator</span>
       <h1>FIRE 계산기 — 커버드콜·고배당 <span class="hl">월 현금흐름</span></h1>
-      <p class="hero-lead">
-        한국·미국 커버드콜 ETF, 고배당주, 단기 안전자산까지 <strong>5개 분류 × 대표 5개(총 25개)</strong> 중 원하는 상품을 직접 골라
-        포트폴리오를 만들면, <strong>최근 3년 실제 주가와 분배금</strong>으로 백테스팅(3년·2년·1년·6개월·3개월, 수익률 변화·평가액 변화·매월 세후 현금흐름)과
-        FIRE 달성률을 바로 계산합니다.
-      </p>
+      <p class="hero-lead">내 투자금과 목표 월 현금흐름을 넣고 프리셋을 고르면, <strong>지금 바로 월 세후 현금흐름</strong>이 큰 숫자로 나옵니다.</p>
+
+      <div class="fire-hero-grid">
+        <div class="card fire-hero-inputs">
+          <div class="fire-hero-field">
+            <label for="firePrincipal"><span class="fire-step" aria-hidden="true">1</span> 내 투자금</label>
+            <div class="fire-hero-numrow">
+              <input class="input fire-hero-input" id="firePrincipal" type="number" inputmode="numeric" min="100" max="1000000" step="100" value="30000">
+              <span class="fire-hero-unit">만 원</span>
+            </div>
+            <input class="fire-hero-range" type="range" id="firePrincipalRange" min="1000" max="300000" step="1000" value="30000" aria-label="내 투자금 조절">
+            <p class="help">30,000만 원 = 3억 원. 목돈을 한 번에 넣는다고 가정합니다.</p>
+          </div>
+          <div class="fire-hero-field">
+            <label for="fireGoal"><span class="fire-step" aria-hidden="true">2</span> 목표 월 현금흐름 <span class="fire-hero-unit">(세후)</span></label>
+            <div class="fire-hero-numrow">
+              <input class="input fire-hero-input" id="fireGoal" type="number" inputmode="numeric" min="10" max="10000" step="10" value="250">
+              <span class="fire-hero-unit">만 원</span>
+            </div>
+            <input class="fire-hero-range" type="range" id="fireGoalRange" min="50" max="2000" step="10" value="250" aria-label="목표 월 현금흐름 조절">
+            <p class="help">매달 세후로 손에 들어오길 원하는 생활비. FIRE 달성률의 기준입니다.</p>
+          </div>
+          <div class="fire-hero-field">
+            <div class="fire-hero-field-label"><span class="fire-step" aria-hidden="true">3</span> 원클릭 프리셋</div>
+            <div class="fire-presets fire-hero-presets" role="group" aria-label="포트폴리오 프리셋">
+              <button class="chip" type="button" data-fire-preset="balanced" aria-pressed="true">균형형</button>
+              <button class="chip chip-ai" type="button" data-fire-preset="ai" aria-pressed="false">✨ AI 추천</button>
+              <button class="chip" type="button" data-fire-preset="stable" aria-pressed="false">안정형</button>
+              <button class="chip" type="button" data-fire-preset="income" aria-pressed="false">고현금흐름형</button>
+            </div>
+            <p class="fire-preset-note" id="firePresetNote">불러오는 중…</p>
+          </div>
+        </div>
+
+        <div class="card fire-hero-result" aria-live="polite">
+          <div class="fire-hero-result-k">지금 바로 · 월 세후 <span id="fireHeroAcc">일반계좌</span></div>
+          <div class="fire-hero-result-v"><span id="fireHeroMonthly">—</span></div>
+          <div class="fire-hero-result-sub" id="fireHeroSub">계산 중…</div>
+          <div class="fire-hero-prog" id="fireHeroProg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="FIRE 달성률"><span id="fireHeroProgFill" style="width:0%"></span></div>
+          <div class="fire-hero-result-badges">
+            <span class="fire-pc-badge is-none" id="fireHeroBadge">—</span>
+            <span class="fire-hero-chip" id="fireHeroYield">가중 분배율 —</span>
+          </div>
+          <div class="fire-hero-actions">
+            <button type="button" class="btn btn-sm btn-primary" id="fireHeroInsta">인스타 공유</button>
+            <button type="button" class="btn btn-sm" id="fireHeroShare">공유하기</button>
+          </div>
+          <p class="fire-hero-share-note" id="fireHeroShareNote" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- 세부 설정 (기본은 접힘) -->
+      <details class="fire-settings" id="fireSettings">
+        <summary>
+          <span class="fire-settings-label">세부 설정 ▾</span>
+          <span class="fire-settings-val" id="fireSettingsVal">계좌 유형 · 연금소득세율 · ISA 한도</span>
+        </summary>
+        <div class="fire-settings-body">
+          <div class="grid grid-2">
+            <div>
+              <h3 class="mt-2">계좌 유형 (세금)</h3>
+          <div class="seg" role="radiogroup" aria-label="계좌 유형">
+            <label><input type="radio" name="fireAccount" id="fireAccGeneral" value="general" checked><span>일반계좌</span></label>
+            <label><input type="radio" name="fireAccount" id="fireAccPension" value="pension"><span>연금저축·IRP</span></label>
+            <label><input type="radio" name="fireAccount" id="fireAccIsa" value="isa"><span>ISA(중개형)</span></label>
+          </div>
+
+          <div class="fire-sub-field" id="firePensionBox" hidden>
+            <label for="firePensionRate">연금소득세율 가정 (수령 시 3.3~5.5%)</label>
+            <select class="select" id="firePensionRate">
+              <option value="3.3">3.3% — 55세 이후 10년 이상 분할 수령, 연 1,500만 원 이하</option>
+              <option value="4.4" selected>4.4% — 연금 수령 비중이 높은 경우 (일반적 가정)</option>
+              <option value="5.5">5.5% — 그 밖의 연금 수령</option>
+            </select>
+            <p class="help">수령 전까지 운용 중 분배금에는 세금이 붙지 않는다고 가정(과세이연)하고, 수령 시점에 연금소득세만 뺀 값입니다. 사적연금 연 수령액이 1,500만 원을 넘을 때의 종합과세 등은 반영하지 않은 단순 가정입니다.</p>
+          </div>
+
+          <div class="fire-sub-field" id="fireIsaBox" hidden>
+            <label for="fireIsaType">ISA 비과세 한도 유형</label>
+            <select class="select" id="fireIsaType">
+              <option value="200" selected>일반형 — 비과세 200만 원</option>
+              <option value="400">서민형(농어촌형) — 비과세 400만 원</option>
+            </select>
+            <p class="help">연간 분배금 중 비과세 한도 이내는 세금 0%, 초과분에만 9.9% 분리과세하는 단순 가정입니다. 실제 ISA는 계좌 만기·인출 시 정산되고, 해외 원천징수분 처리 등에 따라 달라질 수 있습니다.</p>
+          </div>
+              <p class="help">환율·분배율·주가는 최신 시세를 자동 반영합니다(ETF 편집 탭의 데이터 기준일 참고).</p>
+            </div>
+            <div class="tax-note" id="fireTaxNote">
+            <strong>세금 가정 요약 (단순 가정치)</strong>
+            <ul class="small">
+              <li><strong>일반계좌</strong> — 국내 배당소득세 <strong>15.4%</strong>(소득세 14% + 지방소득세 1.4%) 원천징수 가정. 연 금융소득 2,000만 원 초과 시 종합과세 경고.</li>
+              <li><strong>연금저축·IRP</strong> — 수령 전 과세이연, 수령 시 연금소득세 <strong>3.3~5.5%</strong> 가정.</li>
+              <li><strong>ISA(중개형)</strong> — 비과세 한도(일반형 200만 원 / 서민형 400만 원) 초과분 <strong>9.9%</strong> 분리과세 가정.</li>
+              <li>미국 상장 ETF 분배금은 현지 원천징수 뒤 국내 과세와 외국납부세액공제로 정산되므로 실제 세후 금액이 달라집니다.</li>
+            </ul>
+          </div>
+          </div>
+          <div class="fire-settings-foot">
+            <button class="btn btn-sm btn-ghost" id="fireReset" type="button">기본값으로 되돌리기 (균형형 · 3억 원 · 목표 월 250만 원)</button>
+          </div>
+        </div>
+      </details>
+
       <div class="cf-hero-facts">
         <span class="cf-fact">직접 고르는 <strong>25개 ETF·종목</strong></span>
         <span class="cf-fact">실제 최근 3년 데이터 <strong>백테스팅</strong></span>
@@ -247,16 +344,28 @@
     </div>
   </section>
 
+  <!-- ============================ 3탭 바 (sticky) ============================ -->
+  <div class="fire-tabs-wrap" id="fireTabsWrap">
+    <div class="wrap">
+      <div class="fire-tabs" role="tablist" aria-label="FIRE 계산기 구역">
+        <button type="button" class="fire-tab" role="tab" id="fireTabBtn-summary" data-fire-tab="summary" aria-controls="firePanel-summary" aria-selected="true"><span class="fire-tab-num" aria-hidden="true">1</span><span class="fire-tab-long">한눈에 요약</span><span class="fire-tab-short">요약</span></button>
+        <button type="button" class="fire-tab" role="tab" id="fireTabBtn-portfolio" data-fire-tab="portfolio" aria-controls="firePanel-portfolio" aria-selected="false" tabindex="-1"><span class="fire-tab-num" aria-hidden="true">2</span><span class="fire-tab-long">ETF 편집 &amp; 백테스트</span><span class="fire-tab-short">ETF·백테스트</span></button>
+        <button type="button" class="fire-tab" role="tab" id="fireTabBtn-tax" data-fire-tab="tax" aria-controls="firePanel-tax" aria-selected="false" tabindex="-1"><span class="fire-tab-num" aria-hidden="true">3</span><span class="fire-tab-long">세금 계산</span><span class="fire-tab-short">세금</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ 탭 1 · 한눈에 요약 ============================ -->
+  <div class="fire-panel" id="firePanel-summary" role="tabpanel" aria-labelledby="fireTabBtn-summary" data-fire-panel="summary">
   <!-- ============================ 01 · 요약 KPI ============================ -->
   <section class="section" id="summary">
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">01 · 요약</span>
+          <span class="eyebrow">탭 1 · 한눈에 요약</span>
           <h2>내 포트폴리오의 월 현금흐름과 FIRE 달성률</h2>
-          <p>입력값을 바꾸면 아래 숫자·차트·표가 한꺼번에 다시 계산됩니다.</p>
+          <p>위에서 투자금·목표·프리셋을 바꾸면 이 화면의 모든 숫자·차트·표가 한꺼번에 다시 계산됩니다.</p>
         </div>
-        <button class="btn btn-sm btn-ghost" id="fireReset" type="button">기본값으로 되돌리기</button>
       </div>
 
       <div class="fire-kpi-grid" aria-live="polite">
@@ -310,7 +419,7 @@
           <div>
             <span class="eyebrow">포트폴리오 진단</span>
             <h3 class="fire-pc-title">🧭 내 포트폴리오 장단점 분석 &amp; 제언</h3>
-            <p class="fire-pc-sub">2번에서 고른 상품·비중·계좌·목돈이 바뀌면 장점·단점·제언이 실제 숫자와 함께 바로 바뀝니다.</p>
+            <p class="fire-pc-sub">ETF 편집 탭에서 고른 상품·비중·계좌·목돈이 바뀌면 장점·단점·제언이 실제 숫자와 함께 바로 바뀝니다.</p>
           </div>
           <span class="fire-pc-badge is-none" id="fireStyleBadge">—</span>
         </div>
@@ -334,223 +443,6 @@
         <p class="fire-pc-disclaimer">투자 권유가 아닌 선택된 포트폴리오 수치 기반의 단순 분석·참고용입니다.</p>
       </div>
 
-      <!-- ============================ 금융소득종합과세 계산기 (다른 수입 0원 기준) ============================ -->
-      <div class="card fire-tax-card mt-2" id="fire-tax-calc">
-        <div class="fire-tax-head">
-          <div>
-            <span class="eyebrow">금융소득종합과세 계산기 · 2026년 귀속</span>
-            <h3 class="fire-tax-title">💰 금융소득 2,000만 원 초과 시 예상 세금 <span class="fire-tax-title-sub">(다른 수입 0원 기준)</span></h3>
-            <p class="fire-tax-lead">이자·배당 등 금융소득이 연 <strong>2,000만 원</strong>을 넘을 때, <strong>다른 종합소득이 없다고 가정</strong>하고 소득세법 제62조 <strong>비교과세</strong>(종합과세 방식 A vs 분리과세 방식 B 중 큰 금액)로 세금을 계산합니다. 2번 포트폴리오의 <strong>연 세전 분배금</strong>이 자동으로 들어옵니다.</p>
-          </div>
-          <label class="fire-tax-sync" for="fireTaxSync">
-            <input type="checkbox" id="fireTaxSync" checked>
-            <span>포트폴리오 연 금융소득 자동 연동</span>
-          </label>
-        </div>
-
-        <div class="fire-tax-controls">
-          <div class="field fire-tax-field">
-            <label for="fireTaxIncome">연 금융소득 (이자 + 배당, 세전 · 만 원)</label>
-            <div class="slider-row">
-              <input type="range" id="fireTaxIncomeRange" min="0" max="30000" step="100" value="0" aria-label="연 금융소득 조절">
-              <input class="input" id="fireTaxIncome" type="number" inputmode="numeric" min="0" max="100000" step="10" value="0" aria-label="연 금융소득 (만 원)">
-            </div>
-          </div>
-          <div class="fire-tax-quick" role="group" aria-label="연 금융소득 빠른 선택">
-            <span class="fire-tax-quick-label">빠른 선택</span>
-            <button class="chip" type="button" data-fire-tax="2000" aria-pressed="false">2,000만</button>
-            <button class="chip" type="button" data-fire-tax="3000" aria-pressed="false">3,000만</button>
-            <button class="chip" type="button" data-fire-tax="5000" aria-pressed="false">5,000만</button>
-            <button class="chip" type="button" data-fire-tax="8000" aria-pressed="false">8,000만</button>
-            <button class="chip" type="button" data-fire-tax="10000" aria-pressed="false">1억</button>
-            <button class="chip" type="button" data-fire-tax="15000" aria-pressed="false">1.5억</button>
-            <button class="chip chip-ai" type="button" id="fireTaxSyncBtn" aria-pressed="true">내 포트폴리오 값</button>
-          </div>
-        </div>
-
-        <div class="fire-kpi-grid fire-tax-kpis" aria-live="polite">
-          <div class="fire-kpi">
-            <div class="k">연 금융소득 (세전)</div>
-            <div class="v" id="fireTaxKpiIncome">—</div>
-            <div class="s" id="fireTaxKpiIncomeSub">—</div>
-          </div>
-          <div class="fire-kpi">
-            <div class="k">종합과세 비교 결과 (A vs B)</div>
-            <div class="v fire-tax-result" id="fireTaxKpiResult">—</div>
-            <div class="s" id="fireTaxKpiResultSub">—</div>
-          </div>
-          <div class="fire-kpi">
-            <div class="k">실효세율 (국세 + 지방세)</div>
-            <div class="v" id="fireTaxKpiEff">—</div>
-            <div class="s" id="fireTaxKpiEffSub">—</div>
-          </div>
-          <div class="fire-kpi">
-            <div class="k">세후 월 수령액</div>
-            <div class="v" id="fireTaxKpiMonthly">—</div>
-            <div class="s" id="fireTaxKpiMonthlySub">—</div>
-          </div>
-        </div>
-
-        <div class="fire-tax-lines">
-          <div class="fire-tax-formula" id="fireTaxFormula">—</div>
-          <div class="fire-tax-withheld" id="fireTaxWithheldLine">—</div>
-          <div class="fire-tax-health" id="fireTaxHealth">
-            <strong>건강보험료 별도 확인</strong> — 세금이 0원이어도 금융소득이 연 2,000만 원을 넘으면 건강보험 <strong>피부양자 자격이 상실</strong>되거나 <strong>지역가입자 보험료가 부과</strong>될 수 있습니다(소득·재산에 따라 달라 별도 확인 권장).
-          </div>
-        </div>
-
-        <div class="fire-tax-chart-wrap">
-          <div class="fire-tax-chart-head">
-            <h4>금융소득 구간별 실효세율 (2,000만 ~ 2억 원)</h4>
-            <span>초록 음영 = 추가 세금 0원 구간 · 파란 점 = 내 위치</span>
-          </div>
-          <div class="fire-tax-chart" id="fireTaxChart" role="img" aria-label="금융소득에 따른 실효세율 그래프">
-            <p class="small muted mb-0">계산 중…</p>
-          </div>
-          <p class="fire-tax-chart-note" id="fireTaxChartNote">—</p>
-        </div>
-
-        <details class="fire-tax-details">
-          <summary>구간별 세금 비교표 펼쳐보기 (2,000만 ~ 2억 원)</summary>
-          <div class="table-wrap">
-            <table class="data">
-              <caption class="visually-hidden">연 금융소득 구간별 비교과세 방식 A·B 세액과 최종 세액, 실효세율, 추가 납부 세액</caption>
-              <thead>
-                <tr>
-                  <th scope="col">연 금융소득</th>
-                  <th scope="col">방식 A (종합과세)</th>
-                  <th scope="col">방식 B (분리과세)</th>
-                  <th scope="col">최종 세액 (국세+지방세)</th>
-                  <th scope="col">실효세율</th>
-                  <th scope="col">5월 추가 납부</th>
-                </tr>
-              </thead>
-              <tbody id="fireTaxTableBody">
-                <tr><td colspan="6">계산 중…</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="fire-tax-table-note">A·B는 국세(소득세) 기준이고, 최종 세액은 지방소득세(소득세의 10%)를 더한 값입니다. 원천징수 15.4%(소득세 14% + 지방세 1.4%)로 이미 낸 세금을 빼면 5월에 추가로 낼 세금이 됩니다. 2,000만 원 이하 구간은 실제 종합과세 대상이 아니며 15.4% 원천징수로 납세가 끝납니다.</p>
-        </details>
-
-        <p class="fire-tax-disclaimer small muted">
-          다른 소득 0원·본인 기본공제 150만 원만 반영한 단순 추정치입니다. 2026년 귀속 소득세법 제55조(기본세율 6~45%)·제62조(비교과세) 기준이며, 외국납부세액공제·실제 건강보험료(피부양자 탈락/지역가입자 전환)·ISA/연금계좌 비과세분·고배당기업 배당 분리과세(2026년 신설, 신청 시)는 반영하지 않았습니다.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================ 02 · 포트폴리오 구성 ============================ -->
-  <section class="section" id="portfolio">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">02 · 포트폴리오 구성</span>
-          <h2>5개 분류에서 실제 ETF·종목을 골라 내 포트폴리오 만들기</h2>
-          <p>분류마다 대표 상품 5개 중 원하는 만큼 골라 담고 비중을 정하면, 고른 상품의 <strong>최근 1년 실제 분배율</strong>로 계산합니다.</p>
-        </div>
-      </div>
-
-      <div class="grid grid-2">
-        <div class="card">
-          <h3>목돈과 목표 생활비</h3>
-          <div class="field">
-            <label for="firePrincipal">투자 목돈 (만원)</label>
-            <div class="slider-row">
-              <input type="range" id="firePrincipalRange" min="1000" max="300000" step="1000" value="30000" aria-label="투자 목돈 조절">
-              <input class="input" id="firePrincipal" type="number" inputmode="numeric" min="100" max="1000000" step="100" value="30000">
-            </div>
-            <p class="help">기본 30,000만 원 = 3억 원. 목돈을 한 번에 넣는다고 가정합니다.</p>
-          </div>
-          <div class="field">
-            <label for="fireGoal">목표 월 생활비 (만원)</label>
-            <div class="slider-row">
-              <input type="range" id="fireGoalRange" min="50" max="2000" step="10" value="250" aria-label="목표 월 생활비 조절">
-              <input class="input" id="fireGoal" type="number" inputmode="numeric" min="10" max="10000" step="10" value="250">
-            </div>
-            <p class="help">매달 세후로 손에 들어오길 원하는 생활비입니다. FIRE 달성률 계산의 기준이 됩니다.</p>
-          </div>
-
-          <h3 class="mt-2">계좌 유형 (세금)</h3>
-          <div class="seg" role="radiogroup" aria-label="계좌 유형">
-            <label><input type="radio" name="fireAccount" id="fireAccGeneral" value="general" checked><span>일반계좌</span></label>
-            <label><input type="radio" name="fireAccount" id="fireAccPension" value="pension"><span>연금저축·IRP</span></label>
-            <label><input type="radio" name="fireAccount" id="fireAccIsa" value="isa"><span>ISA(중개형)</span></label>
-          </div>
-
-          <div class="fire-sub-field" id="firePensionBox" hidden>
-            <label for="firePensionRate">연금소득세율 가정 (수령 시 3.3~5.5%)</label>
-            <select class="select" id="firePensionRate">
-              <option value="3.3">3.3% — 55세 이후 10년 이상 분할 수령, 연 1,500만 원 이하</option>
-              <option value="4.4" selected>4.4% — 연금 수령 비중이 높은 경우 (일반적 가정)</option>
-              <option value="5.5">5.5% — 그 밖의 연금 수령</option>
-            </select>
-            <p class="help">수령 전까지 운용 중 분배금에는 세금이 붙지 않는다고 가정(과세이연)하고, 수령 시점에 연금소득세만 뺀 값입니다. 사적연금 연 수령액이 1,500만 원을 넘을 때의 종합과세 등은 반영하지 않은 단순 가정입니다.</p>
-          </div>
-
-          <div class="fire-sub-field" id="fireIsaBox" hidden>
-            <label for="fireIsaType">ISA 비과세 한도 유형</label>
-            <select class="select" id="fireIsaType">
-              <option value="200" selected>일반형 — 비과세 200만 원</option>
-              <option value="400">서민형(농어촌형) — 비과세 400만 원</option>
-            </select>
-            <p class="help">연간 분배금 중 비과세 한도 이내는 세금 0%, 초과분에만 9.9% 분리과세하는 단순 가정입니다. 실제 ISA는 계좌 만기·인출 시 정산되고, 해외 원천징수분 처리 등에 따라 달라질 수 있습니다.</p>
-          </div>
-
-          <div class="tax-note" id="fireTaxNote">
-            <strong>세금 가정 요약 (단순 가정치)</strong>
-            <ul class="small">
-              <li><strong>일반계좌</strong> — 국내 배당소득세 <strong>15.4%</strong>(소득세 14% + 지방소득세 1.4%) 원천징수 가정. 연 금융소득 2,000만 원 초과 시 종합과세 경고.</li>
-              <li><strong>연금저축·IRP</strong> — 수령 전 과세이연, 수령 시 연금소득세 <strong>3.3~5.5%</strong> 가정.</li>
-              <li><strong>ISA(중개형)</strong> — 비과세 한도(일반형 200만 원 / 서민형 400만 원) 초과분 <strong>9.9%</strong> 분리과세 가정.</li>
-              <li>미국 상장 ETF 분배금은 현지 원천징수 뒤 국내 과세와 외국납부세액공제로 정산되므로 실제 세후 금액이 달라집니다.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>포트폴리오 프리셋과 내가 담은 상품</h3>
-          <div class="fire-presets" role="group" aria-label="포트폴리오 프리셋">
-            <span class="label">원클릭 프리셋</span>
-            <button class="chip" type="button" data-fire-preset="stable" aria-pressed="false">안정형(배당성장 중심)</button>
-            <button class="chip" type="button" data-fire-preset="balanced" aria-pressed="true">균형형(월배당 믹스)</button>
-            <button class="chip" type="button" data-fire-preset="income" aria-pressed="false">고현금흐름형(커버드콜 중심)</button>
-            <button class="chip chip-ai" type="button" data-fire-preset="ai" aria-pressed="false">✨ AI 추천</button>
-          </div>
-          <p class="fire-preset-note" id="firePresetNote">불러오는 중…</p>
-          <p class="fire-ai-note">✨ <strong>AI 추천</strong>은 최근 12개월 실제 분배율·분배 주기와 최근 3년 총수익률·변동성을 비교해 방어·성장·월현금흐름·달러 분산을 고르게 섞은 <strong>참고용 데이터 조합</strong>입니다. 투자 추천이 아닙니다.</p>
-
-          <div class="fire-picked-head">
-            <h3 class="mb-0">내가 담은 상품 <span id="firePickedCount">0개</span></h3>
-            <span class="small muted">아래 카드를 눌러 더하거나 뺍니다</span>
-          </div>
-          <ul class="fire-picked" id="firePicked" aria-live="polite">
-            <li class="fire-picked-empty">종목 데이터를 불러오는 중…</li>
-          </ul>
-
-          <div class="fire-total">
-            <span>비중 합계 <strong id="fireWeightSum">0</strong>%</span>
-            <span id="fireNormNote" class="fire-norm-note">—</span>
-            <button class="btn btn-sm btn-ghost" id="fireNormalize" type="button">100%로 맞추기</button>
-          </div>
-          <p class="small muted mt-2 mb-0">
-            고른 상품의 <strong>최근 1년 실제 분배금 ÷ 현재가</strong>를 분배율로 씁니다(세전). 지난 1년의 분배율이 앞으로도 이어진다고 가정한 값이며 미래 수익을 보장하지 않습니다.
-          </p>
-        </div>
-      </div>
-
-      <!-- 5개 분류 × 대표 상품 5개 = 25개 카드 -->
-      <div class="fire-picker-head">
-        <h3>분류별 대표 상품에서 직접 고르기</h3>
-        <p>5개 분류 × 대표 5개 = 25개. <strong>카드를 누르면 내 포트폴리오에 담기고</strong>(다시 누르면 빠짐), 담긴 카드 안에서 비중을 조절합니다.</p>
-      </div>
-      <div class="fire-picker" id="firePicker" aria-live="polite">
-        <p class="small muted fire-picker-loading">종목 데이터를 불러오는 중…</p>
-      </div>
-      <p class="small muted mt-2 mb-0" id="firePickerFoot">
-        종목은 자산규모(순자산)·인지도·거래량을 기준으로 분류마다 5개씩 골랐습니다. 가격·분배금·환율은 매일 자동으로 갱신됩니다.
-        <span id="fireDataStamp"></span>
-      </p>
     </div>
   </section>
 
@@ -559,7 +451,7 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">03 · 한눈에 보기</span>
+          <span class="eyebrow">핵심 결과 요약 · 한눈에 보기</span>
           <h2>분류별 비중 도넛과 월 현금흐름 비교</h2>
           <p>왼쪽은 선택한 상품의 분류별 비중과 가중평균 최근 1년 분배율, 오른쪽은 세전·세후와 계좌별 월 현금흐름입니다.</p>
         </div>
@@ -623,115 +515,238 @@
     </div>
   </section>
 
-  <!-- ============================ 04 · 백테스팅 (3년·2년·1년·6개월·3개월) ============================ -->
-  <section class="section" id="backtest">
+  <!-- ============================ 추천 도서 (쿠팡 파트너스) ============================ -->
+  <section class="section" id="books">
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">04 · 백테스팅 (최근 3년)</span>
-          <h2>3년·2년·1년 전 이 포트폴리오로 투자했다면?</h2>
-          <p>2번에서 고른 <strong>종목·비중·투자 원금·계좌 세금</strong>을 그대로 넣어, 실제 최근 3년 주가와 분배금으로 계산합니다. 입력이나 기간을 바꾸면 아래 3개 그래프가 바로 다시 그려집니다.</p>
-        </div>
-        <div class="fire-period" role="group" aria-label="백테스트 기간">
-          <button class="chip" type="button" data-fire-period="36" aria-pressed="false">3년</button>
-          <button class="chip" type="button" data-fire-period="24" aria-pressed="false">2년</button>
-          <button class="chip" type="button" data-fire-period="12" aria-pressed="true">최근 1년</button>
-          <button class="chip" type="button" data-fire-period="6" aria-pressed="false">6개월</button>
-          <button class="chip" type="button" data-fire-period="3" aria-pressed="false">3개월</button>
+          <span class="eyebrow">추천 도서</span>
+          <h2>📚 FIRE·경제적 자유·배당·ETF 추천 도서 6권</h2>
+          <p>FIRE 계산기로 월 현금흐름을 그려 봤다면, 그 뒤에 필요한 공부를 도와줄 책 6권입니다. <strong>‘이런 분께’</strong> 한 줄 추천으로 골라 보세요. 가격은 <strong>2026-12-27 조회 기준 · 변동 가능</strong>하며, 실제 가격·재고·배송 조건은 쿠팡 페이지가 우선합니다.</p>
         </div>
       </div>
 
-      <div class="fire-bt-notice" id="btListNotice" hidden></div>
+      <p class="aff-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 
-      <div class="fire-kpi-grid fire-bt-kpis" aria-live="polite">
-        <div class="fire-kpi">
-          <div class="k">투자 원금 (기간 시작)</div>
-          <div class="v" id="btKpiPrincipal">—</div>
-          <div class="s" id="btKpiPrincipalSub">—</div>
-        </div>
-        <div class="fire-kpi">
-          <div class="k">지금 평가액 (NAV)</div>
-          <div class="v" id="btKpiNav">—</div>
-          <div class="s" id="btKpiNavSub">—</div>
-        </div>
-        <div class="fire-kpi">
-          <div class="k">받은 분배금 (세전 → 세후)</div>
-          <div class="v" id="btKpiDiv">—</div>
-          <div class="s" id="btKpiDivSub">—</div>
-        </div>
-        <div class="fire-kpi">
-          <div class="k">총수익률 (가격 + 분배금, 세전)</div>
-          <div class="v" id="btKpiReturn">—</div>
-          <div class="s" id="btKpiReturnSub">—</div>
-        </div>
+      <div class="aff-grid">
+        <article class="aff-card">
+          <a class="aff-thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9873373866&amp;itemId=29578543291&amp;vendorItemId=95242605128&amp;traceid=V0-153-340c3015f235926f&amp;requestid=20261227234825822315644202&amp;token=31850C%7CGM&amp;pt=0&amp;slot=8" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1" aria-hidden="true">
+            <img src="https://ads-partners.coupang.com/image1/RMvyhhgHZE2N38msRG6Y0HVz9RPPGafTHCMf5r99PoRrspeoL8pzuHG1eVX2CHBvbloZs2To0vSrTbCjgNvTjNYViSFZFsoSscPNL2AILzyIrsyHxdHXbspp2azSBGjQKYAsibRqu5Cvr3Y8NIdOIMMIx2iFFa7_ziHdQtS8cGRWzUDAPJEOLKVmaB7ejYVOUSlQAKa2aLIrZ-N6ETJov0i3kRbuLMeu8wH223nz6UBbN2L-lHOqv-nZzlCJ5PdR0nIbLlCmz5bTSGt9vG6Qkfk6iLXNqwudJ4m7SijJQ-DJfzTc9_7snwB5BlglMDNK5wm96Iz9H29T8BVVv5_qs26Fd6AzzD8wZpggfo3iiEBIvwurZE5Ty5v2ZLLBnf10sYDc4-TuoChvJdUZjCEvoikyjJjzPqSbX2w7e2bZBle-Qe_eHGk1Qj3qeUjoN16HWHY6ru55Y3-2IlLiwiTkmTZX0ySqmB1NPbKsXlid67VlNsr-aoDdIclgO_gdDshyKYx6mp0JmVeoND_XbhkHXAGk7ohg7UoGB5OvMd5_oiQ=" alt="부의 추월차선 10주년 스페셜 에디션 (미국 아마존 금융 사업 분야 1위 베스트셀러) 상품 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          </a>
+          <div class="aff-body">
+            <span class="aff-tag">경제적 자유 · FIRE 입문</span>
+            <h3>부의 추월차선 10주년 스페셜 에디션 (미국 아마존 금융 사업 분야 1위 베스트셀러)</h3>
+            <p class="wl-fit"><b>이런 분께</b> · 월급·직장이라는 ‘느린 길’을 벗어나 내 사업과 자산으로 부를 만드는 ‘빠른 길’을 알고 싶은 분</p>
+            <div class="aff-price"><strong>15,750원</strong></div>
+            <a class="btn btn-sm btn-primary aff-cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9873373866&amp;itemId=29578543291&amp;vendorItemId=95242605128&amp;traceid=V0-153-340c3015f235926f&amp;requestid=20261227234825822315644202&amp;token=31850C%7CGM&amp;pt=0&amp;slot=8" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a>
+          </div>
+        </article>
+        <article class="aff-card">
+          <a class="aff-thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=6577836581&amp;itemId=14790204240&amp;vendorItemId=82030154343&amp;traceid=V0-153-1d0c7ab6bc5ce2b3&amp;requestid=20261227234839743274223977&amp;token=31850C%7CGM&amp;pt=0&amp;slot=1" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1" aria-hidden="true">
+            <img src="https://ads-partners.coupang.com/image1/Pc7od-EdAgdXthNhPXfH7Zmqr9pYxZGm3Nwo7TDgHRtPg2JQjPTe1aaAfQp9WJdL0WMixGVjG2zVjp7SHDvpqK0TS2648qE0YbpTAcVHJ22LTddBz_4UBmbq06bwlaXnp2XhtyGQZJe06zOEev5dnKysLxd1nGIFKhRHHrlWb3VEn63TQayuEDpxiPOCONYxOJq_CkkIQxDRMxfRbMd6HoQqFadzvUZhkgKvx_5dVaKXpFC8-4_PsJb4qiZ-wV02zk6oOvHnL9KWpIce70hOd5UR7__nF95zl-1efwERtU_rGHCpqo0RjBq_gtZUdTSw_B9eoCVawzD1TsAcVoNVO56ohPlwC2GngUZ_ThUuCmKdNPXvitbNfZ7ZcZkGsnzrZthUDNx14tNriwk5-gAkuz6-cNR_E4LG6SEjfqCCd0llotDLZZo_-xtJEQt8-ReW0_bfsyS0vzIuEqsuLvYFo_GBGvfPga9g1A8ETfkrG3isCrbfOZrBqrYP_TA8FlooOuR1t3D4duGvP3wq99yCDgC7" alt="월급쟁이 부자로 은퇴하라(10만 부 돌파 기념 증보판) 상품 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          </a>
+          <div class="aff-body">
+            <span class="aff-tag">경제적 자유 · FIRE 입문</span>
+            <h3>월급쟁이 부자로 은퇴하라(10만 부 돌파 기념 증보판)</h3>
+            <p class="wl-fit"><b>이런 분께</b> · 월급쟁이 그대로 차곡차곡 모아 40~50대 조기 은퇴를 준비하고 싶은 분</p>
+            <div class="aff-price"><strong>17,820원</strong><span class="aff-badge">로켓배송</span></div>
+            <a class="btn btn-sm btn-primary aff-cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=6577836581&amp;itemId=14790204240&amp;vendorItemId=82030154343&amp;traceid=V0-153-1d0c7ab6bc5ce2b3&amp;requestid=20261227234839743274223977&amp;token=31850C%7CGM&amp;pt=0&amp;slot=1" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a>
+          </div>
+        </article>
+        <article class="aff-card">
+          <a class="aff-thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=168490029&amp;itemId=482364910&amp;vendorItemId=4218852633&amp;traceid=V0-153-b59a8bfed3721c75&amp;requestid=20261227234840469315990292&amp;token=31850C%7CGM&amp;pt=0&amp;slot=7" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1" aria-hidden="true">
+            <img src="https://ads-partners.coupang.com/image1/QV-ICcQ4YiRU4GEAQVDhx95TjQhzZIrVK-dQovMgqxnjkmbT0esO9hlyIBDO-eFahG_rqOc-GWfhYtnegQSwZ3v47cJHgRB0Z6lzvaiKsUOIAkXoHSyWqM90bFcF3Me8bAtTsga38c1zYbjD_DetIrA1mYyotVTbj2-mdWtnh9rVdibgPx0xMFXLymnEIDaF8519CrqEctttPJ-pN1s9RJLBCZrYNM58EL7cuxE3mQ5SaDxumIQ5rD5wfmkta3C7ZQR1GA-fdC4WOWPTeVy9hrGU68r33Jz5wZB41EhBGg1Kkk0JcdCohxo82QSeOeRlyejeCKSVAa0BkCba23XxCdE7nUk_uCFLNYMpOCDOEcTWeTrgeltpPSJgTUouXpIMqoYRKq-fXBk6u5a4ZJuaka-UrR9TEBm95QMpAp3-UbdP9BIfqV5Wj8AlUxGpUJXA8MbcgY2ACYqcp42DrFlYxklqe96WQWSuZ7j_THQ4NfY0Ez13mffyADNG-OFVqUhQJGvVGiw3lKdd7wFzoVr_-A==" alt="[베가북스]잠든 사이 월급 버는 미국 배당주 투자 상품 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          </a>
+          <div class="aff-body">
+            <span class="aff-tag">배당주 · 월배당 투자</span>
+            <h3>[베가북스]잠든 사이 월급 버는 미국 배당주 투자</h3>
+            <p class="wl-fit"><b>이런 분께</b> · 미국 배당주로 매달 월급처럼 들어오는 현금흐름을 만들고 싶은 분</p>
+            <div class="aff-price"><strong>17,100원</strong><span class="aff-badge">로켓배송</span></div>
+            <a class="btn btn-sm btn-primary aff-cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=168490029&amp;itemId=482364910&amp;vendorItemId=4218852633&amp;traceid=V0-153-b59a8bfed3721c75&amp;requestid=20261227234840469315990292&amp;token=31850C%7CGM&amp;pt=0&amp;slot=7" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a>
+          </div>
+        </article>
+        <article class="aff-card">
+          <a class="aff-thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=8356314773&amp;itemId=24145488140&amp;vendorItemId=91164316259&amp;traceid=V0-153-cdb46cee226260ab&amp;requestid=20261227234840469315990292&amp;token=31850C%7CGM&amp;pt=0&amp;slot=2" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1" aria-hidden="true">
+            <img src="https://ads-partners.coupang.com/image1/X7i-FspEff7PdMQAX2e6deKl9bSgnphp_Sm4ILtigOF8GIf_pl3dtFhuT_tLO7azrRjZ08gpRPzjYWymubl5-nAJLZmwiBlej1IfPcGNWBERcO8UeK3M91pD5ehiEPgB1Ui6I4RLEAyW0O27Kcqr28dF4qK0JYr4_XjxbZ0lWwRDlkMDff9zOP3wV8opMo_xdjJQCr9EyCn40VpUK0Diy5pyGsls3gLM1DpC3h8l7xChOe68N-787_6IGGzdWq9ACjQe2eyHgGyd2Zoz9BD1iZDmUS9Fq9igMWYqelCMlILeszG6J-hcqyP4plS__5uLQHA_AO06l3DBvIf9OBS94hGTTHZHvFRVrKVDk3ZAkWrEy-f5usGQ1b8YGryXCnq8i1SBsgUHs_TRG7xc_3gcBhKMI79ZolTuUzXE-o9cpQMN7hNNIEjmvLWal7pElSDMZk2GKYV4XNGqPpQ6kMjeoscodOCcmlURCSr9PLEF-Kjqapq6c-0JG4t1cSgZOHpfifmGi-50oN-RIfCZ3IPSpmWRj90=" alt="나는 미국 월배당 ETF로 40대에 은퇴한다 상품 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          </a>
+          <div class="aff-body">
+            <span class="aff-tag">배당주 · 월배당 투자</span>
+            <h3>나는 미국 월배당 ETF로 40대에 은퇴한다</h3>
+            <p class="wl-fit"><b>이런 분께</b> · 월배당 ETF를 굴려 40대에 은퇴하는 현실적인 방법이 궁금한 분</p>
+            <div class="aff-price"><strong>16,920원</strong><span class="aff-badge">로켓배송</span></div>
+            <a class="btn btn-sm btn-primary aff-cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=8356314773&amp;itemId=24145488140&amp;vendorItemId=91164316259&amp;traceid=V0-153-cdb46cee226260ab&amp;requestid=20261227234840469315990292&amp;token=31850C%7CGM&amp;pt=0&amp;slot=2" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a>
+          </div>
+        </article>
+        <article class="aff-card">
+          <a class="aff-thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=7634906649&amp;itemId=20271747122&amp;vendorItemId=87474986514&amp;traceid=V0-153-3a5857807172a553&amp;requestid=20261227234829028178714740&amp;token=31850C%7CGM&amp;pt=0&amp;slot=1" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1" aria-hidden="true">
+            <img src="https://ads-partners.coupang.com/image1/XLf-n8oRlaAqGXu3XN1rO_zIhu5sD1q9Y58fYO98a7IJ2DiPldm1iub95WEokArhrbkWRq_8_OMw_zEJGZbz2kwJbKKS0Ydho9zSfNxkBn6R7-1y_5yippnNBdcoZ5cIH-WihofQdFlIeCTl0nOEBN866qBopHEXrBtF3_ipvbmMaD9LV3rgLFJE0s8U879NOJASLYptblYAFPKJbRyKGLMW5hct2DI3xtzeRRy6YNmekGAOjDIVoyfYuN2SYXrj1feafzcrCLiX9ZEjUZnCPVOQ76gC_WQppEYIn4eU3yhAwphtbtxxDUErLwsndUkxiHNqg4lHI9q0QmcPXFlsvmYu9es3xo-4mBgjE6fUjpxGjjiqDFcnxS6W7wI3n9vHMTXpG5vGh_sobdhjx4x8XkgQIRMZBiVcpXLWU8O9YqP6egVhzgPzgMy_Z_3fCyfCrpvz7IhulQoEuhzDTGFAU_wjsjC7ITj_4LVvNtE1gqmw6Fm6rWKdhI7oKwogPmRbpqDrmn-4Sdw=" alt="마법의 연금 굴리기 전면 개정판 상품 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          </a>
+          <div class="aff-body">
+            <span class="aff-tag">ETF · 연금저축/ISA</span>
+            <h3>마법의 연금 굴리기 전면 개정판</h3>
+            <p class="wl-fit"><b>이런 분께</b> · 연금저축·IRP·ISA 세제 혜택을 ETF로 어떻게 굴리는지 알고 싶은 분</p>
+            <div class="aff-price"><strong>16,200원</strong><span class="aff-badge">로켓배송</span></div>
+            <a class="btn btn-sm btn-primary aff-cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=7634906649&amp;itemId=20271747122&amp;vendorItemId=87474986514&amp;traceid=V0-153-3a5857807172a553&amp;requestid=20261227234829028178714740&amp;token=31850C%7CGM&amp;pt=0&amp;slot=1" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a>
+          </div>
+        </article>
+        <article class="aff-card">
+          <a class="aff-thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9106756825&amp;itemId=26775209031&amp;vendorItemId=91067204456&amp;traceid=V0-153-6c0da66830c8cb26&amp;requestid=20261227234829829069998689&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=6" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1" aria-hidden="true">
+            <img src="https://ads-partners.coupang.com/image1/ThY_KqBk6q69CZhSToXBrqsARgSD6XvtNtPR2_LmdXpAwcHcciFLMo21i0LfF00N5O1xYwQolVhGxklnWJ1w7Oft9lZHF8VzuqnqDxo_ADCuU7KR-EbWdIid-BFNagfrxbrUXyUL3KC_1_uf-dk3gMXP60b9qkeKqd669KPigQUYe3PCbA-cr-sU--l3B_BgzW6FMea812E-kflsP-Lf0Ja2G0zVkUqaXONg8L5XOs5Q_JJ5Mo26219v8jZH6_4CZLlGDbimi-BB-dbIa80w86y5D2YGvwWIujj1cY8pKF9qF6peNEg4I2k60ZJxsgu2rTdtQK8FpZkVzVQSEHzRgRWx6SYTyygH6lusv3_vsgd-xIE2dI_W_800VlK8LVO3xSqu3l-V8EJhbMKC1qVtIMGAiH3jpv_sJzNS2zPApTFEb6xLZUuLO2T_AQ_149B55fYAsxvtaaPUye7FhpSpGmInY0jvJxsCAk6MxZUwydtLQoby2pDmmM330lm75M5x-C73d6xZvpOkhswVkaWPzw_ChvaGmPR8OY0zd2xSsEf1-bo=" alt="ETF 투자 무작정 따라하기 - 손쉽게 투자해서 확실히 수익 내는 ETF의 모든 것 상품 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          </a>
+          <div class="aff-body">
+            <span class="aff-tag">ETF · 연금저축/ISA</span>
+            <h3>ETF 투자 무작정 따라하기 - 손쉽게 투자해서 확실히 수익 내는 ETF의 모든 것</h3>
+            <p class="wl-fit"><b>이런 분께</b> · ETF를 처음 고를 때 무엇을 어떤 순서로 담아야 할지 실전 가이드가 필요한 분</p>
+            <div class="aff-price"><strong>19,800원</strong></div>
+            <a class="btn btn-sm btn-primary aff-cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9106756825&amp;itemId=26775209031&amp;vendorItemId=91067204456&amp;traceid=V0-153-6c0da66830c8cb26&amp;requestid=20261227234829829069998689&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=6" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a>
+          </div>
+        </article>
       </div>
 
-      <div class="fire-bt-grid mt-2">
-        <div class="card fire-bt-card">
-          <div class="fire-bt-card-head">
-            <h3>① 수익률 변화</h3>
-            <span>누적 총수익률(%) · 분배금은 현금으로 받았다고 가정(재투자 안 함), 세전</span>
-          </div>
-          <div class="fire-bt-chart" id="btReturnChart" role="img" aria-label="수익률 변화 그래프">
-            <p class="small muted mb-0 fire-bt-empty">계산 중…</p>
-          </div>
-        </div>
-        <div class="card fire-bt-card">
-          <div class="fire-bt-card-head">
-            <h3>② NAV(평가액) 변화</h3>
-            <span>포트폴리오 평가액(원) · 주가×환율, 받은 분배금은 제외 · 점선 = 처음 원금</span>
-          </div>
-          <div class="fire-bt-chart" id="btNavChart" role="img" aria-label="평가액 변화 그래프">
-            <p class="small muted mb-0 fire-bt-empty">계산 중…</p>
-          </div>
-        </div>
-        <div class="card fire-bt-card fire-bt-card-wide">
-          <div class="fire-bt-card-head">
-            <h3>③ 매월 세후 현금흐름</h3>
-            <span>분배락일 기준 월별 분배금에서 선택한 계좌의 세금을 뺀 금액(만 원) · 점선 = 목표 월 생활비 · 가로축 숫자는 월(첫 칸은 연.월, 장기 구간은 분기 눈금)</span>
-          </div>
-          <div class="fire-bt-chart fire-bt-chart-flow" id="btFlowChart" role="img" aria-label="매월 세후 현금흐름 그래프">
-            <p class="small muted mb-0 fire-bt-empty">계산 중…</p>
-          </div>
-          <div class="fire-bt-flow-stats" id="btFlowStats"></div>
-        </div>
-      </div>
-
-      <div class="fire-bt-explain" id="btExplain">계산 중…</div>
-
-      <div class="mt-2">
-        <div class="table-wrap">
-          <table class="data">
-            <caption class="visually-hidden">선택한 종목별 기간 성과: 비중, 기간 수익률, 지금 평가액, 받은 분배금, 기여 손익</caption>
-            <thead>
-              <tr>
-                <th scope="col">선택 종목</th>
-                <th scope="col">비중</th>
-                <th scope="col">기간 수익률 <span class="small muted">가격+분배·세전</span></th>
-                <th scope="col">지금 평가액</th>
-                <th scope="col">받은 분배금 (세전)</th>
-                <th scope="col">기여 손익 (세전)</th>
-              </tr>
-            </thead>
-            <tbody id="btTableBody">
-              <tr><td colspan="6">계산 중…</td></tr>
-            </tbody>
-          </table>
-          <div class="table-note" id="btTableNote">기여 손익 = 지금 평가액 + 받은 분배금 − 처음 투자금. 표의 금액은 모두 세전이며, 세후 현금흐름은 위 ③번 그래프와 요약에 반영했습니다. ‘상장 …부터’ 배지가 붙은 종목은 선택 기간 시작 전에 상장되지 않아 실제 첫 거래일부터 편입한 종목입니다(그 전 기간은 현금 보유·수익률 0% 가정, 기간 수익률도 상장일 이후 기준).</div>
-        </div>
-        <p class="table-hint">좌우로 넘기면 분배금과 기여 손익까지 볼 수 있습니다 →</p>
-      </div>
-
-      <div class="fire-bt-basis" id="btBasis">—</div>
+      <p class="aff-note">
+        가격은 2026-12-27 조회 기준이며 변동될 수 있습니다. 상품 이미지와 정보는 쿠팡 파트너스 API에서 제공받았습니다.
+        이 사이트는 특정 책의 구매를 권유하지 않으며, 구매 결정과 책임은 본인에게 있습니다.
+        이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+      </p>
     </div>
   </section>
 
+  <!-- ============================ FAQ ============================ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">쉬운 FAQ</span>
+          <h2>자주 묻는 질문</h2>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>FIRE 계산기의 달성률은 어떻게 계산하나요?</h3>
+          <p class="small muted mb-0">
+            선택한 계좌의 <strong>세후 월 현금흐름 ÷ 목표 월 생활비</strong>입니다.
+            기본값(목돈 3억 원·균형형 프리셋·일반계좌)이면 선택한 5개 상품의 최근 1년 실제 분배율 가중평균이 약 7.22%, 세전 월 약 181만 원, 세후 월 약 153만 원으로
+            목표 생활비 250만 원의 약 61%가 됩니다. 같은 조건에서 연금저축·IRP(4.4% 가정)는 월 약 173만 원, ISA(일반형·비과세 200만 원)는 월 약 164만 원으로 계산됩니다.
+            분배율은 시세에 따라 바뀌므로 화면의 최신 숫자를 기준으로 보세요.
+          </p>
+        </div>
+        <div class="card">
+          <h3>ETF를 직접 골라 2년·3년 백테스팅은 어떻게 계산하나요?</h3>
+          <p class="small muted mb-0">
+            ETF 편집 탭에서 고른 종목과 비중대로 <strong>선택한 기간(3년·2년·1년·6개월·3개월) 시작일 종가</strong>에 투자했다고 가정하고, 그 기간의 실제 일별 주가와 분배금으로 계산합니다.
+            미국 종목은 그날그날의 원/달러 환율로 원화 환산하고, 분배금은 분배락일(ex-date) 기준으로 받은 현금으로 봅니다(재투자 안 함).
+            ③ 매월 세후 현금흐름에는 선택한 계좌의 세금 가정(일반 15.4%·연금 3.3~5.5%·ISA 비과세+9.9%)을 반영했습니다.
+            상장한 지 선택한 기간보다 짧은 ETF는 가격을 지어내지 않고 실제 첫 거래일부터 편입하며, 그 전 기간은 현금(수익률 0%)으로 계산하고 노란 안내 배지로 표시합니다.
+            과거의 실측 결과이며 미래 수익을 보장하지 않습니다.
+          </p>
+        </div>
+        <div class="card">
+          <h3>25개 ETF·종목은 어떤 기준으로 골랐나요?</h3>
+          <p class="small muted mb-0">
+            자산규모(순자산)·인지도·거래량을 기준으로 <strong>한국 커버드콜 ETF 5종, 미국 커버드콜 ETF 5종, 한국 고배당주 5종목, 미국 고배당·배당성장 5종, 단기 안전자산 5종</strong>을 골랐습니다.
+            단기 안전자산은 국내 CD·KOFR 파킹형 ETF 4종과 미국 만기 0~3개월 초단기 국채 ETF <strong>SGOV</strong>입니다(SGOV는 달러로 사고 원화 수령액은 환율에 따라 달라집니다).
+            가격·분배금·환율은 매일 자동으로 갱신되며, 특정 상품의 추천이 아닙니다.
+          </p>
+        </div>
+        <div class="card">
+          <h3>AI 추천 프리셋은 어떤 기준으로 만들었나요?</h3>
+          <p class="small muted mb-0">
+            각 분류 대표 1종으로 <strong>방어·성장·월현금흐름·달러 분산</strong>을 고르게 섞은 참고용 조합입니다.
+            한국 커버드콜 441640(KODEX 미국배당커버드콜액티브)·미국 커버드콜 JEPI·한국 고배당 KB금융(105560)·미국 배당성장 SCHD·미국 초단기 국채 SGOV를
+            최근 12개월 실제 분배율, 분배 주기(월·분기), 기간별 총수익률, 변동성을 비교해 비중을 정했습니다.
+            세 종목이 3년 내내 실제 데이터가 있어 3년 백테스트에도 빈 구간이 없고, 투자 추천이 아닌 데이터 기반 예시입니다.
+          </p>
+        </div>
+        <div class="card">
+          <h3>커버드콜 ETF 분배율 8~11%를 그대로 믿어도 되나요?</h3>
+          <p class="small muted mb-0">
+            아닙니다. 이 계산기의 분배율은 <strong>최근 12개월 실제 분배금 ÷ 현재가</strong>(세전)이며, 그 값이 앞으로도 이어진다고 가정한 것입니다.
+            커버드콜 ETF의 높은 분배율은 콜옵션 프리미엄에서 나오기 때문에 분배금 일부가 원금·옵션 프리미엄 성격일 수 있고,
+            주가가 크게 오르면 상승분을 다 누리지 못합니다. 기초자산이 하락하면 원금 손실도 그대로 발생하며 분배금은 줄거나 늘 수 있습니다.
+          </p>
+        </div>
+        <div class="card">
+          <h3>일반계좌·ISA·연금저축 중 어디가 세후에 유리한가요?</h3>
+          <p class="small muted mb-0">
+            단순 세금 가정만 보면 보통 연금저축·IRP(수령 시 3.3~5.5%)와 ISA(비과세 한도 초과분 9.9% 분리과세)가 일반계좌(15.4% 원천징수)보다 세후 금액이 큽니다.
+            목돈 3억 원·가중 분배율 7.22% 기준으로 세전 월 약 181만 원이 일반계좌 세후 약 153만 원, ISA 일반형 세후 약 164만 원, 연금저축 4.4% 가정 세후 약 173만 원입니다.
+            다만 인출 제약·과세이연 구조·해외 원천징수 처리 등 조건이 달라, 계좌별 역할을 나누는 것이 일반적입니다.
+          </p>
+        </div>
+        <div class="card">
+          <h3>월 300만 원 배당에 필요한 원금은 얼마인가요?</h3>
+          <p class="small muted mb-0">
+            세후 월 300만 원이 목표라면 세전 연 배당은 3,000,000 × 12 ÷ (1 − 0.154) ≈ 4,255만 원입니다. 배당률 3%면 원금 약 14억 2,000만 원, 4%면 약 10억 6,000만 원, 5%면 약 8억 5,000만 원입니다.
+          </p>
+        </div>
+        <div class="card">
+          <h3>월 500만 원 배당을 받으려면 원금이 얼마나 필요한가요?</h3>
+          <p class="small muted mb-0">
+            세후 500만 원이 목표라면 배당률 4% 기준 약 <strong>17억 7,300만 원</strong>입니다.
+            세전 500만 원이 목표라면 15억 원, 배당률 5%라면 약 14억 1,800만 원으로 줄어듭니다.
+            아래 기존 도구에서 목표 금액과 배당률을 바꾸면 바로 다시 계산됩니다.
+          </p>
+        </div>
+        <div class="card">
+          <h3>배당소득세 15.4%는 어떻게 계산되나요?</h3>
+          <p class="small muted mb-0">
+            소득세 14% + 지방소득세 1.4%(소득세의 10%)입니다. 세전 배당 1,000만 원이면 154만 원을 떼고 846만 원을 받습니다.
+            원천징수로 끝나는 분리과세이고, 금융소득 2,000만 원 초과 시에만 종합과세로 넘어갑니다.
+          </p>
+        </div>
+        <div class="card">
+          <h3>금융소득종합과세 기준은 얼마인가요?</h3>
+          <p class="small muted mb-0">
+            이자와 배당을 합쳐 연 2,000만 원입니다. 배당률 4% 기준 원금 5억 원이 경계선이고,
+            이를 넘으면 다른 소득과 합산해 6~45% 누진세율로 정산합니다. 원천징수분은 선납으로 공제됩니다.
+            위에서 일반계좌를 고르면 연 세전 분배금이 2,000만 원을 넘는 순간 경고 박스가 뜹니다.
+          </p>
+        </div>
+        <div class="card">
+          <h3>다른 수입이 없을 때 금융소득이 2,000만 원을 넘으면 세금이 바로 많이 늘어나나요?</h3>
+          <p class="small muted mb-0">
+            아닙니다. 소득세법 제62조 비교과세로 ① 종합과세 방식(2,000만 원 × 14% + 2,000만 원 초과 금융소득 − 기본공제 150만 원에 6~45% 누진세율)과 ② 분리과세 방식(금융소득 전액 × 14%) 중 큰 금액이 국세가 됩니다.
+            다른 소득이 0원이면 금융소득 약 8,120만 원까지는 ②가 커서 원천징수 15.4%로 세금이 끝나고 추가 부담이 없습니다.
+            다만 세금이 0원이어도 금융소득이 2,000만 원을 넘으면 건강보험 피부양자에서 탈락하거나 지역가입자 보험료가 부과될 수 있어 별도 확인이 필요합니다.
+          </p>
+        </div>
+        <div class="card">
+          <h3>배당 재투자(DRIP)는 결과를 얼마나 바꾸나요?</h3>
+          <p class="small muted mb-0">
+            기본값 조건(10년)에서 재투자를 켜면 끈 경우보다 최종 자산이 20~30%가량 커집니다.
+            기간이 길수록 차이가 벌어지므로, 현금흐름이 급하지 않다면 재투자가 복리에는 유리합니다.
+            기존 도구에서 재투자 ON/OFF를 바꿔 비교할 수 있습니다.
+          </p>
+        </div>
+        <div class="card">
+          <h3>계산기 결과를 그대로 믿어도 되나요?</h3>
+          <p class="small muted mb-0">
+            아닙니다. 이 계산기는 분배율·세율을 가정으로 놓고 계산하는 모델입니다.
+            실제로는 분배금이 줄고 주가가 흔들리며, 세법과 환율도 변합니다. 투자 조언이 아니므로 목표를 세우는 참고값으로만 쓰세요.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+    <!-- ============================ 더 알아보기 (가정·절세·기존 도구·계산식·가이드) ============================ -->
+    <section class="section" id="more">
+      <div class="wrap">
+        <details class="fire-more" id="fireMore">
+          <summary>
+            <span class="eyebrow">더 알아보기</span>
+            <span class="fire-more-title">가정과 위험 · 절세 가이드 · 기존 도구(목표 역산·도달 시뮬레이터) · 계산식 · 실전 가이드</span>
+            <span class="fire-more-sub">이 계산기가 숫자를 만드는 가정과 위험, 계좌별 절세 가이드, 목표 월 배당에서 필요 원금을 역산하는 기존 도구와 도달 시뮬레이터, 계산식, 실전 가이드를 모두 담았습니다. 펼쳐서 확인하세요.</span>
+          </summary>
+          <div class="fire-more-body">
   <!-- ============================ 05 · 가정과 위험 ============================ -->
   <section class="section" id="assumptions">
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">05 · 가정과 위험</span>
+          <span class="eyebrow">가정과 위험</span>
           <h2>숫자를 읽기 전에 알아야 할 것</h2>
           <p>이 계산기는 실제 최근 3년 데이터로 과거를 계산하는 도구입니다. 수익률 예측이나 투자 조언이 아닙니다.</p>
         </div>
@@ -764,6 +779,7 @@
       </div>
     </div>
   </section>
+
 
   <!-- ============================ 06 · 절세 가이드 & 제휴 슬롯 ============================ -->
   <section class="section" id="tax-guides">
@@ -801,6 +817,7 @@
       </div>
     </div>
   </section>
+
 
   <!-- ============================ 기존 도구 (접힘) ============================ -->
   <section class="section" id="reverse">
@@ -1070,6 +1087,7 @@
     </div>
   </section>
 
+
 <section class="section" id="formula">
     <div class="wrap">
       <div class="section-head">
@@ -1123,11 +1141,12 @@
       </div>
     </div>
   </section>
+
 <section class="section" id="guide">
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">03 · 실전 가이드</span>
+          <span class="eyebrow">실전 가이드</span>
           <h2>계산 전에 알아야 할 네 가지</h2>
           <p>세금과 재투자, 그리고 이 계산기가 담지 못한 것들.</p>
         </div>
@@ -1191,220 +1210,293 @@
       </div>
     </div>
   </section>
-  <!-- ============================ FAQ ============================ -->
-  <section class="section" id="faq">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">FAQ</span>
-          <h2>자주 묻는 질문</h2>
-        </div>
+
+          </div>
+        </details>
       </div>
-      <div class="grid grid-2">
-        <div class="card">
-          <h3>FIRE 계산기의 달성률은 어떻게 계산하나요?</h3>
-          <p class="small muted mb-0">
-            선택한 계좌의 <strong>세후 월 현금흐름 ÷ 목표 월 생활비</strong>입니다.
-            기본값(목돈 3억 원·균형형 프리셋·일반계좌)이면 선택한 5개 상품의 최근 1년 실제 분배율 가중평균이 약 7.22%, 세전 월 약 181만 원, 세후 월 약 153만 원으로
-            목표 생활비 250만 원의 약 61%가 됩니다. 같은 조건에서 연금저축·IRP(4.4% 가정)는 월 약 173만 원, ISA(일반형·비과세 200만 원)는 월 약 164만 원으로 계산됩니다.
-            분배율은 시세에 따라 바뀌므로 화면의 최신 숫자를 기준으로 보세요.
+    </section>
+  </div>
+
+  <!-- ============================ 탭 2 · ETF 편집 & 백테스트 ============================ -->
+  <div class="fire-panel" id="firePanel-portfolio" role="tabpanel" aria-labelledby="fireTabBtn-portfolio" data-fire-panel="portfolio" hidden aria-hidden="true">
+    <section class="section" id="portfolio">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">탭 2 · ETF 편집 &amp; 백테스트</span>
+            <h2>5개 분류에서 실제 ETF·종목을 골라 내 포트폴리오 만들기</h2>
+            <p>분류마다 대표 상품 5개 중 원하는 만큼 골라 담고 비중을 정하면, 고른 상품의 <strong>최근 1년 실제 분배율</strong>로 계산합니다. 담은 상품과 비중은 위 요약·세금 계산에 바로 반영됩니다.</p>
+          </div>
+        </div>
+
+        <div class="card fire-basket-card">
+          <div class="fire-picked-head">
+            <h3 class="mb-0">내가 담은 상품 <span id="firePickedCount">0개</span></h3>
+            <span class="small muted">아래 카드를 눌러 더하거나 뺍니다</span>
+          </div>
+          <ul class="fire-picked" id="firePicked" aria-live="polite">
+            <li class="fire-picked-empty">종목 데이터를 불러오는 중…</li>
+          </ul>
+
+          <div class="fire-total">
+            <span>비중 합계 <strong id="fireWeightSum">0</strong>%</span>
+            <span id="fireNormNote" class="fire-norm-note">—</span>
+            <button class="btn btn-sm btn-ghost" id="fireNormalize" type="button">100%로 맞추기</button>
+          </div>
+          <p class="fire-ai-note">✨ <strong>AI 추천</strong>은 최근 12개월 실제 분배율·분배 주기와 최근 3년 총수익률·변동성을 비교해 방어·성장·월현금흐름·달러 분산을 고르게 섞은 <strong>참고용 데이터 조합</strong>입니다. 투자 추천이 아닙니다.</p>
+          <p class="small muted mt-2 mb-0">
+            고른 상품의 <strong>최근 1년 실제 분배금 ÷ 현재가</strong>를 분배율로 씁니다(세전). 지난 1년의 분배율이 앞으로도 이어진다고 가정한 값이며 미래 수익을 보장하지 않습니다.
           </p>
         </div>
-        <div class="card">
-          <h3>ETF를 직접 골라 2년·3년 백테스팅은 어떻게 계산하나요?</h3>
-          <p class="small muted mb-0">
-            2번에서 고른 종목과 비중대로 <strong>선택한 기간(3년·2년·1년·6개월·3개월) 시작일 종가</strong>에 투자했다고 가정하고, 그 기간의 실제 일별 주가와 분배금으로 계산합니다.
-            미국 종목은 그날그날의 원/달러 환율로 원화 환산하고, 분배금은 분배락일(ex-date) 기준으로 받은 현금으로 봅니다(재투자 안 함).
-            ③ 매월 세후 현금흐름에는 선택한 계좌의 세금 가정(일반 15.4%·연금 3.3~5.5%·ISA 비과세+9.9%)을 반영했습니다.
-            상장한 지 선택한 기간보다 짧은 ETF는 가격을 지어내지 않고 실제 첫 거래일부터 편입하며, 그 전 기간은 현금(수익률 0%)으로 계산하고 노란 안내 배지로 표시합니다.
-            과거의 실측 결과이며 미래 수익을 보장하지 않습니다.
-          </p>
-        </div>
-        <div class="card">
-          <h3>25개 ETF·종목은 어떤 기준으로 골랐나요?</h3>
-          <p class="small muted mb-0">
-            자산규모(순자산)·인지도·거래량을 기준으로 <strong>한국 커버드콜 ETF 5종, 미국 커버드콜 ETF 5종, 한국 고배당주 5종목, 미국 고배당·배당성장 5종, 단기 안전자산 5종</strong>을 골랐습니다.
-            단기 안전자산은 국내 CD·KOFR 파킹형 ETF 4종과 미국 만기 0~3개월 초단기 국채 ETF <strong>SGOV</strong>입니다(SGOV는 달러로 사고 원화 수령액은 환율에 따라 달라집니다).
-            가격·분배금·환율은 매일 자동으로 갱신되며, 특정 상품의 추천이 아닙니다.
-          </p>
-        </div>
-        <div class="card">
-          <h3>AI 추천 프리셋은 어떤 기준으로 만들었나요?</h3>
-          <p class="small muted mb-0">
-            각 분류 대표 1종으로 <strong>방어·성장·월현금흐름·달러 분산</strong>을 고르게 섞은 참고용 조합입니다.
-            한국 커버드콜 441640(KODEX 미국배당커버드콜액티브)·미국 커버드콜 JEPI·한국 고배당 KB금융(105560)·미국 배당성장 SCHD·미국 초단기 국채 SGOV를
-            최근 12개월 실제 분배율, 분배 주기(월·분기), 기간별 총수익률, 변동성을 비교해 비중을 정했습니다.
-            세 종목이 3년 내내 실제 데이터가 있어 3년 백테스트에도 빈 구간이 없고, 투자 추천이 아닌 데이터 기반 예시입니다.
-          </p>
-        </div>
-        <div class="card">
-          <h3>커버드콜 ETF 분배율 8~11%를 그대로 믿어도 되나요?</h3>
-          <p class="small muted mb-0">
-            아닙니다. 이 계산기의 분배율은 <strong>최근 12개월 실제 분배금 ÷ 현재가</strong>(세전)이며, 그 값이 앞으로도 이어진다고 가정한 것입니다.
-            커버드콜 ETF의 높은 분배율은 콜옵션 프리미엄에서 나오기 때문에 분배금 일부가 원금·옵션 프리미엄 성격일 수 있고,
-            주가가 크게 오르면 상승분을 다 누리지 못합니다. 기초자산이 하락하면 원금 손실도 그대로 발생하며 분배금은 줄거나 늘 수 있습니다.
-          </p>
-        </div>
-        <div class="card">
-          <h3>일반계좌·ISA·연금저축 중 어디가 세후에 유리한가요?</h3>
-          <p class="small muted mb-0">
-            단순 세금 가정만 보면 보통 연금저축·IRP(수령 시 3.3~5.5%)와 ISA(비과세 한도 초과분 9.9% 분리과세)가 일반계좌(15.4% 원천징수)보다 세후 금액이 큽니다.
-            목돈 3억 원·가중 분배율 7.22% 기준으로 세전 월 약 181만 원이 일반계좌 세후 약 153만 원, ISA 일반형 세후 약 164만 원, 연금저축 4.4% 가정 세후 약 173만 원입니다.
-            다만 인출 제약·과세이연 구조·해외 원천징수 처리 등 조건이 달라, 계좌별 역할을 나누는 것이 일반적입니다.
-          </p>
-        </div>
-        <div class="card">
-          <h3>월 300만 원 배당에 필요한 원금은 얼마인가요?</h3>
-          <p class="small muted mb-0">
-            세후 월 300만 원이 목표라면 세전 연 배당은 3,000,000 × 12 ÷ (1 − 0.154) ≈ 4,255만 원입니다. 배당률 3%면 원금 약 14억 2,000만 원, 4%면 약 10억 6,000만 원, 5%면 약 8억 5,000만 원입니다.
-          </p>
-        </div>
-        <div class="card">
-          <h3>월 500만 원 배당을 받으려면 원금이 얼마나 필요한가요?</h3>
-          <p class="small muted mb-0">
-            세후 500만 원이 목표라면 배당률 4% 기준 약 <strong>17억 7,300만 원</strong>입니다.
-            세전 500만 원이 목표라면 15억 원, 배당률 5%라면 약 14억 1,800만 원으로 줄어듭니다.
-            아래 기존 도구에서 목표 금액과 배당률을 바꾸면 바로 다시 계산됩니다.
-          </p>
-        </div>
-        <div class="card">
-          <h3>배당소득세 15.4%는 어떻게 계산되나요?</h3>
-          <p class="small muted mb-0">
-            소득세 14% + 지방소득세 1.4%(소득세의 10%)입니다. 세전 배당 1,000만 원이면 154만 원을 떼고 846만 원을 받습니다.
-            원천징수로 끝나는 분리과세이고, 금융소득 2,000만 원 초과 시에만 종합과세로 넘어갑니다.
-          </p>
-        </div>
-        <div class="card">
-          <h3>금융소득종합과세 기준은 얼마인가요?</h3>
-          <p class="small muted mb-0">
-            이자와 배당을 합쳐 연 2,000만 원입니다. 배당률 4% 기준 원금 5억 원이 경계선이고,
-            이를 넘으면 다른 소득과 합산해 6~45% 누진세율로 정산합니다. 원천징수분은 선납으로 공제됩니다.
-            위에서 일반계좌를 고르면 연 세전 분배금이 2,000만 원을 넘는 순간 경고 박스가 뜹니다.
-          </p>
-        </div>
-        <div class="card">
-          <h3>다른 수입이 없을 때 금융소득이 2,000만 원을 넘으면 세금이 바로 많이 늘어나나요?</h3>
-          <p class="small muted mb-0">
-            아닙니다. 소득세법 제62조 비교과세로 ① 종합과세 방식(2,000만 원 × 14% + 2,000만 원 초과 금융소득 − 기본공제 150만 원에 6~45% 누진세율)과 ② 분리과세 방식(금융소득 전액 × 14%) 중 큰 금액이 국세가 됩니다.
-            다른 소득이 0원이면 금융소득 약 8,120만 원까지는 ②가 커서 원천징수 15.4%로 세금이 끝나고 추가 부담이 없습니다.
-            다만 세금이 0원이어도 금융소득이 2,000만 원을 넘으면 건강보험 피부양자에서 탈락하거나 지역가입자 보험료가 부과될 수 있어 별도 확인이 필요합니다.
-          </p>
-        </div>
-        <div class="card">
-          <h3>배당 재투자(DRIP)는 결과를 얼마나 바꾸나요?</h3>
-          <p class="small muted mb-0">
-            기본값 조건(10년)에서 재투자를 켜면 끈 경우보다 최종 자산이 20~30%가량 커집니다.
-            기간이 길수록 차이가 벌어지므로, 현금흐름이 급하지 않다면 재투자가 복리에는 유리합니다.
-            기존 도구에서 재투자 ON/OFF를 바꿔 비교할 수 있습니다.
-          </p>
-        </div>
-        <div class="card">
-          <h3>계산기 결과를 그대로 믿어도 되나요?</h3>
-          <p class="small muted mb-0">
-            아닙니다. 이 계산기는 분배율·세율을 가정으로 놓고 계산하는 모델입니다.
-            실제로는 분배금이 줄고 주가가 흔들리며, 세법과 환율도 변합니다. 투자 조언이 아니므로 목표를 세우는 참고값으로만 쓰세요.
-          </p>
-        </div>
+
+      <!-- 5개 분류 × 대표 상품 5개 = 25개 카드 -->
+      <div class="fire-picker-head">
+        <h3>분류별 대표 상품에서 직접 고르기</h3>
+        <p>5개 분류 × 대표 5개 = 25개. <strong>카드를 누르면 내 포트폴리오에 담기고</strong>(다시 누르면 빠짐), 담긴 카드 안에서 비중을 조절합니다.</p>
       </div>
-    </div>
-  </section>
-
-
-  <!-- ============================ 추천 도서 (쿠팡 파트너스) ============================ -->
-  <section class="section" id="books">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">추천 도서</span>
-          <h2>📚 FIRE·경제적 자유·배당·ETF 추천 도서 6권</h2>
-          <p>FIRE 계산기로 월 현금흐름을 그려 봤다면, 그 뒤에 필요한 공부를 도와줄 책 6권입니다. <strong>‘이런 분께’</strong> 한 줄 추천으로 골라 보세요. 가격은 <strong>2026-12-27 조회 기준 · 변동 가능</strong>하며, 실제 가격·재고·배송 조건은 쿠팡 페이지가 우선합니다.</p>
-        </div>
+      <div class="fire-picker" id="firePicker" aria-live="polite">
+        <p class="small muted fire-picker-loading">종목 데이터를 불러오는 중…</p>
       </div>
-
-      <p class="aff-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-
-      <div class="aff-grid">
-        <article class="aff-card">
-          <a class="aff-thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9873373866&amp;itemId=29578543291&amp;vendorItemId=95242605128&amp;traceid=V0-153-340c3015f235926f&amp;requestid=20261227234825822315644202&amp;token=31850C%7CGM&amp;pt=0&amp;slot=8" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1" aria-hidden="true">
-            <img src="https://ads-partners.coupang.com/image1/RMvyhhgHZE2N38msRG6Y0HVz9RPPGafTHCMf5r99PoRrspeoL8pzuHG1eVX2CHBvbloZs2To0vSrTbCjgNvTjNYViSFZFsoSscPNL2AILzyIrsyHxdHXbspp2azSBGjQKYAsibRqu5Cvr3Y8NIdOIMMIx2iFFa7_ziHdQtS8cGRWzUDAPJEOLKVmaB7ejYVOUSlQAKa2aLIrZ-N6ETJov0i3kRbuLMeu8wH223nz6UBbN2L-lHOqv-nZzlCJ5PdR0nIbLlCmz5bTSGt9vG6Qkfk6iLXNqwudJ4m7SijJQ-DJfzTc9_7snwB5BlglMDNK5wm96Iz9H29T8BVVv5_qs26Fd6AzzD8wZpggfo3iiEBIvwurZE5Ty5v2ZLLBnf10sYDc4-TuoChvJdUZjCEvoikyjJjzPqSbX2w7e2bZBle-Qe_eHGk1Qj3qeUjoN16HWHY6ru55Y3-2IlLiwiTkmTZX0ySqmB1NPbKsXlid67VlNsr-aoDdIclgO_gdDshyKYx6mp0JmVeoND_XbhkHXAGk7ohg7UoGB5OvMd5_oiQ=" alt="부의 추월차선 10주년 스페셜 에디션 (미국 아마존 금융 사업 분야 1위 베스트셀러) 상품 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          </a>
-          <div class="aff-body">
-            <span class="aff-tag">경제적 자유 · FIRE 입문</span>
-            <h3>부의 추월차선 10주년 스페셜 에디션 (미국 아마존 금융 사업 분야 1위 베스트셀러)</h3>
-            <p class="wl-fit"><b>이런 분께</b> · 월급·직장이라는 ‘느린 길’을 벗어나 내 사업과 자산으로 부를 만드는 ‘빠른 길’을 알고 싶은 분</p>
-            <div class="aff-price"><strong>15,750원</strong></div>
-            <a class="btn btn-sm btn-primary aff-cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9873373866&amp;itemId=29578543291&amp;vendorItemId=95242605128&amp;traceid=V0-153-340c3015f235926f&amp;requestid=20261227234825822315644202&amp;token=31850C%7CGM&amp;pt=0&amp;slot=8" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a>
-          </div>
-        </article>
-        <article class="aff-card">
-          <a class="aff-thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=6577836581&amp;itemId=14790204240&amp;vendorItemId=82030154343&amp;traceid=V0-153-1d0c7ab6bc5ce2b3&amp;requestid=20261227234839743274223977&amp;token=31850C%7CGM&amp;pt=0&amp;slot=1" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1" aria-hidden="true">
-            <img src="https://ads-partners.coupang.com/image1/Pc7od-EdAgdXthNhPXfH7Zmqr9pYxZGm3Nwo7TDgHRtPg2JQjPTe1aaAfQp9WJdL0WMixGVjG2zVjp7SHDvpqK0TS2648qE0YbpTAcVHJ22LTddBz_4UBmbq06bwlaXnp2XhtyGQZJe06zOEev5dnKysLxd1nGIFKhRHHrlWb3VEn63TQayuEDpxiPOCONYxOJq_CkkIQxDRMxfRbMd6HoQqFadzvUZhkgKvx_5dVaKXpFC8-4_PsJb4qiZ-wV02zk6oOvHnL9KWpIce70hOd5UR7__nF95zl-1efwERtU_rGHCpqo0RjBq_gtZUdTSw_B9eoCVawzD1TsAcVoNVO56ohPlwC2GngUZ_ThUuCmKdNPXvitbNfZ7ZcZkGsnzrZthUDNx14tNriwk5-gAkuz6-cNR_E4LG6SEjfqCCd0llotDLZZo_-xtJEQt8-ReW0_bfsyS0vzIuEqsuLvYFo_GBGvfPga9g1A8ETfkrG3isCrbfOZrBqrYP_TA8FlooOuR1t3D4duGvP3wq99yCDgC7" alt="월급쟁이 부자로 은퇴하라(10만 부 돌파 기념 증보판) 상품 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          </a>
-          <div class="aff-body">
-            <span class="aff-tag">경제적 자유 · FIRE 입문</span>
-            <h3>월급쟁이 부자로 은퇴하라(10만 부 돌파 기념 증보판)</h3>
-            <p class="wl-fit"><b>이런 분께</b> · 월급쟁이 그대로 차곡차곡 모아 40~50대 조기 은퇴를 준비하고 싶은 분</p>
-            <div class="aff-price"><strong>17,820원</strong><span class="aff-badge">로켓배송</span></div>
-            <a class="btn btn-sm btn-primary aff-cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=6577836581&amp;itemId=14790204240&amp;vendorItemId=82030154343&amp;traceid=V0-153-1d0c7ab6bc5ce2b3&amp;requestid=20261227234839743274223977&amp;token=31850C%7CGM&amp;pt=0&amp;slot=1" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a>
-          </div>
-        </article>
-        <article class="aff-card">
-          <a class="aff-thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=168490029&amp;itemId=482364910&amp;vendorItemId=4218852633&amp;traceid=V0-153-b59a8bfed3721c75&amp;requestid=20261227234840469315990292&amp;token=31850C%7CGM&amp;pt=0&amp;slot=7" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1" aria-hidden="true">
-            <img src="https://ads-partners.coupang.com/image1/QV-ICcQ4YiRU4GEAQVDhx95TjQhzZIrVK-dQovMgqxnjkmbT0esO9hlyIBDO-eFahG_rqOc-GWfhYtnegQSwZ3v47cJHgRB0Z6lzvaiKsUOIAkXoHSyWqM90bFcF3Me8bAtTsga38c1zYbjD_DetIrA1mYyotVTbj2-mdWtnh9rVdibgPx0xMFXLymnEIDaF8519CrqEctttPJ-pN1s9RJLBCZrYNM58EL7cuxE3mQ5SaDxumIQ5rD5wfmkta3C7ZQR1GA-fdC4WOWPTeVy9hrGU68r33Jz5wZB41EhBGg1Kkk0JcdCohxo82QSeOeRlyejeCKSVAa0BkCba23XxCdE7nUk_uCFLNYMpOCDOEcTWeTrgeltpPSJgTUouXpIMqoYRKq-fXBk6u5a4ZJuaka-UrR9TEBm95QMpAp3-UbdP9BIfqV5Wj8AlUxGpUJXA8MbcgY2ACYqcp42DrFlYxklqe96WQWSuZ7j_THQ4NfY0Ez13mffyADNG-OFVqUhQJGvVGiw3lKdd7wFzoVr_-A==" alt="[베가북스]잠든 사이 월급 버는 미국 배당주 투자 상품 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          </a>
-          <div class="aff-body">
-            <span class="aff-tag">배당주 · 월배당 투자</span>
-            <h3>[베가북스]잠든 사이 월급 버는 미국 배당주 투자</h3>
-            <p class="wl-fit"><b>이런 분께</b> · 미국 배당주로 매달 월급처럼 들어오는 현금흐름을 만들고 싶은 분</p>
-            <div class="aff-price"><strong>17,100원</strong><span class="aff-badge">로켓배송</span></div>
-            <a class="btn btn-sm btn-primary aff-cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=168490029&amp;itemId=482364910&amp;vendorItemId=4218852633&amp;traceid=V0-153-b59a8bfed3721c75&amp;requestid=20261227234840469315990292&amp;token=31850C%7CGM&amp;pt=0&amp;slot=7" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a>
-          </div>
-        </article>
-        <article class="aff-card">
-          <a class="aff-thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=8356314773&amp;itemId=24145488140&amp;vendorItemId=91164316259&amp;traceid=V0-153-cdb46cee226260ab&amp;requestid=20261227234840469315990292&amp;token=31850C%7CGM&amp;pt=0&amp;slot=2" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1" aria-hidden="true">
-            <img src="https://ads-partners.coupang.com/image1/X7i-FspEff7PdMQAX2e6deKl9bSgnphp_Sm4ILtigOF8GIf_pl3dtFhuT_tLO7azrRjZ08gpRPzjYWymubl5-nAJLZmwiBlej1IfPcGNWBERcO8UeK3M91pD5ehiEPgB1Ui6I4RLEAyW0O27Kcqr28dF4qK0JYr4_XjxbZ0lWwRDlkMDff9zOP3wV8opMo_xdjJQCr9EyCn40VpUK0Diy5pyGsls3gLM1DpC3h8l7xChOe68N-787_6IGGzdWq9ACjQe2eyHgGyd2Zoz9BD1iZDmUS9Fq9igMWYqelCMlILeszG6J-hcqyP4plS__5uLQHA_AO06l3DBvIf9OBS94hGTTHZHvFRVrKVDk3ZAkWrEy-f5usGQ1b8YGryXCnq8i1SBsgUHs_TRG7xc_3gcBhKMI79ZolTuUzXE-o9cpQMN7hNNIEjmvLWal7pElSDMZk2GKYV4XNGqPpQ6kMjeoscodOCcmlURCSr9PLEF-Kjqapq6c-0JG4t1cSgZOHpfifmGi-50oN-RIfCZ3IPSpmWRj90=" alt="나는 미국 월배당 ETF로 40대에 은퇴한다 상품 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          </a>
-          <div class="aff-body">
-            <span class="aff-tag">배당주 · 월배당 투자</span>
-            <h3>나는 미국 월배당 ETF로 40대에 은퇴한다</h3>
-            <p class="wl-fit"><b>이런 분께</b> · 월배당 ETF를 굴려 40대에 은퇴하는 현실적인 방법이 궁금한 분</p>
-            <div class="aff-price"><strong>16,920원</strong><span class="aff-badge">로켓배송</span></div>
-            <a class="btn btn-sm btn-primary aff-cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=8356314773&amp;itemId=24145488140&amp;vendorItemId=91164316259&amp;traceid=V0-153-cdb46cee226260ab&amp;requestid=20261227234840469315990292&amp;token=31850C%7CGM&amp;pt=0&amp;slot=2" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a>
-          </div>
-        </article>
-        <article class="aff-card">
-          <a class="aff-thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=7634906649&amp;itemId=20271747122&amp;vendorItemId=87474986514&amp;traceid=V0-153-3a5857807172a553&amp;requestid=20261227234829028178714740&amp;token=31850C%7CGM&amp;pt=0&amp;slot=1" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1" aria-hidden="true">
-            <img src="https://ads-partners.coupang.com/image1/XLf-n8oRlaAqGXu3XN1rO_zIhu5sD1q9Y58fYO98a7IJ2DiPldm1iub95WEokArhrbkWRq_8_OMw_zEJGZbz2kwJbKKS0Ydho9zSfNxkBn6R7-1y_5yippnNBdcoZ5cIH-WihofQdFlIeCTl0nOEBN866qBopHEXrBtF3_ipvbmMaD9LV3rgLFJE0s8U879NOJASLYptblYAFPKJbRyKGLMW5hct2DI3xtzeRRy6YNmekGAOjDIVoyfYuN2SYXrj1feafzcrCLiX9ZEjUZnCPVOQ76gC_WQppEYIn4eU3yhAwphtbtxxDUErLwsndUkxiHNqg4lHI9q0QmcPXFlsvmYu9es3xo-4mBgjE6fUjpxGjjiqDFcnxS6W7wI3n9vHMTXpG5vGh_sobdhjx4x8XkgQIRMZBiVcpXLWU8O9YqP6egVhzgPzgMy_Z_3fCyfCrpvz7IhulQoEuhzDTGFAU_wjsjC7ITj_4LVvNtE1gqmw6Fm6rWKdhI7oKwogPmRbpqDrmn-4Sdw=" alt="마법의 연금 굴리기 전면 개정판 상품 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          </a>
-          <div class="aff-body">
-            <span class="aff-tag">ETF · 연금저축/ISA</span>
-            <h3>마법의 연금 굴리기 전면 개정판</h3>
-            <p class="wl-fit"><b>이런 분께</b> · 연금저축·IRP·ISA 세제 혜택을 ETF로 어떻게 굴리는지 알고 싶은 분</p>
-            <div class="aff-price"><strong>16,200원</strong><span class="aff-badge">로켓배송</span></div>
-            <a class="btn btn-sm btn-primary aff-cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=7634906649&amp;itemId=20271747122&amp;vendorItemId=87474986514&amp;traceid=V0-153-3a5857807172a553&amp;requestid=20261227234829028178714740&amp;token=31850C%7CGM&amp;pt=0&amp;slot=1" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a>
-          </div>
-        </article>
-        <article class="aff-card">
-          <a class="aff-thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9106756825&amp;itemId=26775209031&amp;vendorItemId=91067204456&amp;traceid=V0-153-6c0da66830c8cb26&amp;requestid=20261227234829829069998689&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=6" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1" aria-hidden="true">
-            <img src="https://ads-partners.coupang.com/image1/ThY_KqBk6q69CZhSToXBrqsARgSD6XvtNtPR2_LmdXpAwcHcciFLMo21i0LfF00N5O1xYwQolVhGxklnWJ1w7Oft9lZHF8VzuqnqDxo_ADCuU7KR-EbWdIid-BFNagfrxbrUXyUL3KC_1_uf-dk3gMXP60b9qkeKqd669KPigQUYe3PCbA-cr-sU--l3B_BgzW6FMea812E-kflsP-Lf0Ja2G0zVkUqaXONg8L5XOs5Q_JJ5Mo26219v8jZH6_4CZLlGDbimi-BB-dbIa80w86y5D2YGvwWIujj1cY8pKF9qF6peNEg4I2k60ZJxsgu2rTdtQK8FpZkVzVQSEHzRgRWx6SYTyygH6lusv3_vsgd-xIE2dI_W_800VlK8LVO3xSqu3l-V8EJhbMKC1qVtIMGAiH3jpv_sJzNS2zPApTFEb6xLZUuLO2T_AQ_149B55fYAsxvtaaPUye7FhpSpGmInY0jvJxsCAk6MxZUwydtLQoby2pDmmM330lm75M5x-C73d6xZvpOkhswVkaWPzw_ChvaGmPR8OY0zd2xSsEf1-bo=" alt="ETF 투자 무작정 따라하기 - 손쉽게 투자해서 확실히 수익 내는 ETF의 모든 것 상품 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          </a>
-          <div class="aff-body">
-            <span class="aff-tag">ETF · 연금저축/ISA</span>
-            <h3>ETF 투자 무작정 따라하기 - 손쉽게 투자해서 확실히 수익 내는 ETF의 모든 것</h3>
-            <p class="wl-fit"><b>이런 분께</b> · ETF를 처음 고를 때 무엇을 어떤 순서로 담아야 할지 실전 가이드가 필요한 분</p>
-            <div class="aff-price"><strong>19,800원</strong></div>
-            <a class="btn btn-sm btn-primary aff-cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF5923046&amp;pageKey=9106756825&amp;itemId=26775209031&amp;vendorItemId=91067204456&amp;traceid=V0-153-6c0da66830c8cb26&amp;requestid=20261227234829829069998689&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=6" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a>
-          </div>
-        </article>
-      </div>
-
-      <p class="aff-note">
-        가격은 2026-12-27 조회 기준이며 변동될 수 있습니다. 상품 이미지와 정보는 쿠팡 파트너스 API에서 제공받았습니다.
-        이 사이트는 특정 책의 구매를 권유하지 않으며, 구매 결정과 책임은 본인에게 있습니다.
-        이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+      <p class="small muted mt-2 mb-0" id="firePickerFoot">
+        종목은 자산규모(순자산)·인지도·거래량을 기준으로 분류마다 5개씩 골랐습니다. 가격·분배금·환율은 매일 자동으로 갱신됩니다.
+        <span id="fireDataStamp"></span>
       </p>
     </div>
   </section>
+
+
+    <section class="section" id="backtest">
+
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">백테스팅 (최근 3년)</span>
+          <h2>3년·2년·1년 전 이 포트폴리오로 투자했다면?</h2>
+          <p>ETF 편집에서 고른 <strong>종목·비중·투자 원금·계좌 세금</strong>을 그대로 넣어, 실제 최근 3년 주가와 분배금으로 계산합니다. 입력이나 기간을 바꾸면 아래 3개 그래프가 바로 다시 그려집니다.</p>
+        </div>
+        <div class="fire-period" role="group" aria-label="백테스트 기간">
+          <button class="chip" type="button" data-fire-period="36" aria-pressed="false">3년</button>
+          <button class="chip" type="button" data-fire-period="24" aria-pressed="false">2년</button>
+          <button class="chip" type="button" data-fire-period="12" aria-pressed="true">최근 1년</button>
+          <button class="chip" type="button" data-fire-period="6" aria-pressed="false">6개월</button>
+          <button class="chip" type="button" data-fire-period="3" aria-pressed="false">3개월</button>
+        </div>
+      </div>
+
+      <div class="fire-bt-notice" id="btListNotice" hidden></div>
+
+      <div class="fire-kpi-grid fire-bt-kpis" aria-live="polite">
+        <div class="fire-kpi">
+          <div class="k">투자 원금 (기간 시작)</div>
+          <div class="v" id="btKpiPrincipal">—</div>
+          <div class="s" id="btKpiPrincipalSub">—</div>
+        </div>
+        <div class="fire-kpi">
+          <div class="k">지금 평가액 (NAV)</div>
+          <div class="v" id="btKpiNav">—</div>
+          <div class="s" id="btKpiNavSub">—</div>
+        </div>
+        <div class="fire-kpi">
+          <div class="k">받은 분배금 (세전 → 세후)</div>
+          <div class="v" id="btKpiDiv">—</div>
+          <div class="s" id="btKpiDivSub">—</div>
+        </div>
+        <div class="fire-kpi">
+          <div class="k">총수익률 (가격 + 분배금, 세전)</div>
+          <div class="v" id="btKpiReturn">—</div>
+          <div class="s" id="btKpiReturnSub">—</div>
+        </div>
+      </div>
+
+      <div class="fire-bt-grid mt-2">
+        <div class="card fire-bt-card">
+          <div class="fire-bt-card-head">
+            <h3>① 수익률 변화</h3>
+            <span>누적 총수익률(%) · 분배금은 현금으로 받았다고 가정(재투자 안 함), 세전</span>
+          </div>
+          <div class="fire-bt-chart" id="btReturnChart" role="img" aria-label="수익률 변화 그래프">
+            <p class="small muted mb-0 fire-bt-empty">계산 중…</p>
+          </div>
+        </div>
+        <div class="card fire-bt-card">
+          <div class="fire-bt-card-head">
+            <h3>② NAV(평가액) 변화</h3>
+            <span>포트폴리오 평가액(원) · 주가×환율, 받은 분배금은 제외 · 점선 = 처음 원금</span>
+          </div>
+          <div class="fire-bt-chart" id="btNavChart" role="img" aria-label="평가액 변화 그래프">
+            <p class="small muted mb-0 fire-bt-empty">계산 중…</p>
+          </div>
+        </div>
+        <div class="card fire-bt-card fire-bt-card-wide">
+          <div class="fire-bt-card-head">
+            <h3>③ 매월 세후 현금흐름</h3>
+            <span>분배락일 기준 월별 분배금에서 선택한 계좌의 세금을 뺀 금액(만 원) · 점선 = 목표 월 생활비 · 가로축 숫자는 월(첫 칸은 연.월, 장기 구간은 분기 눈금)</span>
+          </div>
+          <div class="fire-bt-chart fire-bt-chart-flow" id="btFlowChart" role="img" aria-label="매월 세후 현금흐름 그래프">
+            <p class="small muted mb-0 fire-bt-empty">계산 중…</p>
+          </div>
+          <div class="fire-bt-flow-stats" id="btFlowStats"></div>
+        </div>
+      </div>
+
+      <div class="fire-bt-explain" id="btExplain">계산 중…</div>
+
+      <div class="mt-2">
+        <div class="table-wrap">
+          <table class="data">
+            <caption class="visually-hidden">선택한 종목별 기간 성과: 비중, 기간 수익률, 지금 평가액, 받은 분배금, 기여 손익</caption>
+            <thead>
+              <tr>
+                <th scope="col">선택 종목</th>
+                <th scope="col">비중</th>
+                <th scope="col">기간 수익률 <span class="small muted">가격+분배·세전</span></th>
+                <th scope="col">지금 평가액</th>
+                <th scope="col">받은 분배금 (세전)</th>
+                <th scope="col">기여 손익 (세전)</th>
+              </tr>
+            </thead>
+            <tbody id="btTableBody">
+              <tr><td colspan="6">계산 중…</td></tr>
+            </tbody>
+          </table>
+          <div class="table-note" id="btTableNote">기여 손익 = 지금 평가액 + 받은 분배금 − 처음 투자금. 표의 금액은 모두 세전이며, 세후 현금흐름은 위 ③번 그래프와 요약에 반영했습니다. ‘상장 …부터’ 배지가 붙은 종목은 선택 기간 시작 전에 상장되지 않아 실제 첫 거래일부터 편입한 종목입니다(그 전 기간은 현금 보유·수익률 0% 가정, 기간 수익률도 상장일 이후 기준).</div>
+        </div>
+        <p class="table-hint">좌우로 넘기면 분배금과 기여 손익까지 볼 수 있습니다 →</p>
+      </div>
+
+      <div class="fire-bt-basis" id="btBasis">—</div>
+    </div>
+  </section>
+
+
+  </div>
+
+  <!-- ============================ 탭 3 · 세금 계산 ============================ -->
+  <div class="fire-panel" id="firePanel-tax" role="tabpanel" aria-labelledby="fireTabBtn-tax" data-fire-panel="tax" hidden aria-hidden="true">
+    <section class="section" id="tax">
+      <div class="wrap">
+      <!-- ============================ 금융소득종합과세 계산기 (다른 수입 0원 기준) ============================ -->
+      <div class="card fire-tax-card" id="fire-tax-calc">
+        <div class="fire-tax-head">
+          <div>
+            <span class="eyebrow">탭 3 · 세금 계산 — 금융소득종합과세 계산기 · 2026년 귀속</span>
+            <h3 class="fire-tax-title">💰 금융소득 2,000만 원 초과 시 예상 세금 <span class="fire-tax-title-sub">(다른 수입 0원 기준)</span></h3>
+            <p class="fire-tax-lead">이자·배당 등 금융소득이 연 <strong>2,000만 원</strong>을 넘을 때, <strong>다른 종합소득이 없다고 가정</strong>하고 소득세법 제62조 <strong>비교과세</strong>(종합과세 방식 A vs 분리과세 방식 B 중 큰 금액)로 세금을 계산합니다. 내 포트폴리오의 <strong>연 세전 분배금</strong>이 자동으로 들어옵니다.</p>
+          </div>
+          <label class="fire-tax-sync" for="fireTaxSync">
+            <input type="checkbox" id="fireTaxSync" checked>
+            <span>포트폴리오 연 금융소득 자동 연동</span>
+          </label>
+        </div>
+
+        <p class="fire-tax-easy"><strong>쉽게 말하면</strong> — 다른 소득이 없으면 금융소득이 2,000만 원을 넘어도 약 <strong>8,120만 원까지는 5월에 더 낼 세금이 0원</strong>이고, 그 위부터만 추가 세금이 생깁니다. (건강보험료는 별도 확인)</p>
+
+        <div class="fire-tax-controls">
+          <div class="field fire-tax-field">
+            <label for="fireTaxIncome">연 금융소득 (이자 + 배당, 세전 · 만 원)</label>
+            <div class="slider-row">
+              <input type="range" id="fireTaxIncomeRange" min="0" max="30000" step="100" value="0" aria-label="연 금융소득 조절">
+              <input class="input" id="fireTaxIncome" type="number" inputmode="numeric" min="0" max="100000" step="10" value="0" aria-label="연 금융소득 (만 원)">
+            </div>
+          </div>
+          <div class="fire-tax-quick" role="group" aria-label="연 금융소득 빠른 선택">
+            <span class="fire-tax-quick-label">빠른 선택</span>
+            <button class="chip" type="button" data-fire-tax="2000" aria-pressed="false">2,000만</button>
+            <button class="chip" type="button" data-fire-tax="3000" aria-pressed="false">3,000만</button>
+            <button class="chip" type="button" data-fire-tax="5000" aria-pressed="false">5,000만</button>
+            <button class="chip" type="button" data-fire-tax="8000" aria-pressed="false">8,000만</button>
+            <button class="chip" type="button" data-fire-tax="10000" aria-pressed="false">1억</button>
+            <button class="chip" type="button" data-fire-tax="15000" aria-pressed="false">1.5억</button>
+            <button class="chip chip-ai" type="button" id="fireTaxSyncBtn" aria-pressed="true">내 포트폴리오 값</button>
+          </div>
+        </div>
+
+        <div class="fire-kpi-grid fire-tax-kpis" aria-live="polite">
+          <div class="fire-kpi">
+            <div class="k">연 금융소득 (세전)</div>
+            <div class="v" id="fireTaxKpiIncome">—</div>
+            <div class="s" id="fireTaxKpiIncomeSub">—</div>
+          </div>
+          <div class="fire-kpi">
+            <div class="k">종합과세 비교 결과 (A vs B)</div>
+            <div class="v fire-tax-result" id="fireTaxKpiResult">—</div>
+            <div class="s" id="fireTaxKpiResultSub">—</div>
+          </div>
+          <div class="fire-kpi">
+            <div class="k">실효세율 (국세 + 지방세)</div>
+            <div class="v" id="fireTaxKpiEff">—</div>
+            <div class="s" id="fireTaxKpiEffSub">—</div>
+          </div>
+          <div class="fire-kpi">
+            <div class="k">세후 월 수령액</div>
+            <div class="v" id="fireTaxKpiMonthly">—</div>
+            <div class="s" id="fireTaxKpiMonthlySub">—</div>
+          </div>
+        </div>
+
+        <div class="fire-tax-lines">
+          <div class="fire-tax-formula" id="fireTaxFormula">—</div>
+          <div class="fire-tax-withheld" id="fireTaxWithheldLine">—</div>
+          <div class="fire-tax-health" id="fireTaxHealth">
+            <strong>건강보험료 별도 확인</strong> — 세금이 0원이어도 금융소득이 연 2,000만 원을 넘으면 건강보험 <strong>피부양자 자격이 상실</strong>되거나 <strong>지역가입자 보험료가 부과</strong>될 수 있습니다(소득·재산에 따라 달라 별도 확인 권장).
+          </div>
+        </div>
+
+        <div class="fire-tax-chart-wrap">
+          <div class="fire-tax-chart-head">
+            <h4>금융소득 구간별 실효세율 (2,000만 ~ 2억 원)</h4>
+            <span>초록 음영 = 추가 세금 0원 구간 · 파란 점 = 내 위치</span>
+          </div>
+          <div class="fire-tax-chart" id="fireTaxChart" role="img" aria-label="금융소득에 따른 실효세율 그래프">
+            <p class="small muted mb-0">계산 중…</p>
+          </div>
+          <p class="fire-tax-chart-note" id="fireTaxChartNote">—</p>
+        </div>
+
+        <details class="fire-tax-details">
+          <summary>구간별 세금 비교표 펼쳐보기 (2,000만 ~ 2억 원)</summary>
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="visually-hidden">연 금융소득 구간별 비교과세 방식 A·B 세액과 최종 세액, 실효세율, 추가 납부 세액</caption>
+              <thead>
+                <tr>
+                  <th scope="col">연 금융소득</th>
+                  <th scope="col">방식 A (종합과세)</th>
+                  <th scope="col">방식 B (분리과세)</th>
+                  <th scope="col">최종 세액 (국세+지방세)</th>
+                  <th scope="col">실효세율</th>
+                  <th scope="col">5월 추가 납부</th>
+                </tr>
+              </thead>
+              <tbody id="fireTaxTableBody">
+                <tr><td colspan="6">계산 중…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fire-tax-table-note">A·B는 국세(소득세) 기준이고, 최종 세액은 지방소득세(소득세의 10%)를 더한 값입니다. 원천징수 15.4%(소득세 14% + 지방세 1.4%)로 이미 낸 세금을 빼면 5월에 추가로 낼 세금이 됩니다. 2,000만 원 이하 구간은 실제 종합과세 대상이 아니며 15.4% 원천징수로 납세가 끝납니다.</p>
+        </details>
+
+        <p class="fire-tax-disclaimer small muted">
+          다른 소득 0원·본인 기본공제 150만 원만 반영한 단순 추정치입니다. 2026년 귀속 소득세법 제55조(기본세율 6~45%)·제62조(비교과세) 기준이며, 외국납부세액공제·실제 건강보험료(피부양자 탈락/지역가입자 전환)·ISA/연금계좌 비과세분·고배당기업 배당 분리과세(2026년 신설, 신청 시)는 반영하지 않았습니다.
+        </p>
+      </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================ 모바일 하단 고정 요약 바 (≤768px) ============================ -->
+  <div class="fire-mbar" id="fireMbar" role="region" aria-label="월 세후 요약과 탭 이동">
+    <div class="fire-mbar-sum">
+      <strong id="fireMbarMonthly">—</strong>
+      <span id="fireMbarYield">—</span>
+    </div>
+    <div class="fire-mbar-tabs" role="group" aria-label="탭 이동">
+      <button type="button" class="fire-mbar-tab is-active" data-fire-tab="summary" aria-pressed="true">요약</button>
+      <button type="button" class="fire-mbar-tab" data-fire-tab="portfolio" aria-pressed="false">ETF</button>
+      <button type="button" class="fire-mbar-tab" data-fire-tab="tax" aria-pressed="false">세금</button>
+    </div>
+  </div>
+
 
 <div class="wrap">
     <div class="ad-slot" aria-hidden="true"></div>
@@ -1470,7 +1562,7 @@
 <script src="assets/js/common.js" defer></script>
 <script src="assets/js/analytics.js" defer></script>
 <script src="assets/js/cashflow.js" defer></script>
-<script src="assets/js/fire-calculator.js?v=20261228b" defer></script>
+<script src="assets/js/fire-calculator.js?v=20261228c" defer></script>
 <script src="assets/js/sns-share.js?v=20261227c" defer></script>
 </body>
 </html>

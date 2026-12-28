@@ -6335,3 +6335,131 @@ table.data.bt-table td { overflow-wrap: anywhere; }
   html[lang="ko"] .site-nav a { font-size: 0.84rem; padding: 7px 5px; white-space: nowrap; }
   html[lang="ko"] .lang-switch a { font-size: 0.62rem; padding: 2px 4px; letter-spacing: 0.01em; }
 }
+
+/* ==========================================================================
+   FIRE 계산기 3초 직관성 UX 개편 (2026-12-28) — cashflow.html (body.page-fire) 전용
+   · 히어로: 3초 입력(투자금·목표 월 현금흐름·프리셋) → 큰 숫자 결과 + 성향 배지 + 공유
+   · sticky 알약 3탭(한눈에 요약 · ETF 편집&백테스트 · 세금 계산) + 세부 설정 접기
+   · 모바일(≤768px) 하단 고정 요약 바
+   공통 클래스는 건드리지 않고 .fire-* / body.page-fire 범위로만 적용한다.
+   ========================================================================== */
+.page-fire .hero.fire-hero { padding: 30px 0 14px; }
+.page-fire .fire-hero .hero-lead { margin-bottom: 16px; max-width: 760px; }
+
+/* --- 히어로 그리드: 왼쪽 입력 / 오른쪽 큰 숫자 결과 --- */
+.fire-hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 16px; align-items: stretch; }
+.fire-hero-inputs { display: flex; flex-direction: column; gap: 14px; padding: 20px 22px; }
+.fire-hero-field { min-width: 0; }
+.fire-hero-field > label, .fire-hero-field-label { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin: 0 0 6px; font-size: 0.96rem; font-weight: 800; color: var(--text); }
+.fire-step { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--btc); color: #0b1220; font-size: 0.78rem; font-weight: 900; line-height: 1; }
+.fire-hero-numrow { display: flex; align-items: baseline; gap: 8px; }
+.fire-hero-numrow .fire-hero-input { width: 190px !important; max-width: 62%; flex: 0 1 190px; padding: 8px 12px !important; font-size: 1.55rem !important; font-weight: 800; text-align: right; letter-spacing: -0.02em; line-height: 1.25; }
+.fire-hero-unit { font-size: 0.95rem; font-weight: 700; color: var(--muted); }
+.fire-hero-range { margin-top: 6px; }
+.fire-hero-field .help { margin-top: 4px; }
+.fire-hero-presets { margin: 0 0 6px; gap: 7px; }
+.fire-hero-presets .chip { font-size: 0.88rem; padding: 9px 14px; }
+.fire-hero-inputs .fire-preset-note { margin: 0; font-size: 0.78rem; }
+
+.fire-hero-result { display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 20px 22px; border-color: rgba(247, 147, 26, 0.42); background: linear-gradient(155deg, rgba(247, 147, 26, 0.14) 0%, rgba(17, 24, 40, 0.96) 52%, #0f1624 100%); }
+.fire-hero-result-k { font-size: 0.85rem; font-weight: 800; color: #fcd9a8; letter-spacing: -0.01em; }
+.fire-hero-result-k span { color: var(--muted); font-weight: 700; }
+.fire-hero-result-v { font-size: clamp(2.1rem, 4.6vw, 3.1rem); font-weight: 900; letter-spacing: -0.035em; line-height: 1.12; color: #ffb457; font-variant-numeric: tabular-nums; margin: 2px 0; }
+.fire-hero-result-sub { font-size: 0.84rem; color: var(--muted); line-height: 1.5; font-variant-numeric: tabular-nums; }
+.fire-hero-prog { position: relative; height: 8px; border-radius: 999px; background: rgba(148, 163, 184, 0.18); overflow: hidden; margin: 4px 0 2px; }
+.fire-hero-prog span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #f7931a, #ffb84d); transition: width 0.2s ease; }
+.fire-hero-prog.is-over span { background: linear-gradient(90deg, #16a34a, #4ade80); }
+.fire-hero-result-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 2px; }
+.fire-hero-chip { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: #0b1220; font-size: 0.78rem; font-weight: 700; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fire-hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; padding-top: 6px; }
+.fire-hero-share-note { margin: 0; min-height: 1.1em; font-size: 0.76rem; line-height: 1.5; color: var(--muted-2); }
+.fire-hero-share-note.is-ok { color: #6ee7a0; }
+.fire-hero-share-note.is-err { color: #fca5a5; }
+
+/* --- 세부 설정 (접힘) --- */
+.fire-settings { margin-top: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg-2); }
+.fire-settings > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 12px 16px; font-size: 0.86rem; }
+.fire-settings > summary::-webkit-details-marker { display: none; }
+.fire-settings-label { font-weight: 800; color: var(--btc); white-space: nowrap; }
+.fire-settings-val { font-weight: 700; color: var(--muted); }
+.fire-settings[open] > summary { border-bottom: 1px solid var(--line); }
+.fire-settings-body { padding: 14px 16px 16px; }
+.fire-settings-body h3 { margin: 0 0 8px; font-size: 0.96rem; }
+.fire-settings-body .seg { margin-bottom: 2px; }
+.fire-settings-foot { display: flex; justify-content: flex-end; margin-top: 12px; }
+
+/* --- sticky 알약 3탭 바 --- */
+.fire-tabs-wrap { position: sticky; top: var(--fire-head-h, 65px); z-index: 35; background: rgba(8, 11, 18, 0.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); padding: 8px 0; }
+.fire-tabs { display: flex; gap: 8px; }
+.fire-tab { flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--muted); font: inherit; font-size: 0.92rem; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; cursor: pointer; white-space: nowrap; transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease; }
+.fire-tab:hover { color: var(--text); border-color: rgba(247, 147, 26, 0.45); }
+.fire-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fire-tab[aria-selected="true"] { background: linear-gradient(180deg, rgba(247, 147, 26, 0.2), rgba(247, 147, 26, 0.1)); border-color: rgba(247, 147, 26, 0.65); color: #ffd479; box-shadow: inset 0 0 0 1px rgba(247, 147, 26, 0.25); }
+.fire-tab-num { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: rgba(148, 163, 184, 0.18); color: inherit; font-size: 0.72rem; font-weight: 900; }
+.fire-tab[aria-selected="true"] .fire-tab-num { background: var(--btc); color: #0b1220; }
+.fire-tab-short { display: none; }
+
+/* --- 탭 패널 --- */
+.fire-panel[hidden] { display: none !important; }
+.fire-panel { scroll-margin-top: 128px; }
+.fire-panel .section { padding: 28px 0; }
+.fire-panel section[id], .fire-panel div[id] { scroll-margin-top: 130px; }
+.fire-basket-card { padding: 18px 20px; }
+.fire-basket-card .fire-ai-note { margin: 12px 0 10px; }
+.fire-warn p strong { display: inline; font-size: inherit; color: var(--text); margin: 0; }
+.fire-warn p a { color: #7dd3fc; font-weight: 700; text-decoration: underline; }
+.fire-tax-easy { margin: 10px 0 0; padding: 10px 14px; border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 10px; background: rgba(56, 189, 248, 0.07); font-size: 0.86rem; line-height: 1.6; color: var(--text); }
+.fire-tax-easy strong { color: #7dd3fc; }
+
+/* --- 더 알아보기 (접힘) --- */
+.fire-more { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); overflow: hidden; }
+.fire-more > summary { list-style: none; cursor: pointer; padding: 16px 20px; display: flex; flex-direction: column; gap: 4px; position: relative; }
+.fire-more > summary::-webkit-details-marker { display: none; }
+.fire-more > summary::after { content: "+"; position: absolute; right: 20px; top: 14px; font-size: 1.4rem; color: var(--btc); font-weight: 700; line-height: 1; }
+.fire-more[open] > summary::after { content: "−"; }
+.fire-more > summary .eyebrow { margin-bottom: 2px; }
+.fire-more-title { font-weight: 800; font-size: 1.02rem; color: var(--text); padding-right: 30px; line-height: 1.45; }
+.fire-more-sub { font-size: 0.82rem; color: var(--muted); line-height: 1.55; padding-right: 30px; }
+.fire-more-body { border-top: 1px solid var(--line); padding: 2px 0 6px; }
+.fire-more-body .section { padding: 18px 0; }
+.fire-more-body .wrap { max-width: none; padding-left: 20px; padding-right: 20px; }
+
+/* --- 모바일 하단 고정 요약 바 (≤768px) --- */
+.fire-mbar { display: none; }
+@media (max-width: 768px) {
+  body.page-fire { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
+  .fire-mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 12px calc(7px + env(safe-area-inset-bottom, 0px)); background: rgba(11, 18, 32, 0.96); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--line); box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.4); }
+  .fire-mbar-sum { display: flex; flex-direction: column; min-width: 0; overflow: hidden; line-height: 1.25; }
+  .fire-mbar-sum strong { font-size: 0.98rem; font-weight: 900; color: #ffb457; letter-spacing: -0.02em; white-space: nowrap; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; }
+  .fire-mbar-sum span { font-size: 0.72rem; font-weight: 700; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .fire-mbar-tabs { flex: none; display: flex; gap: 4px; }
+  .fire-mbar-tab { appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--muted); font: inherit; font-size: 0.76rem; font-weight: 800; padding: 8px 10px; border-radius: 10px; cursor: pointer; white-space: nowrap; }
+  .fire-mbar-tab.is-active { background: var(--btc-soft); border-color: rgba(247, 147, 26, 0.6); color: #ffd479; }
+}
+
+@media (max-width: 900px) {
+  .fire-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .fire-hero-result { order: -1; }
+}
+@media (max-width: 760px) {
+  .page-fire .hero.fire-hero { padding: 22px 0 12px; }
+  .fire-hero-inputs, .fire-hero-result { padding: 16px 16px; }
+  .fire-hero-numrow .fire-hero-input { width: 160px !important; flex-basis: 160px; font-size: 1.4rem !important; }
+  .fire-hero-result-v { font-size: clamp(2rem, 11vw, 2.7rem); }
+  .fire-tabs-wrap { top: var(--fire-head-h, 65px); padding: 6px 0; }
+  .fire-tab { font-size: 0.82rem; padding: 8px 6px; gap: 5px; }
+  .fire-tab-long { display: none; }
+  .fire-tab-short { display: inline; }
+  .fire-tab-num { width: 18px; height: 18px; font-size: 0.68rem; }
+  .fire-panel .section { padding: 22px 0; }
+  .fire-settings-body { padding: 12px 12px 14px; }
+  .fire-more > summary { padding: 14px 14px; }
+  .fire-more > summary::after { right: 14px; top: 12px; }
+  .fire-more-body .wrap { padding-left: 14px; padding-right: 14px; }
+}
+@media (max-width: 480px) {
+  .fire-hero-actions .btn { flex: 1 1 0; }
+}
+@media print {
+  .fire-tabs-wrap, .fire-mbar { display: none !important; }
+}
