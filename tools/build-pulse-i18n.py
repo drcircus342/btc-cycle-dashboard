@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""시장 펄스(pulse.html) 5개 외국어판 생성기 (en·de·ja·es·zh) — 2026-12-29 갱신.
+"""시장 펄스(pulse.html) 5개 외국어판 생성기 (en·de·ja·es·zh) — 2026-12-30 갱신.
 
-한국어 pulse.html(기준 2026-12-29 07:30 KST)의 구조·수치·X 원문 URL 5건·
-기준 시각·면책 고지를 그대로 옮기고, '오늘의 쉬운 그림 해설'(5만 달러를 다시 내줬다 — 오늘 볼 숫자 세 가지)은
+한국어 pulse.html(기준 2026-12-30 07:00 KST)의 구조·수치·X 원문 URL 5건·
+기준 시각·면책 고지를 그대로 옮기고, '오늘의 쉬운 그림 해설'(5만 달러를 못 지켰다 — $48,000 턱걸이, 오늘 볼 숫자 세 가지)은
 순수 HTML/CSS 인포그래픽(.pulse-infog)으로 각 언어에 맞게 그린다.
 
 실행:  python3 tools/build-pulse-i18n.py
@@ -20,11 +20,11 @@ LANG_LABEL = {"ko": ("한국어", "KO"), "en": ("English", "EN"), "de": ("Deutsc
               "ja": ("日本語", "JA"), "es": ("Español", "ES"), "zh": ("中文", "ZH")}
 
 X_URLS = [
-    "https://x.com/RyptoCrypto/status/2137647241762680966",
-    "https://x.com/glassnode/status/2137591367421546958",
-    "https://x.com/PatrickBTCNews/status/2137647754755129652",
-    "https://x.com/Munts001/status/2137488539638231284",
-    "https://x.com/xwincapital/status/2137658583710048487",
+    "https://x.com/Trader1PA/status/2137837721548947741",
+    "https://x.com/glassnode/status/2137994417235497121",
+    "https://x.com/PatrickBTCNews/status/2138009537026142556",
+    "https://x.com/Munts001/status/2137905169249534191",
+    "https://x.com/xwincapital/status/2138002533029462356",
 ]
 
 # ---------------------------------------------------------------------------
@@ -35,12 +35,12 @@ T = {}
 T["en"] = {
  "title": "Why did Bitcoin move today? Market pulse at a glance | BT Cycle",
  "desc": "Today's reasons Bitcoin rose or fell, and investor sentiment — explained in one picture and 3 lines every morning. Optimistic 20% · Neutral 40% · Defensive 40%.",
- "keywords": "bitcoin market pulse, bitcoin sentiment, why did bitcoin move today, X twitter views, bitcoin market temperature, Cuba strike, AI chip export curbs, $50,000, Mt. Gox, mining difficulty, spot ETF net outflow, FOMC minutes, liquidation clusters, fear and greed index",
+ "keywords": "bitcoin market pulse, bitcoin sentiment, why did bitcoin move today, X twitter views, bitcoin market temperature, FOMC minutes, Mt. Gox, 10-year Treasury yield, death cross, spot ETF, liquidation map, fear and greed index, whale deposits",
  "author": "Chiyong Kim | BT Cycle operator",
  "tw_title": "Bitcoin Market Pulse: why Bitcoin moved today | BT Cycle",
  "tw_desc": "Bitcoin's rise and fall reasons and investor sentiment, explained without jargon in one picture and 3 lines every morning.",
- "art_headline": "Why Bitcoin moved today — market pulse from 5 X views (2026-12-29)",
- "art_desc": "A market-sentiment snapshot that splits 5 public X (Twitter) views from Dec 28–29, 2026 into optimistic, neutral and defensive, with today's market temperature, reasons for the move and flow points.",
+ "art_headline": "Why Bitcoin moved today — market pulse from 5 X views (2026-12-30)",
+ "art_desc": "A market-sentiment snapshot that splits 5 public X (Twitter) views from Dec 29–30, 2026 into optimistic, neutral and defensive, with today's market temperature, reasons for the move and flow points.",
  "art_about": "Bitcoin market sentiment",
  "bc2": "Market Pulse",
  "skip": "Skip to content",
@@ -97,17 +97,17 @@ T["en"] = {
    "Contact"
   ]
  ],
- "eyebrow": "Bitcoin Market Pulse · 2026-12-29",
+ "eyebrow": "Bitcoin Market Pulse · 2026-12-30",
  "h1": "Today’s Bitcoin: <span class=\"hl\">why</span> did it move?",
- "lead": "We gathered 5 public market views posted on X (Twitter) on Dec 28–29, 2026 and split them into <strong>optimistic, neutral and defensive</strong>. The sample is small (n=5), so please read it only as a reference for the mood. Unfamiliar terms are explained in one line in the <a class=\"pulse-term\" href=\"#easy-picture\">easy picture guide</a> below.",
- "stamp1": "As of 2026-12-29 07:30 KST",
+ "lead": "We gathered 5 public market views posted on X (Twitter) on Dec 29–30, 2026 and split them into <strong>optimistic, neutral and defensive</strong>. The sample is small (n=5), so please read it only as a reference for the mood. Unfamiliar terms are explained in one line in the <a class=\"pulse-term\" href=\"#easy-picture\">easy picture guide</a> below.",
+ "stamp1": "As of 2026-12-30 07:00 KST",
  "stamp2": "X public posts sample n=5",
  "stamp3": "Not investment advice",
  "gauge_k": "Today’s market temperature",
- "gauge_verdict": "<span class=\"hl\">Neutral · Defensive 40% each</span> — $50K given back, still 'wait for confirmation'",
- "gauge_n": "Sample n=5 · Dec 28–29, 2026",
+ "gauge_verdict": "<span class=\"hl\">Neutral · Defensive 40% each</span> — clinging to $48,000, waiting on the FOMC minutes",
+ "gauge_n": "Sample n=5 · Dec 29–30, 2026",
  "gauge_aria": "Market view thermometer: optimistic 1 post 20%, neutral 2 posts 40%, defensive 2 posts 40% — neutral and defensive tied at 40%",
- "gauge_read": "The <strong>$50,000</strong> reclaimed at Christmas lasted three hours. It touched <strong>$50,352</strong> on Sunday, then slid to <strong>$47,646</strong> overnight on the US strike on Cuba and the US AI-chip export curbs bill, and sits near <strong>$48,640</strong> around 06:00 KST. Optimistic (20%) rests on a cycle analysis — by the post-2015 clock the bear market has run its full course and a 2027 rally is due; Neutral (40%) on Glassnode’s check — <strong>the Christmas bounce was led by spot and perpetual takers and ETF outflows paused, but network activity is at a series low</strong> — and on the daily brief that it fell to <strong>$47,646</strong> and sits near <strong>$48,640</strong>; Defensive (40%) on the weekly outlook — <strong>two shocks, Mt. Gox moving 34,358 BTC, wait for confirmation (WAIT)</strong> — and on the <strong>XWIN index at 35/100 (mild decline)</strong>.",
+ "gauge_read": "Bitcoin bounced to <strong>$49,240</strong> overnight, then slid all day to <strong>$47,710</strong> — just above Monday's <strong>$47,646</strong> low — and trades near <strong>$48,000</strong> at 07:00 KST. Optimistic (20%) rests on the weekly view that <strong>no weekly candle has ever closed below $46,428, and while that holds a move to $60,000 looks increasingly likely</strong>; Neutral (40%) on Glassnode's check that <strong>a discount this deep below the 200-week average appeared only in the 2022 bear market, and past bottoms still took months to form</strong> and on the daily brief that <strong>the overnight $49,240 bounce failed and ETFs are buying without lifting price</strong>; Defensive (40%) on the weekly review that <strong>even with a stronger-than-usual bounce, 6 of 7 past crashes retested the low within three months — a $47,500–49,700 box</strong> — and on the <strong>XWIN index at 37/100 (mild decline)</strong>.",
  "l_opt": "Optimistic",
  "l_neu": "Neutral",
  "l_def": "Defensive",
@@ -117,169 +117,169 @@ T["en"] = {
  "why_h": "Why it rose and fell today",
  "why_p": "The reasons it rose, the reasons it gave back, and flows — in three cards.",
  "up_badge": "↑ Why it rose",
- "up_k": "Bounce from the $47,646 Cuba-strike low",
- "up_num": "$48,640",
- "up_p": "About 30 minutes after reports of the US strike on Cuba at 2:08 AM ET on Mon Dec 28, Bitcoin fell to <strong>$47,646</strong>, then recovered to near $48,300 and trades around <strong class=\"nowrap\">$48,640</strong> at 06:00 KST. Long liquidations were only about <strong>328 BTC</strong> for the size of the drop, and <a class=\"pulse-term\" href=\"#pulseGlossary\">exchange net outflow</a> on Dec 27 (UTC) was <strong class=\"nowrap\">3,405.5 BTC</strong>, easing selling pressure. The Dec 24 <a class=\"pulse-term\" href=\"#pulseGlossary\">spot ETF</a> print of <strong class=\"nowrap\">+$281.7M</strong> and Glassnode’s note that spot and perpetual takers led the Christmas rebound were support as well.",
+ "up_k": "3 straight days of ETF inflows · overnight bounce to $49,240",
+ "up_num": "+$449.3M",
+ "up_p": "Bitcoin bounced to <strong>$49,240</strong> overnight and, after sliding all day, held Monday's <strong>$47,646</strong> low and stopped at <strong>$47,710</strong> (about <strong>$48,000</strong> at 07:00 KST). US <a class=\"pulse-term\" href=\"#pulseGlossary\">spot ETFs</a> took in <strong>+$147.8M</strong> on Monday Dec 28 (IBIT +$78.1M, FBTC +$67.6M) — a third straight inflow day, <strong>+$449.3M</strong> over three sessions and <strong>+$155.4M</strong> over the last five. <a class=\"pulse-term\" href=\"#pulseGlossary\">Exchange net outflow</a> on Dec 28 was <strong>19,565 BTC</strong>, and the 7-day average of <a class=\"pulse-term\" href=\"#pulseGlossary\">whale deposits</a> (100+ BTC) to Binance fell <strong>72%</strong> from <strong>6,700 BTC</strong> on Dec 8 to <strong>1,900 BTC</strong> on Dec 28. Bitcoin processed <strong>1,005,818</strong> transactions in a day — its first day above a million — and XWIN notes Coinbase spot buying has begun to absorb the selling.",
  "down_badge": "↓ Why it gave back",
- "down_k": "Cuba strike + AI-chip curbs — $50K broke in three hours",
- "down_num": "$47,646",
- "down_p": "Bitcoin broke above <strong>$50,000</strong> on Sunday (high <strong class=\"nowrap\">$50,352</strong>) but lost the level three hours later, and overnight slid to <strong class=\"nowrap\">$47,646</strong> on news of the US strike on Cuba — <strong class=\"nowrap\">−6%</strong> from the Christmas high of <strong class=\"nowrap\">$50,681</strong>. As President Trump let a bill tightening AI-chip exports to China become law without his signature, with the curbs starting Friday, the Nasdaq fell <strong class=\"nowrap\">−0.8%</strong> and the crypto market lost about <strong class=\"nowrap\">$43B</strong> in a day. Thin holiday books — pre-Christmas spot volume was <strong class=\"nowrap\">18%</strong> below normal — deepened the drop, and the <a class=\"pulse-term\" href=\"#pulseGlossary\">Fear &amp; Greed</a> index is <strong>13 (extreme fear)</strong>. A 10-year Treasury yield of 5.02–5.03%, a dollar index of 106.40 (+0.25%) and November <a class=\"pulse-term\" href=\"#pulseGlossary\">core PCE</a> at +3.4% weighed on risk assets too. Resistance sits at <strong>$48,900–49,140</strong>, then <strong>$50,000–50,350</strong>.",
+ "down_k": "10-year at 5.1% · Mt. Gox · FOMC wait — $49,240 down to $47,710",
+ "down_num": "$47,710",
+ "down_p": "In New York on Dec 29 the US 10-year Treasury yield touched <strong>5.10%</strong> and closed at <strong>5.06%</strong> (highest since Dec 4). A soft 7-year auction at <strong>4.985%</strong> and a dollar index at <strong>106.8</strong>, the highest since March 2025, added pressure. The S&amp;P 500 fell <strong>−0.34%</strong> with a <a class=\"pulse-term\" href=\"#pulseGlossary\">death cross</a> (50-day average below the 200-day), the Nasdaq <strong>−0.61%</strong> and the Philadelphia semiconductor index <strong>−1.94%</strong>. Mt. Gox wallets moving <strong>34,358 BTC</strong> (about <strong>$1.66B</strong>) to eight new addresses is another weight, and the market is waiting for the AI-chip export curbs starting Jan 1 and the <strong>FOMC minutes at 04:00 KST on Dec 31</strong> (an 84% chance of a +25bp hike in January is priced). The <a class=\"pulse-term\" href=\"#pulseGlossary\">Fear &amp; Greed</a> index is <strong>12 (extreme fear)</strong> — <strong>47 straight days</strong> of extreme fear, the third-longest streak since 2018. Resistance is <strong>$48,300–48,800</strong> then <strong>$49,150–49,550</strong>; support is <strong>$47,650–47,700</strong> then <strong>$47,050–47,400</strong>.",
  "flow_badge": "⇄ Flow point",
- "flow_k": "First annual ETF outflow in 2026 · Mt. Gox 34,358 BTC · FOMC minutes Dec 31",
- "flow_num": "−$7.4B",
- "flow_p": "US <a class=\"pulse-term\" href=\"#pulseGlossary\">spot ETFs</a> are at <strong class=\"nowrap\">−$7.4B</strong> through Dec 24 in 2026, all but confirming the first annual net outflow (2024 +$35.2B, 2025 +$21.3B). The last print was <strong class=\"nowrap\">+$281.7M</strong> on Dec 24 (IBIT +$135.7M, FBTC +$140.8M); the last five confirmed sessions total just <strong class=\"nowrap\">+$20.2M</strong>, and the Dec 28 (Mon) figure was not yet out at the cutoff. Strategy, the biggest corporate buyer, bought zero BTC on Dec 21–27 and spent <strong class=\"nowrap\">$242.6M</strong> buying back its own preferred stock (holds 855,000 BTC). Mt. Gox wallets moved <strong class=\"nowrap\">34,358 BTC</strong> (about $1.66B) after six months; no exchange deposits are confirmed yet. Total futures <a class=\"pulse-term\" href=\"#pulseGlossary\">open interest</a> is about <strong class=\"nowrap\">720k BTC</strong>, <strong class=\"nowrap\">−2.8%</strong> in 24h (790k on Christmas). The biggest <a class=\"pulse-term\" href=\"#pulseGlossary\">liquidation clusters</a> are balanced: longs below at <strong>$47.5K–47.75K</strong> ($2.53B est.) against shorts above at <strong>$49K–49.25K</strong> ($2.02B est.). Next gates: <strong>FOMC minutes at 04:00 KST on Dec 31</strong> and the AI-chip export curbs starting Friday.",
+ "flow_k": "70% of nearby liquidations are shorts above · ETFs buy 3 days vs −$1.97B over 30 days",
+ "flow_num": "$543.6M",
+ "flow_p": "<strong>70%</strong> of nearby <a class=\"pulse-term\" href=\"#pulseGlossary\">liquidation map</a> levels sit in shorts above price (<strong>$543.6M</strong>), against <strong>$236.0M</strong> of longs below (biggest long $47,383, biggest short $48,778) — a break above $48,300 could force a short squeeze toward $48,800. Futures <a class=\"pulse-term\" href=\"#pulseGlossary\">open interest</a> is about <strong>718,410 BTC</strong> ($34.49B, −0.96% in 24h, −6.9% in 7 days) and the <a class=\"pulse-term\" href=\"#pulseGlossary\">funding rate</a> is <strong>+0.0041%</strong> per 8h. ETFs took <strong>+$449.3M</strong> over three straight sessions, but are <strong>−$1.97B</strong> over 30 days and about <strong>−$7.4B</strong> (about 133,500 BTC) cumulatively in 2026. Strategy bought zero BTC on Dec 21–27 (its first week without a purchase since October; holds 855,000 BTC). The <strong>7%</strong> gap between the 90-day average whale deposit price of <strong>$60.8k</strong> and retail's <strong>$65.2k</strong> has appeared only in 2020 and 2022 (about 5,000 BTC of whale deposits also arrived on Dec 28, the day of the Cuba strike response). <a class=\"pulse-term\" href=\"#pulseGlossary\">Realized price</a> (average holder cost) is <strong>$49,410</strong> and long-term holders' average cost is <strong>$46,311</strong> — price is still below both.",
  "easy_eyebrow": "Easy Picture Guide",
  "easy_h": "Today’s easy picture guide",
  "easy_p": "Put the hard numbers down for a moment and look first at <strong>one picture + plain words</strong>.",
- "easy_badge": "Picture as of 2026-12-29 07:30 KST",
+ "easy_badge": "Picture as of 2026-12-30 07:00 KST",
  "infog": {
   "kicker": "Bitcoin in plain words",
-  "title": "Gave back $50,000 — three numbers to watch today",
-  "sub": "Bitcoin handed back the $50,000 it reclaimed at Christmas — here is where it stands in three simple numbers.",
-  "b1_h": "1. Price: $50,352 → $47,646 → about $48,640 now",
-  "b1_note": "Around 06:00 KST it trades near $48,640 (−3.1% vs Sunday) after a Sunday high of $50,352 and an overnight low of $47,646.",
-  "lad_high_e": "↑ Ceiling (Sunday high)",
-  "lad_high_v": "$50,352",
-  "lad_now_e": "● Now (06:00 KST)",
-  "lad_now_v": "about $48,640",
-  "lad_low_e": "↓ Floor (Cuba-strike low)",
-  "lad_low_v": "$47,646",
-  "b1_aria": "Ceiling $50,352 · now about $48,640 · floor $47,646",
-  "b1_key": "Key point: reclaim $48,900–49,140 and $50,000–50,350 comes into view; lose $48,000–48,150 and $47,350–47,650, then $47,500, open up.",
-  "b2_h": "2. Flows: long liquidations below are thicker than shorts above",
-  "b2_note": "Biggest liquidation clusters: longs below at $47.5K–47.75K ($2.53B est.) vs shorts above at $49K–49.25K ($2.02B est.). Exchange net outflow on Dec 27 (UTC) was 3,405.5 BTC.",
-  "m_have": "Shorts above $2.02B",
-  "m_gap": "Longs below $2.53B",
-  "m_have_w": "44.4%",
-  "m_gap_w": "55.6%",
-  "m_aria": "Liquidation clusters: $2.02B in shorts above and $2.53B in longs below — longs slightly larger",
-  "cap_left": "↑ Short liquidations (above $49K–49.25K)",
-  "cap_right": "↓ Long liquidations (below $47.5K–47.75K)",
-  "b3_h": "3. Events: Strategy pauses buying, Mt. Gox moves 34,358 BTC",
-  "b3_note": "Strategy bought 0 BTC on Dec 21–27 and spent $242.6M repurchasing preferred stock (holds 855,000 BTC). Mt. Gox moved 34,358 BTC after six months; no exchange deposits yet.",
-  "d_plus_e": "Dec 24 one-day ETF (IBIT +$135.7M · FBTC +$140.8M)",
-  "d_plus_v": "+$281.7M",
-  "d_minus_e": "2026 cumulative ETF net flow (Farside)",
-  "d_minus_v": "−$7.4B",
-  "d_aria": "Dec 24 one-day ETF +$281.7M · 2026 cumulative −$7.4B",
+  "title": "Lost $50,000 — clinging to $48,000, three numbers to watch today",
+  "sub": "Bitcoin holding the $48,000 line in thin year-end trading — here is today in three simple numbers.",
+  "b1_h": "1. Price: $49,240 → $47,710 → about $48,000 now",
+  "b1_note": "Around 07:00 KST it trades near $48,000 — after a bounce to $49,240 overnight and a slide to $47,710, with Monday's $47,646 low still defended.",
+  "lad_high_e": "↑ Ceiling (overnight bounce high)",
+  "lad_high_v": "$49,240",
+  "lad_now_e": "● Now (07:00 KST)",
+  "lad_now_v": "about $48,000",
+  "lad_low_e": "↓ Floor (Dec 29 low · above Monday's $47,646)",
+  "lad_low_v": "$47,710",
+  "b1_aria": "Ceiling $49,240 · now about $48,000 · floor $47,710",
+  "b1_key": "Key point: reclaim $48,300–48,800 and $49,150–49,550 comes into view; a close below $47,646 opens $47,050–47,400, then a run at a new low.",
+  "b2_h": "2. Flows: 70% of nearby liquidations are shorts above",
+  "b2_note": "70% of nearby liquidation levels are shorts above price ($543.6M), against $236.0M of longs below. Biggest long $47,383 · biggest short $48,778.",
+  "m_have": "Shorts above $543.6M (70%)",
+  "m_gap": "Longs below $236.0M",
+  "m_have_w": "70%",
+  "m_gap_w": "30%",
+  "m_aria": "Liquidation map: $543.6M in shorts above (70%), $236.0M in longs below (30%) — the upside cluster is far larger",
+  "cap_left": "↑ Short liquidations (above $48,778 · $48,300–48,800)",
+  "cap_right": "↓ Long liquidations (below $47,383 · $47,646)",
+  "b3_h": "3. Events: FOMC minutes 04:00 KST Dec 31 · 3 straight days of ETF buying",
+  "b3_note": "ETFs took +$147.8M on Dec 28, a third straight inflow day (+$449.3M over three days). But 30 days are −$1.97B and 2026 cumulative is −$7.4B.",
+  "d_plus_e": "Dec 28 one-day ETF (IBIT +$78.1M · FBTC +$67.6M)",
+  "d_plus_v": "+$147.8M",
+  "d_minus_e": "30-day ETF net outflow (3-day total +$449.3M)",
+  "d_minus_v": "−$1.97B",
+  "d_aria": "Dec 28 one-day ETF +$147.8M · 30-day cumulative −$1.97B",
   "b4_h": "So here's how to read it now",
-  "c1_t": "Up: $48,900–49,140 → $50,000–50,350",
-  "c1_d": "Reclaim the Sunday high of $50,352 and close above $50,400, and $52,000–55,500 opens up.",
-  "c2_t": "Down: $48,000–48,150 → $47,500 → $46,441",
-  "c2_d": "Below $47,500, the path is $46,441 → $44,425. A thick buyer shelf of about 1.08M BTC sits at $46.7K–48.0K.",
-  "c3_t": "Next: FOMC minutes 04:00 KST Dec 31 · AI-chip curbs start Friday",
-  "c3_d": "Watch the 100-month average near $50,100 at Thursday's year-end close; the Dec 28 ETF print and the minutes’ tone are the first tests.",
-  "foot": "Plain-language infographic · Not investment advice · As of 2026-12-29 07:30 KST"
+  "c1_t": "Up: $48,300–48,800 → $49,150–49,550",
+  "c1_d": "Reclaim the overnight high of $49,240 and close above $50,400, and $52,000 opens up.",
+  "c2_t": "Down: $47,646 → $47,050–47,400 → retest of $40,800",
+  "c2_d": "A close below $47,646 invites a new post-Christmas low. Lose $47,500 and $46,300 comes next — at worst a retest of the Dec 5 low of $40,800.",
+  "c3_t": "Next: FOMC minutes 04:00 KST Dec 31 · AI-chip curbs start Jan 1",
+  "c3_d": "Markets price an 84% chance of a +25bp hike in January. A hawkish minutes could push yields and the dollar back up.",
+  "foot": "Plain-language infographic · Not investment advice · As of 2026-12-30 07:00 KST"
  },
- "figcap": "Figure 1. The day Bitcoin gave back $50K — about <strong>$48,640</strong> now, Sunday high <strong>$50,352</strong> · low <strong>$47,646</strong> · liquidation clusters <strong>$2.02B vs $2.53B</strong> · 2026 ETFs <strong>−$7.4B</strong>. Figures as of 2026-12-29 07:30 KST.",
+ "figcap": "Figure 1. The day Bitcoin lost $50K — about <strong>$48,000</strong> now, overnight high <strong>$49,240</strong> · low <strong>$47,710</strong> · liquidation map shorts <strong>$543.6M</strong> vs longs <strong>$236.0M</strong> · 3-day ETFs <strong>+$449.3M</strong>. Figures as of 2026-12-30 07:00 KST.",
  "sum_k": "3-second summary",
- "sum1_b": "Christmas $50,352 → $47,646 on the Cuba strike → about $48,640 now.",
- "sum1_s": "Reclaim $48,900–49,140 and $50,000–50,350 comes into view; lose $48,000–48,150 and $47,350–47,650, then $47,500, open up.",
- "sum2_b": "Liquidation clusters: longs below $2.53B vs shorts above $2.02B — the downside is thicker.",
- "sum2_s": "Futures open interest 720k BTC (−2.8%), exchange net outflow 3,405.5 BTC, spot taker delta −3,558.8 BTC.",
- "sum3_b": "Strategy pauses buying, Mt. Gox moves 34,358 BTC, 2026 ETFs −$7.4B.",
- "sum3_s": "Fear &amp; Greed 13 (extreme fear), mining difficulty −5.94% (2026 −14.6%, first annual decline), FOMC minutes 04:00 KST Dec 31.",
+ "sum1_b": "Overnight $49,240 → $47,710 → about $48,000 now. Monday's $47,646 low still holds.",
+ "sum1_s": "Reclaim $48,300–48,800 and $49,150–49,550 comes into view; a close below $47,646 opens $47,050–47,400 then a new low.",
+ "sum2_b": "70% of nearby liquidations are shorts above ($543.6M), longs below $236.0M.",
+ "sum2_s": "OI 718,410 BTC (−6.9% in 7 days), funding +0.0041%/8h, ETFs 3 straight days +$449.3M · 30 days −$1.97B · 2026 −$7.4B.",
+ "sum3_b": "Fear &amp; Greed 12 (47 straight days of extreme fear), 10-year 5.06%, Mt. Gox 34,358 BTC, FOMC minutes 04:00 KST Dec 31.",
+ "sum3_s": "S&amp;P 500 death cross, dollar index 106.8, AI-chip curbs start Jan 1, an 84% chance of a +25bp hike in January.",
  "gloss_title": "Hard terms, one line each",
  "gloss": [
   [
-   "Exchange net outflow",
-   "When more coins leave exchanges than enter. Read as a sign that the supply for sale is shrinking"
+   "Spot ETF",
+   "A Bitcoin product you buy in a brokerage account. Net inflow = money coming in, net outflow = money leaving"
   ],
   [
-   "Short-term holder (STH)",
-   "People who bought recently. They tend to sell fast when in a loss and sell into rallies"
+   "Exchange net outflow",
+   "When more coins leave exchanges than enter. Read as a sign that the supply for sale is shrinking"
   ],
   [
    "Open interest (futures & options)",
    "The total of futures and options contracts not yet closed. Bigger means larger price swings"
   ],
   [
+   "Liquidation map",
+   "A map of prices where leveraged traders get forced to sell or buy back. Price tends to be pulled toward it"
+  ],
+  [
+   "Funding rate",
+   "The fee longs and shorts pay each other in futures. Positive means longs (the bulls) are paying"
+  ],
+  [
    "Realized price",
    "The average purchase price of all Bitcoin. Above it most holders are in profit, below it in loss"
   ],
   [
-   "Realized cap",
-   "The whole market valued at the price each coin last moved — when it shrinks, the ‘cost’ sitting in the market shrinks too"
+   "Whale deposits",
+   "Large wallets (100+ BTC) moving coins into exchanges. More of it can mean more supply for sale"
   ],
   [
-   "Active addresses",
-   "The number of Bitcoin wallets that transacted in a day. Low means real use is fading"
+   "Death cross",
+   "The 50-day average falling below the 200-day average. Usually read as a bearish signal, though its hit rate varies"
   ],
   [
-   "Liquidation cluster",
-   "Where leveraged traders get forced to sell or buy back. Price tends to be pulled toward it"
-  ],
-  [
-   "Spot ETF",
-   "A Bitcoin product you buy in a brokerage account. Net inflow = money coming in, net outflow = money leaving"
-  ],
-  [
-   "Fear &amp; Greed (13)",
-   "A 0–100 gauge of market mood. 13 is ‘extreme fear’ — very scared"
-  ],
-  [
-   "Mining difficulty",
-   "How hard it is to mine Bitcoin. When it falls, miners’ margins improve"
-  ],
-  [
-   "Core PCE",
-   "US inflation excluding food and energy. It shows underlying price pressure"
+   "Fear &amp; Greed (12)",
+   "A 0–100 gauge of market mood. 12 is ‘extreme fear’ — very scared"
   ],
   [
    "FOMC minutes",
    "The record of the US central bank’s rate meeting. A clue to where rates are headed"
+  ],
+  [
+   "Short-term holder (STH)",
+   "People who bought recently. They tend to sell fast when in a loss and sell into rallies"
+  ],
+  [
+   "Realized cap",
+   "The whole market valued at the price each coin last moved — when it shrinks, the ‘cost’ sitting in the market shrinks too"
   ]
  ],
  "views_h": "5 views from people and institutions",
- "views_p": "Key points from public X posts of Dec 28–29, 2026 — open <strong>View original on X</strong> on each card to check directly.",
+ "views_p": "Key points from public X posts of Dec 29–30, 2026 — open <strong>View original on X</strong> on each card to check directly.",
  "views_badge": "n=5 sample",
  "plain": "In plain words",
  "src": "View original on X ↗",
  "views": [
   {
    "cls": "opt",
-   "tag": "Optimistic · Cycle theory",
+   "tag": "Optimistic · Weekly outlook",
    "date": "2026-12-29",
-   "handle": "@RyptoCrypto",
+   "handle": "@Trader1PA",
    "role": "",
-   "summary": "Across cycles since 2015, bottoms came roughly 510–540 days before the halving and tops 525–546 days after it. After the April 2024 halving the peak arrived on day 534; a bull run lasted about 1,060 days from low to peak and a bear about a year. On that clock, this bear has run its full course. What froze the turn, in this view, was the quantum-computing scare — the last shakeout. The author adds a caveat: cycles are a handful of cases, not a law, and this bottom is not confirmed yet.",
-   "plain": "By the old cycle ‘timetable’, the bottom is due and 2027 should be up. But that is history repeating, not a guarantee."
+   "summary": "$BTC weekly outlook. Despite repeated attempts to push lower, Bitcoin has not closed a single weekly candle below $46,428. As long as this weekly structure holds, a move toward $60,000 looks increasingly likely.",
+   "plain": "No weekly candle has ever closed below $46,428 — a sign buyers keep stepping in there. If that line holds, this chart read sees a path to $60,000."
   },
   {
    "cls": "neu",
-   "tag": "Neutral · On-chain brief",
-   "date": "2026-12-29",
+   "tag": "Neutral · On-chain check",
+   "date": "2026-12-30",
    "handle": "@glassnode",
    "role": "",
-   "summary": "Glassnode’s BTC Market Pulse summary (Dec 28): Bitcoin touched <strong>$50,000</strong> at Christmas and trades near <strong>$48,000</strong> on Monday. The rebound was led by aggressive spot and perpetual buyers (takers), and spot ETF outflows paused. But network activity is at the lowest level of the series and capital keeps leaving.",
-   "plain": "Price rose at Christmas, but actual usage and money are fading — a check that says we still need to see whether the bounce is real."
+   "summary": "A Glassnode on-chain check: Bitcoin is deep in cycle-bottom territory and trades well below its 200-week moving average (about $69,000). Across Bitcoin’s history, discounts this deep appeared only during the 2022 bear market — but past bottoms at this depth still took months to form.",
+   "plain": "The data says it is very cheap by history. But bottoms have usually taken months, not a day — a careful note that a quick rebound should not be expected yet."
   },
   {
    "cls": "neu",
    "tag": "Neutral · Daily brief",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "handle": "@PatrickBTCNews",
    "role": "",
-   "summary": "Sunday’s $50,000 breakout lasted three hours: it touched $50,352, lost the level in the afternoon and was back near $48,300 by midnight. Overnight, about 30 minutes after reports of the US strike on Cuba, it fell to $47,646 — 6% below the Christmas high of $50,681. As Trump let the AI-chip export curbs bill become law without his signature, with curbs starting Friday, the Nasdaq fell 0.8% and crypto lost about $43B in a day. Holiday books were thin — pre-Christmas spot volume was 18% below normal. It now trades near $48,640 (−3.1% vs Sunday) and Fear &amp; Greed is 13 (extreme fear). Strategy bought zero BTC last week and spent $242.6M buying back preferred stock (holds 855,000 BTC). Futures open interest is about 720k BTC, −2.8% in 24h (790k on Christmas); liquidation clusters sit at $48,140 for longs below and $48,964 and $49,138 for shorts above. Resistance $48,900–49,140 then $50,000–50,350; support $48,000–48,150 then $47,350–47,650; watch the 100-month average near $50,100 at Thursday’s year-end close.",
-   "plain": "The Christmas bounce ended in three hours, and two shocks — the Cuba strike and chip curbs — took it to about $48,600. Even the biggest corporate buyer sat out last week."
+   "summary": "Overnight it bounced to $49,240, then sold off all day to near $47,900 (−1.5% vs Monday). Mt. Gox-linked wallets moved 34,358 BTC (about $1.66B) to eight new addresses, with no sign yet of a sale or exchange deposits. The US 10-year hit 5.1% ahead of the December FOMC minutes, and Coinbase volume is under half its usual pace. Spot ETFs took +$147.8M on Dec 28, a third straight day and $449M over three — money is coming in but not lifting price. Strategy bought zero last week (the first week without a purchase since October), and futures traders, the dip buyers until now, joined the selling today, leaving open interest flat at about 720k BTC. 70% of nearby liquidation levels are shorts above ($543.6M, biggest $48,778) against $236.0M of longs below (biggest $47,383). Price is below realized price near $49.5k and Fear &amp; Greed is 12. Resistance $48,300–48,800 then $49,150–49,550; support $47,650–47,700 then $47,050–47,400. A close below $47,646 would be a fresh post-Christmas low.",
+   "plain": "The bounce ended at $49,240 and it slid back to $47,900. ETFs are buying, but yields and Mt. Gox nerves keep price down."
   },
   {
    "cls": "def",
-   "tag": "Defensive · Weekly outlook",
-   "date": "2026-12-28",
+   "tag": "Defensive · Weekly review",
+   "date": "2026-12-29",
    "handle": "@Munts001",
    "role": "",
-   "summary": "The Dec 28 weekly outlook: Bitcoin failed to hold $50,000 twice and trades at $48,337. (1) The Cuba strike took it to $47,646 (about 328 BTC of long liquidations) before a bounce; (2) Mt. Gox wallets moved 34,358 BTC (about $1.66B), 24,052 BTC split into four ~6,000 BTC wallets, with no exchange deposits yet so no sale is confirmed. On Glassnode data, price sits just below the average holder cost of $49,525; long-term holder support is $46,441 and a thick buyer shelf sits at $46.7K–48.0K (about 1.08M BTC). Recent buyers’ cost is $57,119 — underwater — and they sell rallies. Liquidation clusters are nearly balanced: the biggest long trap at $47.5K–47.75K ($2.53B est.) and the biggest short trap at $49K–49.25K ($2.02B est.). Fear &amp; Greed is 13. Expect chopping between $47,500 and $49,700 ahead of Wednesday’s FOMC minutes (2:00 PM ET). Lose $47,500 → $46,441 → $44,425; a daily close above $50,400 with ETF inflows → $52,000–55,500. Verdict: WAIT for confirmation.",
-   "plain": "Rather than guess direction, wait in the $47,500–$49,700 range until it confirms — a cautious view."
+   "summary": "A Dec 29 review: Bitcoin is $48,191, about 18.2% above its Dec 5 low of $40,788 — a stronger rebound than usual. Glassnode compared it with seven large crashes since 2018: December 2026 sits above their typical path, but 6 of the 7 closed below their first low within three months. ETFs took +$147.8M on Dec 28 and +$449.3M over three trading days, yet are −$1.97B over 30 days; the average holder cost is $49,410 and long-term holders $46,311, both above price. Liquidation estimates: about $369M of longs at $47,000–47,500 against about $928M of shorts at $50,300–51,700. The base case is sideways between $47,500 and $49,700; a daily close above $50,400 opens $52,000, and below $47,500 risks $46,300 and a retest of the Dec 5 low of $40,800. The next test is the FOMC minutes at 04:00 KST on Dec 31.",
+   "plain": "The bounce is stronger than usual, but most past crashes still revisited the low within three months. So rather than call a direction, this cautious view expects sideways between $47,500 and $49,700."
   },
   {
    "cls": "def",
    "tag": "Defensive · Institutional index",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "handle": "@xwincapital",
    "role": "",
-   "summary": "The XWIN Capital Index (Dec 29, 04:00 KST basis, provisional) is 35/100 — the ‘mild decline’ band (20–39). The Dec 27 (UTC) exchange net outflow of 3,405.5 BTC is support, but spot orders over the last 24h lean to selling (spot taker delta −3,558.8 BTC). Realized cap fell −6.6% over 30 days (the biggest drop since 2020) and active addresses are 580,600 (−10.4%, the lowest in the series since 2020): network use and capital value are both shrinking. Fear &amp; Greed is 13 (previous 16); total futures open interest fell to $35.25B (−2.21%), with spot selling and position cuts side by side. ETFs printed +$281.7M on Dec 24 (IBIT +$135.7M, FBTC +$140.8M) but the last five confirmed sessions total only +$20.2M, and Dec 28 was not yet out at the cutoff. Strategy made no purchase on Dec 21–27 and spent about $243M on preferred buybacks. The 10-year yield at 5.02–5.03% and the dollar index at 106.40 (+0.25%) add pressure. One improvement: supply in profit rose from 42.4% to 51.0%.",
-   "plain": "A cautious 35-point grade: price bounced, but spot buying is weak and network use is shrinking, so it is too early to relax."
+   "summary": "The XWIN Capital Index (Dec 30, 04:00 JST basis) is 37/100, up 2 points from 35 (provisional) a day earlier, still in the ‘mild decline’ band (20–39). It sees ‘signs of improvement in BTC spot demand and its capacity to absorb selling’, but not a trend change given annual capital outflows, high rates and weak ETH. BTC $48,088 (−1.06%); US spot ETFs +$147.8M on Dec 28, a third straight session (+$449.3M) and +$155.4M over five days. Yet 2026 ETF flows are about −133,500 BTC, realized cap is $994.57B (−11.3% year-to-date) and apparent demand is +762,958 BTC over 30 days but −513,176 BTC for the year. Binance whale deposits, 7-day average, fell from 6,700 BTC on Dec 8 to 1,900 BTC on Dec 28 (−72%), and loss-making short-term-holder deposits from 30,370 BTC on Dec 5 to 7,400 BTC on Dec 28 (−76%). Open interest $34.49B (−0.96%), 718,410 BTC (−6.9% in 7 days); funding +0.0041%/8h.",
+   "plain": "A cautious 37: still a mild decline, but ETF inflows and spot buying are starting to absorb the selling."
   }
  ],
  "cross_h": "Short-term views are noise — judge with the long-term indicators",
@@ -309,11 +309,11 @@ T["en"] = {
  "faq": [
   [
    "How are the market pulse’s optimistic, neutral and defensive percentages calculated?",
-   "We sampled the 5 public posts about market direction on X (Twitter) from Dec 28–29, 2026, and classified them as optimistic 1 (20%), neutral·watching 2 (40%), cautious·defensive 2 (40%). With only 5 posts (n=5), there is no statistical representativeness; it is a reference indicator for reading the market mood."
+   "We sampled the 5 public posts about market direction on X (Twitter) from Dec 29–30, 2026, and classified them as optimistic 1 (20%), neutral·watching 2 (40%), cautious·defensive 2 (40%). With only 5 posts (n=5), there is no statistical representativeness; it is a reference indicator for reading the market mood."
   ],
   [
    "Why did Bitcoin rise or fall today?",
-   "The $50,000 reclaimed at Christmas broke in three hours, and overnight the US strike on Cuba (a $47,646 low, −6% from the $50,681 Christmas high) collided with the US AI-chip export curbs bill (Nasdaq −0.8%, crypto market cap down about $43B in a day). The bounce came from the $47,646 low: long liquidations were only about 328 BTC, exchange net outflow on Dec 27 (UTC) was 3,405.5 BTC, and the Dec 24 spot ETF print was +$281.7M. Fear &amp; Greed is 13 (extreme fear), 2026 ETFs are −$7.4B cumulatively, resistance is $48,900–49,140 and $50,000–50,350, and support is $48,000–48,150 and $47,350–47,650."
+   "Bitcoin bounced to $49,240 overnight, then slid to a Dec 29 low of $47,710 — just above Monday's $47,646 low — and trades near $48,000 at 07:00 KST on Dec 30. The support side: three straight days of spot ETF inflows (+$449.3M), an exchange net outflow of 19,565 BTC and a 72% drop in whale deposit pressure. The pressure side: a US 10-year yield of 5.1%, an S&P 500 death cross, Mt. Gox’s 34,358 BTC, Fear &amp; Greed at 12 and the FOMC minutes at 04:00 KST on Dec 31. Resistance is $48,300–48,800 and $49,150–49,550; support is $47,650–47,700 and $47,050–47,400."
   ],
   [
    "Can I decide to trade based on the market pulse alone?",
@@ -321,12 +321,12 @@ T["en"] = {
   ],
   [
    "Where can I check the original figures and statements?",
-   "The ‘View original on X’ button on each view card takes you straight to the post. Figures are as shown in posts public as of 2026-12-29 07:30 KST; prices and flow data may change afterwards."
+   "The ‘View original on X’ button on each view card takes you straight to the post. Figures are as shown in posts public as of 2026-12-30 07:00 KST; prices and flow data may change afterwards."
   ]
  ],
  "faq3_html": "No. The market pulse is reference material arranging short-term views and news catalysts. Check your actual judgement together with BT Cycle’s long-term indicators — <a href=\"/en/bottom.html\">bottom similarity</a>, <a href=\"/en/peak.html\">overheat score</a> and <a href=\"/en/halving.html\">halving position</a>. This page is not investment advice.",
  "disc_title": "Investor notice · Sources",
- "disc": "This page is information summarising 5 posts publicly available on X (Twitter) on Dec 28–29, 2026 and is not investment advice nor a recommendation to buy or sell. A sample of n=5 has no statistical representativeness. Open the <strong>View original on X</strong> link on each view card to check the original text and context. Quoted figures are as shown in the original posts and may change afterwards. Crypto assets are high-risk and you can lose your entire principal. <a href=\"/en/about.html#disclaimer\">Full disclaimer</a>",
+ "disc": "This page is information summarising 5 posts publicly available on X (Twitter) on Dec 29–30, 2026 and is not investment advice nor a recommendation to buy or sell. A sample of n=5 has no statistical representativeness. Open the <strong>View original on X</strong> link on each view card to check the original text and context. Quoted figures are as shown in the original posts and may change afterwards. Crypto assets are high-risk and you can lose your entire principal. <a href=\"/en/about.html#disclaimer\">Full disclaimer</a>",
  "foot_brand": "Free tools and guides for reading the Bitcoin cycle in numbers. Not a buy signal — a calculator so you can decide for yourself.",
  "foot_tools_h": "Tools",
  "foot_tools": [
@@ -395,7 +395,7 @@ T["en"] = {
   "Terms of use"
  ],
  "foot_disc": "For information only; not investment advice. Prices may be delayed or inaccurate. © <span data-year>2026</span> BT Cycle. All rights reserved.",
- "foot_bottom_l": "Market pulse sources: 5 public X posts of Dec 28–29, 2026 (original link on each card) · sample n=5",
+ "foot_bottom_l": "Market pulse sources: 5 public X posts of Dec 29–30, 2026 (original link on each card) · sample n=5",
  "foot_links": [
   [
    "/en/privacy.html",
@@ -427,12 +427,12 @@ T["en"] = {
 T["de"] = {
  "title": "Warum bewegte sich Bitcoin heute? Marktpuls auf einen Blick | BT Cycle",
  "desc": "Warum Bitcoin heute stieg oder fiel und wie Anleger gestimmt sind — jeden Morgen in einem Bild und 3 Zeilen erklärt. Optimistisch 20% · Neutral 40% · Defensiv 40%.",
- "keywords": "bitcoin marktpuls, bitcoin stimmung, warum bewegte sich bitcoin heute, X twitter stimmen, krypto markttemperatur, Kuba Angriff, KI-Chip Exportbeschränkungen, $50,000, Mt. Gox, Mining-Schwierigkeit, Spot-ETF Nettoabfluss, FOMC-Protokoll, Liquidationscluster, fear and greed index",
+ "keywords": "Bitcoin Marktpuls, Bitcoin Stimmung, warum bewegte sich Bitcoin heute, X Twitter Stimmen, Bitcoin Markttemperatur, FOMC-Protokoll, Mt. Gox, 10-jährige US-Rendite, Death Cross, Spot-ETF, Liquidationskarte, Fear-and-Greed-Index, Wal-Einzahlungen",
  "author": "Chiyong Kim | Betreiber von BT Cycle",
  "tw_title": "Bitcoin-Marktpuls: Warum Bitcoin heute bewegte | BT Cycle",
  "tw_desc": "Gründe für Bitcoins Anstieg und Rückfall und die Anlegerstimmung, ohne Fachjargon in einem Bild und 3 Zeilen erklärt.",
- "art_headline": "Warum sich Bitcoin heute bewegte — Marktpuls aus 5 X-Stimmen (2026-12-29)",
- "art_desc": "Momentaufnahme der Marktstimmung: 5 öffentliche X(Twitter)-Stimmen vom 28.–29.12.2026, geteilt in optimistisch, neutral und defensiv, mit heutiger Markttemperatur, Beweggründen und Flusspunkten.",
+ "art_headline": "Warum bewegte sich Bitcoin heute — Marktpuls aus 5 X-Stimmen (2026-12-30)",
+ "art_desc": "Ein Stimmungs-Snapshot, der 5 öffentliche X-(Twitter-)Stimmen vom 29.–30. Dezember 2026 in optimistisch, neutral und defensiv teilt — mit heutiger Markttemperatur, Beweggründen und Zuflüssen.",
  "art_about": "Bitcoin-Marktstimmung",
  "bc2": "Marktpuls",
  "skip": "Zum Inhalt springen",
@@ -489,17 +489,17 @@ T["de"] = {
    "Kontakt"
   ]
  ],
- "eyebrow": "Bitcoin Market Pulse · 2026-12-29",
+ "eyebrow": "Bitcoin Marktpuls · 2026-12-30",
  "h1": "Bitcoin heute: <span class=\"hl\">Warum</span> bewegte er sich?",
- "lead": "Wir haben 5 öffentliche Marktstimmen gesammelt, die am 28.–29.12.2026 auf X (Twitter) gepostet wurden, und in <strong>optimistisch, neutral und defensiv</strong> geteilt. Die Stichprobe ist klein (n=5) — bitte nur als Stimmungsindikator lesen. Unbekannte Begriffe werden unten im <a class=\"pulse-term\" href=\"#easy-picture\">Bildratgeber</a> in einer Zeile erklärt.",
- "stamp1": "Stand 2026-12-29 07:30 KST",
+ "lead": "Wir haben 5 öffentliche Marktstimmen gesammelt, die am 29.–30. Dezember 2026 auf X (Twitter) veröffentlicht wurden, und in <strong>optimistisch, neutral und defensiv</strong> geteilt. Die Stichprobe ist klein (n=5) — bitte nur als Hinweis auf die Stimmung lesen. Unbekannte Begriffe werden unten im <a class=\"pulse-term\" href=\"#easy-picture\">Bildleitfaden</a> in einer Zeile erklärt.",
+ "stamp1": "Stand 2026-12-30 07:00 KST",
  "stamp2": "Öffentliche X-Posts, Stichprobe n=5",
  "stamp3": "Keine Anlageberatung",
  "gauge_k": "Heutige Markttemperatur",
- "gauge_verdict": "<span class=\"hl\">Neutral · Defensiv je 40%</span> — $50K abgegeben, weiter „Bestätigung abwarten“",
- "gauge_n": "Stichprobe n=5 · 28.–29.12.2026",
+ "gauge_verdict": "<span class=\"hl\">Neutral · Defensiv je 40%</span> — Klammern an $48,000, Warten auf das FOMC-Protokoll",
+ "gauge_n": "Stichprobe n=5 · 29.–30. Dez. 2026",
  "gauge_aria": "Stimmungs-Thermometer: optimistisch 1 Post 20%, neutral 2 Posts 40%, defensiv 2 Posts 40% — neutral und defensiv gleichauf bei 40%",
- "gauge_read": "Die zum Weihnachtsfest zurückeroberten <strong>$50,000</strong> hielten nur drei Stunden. Sonntags ging es bis <strong>$50,352</strong>, dann über Nacht auf <strong>$47,646</strong> — wegen des US-Angriffs auf Kuba und des US-Gesetzes zu KI-Chip-Exportbeschränkungen; gegen 06:00 KST steht Bitcoin bei rund <strong>$48,640</strong>. Optimistisch (20%) stützt sich auf eine Zyklus-Analyse — nach der Uhr seit 2015 hat der Bärenmarkt seine Dauer erfüllt und 2027 steht eine Rally an; Neutral (40%) auf Glassnodes Check — <strong>die Weihnachtserholung wurde von Spot- und Perpetual-Takern getragen, ETF-Abflüsse pausierten, doch die Netzwerkaktivität liegt auf Serientief</strong> — und auf das Tages-Briefing mit <strong>$47,646</strong> und <strong>$48,640</strong>; Defensiv (40%) auf den Wochenausblick — <strong>zwei Schocks, Mt. Gox bewegt 34,358 BTC, warten auf Bestätigung (WAIT)</strong> — und auf den <strong>XWIN-Index 35/100 (milder Rückgang)</strong>.",
+ "gauge_read": "Bitcoin sprang über Nacht auf <strong>$49,240</strong>, rutschte dann den ganzen Tag bis auf <strong>$47,710</strong> — knapp über dem Montagstief von <strong>$47,646</strong> — und steht um 07:00 KST bei etwa <strong>$48,000</strong>. Optimistisch (20%) stützt sich auf die Wochenprognose, dass <strong>noch keine Wochenkerze unter $46,428 geschlossen hat und bei intaktem Muster ein Weg auf $60,000 immer wahrscheinlicher wird</strong>; Neutral (40%) auf Glassnodes Einschätzung, dass <strong>ein so tiefer Abschlag unter dem 200-Wochen-Schnitt zuletzt nur im Bärenmarkt 2022 vorkam und frühere Böden Monate brauchten</strong>, und auf den Tagesbericht, dass <strong>der nächtliche Sprung auf $49,240 scheiterte und ETFs kaufen, ohne den Preis zu heben</strong>; Defensiv (40%) auf der Wochenprüfung, dass <strong>6 von 7 früheren Crashs trotz stärkerer Erholung innerhalb von drei Monaten das Tief erneut testeten — eine Box von $47,500–49,700</strong> — und auf den <strong>XWIN-Index mit 37/100 (leichter Rückgang)</strong>.",
  "l_opt": "Optimistisch",
  "l_neu": "Neutral",
  "l_def": "Defensiv",
@@ -509,169 +509,169 @@ T["de"] = {
  "why_h": "Warum stieg und fiel es heute",
  "why_p": "Gründe für den Anstieg · Gründe für den Rückzug · Kapitalfluss — in drei Karten.",
  "up_badge": "↑ Grund für den Anstieg",
- "up_k": "Erholung vom Kuba-Tief bei $47,646",
- "up_num": "$48,640",
- "up_p": "Etwa 30 Minuten nach Meldungen über den US-Angriff auf Kuba um 2:08 AM ET am Mo, 28.12., fiel Bitcoin auf <strong>$47,646</strong>, erholte sich auf rund $48,300 und steht gegen 06:00 KST bei etwa <strong class=\"nowrap\">$48,640</strong>. Long-Liquidationen waren mit rund <strong>328 BTC</strong> für die Fallhöhe gering, und der <a class=\"pulse-term\" href=\"#pulseGlossary\">Börsen-Nettoabfluss</a> am 27.12. (UTC) betrug <strong class=\"nowrap\">3,405.5 BTC</strong> — der Verkaufsdruck ließ nach. Auch der <a class=\"pulse-term\" href=\"#pulseGlossary\">Spot-ETF</a>-Wert vom 24.12. von <strong class=\"nowrap\">+$281.7M</strong> und Glassnodes Hinweis, dass Spot- und Perpetual-Taker die Weihnachtserholung trugen, stützten.",
+ "up_k": "3 Tage in Folge ETF-Zuflüsse · Sprung auf $49,240 über Nacht",
+ "up_num": "+$449.3M",
+ "up_p": "Bitcoin sprang über Nacht auf <strong>$49,240</strong> und hielt nach dem Tagesverkauf das Montagstief von <strong>$47,646</strong> — gestoppt bei <strong>$47,710</strong> (etwa <strong>$48,000</strong> um 07:00 KST). US-<a class=\"pulse-term\" href=\"#pulseGlossary\">Spot-ETFs</a> nahmen am Montag, 28. Dez., <strong>+$147.8M</strong> auf (IBIT +$78.1M, FBTC +$67.6M) — der dritte Zuflusstag in Folge, <strong>+$449.3M</strong> in drei Sitzungen und <strong>+$155.4M</strong> in den letzten fünf. Der <a class=\"pulse-term\" href=\"#pulseGlossary\">Netto-Börsenabfluss</a> am 28. Dez. betrug <strong>19,565 BTC</strong>, und der 7-Tage-Schnitt der <a class=\"pulse-term\" href=\"#pulseGlossary\">Wal-Einzahlungen</a> (100+ BTC) an Binance fiel um <strong>72%</strong> von <strong>6,700 BTC</strong> am 8. Dez. auf <strong>1,900 BTC</strong> am 28. Dez. Bitcoin verarbeitete <strong>1,005,818</strong> Transaktionen an einem Tag — erstmals über einer Million — und laut XWIN beginnt der Coinbase-Spotkauf, den Verkaufsdruck aufzunehmen.",
  "down_badge": "↓ Grund für den Rückzug",
- "down_k": "Kuba-Angriff + KI-Chip-Regeln — $50K nach drei Stunden weg",
- "down_num": "$47,646",
- "down_p": "Bitcoin durchbrach am Sonntag <strong>$50,000</strong> (Hoch <strong class=\"nowrap\">$50,352</strong>), verlor das Niveau drei Stunden später und fiel über Nacht mit der Meldung vom US-Angriff auf Kuba auf <strong class=\"nowrap\">$47,646</strong> — <strong class=\"nowrap\">−6%</strong> unter dem Weihnachtshoch von <strong class=\"nowrap\">$50,681</strong>. Weil Präsident Trump ein Gesetz zu schärferen KI-Chip-Exporten nach China ohne Unterschrift in Kraft treten lässt (Start Freitag), fiel die Nasdaq um <strong class=\"nowrap\">−0.8%</strong> und der Krypto-Markt verlor an einem Tag rund <strong class=\"nowrap\">$43B</strong>. Dünne Feiertagsbücher — das Spot-Volumen vor Weihnachten lag <strong class=\"nowrap\">18%</strong> unter normal — verstärkten den Fall; der <a class=\"pulse-term\" href=\"#pulseGlossary\">Fear &amp; Greed</a>-Index steht bei <strong>13 (extreme Angst)</strong>. Auch 10-Jahres-Rendite 5.02–5.03%, Dollar-Index 106.40 (+0.25%) und November-<a class=\"pulse-term\" href=\"#pulseGlossary\">Kern-PCE</a> +3.4% belasteten Risikoanlagen. Widerstand: <strong>$48,900–49,140</strong>, darüber <strong>$50,000–50,350</strong>.",
+ "down_k": "10-Jahres-Rendite 5,1% · Mt. Gox · FOMC-Warten — von $49,240 auf $47,710",
+ "down_num": "$47,710",
+ "down_p": "In New York stieg am 29. Dez. die 10-jährige US-Rendite zeitweise auf <strong>5.10%</strong> und schloss bei <strong>5.06%</strong> (höchster Stand seit dem 4. Dez.). Eine schwache 7-Jahres-Auktion mit <strong>4.985%</strong> und ein Dollarindex von <strong>106.8</strong> — höchster Stand seit März 2025 — belasteten zusätzlich. Der S&amp;P 500 fiel um <strong>−0.34%</strong> mit einem <a class=\"pulse-term\" href=\"#pulseGlossary\">Death Cross</a> (50-Tage-Schnitt unter dem 200-Tage-Schnitt), der Nasdaq um <strong>−0.61%</strong>, der Philadelphia-Halbleiterindex um <strong>−1.94%</strong>. Dass Mt.-Gox-Wallets <strong>34,358 BTC</strong> (etwa <strong>$1.66B</strong>) auf acht neue Adressen verschoben, ist ein weiteres Gewicht; dazu kommt das Warten auf die ab 1. Jan. geltenden KI-Chip-Exportbeschränkungen und das <strong>FOMC-Protokoll am 31. Dez. um 04:00 KST</strong> (84% Wahrscheinlichkeit für +25bp im Januar eingepreist). Der <a class=\"pulse-term\" href=\"#pulseGlossary\">Fear &amp; Greed</a>-Index steht bei <strong>12 (extreme Angst)</strong> — <strong>47 Tage in Folge</strong> extreme Angst, die drittlängste Serie seit 2018. Widerstand: <strong>$48,300–48,800</strong>, dann <strong>$49,150–49,550</strong>; Unterstützung: <strong>$47,650–47,700</strong>, dann <strong>$47,050–47,400</strong>.",
  "flow_badge": "⇄ Kapitalfluss",
- "flow_k": "Erster ETF-Jahresabfluss 2026 · Mt. Gox 34,358 BTC · FOMC-Protokoll 31.12.",
- "flow_num": "−$7.4B",
- "flow_p": "US-<a class=\"pulse-term\" href=\"#pulseGlossary\">Spot-ETFs</a> stehen 2026 bis 24.12. bei <strong class=\"nowrap\">−$7.4B</strong> — der erste Jahresabfluss ist so gut wie sicher (2024 +$35.2B, 2025 +$21.3B). Der letzte Wert war <strong class=\"nowrap\">+$281.7M</strong> am 24.12. (IBIT +$135.7M, FBTC +$140.8M); die letzten fünf bestätigten Handelstage summierten sich nur auf <strong class=\"nowrap\">+$20.2M</strong>, der Wert für Mo, 28.12., lag zum Stand noch nicht vor. Strategy, der größte Firmenkäufer, kaufte am 21.–27.12. null BTC und gab <strong class=\"nowrap\">$242.6M</strong> für den Rückkauf eigener Vorzugsaktien aus (Bestand 855,000 BTC). Mt.-Gox-Wallets bewegten nach sechs Monaten <strong class=\"nowrap\">34,358 BTC</strong> (rund $1.66B); Börseneinzahlungen sind noch nicht bestätigt. Das gesamte Futures-<a class=\"pulse-term\" href=\"#pulseGlossary\">Open Interest</a> liegt bei rund <strong class=\"nowrap\">720k BTC</strong>, <strong class=\"nowrap\">−2.8%</strong> in 24h (790k an Weihnachten). Die größten <a class=\"pulse-term\" href=\"#pulseGlossary\">Liquidationscluster</a> sind ausgeglichen: Longs darunter bei <strong>$47.5K–47.75K</strong> ($2.53B geschätzt) gegen Shorts darüber bei <strong>$49K–49.25K</strong> ($2.02B geschätzt). Nächste Hürden: <strong>FOMC-Protokoll am 31.12. um 04:00 KST</strong> und die KI-Chip-Regeln ab Freitag.",
+ "flow_k": "70% der nahen Liquidationen sind Shorter oben · ETFs kaufen 3 Tage, aber −$1.97B auf 30 Tage",
+ "flow_num": "$543.6M",
+ "flow_p": "<strong>70%</strong> der nahen Level in der <a class=\"pulse-term\" href=\"#pulseGlossary\">Liquidationskarte</a> liegen in Shorts über dem Preis (<strong>$543.6M</strong>), dagegen <strong>$236.0M</strong> Longs darunter (größter Long $47,383, größter Short $48,778) — ein Ausbruch über $48,300 könnte einen Short-Squeeze bis $48,800 auslösen. Das <a class=\"pulse-term\" href=\"#pulseGlossary\">Open Interest</a> der Futures liegt bei etwa <strong>718,410 BTC</strong> ($34.49B, −0.96% in 24h, −6.9% in 7 Tagen), die <a class=\"pulse-term\" href=\"#pulseGlossary\">Funding Rate</a> bei <strong>+0.0041%</strong> je 8h. ETFs nahmen an drei Tagen in Folge <strong>+$449.3M</strong> auf, doch auf 30 Tage sind es <strong>−$1.97B</strong> und 2026 kumuliert etwa <strong>−$7.4B</strong> (rund 133,500 BTC). Strategy kaufte vom 21.–27. Dez. null BTC (erste Woche ohne Kauf seit Oktober; hält 855,000 BTC). Der <strong>7%</strong>-Abstand zwischen dem 90-Tage-Durchschnittspreis der Wal-Einzahlungen von <strong>$60.8k</strong> und dem der Privatanleger von <strong>$65.2k</strong> trat seit 2018 nur 2020 und 2022 auf (am 28. Dez., dem Reaktionstag auf den Kuba-Angriff, kamen zudem rund 5,000 BTC Wal-Einzahlungen). Der <a class=\"pulse-term\" href=\"#pulseGlossary\">Realized Price</a> (Durchschnittseinstand der Halter) liegt bei <strong>$49,410</strong>, der Langzeithalter-Durchschnitt bei <strong>$46,311</strong> — der Preis liegt noch unter beiden.",
  "easy_eyebrow": "Easy Picture Guide",
  "easy_h": "Heutige Bild-Erklärung — ganz einfach",
  "easy_p": "Die schwierigen Zahlen kurz beiseitelegen und zuerst <strong>ein Bild + einfache Worte</strong> ansehen.",
- "easy_badge": "Bildstand 2026-12-29 07:30 KST",
+ "easy_badge": "Bildstand 2026-12-30 07:00 KST",
  "infog": {
-  "kicker": "Bitcoin einfach erklärt",
-  "title": "Die $50,000 wieder abgegeben — drei Zahlen für heute",
-  "sub": "Bitcoin hat die Weihnachts-$50,000 wieder hergegeben — hier die Lage in drei einfachen Zahlen.",
-  "b1_h": "1. Kurs: $50,352 → $47,646 → jetzt rund $48,640",
-  "b1_note": "Gegen 06:00 KST rund $48,640 (−3.1% ggü. Sonntag) nach Sonntagshoch $50,352 und Nachttief $47,646.",
-  "lad_high_e": "↑ Decke (Sonntagshoch)",
-  "lad_high_v": "$50,352",
-  "lad_now_e": "● Jetzt (06:00 KST)",
-  "lad_now_v": "rund $48,640",
-  "lad_low_e": "↓ Boden (Kuba-Angriff-Tief)",
-  "lad_low_v": "$47,646",
-  "b1_aria": "Decke $50,352 · jetzt rund $48,640 · Boden $47,646",
-  "b1_key": "Kernpunkt: $48,900–49,140 zurückerobern → $50,000–50,350 rückt ins Bild; $48,000–48,150 verlieren → $47,350–47,650, dann $47,500 öffnen sich.",
-  "b2_h": "2. Flüsse: Long-Liquidationen unten dicker als Shorts oben",
-  "b2_note": "Größte Liquidationscluster: Longs unten bei $47.5K–47.75K ($2.53B geschätzt) vs. Shorts oben bei $49K–49.25K ($2.02B geschätzt). Börsen-Nettoabfluss am 27.12. (UTC): 3,405.5 BTC.",
-  "m_have": "Shorts oben $2.02B",
-  "m_gap": "Longs unten $2.53B",
-  "m_have_w": "44.4%",
-  "m_gap_w": "55.6%",
-  "m_aria": "Liquidationscluster: $2.02B Shorts oben, $2.53B Longs unten — Longs etwas größer",
-  "cap_left": "↑ Short-Liquidationen (über $49K–49.25K)",
-  "cap_right": "↓ Long-Liquidationen (unter $47.5K–47.75K)",
-  "b3_h": "3. Ereignisse: Strategy pausiert, Mt. Gox bewegt 34,358 BTC",
-  "b3_note": "Strategy kaufte am 21.–27.12. 0 BTC und gab $242.6M für Vorzugsaktien-Rückkäufe aus (Bestand 855,000 BTC). Mt. Gox bewegte 34,358 BTC nach sechs Monaten; keine Börseneinzahlung.",
-  "d_plus_e": "ETF am 24.12., ein Tag (IBIT +$135.7M · FBTC +$140.8M)",
-  "d_plus_v": "+$281.7M",
-  "d_minus_e": "Kumulierter ETF-Nettoabfluss 2026 (Farside)",
-  "d_minus_v": "−$7.4B",
-  "d_aria": "ETF am 24.12. +$281.7M · 2026 kumuliert −$7.4B",
-  "b4_h": "So lässt es sich jetzt lesen",
-  "c1_t": "Oben: $48,900–49,140 → $50,000–50,350",
-  "c1_d": "Sonntagshoch $50,352 zurückerobern und über $50,400 schließen → $52,000–55,500 öffnet sich.",
-  "c2_t": "Unten: $48,000–48,150 → $47,500 → $46,441",
-  "c2_d": "Unter $47,500 geht es $46,441 → $44,425. Bei $46.7K–48.0K liegt eine Kaufwand von rund 1.08M BTC.",
-  "c3_t": "Nächstes: FOMC-Protokoll 31.12. 04:00 KST · KI-Chip-Regeln ab Freitag",
-  "c3_d": "Beim Jahresschluss am Donnerstag zählt der 100-Monats-Schnitt nahe $50,100; ETF-Wert vom 28.12. und Ton des Protokolls sind die ersten Tests.",
-  "foot": "Bildratgeber · Keine Anlageberatung · Stand 2026-12-29 07:30 KST"
+  "kicker": "Bitcoin im Klartext",
+  "title": "Die $50,000 nicht gehalten — Klammern an $48,000, drei Zahlen für heute",
+  "sub": "Bitcoin hält in dünnem Jahresendhandel die Linie von $48,000 — heute in drei einfachen Zahlen.",
+  "b1_h": "1. Kurs: $49,240 → $47,710 → jetzt rund $48,000",
+  "b1_note": "Gegen 07:00 KST rund $48,000 — nach einem Sprung über Nacht auf $49,240 und einem Rückgang auf $47,710, während das Montagstief von $47,646 noch verteidigt wird.",
+  "lad_high_e": "↑ Decke (Hoch des nächtlichen Sprungs)",
+  "lad_high_v": "$49,240",
+  "lad_now_e": "● Jetzt (07:00 KST)",
+  "lad_now_v": "rund $48,000",
+  "lad_low_e": "↓ Boden (Tief am 29.12. · über dem Montagstief $47,646)",
+  "lad_low_v": "$47,710",
+  "b1_aria": "Decke $49,240 · jetzt rund $48,000 · Boden $47,710",
+  "b1_key": "Kernpunkt: $48,300–48,800 zurückerobern → $49,150–49,550 rückt ins Bild; Schluss unter $47,646 → $47,050–47,400, dann Angriff auf ein neues Tief.",
+  "b2_h": "2. Flüsse: 70% der nahen Liquidationen sind Shorter oben",
+  "b2_note": "70% der nahen Liquidationslevel sind Shorts über dem Preis ($543.6M), dagegen $236.0M Longs darunter. Größter Long $47,383 · größter Short $48,778.",
+  "m_have": "Shorts oben $543.6M (70%)",
+  "m_gap": "Longs unten $236.0M",
+  "m_have_w": "70%",
+  "m_gap_w": "30%",
+  "m_aria": "Liquidationskarte: $543.6M in Shorts oben (70%), $236.0M in Longs unten (30%) — oben deutlich größer",
+  "cap_left": "↑ Short-Liquidationen (oben $48,778 · $48,300–48,800)",
+  "cap_right": "↓ Long-Liquidationen (unten $47,383 · $47,646)",
+  "b3_h": "3. Termine: FOMC-Protokoll 31.12. 04:00 KST · 3 Tage in Folge ETF-Käufe",
+  "b3_note": "ETFs nahmen am 28. Dez. +$147.8M auf, dritter Zuflusstag in Folge (3 Tage +$449.3M). Doch auf 30 Tage sind es −$1.97B und 2026 kumuliert −$7.4B.",
+  "d_plus_e": "ETF am 28.12., ein Tag (IBIT +$78.1M · FBTC +$67.6M)",
+  "d_plus_v": "+$147.8M",
+  "d_minus_e": "30-Tage-ETF-Abfluss (3 Tage zusammen +$449.3M)",
+  "d_minus_v": "−$1.97B",
+  "d_aria": "ETF am 28. Dezember +$147.8M · 30 Tage kumuliert −$1.97B",
+  "b4_h": "So liest man es jetzt",
+  "c1_t": "Oben: $48,300–48,800 → $49,150–49,550",
+  "c1_d": "Das Nachthoch von $49,240 zurückerobern und über $50,400 schließen öffnet $52,000.",
+  "c2_t": "Unten: $47,646 → $47,050–47,400 → erneuter Test von $40,800",
+  "c2_d": "Ein Schluss unter $47,646 lädt zu einem neuen Tief nach Weihnachten ein. Fällt $47,500, folgt $46,300 — im schlimmsten Fall ein erneuter Test des Tiefs vom 5. Dez. bei $40,800.",
+  "c3_t": "Nächstes: FOMC-Protokoll 31.12. 04:00 KST · KI-Chip-Regeln ab 1.1.",
+  "c3_d": "Der Markt preist eine 84%ige Wahrscheinlichkeit für +25bp im Januar ein. Ein hawkishes Protokoll könnte Renditen und Dollar wieder hochtreiben.",
+  "foot": "Bildratgeber · Keine Anlageberatung · Stand 2026-12-30 07:00 KST"
  },
- "figcap": "Abbildung 1. Der Tag, an dem Bitcoin die $50K abgab — jetzt rund <strong>$48,640</strong>, Sonntagshoch <strong>$50,352</strong> · Tief <strong>$47,646</strong> · Liquidationscluster <strong>$2.02B vs $2.53B</strong> · 2026 ETFs <strong>−$7.4B</strong>. Stand 2026-12-29 07:30 KST.",
+ "figcap": "Abbildung 1. Der Tag, an dem Bitcoin die $50K nicht hielt — jetzt rund <strong>$48,000</strong>, Nachthoch <strong>$49,240</strong> · Tief <strong>$47,710</strong> · Liquidationskarte Shorts <strong>$543.6M</strong> vs Longs <strong>$236.0M</strong> · ETF 3 Tage <strong>+$449.3M</strong>. Stand 2026-12-30 07:00 KST.",
  "sum_k": "3-Sekunden-Zusammenfassung",
- "sum1_b": "Weihnachten $50,352 → $47,646 nach dem Kuba-Angriff → jetzt rund $48,640.",
- "sum1_s": "$48,900–49,140 zurückerobern → $50,000–50,350; $48,000–48,150 verlieren → $47,350–47,650 → $47,500 öffnen sich.",
- "sum2_b": "Liquidationscluster: Longs unten $2.53B vs. Shorts oben $2.02B — unten dicker.",
- "sum2_s": "Futures-Open-Interest 720k BTC (−2.8%), Börsen-Nettoabfluss 3,405.5 BTC, Spot-Taker-Delta −3,558.8 BTC.",
- "sum3_b": "Strategy pausiert, Mt. Gox bewegt 34,358 BTC, 2026 ETFs −$7.4B.",
- "sum3_s": "Fear &amp; Greed 13 (extreme Angst), Mining-Schwierigkeit −5.94% (2026 −14.6%, erster Jahresrückgang), FOMC-Protokoll 31.12. 04:00 KST.",
+ "sum1_b": "Über Nacht $49,240 → $47,710 → jetzt rund $48,000. Das Montagstief $47,646 hält noch.",
+ "sum1_s": "$48,300–48,800 zurückerobern öffnet $49,150–49,550; ein Schluss unter $47,646 öffnet $47,050–47,400, dann ein neues Tief.",
+ "sum2_b": "70% der nahen Liquidationen sind Shorts oben ($543.6M), Longs unten $236.0M.",
+ "sum2_s": "OI 718,410 BTC (7 Tage −6.9%), Funding +0.0041%/8h, ETFs 3 Tage in Folge +$449.3M · 30 Tage −$1.97B · 2026 −$7.4B.",
+ "sum3_b": "Fear &amp; Greed 12 (47 Tage in Folge extreme Angst), 10-Jahres-Rendite 5.06%, Mt. Gox 34,358 BTC, FOMC-Protokoll 31.12. 04:00 KST.",
+ "sum3_s": "S&amp;P 500 Death Cross, Dollarindex 106.8, KI-Chip-Regeln ab 1.1., 84% Wahrscheinlichkeit für +25bp im Januar.",
  "gloss_title": "Schwierige Begriffe, in einer Zeile einfach",
  "gloss": [
   [
-   "Börsen-Nettoabfluss",
-   "Wenn mehr Coins von Börsen abgehen als hinkommen. Gilt als Zeichen, dass das Angebot zum Verkauf schrumpft"
+   "Spot-ETF",
+   "Ein Bitcoin-Produkt, das man im Wertpapierdepot kauft. Nettozufluss = Geld kommt herein, Nettoabfluss = Geld geht hinaus"
   ],
   [
-   "Kurzfrist-Halter (STH)",
-   "Wer kürzlich gekauft hat. Verkauft bei Verlust schnell und in Erholungen"
+   "Netto-Börsenabfluss",
+   "Mehr Coins verlassen Börsen, als hineinkommen. Gilt als Zeichen, dass das Angebot zum Verkauf sinkt"
   ],
   [
    "Open Interest (Futures & Optionen)",
-   "Summe aller noch offenen Futures- und Optionskontrakte. Mehr davon heißt stärkere Kursschwankungen"
+   "Die Summe aller noch offenen Futures- und Optionskontrakte. Größer bedeutet stärkere Kursschwankungen"
   ],
   [
-   "Realisierter Preis",
+   "Liquidationskarte",
+   "Eine Karte der Kurse, an denen gehebelte Trader zwangsweise verkaufen oder zurückkaufen müssen. Der Kurs wird dorthin gezogen"
+  ],
+  [
+   "Funding Rate",
+   "Die Gebühr, die Longs und Shorts bei Futures einander zahlen. Positiv heißt, die Longs (Bullish) zahlen"
+  ],
+  [
+   "Realized Price",
    "Der durchschnittliche Kaufpreis aller Bitcoin. Darüber sind die meisten im Gewinn, darunter im Verlust"
   ],
   [
-   "Realisierte Marktkapitalisierung",
-   "Der gesamte Markt bewertet zum Preis, zu dem jeder Coin zuletzt bewegt wurde — schrumpft sie, sinken die ‘Kosten’ im Markt"
+   "Wal-Einzahlungen",
+   "Große Wallets (100+ BTC), die Coins an Börsen schicken. Mehr davon kann mehr Verkaufsangebot bedeuten"
   ],
   [
-   "Aktive Adressen",
-   "Zahl der Bitcoin-Wallets mit Transaktion an einem Tag. Wenige bedeuten nachlassende echte Nutzung"
+   "Death Cross",
+   "Der 50-Tage-Schnitt fällt unter den 200-Tage-Schnitt. Meist als Bärensignal gelesen, die Trefferquote schwankt aber"
   ],
   [
-   "Liquidationscluster",
-   "Kurszonen, in denen gehebelte Trader zwangsweise verkaufen oder zurückkaufen müssen. Der Kurs wird dorthin gezogen"
-  ],
-  [
-   "Spot-ETF",
-   "Ein Bitcoin-Produkt über das Wertpapierkonto. Nettozufluss = Geld kommt, Nettoabfluss = Geld geht"
-  ],
-  [
-   "Fear &amp; Greed (13)",
-   "0–100 für die Marktstimmung. 13 ist ‘extreme Angst’ — große Furcht"
-  ],
-  [
-   "Mining-Schwierigkeit",
-   "Wie schwer Bitcoin zu schürfen ist. Fällt sie, verbessern sich die Margen der Miner"
-  ],
-  [
-   "Kern-PCE",
-   "US-Inflation ohne Energie und Lebensmittel. Zeigt den zugrunde liegenden Preisdruck"
+   "Fear &amp; Greed (12)",
+   "Ein 0–100-Thermometer der Marktstimmung. 12 ist ‘extreme Angst’ — sehr verängstigt"
   ],
   [
    "FOMC-Protokoll",
-   "Niederschrift der Zinssitzung der US-Notenbank. Ein Hinweis auf die Richtung der Zinsen"
+   "Das Protokoll der Zinssitzung der US-Notenbank. Ein Hinweis, wohin die Zinsen steuern"
+  ],
+  [
+   "Kurzfristhalter (STH)",
+   "Menschen, die kürzlich gekauft haben. Im Verlust verkaufen sie schnell und verkaufen in jede Erholung"
+  ],
+  [
+   "Realized Cap",
+   "Der ganze Markt bewertet zum Preis der letzten Bewegung jeder Coin — schrumpft er, schrumpfen auch die ‘Kosten’ im Markt"
   ]
  ],
  "views_h": "5 Stimmen von Personen und Institutionen",
- "views_p": "Kernpunkte öffentlicher X-Posts vom 28.–29.12.2026 — öffnen Sie <strong>Original auf X ansehen</strong> auf jeder Karte, um direkt nachzulesen.",
+ "views_p": "Kernpunkte öffentlicher X-Posts vom 29.–30. Dez. 2026 — öffnen Sie <strong>Original auf X ansehen</strong> auf jeder Karte zur direkten Prüfung.",
  "views_badge": "n=5 Stichprobe",
  "plain": "Einfach gesagt",
  "src": "Original auf X ansehen ↗",
  "views": [
   {
    "cls": "opt",
-   "tag": "Optimistisch · Zyklustheorie",
+   "tag": "Optimistisch · Wochenausblick",
    "date": "2026-12-29",
-   "handle": "@RyptoCrypto",
+   "handle": "@Trader1PA",
    "role": "",
-   "summary": "Über die Zyklen seit 2015 lagen Tiefs rund 510–540 Tage vor dem Halving, Hochs 525–546 Tage danach. Nach dem Halving im April 2024 kam der Höchststand an Tag 534; ein Bullenmarkt dauerte vom Tief bis zum Hoch rund 1,060 Tage, ein Bärenmarkt etwa ein Jahr. Nach dieser Uhr hat der aktuelle Bärenmarkt seine Dauer erfüllt. Dass es noch nicht losgeht, erklärt der Autor mit der Angst vor Quantencomputern, die den Umschwung einfror — der letzte Shakeout. Einschränkung: Zyklen sind wenige Fälle, kein Gesetz, und dieses Tief ist noch nicht bestätigt.",
-   "plain": "Nach dem alten Zyklus-‘Fahrplan’ ist der Boden fällig und 2027 dürfte es aufwärts gehen. Aber das ist Geschichtswiederholung, keine Garantie."
+   "summary": "$BTC-Wochenausblick. Trotz mehrerer Versuche, weiter nach unten zu drücken, hat Bitcoin keine einzige Wochenkerze unter $46,428 geschlossen. Solange diese Wochenstruktur hält, scheint ein Weg auf $60,000 zunehmend wahrscheinlich.",
+   "plain": "Keine Wochenkerze hat je unter $46,428 geschlossen — ein Zeichen, dass dort Käufer eingreifen. Hält diese Linie, sieht diese Chart-Lesung Weg bis $60,000."
   },
   {
    "cls": "neu",
-   "tag": "Neutral · On-Chain-Briefing",
-   "date": "2026-12-29",
+   "tag": "Neutral · On-Chain-Check",
+   "date": "2026-12-30",
    "handle": "@glassnode",
    "role": "",
-   "summary": "Glassnodes BTC-Market-Pulse-Zusammenfassung (28.12.): Bitcoin berührte an Weihnachten <strong>$50,000</strong> und handelt am Montag nahe <strong>$48,000</strong>. Getragen wurde die Erholung von aggressiven Spot- und Perpetual-Käufern (Taker), und die Spot-ETF-Abflüsse pausierten. Doch die Netzwerkaktivität liegt auf dem Tief der Serie und Kapital fließt weiter ab.",
-   "plain": "Der Kurs stieg an Weihnachten, doch echte Nutzung und Geld schrumpfen — also erst prüfen, ob die Erholung echt ist."
+   "summary": "Ein Glassnode-On-Chain-Check: Bitcoin ist tief im ‘Zyklusbodengebiet’ und handelt weit unter seinem 200-Wochen-Durchschnitt (etwa $69,000). In der Geschichte von Bitcoin gab es so tiefe Abschläge nur im Bärenmarkt 2022 — doch frühere Böden dieser Tiefe brauchten ebenfalls Monate.",
+   "plain": "Die Daten sagen, dass es historisch sehr billig ist. Aber Böden brauchten meist Monate, nicht einen Tag — ein vorsichtiger Hinweis, noch keine schnelle Erholung zu erwarten."
   },
   {
    "cls": "neu",
-   "tag": "Neutral · Tages-Briefing",
-   "date": "2026-12-29",
+   "tag": "Neutral · Tagesbericht",
+   "date": "2026-12-30",
    "handle": "@PatrickBTCNews",
    "role": "",
-   "summary": "Der $50,000-Ausbruch am Sonntag hielt nur drei Stunden: Hoch $50,352, am Nachmittag das Niveau verloren, gegen Mitternacht zurück bei rund $48,300. Über Nacht, rund 30 Minuten nach Berichten über den US-Angriff auf Kuba, fiel Bitcoin auf $47,646 — 6% unter dem Weihnachtshoch von $50,681. Weil Trump das Gesetz zu KI-Chip-Exportbeschränkungen ohne Unterschrift in Kraft treten lässt (ab Freitag), fiel die Nasdaq um 0.8% und Krypto verlor an einem Tag rund $43B. Dünne Feiertagsbücher — Spot-Volumen vor Weihnachten 18% unter normal. Jetzt rund $48,640 (−3.1% ggü. Sonntag), Fear &amp; Greed 13 (extreme Angst). Strategy kaufte letzte Woche null BTC und gab $242.6M für Vorzugsaktien-Rückkäufe aus (Bestand 855,000 BTC). Futures-Open-Interest rund 720k BTC, −2.8% in 24h (790k an Weihnachten); Liquidationscluster: Longs unten bei $48,140, Shorts oben bei $48,964 und $49,138. Widerstand $48,900–49,140 dann $50,000–50,350; Unterstützung $48,000–48,150 dann $47,350–47,650; beim Jahresschluss am Donnerstag zählt der 100-Monats-Schnitt nahe $50,100.",
-   "plain": "Die Weihnachtserholung endete nach drei Stunden, und zwei Schocks — Kuba-Angriff und Chip-Regeln — drückten auf rund $48,600. Auch der größte Firmenkäufer machte letzte Woche Pause."
+   "summary": "Über Nacht stieg es auf $49,240, verkaufte dann den ganzen Tag bis nahe $47,900 (−1.5% ggü. Montag). Mt.-Gox-Wallets verschoben 34,358 BTC (etwa $1.66B) auf acht neue Adressen, ohne Anzeichen von Verkauf oder Börseneinzahlung. Die US-10-Jahres-Rendite erreichte 5.1% vor dem FOMC-Protokoll im Dezember, und das Coinbase-Volumen liegt unter der Hälfte des Üblichen. Spot-ETFs nahmen am 28. Dez. +$147.8M auf, dritter Tag in Folge und $449M in drei Tagen — Geld kommt herein, hebt aber den Preis nicht. Strategy kaufte letzte Woche null (erste Woche ohne Kauf seit Oktober), und die Futures-Trader, bislang Käufer der Dips, verkauften heute mit, sodass das Open Interest mit etwa 720k BTC flach blieb. 70% der nahen Liquidationslevel sind Shorts oben ($543.6M, größter $48,778) gegen $236.0M Longs unten (größter $47,383). Der Preis liegt unter dem Realized Price von etwa $49.5k, Fear &amp; Greed bei 12. Widerstand $48,300–48,800, dann $49,150–49,550; Unterstützung $47,650–47,700, dann $47,050–47,400. Ein Schluss unter $47,646 wäre ein neues Tief nach Weihnachten.",
+   "plain": "Die Erholung endete bei $49,240 und es rutschte zurück auf $47,900. ETFs kaufen, aber Renditen und Mt.-Gox-Nerven halten den Preis unten."
   },
   {
    "cls": "def",
-   "tag": "Defensiv · Wochenausblick",
-   "date": "2026-12-28",
+   "tag": "Defensiv · Wochenprüfung",
+   "date": "2026-12-29",
    "handle": "@Munts001",
    "role": "",
-   "summary": "Wochenausblick vom 28.12.: Bitcoin hat $50,000 zweimal nicht gehalten und handelt bei $48,337. (1) Der Kuba-Angriff drückte auf $47,646 (rund 328 BTC Long-Liquidationen), dann Erholung; (2) Mt.-Gox-Wallets bewegten 34,358 BTC (rund $1.66B), 24,052 BTC auf vier Wallets mit je rund 6,000 BTC verteilt, keine Börseneinzahlung bestätigt — kein Verkauf belegt. Laut Glassnode liegt der Kurs knapp unter dem durchschnittlichen Einstand der Halter ($49,525); Unterstützung der Langfrist-Halter $46,441, eine dicke Kaufwand bei $46.7K–48.0K (rund 1.08M BTC). Der Einstand jüngerer Käufer ist $57,119 — im Verlust, sie verkaufen in Erholungen. Liquidationscluster fast ausgeglichen: größte Long-Falle $47.5K–47.75K ($2.53B geschätzt), größte Short-Falle $49K–49.25K ($2.02B geschätzt). Fear &amp; Greed 13. Bis zum FOMC-Protokoll am Mittwoch (2:00 PM ET) Seitwärts zwischen $47,500 und $49,700 erwartet. Unter $47,500 → $46,441 → $44,425; Tagesschluss über $50,400 mit ETF-Zuflüssen → $52,000–55,500. Fazit: WAIT auf Bestätigung.",
-   "plain": "Statt die Richtung zu raten, im Bereich $47,500–$49,700 warten, bis es bestätigt ist — eine vorsichtige Sicht."
+   "summary": "Eine Prüfung vom 29. Dez.: Bitcoin steht bei $48,191, etwa 18.2% über dem Tief vom 5. Dez. von $40,788 — eine stärkere Erholung als üblich. Glassnode verglich sie mit sieben großen Crashs seit 2018: Dezember 2026 liegt über deren typischem Pfad, aber 6 der 7 schlossen innerhalb von drei Monaten unter ihrem ersten Tief. ETFs nahmen am 28. Dez. +$147.8M und an drei Handelstagen +$449.3M auf, stehen aber auf 30 Tage bei −$1.97B; der Durchschnittseinstand der Halter ist $49,410 und der Langfristhalter $46,311, beide über dem Preis. Liquidationsschätzungen: etwa $369M Longs bei $47,000–47,500 gegen etwa $928M Shorts bei $50,300–51,700. Basis ist Seitwärts zwischen $47,500 und $49,700; ein Tagesschluss über $50,400 öffnet $52,000, unter $47,500 drohen $46,300 und ein erneuter Test des Tiefs vom 5. Dez. bei $40,800. Die nächste Prüfung ist das FOMC-Protokoll am 31. Dez. um 04:00 KST.",
+   "plain": "Die Erholung ist stärker als üblich, doch die meisten früheren Crashs sahen das Tief innerhalb von drei Monaten wieder. Statt eine Richtung zu rufen, erwartet diese vorsichtige Sicht Seitwärts zwischen $47,500 und $49,700."
   },
   {
    "cls": "def",
-   "tag": "Defensiv · Institutsindex",
-   "date": "2026-12-29",
+   "tag": "Defensiv · Institutioneller Index",
+   "date": "2026-12-30",
    "handle": "@xwincapital",
    "role": "",
-   "summary": "Der XWIN Capital Index (Stand 29.12. 04:00 KST, vorläufig) liegt bei 35/100 — Band ‘milder Rückgang’ (20–39). Der Börsen-Nettoabfluss am 27.12. (UTC) von 3,405.5 BTC stützt, doch Spot-Orders der letzten 24h tendieren zum Verkauf (Spot-Taker-Delta −3,558.8 BTC). Realisierte Marktkapitalisierung −6.6% auf 30 Tage (größter Rückgang seit 2020), aktive Adressen 580,600 (−10.4%, Serientief seit 2020): Nutzung und Kapitalwert schrumpfen zugleich. Fear &amp; Greed 13 (zuvor 16); Futures-Open-Interest fiel auf $35.25B (−2.21%) — Spotverkäufe und Positionsabbau zugleich. ETFs: +$281.7M am 24.12. (IBIT +$135.7M, FBTC +$140.8M), aber die letzten fünf bestätigten Handelstage nur +$20.2M; 28.12. lag zum Stand noch nicht vor. Strategy kaufte am 21.–27.12. nichts und gab rund $243M für Vorzugsaktien-Rückkäufe aus. 10-Jahres-Rendite 5.02–5.03%, Dollar-Index 106.40 (+0.25%) belasten zusätzlich. Eine Verbesserung: Anteil der Coins im Gewinn stieg von 42.4% auf 51.0%.",
-   "plain": "Eine vorsichtige 35-Punkte-Note: Der Kurs erholte sich, aber Spotkäufe sind schwach und die Netzwerknutzung schrumpft — noch kein Grund zur Entwarnung."
+   "summary": "Der XWIN Capital Index (30. Dez., Basis 04:00 JST) liegt bei 37/100, zwei Punkte über 35 (vorläufig) vom Vortag, weiter im Band ‘leichter Rückgang’ (20–39). Er sieht ‘Anzeichen einer Verbesserung der BTC-Spotnachfrage und ihrer Fähigkeit, Verkäufe aufzunehmen’, aber keine Trendwende angesichts jährlicher Kapitalabflüsse, hoher Zinsen und schwachem ETH. BTC $48,088 (−1.06%); US-Spot-ETFs am 28. Dez. +$147.8M, dritte Sitzung in Folge (+$449.3M) und +$155.4M über fünf Tage. Doch die ETF-Flüsse 2026 liegen bei etwa −133,500 BTC, die Realized Cap bei $994.57B (−11.3% im Jahresverlauf) und die scheinbare Nachfrage bei +762,958 BTC auf 30 Tage, aber −513,176 BTC im Jahr. Die 7-Tage-Durchschnitte der Binance-Wal-Einzahlungen fielen von 6,700 BTC am 8. Dez. auf 1,900 BTC am 28. Dez. (−72%), verlustbringende Kurzfristhalter-Einzahlungen von 30,370 BTC am 5. Dez. auf 7,400 BTC am 28. Dez. (−76%). Open Interest $34.49B (−0.96%), 718,410 BTC (−6.9% in 7 Tagen); Funding +0.0041%/8h.",
+   "plain": "Eine vorsichtige 37: noch leichter Rückgang, doch ETF-Zuflüsse und Spotkäufe beginnen, den Verkaufsdruck aufzunehmen."
   }
  ],
  "cross_h": "Kurzfristige Stimmen sind Lärm — urteilen Sie mit den Langfrist-Indikatoren",
@@ -700,12 +700,12 @@ T["de"] = {
  "faq_h": "Häufige Fragen",
  "faq": [
   [
-   "Wie werden die Prozente optimistisch, neutral und defensiv berechnet?",
-   "Wir haben die 5 öffentlichen Posts zur Marktrichtung auf X (Twitter) vom 28.–29.12.2026 als Stichprobe genommen und sie als optimistisch 1 (20%), neutral·abwartend 2 (40%), vorsichtig·defensiv 2 (40%) eingestuft. Bei nur 5 Posts (n=5) gibt es keine statistische Repräsentativität; es ist ein Referenzwert für die Stimmung."
+   "Wie werden die optimistischen, neutralen und defensiven Prozente des Marktpulses berechnet?",
+   "Wir haben die 5 öffentlichen Posts zur Marktrichtung auf X (Twitter) vom 29.–30. Dezember 2026 als Stichprobe genommen und sie als optimistisch 1 (20%), neutral·abwartend 2 (40%), vorsichtig·defensiv 2 (40%) eingestuft. Bei nur 5 Posts (n=5) gibt es keine statistische Aussagekraft; es ist ein Referenzindikator für die Marktstimmung."
   ],
   [
    "Warum stieg oder fiel Bitcoin heute?",
-   "Der zu Weihnachten zurückeroberte Stand von $50,000 brach nach drei Stunden, und über Nacht trafen der US-Angriff auf Kuba (Tief $47,646, −6% unter dem Weihnachtshoch von $50,681) und das US-Gesetz zu KI-Chip-Exportbeschränkungen zusammen (Nasdaq −0.8%, Krypto-Marktkapitalisierung an einem Tag rund $43B tiefer). Die Erholung kam vom Tief bei $47,646: Long-Liquidationen nur rund 328 BTC, Börsen-Nettoabfluss am 27.12. (UTC) 3,405.5 BTC, Spot-ETF am 24.12. +$281.7M. Fear &amp; Greed 13 (extreme Angst), 2026 ETFs kumuliert −$7.4B, Widerstand $48,900–49,140 und $50,000–50,350, Unterstützung $48,000–48,150 und $47,350–47,650."
+   "Bitcoin sprang über Nacht auf $49,240, rutschte dann auf ein Tief von $47,710 am 29. Dez. — knapp über dem Montagstief von $47,646 — und steht am 30. Dez. um 07:00 KST bei etwa $48,000. Stützend: drei Tage in Folge Spot-ETF-Zuflüsse (+$449.3M), ein Börsen-Nettoabfluss von 19,565 BTC und ein 72%iger Rückgang des Wal-Einzahlungsdrucks. Belastend: US-10-Jahres-Rendite 5.1%, S&amp;P-500-Death-Cross, Mt. Gox 34,358 BTC, Fear &amp; Greed 12 und das FOMC-Protokoll am 31. Dez. um 04:00 KST. Widerstand $48,300–48,800 und $49,150–49,550; Unterstützung $47,650–47,700 und $47,050–47,400."
   ],
   [
    "Kann ich allein anhand des Marktpulses handeln?",
@@ -713,12 +713,12 @@ T["de"] = {
   ],
   [
    "Wo kann ich die zitierten Zahlen und Aussagen im Original prüfen?",
-   "Der Knopf ‘Original auf X ansehen’ auf jeder Karte führt direkt zum Beitrag. Die Zahlen sind der Stand öffentlicher Posts vom 2026-12-29 07:30 KST; Kurse und Flussdaten können sich danach ändern."
+   "Die Schaltfläche ‘Original auf X ansehen’ auf jeder Karte führt direkt zum Beitrag. Die Zahlen entsprechen den Angaben in öffentlichen Posts mit Stand 2026-12-30 07:00 KST; Preise und Flussdaten können sich danach ändern."
   ]
  ],
  "faq3_html": "Nein. Der Marktpuls ordnet kurzfristige Stimmen und Nachrichtentreiber ein und ist eine Referenz. Bitte die tatsächliche Entscheidung mit den Langfrist-Indikatoren von BT Cycle — <a href=\"/de/bottom.html\">Bodenähnlichkeit</a>, <a href=\"/de/peak.html\">Überhitzungs-Score</a>, <a href=\"/de/halving.html\">Halving-Position</a> — gegenprüfen. Diese Seite ist keine Anlageberatung.",
  "disc_title": "Anlegerhinweis · Quellenangabe",
- "disc": "Diese Seite fasst 5 am 28.–29.12.2026 auf X (Twitter) öffentlich verfügbare Posts zusammen und ist keine Anlageberatung oder Kauf-/Verkaufsempfehlung. Eine Stichprobe von n=5 hat keine statistische Repräsentativität. Öffnen Sie den Link <strong>Original auf X ansehen</strong> auf jeder Karte, um Originaltext und Kontext zu prüfen. Zitierte Zahlen entsprechen den Originalposts und können sich ändern. Krypto-Assets sind hochriskant; ein Totalverlust ist möglich. <a href=\"/de/about.html#disclaimer\">Vollständiger Haftungsausschluss</a>",
+ "disc": "Diese Seite fasst 5 öffentlich auf X (Twitter) am 29.–30. Dezember 2026 veröffentlichte Posts zusammen. Sie ist keine Anlageberatung und keine Kauf- oder Verkaufsempfehlung. Eine Stichprobe von n=5 hat keine statistische Aussagekraft. Öffnen Sie den Link <strong>Original auf X ansehen</strong> auf jeder Karte, um Text und Kontext zu prüfen. Zitierte Zahlen entsprechen den Originalposts und können sich ändern. Krypto-Assets sind hochriskant; ein Totalverlust des Kapitals ist möglich. <a href=\"/de/about.html#disclaimer\">Vollständiger Haftungsausschluss</a>",
  "foot_brand": "Kostenlose Werkzeuge und Guides, um den Bitcoin-Zyklus in Zahlen zu lesen. Kein Kaufsignal — ein Rechner, damit Sie selbst entscheiden können.",
  "foot_tools_h": "Werkzeuge",
  "foot_tools": [
@@ -787,7 +787,7 @@ T["de"] = {
   "Nutzungsbedingungen"
  ],
  "foot_disc": "Nur zu Informationszwecken, keine Anlageberatung. Angezeigte Preise können verzögert oder ungenau sein. © <span data-year>2026</span> BT Cycle. Alle Rechte vorbehalten.",
- "foot_bottom_l": "Marktpuls-Quellen: 5 öffentliche X-Posts vom 28.–29.12.2026 (Original-Link auf jeder Karte) · Stichprobe n=5",
+ "foot_bottom_l": "Quellen des Marktpulses: 5 öffentliche X-Posts vom 29.–30. Dez. 2026 (Originallink auf jeder Karte) · Stichprobe n=5",
  "foot_links": [
   [
    "/de/privacy.html",
@@ -819,12 +819,12 @@ T["de"] = {
 T["ja"] = {
  "title": "ビットコインは今日なぜ動いた？ 市場心理をひと目で | BT Cycle",
  "desc": "今日ビットコインが上がった・下がった理由と投資家心理を、毎朝1枚の図と3行でやさしく解説。楽観 20%·中立 40%·防御 40%.",
- "keywords": "ビットコイン市場パルス, ビットコイン心理, 今日のビットコイン 理由, X ツイッター 見方, ビットコイン市場温度, キューバ攻撃, 半導体輸出規制, 5万ドル, マウントゴックス, マイニング難易度, 現物ETF 純流出, FOMC議事要旨, 清算クラスター, 恐怖貪欲指数",
+ "keywords": "ビットコイン市場パルス, ビットコイン心理, 今日ビットコインが動いた理由, X ツイッター 意見, ビットコイン市場温度, FOMC議事録, マウントゴックス, 米10年債利回り, デスクロス, 現物ETF, 清算マップ, 恐怖貪欲指数, クジラ入金",
  "author": "Chiyong Kim | BT Cycle 運営者",
  "tw_title": "ビットコイン市場パルス：今日なぜ動いた？ | BT Cycle",
  "tw_desc": "ビットコイン上昇・下落の理由と投資家心理を、むずかしい言葉なしで図と3行でやさしく見る毎朝のブリーフィングです。",
- "art_headline": "今日のビットコインはなぜ動いたか — Xの見方5件から見る市場パルス（2026-12-29）",
- "art_desc": "2026-12-28~29にX（Twitter）で公開された見方5件を楽観・中立・防御に分け、今日の市場温度、動いた理由、資金フローのポイントをまとめた市場心理スナップショット。",
+ "art_headline": "今日ビットコインはなぜ動いたか — Xの5つの視点から見る市場パルス（2026-12-30）",
+ "art_desc": "2026年12月29〜30日のX（ツイッター）公開視点5件を楽観・中立・防御に分け、今日の市場温度と上げ下げの理由、需給ポイントを整理した市場心理スナップショット。",
  "art_about": "ビットコインの市場心理",
  "bc2": "市場パルス",
  "skip": "本文へスキップ",
@@ -881,17 +881,17 @@ T["ja"] = {
    "お問い合わせ"
   ]
  ],
- "eyebrow": "Bitcoin Market Pulse · 2026-12-29",
+ "eyebrow": "Bitcoin Market Pulse · 2026-12-30",
  "h1": "今日のビットコイン、<span class=\"hl\">なぜ</span>動いた？",
- "lead": "X（Twitter）に2026-12-28~29に公開された市場の見方5件を集め、<strong>楽観・中立・防御</strong>に分けました。サンプルが小さい（n=5）ので、雰囲気を読む参考としてご覧ください。初めて見る用語は下の<a class=\"pulse-term\" href=\"#easy-picture\">やさしい図解</a>で一行で説明しています。",
- "stamp1": "基準 2026-12-29 07:30 KST",
+ "lead": "X（ツイッター）に2026-12-29〜30に公開された市場の視点5件を集め、<strong>楽観・中立・防御</strong>に分けました。標本が小さい（n=5）ため、雰囲気を読む参考としてご覧ください。はじめて見る用語は下の<a class=\"pulse-term\" href=\"#easy-picture\">やさしい図解</a>で一行ずつ説明しています。",
+ "stamp1": "基準 2026-12-30 07:00 KST",
  "stamp2": "X 公開投稿サンプル n=5",
  "stamp3": "投資助言ではありません",
  "gauge_k": "今日の市場温度",
- "gauge_verdict": "<span class=\"hl\">中立・防御が各40%</span> — 5万ドルを手放し、依然「確認待ち」",
- "gauge_n": "サンプル n=5 · 2026-12-28~29",
+ "gauge_verdict": "<span class=\"hl\">中立・防御が各40%</span> — $48,000にしがみつき、FOMC議事録を前に様子見",
+ "gauge_n": "標本 n=5 · 2026-12-29〜30",
  "gauge_aria": "市場の見方温度計：楽観1件20%、中立2件40%、防御2件40% — 中立と防御が40%で同率",
- "gauge_read": "クリスマスに取り戻した<strong>$50,000</strong>は3時間で終わりました。日曜に<strong>$50,352</strong>まで上がったあと、夜の米国のキューバ攻撃と米中のAIチップ輸出規制法案で<strong>$47,646</strong>まで下げ、06:00 KSTごろは約<strong>$48,640</strong>です。楽観（20%）は「<strong>2015年以降のサイクルから見れば弱気相場は期間を全うし、2027年の上昇を期待</strong>」というサイクル分析に、中立（40%）は「<strong>クリスマスの反発は現物・無期限先物のテイカー買いが主導し、ETFの純流出は止まったがネットワーク活動は観測最低</strong>」というグラスノードの点検と「<strong>キューバ攻撃・半導体規制で$47,646まで下げたあと$48,640</strong>」というデイリーブリーフィングに、防御（40%）は「<strong>二つのショック、マウントゴックス 34,358 BTCの移動、確認できるまで待て（WAIT）</strong>」という週間見通しと「<strong>XWIN指数 35/100（やや下落）</strong>」に立っています。",
+ "gauge_read": "夜間に<strong>$49,240</strong>まで反発したビットコインは日中ずっと売られて<strong>$47,710</strong>まで下がり（月曜安値<strong>$47,646</strong>のすぐ上）、07:00 KST時点で約<strong>$48,000</strong>です。楽観（20%）は「<strong>週足が$46,428を下回って終わったことは一度もなく、この形が続けば$60,000の可能性が高まる</strong>」という週間見通しに、中立（40%）は「<strong>200週線をこれほど下回る割安は2022年の弱気相場のときだけ、過去の底も数か月かかった</strong>」というグラスノードの点検と「<strong>夜間の$49,240反発は崩れ、ETFが買っても価格が上がらない</strong>」というデイリーブリーフに、防御（40%）は「<strong>反発が例年より強くても7回中6回は3か月以内に安値を再確認、$47,500〜49,700のボックス</strong>」という週間点検と「<strong>XWIN指数37/100（やや下落）</strong>」に立っています。",
  "l_opt": "楽観",
  "l_neu": "中立",
  "l_def": "防御",
@@ -901,169 +901,169 @@ T["ja"] = {
  "why_h": "今日なぜ上がった・下がった",
  "why_p": "上がった材料 · 戻された材料 · 需給 — 3枚でまとめました。",
  "up_badge": "↑ 上がった理由",
- "up_k": "キューバ攻撃の安値$47,646から反発",
- "up_num": "$48,640",
- "up_p": "12/28（月）米東部時間2:08のキューバ攻撃報道から約30分後、ビットコインは<strong>$47,646</strong>まで下げたあと$48,300付近に戻り、06:00 KSTごろは約<strong class=\"nowrap\">$48,640</strong>です。下げ幅に比べてロング清算は約<strong>328 BTC</strong>と少なく、12/27（UTC）の<a class=\"pulse-term\" href=\"#pulseGlossary\">取引所純流出</a>は<strong class=\"nowrap\">3,405.5 BTC</strong>で売り圧力が一服しました。12/24の<a class=\"pulse-term\" href=\"#pulseGlossary\">現物ETF</a> <strong class=\"nowrap\">+$281.7M</strong>や、グラスノードが「クリスマスの反発は現物・無期限先物のテイカー買いが主導した」と見た点も支えでした。",
+ "up_k": "ETF3日連続の純流入 · 夜間$49,240へ反発",
+ "up_num": "+$449.3M",
+ "up_p": "夜間に<strong>$49,240</strong>まで反発し、日中売られても月曜安値<strong>$47,646</strong>は割らず<strong>$47,710</strong>で止まりました（07:00 KST約<strong>$48,000</strong>）。米国の<a class=\"pulse-term\" href=\"#pulseGlossary\">現物ETF</a>は12/28（月）<strong>+$147.8M</strong>（IBIT +$78.1M・FBTC +$67.6M）で3営業日連続の純流入、3日合計<strong>+$449.3M</strong>・直近5営業日<strong>+$155.4M</strong>です。12/28の<a class=\"pulse-term\" href=\"#pulseGlossary\">取引所純流出</a>は<strong>19,565 BTC</strong>、バイナンスへの100 BTC以上の<a class=\"pulse-term\" href=\"#pulseGlossary\">クジラ入金</a>の7日平均は12/8の<strong>6,700 BTC</strong>から12/28は<strong>1,900 BTC</strong>へ<strong>72%</strong>減りました。ビットコインは1日<strong>1,005,818件</strong>（初の100万件超）を処理し、XWINは「Coinbaseの現物買いが下落時の売りを吸収し始めた」と見ています。",
  "down_badge": "↓ 戻された理由",
- "down_k": "キューバ攻撃＋AIチップ規制 — 3時間で崩れた$50K",
- "down_num": "$47,646",
- "down_p": "日曜に<strong>$50,000</strong>を突破（高値<strong class=\"nowrap\">$50,352</strong>）したビットコインは3時間で水準を失い、夜の米国のキューバ攻撃報道で<strong class=\"nowrap\">$47,646</strong>まで下げました（クリスマス高値<strong class=\"nowrap\">$50,681</strong>比<strong class=\"nowrap\">−6%</strong>）。トランプ大統領が中国向けAIチップ輸出規制法案に署名せずに成立させ、金曜から施行されることで、ナスダックは<strong class=\"nowrap\">−0.8%</strong>、暗号資産時価総額は1日で約<strong class=\"nowrap\">$43B</strong>減りました。クリスマス前の現物出来高が平常より<strong class=\"nowrap\">18%</strong>少なかった薄い板も下げを深め、<a class=\"pulse-term\" href=\"#pulseGlossary\">恐怖貪欲指数</a>は<strong>13（極度の恐怖）</strong>です。米10年債利回り5.02~5.03%、ドル指数106.40（+0.25%）、11月<a class=\"pulse-term\" href=\"#pulseGlossary\">コアPCE</a> +3.4%も重しでした。上は<strong>$48,900~49,140</strong>、その上<strong>$50,000~50,350</strong>が抵抗です。",
+ "down_k": "10年債5.1%・マウントゴックス・FOMC警戒 — $49,240から$47,710へ",
+ "down_num": "$47,710",
+ "down_p": "12/29のニューヨークで米10年債利回りは一時<strong>5.10%</strong>まで上がり<strong>5.06%</strong>で終了しました（12/4以来の高さ）。7年債入札は<strong>4.985%</strong>と低調で、ドル指数は<strong>106.8</strong>と2025年3月以来の高さです。S&amp;P 500は<strong>−0.34%</strong>で<a class=\"pulse-term\" href=\"#pulseGlossary\">デスクロス</a>（50日線が200日線を下回る）、ナスダック<strong>−0.61%</strong>、フィラデルフィア半導体<strong>−1.94%</strong>とリスク資産が押されました。マウントゴックス関連ウォレットが<strong>34,358 BTC</strong>（約<strong>$1.66B</strong>）を8つの新アドレスへ移したことも重しで、1/1施行のAIチップ輸出規制と<strong>12/31 04:00 KSTのFOMC議事録</strong>（1月+25bp利上げ確率<strong>84%</strong>）を前に様子見です。<a class=\"pulse-term\" href=\"#pulseGlossary\">恐怖貪欲指数</a>は<strong>12（極度の恐怖）</strong>で<strong>47日連続</strong>の極度の恐怖 — 2018年以来3番目に長い記録です。抵抗は<strong>$48,300〜48,800</strong>→<strong>$49,150〜49,550</strong>、支持は<strong>$47,650〜47,700</strong>→<strong>$47,050〜47,400</strong>です。",
  "flow_badge": "⇄ 需給ポイント",
- "flow_k": "ETFは2026年初の純流出へ · マウントゴックス 34,358 BTC · 12/31 FOMC議事要旨",
- "flow_num": "−$7.4B",
- "flow_p": "2026年の米国<a class=\"pulse-term\" href=\"#pulseGlossary\">現物ETF</a>は12/24まで純流出<strong class=\"nowrap\">−$7.4B</strong>で、初の年間純流出が確実視されます（2024年 +$35.2B、2025年 +$21.3B）。直近の値は12/24の<strong class=\"nowrap\">+$281.7M</strong>（IBIT +$135.7M・FBTC +$140.8M）でしたが、確定した直近5営業日の合計は<strong class=\"nowrap\">+$20.2M</strong>にとどまり、12/28（月）の数値は基準時刻まで未集計です。最大の企業買い手ストラテジーは12/21~27にビットコインを0枚買い、<strong class=\"nowrap\">$242.6M</strong>を自社優先株の買い戻しに使いました（保有855,000 BTC）。マウントゴックスのウォレットは半年ぶりに<strong class=\"nowrap\">34,358 BTC</strong>（約$1.66B）を動かしましたが、取引所への入金はまだ確認されていません。先物の<a class=\"pulse-term\" href=\"#pulseGlossary\">未決済建玉</a>は約<strong class=\"nowrap\">720k BTC</strong>で24時間<strong class=\"nowrap\">−2.8%</strong>（クリスマスは790k）。最大の<a class=\"pulse-term\" href=\"#pulseGlossary\">清算クラスター</a>は下のロング<strong>$47.5K~47.75K</strong>（$2.53B推計）と上のショート<strong>$49K~49.25K</strong>（$2.02B推計）で拮抗しています。次の関門は<strong>12/31 04:00 KSTのFOMC議事要旨</strong>と金曜から始まるAIチップ輸出規制です。",
+ "flow_k": "直近の清算の70%が上側のショート · ETFは3日連続買いでも30日−$1.97B",
+ "flow_num": "$543.6M",
+ "flow_p": "直近の<a class=\"pulse-term\" href=\"#pulseGlossary\">清算マップ</a>の<strong>70%</strong>が価格の上のショート（<strong>$543.6M</strong>）、下のロングは<strong>$236.0M</strong>です（最大ロング$47,383・最大ショート$48,778）。$48,300を抜けると$48,800までショートの強制買い戻しが出やすい形です。先物の<a class=\"pulse-term\" href=\"#pulseGlossary\">未決済建玉</a>は約<strong>718,410 BTC</strong>（$34.49B、24時間−0.96%・7日−6.9%）に減り、<a class=\"pulse-term\" href=\"#pulseGlossary\">ファンディングレート</a>は<strong>+0.0041%</strong>/8時間です。ETFは3営業日連続<strong>+$449.3M</strong>ですが30日では<strong>−$1.97B</strong>、2026年累計は約<strong>−$7.4B</strong>（約133,500 BTC）です。ストラテジーは12/21〜27にビットコインを0個購入しました（10月以来の購入なしの週、855,000 BTC保有）。直近90日のクジラ入金平均価格<strong>$60.8k</strong>と個人<strong>$65.2k</strong>の<strong>7%</strong>差は2020・2022年にだけ出たシグナルです（12/28キューバ攻撃の反応日にも約5,000 BTCのクジラ入金）。<a class=\"pulse-term\" href=\"#pulseGlossary\">実現価格</a>（平均取得単価）は<strong>$49,410</strong>、長期保有者の平均単価は<strong>$46,311</strong>で、価格はまだその下です。",
  "easy_eyebrow": "Easy Picture Guide",
  "easy_h": "今日のやさしい図解",
  "easy_p": "難しい数字はいったん脇に置いて、<strong>図1枚＋やさしい言葉</strong>で先に見ます。",
- "easy_badge": "図の基準 2026-12-29 07:30 KST",
+ "easy_badge": "図の基準 2026-12-30 07:00 KST",
  "infog": {
   "kicker": "やさしいビットコイン図解",
-  "title": "5万ドルを手放した — 今日見る3つの数字",
-  "sub": "クリスマスに取り戻した$50,000を再び手放したビットコイン — 今日見る3つの数字で整理しました。",
-  "b1_h": "1. 価格：$50,352 → $47,646 → いま約$48,640",
-  "b1_note": "06:00 KSTごろ約$48,640（日曜比−3.1%）— 日曜の高値$50,352から夜に$47,646まで下げました。",
-  "lad_high_e": "↑ 天井（日曜高値）",
-  "lad_high_v": "$50,352",
-  "lad_now_e": "● いま（06:00 KST）",
-  "lad_now_v": "約$48,640",
-  "lad_low_e": "↓ 底（キューバ攻撃の安値）",
-  "lad_low_v": "$47,646",
-  "b1_aria": "天井 $50,352 · いま約$48,640 · 底 $47,646",
-  "b1_key": "ポイント：$48,900~49,140を取り戻せば$50,000~50,350が見え、$48,000~48,150を割ると$47,350~47,650 → $47,500が開きます。",
-  "b2_h": "2. 需給：下のロング清算が上のショート清算より厚い",
-  "b2_note": "最大の清算クラスターは下のロング$47.5K~47.75K（$2.53B推計）vs 上のショート$49K~49.25K（$2.02B推計）。12/27（UTC）の取引所純流出は3,405.5 BTC。",
-  "m_have": "上ショート $2.02B",
-  "m_gap": "下ロング $2.53B",
-  "m_have_w": "44.4%",
-  "m_gap_w": "55.6%",
-  "m_aria": "清算クラスター：上ショート2.02Bドル、下ロング2.53Bドル — 下がやや大きい",
-  "cap_left": "↑ ショート清算（上 $49K~49.25K）",
-  "cap_right": "↓ ロング清算（下 $47.5K~47.75K）",
-  "b3_h": "3. イベント：ストラテジー買い停止、マウントゴックス 34,358 BTC移動",
-  "b3_note": "ストラテジーは12/21~27にビットコイン0枚を買い、$242.6Mを優先株の買い戻しに使いました（保有855,000 BTC）。マウントゴックスは34,358 BTCを半年ぶりに移動、取引所入金はまだありません。",
-  "d_plus_e": "12/24 1日のETF（IBIT +$135.7M · FBTC +$140.8M）",
-  "d_plus_v": "+$281.7M",
-  "d_minus_e": "2026年累計ETF純流出（Farside）",
-  "d_minus_v": "−$7.4B",
-  "d_aria": "12月24日のETF +281.7Mドル · 2026年累計 −7.4Bドル",
-  "b4_h": "だから今はこう見ればいい",
-  "c1_t": "上：$48,900~49,140 → $50,000~50,350",
-  "c1_d": "日曜高値$50,352を取り戻し$50,400上で引ければ$52,000~55,500が開きます。",
-  "c2_t": "下：$48,000~48,150 → $47,500 → $46,441",
-  "c2_d": "$47,500を割れば$46,441 → $44,425の順です。$46.7K~48.0Kには約1.08M BTCの買い壁があります。",
-  "c3_t": "次の予定：12/31 04:00 KST FOMC議事要旨 · 金曜からAIチップ規制",
-  "c3_d": "12/31（木）の年末終値では100か月平均線の約$50,100が注目点。12/28のETF数値と議事要旨の雰囲気が最初の試練です。",
-  "foot": "やさしい図解 · 投資助言ではありません · 2026-12-29 07:30 KST基準"
+  "title": "5万ドルを守れず — $48,000にしがみつき、今日見る3つの数字",
+  "sub": "年末の薄い板の中で$48,000線に耐えるビットコイン — 今日を3つの数字で整理しました。",
+  "b1_h": "1. 価格: $49,240 → $47,710 → 今は約$48,000",
+  "b1_note": "07:00 KST時点で約$48,000 — 夜間に$49,240まで反発し、$47,710まで下がったが月曜安値$47,646はまだ守っています。",
+  "lad_high_e": "↑ 天井（夜間の反発高値）",
+  "lad_high_v": "$49,240",
+  "lad_now_e": "● 今（07:00 KST）",
+  "lad_now_v": "約$48,000",
+  "lad_low_e": "↓ 底（12/29安値・月曜$47,646の上）",
+  "lad_low_v": "$47,710",
+  "b1_aria": "天井 $49,240 · 今 約$48,000 · 底 $47,710",
+  "b1_key": "ポイント: $48,300〜48,800を取り戻せば$49,150〜49,550が見え、$47,646を下回って引けると$47,050〜47,400→安値更新挑戦が開きます。",
+  "b2_h": "2. 需給: 直近の清算の70%が上側のショート",
+  "b2_note": "直近の清算レベルの70%が価格の上のショート（$543.6M）、下のロングは$236.0M。最大ロング$47,383・最大ショート$48,778。",
+  "m_have": "上側ショート $543.6M (70%)",
+  "m_gap": "下側ロング $236.0M",
+  "m_have_w": "70%",
+  "m_gap_w": "30%",
+  "m_aria": "清算マップ: 上側ショート $543.6M(70%)、下側ロング $236.0M(30%) — 上側がずっと大きい",
+  "cap_left": "↑ ショート清算（上 $48,778 · $48,300〜48,800）",
+  "cap_right": "↓ ロング清算（下 $47,383 · $47,646）",
+  "b3_h": "3. イベント: 12/31 04:00 FOMC議事録 · ETF3日連続買い",
+  "b3_note": "ETFは12/28に+$147.8Mで3営業日連続の純流入（3日+$449.3M）。ただ30日では−$1.97B、2026年累計は−$7.4Bです。",
+  "d_plus_e": "12/28 1日ETF（IBIT +$78.1M · FBTC +$67.6M）",
+  "d_plus_v": "+$147.8M",
+  "d_minus_e": "30日ETF純流出（3日合計 +$449.3M）",
+  "d_minus_v": "−$1.97B",
+  "d_aria": "12月28日の1日ETF +$147.8M · 30日累計 −$1.97B",
+  "b4_h": "だから今は、こう見ればいい",
+  "c1_t": "上: $48,300〜48,800 → $49,150〜49,550",
+  "c1_d": "夜間高値$49,240を取り戻し$50,400の上で引ければ$52,000が開きます。",
+  "c2_t": "下: $47,646 → $47,050〜47,400 → $40,800再試し",
+  "c2_d": "$47,646を下回って引くとクリスマス後の安値更新挑戦です。$47,500を失うと$46,300、最悪12/5安値$40,800の再試しも開きます。",
+  "c3_t": "次の予定: 12/31 04:00 KST FOMC議事録 · 1/1 AIチップ規制施行",
+  "c3_d": "市場は1月+25bp利上げを84%の確率で見ています。議事録がタカ派なら金利・ドルが再び跳ねる可能性があります。",
+  "foot": "やさしい図解 · 投資助言ではありません · 2026-12-30 07:00 KST基準"
  },
- "figcap": "図1. 5万ドルを手放した日の点検 — いま約<strong>$48,640</strong>、日曜高値<strong>$50,352</strong> · 安値<strong>$47,646</strong> · 清算クラスター<strong>$2.02B vs $2.53B</strong> · 2026 ETF <strong>−$7.4B</strong>。数値は2026-12-29 07:30 KST基準。",
+ "figcap": "図1. 5万ドルを守れなかった日の点検 — 今は約<strong>$48,000</strong>、夜間高値<strong>$49,240</strong>・安値<strong>$47,710</strong>・清算マップのショート<strong>$543.6M</strong> vs ロング<strong>$236.0M</strong>・ETF3日<strong>+$449.3M</strong>。数値は2026-12-30 07:00 KST基準です。",
  "sum_k": "3秒まとめ",
- "sum1_b": "クリスマス$50,352 → キューバ攻撃で$47,646 → いま約$48,640。",
- "sum1_s": "$48,900~49,140を取り戻せば$50,000~50,350、$48,000~48,150を割れば$47,350~47,650 → $47,500が開きます。",
- "sum2_b": "清算クラスターは下ロング$2.53B、上ショート$2.02Bで下が厚い。",
- "sum2_s": "先物未決済建玉720k BTC（−2.8%）、取引所純流出3,405.5 BTC、現物テイカーデルタ−3,558.8 BTC。",
- "sum3_b": "ストラテジー買い停止、マウントゴックス34,358 BTC移動、2026 ETF −$7.4B。",
- "sum3_s": "恐怖貪欲指数13（極度の恐怖）、マイニング難易度−5.94%（2026年−14.6%、初の年間下落）、FOMC議事要旨12/31 04:00 KST。",
+ "sum1_b": "夜間$49,240 → $47,710 → 今は約$48,000。月曜安値$47,646はまだ守った。",
+ "sum1_s": "$48,300〜48,800を取り戻せば$49,150〜49,550、$47,646を下回って引ければ$47,050〜47,400→安値更新挑戦が開く。",
+ "sum2_b": "直近の清算の70%が上側のショート（$543.6M）、下側のロングは$236.0M。",
+ "sum2_s": "OI 718,410 BTC（7日−6.9%）、ファンディング +0.0041%/8h、ETF3日連続+$449.3M・30日−$1.97B・2026年−$7.4B。",
+ "sum3_b": "恐怖貪欲12（47日連続の極度の恐怖）、10年債5.06%、マウントゴックス34,358 BTC、12/31 04:00 FOMC議事録。",
+ "sum3_s": "S&amp;P 500デスクロス、ドル指数106.8、1/1 AIチップ規制施行、1月+25bp利上げ確率84%。",
  "gloss_title": "難しい用語を一行でやさしく",
  "gloss": [
   [
-   "取引所純流出",
-   "取引所から出たコインが入ったコインより多いこと。売りに出る供給が減ったサインとして読みます"
+   "現物ETF",
+   "証券口座で買うビットコイン商品。純流入＝お金が入る、純流出＝お金が出る"
   ],
   [
-   "短期保有者（STH）",
-   "最近ビットコインを買った人たち。損失が出ると早く売り、反発のたびに売る傾向があります"
+   "取引所純流出",
+   "取引所から出たコインが入ったコインより多いこと。売ろうとする供給が減ったサインとして読みます"
   ],
   [
    "未決済建玉（先物・オプション）",
    "まだ決済されていない先物・オプション契約の総量。大きいほど価格が大きく揺れます"
   ],
   [
+   "清算マップ",
+   "レバレッジで買った人が強制的に売られたり買い戻されたりする価格帯の地図。価格はそこに磁石のように引かれます"
+  ],
+  [
+   "ファンディングレート",
+   "先物でロングとショートがやり取りする手数料。プラスならロング（上昇を見込む側）が払う"
+  ],
+  [
    "実現価格",
-   "全ビットコインの平均取得価格。今の価格がこれより上なら多くが利益、下なら損失圏"
+   "全ビットコインの平均購入価格。今の価格がその上なら大半が利益、下なら損失の領域"
+  ],
+  [
+   "クジラ入金",
+   "大きな財布（100 BTC以上）が取引所へコインを移すこと。増えると売り物が増える可能性"
+  ],
+  [
+   "デスクロス",
+   "50日平均線が200日平均線を下回ること。弱気サインとされますが的中率はまちまち"
+  ],
+  [
+   "恐怖貪欲指数 (12)",
+   "0〜100の市場心理温度。12は「極度の恐怖」でとても怖がっている状態"
+  ],
+  [
+   "FOMC議事録",
+   "米中央銀行（Fed）の金利会合の記録。政策金利の方向を測る手がかりになります"
+  ],
+  [
+   "短期保有者 (STH)",
+   "最近ビットコインを買った人たち。損が出ると早く売り、反発のたびに売る傾向があります"
   ],
   [
    "実現時価総額",
-   "コインが最後に動いた価格で評価した市場全体の価値。縮むと市場に入っている「原価」が小さくなったという意味です"
-  ],
-  [
-   "アクティブアドレス",
-   "1日に取引したビットコインのウォレット数。少ないと実際の利用が減っているという意味です"
-  ],
-  [
-   "清算クラスター",
-   "レバレッジをかけた人が強制的に売られたり買い戻されたりする価格帯。価格はそこへ磁石のように引かれます"
-  ],
-  [
-   "現物ETF",
-   "証券口座で買うビットコイン商品。純流入＝お金が入る、純流出＝お金が出る"
-  ],
-  [
-   "恐怖貪欲指数（13）",
-   "0〜100の市場心理温度。13は「極度の恐怖」で、とても怖がっている状態"
-  ],
-  [
-   "マイニング難易度",
-   "ビットコインを掘る難しさ。下がるとマイナーの収益が改善します"
-  ],
-  [
-   "コアPCE",
-   "エネルギー・食料を除いた米国の物価指標。物価圧力を示します"
-  ],
-  [
-   "FOMC議事要旨",
-   "米中央銀行（Fed）の金利会議の記録。政策金利の方向を探る手がかりになります"
+   "コインが最後に動いた価格で評価した全体の価値。減ると市場に入っている「原価」が小さくなったという意味"
   ]
  ],
  "views_h": "人物・機関の見方 5",
- "views_p": "2026-12-28~29 X公開投稿の要旨 — 各カードの<strong>Xの原文を見る</strong>から直接確認してください。",
+ "views_p": "2026-12-29〜30のX公開投稿の要旨 — 各カードの<strong>X原文を見る</strong>から直接確認してください。",
  "views_badge": "n=5 サンプル",
  "plain": "やさしく言うと",
  "src": "Xの原文を見る ↗",
  "views": [
   {
    "cls": "opt",
-   "tag": "楽観 · サイクル理論",
+   "tag": "楽観 · 週間見通し",
    "date": "2026-12-29",
-   "handle": "@RyptoCrypto",
+   "handle": "@Trader1PA",
    "role": "",
-   "summary": "2015年以降のサイクルでは、底は半減期の約510~540日前、天井は半減期の525~546日後に来ました。2024年4月の半減期後の天井は534日目で、上昇相場は底から天井まで約1,060日、弱気相場は1年ほどでした。この計算なら今回の弱気相場は期間を全うしたという主張です。まだ上がらない理由は、量子コンピュータへの恐怖がタイミングを凍らせたためで、それも最後の揺さぶりと見ています。ただしサイクルは数回の事例であって法則ではなく、今回の底もまだ確認されていないと自ら注記しています。",
-   "plain": "過去サイクルの「時間表」から見れば底は出るときで、2027年の上昇を期待するという話です。ただ「歴史がそうだった」だけで、保証ではありません。"
+   "summary": "$BTCの週間見通しです。何度も下へ押し込もうとしましたが、ビットコインは週足終値を$46,428の下で一度も付けていません。この週足の形が続く限り、$60,000へ向かう動きがますます現実味を帯びると見ています。",
+   "plain": "週足が$46,428の下で一度も引けたことがないのは、その水準で買おうとする力が強いという意味です。この線が守られれば$60,000まで行けるという楽観的なチャート解釈です。"
   },
   {
    "cls": "neu",
-   "tag": "中立 · オンチェーンブリーフィング",
-   "date": "2026-12-29",
+   "tag": "中立 · オンチェーン点検",
+   "date": "2026-12-30",
    "handle": "@glassnode",
    "role": "",
-   "summary": "グラスノードのBTCマーケットパルス要約（12/28）です。ビットコインはクリスマスに<strong>$50,000</strong>を付けたあと、月曜は<strong>$48,000</strong>付近で取引されています。反発は現物と無期限先物の積極的な買い（テイカー）が主導し、現物ETFの純流出は止まりました。ただネットワーク活動は観測シリーズの最低水準で、資本は流出し続けています。",
-   "plain": "価格はクリスマスに上がりましたが、実際の利用とお金はむしろ減っていて、「反発が本物か」をもう少し見るべきという点検です。"
+   "summary": "グラスノードのオンチェーン点検です。ビットコインは「サイクル底の領域」に深く入り、価格は200週移動平均線（約$69,000）を大きく下回っています。ビットコインの歴史でこれほど深い割安は2022年の弱気相場のときだけでした。ただ、過去のこうした底も形成までに数か月かかったと付け加えています。",
+   "plain": "歴史的に見てもかなり安いというデータです。ただ底は一日で来るものではなく、ふつう数か月耐える必要があったので、今すぐの反発を期待するのは早いという慎重なコメントです。"
   },
   {
    "cls": "neu",
-   "tag": "中立 · デイリーブリーフィング",
-   "date": "2026-12-29",
+   "tag": "中立 · デイリーブリーフ",
+   "date": "2026-12-30",
    "handle": "@PatrickBTCNews",
    "role": "",
-   "summary": "日曜の$50,000突破は3時間で終わりました。日中$50,352まで上がったあと午後に水準を失い、真夜中ごろ$48,300付近に戻りました。夜、米国のキューバ攻撃報道から約30分後に$47,646まで下げ、クリスマス高値$50,681比−6%です。トランプ大統領が中国向けAIチップ輸出規制法案に署名せず成立させ、金曜から施行されることでナスダックは0.8%下落、暗号資産市場は1日で約$43Bを失いました。クリスマス前の現物出来高が平常より18%少ない薄い休日の板も下げを深めました。現在は約$48,640（日曜比−3.1%）、恐怖貪欲指数は13（極度の恐怖）です。ストラテジーは先週ビットコインを0枚買い、$242.6Mを自社優先株の買い戻しに使いました（保有855,000 BTC）。先物未決済建玉は約720k BTCで24時間−2.8%（クリスマス790k）、清算クラスターは下のロング$48,140、上のショート$48,964・$49,138です。抵抗$48,900~49,140 → $50,000~50,350、支持$48,000~48,150 → $47,350~47,650で、12/31（木）の年末終値では100か月平均線の約$50,100が注目点です。",
-   "plain": "クリスマスの反発が3時間で終わり、キューバ攻撃と半導体規制の二つの悪材料で$48,600まで下げたというブリーフィングです。最大の企業買い手も先週は休みました。"
+   "summary": "夜間に$49,240まで上がった後、日中ずっと売られて$47,900付近（月曜比−1.5%）です。マウントゴックス関連のウォレットが34,358 BTC（約$1.66B）を8つの新アドレスに移しましたが、まだ売却や取引所入金の兆候はありません。米10年債が5.1%まで上がり12月のFOMC議事録を前に重しとなり、Coinbaseの出来高は普段の半分にも届きません。ETFは12/28に+$147.8Mで3日連続、3日合計+$449Mの流入ですが価格を押し上げられていません。ストラテジーは先週0個購入（10月以来初）で止まり、これまで買い手だった先物側も今日は売りに加わり、未決済建玉は約720k BTCで横ばいです。直近の清算の70%が上側のショート（$543.6M・最大$48,778）、下のロングは$236.0M（最大$47,383）です。実現価格約$49.5kの下、恐怖貪欲12。抵抗$48,300〜48,800→$49,150〜49,550、支持$47,650〜47,700→$47,050〜47,400。$47,646を下回って引くとクリスマス後の安値更新です。",
+   "plain": "反発は$49,240で終わり、再び$47,900へ押されました。ETFが買っても金利とマウントゴックスの重しで価格が上がらない相場だというブリーフです。"
   },
   {
    "cls": "def",
-   "tag": "防御 · 週間見通し",
-   "date": "2026-12-28",
+   "tag": "防御 · 週間点検",
+   "date": "2026-12-29",
    "handle": "@Munts001",
    "role": "",
-   "summary": "12/28の週間見通しです。ビットコインは$50,000を二度手放し$48,337で取引中です。①キューバ攻撃で$47,646まで下げ（ロング清算 約328 BTC）反発、②マウントゴックスのウォレットが34,358 BTC（約$1.66B）を移動しました。24,052 BTCは約6,000 BTCのウォレット4つに分かれ、取引所への入金はまだなく売りは確認されていません。グラスノードのオンチェーンでは、価格は保有者の平均取得価格（$49,525）をやや下回り、長期保有者の支持線は$46,441、厚い買い壁は$46.7K~48.0K（約1.08M BTC）です。最近の買い手の平均取得価格は$57,119で損失状態のため、反発のたびに売っています。清算クラスターは下のロングトラップ$47.5K~47.75K（$2.53B推計）と上のショートトラップ$49K~49.25K（$2.02B推計）が拮抗。恐怖貪欲指数は13です。水曜のFOMC議事要旨（米東部2:00 PM）までは$47,500~$49,700のレンジを想定し、$47,500を割れば$46,441 → $44,425、$50,400上で日足引けとETF流入なら$52,000~$55,500を見ます。結論は「確認できるまで待て（WAIT）」です。",
-   "plain": "方向を当てるより、$47,500~$49,700の間で確認されるまで待つべきという慎重な見方です。"
+   "summary": "12/29の点検です。ビットコインは12/5安値（$40,788）より約18.2%上の$48,191で、今回の反発は例年より強いです。グラスノードが2018年以降の7回の大きな暴落と比べており、2026年12月は例年の経路より上にありますが、7回中6回は3か月以内に最初の安値の下へ戻りました。ETFは12/28 +$147.8M・3営業日+$449.3Mですが30日は−$1.97B、平均保有者の取得単価は$49,410・長期保有者は$46,311で価格はまだその下です。清算推定は$47,000〜47,500のロング約$369M vs $50,300〜51,700のショート約$928M。基本は$47,500〜49,700のボックス往来で、$50,400の上で日足引けなら$52,000、$47,500を下回れば$46,300→12/5安値$40,800の再試しリスクが開きます。次の関門は12/31 04:00 KSTのFOMC議事録です。",
+   "plain": "反発が例年より強くても、過去は3か月以内に安値を再び見た例が多めです。だから今すぐ方向を決めるより$47,500〜49,700の往来と見る慎重な見方です。"
   },
   {
    "cls": "def",
    "tag": "防御 · 機関指数",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "handle": "@xwincapital",
    "role": "",
-   "summary": "XWINキャピタル指数（12/29 04:00 KST基準、暫定）は<strong>35/100</strong>で「やや下落」の帯（20~39）です。12/27（UTC）の取引所純流出3,405.5 BTCは支えですが、直近24時間の現物注文は売り優勢（現物テイカーデルタ−3,558.8 BTC）です。実現時価総額の月間変化率−6.6%（2020年以降最大の減少率）、アクティブアドレス580,600（−10.4%、2020年以降の観測シリーズ最低）で、ネットワーク利用と資本価値がともに縮んでいます。恐怖貪欲指数は13（前日16）、全体の先物未決済建玉は$35.25B（−2.21%）に減り、現物売りとポジション縮小が併存しました。ETFは12/24 +$281.7M（IBIT +$135.7M・FBTC +$140.8M）でしたが、確定した直近5営業日の合計は+$20.2Mにとどまり、12/28の数値は基準時刻まで未集計です。ストラテジーは12/21~27に追加購入がなく、約$243Mを優先株の買い戻しに使いました。米10年債5.02~5.03%、ドル指数106.40（+0.25%）も重しです。ただ利益状態の供給比率は42.4%→51.0%に改善しました。",
-   "plain": "「価格は反発したが現物買いは弱く、ネットワーク利用も減っているのでまだ安心できない」という35点の慎重な評価です。"
+   "summary": "XWINキャピタル指数（12/30 04:00 JST基準）は37/100で、前日35（暫定）より2ポイント上がったものの、依然「やや下落」（20〜39）の圏内です。「BTCの現物需要と売りを吸収する構造に改善の兆し」があるものの、年間の資本流出・高金利・ETHの低迷でトレンド転換ではないと見ています。BTC $48,088（−1.06%）、12/28の現物ETF +$147.8Mで3営業日連続（+$449.3M）、直近5営業日+$155.4Mです。一方、2026年のETFは約133,500 BTCの純流出、実現時価総額$994.57B（年初比−11.3%）、見かけの需要は30日+762,958 BTCでも年間−513,176 BTCです。バイナンスのクジラ入金7日平均は12/8 6,700 BTC→12/28 1,900 BTC（−72%）、短期保有者の損失玉の入金も12/5 30,370 BTC→12/28 7,400 BTC（−76%）へ減りました。未決済建玉$34.49B（−0.96%）・718,410 BTC（7日−6.9%）、ファンディング+0.0041%/8時間です。",
+   "plain": "37点、まだ「やや下落」ですが、ETF流入と現物買いで売りを吸収する力がついてきたという慎重な評価です。"
   }
  ],
  "cross_h": "短期の見方はノイズ、判断は長期指標と一緒に",
@@ -1092,25 +1092,25 @@ T["ja"] = {
  "faq_h": "よくある質問",
  "faq": [
   [
-   "市場パルスの楽観・中立・防御の比率はどう計算しましたか？",
-   "2026-12-28~29にX（Twitter）で公開された市場方向に関する投稿5件をサンプルとし、楽観1件（20%）、中立・様子見2件（40%）、慎重・防御2件（40%）に分類しました。サンプルが5件（n=5）しかないため統計的な代表性はなく、市場の雰囲気を読む参考指標です。"
+   "市場パルスの楽観・中立・防御の割合はどう計算しましたか？",
+   "2026-12-29〜30のX（ツイッター）に公開された市場方向に関する投稿5件を標本に、楽観1件（20%）、中立・様子見2件（40%）、慎重・防御2件（40%）に分類しました。標本が5件（n=5）だけで統計的な代表性はなく、市場の雰囲気を読む参考指標です。"
   ],
   [
-   "今日ビットコインが上がったり下がったりした理由は？",
-   "クリスマスに取り戻した$50,000突破が3時間で崩れ、夜の米国のキューバ攻撃（日中$47,646、クリスマス高値$50,681比−6%）と米中のAIチップ輸出規制法案（ナスダック−0.8%、暗号資産時価総額は1日で約$43B減）が重なりました。反発は$47,646の安値からで、ロング清算は約328 BTCと少なく、12/27（UTC）の取引所純流出は3,405.5 BTC、12/24の現物ETFは+$281.7Mでした。恐怖貪欲指数は13（極度の恐怖）、2026年ETF累計は−$7.4B、抵抗は$48,900~49,140と$50,000~50,350、支持は$48,000~48,150と$47,350~47,650です。"
+   "今日ビットコインが上がったり下がったりした理由は何ですか？",
+   "夜間に$49,240まで反発した後、12/29安値$47,710（月曜安値$47,646のすぐ上）まで下がり、12/30 07:00 KST時点で約$48,000です。反発の根拠はETF3営業日連続の純流入（+$449.3M）・取引所純流出19,565 BTC・クジラ入金圧力72%減、下落の根拠は米10年債5.1%・S&amp;P 500デスクロス・マウントゴックス34,358 BTC・恐怖貪欲指数12・12/31 04:00 KSTのFOMC議事録警戒です。抵抗は$48,300〜48,800と$49,150〜49,550、支持は$47,650〜47,700と$47,050〜47,400です。"
   ],
   [
    "市場パルスだけを見て売買を判断してもいいですか？",
    "いいえ。市場パルスは短期的な見方とニュース材料を整理した参考資料です。実際の判断はBT Cycleの長期指標である底値類似度（bottom.html）、過熱スコア（peak.html）、半減期の位置（halving.html）と合わせてクロスチェックしてください。このページは投資助言ではありません。"
   ],
   [
-   "引用した数値や発言の原文はどこで確認できますか？",
-   "各見方カードの「Xの原文を見る」ボタンから該当のX投稿へ直接移動できます。数値は2026-12-29 07:30 KST時点の公開投稿に表示された値で、その後の価格・需給指標は変わり得ます。"
+   "引用した数値と発言の原文はどこで確認できますか？",
+   "各視点カードの「X原文を見る」ボタンから該当するX投稿へ直接移動できます。数値は2026-12-30 07:00 KST時点の公開投稿に表示された値で、以降の価格・需給指標は変わる場合があります。"
   ]
  ],
  "faq3_html": "いいえ。市場パルスは短期の見方とニュース材料をまとめた参考資料です。実際の判断はBT Cycleの長期指標である<a href=\"/ja/bottom.html\">底値類似度</a>、<a href=\"/ja/peak.html\">過熱スコア</a>、<a href=\"/ja/halving.html\">半減期ポジション</a>と一緒にクロスチェックしてください。このページは投資助言ではありません。",
  "disc_title": "投資上の注意 · 出典表示",
- "disc": "このページは2026-12-28~29にX（Twitter）で公開された5件の投稿を要約した情報提供資料であり、投資助言・売買の推奨ではありません。サンプルn=5には統計的な代表性がありません。各見方カードの<strong>Xの原文を見る</strong>リンクから原文と文脈を直接確認してください。引用した数値は元の投稿に表示された値基準で、その後変わり得ます。暗号資産は元本の全額を失う可能性がある高リスク資産です。<a href=\"/ja/about.html#disclaimer\">全文の免責事項</a>",
+ "disc": "このページは2026-12-29〜30にX（ツイッター）で公開された投稿5件を要約した情報提供資料であり、投資助言・売買の推奨ではありません。標本n=5は統計的な代表性がありません。各視点カードの<strong>X原文を見る</strong>リンクから原文と文脈を直接確認してください。引用した数値は元投稿に表示された値が基準で、以降変わる場合があります。暗号資産は元本全額を失う可能性がある高リスク資産です。<a href=\"/ja/about.html#disclaimer\">全体の免責事項</a>",
  "foot_brand": "ビットコインのサイクルを数字で読むための無料ツールとガイド。買いシグナルではなく、ご自身で判断するための計算機です。",
  "foot_tools_h": "ツール",
  "foot_tools": [
@@ -1179,7 +1179,7 @@ T["ja"] = {
   "利用規約"
  ],
  "foot_disc": "情報提供のみを目的としており、投資勧誘ではありません。表示価格は遅延したり不正確な場合があります。© <span data-year>2026</span> BT Cycle. 無断転載を禁じます。",
- "foot_bottom_l": "市場パルスの出典：2026-12-28~29 の X 公開投稿 5 件（各カードの原文リンク）· サンプル n=5",
+ "foot_bottom_l": "市場パルスの出典: 2026-12-29〜30のX公開投稿5件（各カードの原文リンク） · 標本 n=5",
  "foot_links": [
   [
    "/ja/privacy.html",
@@ -1211,12 +1211,12 @@ T["ja"] = {
 T["es"] = {
  "title": "¿Por qué se movió Bitcoin hoy? Pulso del mercado de un vistazo | BT Cycle",
  "desc": "Por qué subió o bajó Bitcoin hoy y cómo está el ánimo de los inversores — cada mañana en una imagen y 3 líneas. Optimista 20% · Neutral 40% · Defensivo 40%.",
- "keywords": "pulso del mercado bitcoin, sentimiento bitcoin, por qué se movió bitcoin hoy, miradas de X twitter, temperatura del mercado cripto, ataque a Cuba, restricciones a chips de IA, $50,000, Mt. Gox, dificultad de minería, flujo neto ETF spot, acta FOMC, clústeres de liquidación, índice de miedo y codicia",
+ "keywords": "pulso del mercado bitcoin, sentimiento bitcoin, por qué se movió bitcoin hoy, opiniones X twitter, temperatura del mercado bitcoin, actas del FOMC, Mt. Gox, rendimiento del bono a 10 años, cruce de la muerte, ETF al contado, mapa de liquidaciones, índice miedo y codicia, depósitos de ballenas",
  "author": "Chiyong Kim | Operador de BT Cycle",
  "tw_title": "Pulso del mercado de Bitcoin: ¿por qué se movió hoy? | BT Cycle",
  "tw_desc": "Motivos de la subida y bajada de Bitcoin y el sentimiento de los inversores, explicados sin tecnicismos en una imagen y 3 líneas.",
- "art_headline": "¿Por qué se movió Bitcoin hoy? — pulso del mercado con 5 miradas de X (2026-12-29)",
- "art_desc": "Instantánea del sentimiento del mercado: 5 miradas públicas de X (Twitter) del 28–29 de diciembre de 2026 divididas en optimista, neutral y defensivo, con la temperatura de hoy, los motivos del movimiento y los puntos de flujo.",
+ "art_headline": "Por qué se movió Bitcoin hoy — pulso de mercado con 5 opiniones de X (2026-12-30)",
+ "art_desc": "Instantánea del sentimiento que reparte 5 opiniones públicas de X (Twitter) del 29–30 de diciembre de 2026 en optimistas, neutrales y defensivas, con la temperatura del mercado, las razones del movimiento y los flujos.",
  "art_about": "sentimiento del mercado de Bitcoin",
  "bc2": "Pulso del mercado",
  "skip": "Saltar al contenido",
@@ -1273,17 +1273,17 @@ T["es"] = {
    "Contacto"
   ]
  ],
- "eyebrow": "Bitcoin Market Pulse · 2026-12-29",
+ "eyebrow": "Bitcoin Market Pulse · 2026-12-30",
  "h1": "Bitcoin hoy: <span class=\"hl\">¿por qué</span> se movió?",
- "lead": "Reunimos 5 miradas de mercado publicadas en X (Twitter) el 28–29 de diciembre de 2026 y las dividimos en <strong>optimista, neutral y defensivo</strong>. La muestra es pequeña (n=5), así que léalo solo como referencia del ánimo. Los términos poco conocidos se explican en una línea en la <a class=\"pulse-term\" href=\"#easy-picture\">guía ilustrada</a> de abajo.",
- "stamp1": "Corte 2026-12-29 07:30 KST",
+ "lead": "Reunimos 5 opiniones públicas de mercado publicadas en X (Twitter) del 29 al 30 de diciembre de 2026 y las dividimos en <strong>optimistas, neutrales y defensivas</strong>. La muestra es pequeña (n=5), así que léelo solo como referencia del ánimo. Los términos poco familiares están explicados en una línea en la <a class=\"pulse-term\" href=\"#easy-picture\">guía visual</a> de abajo.",
+ "stamp1": "A fecha de 2026-12-30 07:00 KST",
  "stamp2": "Publicaciones públicas en X, muestra n=5",
  "stamp3": "No es asesoramiento de inversión",
  "gauge_k": "Temperatura del mercado de hoy",
- "gauge_verdict": "<span class=\"hl\">Neutral · Defensivo 40% cada uno</span> — devolvió los $50K y sigue en 'esperar confirmación'",
- "gauge_n": "Muestra n=5 · 28–29 dic 2026",
+ "gauge_verdict": "<span class=\"hl\">Neutral · Defensivo 40% cada uno</span> — agarrándose a $48,000, a la espera de las actas del FOMC",
+ "gauge_n": "Muestra n=5 · 29–30 dic. 2026",
  "gauge_aria": "Termómetro de miradas: optimista 1 publicación 20%, neutral 2 publicaciones 40%, defensivo 2 publicaciones 40% — neutral y defensivo empatan al 40%",
- "gauge_read": "Los <strong>$50,000</strong> recuperados en Navidad duraron solo tres horas. El domingo llegó a <strong>$50,352</strong>; de madrugada cayó a <strong>$47,646</strong> por el ataque de EE. UU. a Cuba y el proyecto de ley de restricciones a la exportación de chips de IA, y hacia las 06:00 KST ronda los <strong>$48,640</strong>. Optimista (20%) se apoya en un análisis de ciclo — según el reloj desde 2015 el mercado bajista ya cumplió su duración y toca un rebote en 2027; Neutral (40%) en la revisión de Glassnode — <strong>el rebote navideño lo lideraron tomadores de spot y perpetuos, las salidas de ETF se detuvieron, pero la actividad de red está en el mínimo de la serie</strong> — y en el resumen diario con <strong>$47,646</strong> y <strong>$48,640</strong>; Defensivo (40%) en el panorama semanal — <strong>dos golpes, Mt. Gox mueve 34,358 BTC, espere confirmación (WAIT)</strong> — y en el <strong>índice XWIN en 35/100 (caída leve)</strong>.",
+ "gauge_read": "Bitcoin rebotó de madrugada hasta <strong>$49,240</strong>, luego cayó todo el día hasta <strong>$47,710</strong> — justo por encima del mínimo del lunes de <strong>$47,646</strong> — y ronda los <strong>$48,000</strong> a las 07:00 KST. Optimista (20%) se apoya en la visión semanal de que <strong>ninguna vela semanal ha cerrado nunca por debajo de $46,428 y, mientras aguante, un movimiento hacia $60,000 es cada vez más probable</strong>; Neutral (40%) en la revisión de Glassnode de que <strong>un descuento tan profundo bajo la media de 200 semanas solo se vio en el mercado bajista de 2022 y los suelos anteriores aún tardaron meses</strong> y en el informe diario de que <strong>el rebote nocturno a $49,240 falló y los ETF compran sin levantar el precio</strong>; Defensivo (40%) en la revisión semanal de que <strong>aunque el rebote sea más fuerte de lo habitual, 6 de 7 caídas anteriores volvieron a probar el mínimo en tres meses — caja de $47,500–49,700</strong> — y en el <strong>índice XWIN en 37/100 (leve caída)</strong>.",
  "l_opt": "Optimista",
  "l_neu": "Neutral",
  "l_def": "Defensivo",
@@ -1293,169 +1293,169 @@ T["es"] = {
  "why_h": "Por qué subió y bajó hoy",
  "why_p": "Lo que lo subió · lo que lo devolvió · el flujo — en tres tarjetas.",
  "up_badge": "↑ Por qué subió",
- "up_k": "Rebote desde el mínimo de $47,646 tras el ataque a Cuba",
- "up_num": "$48,640",
- "up_p": "Unos 30 minutos después de los reportes del ataque de EE. UU. a Cuba (2:08 AM ET del lunes 28), Bitcoin cayó a <strong>$47,646</strong>, volvió a cerca de $48,300 y hacia las 06:00 KST cotiza en torno a <strong class=\"nowrap\">$48,640</strong>. Para lo que cayó, las liquidaciones de largos fueron pocas — unos <strong>328 BTC</strong> —, y la <a class=\"pulse-term\" href=\"#pulseGlossary\">salida neta de exchanges</a> del 27 (UTC) fue de <strong class=\"nowrap\">3,405.5 BTC</strong>, aliviando la presión vendedora. La <a class=\"pulse-term\" href=\"#pulseGlossary\">ETF spot</a> del 24 con <strong class=\"nowrap\">+$281.7M</strong> y la lectura de Glassnode de que tomadores de spot y perpetuos lideraron el rebote navideño también sostuvieron.",
+ "up_k": "3 días seguidos de entradas en ETF · rebote nocturno a $49,240",
+ "up_num": "+$449.3M",
+ "up_p": "Bitcoin rebotó de madrugada a <strong>$49,240</strong> y, tras vender todo el día, no rompió el mínimo del lunes de <strong>$47,646</strong> y se detuvo en <strong>$47,710</strong> (unos <strong>$48,000</strong> a las 07:00 KST). Los <a class=\"pulse-term\" href=\"#pulseGlossary\">ETF al contado</a> de EE. UU. recibieron <strong>+$147.8M</strong> el lunes 28 de diciembre (IBIT +$78.1M, FBTC +$67.6M), tercer día seguido de entrada, <strong>+$449.3M</strong> en tres sesiones y <strong>+$155.4M</strong> en las últimas cinco. La <a class=\"pulse-term\" href=\"#pulseGlossary\">salida neta de bolsas</a> del 28 de diciembre fue de <strong>19,565 BTC</strong>, y la media de 7 días de <a class=\"pulse-term\" href=\"#pulseGlossary\">depósitos de ballenas</a> (100+ BTC) a Binance bajó un <strong>72%</strong>, de <strong>6,700 BTC</strong> el 8 de diciembre a <strong>1,900 BTC</strong> el 28. Bitcoin procesó <strong>1,005,818</strong> transacciones en un día — el primero por encima del millón — y XWIN señala que la compra al contado en Coinbase empieza a absorber las ventas.",
  "down_badge": "↓ Por qué se devolvió",
- "down_k": "Ataque a Cuba + restricciones a chips de IA — los $50K cayeron en tres horas",
- "down_num": "$47,646",
- "down_p": "Bitcoin rompió los <strong>$50,000</strong> el domingo (máximo <strong class=\"nowrap\">$50,352</strong>), perdió el nivel tres horas después y de madrugada cayó a <strong class=\"nowrap\">$47,646</strong> por el ataque de EE. UU. a Cuba — <strong class=\"nowrap\">−6%</strong> frente al máximo navideño de <strong class=\"nowrap\">$50,681</strong>. Trump dejó que la ley de restricciones a la exportación de chips de IA a China entrara en vigor sin firmarla, con aplicación desde el viernes: el Nasdaq cayó <strong class=\"nowrap\">−0.8%</strong> y el mercado cripto perdió unos <strong class=\"nowrap\">$43B</strong> en un día. Los libros finos de fin de año — el volumen spot antes de Navidad fue <strong class=\"nowrap\">18%</strong> inferior a lo normal — profundizaron la caída, y el índice <a class=\"pulse-term\" href=\"#pulseGlossary\">Miedo y Codicia</a> está en <strong>13 (miedo extremo)</strong>. El rendimiento del bono a 10 años en 5.02–5.03%, el índice del dólar en 106.40 (+0.25%) y el <a class=\"pulse-term\" href=\"#pulseGlossary\">PCE subyacente</a> de noviembre en +3.4% también pesaron. La resistencia está en <strong>$48,900–49,140</strong> y luego <strong>$50,000–50,350</strong>.",
+ "down_k": "Bono a 10 años en 5.1% · Mt. Gox · espera al FOMC — de $49,240 a $47,710",
+ "down_num": "$47,710",
+ "down_p": "En Nueva York del 29 de diciembre, el bono estadounidense a 10 años tocó <strong>5.10%</strong> y cerró en <strong>5.06%</strong> (máximo desde el 4 de diciembre). Una subasta débil a 7 años al <strong>4.985%</strong> y un índice del dólar en <strong>106.8</strong>, máximo desde marzo de 2025, añadieron presión. El S&amp;P 500 cayó <strong>−0.34%</strong> con un <a class=\"pulse-term\" href=\"#pulseGlossary\">cruce de la muerte</a> (media de 50 días por debajo de la de 200), el Nasdaq <strong>−0.61%</strong> y el índice de semiconductores de Filadelfia <strong>−1.94%</strong>. Que las billeteras de Mt. Gox movieran <strong>34,358 BTC</strong> (unos <strong>$1.66B</strong>) a ocho direcciones nuevas es otro peso, y el mercado espera las restricciones a la exportación de chips de IA vigentes desde el 1 de enero y las <strong>actas del FOMC a las 04:00 KST del 31 de diciembre</strong> (se descuenta un 84% de probabilidad de subida de +25bp en enero). El <a class=\"pulse-term\" href=\"#pulseGlossary\">índice Miedo y Codicia</a> está en <strong>12 (miedo extremo)</strong> — <strong>47 días seguidos</strong> de miedo extremo, la tercera racha más larga desde 2018. Resistencia: <strong>$48,300–48,800</strong>, luego <strong>$49,150–49,550</strong>; soporte: <strong>$47,650–47,700</strong>, luego <strong>$47,050–47,400</strong>.",
  "flow_badge": "⇄ Punto de flujo",
- "flow_k": "Primera salida anual de ETF en 2026 · Mt. Gox 34,358 BTC · acta FOMC 31 dic",
- "flow_num": "−$7.4B",
- "flow_p": "Los <a class=\"pulse-term\" href=\"#pulseGlossary\">ETF spot</a> de EE. UU. llevan <strong class=\"nowrap\">−$7.4B</strong> hasta el 24 en 2026, casi confirmando la primera salida neta anual (2024 +$35.2B, 2025 +$21.3B). El último dato fue <strong class=\"nowrap\">+$281.7M</strong> el 24 (IBIT +$135.7M, FBTC +$140.8M); las últimas cinco sesiones confirmadas suman solo <strong class=\"nowrap\">+$20.2M</strong>, y el dato del lunes 28 no había salido al corte. Strategy, el mayor comprador corporativo, compró cero BTC del 21 al 27 y gastó <strong class=\"nowrap\">$242.6M</strong> en recomprar sus acciones preferentes (mantiene 855,000 BTC). Las billeteras de Mt. Gox movieron <strong class=\"nowrap\">34,358 BTC</strong> (unos $1.66B) tras seis meses; aún no hay depósitos en exchanges confirmados. El <a class=\"pulse-term\" href=\"#pulseGlossary\">interés abierto</a> total de futuros ronda <strong class=\"nowrap\">720k BTC</strong>, <strong class=\"nowrap\">−2.8%</strong> en 24h (790k en Navidad). Los mayores <a class=\"pulse-term\" href=\"#pulseGlossary\">clústeres de liquidación</a> están equilibrados: largos abajo en <strong>$47.5K–47.75K</strong> ($2.53B est.) frente a cortos arriba en <strong>$49K–49.25K</strong> ($2.02B est.). Próximas pruebas: el <strong>acta del FOMC a las 04:00 KST del 31 de diciembre</strong> y las restricciones a chips de IA desde el viernes.",
+ "flow_k": "70% de las liquidaciones cercanas son cortos arriba · ETF compran 3 días vs −$1.97B en 30 días",
+ "flow_num": "$543.6M",
+ "flow_p": "El <strong>70%</strong> de los niveles cercanos del <a class=\"pulse-term\" href=\"#pulseGlossary\">mapa de liquidaciones</a> son cortos por encima del precio (<strong>$543.6M</strong>), frente a <strong>$236.0M</strong> de largos por debajo (mayor largo $47,383, mayor corto $48,778) — un quiebre sobre $48,300 podría forzar un short squeeze hasta $48,800. El <a class=\"pulse-term\" href=\"#pulseGlossary\">interés abierto</a> de futuros es de unos <strong>718,410 BTC</strong> ($34.49B, −0.96% en 24h, −6.9% en 7 días) y la <a class=\"pulse-term\" href=\"#pulseGlossary\">tasa de financiación</a> es <strong>+0.0041%</strong> cada 8h. Los ETF recibieron <strong>+$449.3M</strong> en tres sesiones seguidas, pero acumulan <strong>−$1.97B</strong> en 30 días y unos <strong>−$7.4B</strong> (unos 133,500 BTC) en 2026. Strategy compró cero BTC del 21 al 27 de diciembre (su primera semana sin compras desde octubre; tiene 855,000 BTC). La brecha del <strong>7%</strong> entre el precio medio de depósito de ballenas a 90 días de <strong>$60.8k</strong> y el de minoristas de <strong>$65.2k</strong> solo apareció en 2020 y 2022 (el 28 de diciembre, día de reacción al ataque a Cuba, también llegaron unos 5,000 BTC de ballenas). El <a class=\"pulse-term\" href=\"#pulseGlossary\">precio realizado</a> (coste medio de los tenedores) es <strong>$49,410</strong> y el de los tenedores de largo plazo <strong>$46,311</strong> — el precio sigue por debajo de ambos.",
  "easy_eyebrow": "Easy Picture Guide",
  "easy_h": "La guía fácil en imágenes de hoy",
  "easy_p": "Deje los números difíciles por un momento y mire primero <strong>una imagen + palabras sencillas</strong>.",
- "easy_badge": "Imagen con corte 2026-12-29 07:30 KST",
+ "easy_badge": "Gráfico a fecha de 2026-12-30 07:00 KST",
  "infog": {
   "kicker": "Bitcoin en palabras simples",
-  "title": "Devolvió los $50,000 — tres números para hoy",
-  "sub": "Bitcoin devolvió los $50,000 que recuperó en Navidad — aquí está su situación en tres números simples.",
-  "b1_h": "1. Precio: $50,352 → $47,646 → ahora unos $48,640",
-  "b1_note": "Hacia las 06:00 KST cotiza cerca de $48,640 (−3.1% frente al domingo), tras un máximo dominical de $50,352 y un mínimo nocturno de $47,646.",
-  "lad_high_e": "↑ Techo (máximo del domingo)",
-  "lad_high_v": "$50,352",
-  "lad_now_e": "● Ahora (06:00 KST)",
-  "lad_now_v": "unos $48,640",
-  "lad_low_e": "↓ Suelo (mínimo tras el ataque a Cuba)",
-  "lad_low_v": "$47,646",
-  "b1_aria": "Techo $50,352 · ahora unos $48,640 · suelo $47,646",
-  "b1_key": "Clave: si recupera $48,900–49,140 vuelve a la vista $50,000–50,350; si pierde $48,000–48,150 se abren $47,350–47,650 y luego $47,500.",
-  "b2_h": "2. Flujos: las liquidaciones de largos abajo son más gruesas que los cortos arriba",
-  "b2_note": "Mayores clústeres: largos abajo en $47.5K–47.75K ($2.53B est.) frente a cortos arriba en $49K–49.25K ($2.02B est.). Salida neta de exchanges del 27 (UTC): 3,405.5 BTC.",
-  "m_have": "Cortos arriba $2.02B",
-  "m_gap": "Largos abajo $2.53B",
-  "m_have_w": "44.4%",
-  "m_gap_w": "55.6%",
-  "m_aria": "Clústeres: $2.02B en cortos arriba y $2.53B en largos abajo — los largos son algo mayores",
-  "cap_left": "↑ Liquidación de cortos (arriba $49K–49.25K)",
-  "cap_right": "↓ Liquidación de largos (abajo $47.5K–47.75K)",
-  "b3_h": "3. Eventos: Strategy pausa compras, Mt. Gox mueve 34,358 BTC",
-  "b3_note": "Strategy compró 0 BTC del 21 al 27 y gastó $242.6M en recomprar acciones preferentes (mantiene 855,000 BTC). Mt. Gox movió 34,358 BTC tras seis meses; sin depósitos en exchanges aún.",
-  "d_plus_e": "ETF del 24, un día (IBIT +$135.7M · FBTC +$140.8M)",
-  "d_plus_v": "+$281.7M",
-  "d_minus_e": "Flujo neto acumulado de ETF 2026 (Farside)",
-  "d_minus_v": "−$7.4B",
-  "d_aria": "ETF del 24 +$281.7M · acumulado 2026 −$7.4B",
-  "b4_h": "Así se lee ahora",
-  "c1_t": "Arriba: $48,900–49,140 → $50,000–50,350",
-  "c1_d": "Recuperar el máximo del domingo de $50,352 y cerrar sobre $50,400 abre $52,000–55,500.",
-  "c2_t": "Abajo: $48,000–48,150 → $47,500 → $46,441",
-  "c2_d": "Bajo $47,500 el camino es $46,441 → $44,425. En $46.7K–48.0K hay un muro comprador de unos 1.08M BTC.",
-  "c3_t": "Próximo: acta FOMC 04:00 KST del 31 · restricciones a chips desde el viernes",
-  "c3_d": "En el cierre anual del jueves mira la media de 100 meses cerca de $50,100; el dato de ETF del 28 y el tono del acta son la primera prueba.",
-  "foot": "Guía ilustrada · No es asesoramiento de inversión · Corte 2026-12-29 07:30 KST"
+  "title": "Perdió los $50,000 — agarrándose a $48,000, tres números para hoy",
+  "sub": "Bitcoin aguanta la línea de $48,000 con poca liquidez de fin de año — hoy en tres números simples.",
+  "b1_h": "1. Precio: $49,240 → $47,710 → ahora unos $48,000",
+  "b1_note": "Hacia las 07:00 KST ronda los $48,000 — tras rebotar de madrugada a $49,240 y caer a $47,710, todavía defiende el mínimo del lunes de $47,646.",
+  "lad_high_e": "↑ Techo (máximo del rebote nocturno)",
+  "lad_high_v": "$49,240",
+  "lad_now_e": "● Ahora (07:00 KST)",
+  "lad_now_v": "unos $48,000",
+  "lad_low_e": "↓ Suelo (mínimo del 29 dic · sobre el $47,646 del lunes)",
+  "lad_low_v": "$47,710",
+  "b1_aria": "Techo $49,240 · ahora unos $48,000 · suelo $47,710",
+  "b1_key": "Clave: recuperar $48,300–48,800 pone a la vista $49,150–49,550; un cierre bajo $47,646 abre $47,050–47,400 y luego un nuevo mínimo.",
+  "b2_h": "2. Flujos: el 70% de las liquidaciones cercanas son cortos arriba",
+  "b2_note": "El 70% de los niveles cercanos de liquidación son cortos sobre el precio ($543.6M), frente a $236.0M de largos abajo. Mayor largo $47,383 · mayor corto $48,778.",
+  "m_have": "Cortos arriba $543.6M (70%)",
+  "m_gap": "Largos abajo $236.0M",
+  "m_have_w": "70%",
+  "m_gap_w": "30%",
+  "m_aria": "Mapa de liquidaciones: $543.6M en cortos arriba (70%), $236.0M en largos abajo (30%) — el grupo de arriba es mucho mayor",
+  "cap_left": "↑ Liquidación de cortos (arriba $48,778 · $48,300–48,800)",
+  "cap_right": "↓ Liquidación de largos (abajo $47,383 · $47,646)",
+  "b3_h": "3. Eventos: actas del FOMC 31 dic 04:00 KST · 3 días seguidos de compras de ETF",
+  "b3_note": "Los ETF recibieron +$147.8M el 28 dic, tercer día seguido (+$449.3M en tres días). Pero a 30 días son −$1.97B y en 2026 acumulan −$7.4B.",
+  "d_plus_e": "ETF del 28 dic (IBIT +$78.1M · FBTC +$67.6M)",
+  "d_plus_v": "+$147.8M",
+  "d_minus_e": "Salida neta de ETF a 30 días (3 días +$449.3M)",
+  "d_minus_v": "−$1.97B",
+  "d_aria": "ETF del 28 de diciembre +$147.8M · acumulado a 30 días −$1.97B",
+  "b4_h": "Así que así se lee ahora",
+  "c1_t": "Arriba: $48,300–48,800 → $49,150–49,550",
+  "c1_d": "Recuperar el máximo nocturno de $49,240 y cerrar sobre $50,400 abre $52,000.",
+  "c2_t": "Abajo: $47,646 → $47,050–47,400 → nueva prueba de $40,800",
+  "c2_d": "Un cierre bajo $47,646 invita a un nuevo mínimo tras la Navidad. Perder $47,500 lleva a $46,300 — en el peor caso, a probar el mínimo del 5 dic de $40,800.",
+  "c3_t": "Próximo: actas del FOMC 31 dic 04:00 KST · restricciones de chips de IA desde el 1 ene",
+  "c3_d": "El mercado ve un 84% de probabilidad de subida de +25bp en enero. Unas actas agresivas podrían volver a elevar tasas y dólar.",
+  "foot": "Guía visual · No es asesoramiento de inversión · A fecha de 2026-12-30 07:00 KST"
  },
- "figcap": "Figura 1. El día en que Bitcoin devolvió los $50K — ahora unos <strong>$48,640</strong>, máximo del domingo <strong>$50,352</strong> · mínimo <strong>$47,646</strong> · clústeres <strong>$2.02B vs $2.53B</strong> · ETF 2026 <strong>−$7.4B</strong>. Cifras con corte 2026-12-29 07:30 KST.",
+ "figcap": "Figura 1. El día que Bitcoin perdió los $50K — ahora unos <strong>$48,000</strong>, máximo nocturno <strong>$49,240</strong> · mínimo <strong>$47,710</strong> · mapa de liquidaciones cortos <strong>$543.6M</strong> vs largos <strong>$236.0M</strong> · ETF 3 días <strong>+$449.3M</strong>. Datos a 2026-12-30 07:00 KST.",
  "sum_k": "Resumen en 3 segundos",
- "sum1_b": "Navidad $50,352 → $47,646 con el ataque a Cuba → ahora unos $48,640.",
- "sum1_s": "Si recupera $48,900–49,140 vuelve $50,000–50,350; si pierde $48,000–48,150 se abren $47,350–47,650 y luego $47,500.",
- "sum2_b": "Clústeres: largos abajo $2.53B vs cortos arriba $2.02B — abajo hay más.",
- "sum2_s": "Interés abierto de futuros 720k BTC (−2.8%), salida neta de exchanges 3,405.5 BTC, delta tomador spot −3,558.8 BTC.",
- "sum3_b": "Strategy pausa compras, Mt. Gox mueve 34,358 BTC, ETF 2026 −$7.4B.",
- "sum3_s": "Miedo y Codicia 13 (miedo extremo), dificultad de minería −5.94% (2026 −14.6%, primera caída anual), acta FOMC 04:00 KST del 31.",
+ "sum1_b": "De madrugada $49,240 → $47,710 → ahora unos $48,000. El mínimo del lunes de $47,646 aún aguanta.",
+ "sum1_s": "Recuperar $48,300–48,800 abre $49,150–49,550; un cierre bajo $47,646 abre $47,050–47,400 y luego un nuevo mínimo.",
+ "sum2_b": "El 70% de las liquidaciones cercanas son cortos arriba ($543.6M); largos abajo $236.0M.",
+ "sum2_s": "OI 718,410 BTC (−6.9% en 7 días), financiación +0.0041%/8h, ETF 3 días seguidos +$449.3M · 30 días −$1.97B · 2026 −$7.4B.",
+ "sum3_b": "Miedo y Codicia 12 (47 días seguidos de miedo extremo), bono a 10 años 5.06%, Mt. Gox 34,358 BTC, actas del FOMC 31 dic 04:00 KST.",
+ "sum3_s": "Cruce de la muerte del S&amp;P 500, índice del dólar 106.8, chips de IA desde el 1 ene, 84% de probabilidad de +25pb en enero.",
  "gloss_title": "Términos difíciles, en una línea fácil",
  "gloss": [
   [
-   "Salida neta de exchanges",
-   "Cuando salen más monedas de los exchanges de las que entran. Se lee como que la oferta en venta se reduce"
+   "ETF al contado",
+   "Un producto de Bitcoin que compras en una cuenta de bolsa. Entrada neta = entra dinero, salida neta = sale dinero"
   ],
   [
-   "Tenedor de corto plazo (STH)",
-   "Quien compró recientemente. Suele vender rápido si está en pérdida y vende en los rebotes"
+   "Salida neta de bolsas",
+   "Cuando salen de las bolsas más monedas de las que entran. Se lee como que la oferta en venta se reduce"
   ],
   [
    "Interés abierto (futuros y opciones)",
-   "Total de contratos de futuros y opciones aún sin cerrar. Más grande significa movimientos más amplios"
+   "El total de contratos de futuros y opciones aún sin cerrar. Más grande = movimientos de precio más amplios"
+  ],
+  [
+   "Mapa de liquidaciones",
+   "Un mapa de los precios donde los apalancados son forzados a vender o recomprar. El precio tiende a ser atraído ahí"
+  ],
+  [
+   "Tasa de financiación",
+   "La comisión que largos y cortos se intercambian en futuros. Positiva = los largos (los alcistas) pagan"
   ],
   [
    "Precio realizado",
-   "Precio medio de compra de todo el Bitcoin. Por encima la mayoría gana; por debajo, pierde"
+   "El precio medio de compra de todo el Bitcoin. Por encima, la mayoría gana; por debajo, pierde"
+  ],
+  [
+   "Depósitos de ballenas",
+   "Carteras grandes (100+ BTC) moviendo monedas a las bolsas. Más volumen puede significar más oferta en venta"
+  ],
+  [
+   "Cruce de la muerte",
+   "La media de 50 días cayendo por debajo de la de 200 días. Suele leerse como señal bajista, aunque su acierto varía"
+  ],
+  [
+   "Miedo y Codicia (12)",
+   "Un termómetro de 0 a 100 del ánimo del mercado. 12 es ‘miedo extremo’ — muchísimo miedo"
+  ],
+  [
+   "Actas del FOMC",
+   "El registro de la reunión de tasas del banco central de EE. UU. Una pista de hacia dónde van las tasas"
+  ],
+  [
+   "Tenedor a corto plazo (STH)",
+   "Quienes compraron hace poco. Suelen vender rápido si pierden y vender en cada rebote"
   ],
   [
    "Capitalización realizada",
-   "Todo el mercado valorado al precio al que se movió cada moneda la última vez — si baja, el ‘coste’ del mercado se encoge"
-  ],
-  [
-   "Direcciones activas",
-   "Número de billeteras de Bitcoin con transacciones en un día. Bajo significa que el uso real decae"
-  ],
-  [
-   "Clúster de liquidación",
-   "Zonas de precio donde los apalancados son obligados a vender o recomprar. El precio es atraído hacia ellas"
-  ],
-  [
-   "ETF spot",
-   "Producto de Bitcoin que se compra en la cuenta de valores. Entrada neta = entra dinero, salida neta = sale dinero"
-  ],
-  [
-   "Miedo y Codicia (13)",
-   "Termómetro 0–100 del ánimo. 13 es ‘miedo extremo’ — mucho temor"
-  ],
-  [
-   "Dificultad de minería",
-   "Qué tan difícil es minar Bitcoin. Si baja, mejoran los márgenes de los mineros"
-  ],
-  [
-   "PCE subyacente",
-   "Inflación de EE. UU. sin alimentos ni energía. Muestra la presión de precios de fondo"
-  ],
-  [
-   "Acta del FOMC",
-   "Registro de la reunión de tasas del banco central de EE. UU. Una pista sobre hacia dónde van las tasas"
+   "Todo el mercado valorado al precio al que se movió cada moneda — si baja, baja el ‘coste’ que hay en el mercado"
   ]
  ],
  "views_h": "5 miradas de personas e instituciones",
- "views_p": "Resumen de publicaciones públicas en X del 28–29 de diciembre de 2026 — pulse <strong>Ver original en X</strong> en cada tarjeta para comprobarlo directamente.",
+ "views_p": "Puntos clave de publicaciones públicas de X del 29–30 dic 2026 — abre <strong>Ver original en X</strong> en cada tarjeta para comprobarlo.",
  "views_badge": "Muestra n=5",
  "plain": "En palabras simples",
  "src": "Ver original en X ↗",
  "views": [
   {
    "cls": "opt",
-   "tag": "Optimista · Teoría de ciclo",
+   "tag": "Optimista · Perspectiva semanal",
    "date": "2026-12-29",
-   "handle": "@RyptoCrypto",
+   "handle": "@Trader1PA",
    "role": "",
-   "summary": "En los ciclos desde 2015, los suelos llegaron unos 510–540 días antes del halving y los máximos 525–546 días después. Tras el halving de abril de 2024 el pico llegó el día 534; un mercado alcista duró unos 1,060 días del mínimo al máximo y uno bajista cerca de un año. Con ese reloj, este mercado bajista ya cumplió su duración. Lo que congeló el giro, según el autor, fue el miedo a los computadores cuánticos — el último sacudón. Aviso: los ciclos son unos pocos casos, no una ley, y este suelo aún no está confirmado.",
-   "plain": "Según el ‘horario’ de los ciclos anteriores, el suelo ya toca y 2027 debería subir. Pero eso es historia repitiéndose, no una garantía."
+   "summary": "Perspectiva semanal de $BTC. A pesar de varios intentos de empujarlo más abajo, Bitcoin no ha cerrado ninguna vela semanal por debajo de $46,428. Mientras esta estructura semanal se mantenga, veo cada vez más probable un movimiento hacia $60,000.",
+   "plain": "Que ninguna vela semanal haya cerrado bajo $46,428 indica que hay compradores fuertes en ese nivel. Si la línea aguanta, esta lectura de gráfico ve camino hasta $60,000."
   },
   {
    "cls": "neu",
    "tag": "Neutral · Revisión on-chain",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "handle": "@glassnode",
    "role": "",
-   "summary": "Resumen del BTC Market Pulse de Glassnode (28 dic): Bitcoin tocó <strong>$50,000</strong> en Navidad y cotiza cerca de <strong>$48,000</strong> el lunes. El rebote lo lideraron compradores agresivos de spot y perpetuos (tomadores), y las salidas de ETF spot se detuvieron. Pero la actividad de red está en el mínimo de la serie y el capital sigue saliendo.",
-   "plain": "El precio subió en Navidad, pero el uso real y el dinero más bien se reducen — una revisión que pide ver si el rebote es de verdad."
+   "summary": "Revisión on-chain de Glassnode. Bitcoin está en lo más profundo del ‘territorio de suelo de ciclo’ y cotiza muy por debajo de su media móvil de 200 semanas (unos $69,000). En la historia de Bitcoin, un descuento tan profundo solo apareció en el mercado bajista de 2022 — pero los suelos anteriores a esta profundidad también tardaron meses en formarse.",
+   "plain": "Los datos dicen que está muy barato en términos históricos. Pero los suelos suelen tardar meses, no un día: un comentario prudente que pide no esperar ya un rebote rápido."
   },
   {
    "cls": "neu",
-   "tag": "Neutral · Resumen diario",
-   "date": "2026-12-29",
+   "tag": "Neutral · Informe diario",
+   "date": "2026-12-30",
    "handle": "@PatrickBTCNews",
    "role": "",
-   "summary": "La ruptura de $50,000 del domingo duró tres horas: tocó $50,352, perdió el nivel por la tarde y hacia medianoche volvió a cerca de $48,300. De madrugada, unos 30 minutos después de los reportes del ataque de EE. UU. a Cuba, cayó a $47,646 — 6% bajo el máximo navideño de $50,681. Trump dejó que la ley de restricciones a chips de IA a China entrara en vigor sin firmarla (desde el viernes): el Nasdaq cayó 0.8% y cripto perdió unos $43B en un día. Libros finos de fiestas — volumen spot antes de Navidad 18% inferior a lo normal. Ahora ronda $48,640 (−3.1% frente al domingo) y Miedo y Codicia está en 13 (miedo extremo). Strategy compró cero BTC la semana pasada y gastó $242.6M en recomprar preferentes (mantiene 855,000 BTC). Interés abierto de futuros ~720k BTC, −2.8% en 24h (790k en Navidad); clústeres: largos abajo en $48,140, cortos arriba en $48,964 y $49,138. Resistencia $48,900–49,140 luego $50,000–50,350; soporte $48,000–48,150 luego $47,350–47,650; en el cierre anual del jueves mira la media de 100 meses cerca de $50,100.",
-   "plain": "El rebote navideño terminó en tres horas, y dos golpes — ataques a Cuba y restricciones a chips — lo llevaron a unos $48,600. Hasta el mayor comprador corporativo se tomó la semana libre."
+   "summary": "De madrugada rebotó a $49,240 y luego vendió todo el día hasta cerca de $47,900 (−1.5% frente al lunes). Billeteras ligadas a Mt. Gox movieron 34,358 BTC (unos $1.66B) a ocho direcciones nuevas, sin señal aún de venta ni de depósito en bolsas. El bono a 10 años de EE. UU. llegó a 5.1% antes de las actas del FOMC de diciembre, y el volumen de Coinbase está por debajo de la mitad de lo normal. Los ETF al contado recibieron +$147.8M el 28 dic, tercer día seguido y $449M en tres — entra dinero pero no levanta el precio. Strategy compró cero la semana pasada (primera semana sin compras desde octubre) y los futuros, que hasta ahora compraban las caídas, hoy se sumaron a vender, dejando el interés abierto plano en unos 720k BTC. El 70% de los niveles cercanos de liquidación son cortos arriba ($543.6M, mayor $48,778) frente a $236.0M de largos abajo (mayor $47,383). El precio está bajo el precio realizado cercano a $49.5k y Miedo y Codicia en 12. Resistencia $48,300–48,800 y luego $49,150–49,550; soporte $47,650–47,700 y luego $47,050–47,400. Un cierre bajo $47,646 sería un nuevo mínimo tras la Navidad.",
+   "plain": "El rebote terminó en $49,240 y volvió a caer a $47,900. Los ETF compran, pero las tasas y los nervios por Mt. Gox mantienen el precio abajo."
   },
   {
    "cls": "def",
-   "tag": "Defensivo · Panorama semanal",
-   "date": "2026-12-28",
+   "tag": "Defensiva · Revisión semanal",
+   "date": "2026-12-29",
    "handle": "@Munts001",
    "role": "",
-   "summary": "Panorama semanal del 28 dic: Bitcoin no sostuvo $50,000 dos veces y cotiza en $48,337. (1) El ataque a Cuba lo llevó a $47,646 (unos 328 BTC de liquidación de largos) antes de rebotar; (2) las billeteras de Mt. Gox movieron 34,358 BTC (unos $1.66B), 24,052 BTC repartidos en cuatro billeteras de ~6,000 BTC, sin depósitos en exchanges aún — sin venta confirmada. Según Glassnode, el precio está justo bajo el coste medio de los tenedores ($49,525); soporte de largo plazo $46,441 y un muro comprador en $46.7K–48.0K (unos 1.08M BTC). El coste de los compradores recientes es $57,119 — en pérdida — y venden en los rebotes. Clústeres casi equilibrados: mayor trampa de largos $47.5K–47.75K ($2.53B est.), mayor trampa de cortos $49K–49.25K ($2.02B est.). Miedo y Codicia 13. Espera movimientos entre $47,500 y $49,700 hasta el acta del FOMC del miércoles (2:00 PM ET). Perder $47,500 → $46,441 → $44,425; cierre diario sobre $50,400 con entradas de ETF → $52,000–55,500. Veredicto: WAIT, espere confirmación.",
-   "plain": "Más que adivinar la dirección, esperar entre $47,500 y $49,700 hasta que confirme — una visión cauta."
+   "summary": "Revisión del 29 dic: Bitcoin está en $48,191, un 18.2% por encima de su mínimo del 5 dic de $40,788 — un rebote más fuerte de lo habitual. Glassnode lo comparó con siete grandes caídas desde 2018: diciembre de 2026 está por encima de su trayectoria típica, pero 6 de las 7 cerraron por debajo de su primer mínimo en tres meses. Los ETF recibieron +$147.8M el 28 dic y +$449.3M en tres sesiones, pero acumulan −$1.97B en 30 días; el coste medio de los tenedores es $49,410 y el de los de largo plazo $46,311, ambos sobre el precio. Estimaciones de liquidación: unos $369M de largos en $47,000–47,500 frente a unos $928M de cortos en $50,300–51,700. El escenario base es lateral entre $47,500 y $49,700; un cierre diario sobre $50,400 abre $52,000, y bajo $47,500 arriesga $46,300 y volver a probar el mínimo del 5 dic de $40,800. La próxima prueba son las actas del FOMC a las 04:00 KST del 31 de diciembre.",
+   "plain": "El rebote es más fuerte de lo habitual, pero la mayoría de las caídas pasadas volvieron al mínimo en tres meses. Por eso, más que apostar por una dirección, esta visión prudente espera lateralidad entre $47,500 y $49,700."
   },
   {
    "cls": "def",
-   "tag": "Defensivo · Índice institucional",
-   "date": "2026-12-29",
+   "tag": "Defensiva · Índice institucional",
+   "date": "2026-12-30",
    "handle": "@xwincapital",
    "role": "",
-   "summary": "El índice XWIN Capital (base 29 dic 04:00 KST, provisional) está en 35/100 — banda de ‘caída leve’ (20–39). La salida neta de exchanges del 27 (UTC) de 3,405.5 BTC es un apoyo, pero las órdenes spot de las últimas 24h se inclinan a la venta (delta tomador spot −3,558.8 BTC). La capitalización realizada cayó −6.6% en 30 días (mayor caída desde 2020) y las direcciones activas son 580,600 (−10.4%, mínimo de la serie desde 2020): uso y valor de capital se encogen a la vez. Miedo y Codicia 13 (antes 16); el interés abierto total de futuros bajó a $35.25B (−2.21%), con venta spot y recorte de posiciones a la vez. Los ETF imprimieron +$281.7M el 24 (IBIT +$135.7M, FBTC +$140.8M), pero las últimas cinco sesiones confirmadas suman solo +$20.2M y el 28 no había salido al corte. Strategy no compró nada del 21 al 27 y gastó unos $243M en recompras de preferentes. El bono a 10 años en 5.02–5.03% y el índice del dólar en 106.40 (+0.25%) suman presión. Una mejora: la oferta en ganancia subió de 42.4% a 51.0%.",
-   "plain": "Una nota cauta de 35 puntos: el precio rebotó, pero la compra spot es débil y el uso de red se encoge — todavía no es para relajarse."
+   "summary": "El índice XWIN Capital (30 dic, base 04:00 JST) está en 37/100, dos puntos más que 35 (provisional) del día anterior, todavía en la banda de ‘leve caída’ (20–39). Ve ‘señales de mejora en la demanda al contado de BTC y en su capacidad de absorber ventas’, pero no un cambio de tendencia por las salidas de capital anuales, las tasas altas y la debilidad de ETH. BTC $48,088 (−1.06%); ETF al contado de EE. UU. +$147.8M el 28 dic, tercer día seguido (+$449.3M) y +$155.4M en cinco días. Pero el flujo de ETF de 2026 es de unos −133,500 BTC, la capitalización realizada es $994.57B (−11.3% en el año) y la demanda aparente es +762,958 BTC a 30 días pero −513,176 BTC en el año. Los depósitos de ballenas en Binance, media de 7 días, bajaron de 6,700 BTC el 8 dic a 1,900 BTC el 28 dic (−72%), y los de tenedores de corto plazo en pérdida de 30,370 BTC el 5 dic a 7,400 BTC el 28 (−76%). Interés abierto $34.49B (−0.96%), 718,410 BTC (−6.9% en 7 días); financiación +0.0041%/8h.",
+   "plain": "Un 37 prudente: todavía leve caída, pero las entradas de ETF y la compra al contado empiezan a absorber las ventas."
   }
  ],
  "cross_h": "La mirada de corto plazo es ruido; juzgue con los indicadores de largo plazo",
@@ -1484,12 +1484,12 @@ T["es"] = {
  "faq_h": "Preguntas frecuentes",
  "faq": [
   [
-   "¿Cómo se calculan los porcentajes optimista, neutral y defensivo del pulso del mercado?",
-   "Tomamos como muestra las 5 publicaciones públicas sobre dirección del mercado en X (Twitter) del 28–29 de diciembre de 2026 y las clasificamos en optimista 1 (20%), neutral·expectante 2 (40%), cauteloso·defensivo 2 (40%). Con solo 5 publicaciones (n=5) no hay representatividad estadística; es un indicador de referencia para leer el ánimo del mercado."
+   "¿Cómo se calculan los porcentajes optimista, neutral y defensivo?",
+   "Tomamos como muestra 5 publicaciones públicas sobre la dirección del mercado en X (Twitter) del 29–30 de diciembre de 2026 y las clasificamos en optimista 1 (20%), neutral·expectante 2 (40%), cautelosa·defensiva 2 (40%). Con solo 5 publicaciones (n=5) no hay representatividad estadística; es un indicador de referencia para leer el ánimo del mercado."
   ],
   [
    "¿Por qué subió o bajó Bitcoin hoy?",
-   "Los $50,000 recuperados en Navidad se rompieron en tres horas, y de madrugada el ataque de EE. UU. a Cuba (mínimo $47,646, −6% frente al máximo navideño de $50,681) se sumó a la ley de restricciones a la exportación de chips de IA (Nasdaq −0.8%, capitalización cripto unos $43B menos en un día). El rebote salió del mínimo de $47,646: liquidación de largos de solo unos 328 BTC, salida neta de exchanges del 27 (UTC) de 3,405.5 BTC y ETF spot del 24 con +$281.7M. Miedo y Codicia 13 (miedo extremo), ETF 2026 acumulado −$7.4B, resistencia $48,900–49,140 y $50,000–50,350, soporte $48,000–48,150 y $47,350–47,650."
+   "Bitcoin rebotó de madrugada a $49,240 y luego cayó hasta un mínimo del 29 dic de $47,710 — justo por encima del mínimo del lunes de $47,646 — y a las 07:00 KST del 30 de diciembre ronda los $48,000. Lo que apoya: tres días seguidos de entradas en ETF al contado (+$449.3M), una salida neta de bolsas de 19,565 BTC y una caída del 72% en la presión de depósitos de ballenas. Lo que presiona: bono a 10 años de EE. UU. en 5.1%, cruce de la muerte del S&amp;P 500, los 34,358 BTC de Mt. Gox, Miedo y Codicia en 12 y las actas del FOMC a las 04:00 KST del 31 de diciembre. Resistencia $48,300–48,800 y $49,150–49,550; soporte $47,650–47,700 y $47,050–47,400."
   ],
   [
    "¿Puedo decidir mis operaciones solo con el pulso del mercado?",
@@ -1497,12 +1497,12 @@ T["es"] = {
   ],
   [
    "¿Dónde puedo comprobar las cifras y declaraciones originales?",
-   "El botón ‘Ver original en X’ de cada tarjeta lleva directo a la publicación. Las cifras son las mostradas en publicaciones públicas al corte del 2026-12-29 07:30 KST; precios y datos de flujo pueden cambiar después."
+   "El botón ‘Ver original en X’ de cada tarjeta lleva directamente a la publicación. Las cifras son las mostradas en publicaciones públicas a fecha de 2026-12-30 07:00 KST; precios y flujos pueden cambiar después."
   ]
  ],
  "faq3_html": "No. El pulso del mercado es material de referencia que ordena miradas de corto plazo y catalizadores de noticias. Compruebe su decisión real junto con los indicadores de largo plazo de BT Cycle — <a href=\"/es/bottom.html\">similitud con el suelo</a>, <a href=\"/es/peak.html\">puntuación de sobrecalentamiento</a>, <a href=\"/es/halving.html\">posición del halving</a> — y esta página no es asesoramiento de inversión.",
  "disc_title": "Aviso al inversor · Fuentes",
- "disc": "Esta página es material informativo que resume 5 publicaciones públicas en X (Twitter) del 28–29 de diciembre de 2026 y no es asesoramiento de inversión ni recomendación de compra o venta. Una muestra de n=5 no tiene representatividad estadística. Abra el enlace <strong>Ver original en X</strong> de cada tarjeta para comprobar el texto y el contexto originales. Las cifras citadas corresponden a los valores mostrados en las publicaciones originales y pueden cambiar después. Los criptoactivos son activos de alto riesgo y puede perder todo el capital. <a href=\"/es/about.html#disclaimer\">Aviso legal completo</a>",
+ "disc": "Esta página es información que resume 5 publicaciones públicas en X (Twitter) del 29–30 de diciembre de 2026 y no es asesoramiento de inversión ni recomendación de compra o venta. Una muestra de n=5 no tiene representatividad estadística. Abre el enlace <strong>Ver original en X</strong> de cada tarjeta para comprobar el texto y el contexto. Las cifras citadas son las de las publicaciones originales y pueden cambiar. Los criptoactivos son de alto riesgo y puedes perder todo el principal. <a href=\"/es/about.html#disclaimer\">Aviso completo</a>",
  "foot_brand": "Herramientas y guías gratuitas para leer el ciclo de Bitcoin en cifras. No es una señal de compra: es una calculadora para que decidas tú.",
  "foot_tools_h": "Herramientas",
  "foot_tools": [
@@ -1571,7 +1571,7 @@ T["es"] = {
   "Términos de uso"
  ],
  "foot_disc": "Solo información; no es asesoramiento de inversión. Los precios pueden ir con retraso o ser inexactos. © <span data-year>2026</span> BT Cycle. Todos los derechos reservados.",
- "foot_bottom_l": "Fuentes del pulso del mercado: 5 publicaciones públicas en X del 28–29 de diciembre de 2026 (enlace original en cada tarjeta) · muestra n=5",
+ "foot_bottom_l": "Fuentes del pulso: 5 publicaciones públicas de X del 29–30 dic 2026 (enlace original en cada tarjeta) · muestra n=5",
  "foot_links": [
   [
    "/es/privacy.html",
@@ -1603,12 +1603,12 @@ T["es"] = {
 T["zh"] = {
  "title": "比特币今天为什么涨跌？一眼看懂市场情绪 | BT Cycle",
  "desc": "今天比特币为什么涨跌，以及投资者情绪，每天早上用一张图和3行话轻松讲清。乐观 20% · 中性 40% · 防御 40%。",
- "keywords": "比特币市场脉搏, 比特币情绪, 今天比特币为什么, X 推特观点, 比特币市场温度, 古巴空袭, AI芯片出口管制, 5万美元, Mt. Gox, 挖矿难度, 现货 ETF 净流出, FOMC 会议纪要, 清算簇, 恐惧与贪婪指数",
+ "keywords": "比特币市场脉搏, 比特币情绪, 今天比特币为什么动了, X 推特观点, 比特币市场温度, FOMC会议纪要, Mt. Gox, 美国10年期国债收益率, 死亡交叉, 现货ETF, 清算地图, 恐惧贪婪指数, 鲸鱼充值",
  "author": "Chiyong Kim | BT Cycle 运营者",
  "tw_title": "比特币市场脉搏：今天为什么动了？ | BT Cycle",
  "tw_desc": "比特币涨跌原因与投资者情绪，不用难词，用一张图和 3 句话轻松看懂的每日简报。",
- "art_headline": "今天比特币为什么动 — 从 5 条 X 观点看市场脉搏（2026-12-29）",
- "art_desc": "把 2026-12-28~29 在 X（推特）公开的 5 条观点分成乐观、中性、防御，并整理今日市场温度、涨跌原因和资金线索的市场情绪快照。",
+ "art_headline": "今天比特币为什么动了 — 从 5 条 X 观点看市场脉搏（2026-12-30）",
+ "art_desc": "把 2026 年 12 月 29–30 日 X（推特）公开的 5 条观点分为乐观、中立和防御，并整理今日市场温度、涨跌原因和资金供求要点的市场情绪快照。",
  "art_about": "比特币市场情绪",
  "bc2": "市场脉搏",
  "skip": "跳至内容",
@@ -1665,17 +1665,17 @@ T["zh"] = {
    "联系我们"
   ]
  ],
- "eyebrow": "Bitcoin Market Pulse · 2026-12-29",
+ "eyebrow": "Bitcoin Market Pulse · 2026-12-30",
  "h1": "今天的比特币，<span class=\"hl\">为什么</span>动了？",
- "lead": "我们把 2026-12-28~29 在 X（推特）公开的 5 条市场观点汇在一起，分成<strong>乐观、中性、防御</strong>。样本较小（n=5），请只作为感受市场气氛的参考。不熟悉的术语在下方<a class=\"pulse-term\" href=\"#easy-picture\">看图解说</a>里用一行说明。",
- "stamp1": "基准 2026-12-29 07:30 KST",
+ "lead": "我们收集了 2026-12-29~30 在 X（推特）公开的 5 条市场观点，并分为<strong>乐观、中立、防御</strong>。样本很小（n=5），请只当作判断气氛的参考。不熟悉的术语在下方<a class=\"pulse-term\" href=\"#easy-picture\">图解指南</a>中逐条用一句话解释。",
+ "stamp1": "截至 2026-12-30 07:00 KST",
  "stamp2": "X 公开帖样本 n=5",
  "stamp3": "不是投资建议",
  "gauge_k": "今日市场温度",
- "gauge_verdict": "<span class=\"hl\">中性、防御各 40%</span> — 交出 5 万，仍在「等确认」",
- "gauge_n": "样本 n=5 · 2026-12-28~29",
+ "gauge_verdict": "<span class=\"hl\">中立·防御各 40%</span> — 勉强守住 $48,000，等待 FOMC 会议纪要",
+ "gauge_n": "样本 n=5 · 2026-12-29~30",
  "gauge_aria": "市场观点温度计：乐观 1 条 20%，中性 2 条 40%，防御 2 条 40% — 中性和防御各 40% 持平",
- "gauge_read": "圣诞节夺回的 <strong>$50,000</strong> 只撑了三个小时。周日在盘中升到 <strong>$50,352</strong> 后，夜里因美国空袭古巴和对华 AI 芯片出口管制法案跌到 <strong>$47,646</strong>，06:00 KST 左右约 <strong>$48,640</strong>。乐观（20%）依据的是周期分析——<strong>按 2015 年以来的周期时钟，熊市已走完时长，期待 2027 年上涨</strong>；中性（40%）依据 Glassnode 的检查——<strong>圣诞反弹由现货和永续合约主动买单带动、ETF 净流出暂时停止，但网络活跃度处于观测最低</strong>——以及「<strong>因古巴空袭、芯片管制跌到 $47,646 后回到 $48,640</strong>」的每日简报；防御（40%）依据周度展望——<strong>两次冲击、Mt. Gox 转出 34,358 BTC、确认前先等待（WAIT）</strong>——以及 <strong>XWIN 指数 35/100（轻度下跌）</strong>。",
+ "gauge_read": "比特币夜间一度反弹至 <strong>$49,240</strong>，随后全天回落至 <strong>$47,710</strong>（仅略高于周一的 <strong>$47,646</strong> 低点），07:00 KST 在 <strong>$48,000</strong> 附近。乐观（20%）基于周线观点——<strong>周线从未收在 $46,428 下方，只要这一结构保持，涨向 $60,000 的可能性越来越大</strong>；中立（40%）基于 Glassnode 的检查——<strong>200 周均线下方如此深的折价只在 2022 年熊市出现过，过去的底部也仍需数月形成</strong>，以及日报——<strong>夜间 $49,240 的反弹失败，ETF 在买也推不动价格</strong>；防御（40%）基于周度检查——<strong>即使反弹强于往年，7 次中仍有 6 次在三个月内回测低点，$47,500–49,700 区间</strong>，以及 <strong>XWIN 指数 37/100（小幅下跌）</strong>。",
  "l_opt": "乐观",
  "l_neu": "中性",
  "l_def": "防御",
@@ -1685,169 +1685,169 @@ T["zh"] = {
  "why_h": "今天为什么涨跌",
  "why_p": "上涨的理由 · 回落的理由 · 资金流向 — 用 3 张卡片说清。",
  "up_badge": "↑ 上涨的理由",
- "up_k": "从古巴空袭低点 $47,646 反弹",
- "up_num": "$48,640",
- "up_p": "12/28（周一）美东凌晨 2:08 古巴空袭报道约 30 分钟后，比特币跌到 <strong>$47,646</strong>，随后回到 $48,300 附近，06:00 KST 左右约 <strong class=\"nowrap\">$48,640</strong>。相对于跌幅，多头爆仓只有约 <strong>328 BTC</strong>，12/27（UTC）<a class=\"pulse-term\" href=\"#pulseGlossary\">交易所净流出</a>为 <strong class=\"nowrap\">3,405.5 BTC</strong>，卖压有所缓和。12/24 <a class=\"pulse-term\" href=\"#pulseGlossary\">现货 ETF</a> <strong class=\"nowrap\">+$281.7M</strong>，以及 Glassnode 所说的「圣诞反弹由现货与永续主动买单带动」也构成支撑。",
+ "up_k": "ETF 连续 3 日净流入 · 夜间反弹至 $49,240",
+ "up_num": "+$449.3M",
+ "up_p": "夜间最高反弹到 <strong>$49,240</strong>，全天回落后仍未跌破周一低点 <strong>$47,646</strong>，停在 <strong>$47,710</strong>（07:00 KST 约 <strong>$48,000</strong>）。美国<a class=\"pulse-term\" href=\"#pulseGlossary\">现货 ETF</a> 12/28（周一）净流入 <strong>+$147.8M</strong>（IBIT +$78.1M、FBTC +$67.6M），连续 3 个交易日净流入，3 日合计 <strong>+$449.3M</strong>、近 5 个交易日 <strong>+$155.4M</strong>。12/28 <a class=\"pulse-term\" href=\"#pulseGlossary\">交易所净流出</a>为 <strong>19,565 BTC</strong>，币安 100 BTC 以上<a class=\"pulse-term\" href=\"#pulseGlossary\">鲸鱼充值</a>的 7 日均值从 12/8 的 <strong>6,700 BTC</strong> 降至 12/28 的 <strong>1,900 BTC</strong>，减少 <strong>72%</strong>。比特币一天处理了 <strong>1,005,818</strong> 笔交易（史上首次突破 100 万笔），XWIN 认为 Coinbase 现货买盘已开始吸收下跌时的卖盘。",
  "down_badge": "↓ 回落的理由",
- "down_k": "古巴空袭 + AI 芯片管制 — 三个小时失守 $50K",
- "down_num": "$47,646",
- "down_p": "比特币周日在<strong>$50,000</strong> 上方突破（盘中高点 <strong class=\"nowrap\">$50,352</strong>）仅三个小时就失守，夜里又因美国空袭古巴的消息跌到 <strong class=\"nowrap\">$47,646</strong>（较圣诞高点 <strong class=\"nowrap\">$50,681</strong> <strong class=\"nowrap\">−6%</strong>）。特朗普不签字而让对华 AI 芯片出口管制法案生效、周五起实施，纳指因此 <strong class=\"nowrap\">−0.8%</strong>，加密总市值一天缩水约 <strong class=\"nowrap\">$43B</strong>。圣诞前现货成交量比平时少 <strong class=\"nowrap\">18%</strong> 的薄盘加深了跌势，<a class=\"pulse-term\" href=\"#pulseGlossary\">恐惧与贪婪指数</a>为 <strong>13（极度恐惧）</strong>。美债 10 年期 5.02~5.03%、美元指数 106.40（+0.25%）以及 11 月<a class=\"pulse-term\" href=\"#pulseGlossary\">核心 PCE</a> +3.4% 也构成压力。上方阻力为 <strong>$48,900~49,140</strong>，其上 <strong>$50,000~50,350</strong>。",
+ "down_k": "10 年期 5.1% · Mt. Gox · FOMC 观望 — 从 $49,240 到 $47,710",
+ "down_num": "$47,710",
+ "down_p": "12/29 纽约市场，美国 10 年期国债收益率盘中升至 <strong>5.10%</strong>，收于 <strong>5.06%</strong>（12/4 以来最高）。7 年期国债拍卖以 <strong>4.985%</strong> 表现疲弱，美元指数 <strong>106.8</strong> 为 2025 年 3 月以来最高。S&amp;P 500 跌 <strong>−0.34%</strong> 并出现<a class=\"pulse-term\" href=\"#pulseGlossary\">死亡交叉</a>（50 日均线下穿 200 日均线），纳斯达克 <strong>−0.61%</strong>，费城半导体 <strong>−1.94%</strong>，风险资产承压。Mt. Gox 相关钱包把 <strong>34,358 BTC</strong>（约 <strong>$1.66B</strong>）转到 8 个新地址也是压力，加上 1/1 起实施的 AI 芯片出口管制和 <strong>12/31 04:00 KST FOMC 会议纪要</strong>（市场计入 1 月加息 +25bp 概率 <strong>84%</strong>）前的观望。<a class=\"pulse-term\" href=\"#pulseGlossary\">恐惧贪婪指数</a>为 <strong>12（极度恐惧）</strong>，已<strong>连续 47 天</strong>极度恐惧——2018 年以来第三长。阻力 <strong>$48,300~48,800</strong> → <strong>$49,150~49,550</strong>，支撑 <strong>$47,650~47,700</strong> → <strong>$47,050~47,400</strong>。",
  "flow_badge": "⇄ 资金流要点",
- "flow_k": "ETF 2026 年首次净流出 · Mt. Gox 34,358 BTC · 12/31 FOMC 纪要",
- "flow_num": "−$7.4B",
- "flow_p": "2026 年美国<a class=\"pulse-term\" href=\"#pulseGlossary\">现货 ETF</a> 截至 12/24 净流出 <strong class=\"nowrap\">−$7.4B</strong>，首次年度净流出几成定局（2024 年 +$35.2B，2025 年 +$21.3B）。最近一次数据是 12/24 的 <strong class=\"nowrap\">+$281.7M</strong>（IBIT +$135.7M、FBTC +$140.8M），但已确认的近 5 个交易日合计仅 <strong class=\"nowrap\">+$20.2M</strong>，12/28（周一）数据截至基准时刻尚未公布。最大企业买家 Strategy 在 12/21~27 一枚比特币也没买，而是用 <strong class=\"nowrap\">$242.6M</strong> 回购自家优先股（持有 855,000 BTC）。Mt. Gox 钱包半年后转出 <strong class=\"nowrap\">34,358 BTC</strong>（约 $1.66B），但尚未确认充值到交易所。期货总<a class=\"pulse-term\" href=\"#pulseGlossary\">未平仓合约</a>约 <strong class=\"nowrap\">720k BTC</strong>，24 小时 <strong class=\"nowrap\">−2.8%</strong>（圣诞节 790k）。最大<a class=\"pulse-term\" href=\"#pulseGlossary\">清算簇</a>势均力敌：下方多头 <strong>$47.5K~47.75K</strong>（估 $2.53B）对上方空头 <strong>$49K~49.25K</strong>（估 $2.02B）。下一个关口是 <strong>12/31 04:00 KST 的 FOMC 会议纪要</strong>和周五起实施的 AI 芯片出口管制。",
+ "flow_k": "近端清算 70% 是上方空头 · ETF 连续 3 日买入但 30 日 −$1.97B",
+ "flow_num": "$543.6M",
+ "flow_p": "近端<a class=\"pulse-term\" href=\"#pulseGlossary\">清算地图</a>中 <strong>70%</strong> 在价格上方空头（<strong>$543.6M</strong>），下方多头为 <strong>$236.0M</strong>（最大多头 $47,383、最大空头 $48,778）——突破 $48,300 可能触发到 $48,800 的空头强制回补。期货<a class=\"pulse-term\" href=\"#pulseGlossary\">未平仓合约</a>约 <strong>718,410 BTC</strong>（$34.49B，24 小时 −0.96%、7 日 −6.9%），<a class=\"pulse-term\" href=\"#pulseGlossary\">资金费率</a>为每 8 小时 <strong>+0.0041%</strong>。ETF 连续 3 个交易日 <strong>+$449.3M</strong>，但 30 日为 <strong>−$1.97B</strong>，2026 年累计约 <strong>−$7.4B</strong>（约 133,500 BTC）。Strategy 12/21~27 买入 0 个比特币（10 月以来首个未买入的一周，持有 855,000 BTC）。近 90 日鲸鱼充值均价 <strong>$60.8k</strong> 与散户 <strong>$65.2k</strong> 的 <strong>7%</strong> 差距只在 2020 和 2022 年出现（12/28 古巴袭击反应日也有约 5,000 BTC 鲸鱼充值）。<a class=\"pulse-term\" href=\"#pulseGlossary\">实现价格</a>（持有者平均成本）为 <strong>$49,410</strong>，长期持有者平均成本 <strong>$46,311</strong>，价格仍在其下方。",
  "easy_eyebrow": "Easy Picture Guide",
  "easy_h": "今日轻松图解",
  "easy_p": "先把难懂的数字放一放，先用<strong>一张图 + 大白话</strong>来看。",
- "easy_badge": "图表基准 2026-12-29 07:30 KST",
+ "easy_badge": "图解截至 2026-12-30 07:00 KST",
  "infog": {
-  "kicker": "看图说比特币",
-  "title": "又交出 5 万 — 今天看的 3 个数字",
-  "sub": "把圣诞节夺回的 $50,000 又交了出去 — 用三个简单数字整理今天的局面。",
-  "b1_h": "1. 价格：$50,352 → $47,646 → 现约 $48,640",
-  "b1_note": "06:00 KST 左右约 $48,640（比周日 −3.1%）— 周日盘中最高 $50,352，夜里跌到 $47,646。",
-  "lad_high_e": "↑ 天花板（周日高点）",
-  "lad_high_v": "$50,352",
-  "lad_now_e": "● 现在（06:00 KST）",
-  "lad_now_v": "约 $48,640",
-  "lad_low_e": "↓ 地板（古巴空袭低点）",
-  "lad_low_v": "$47,646",
-  "b1_aria": "天花板 $50,352 · 现在约 $48,640 · 地板 $47,646",
-  "b1_key": "要点：收复 $48,900~49,140 就看到 $50,000~50,350；失守 $48,000~48,150 则打开 $47,350~47,650 → $47,500。",
-  "b2_h": "2. 资金：下方多头清算比上方空头清算更厚",
-  "b2_note": "最大清算簇：下方多头 $47.5K~47.75K（估 $2.53B）对上方空头 $49K~49.25K（估 $2.02B）。12/27（UTC）交易所净流出 3,405.5 BTC。",
-  "m_have": "上方空头 $2.02B",
-  "m_gap": "下方多头 $2.53B",
-  "m_have_w": "44.4%",
-  "m_gap_w": "55.6%",
-  "m_aria": "清算簇：上方空头 2.02B 美元、下方多头 2.53B 美元 — 下方略大",
-  "cap_left": "↑ 空头清算（上方 $49K~49.25K）",
-  "cap_right": "↓ 多头清算（下方 $47.5K~47.75K）",
-  "b3_h": "3. 事件：Strategy 暂停买入，Mt. Gox 转出 34,358 BTC",
-  "b3_note": "Strategy 在 12/21~27 买入 0 枚比特币，用 $242.6M 回购优先股（持有 855,000 BTC）。Mt. Gox 半年后转出 34,358 BTC，尚未充值到交易所。",
-  "d_plus_e": "12/24 单日 ETF（IBIT +$135.7M · FBTC +$140.8M）",
-  "d_plus_v": "+$281.7M",
-  "d_minus_e": "2026 年累计 ETF 净流出（Farside）",
-  "d_minus_v": "−$7.4B",
-  "d_aria": "12 月 24 日单日 ETF +281.7M 美元 · 2026 年累计 −7.4B 美元",
+  "kicker": "通俗比特币图解",
+  "title": "没能守住 5 万 — 紧贴 $48,000，今天看三个数字",
+  "sub": "年末流动性稀薄中比特币在 $48,000 一线坚持 — 用三个数字看懂今天。",
+  "b1_h": "1. 价格：$49,240 → $47,710 → 现在约 $48,000",
+  "b1_note": "07:00 KST 约 $48,000 — 夜间反弹到 $49,240 后回落到 $47,710，周一低点 $47,646 仍然守住。",
+  "lad_high_e": "↑ 顶部（夜间反弹高点）",
+  "lad_high_v": "$49,240",
+  "lad_now_e": "● 现在（07:00 KST）",
+  "lad_now_v": "约 $48,000",
+  "lad_low_e": "↓ 底部（12/29 低点 · 高于周一 $47,646）",
+  "lad_low_v": "$47,710",
+  "b1_aria": "顶部 $49,240 · 现在约 $48,000 · 底部 $47,710",
+  "b1_key": "要点：收复 $48,300~48,800 可看 $49,150~49,550；收在 $47,646 下方则打开 $47,050~47,400 → 再创新低。",
+  "b2_h": "2. 供需：近端清算 70% 是上方空头",
+  "b2_note": "近端清算位 70% 在价格上方空头（$543.6M），下方多头 $236.0M。最大多头 $47,383 · 最大空头 $48,778。",
+  "m_have": "上方空头 $543.6M（70%）",
+  "m_gap": "下方多头 $236.0M",
+  "m_have_w": "70%",
+  "m_gap_w": "30%",
+  "m_aria": "清算地图：上方空头 $543.6M（70%），下方多头 $236.0M（30%）— 上方大得多",
+  "cap_left": "↑ 空头清算（上方 $48,778 · $48,300~48,800）",
+  "cap_right": "↓ 多头清算（下方 $47,383 · $47,646）",
+  "b3_h": "3. 事件：12/31 04:00 FOMC 会议纪要 · ETF 连续 3 日买入",
+  "b3_note": "ETF 12/28 净流入 +$147.8M，连续 3 个交易日（3 日 +$449.3M）。但 30 日为 −$1.97B，2026 年累计 −$7.4B。",
+  "d_plus_e": "12/28 单日 ETF（IBIT +$78.1M · FBTC +$67.6M）",
+  "d_plus_v": "+$147.8M",
+  "d_minus_e": "30 日 ETF 净流出（3 日合计 +$449.3M）",
+  "d_minus_v": "−$1.97B",
+  "d_aria": "12 月 28 日单日 ETF +$147.8M · 30 日累计 −$1.97B",
   "b4_h": "所以现在这样看",
-  "c1_t": "上方：$48,900~49,140 → $50,000~50,350",
-  "c1_d": "收复周日高点 $50,352 并在 $50,400 上方收盘，就打开 $52,000~55,500。",
-  "c2_t": "下方：$48,000~48,150 → $47,500 → $46,441",
-  "c2_d": "失守 $47,500 将依次看到 $46,441 → $44,425。$46.7K~48.0K 有约 1.08M BTC 的买盘墙。",
-  "c3_t": "下一步：12/31 04:00 KST FOMC 纪要 · 周五 AI 芯片管制生效",
-  "c3_d": "12/31（周四）年末收盘时关注 100 个月均线约 $50,100；12/28 的 ETF 数据和纪要基调是第一道考验。",
-  "foot": "看图解说 · 不是投资建议 · 基准 2026-12-29 07:30 KST"
+  "c1_t": "上方：$48,300~48,800 → $49,150~49,550",
+  "c1_d": "收复夜间高点 $49,240 并收在 $50,400 上方，$52,000 就打开了。",
+  "c2_t": "下方：$47,646 → $47,050~47,400 → 回测 $40,800",
+  "c2_d": "收在 $47,646 下方将挑战圣诞后新低。失守 $47,500 则看 $46,300，最坏情况下回测 12/5 低点 $40,800。",
+  "c3_t": "后续：12/31 04:00 KST FOMC 会议纪要 · 1/1 AI 芯片管制生效",
+  "c3_d": "市场计入 1 月加息 +25bp 概率 84%。若纪要偏鹰，利率和美元可能再次跳升。",
+  "foot": "通俗图解 · 非投资建议 · 截至 2026-12-30 07:00 KST"
  },
- "figcap": "图 1. 交出 5 万当天的检查 — 现约<strong>$48,640</strong>，周日高点<strong>$50,352</strong> · 低点<strong>$47,646</strong> · 清算簇<strong>$2.02B vs $2.53B</strong> · 2026 ETF <strong>−$7.4B</strong>。数值基准 2026-12-29 07:30 KST。",
+ "figcap": "图 1. 没能守住 5 万的这一天 — 现在约 <strong>$48,000</strong>，夜间高点 <strong>$49,240</strong> · 低点 <strong>$47,710</strong> · 清算地图空头 <strong>$543.6M</strong> vs 多头 <strong>$236.0M</strong> · ETF 3 日 <strong>+$449.3M</strong>。数据截至 2026-12-30 07:00 KST。",
  "sum_k": "3 秒总结",
- "sum1_b": "圣诞 $50,352 → 古巴空袭跌到 $47,646 → 现约 $48,640。",
- "sum1_s": "收复 $48,900~49,140 看 $50,000~50,350，失守 $48,000~48,150 打开 $47,350~47,650 → $47,500。",
- "sum2_b": "清算簇下方多头 $2.53B、上方空头 $2.02B，下方更厚。",
- "sum2_s": "期货未平仓 720k BTC（−2.8%），交易所净流出 3,405.5 BTC，现货主动成交差额 −3,558.8 BTC。",
- "sum3_b": "Strategy 暂停买入，Mt. Gox 转出 34,358 BTC，2026 ETF −$7.4B。",
- "sum3_s": "恐惧与贪婪 13（极度恐惧），挖矿难度 −5.94%（2026 年 −14.6%，首次年度下降），FOMC 纪要 12/31 04:00 KST。",
+ "sum1_b": "夜间 $49,240 → $47,710 → 现在约 $48,000。周一低点 $47,646 仍然守住。",
+ "sum1_s": "收复 $48,300~48,800 看 $49,150~49,550；收在 $47,646 下方则打开 $47,050~47,400 → 挑战新低。",
+ "sum2_b": "近端清算 70% 是上方空头（$543.6M），下方多头 $236.0M。",
+ "sum2_s": "OI 718,410 BTC（7 日 −6.9%），资金费率 +0.0041%/8h，ETF 连续 3 日 +$449.3M · 30 日 −$1.97B · 2026 年 −$7.4B。",
+ "sum3_b": "恐惧贪婪 12（连续 47 天极度恐惧），10 年期 5.06%，Mt. Gox 34,358 BTC，12/31 04:00 FOMC 会议纪要。",
+ "sum3_s": "S&amp;P 500 死亡交叉，美元指数 106.8，1/1 AI 芯片管制生效，1 月加息 +25bp 概率 84%。",
  "gloss_title": "难懂的术语，一句话讲清",
  "gloss": [
-  [
-   "交易所净流出",
-   "从交易所转出的币多于转入的币。被看作待卖供给在减少的信号"
-  ],
-  [
-   "短期持有者（STH）",
-   "最近才买比特币的人。亏损时卖得快，反弹时也倾向卖出"
-  ],
-  [
-   "未平仓合约（期货·期权）",
-   "还没结清的期货、期权合约总量。越大，价格波动越剧烈"
-  ],
-  [
-   "已实现价格",
-   "全部比特币的平均买入价。现价在其上方多数人盈利，下方则亏损"
-  ],
-  [
-   "已实现市值",
-   "按每枚币最后一次移动的价格给整个市场估值——缩小时说明留在市场里的「成本」在变小"
-  ],
-  [
-   "活跃地址",
-   "一天内发生过交易的比特币钱包数。少说明实际使用在减弱"
-  ],
-  [
-   "清算簇",
-   "加杠杆的人被强制平仓或回补的价格带。价格会被磁铁般吸过去"
-  ],
   [
    "现货 ETF",
    "在证券账户里买的比特币产品。净流入＝钱进来，净流出＝钱出去"
   ],
   [
-   "恐惧与贪婪指数（13）",
-   "0~100 的市场情绪温度。13 是「极度恐惧」，非常害怕"
+   "交易所净流出",
+   "从交易所转出的币多于转入的币。说明准备卖出的筹码在减少"
   ],
   [
-   "挖矿难度",
-   "挖比特币的难度。下降时矿工收益改善"
+   "未平仓合约（期货·期权）",
+   "还没结算的期货·期权合约总量。越大价格波动越大"
   ],
   [
-   "核心 PCE",
-   "剔除能源和食品的美国物价指标。反映基础通胀压力"
+   "清算地图",
+   "杠杆交易者被强制卖出或买回的价格带地图。价格像磁铁一样被吸过去"
   ],
   [
-   "FOMC 纪要",
-   "美联储利率会议记录。判断利率方向的一条线索"
+   "资金费率",
+   "期货中多头和空头互相支付的费用。为正说明多头（看涨的一方）在付钱"
+  ],
+  [
+   "实现价格",
+   "全部比特币的平均买入价。价格在其上方多数人盈利，下方则是亏损区"
+  ],
+  [
+   "鲸鱼充值",
+   "大钱包（100 BTC 以上）把币转到交易所。变多可能意味着卖压增加"
+  ],
+  [
+   "死亡交叉",
+   "50 日均线跌到 200 日均线下方。通常视为看跌信号，但准确率时高时低"
+  ],
+  [
+   "恐惧贪婪指数（12）",
+   "0~100 的市场情绪温度。12 是“极度恐惧”，非常害怕的状态"
+  ],
+  [
+   "FOMC 会议纪要",
+   "美国央行（Fed）利率会议的记录。判断基准利率方向的线索"
+  ],
+  [
+   "短期持有者（STH）",
+   "最近才买入比特币的人。亏损时容易快速卖出，反弹时也倾向卖出"
+  ],
+  [
+   "实现市值",
+   "按每枚币最后移动时的价格计算的全市场价值。缩水说明留在市场里的“成本”变小了"
   ]
  ],
  "views_h": "人物与机构的 5 个观点",
- "views_p": "2026-12-28~29 X 公开帖要点 — 点每张卡片的<strong>查看 X 原文</strong>直接确认。",
+ "views_p": "2026-12-29~30 X 公开帖子要点 — 点击每张卡片的<strong>查看 X 原文</strong>直接核实。",
  "views_badge": "n=5 样本",
  "plain": "简单来说",
  "src": "查看 X 原文 ↗",
  "views": [
   {
    "cls": "opt",
-   "tag": "乐观 · 周期理论",
+   "tag": "乐观 · 周线展望",
    "date": "2026-12-29",
-   "handle": "@RyptoCrypto",
+   "handle": "@Trader1PA",
    "role": "",
-   "summary": "看 2015 年以来的周期，低点大约在减半前 510~540 天，高点在减半后 525~546 天。2024 年 4 月减半后的高点出现在第 534 天；一轮牛市从低点到高点约 1,060 天，熊市约一年。按这个时钟，本轮熊市已经走完时长。作者认为迟迟不涨是因为量子计算机恐惧把转折冻住了——那也是最后一次洗盘。但他自己提示：周期只是几次案例、不是定律，这次低点也还没确认。",
-   "plain": "按过去周期的「时间表」，底部该出来了、2027 年该涨了。但那只是历史重演，不是保证。"
+   "summary": "$BTC 周线展望。尽管多次试图继续下压，比特币从未有一根周线收在 $46,428 下方。只要这一周线结构保持，我认为涨向 $60,000 的可能性越来越大。",
+   "plain": "周线从未收在 $46,428 下方，说明那个价位有买盘承接。只要这条线守住，这是一种看到 $60,000 的乐观图表解读。"
   },
   {
    "cls": "neu",
-   "tag": "中性 · 链上简报",
-   "date": "2026-12-29",
+   "tag": "中立 · 链上检查",
+   "date": "2026-12-30",
    "handle": "@glassnode",
    "role": "",
-   "summary": "Glassnode 的 BTC 市场脉搏摘要（12/28）：比特币圣诞节触及 <strong>$50,000</strong> 后，周一在 <strong>$48,000</strong> 附近交易。反弹由现货和永续合约的主动买单（taker）带动，现货 ETF 净流出暂时停止。但网络活跃度处于观测序列最低，资金仍在持续流出。",
-   "plain": "价格在圣诞涨了，但实际使用和钱反而在减少——提醒还要看反弹是不是真的。"
+   "summary": "Glassnode 链上检查。比特币深处于“周期底部区域”，价格远低于 200 周移动均线（约 $69,000）。在比特币历史上，如此深的折价只在 2022 年熊市出现过——但过去这种深度的底部也花了数月才形成。",
+   "plain": "数据显示从历史看已经非常便宜。但底部通常要熬几个月而不是一天——这是提醒现在还不必期待快速反弹的谨慎评论。"
   },
   {
    "cls": "neu",
-   "tag": "中性 · 每日简报",
-   "date": "2026-12-29",
+   "tag": "中立 · 每日简报",
+   "date": "2026-12-30",
    "handle": "@PatrickBTCNews",
    "role": "",
-   "summary": "周日的 $50,000 突破只持续了三个小时：盘中升到 $50,352，下午失守，午夜前后回到 $48,300 附近。夜里美国空袭古巴报道约 30 分钟后跌到 $47,646，较圣诞高点 $50,681 低 6%。特朗普不签字让对华 AI 芯片出口管制法案生效、周五起实施，纳指跌 0.8%，加密市场一天损失约 $43B。圣诞前现货成交量比平时少 18% 的假日薄盘加深了跌幅。现在约 $48,640（比周日 −3.1%），恐惧与贪婪指数 13（极度恐惧）。Strategy 上周买入 0 枚比特币，用 $242.6M 回购优先股（持有 855,000 BTC）。期货未平仓约 720k BTC，24 小时 −2.8%（圣诞节 790k）；清算簇下方多头 $48,140，上方空头 $48,964、$49,138。阻力 $48,900~49,140 → $50,000~50,350，支撑 $48,000~48,150 → $47,350~47,650；12/31（周四）年末收盘时关注 100 个月均线约 $50,100。",
-   "plain": "圣诞反弹三小时就结束，古巴空袭和芯片管制两个坏消息把它打到约 $48,600。连最大的企业买家上周也歇了。"
+   "summary": "夜间一度反弹至 $49,240，随后全天回落至 $47,900 附近（较周一下跌 −1.5%）。Mt. Gox 相关钱包把 34,358 BTC（约 $1.66B）转到 8 个新地址，但目前没有卖出或转入交易所的迹象。美国 10 年期收益率升至 5.1%，在 12 月 FOMC 会议纪要前形成压力，Coinbase 成交量不到平时的一半。ETF 12/28 净流入 +$147.8M，连续 3 日、3 日合计 +$449M，但没能推高价格。Strategy 上周买入 0 个（10 月以来首次停手），此前一直在买跌的期货方今天也加入卖出，未平仓合约持平在约 720k BTC。近端清算 70% 是上方空头（$543.6M，最大 $48,778），下方多头 $236.0M（最大 $47,383）。价格在约 $49.5k 的实现价格下方，恐惧贪婪 12。阻力 $48,300~48,800 → $49,150~49,550，支撑 $47,650~47,700 → $47,050~47,400。收在 $47,646 下方就是圣诞后新低。",
+   "plain": "反弹在 $49,240 止步，又回落到 $47,900。ETF 在买，但利率和 Mt. Gox 压力让价格涨不动——这就是今天的简报。"
   },
   {
    "cls": "def",
-   "tag": "防御 · 周度展望",
-   "date": "2026-12-28",
+   "tag": "防御 · 周度检查",
+   "date": "2026-12-29",
    "handle": "@Munts001",
    "role": "",
-   "summary": "12/28 周度展望：比特币两次没能守住 $50,000，现报 $48,337。①古巴空袭跌到 $47,646（多头爆仓约 328 BTC）后反弹；②Mt. Gox 钱包转出 34,358 BTC（约 $1.66B），其中 24,052 BTC 拆成 4 个约 6,000 BTC 的钱包，尚未充值到交易所，卖出未获确认。Glassnode 链上显示价格略低于持有者平均成本（$49,525），长期持有者支撑 $46,441，厚买盘墙在 $46.7K~48.0K（约 1.08M BTC）。近期买家的平均成本 $57,119，处于亏损，反弹就卖。清算簇势均力敌：下方多头陷阱 $47.5K~47.75K（估 $2.53B），上方空头陷阱 $49K~49.25K（估 $2.02B）。恐惧与贪婪 13。周三 FOMC 纪要（美东 2:00 PM）前预计在 $47,500~$49,700 震荡，失守 $47,500 → $46,441 → $44,425，若日线收在 $50,400 上方且 ETF 流入 → $52,000~55,500。结论是「确认前先等待（WAIT）」。",
-   "plain": "与其猜方向，不如在 $47,500~$49,700 之间等到确认——谨慎的看法。"
+   "summary": "12/29 检查。比特币 $48,191，比 12/5 低点（$40,788）高约 18.2%，这次反弹比往年更强。Glassnode 与 2018 年以来 7 次大跌对比：2026 年 12 月高于往年的典型路径，但 7 次中有 6 次在三个月内跌回首个低点下方。ETF 12/28 +$147.8M、3 个交易日 +$449.3M，但 30 日 −$1.97B；平均持有者成本 $49,410、长期持有者 $46,311，价格仍在两者下方。清算估计：$47,000~47,500 多头约 $369M vs $50,300~51,700 空头约 $928M。基准情形是 $47,500~49,700 区间震荡；日线收在 $50,400 上方看 $52,000，跌破 $47,500 则看 $46,300 → 有回测 12/5 低点 $40,800 的风险。下一个关口是 12/31 04:00 KST FOMC 会议纪要。",
+   "plain": "反弹虽比往年强，但过去多数都在三个月内回看低点。所以与其现在定方向，不如看成 $47,500~49,700 的震荡——这是谨慎的看法。"
   },
   {
    "cls": "def",
    "tag": "防御 · 机构指数",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "handle": "@xwincapital",
    "role": "",
-   "summary": "XWIN 资本指数（12/29 04:00 KST 基准，暂定）为 <strong>35/100</strong>，属「轻度下跌」区间（20~39）。12/27（UTC）交易所净流出 3,405.5 BTC 是支撑，但近 24 小时现货订单卖盘占优（现货主动成交差额 −3,558.8 BTC）。已实现市值 30 日变化 −6.6%（2020 年以来最大降幅），活跃地址 580,600（−10.4%，2020 年以来观测序列最低）：网络使用和资本价值同时缩小。恐惧与贪婪 13（前值 16），期货总未平仓降至 $35.25B（−2.21%），现货卖出与减仓并存。ETF 12/24 为 +$281.7M（IBIT +$135.7M、FBTC +$140.8M），但已确认近 5 个交易日合计仅 +$20.2M，12/28 数据截至基准时刻尚未公布。Strategy 在 12/21~27 没有增持，约 $243M 用于回购优先股。美债 10 年期 5.02~5.03%、美元指数 106.40（+0.25%）也构成压力。不过盈利状态供给占比从 42.4% 升至 51.0%，有所改善。",
-   "plain": "「价格反弹了，但现货买盘弱、网络使用也在减少，还不能放心」——35 分的谨慎评价。"
+   "summary": "XWIN 资本指数（12/30 04:00 JST 基准）为 37/100，比前一日 35（暂定）上升 2 点，但仍处于“小幅下跌”（20~39）区间。认为“BTC 现货需求和吸收卖盘的结构有改善迹象”，但因全年资本流出、高利率和 ETH 疲弱，尚未转为趋势反转。BTC $48,088（−1.06%），12/28 现货 ETF +$147.8M 连续 3 个交易日（+$449.3M），近 5 个交易日 +$155.4M。但 2026 年 ETF 净流出约 133,500 BTC，实现市值 $994.57B（年初以来 −11.3%），表观需求 30 日 +762,958 BTC 但全年 −513,176 BTC。币安鲸鱼充值 7 日均值从 12/8 的 6,700 BTC 降至 12/28 的 1,900 BTC（−72%），短期持有者亏损筹码充入也从 12/5 的 30,370 BTC 降至 12/28 的 7,400 BTC（−76%）。未平仓合约 $34.49B（−0.96%）·718,410 BTC（7 日 −6.9%），资金费率 +0.0041%/8 小时。",
+   "plain": "37 分，仍是“小幅下跌”，但 ETF 流入和现货买盘开始形成吸收卖盘的力量——这是谨慎的评价。"
   }
  ],
  "cross_h": "短期观点是噪音，判断要和长期指标一起看",
@@ -1876,25 +1876,25 @@ T["zh"] = {
  "faq_h": "常见问题",
  "faq": [
   [
-   "市场脉搏的乐观、中性、防御比例怎么算？",
-   "以 2026-12-28~29 在 X（推特）公开的 5 条市场方向相关帖子为样本，分为乐观 1 条（20%）、中性·观望 2 条（40%）、谨慎·防御 2 条（40%）。样本只有 5 条（n=5），没有统计代表性，是感受市场气氛的参考指标。"
+   "市场脉搏的乐观·中立·防御比例怎么算？",
+   "以 2026-12-29~30 在 X（推特）公开的 5 条市场方向相关帖子为样本，分为乐观 1 条（20%）、中立·观望 2 条（40%）、谨慎·防御 2 条（40%）。样本只有 5 条（n=5），没有统计代表性，只作判断市场气氛的参考指标。"
   ],
   [
-   "今天比特币为什么涨跌？",
-   "圣诞节夺回的 $50,000 突破三个小时就失守，夜里美国空袭古巴（盘中 $47,646，较圣诞高点 $50,681 低 6%）和对华 AI 芯片出口管制法案（纳指 −0.8%，加密总市值一天缩水约 $43B）叠加。反弹来自 $47,646 低点：多头爆仓仅约 328 BTC，12/27（UTC）交易所净流出 3,405.5 BTC，12/24 现货 ETF +$281.7M。恐惧与贪婪 13（极度恐惧），2026 年 ETF 累计 −$7.4B，阻力 $48,900~49,140 和 $50,000~50,350，支撑 $48,000~48,150 和 $47,350~47,650。"
+   "今天比特币涨跌的原因是什么？",
+   "夜间反弹到 $49,240 后回落至 12/29 低点 $47,710（仅高于周一低点 $47,646），12/30 07:00 KST 约 $48,000。支撑反弹的是 ETF 连续 3 个交易日净流入（+$449.3M）、交易所净流出 19,565 BTC、鲸鱼充值压力下降 72%；造成回落的是美国 10 年期 5.1%、S&amp;P 500 死亡交叉、Mt. Gox 34,358 BTC、恐惧贪婪指数 12、12/31 04:00 KST FOMC 会议纪要前的观望。阻力 $48,300~48,800 和 $49,150~49,550，支撑 $47,650~47,700 和 $47,050~47,400。"
   ],
   [
    "只看市场脉搏就能决定买卖吗？",
    "不行。市场脉搏是整理短期观点和新闻材料的参考资料。实际判断请结合 BT Cycle 的长期指标——低点相似度（bottom.html）、过热分数（peak.html）和减半位置（halving.html）一起交叉确认。本页不是投资建议。"
   ],
   [
-   "引用的数字和发言在哪里看原文？",
-   "每张观点卡片的「查看 X 原文」按钮可直接跳到该帖子。数字以 2026-12-29 07:30 KST 基准公开帖显示为准，之后价格和资金数据可能变化。"
+   "引用的数字和发言的原文在哪里可以看到？",
+   "每张观点卡片的“查看 X 原文”按钮可直接跳转到对应帖子。数字为 2026-12-30 07:00 KST 公开帖子所示，之后价格和资金数据可能变化。"
   ]
  ],
  "faq3_html": "不能。市场脉搏是整理短期观点和新闻素材的参考资料。实际判断请和 BT Cycle 的长期指标——<a href=\"/zh/bottom.html\">底部相似度</a>、<a href=\"/zh/peak.html\">过热分数</a>、<a href=\"/zh/halving.html\">减半位置</a>——一起交叉确认，本页不是投资建议。",
  "disc_title": "投资提示 · 来源声明",
- "disc": "本页是汇总 2026-12-28~29 在 X（推特）上公开的 5 条帖子的信息资料，不是投资建议，也不是买卖推荐。样本 n=5 没有统计代表性。请通过各观点卡片的<strong>查看 X 原文</strong>链接直接确认原文和语境。引用的数字以原帖显示的值为主，之后可能变化。加密资产属于可能损失全部本金的高风险资产。<a href=\"/zh/about.html#disclaimer\">完整免责声明</a>",
+ "disc": "本页是 2026-12-29~30 在 X（推特）公开的 5 条帖子的摘要信息，不构成投资建议或买卖推荐。样本 n=5 没有统计代表性。请通过每张卡片的<strong>查看 X 原文</strong>链接核实原文和语境。引用数字以原帖所示为准，之后可能变化。加密资产是高风险资产，可能损失全部本金。<a href=\"/zh/about.html#disclaimer\">完整免责声明</a>",
  "foot_brand": "用于阅读比特币周期数字的免费工具和指南。不是购买信号 - 一个计算器，以便您可以自己决定。",
  "foot_tools_h": "工具",
  "foot_tools": [
@@ -1963,7 +1963,7 @@ T["zh"] = {
   "使用条款"
  ],
  "foot_disc": "仅供参考；不是投资建议。价格可能会延迟或不准确。 © <span data-year>2026</span> BT Cycle。版权所有。",
- "foot_bottom_l": "市场脉搏来源：2026-12-28~29 X 公开帖 5 条（各卡片原文链接）· 样本 n=5",
+ "foot_bottom_l": "市场脉搏来源：2026-12-29~30 X 公开帖子 5 条（各卡片原文链接）· 样本 n=5",
  "foot_links": [
   [
    "/zh/privacy.html",
@@ -2042,8 +2042,8 @@ def jsonld(code, d):
                 "headline": d["art_headline"],
                 "description": d["art_desc"],
                 "inLanguage": LANG_ATTR[code],
-                "datePublished": "2026-12-29",
-                "dateModified": "2026-12-29",
+                "datePublished": "2026-12-30",
+                "dateModified": "2026-12-30",
                 "author": {
                     "@type": "Person",
                     "@id": f"{BASE}/#person",
@@ -2077,7 +2077,7 @@ def jsonld(code, d):
 
 
 def infographic(info):
-    """순수 HTML/CSS '5만 달러를 다시 내줬다 — 오늘 볼 숫자 세 가지' 인포그래픽 (6개국어 공통 구조, 2026-12-29)."""
+    """순수 HTML/CSS '5만 달러를 못 지켰다 — $48,000 턱걸이, 오늘 볼 숫자 세 가지' 인포그래픽 (6개국어 공통 구조, 2026-12-30)."""
     return f'''<div class="pulse-infog">
             <div class="pulse-infog-top">
               <span class="pulse-infog-kicker">{info["kicker"]}</span>
@@ -2215,8 +2215,8 @@ def build_page(code):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}/assets/img/og-cover.png">
 <meta property="og:locale" content="{OG_LOCALE[code]}">
-<meta property="article:published_time" content="2026-12-29T07:30:00+09:00">
-<meta property="article:modified_time" content="2026-12-29T07:30:00+09:00">
+<meta property="article:published_time" content="2026-12-30T07:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-30T07:00:00+09:00">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{d["tw_title"]}">
 <meta name="twitter:description" content="{d["tw_desc"]}">
