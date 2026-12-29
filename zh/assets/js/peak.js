@@ -279,7 +279,7 @@
           '<div class="pk-ind-foot">' +
             '<span id="hint-' + ind.id + '">' + ind.guide + '</span>' +
             '<span class="pk-ind-src">' + ind.src +
-              (ind.auto ? ' · <button class="pk-auto-btn" type="button" id="auto-' + ind.id + '&quot;&gt;使用自动' : "") +
+              (ind.auto ? ' · <button class="pk-auto-btn" type="button" id="auto-' + ind.id + '">使用自动</button>' : "") +
             '</span>' +
           '</div>' +
         '</div>';

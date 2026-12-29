@@ -51,6 +51,8 @@ body {
 /* 日本語は語間に空白がないため keep-all だと折り返せず、狭い画面ではみ出す。
    日本語ページだけ通常の折り返しに戻す。 */
 html[lang="ja"] body { word-break: normal; }
+/* 中文도 글자 사이 줄바꿈이 가능해야 좁은 화면에서 긴 문장이 카드를 밀어내지 않는다. */
+html[lang="zh-CN"] body, html[lang="zh"] body { word-break: normal; }
 
 body::before {
   content: "";
@@ -6636,3 +6638,153 @@ table.data.bt-table td { overflow-wrap: anywhere; }
 .ux-share-wrap { padding-top: 16px; }
 .ux-share-wrap .sns-share { margin: 0; }
 @media (max-width: 760px) { .ux-share-wrap { padding-top: 12px; } }
+
+/* ==========================================================================
+   모바일 앱 내비게이션 & PWA 안전영역 (2026-12-29)
+   — ≤768px 전용: 공통 하단 탭 바(홈·저점·과열·FIRE·더보기) + 더보기 시트
+   — 데스크톱(≥769px)에서는 .mnav / .mnav-scrim / .mnav-sheet 가 모두 숨겨진다.
+   — 3개 페이지(cashflow·why-bitcoin·altcoins)의 기존 페이지 내부 고정 하단 바는
+     공통 하단 탭 바로 대체한다(상단 sticky 알약 3탭은 그대로 유지 → 고정 바 1줄).
+   ========================================================================== */
+html { background: #080b12; }
+.mnav, .mnav-scrim, .mnav-sheet { display: none; }
+
+@media (max-width: 768px) {
+  :root { --mnav-h: 56px; }
+  html { -webkit-tap-highlight-color: transparent; }
+
+  /* iOS 노치·홈 인디케이터 안전영역 */
+  .site-header { padding-top: env(safe-area-inset-top, 0px); }
+  .site-header .site-nav { top: calc(64px + env(safe-area-inset-top, 0px)); }
+
+  /* 하단 탭 바에 콘텐츠가 가리지 않도록 본문 아래 여백 확보 */
+  body, body.page-fire, body.page-why, body.page-alt {
+    padding-bottom: calc(var(--mnav-h) + 18px + env(safe-area-inset-bottom, 0px));
+  }
+  body.mnav-open { overflow: hidden; }
+
+  /* 페이지 내부 고정 하단 바(어제 UX 개편)는 공통 하단 탭 바로 통합 — 겹침 0 */
+  .fire-mbar, .ux-mbar { display: none !important; }
+
+  /* ---------- 공통 하단 탭 바 ---------- */
+  .mnav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: stretch;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 55;
+    padding: 0 4px env(safe-area-inset-bottom, 0px);
+    background: rgba(11, 18, 32, 0.92);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.38);
+  }
+  .mnav-item {
+    appearance: none; -webkit-appearance: none;
+    border: 0; background: transparent; padding: 0; margin: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    height: var(--mnav-h); min-height: 44px;
+    color: var(--muted);
+    font-family: inherit; font-size: 0.67rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em;
+    text-decoration: none; cursor: pointer; position: relative;
+    transition: color 0.15s ease;
+  }
+  .mnav-item:hover { text-decoration: none; color: var(--text); }
+  .mnav-item:active { color: #ffd479; }
+  .mnav-item:focus-visible { outline: 2px solid var(--btc); outline-offset: -3px; border-radius: 10px; }
+  .mnav-ico { width: 22px; height: 22px; flex: none; }
+  .mnav-lbl { white-space: nowrap; }
+  .mnav-item.is-active { color: var(--btc); font-weight: 800; }
+  .mnav-item.is-active::before {
+    content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 26px; height: 3px; border-radius: 0 0 3px 3px; background: var(--btc);
+  }
+
+  /* ---------- 더보기 시트 ---------- */
+  .mnav-scrim {
+    display: block; position: fixed; inset: 0; z-index: 60;
+    background: rgba(3, 6, 12, 0.68);
+    opacity: 0; transition: opacity 0.2s ease;
+  }
+  .mnav-scrim.is-open { opacity: 1; }
+  .mnav-sheet {
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 61;
+    max-height: 84vh; overflow-y: auto; overscroll-behavior: contain;
+    background: #0e1524;
+    border-top: 1px solid var(--line);
+    border-radius: 18px 18px 0 0;
+    padding: 8px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -18px 40px rgba(0, 0, 0, 0.5);
+    transform: translateY(100%);
+    transition: transform 0.22s cubic-bezier(0.22, 0.8, 0.3, 1);
+  }
+  .mnav-sheet.is-open { transform: translateY(0); }
+  .mnav-sheet-grip { width: 38px; height: 4px; border-radius: 999px; background: rgba(148, 163, 184, 0.35); margin: 4px auto 8px; }
+  .mnav-sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .mnav-sheet-head strong { font-size: 1.04rem; font-weight: 800; letter-spacing: -0.02em; }
+  .mnav-close {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--card); color: var(--text);
+    font-size: 1rem; cursor: pointer; display: grid; place-items: center;
+  }
+  .mnav-close:focus-visible { outline: 2px solid var(--btc); outline-offset: 2px; }
+  .mnav-sheet-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .mnav-sheet-item {
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 48px; padding: 0 14px;
+    border-radius: 12px; border: 1px solid var(--line); background: var(--card);
+    color: var(--text); font-size: 0.94rem; font-weight: 700; text-decoration: none;
+  }
+  .mnav-sheet-item:hover { text-decoration: none; border-color: rgba(247, 147, 26, 0.45); }
+  .mnav-sheet-item:focus-visible { outline: 2px solid var(--btc); outline-offset: 2px; }
+  .mnav-chev { color: var(--muted-2); font-size: 1.25rem; line-height: 1; }
+  .mnav-lang { margin-top: 14px; }
+  .mnav-lang-title { display: block; font-size: 0.76rem; font-weight: 800; color: var(--muted-2); letter-spacing: 0.04em; margin-bottom: 8px; }
+  .mnav-lang-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .mnav-lang-list a {
+    display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 6px;
+    border: 1px solid var(--line); border-radius: 10px; background: #0b1220;
+    color: var(--muted); font-size: 0.86rem; font-weight: 700; text-decoration: none;
+  }
+  .mnav-lang-list a.is-active { color: var(--btc); border-color: rgba(247, 147, 26, 0.55); background: var(--btc-soft); }
+  .mnav-install-tip { margin: 12px 2px 0; font-size: 0.76rem; line-height: 1.5; color: var(--muted-2); text-align: center; }
+
+  /* ---------- 터치 영역 44px 보정 (모바일 전용) ---------- */
+  .site-header .header-inner { min-height: 56px; }
+  .brand { min-height: 44px; }
+  .nav-toggle { width: 44px; height: 44px; font-size: 1.2rem; }
+  /* 언어 스위치는 헤더에서 숨기고 더보기 시트의 '언어 변경'으로 이동 */
+  .lang-switch { display: none !important; }
+
+  .btn, .btn-sm { min-height: 44px; }
+  .chip, .chip-ai, .gb-chip, .pk-preset, .pk-auto-btn, .sx-chip, .sx-go,
+  .wl-fbtn, .wl-check, .wl-progress-reset, .pc-tab,
+  .bs-ind-link, .cyc-pl-link {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; min-width: 44px;
+  }
+  .pulse-term { display: inline-block; padding: 10px 2px; margin: -10px -2px; }
+  .sns-share .btn, .sns-btn { min-height: 44px; }
+  .fire-tab, .ux-tab { min-height: 44px; }
+
+  /* 입력·선택 컨트롤 44px */
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+  select { min-height: 44px; }
+  .seg span { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+  input[type="range"] { height: 44px; }
+
+  /* 목록·푸터의 링크 줄 간격 확보 */
+  .site-footer a { display: inline-block; padding: 5px 0; }
+  .site-nav a { min-height: 44px; display: flex; align-items: center; }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .mnav-sheet, .mnav-scrim { transition: none !important; }
+}
+
+@media print {
+  .mnav, .mnav-scrim, .mnav-sheet { display: none !important; }
+  body, body.page-fire, body.page-why, body.page-alt { padding-bottom: 0 !important; }
+}
