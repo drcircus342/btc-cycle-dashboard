@@ -1890,7 +1890,7 @@
   </url>
   <url>
     <loc>https://www.bitcyclelab.com/guides/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/"/>
@@ -3065,6 +3065,14 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/bear-market-indicator-backtest.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/bear-market-indicator-backtest.html"/>
+  </url>
+  <url>
+    <loc>https://www.bitcyclelab.com/guides/fear-greed-below-20-backtest.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bitcyclelab.com/guides/fear-greed-below-20-backtest.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bitcyclelab.com/guides/fear-greed-below-20-backtest.html"/>
   </url>
   <url>
     <loc>https://www.bitcyclelab.com/pulse.html</loc>
