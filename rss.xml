@@ -5,35 +5,63 @@
     <link>https://www.bitcyclelab.com/</link>
     <description>비트코인 바닥·과열 점수, 200주선·MVRV Z·공포탐욕지수와 시장 펄스를 한눈에 보는 무료 대시보드입니다.</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 07:41:27 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 07:31:19 +0900</lastBuildDate>
     <atom:link href="https://www.bitcyclelab.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>비트코인 오늘 왜 올랐을까? 한눈에 시장 심리 | 비트사이클</title>
       <link>https://www.bitcyclelab.com/pulse.html</link>
       <guid isPermaLink="true">https://www.bitcyclelab.com/pulse.html</guid>
-      <description>오늘 비트코인이 오르내린 이유와 투자자 심리를 그림과 3줄로 쉽게 풀어주는 매일 아침 브리핑. 낙관 20%·중립 40%·방어 40%.</description>
-      <pubDate>Thu, 31 Dec 2026 07:41:27 +0900</pubDate>
+      <description>오늘 비트코인이 오르내린 이유와 투자자 심리를 그림과 3줄로 쉽게 풀어주는 매일 아침 브리핑. 낙관 40%·중립 40%·방어 20%.</description>
+      <pubDate>Fri, 01 Jan 2027 07:31:14 +0900</pubDate>
+    </item>
+    <item>
+      <title>비트코인 하드웨어 지갑 6종 비교 · 공식몰 직구 가이드 | 비트사이클</title>
+      <link>https://www.bitcyclelab.com/wallets.html</link>
+      <guid isPermaLink="true">https://www.bitcyclelab.com/wallets.html</guid>
+      <description>지갑이 뭔지 모르는 분을 위한 비트코인 지갑 안내. 거래소·모바일·하드웨어 지갑을 그림으로 비교하고, 하드웨어 지갑 6종 추천, 공식몰 직구 vs 쿠팡 비교, Ledger·Trezor 공식몰 직구 4단계 가이드, 보안·투자 장비 6선, 코인 옮기는 4단계를 한 페이지에 담았습니다.</description>
+      <pubDate>Thu, 31 Dec 2026 17:55:21 +0900</pubDate>
+    </item>
+    <item>
+      <title>비트코인 지갑으로 옮기는 방법 4단계 | 화면 그림으로 따라하기 | 비트사이클</title>
+      <link>https://www.bitcyclelab.com/guides/bitcoin-wallet-transfer.html</link>
+      <guid isPermaLink="true">https://www.bitcyclelab.com/guides/bitcoin-wallet-transfer.html</guid>
+      <description>업비트·빗썸·바이낸스에서 내 지갑(블루월렛·렛저)으로 비트코인을 옮기는 방법을 화면 그림으로 하나씩 안내합니다. 출금 수수료 비교표, 네트워크 Bitcoin 확인, 1~2만 원 소액 테스트, 복구 단어 보관까지 4단계.</description>
+      <pubDate>Thu, 31 Dec 2026 17:33:01 +0900</pubDate>
     </item>
     <item>
       <title>비트코인 채굴이 뭔지 3분 만에 — 가정용 로또 채굴기 사도 될까? | 비트사이클</title>
       <link>https://www.bitcyclelab.com/guides/bitcoin-mining-guide.html</link>
       <guid isPermaLink="true">https://www.bitcyclelab.com/guides/bitcoin-mining-guide.html</guid>
       <description>비트코인 채굴 원리를 그림으로 3분 만에. 10분마다 수학 퀴즈를 맞힌 1대가 3.125 BTC를 받는 구조, 혼자(로또) vs 채굴 풀 비교, 17W·100W 실제 월 전기세, 가정용 로또 채굴기 4종(2026-12-31 확인가), 구매 전 체크리스트와 FAQ까지.</description>
-      <pubDate>Thu, 31 Dec 2026 07:31:02 +0900</pubDate>
+      <pubDate>Thu, 31 Dec 2026 17:33:01 +0900</pubDate>
     </item>
     <item>
       <title>비트코인 지금 고점일까? 과열 점수 한눈에 | 비트사이클</title>
       <link>https://www.bitcyclelab.com/peak.html</link>
       <guid isPermaLink="true">https://www.bitcyclelab.com/peak.html</guid>
       <description>비트코인 꼭지·과열 신호를 신호등 점수로 쉽게 확인하고 매도 타이밍을 가늠하는 무료 대시보드입니다.</description>
-      <pubDate>Thu, 31 Dec 2026 04:50:15 +0900</pubDate>
+      <pubDate>Thu, 31 Dec 2026 15:52:11 +0900</pubDate>
     </item>
     <item>
       <title>비트사이클(bitcyclelab) | 비트코인 사이클 대시보드</title>
       <link>https://www.bitcyclelab.com/</link>
       <guid isPermaLink="true">https://www.bitcyclelab.com/</guid>
       <description>비트코인 바닥·과열 점수, 200주선·MVRV Z·공포탐욕지수와 시장 펄스를 한눈에 보는 무료 대시보드입니다.</description>
-      <pubDate>Thu, 31 Dec 2026 04:50:15 +0900</pubDate>
+      <pubDate>Thu, 31 Dec 2026 15:52:11 +0900</pubDate>
+    </item>
+    <item>
+      <title>비트코인 바닥 예측 | MDD·피보나치 계산기·저점 유사도 | 비트사이클</title>
+      <link>https://www.bitcyclelab.com/bottom.html</link>
+      <guid isPermaLink="true">https://www.bitcyclelab.com/bottom.html</guid>
+      <description>비트코인 MDD 계산기와 피보나치 되돌림 계산기, 저점 유사도 점수(통계 확률 아님), 역대 약세장 비교, 과거 저점 겹쳐보기를 한 화면에서 확인하세요. 지표 8종을 60초마다 다시 계산하는 무료 도구입니다.</description>
+      <pubDate>Thu, 31 Dec 2026 15:52:11 +0900</pubDate>
+    </item>
+    <item>
+      <title>비트코인 다음은 알트코인? 지금 순환매 시점 | 비트사이클</title>
+      <link>https://www.bitcyclelab.com/altcoins.html</link>
+      <guid isPermaLink="true">https://www.bitcyclelab.com/altcoins.html</guid>
+      <description>비트코인 도미넌스와 알트코인 시즌 지수로 지금 어느 쪽이 강한지 한눈에 보는 무료 가이드입니다.</description>
+      <pubDate>Thu, 31 Dec 2026 15:52:11 +0900</pubDate>
     </item>
     <item>
       <title>비트코인 반감기 후 언제 오를까? 4년 주기 | 비트사이클</title>
@@ -43,39 +71,11 @@
       <pubDate>Thu, 31 Dec 2026 04:50:15 +0900</pubDate>
     </item>
     <item>
-      <title>비트코인 바닥 예측 | MDD·피보나치 계산기·저점 유사도 | 비트사이클</title>
-      <link>https://www.bitcyclelab.com/bottom.html</link>
-      <guid isPermaLink="true">https://www.bitcyclelab.com/bottom.html</guid>
-      <description>비트코인 MDD 계산기와 피보나치 되돌림 계산기, 저점 유사도 점수(통계 확률 아님), 역대 약세장 비교, 과거 저점 겹쳐보기를 한 화면에서 확인하세요. 지표 8종을 60초마다 다시 계산하는 무료 도구입니다.</description>
-      <pubDate>Thu, 31 Dec 2026 04:50:15 +0900</pubDate>
-    </item>
-    <item>
-      <title>비트코인 다음은 알트코인? 지금 순환매 시점 | 비트사이클</title>
-      <link>https://www.bitcyclelab.com/altcoins.html</link>
-      <guid isPermaLink="true">https://www.bitcyclelab.com/altcoins.html</guid>
-      <description>비트코인 도미넌스와 알트코인 시즌 지수로 지금 어느 쪽이 강한지 한눈에 보는 무료 가이드입니다.</description>
-      <pubDate>Thu, 31 Dec 2026 04:50:15 +0900</pubDate>
-    </item>
-    <item>
       <title>공포·탐욕 지수 20 이하 매수 실측 — 90·180·365일 뒤 수익률 | 비트사이클</title>
       <link>https://www.bitcyclelab.com/guides/fear-greed-below-20-backtest.html</link>
       <guid isPermaLink="true">https://www.bitcyclelab.com/guides/fear-greed-below-20-backtest.html</guid>
       <description>2018년 2월~2026년 12월 공포·탐욕 지수 20 이하 468일을 CoinMetrics 일별 종가와 맞춰 직접 계산했습니다. 90·180일 중앙값은 오히려 마이너스, 365일 승률 58.5%·평균 +127.5% — 모든 날 기준선과 비교하고 추가 하락 위험·110개 공포 구간·한계까지 공개합니다.</description>
       <pubDate>Wed, 30 Dec 2026 10:16:55 +0900</pubDate>
-    </item>
-    <item>
-      <title>비트코인 하드웨어 지갑 6종 비교 · 공식몰 직구 가이드 | 비트사이클</title>
-      <link>https://www.bitcyclelab.com/wallets.html</link>
-      <guid isPermaLink="true">https://www.bitcyclelab.com/wallets.html</guid>
-      <description>지갑이 뭔지 모르는 분을 위한 비트코인 지갑 안내. 거래소·모바일·하드웨어 지갑을 그림으로 비교하고, 하드웨어 지갑 6종 추천, 공식몰 직구 vs 쿠팡 비교, Ledger·Trezor 공식몰 직구 4단계 가이드, 보안·투자 장비 6선, 코인 옮기는 4단계를 한 페이지에 담았습니다.</description>
-      <pubDate>Tue, 29 Dec 2026 20:13:51 +0900</pubDate>
-    </item>
-    <item>
-      <title>비트코인 지갑으로 옮기는 방법 4단계 | 화면 그림으로 따라하기 | 비트사이클</title>
-      <link>https://www.bitcyclelab.com/guides/bitcoin-wallet-transfer.html</link>
-      <guid isPermaLink="true">https://www.bitcyclelab.com/guides/bitcoin-wallet-transfer.html</guid>
-      <description>업비트·빗썸·바이낸스에서 내 지갑(블루월렛·렛저)으로 비트코인을 옮기는 방법을 화면 그림으로 하나씩 안내합니다. 출금 수수료 비교표, 네트워크 Bitcoin 확인, 1~2만 원 소액 테스트, 복구 단어 보관까지 4단계.</description>
-      <pubDate>Tue, 29 Dec 2026 19:38:54 +0900</pubDate>
     </item>
     <item>
       <title>비트코인 입문 | 3분 만에 이해하는 비트코인의 가치 | 비트사이클</title>
