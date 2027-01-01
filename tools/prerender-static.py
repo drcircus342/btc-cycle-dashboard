@@ -12,6 +12,10 @@
 
 GitHub Actions(.github/workflows/refresh-data.yml)가 데이터 갱신 뒤 이 스크립트를 실행하고 커밋하면
 Vercel이 다시 배포한다. 기준일은 실행일(한국 시간)이며, 가격은 cycle-metrics.json의 최신 일봉 종가다.
+
+· GitHub Actions 에서 실행될 때는(그리고 워크플로가 정식 스텝으로 갱신하는 경우가 아닐 때만)
+  수동 스냅샷 3종(btc-history·gold-btc-cycles·st-*)을 tools/refresh-manual-snapshots.py 로 함께 갱신한다.
+  (워크플로 파일은 GitHub App workflows 권한이 없어 push 로 고칠 수 없어 이 자리에 붙였다)
 """
 import datetime as dt
 import json
@@ -1404,7 +1408,25 @@ def patch_halving(path, lang):
     open(path, "w", encoding="utf-8").write(s)
 
 
+def refresh_manual_snapshots_in_ci():
+    """GitHub Actions(refresh-data.yml)에서만: 수동 스냅샷 3종(btc-history·gold-btc-cycles·st-*)도 이 실행에서 갱신한다.
+    · 로컬 실행(python3 tools/prerender-static.py)이나 --check 에서는 아무 것도 하지 않는다.
+    · 워크플로가 정식 스텝으로 갱신하는 경우(BCL_SNAPSHOT_STEPS=1)에는 건너뛴다.
+    · 실패해도 예외를 밖으로 내지 않는다(실패한 파일은 기존 사본이 남는다)."""
+    if CHECK or os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    if os.environ.get("BCL_SNAPSHOT_STEPS") == "1":
+        return
+    import subprocess
+    try:
+        subprocess.run([sys.executable, os.path.join(ROOT, "tools", "refresh-manual-snapshots.py")],
+                       cwd=ROOT, check=False)
+    except Exception as e:  # noqa: BLE001
+        print("snapshot refresh skipped:", e, file=sys.stderr)
+
+
 def main():
+    refresh_manual_snapshots_in_ci()
     print(f"기준: {AS_OF} 종가 · 실행일 {TODAY} · BTC {PRICE} · USD/KRW {FX}")
     patch_altcoins(os.path.join(ROOT, "altcoins.html"), "ko")
     patch_altcoins(os.path.join(ROOT, "en/altcoins.html"), "en")

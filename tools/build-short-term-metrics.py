@@ -11,6 +11,9 @@ Outputs:
   - assets/data/st-1d.json
   - assets/data/st-4h.json
   - assets/data/st-1h.json
+
+refresh-data.yml (6시간마다) 에서 자동 실행된다. 세 파일 모두 검사를 통과해야 한꺼번에 쓰므로,
+원천 API 하나가 막히면 예외로 끝나고 기존 파일이 그대로 남는다.
 """
 import csv
 import datetime as dt
@@ -220,6 +223,27 @@ def build_dataset(tf, candles, cb_map, upbit_map, fx_rates, fx_dates, etf_flows,
     }
 
 
+def write_json_atomic(name, obj):
+    """임시 파일에 쓰고 바꿔치기 — 쓰는 중에 죽어도 기존 파일이 깨지지 않는다."""
+    path = os.path.join(OUT_DIR, name)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(obj, f, separators=(",", ":"))
+    os.replace(tmp, path)
+
+
+def check_dataset(name, d):
+    """원천 API 하나가 막혀서 조용히 빈 값이 생기는 일을 막는다 — 이상하면 예외(기존 파일 유지)."""
+    rows = d.get("candles") or []
+    if len(rows) < 500:
+        raise RuntimeError(f"{name}: 캔들 수가 너무 적음 ({len(rows)})")
+    last = rows[-1]
+    if last[7] is None:
+        raise RuntimeError(f"{name}: 최신 캔들 김치 프리미엄 누락 (업비트 시세 없음)")
+    if d["meta"]["tf"] in ("1d", "1h") and last[6] is None:
+        raise RuntimeError(f"{name}: 최신 캔들 코인베이스 프리미엄 누락")
+
+
 def main():
     now_sec = int(time.time())
     now_ms = now_sec * 1000
@@ -242,8 +266,6 @@ def main():
     cb_1d = fetch_coinbase_candles(86400, s_1d, now_sec)
     up_1d = fetch_upbit_candles("days", s_1d, now_sec)
     d_1d = build_dataset("1d", c_1d, cb_1d, up_1d, fx_rates, fx_dates, etf_flows)
-    with open(os.path.join(OUT_DIR, "st-1d.json"), "w", encoding="utf-8") as f:
-        json.dump(d_1d, f, separators=(",", ":"))
     print(f"   st-1d.json: {len(c_1d)} candles")
 
     print("3) Fetching 1H candles (180 days)...")
@@ -251,8 +273,6 @@ def main():
     cb_1h = fetch_coinbase_candles(3600, s_1h, now_sec)
     up_1h = fetch_upbit_candles("minutes/60", s_1h, now_sec)
     d_1h = build_dataset("1h", c_1h, cb_1h, up_1h, fx_rates, fx_dates, etf_flows)
-    with open(os.path.join(OUT_DIR, "st-1h.json"), "w", encoding="utf-8") as f:
-        json.dump(d_1h, f, separators=(",", ":"))
     print(f"   st-1h.json: {len(c_1h)} candles")
 
     print("4) Fetching 4H candles (365 days)...")
@@ -260,9 +280,15 @@ def main():
     up_4h = fetch_upbit_candles("minutes/240", s_4h, now_sec)
     # Reuse cb_1h for recent 180d 4h candles; earlier 185d cbPrem will be null
     d_4h = build_dataset("4h", c_4h, cb_1h, up_4h, fx_rates, fx_dates, etf_flows, cb_step_sec=14400)
-    with open(os.path.join(OUT_DIR, "st-4h.json"), "w", encoding="utf-8") as f:
-        json.dump(d_4h, f, separators=(",", ":"))
     print(f"   st-4h.json: {len(c_4h)} candles")
+
+    # 세 파일 모두 검사를 통과한 뒤에만 한꺼번에 쓴다(하나가 실패하면 기존 세 파일 유지).
+    for name, d in (("st-1d.json", d_1d), ("st-1h.json", d_1h), ("st-4h.json", d_4h)):
+        check_dataset(name, d)
+    write_json_atomic("st-1d.json", d_1d)
+    write_json_atomic("st-1h.json", d_1h)
+    write_json_atomic("st-4h.json", d_4h)
+    print("wrote st-1d.json, st-1h.json, st-4h.json")
 
 
 if __name__ == "__main__":

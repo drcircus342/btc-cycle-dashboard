@@ -1,12 +1,14 @@
 name: Refresh market data and static values
 
-# 6시간마다 시세·지표 데이터를 다시 받아 JSON과 초기 HTML의 정적 값을 갱신하고 커밋한다.
-# 커밋이 푸시되면 Vercel이 자동으로 다시 배포하므로, 자바스크립트 없이 보는 크롤러와
-# 방문자에게도 같은 기준일의 값이 보인다.
+# 적용 방법: GitHub 웹 편집기에서 .github/workflows/refresh-data.yml 전체를 이 파일 내용으로 바꿔 저장한다.
+# (로컬 git push 는 GitHub App 에 workflows 권한이 없어 거부됨 — 그래서 사본을 여기에 둔다)
+# 2027-01-01: 수동 스냅샷 3종(btc-history·gold-btc-cycles·st-*)을 전용 스텝으로 편입.
+#   이 파일을 적용하면 job env BCL_SNAPSHOT_STEPS=1 때문에 prerender-static.py 안의 임시 훅은 건너뛴다.
+#   (아직 적용 전인 현행 워크플로에서는 그 훅이 같은 3종을 대신 갱신한다 — tools/refresh-manual-snapshots.py)
 
 on:
   schedule:
-    - cron: "17 */6 * * *"   # UTC 00:17, 06:17, 12:17, 18:17 (KST 09:17, 15:17, 21:17, 03:17)
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -19,7 +21,9 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
+    env:
+      BCL_SNAPSHOT_STEPS: "1"   # 스냅샷 3종은 아래 전용 스텝에서 갱신(prerender 훅 생략)
     steps:
       - uses: actions/checkout@v4
 
@@ -35,10 +39,25 @@ jobs:
 
       - name: Build altcoin TOP 30 snapshot
         run: python3 tools/build-altcoins-snapshot.py
-        continue-on-error: true   # CoinGecko 요청 제한(429) 시 기존 스냅샷 유지
+        continue-on-error: true
 
       - name: Build BTC dominance history
         run: python3 tools/build-btc-dominance.py
+        continue-on-error: true
+
+      # ↓ 2027-01-01 편입: 그동안 수동으로만 갱신하던 스냅샷 3종(6개국어 페이지의 bottom·peak·halving·
+      #   strategies 백테스트가 읽는다). 각 스텝은 실패하면 예외로 끝나 기존 파일을 그대로 둔다.
+      - name: Refresh weekly BTC history snapshot (btc-history.json)
+        run: python3 tools/build-btc-history.py assets/data/btc-history.json
+        continue-on-error: true
+
+      # gold-btc-cycles 는 위에서 갱신한 btc-history.json 을 이어붙이므로 반드시 그 뒤에 둔다.
+      - name: Refresh gold vs BTC cycle snapshot (gold-btc-cycles.json)
+        run: python3 tools/build-gold-btc-cycles.py
+        continue-on-error: true
+
+      - name: Refresh short-term 1D/4H/1H snapshots (st-*.json)
+        run: python3 tools/build-short-term-metrics.py
         continue-on-error: true
 
       - name: Prerender static values into HTML
@@ -48,11 +67,19 @@ jobs:
         run: |
           git config user.name  "btcycle-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add assets/data altcoins.html en/altcoins.html index.html en/index.html \
-                  bottom.html en/bottom.html peak.html en/peak.html halving.html en/halving.html
+          git add assets/data altcoins.html en/altcoins.html de/altcoins.html ja/altcoins.html es/altcoins.html zh/altcoins.html index.html en/index.html de/index.html ja/index.html es/index.html zh/index.html bottom.html en/bottom.html de/bottom.html ja/bottom.html es/bottom.html zh/bottom.html peak.html en/peak.html de/peak.html ja/peak.html es/peak.html zh/peak.html halving.html en/halving.html de/halving.html ja/halving.html es/halving.html zh/halving.html
           if git diff --cached --quiet; then
             echo "No data change; nothing to commit."
             exit 0
           fi
           git commit -m "data: 시세·지표 스냅샷 자동 갱신 ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST'))"
-          git push
+          for i in 1 2 3 4 5; do
+            if git push; then
+              echo "pushed on attempt $i"
+              exit 0
+            fi
+            echo "push rejected — rebasing on origin/main (attempt $i)"
+            git pull --rebase --autostash origin main || true
+          done
+          echo "push failed after 5 attempts" >&2
+          exit 1

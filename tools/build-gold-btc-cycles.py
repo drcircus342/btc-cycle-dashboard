@@ -7,7 +7,11 @@ assets/data/gold-btc-cycles.json 생성 스크립트
         https://query1.finance.yahoo.com/v8/finance/chart/GC=F?period1=...&interval=1d
   - 비트코인: blockchain.com 시세 차트 API — 주요 거래소 평균 일별 가격 (2011~현재)
         https://api.blockchain.info/charts/market-price?timespan=all&format=json&sampled=false
+        · 2027-01-01 기준 이 API 가 2026-12-09 에서 멈춰 있어(전 차트 공통), 그 이후 주봉 종가는
+          같은 저장소의 assets/data/btc-history.json(Bitstamp BTC/USD 주봉, build-btc-history.py 가
+          먼저 갱신)으로 이어 붙인다. 이 때 meta.btcSource 에 두 출처를 적는다.
   - 입력 원본 JSON(gc_daily.json, btc_bc.json)이 없으면 위 주소에서 받아 캐시에 저장한다.
+  - refresh-data.yml (6시간마다) 에서 자동 실행된다. 실패하면 예외로 끝나고(기존 파일 유지) 워크플로는 계속된다.
 
 출력 (assets/data/gold-btc-cycles.json)
   meta  : 출처·표본 규칙. gold/btc 는 [기준일, 종가(USD)] 주봉(주 마지막 거래일) 배열.
@@ -20,14 +24,16 @@ assets/data/gold-btc-cycles.json 생성 스크립트
 import json
 import os
 import sys
+import time
 import urllib.request
 import datetime as dt
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, "tools", ".cache")
 OUT = os.path.join(ROOT, "assets", "data", "gold-btc-cycles.json")
-UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-                    "(KHTML, like Gecko) Chrome/131.0 Safari/537.36"}
+BTC_HISTORY = os.path.join(ROOT, "assets", "data", "btc-history.json")
+# 2026-12-10: Chrome UA 를 주면 Yahoo Finance 가 429 를 준다. 짧은 UA 로 받는다.
+UA = {"User-Agent": "Mozilla/5.0 (compatible; BitcycleLab/1.0)"}
 
 GOLD_RECORD = "2026-01-29"   # 금 사상 최고(종가) — ① 진행 막대의 기준일
 GOLD_URL = ("https://query1.finance.yahoo.com/v8/finance/chart/GC%3DF"
@@ -52,11 +58,19 @@ def fetch(url, cache_name):
     path = os.path.join(CACHE, cache_name)
     if os.path.exists(path) and os.path.getsize(path) > 5000:
         return json.load(open(path, encoding="utf-8"))
-    req = urllib.request.Request(url, headers=UA)
-    data = json.load(urllib.request.urlopen(req, timeout=120))
-    with open(path, "w", encoding="utf-8") as fh:
-        json.dump(data, fh)
-    return data
+    last_err = None
+    for i in range(4):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            data = json.load(urllib.request.urlopen(req, timeout=120))
+            with open(path, "w", encoding="utf-8") as fh:
+                json.dump(data, fh)
+            return data
+        except Exception as e:  # noqa: BLE001
+            last_err = e
+            print("retry", cache_name, e, file=sys.stderr)
+            time.sleep(3 * (i + 1))
+    raise RuntimeError("fetch failed: %s (%s)" % (url, last_err))
 
 
 def gold_daily():
@@ -161,12 +175,39 @@ def main():
     gold.sort(key=lambda r: r[0])
     btc.sort(key=lambda r: r[0])
 
+    # blockchain.com 시세 차트 API 가 최근 날짜에서 멈춘 경우(2026-12-09 이후 갱신 없음),
+    # 그 이후 주봉 종가는 사이트의 주봉 BTC 자료(btc-history.json — Bitstamp BTC/USD)로 잇는다.
+    #   · 과거 이력은 blockchain.com 원본을 그대로 보존한다(고점 값 123,519 등이 페이지 기본값과 연결).
+    #   · btc-history.json 은 같은 실행에서 tools/build-btc-history.py 가 먼저 갱신한다.
+    btc_source = "주요 거래소 평균 일별 가격 — blockchain.com"
+    last_bc = btc[-1][0]
+    added = 0
+    if os.path.exists(BTC_HISTORY):
+        hist = json.load(open(BTC_HISTORY, encoding="utf-8"))
+        for w in hist.get("weeks", []):
+            try:
+                wd = dt.date.fromisoformat(w["w"])
+                wc = round(float(w["c"]), 2)
+            except (KeyError, TypeError, ValueError):
+                continue
+            if wd > last_bc:
+                btc.append((wd, wc))
+                added += 1
+        if added:
+            btc.sort(key=lambda r: r[0])
+            btc_source = ("주요 거래소 평균 일별 가격 — blockchain.com (%s까지) + "
+                          "Bitstamp BTC/USD 주봉 종가 — btc-history.json (그 이후)" % last_bc.isoformat())
+        print("btc tail from btc-history.json:", added, "points | blockchain.com last:", last_bc.isoformat(),
+              "→ btc last:", btc[-1][0].isoformat())
+    else:
+        print("warning: btc-history.json 없음 — blockchain.com 이력까지만 기록", file=sys.stderr)
+
     out = {
         "meta": {
             "title": "금·비트코인 사이클별 가격 곡선",
             "goldSource": "COMEX 금 선물 연속물(GC=F) 일별 종가 — Yahoo Finance",
             "goldSourceUrl": "https://finance.yahoo.com/quote/GC%3DF",
-            "btcSource": "주요 거래소 평균 일별 가격 — blockchain.com",
+            "btcSource": btc_source,
             "btcSourceUrl": "https://api.blockchain.info/charts/market-price",
             "sampling": "ISO 주(월~일)의 마지막 거래일 종가 + 각 사이클 고점일. 값은 USD.",
             "fetchedAt": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
