@@ -4,6 +4,8 @@
    더보기 시트: 반감기 · 시장 펄스 · 알트코인 · 비트코인 입문 · 지갑·장비 · 전략 · 언어 변경
    · 6개 언어(/en /de /ja /es /zh)에 맞는 라벨·경로를 자동 선택한다.
    · 데스크톱에서는 CSS(@media max-width:768px)가 숨긴다.
+   · 이 파일은 각 HTML 페이지가 window.load 이후 유휴 시간(requestIdleCallback)에 불러온다
+     (첫 렌더링·DOMContentLoaded 를 막지 않도록). 서비스워커 등록도 그 뒤 유휴 시간에 한다.
    ========================================================================== */
 (function () {
   "use strict";
@@ -255,13 +257,23 @@
     });
   }
 
+  /* 서비스워커(PWA) 등록 — 첫 화면 렌더링이 끝난 뒤(window.load) 유휴 시간에 조용히 등록한다.
+     · requestIdleCallback 이 없으면 setTimeout(1500ms) 폴백.
+     · 등록 자체는 화면·기능에 관여하지 않으므로 늦어도 사용자에게 보이는 영향이 없다. */
   function registerSW() {
     if (!("serviceWorker" in navigator)) return;
     var go = function () {
       navigator.serviceWorker.register("/sw.js").catch(function () { /* 등록 실패는 조용히 무시 */ });
     };
-    if (doc.readyState === "complete") go();
-    else window.addEventListener("load", go, { once: true });
+    var idle = function () {
+      if (window.requestIdleCallback) {
+        window.requestIdleCallback(go, { timeout: 2000 });
+      } else {
+        window.setTimeout(go, 1500);
+      }
+    };
+    if (doc.readyState === "complete") idle();
+    else window.addEventListener("load", idle, { once: true });
   }
 
   window.BCMobileNav = {

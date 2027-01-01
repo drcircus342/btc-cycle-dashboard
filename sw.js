@@ -1,13 +1,15 @@
 /* ==========================================================================
    BitCycle Lab Service Worker — 네트워크 우선(network-first) 전략
-   · HTML·시세 JSON·JS 는 항상 네트워크에서 먼저 받는다. (옛 캐시에 갇히지 않게)
+   · HTML·시세 JSON·JS 는 네트워크에서 먼저 받는다. (옛 캐시에 갇히지 않게)
+     단, 브라우저 HTTP 캐시(vercel.json 의 max-age·stale-while-revalidate)와 프리페치는
+     그대로 존중한다(cache:"no-store" 금지).
      네트워크가 끊겼을 때만 캐시의 마지막 사본으로 대신한다.
    · 정적 아이콘·CSS·manifest 만 캐시 우선(cache-first)으로 최소 캐싱한다.
    · 외부 도메인(애널리틱스·광고·시세 API) 요청은 가로채지 않는다.
    ========================================================================== */
 "use strict";
 
-var VERSION = "bcl-2026-12-29a";
+var VERSION = "bcl-2027-01-01a";
 var STATIC_CACHE = "bcl-static-" + VERSION;
 var RUNTIME_CACHE = "bcl-runtime-" + VERSION;
 
@@ -63,9 +65,12 @@ function isLiveContent(req, url) {
   return false;
 }
 
-/* 네트워크 우선: 성공하면 캐시를 최신 사본으로 덮어쓰고, 실패 시 캐시로 폴백 */
+/* 네트워크 우선: 성공하면 캐시를 최신 사본으로 덮어쓰고, 실패 시 캐시로 폴백
+   · fetch(req) 는 브라우저 HTTP 캐시 규칙(vercel.json: HTML max-age=60 / data·js 300)을
+     그대로 따른다. cache:"no-store" 를 주면 HTTP 캐시와 Speculation Rules 프리페치로 미리
+     받아 둔 사본을 매번 우회해 왕복이 늘어나므로 쓰지 않는다(바뀐 파일은 ETag 재검증으로 바로 받는다). */
 function networkFirst(req, cacheName) {
-  return fetch(req, { cache: "no-store" })
+  return fetch(req)
     .then(function (res) {
       if (res && res.ok && res.type === "basic") {
         var copy = res.clone();
